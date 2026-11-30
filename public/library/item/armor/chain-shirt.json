@@ -1,0 +1,61 @@
+{
+  "id": "item/armor/chain-shirt",
+  "kind": "item",
+  "name": "Chain Shirt",
+  "source": {
+    "book": "core-rulebook",
+    "page": "151",
+    "url": "https://aonprd.com/EquipmentArmorDisplay.aspx?ItemName=Chain%20shirt"
+  },
+  "schemaVersion": 1,
+  "text": "**Chain shirt**\n\n**Source** Ultimate Equipment pg. 9, PRPG Core Rulebook pg. 151\n**Statistics**\n**Cost** 100 gp **Weight** 25 lbs.\n**Armor Bonus** +4; **Max Dex Bonus** +4; **Armor Check Penalty** -2\n**Arcane Spell Failure Chance** 20%; **Speed** 30 ft./20 ft.\n**Description**\nCovering the torso, this shirt is made up of thousands of interlocking metal rings.\n",
+  "facts": {
+    "price": "100 gp",
+    "weight": "25 lbs.",
+    "armor bonus": "+4",
+    "max dex bonus": "+4",
+    "armor check penalty": "-2",
+    "arcane spell failure chance": "20%"
+  },
+  "data": {
+    "category": "armor",
+    "price": 100,
+    "weight": 25,
+    "slot": "armor",
+    "armor": {
+      "category": "light",
+      "bonus": 4,
+      "maxDex": 4,
+      "acp": -2,
+      "asf": 20
+    }
+  },
+  "examples": [
+    {
+      "name": "Chain shirt",
+      "price": 100,
+      "weight": 25,
+      "expect": {
+        "ac": 14,
+        "armorCheckPenalty": -2,
+        "arcaneSpellFailureChance": 20,
+        "maxDexBonus": 4
+      }
+    },
+    {
+      "item": {
+        "enhancement": 1,
+        "material": "item/material/mithral"
+      },
+      "name": "+1 mithral chain shirt",
+      "price": 2100,
+      "weight": 12.5,
+      "expect": {
+        "ac": 15,
+        "armorCheckPenalty": 0,
+        "arcaneSpellFailureChance": 10,
+        "maxDexBonus": 6
+      }
+    }
+  ]
+}

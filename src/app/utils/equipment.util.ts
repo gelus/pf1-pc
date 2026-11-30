@@ -1,4 +1,5 @@
 import {Feature} from '../interfaces/character.interface';
+import {effortFor} from '../rules/item-size';
 import {ARMOR_CATEGORIES, ArmorCategory, Item, SHIELD_CATEGORIES, ShieldCategory, Slot} from './item.class';
 
 // what armor and shields are, how many hands a held item takes and how many items fit a slot
@@ -36,6 +37,9 @@ export const armorProficiencyFor = (item: Item): string | undefined => {
   if (isArmor(item)) return armorCategoryOf(item);
   return undefined;
 };
+
+// a weapon is what gives an attack
+const isWeaponItem = (item: Item): boolean => (item.features || []).some(f => f && ['melee', 'ranged'].some(list => (f.adjustments as {[k: string]: unknown})?.[list]));
 
 const activeFeatures = (item: Item): Feature[] => (item.features || []).filter(f => f && f.active !== false);
 
@@ -88,8 +92,14 @@ const hasTwoHandedAttack = (item: Item): boolean => activeFeatures(item).some(fe
 //  - a buckler takes none, any other shield one
 //  - anything else held (a light or one-handed weapon, a wand, a torch) takes one
 // an item in any other slot takes none
-export const handsFor = (item: Item): number => {
+// a weapon made for another size than its wielder's (wielderSize, its base size) takes the hands of the effort it
+// takes that wielder (rules/item-size.ts): a halfling's Medium longsword takes two
+export const handsFor = (item: Item, wielderSize?: number): number => {
   if (item.slot !== 'held') return 0;
+  if (wielderSize !== undefined && item.sizedFor && isWeaponItem(item)) {
+    const effort = effortFor(item, wielderSize);
+    if (effort) return effort === 'two-handed' ? 2 : 1;
+  }
   const hands = Number((item as any).hands);
   if ((item as any).hands !== undefined && (item as any).hands !== null && (item as any).hands !== ''
     && Number.isFinite(hands)) return Math.max(0, hands);

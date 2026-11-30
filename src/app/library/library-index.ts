@@ -51,6 +51,14 @@ export interface LibraryExample {
   // a race's alternate favored class bonus picked on this many levels of its class (the option whose text starts
   // with option, or the class's only one)
   favored?: {class: string; option?: string; picks: number; choices?: {[choice: string]: string}};
+  // an item's: what is taken (its material, enhancement, special abilities, grade, size, library-items.ts ItemOrder;
+  // the base an entry that is a part of another item goes on), the wielder's size if not Medium, and what it comes to:
+  // its name, its price in gp and its weight in lbs.
+  item?: {[field: string]: unknown};
+  wielder?: string;
+  name?: string;
+  price?: number;
+  weight?: number;
   expect: {[path: string]: unknown};
 }
 

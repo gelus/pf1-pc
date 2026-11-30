@@ -12,6 +12,9 @@ export const withChoices = <T>(data: T, picks: {[choice: string]: string} = {}):
   const fill = (text: string, lower: boolean): string => text.replace(/\{choice:([^}]+)\}/g, (whole, id) =>
     picks[id] === undefined ? whole : lower ? inPath(String(picks[id])) : String(picks[id]).trim());
   const copy = (value: unknown, path = false): unknown => {
+    // a value that is a pick alone, picked as a number, is that number (a cloak of resistance's grade: +2 on saves)
+    const alone = typeof value === 'string' ? /^\{choice:([^}]+)\}$/.exec(value) : null;
+    if (alone && picks[alone[1]] !== undefined && /^[+-]?\d+(\.\d+)?$/.test(String(picks[alone[1]]).trim())) return Number(String(picks[alone[1]]).trim());
     if (typeof value === 'string') return fill(value, path);
     // a list's item named by a choice alone ({"name": "{choice:cantrips}", "uses": ...}) is one item for each of the
     // choice's picks, comma separated: the spell-like abilities of spells picked (Fey Magic's three 0-level spells)

@@ -5,10 +5,29 @@ import {Item} from '../utils/item.class';
 import {evaluateVal, isCalculatedString} from '../utils/object.util';
 import {clampSize} from '../utils/size.util';
 
+// melee.@this.<field> (or ranged.@this) on an item's feature is a field of the item's own attacks, melee and ranged
+// both (a flaming dagger thrown is flaming): a weapon's special ability, a bane's bonus. written so on the applied
+// copy for the item's id (melee.@#<id>, attackMatches). a feature on no item has no attacks of its own: @this there
+// matches nothing
+export const ownAttacks = (item: Item): void => {
+  for (const feature of item.features || []) {
+    const adjustments = feature?.adjustments as {[path: string]: unknown} | undefined;
+    if (!adjustments) continue;
+    for (const path of Object.keys(adjustments)) {
+      const match = /^(melee|ranged)\.@this\.(.+)$/.exec(path);
+      if (!match) continue;
+      const value = adjustments[path];
+      delete adjustments[path];
+      for (const list of ['melee', 'ranged']) adjustments[`${list}.@#${item.id}.${match[2]}`] = value;
+    }
+  }
+};
+
 // the attacks the features of an item give (its melee and ranged adjustments) are marked with the item's id, so the
 // rules know the weapon behind an attack (its proficiency, ...). works on the applied character's copy of the item
 // only, an attack that already names its item keeps it. gives back the item's features
 export const tagItemAttacks = (item: Item): Item['features'] => {
+  ownAttacks(item);
   for (const feature of item.features || []) {
     for (const [key, value] of Object.entries(feature?.adjustments || {})) {
       if (!/^(melee|ranged)$/.test(key.replace(/\[[^\]]*\]$/, ''))) continue;
@@ -93,4 +112,18 @@ export const damageExpression = (dice: string, bonus: number): string => {
 export const criticalText = (crit: number, multiplier: number): string => {
   const threat = Number(crit) || 20;
   return `${threat < 20 ? `${threat}-20` : '20'}/x${Number(multiplier) || 2}`;
+};
+
+// the damage reduction an attack overcomes (Core Rulebook, damage reduction): its own (a material's), and by its
+// enhancement bonus magic at +1, cold iron and silver at +3, adamantine at +4 and an alignment's at +5
+export const bypassesOf = (attack: Pick<Attack, 'bypasses' | 'enhancement'>): string[] => {
+  const enhancement = Number(attack.enhancement) || 0;
+  const given = ([] as string[]).concat(attack.bypasses || []).map(b => String(b).trim().toLowerCase()).filter(Boolean);
+  return [...new Set([
+    ...given,
+    ...(enhancement >= 1 ? ['magic'] : []),
+    ...(enhancement >= 3 ? ['cold iron', 'silver'] : []),
+    ...(enhancement >= 4 ? ['adamantine'] : []),
+    ...(enhancement >= 5 ? ['chaotic', 'evil', 'good', 'lawful'] : []),
+  ])];
 };

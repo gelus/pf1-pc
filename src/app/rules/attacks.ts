@@ -6,8 +6,9 @@ import {handsFor, HANDS} from '../utils/equipment.util';
 import {clampSize, scaleDamageDice} from '../utils/size.util';
 import {evaluateVal, levelReference} from '../utils/object.util';
 import {RuleContext, RuleModule} from './rule-module';
+import {effortFor, itemSizeOf, sizeStepsOf} from './item-size';
 import {
-  baseSizeOf, criticalText, damageExpression, iterativeAttackCount, multipliedModifier, partsOf, powerAttackSteps,
+  baseSizeOf, bypassesOf, criticalText, damageExpression, iterativeAttackCount, multipliedModifier, partsOf, powerAttackSteps,
   proficiencyKey, totalOf,
 } from './attacks.util';
 
@@ -47,12 +48,12 @@ const countOf = (attack: Attack): number => Math.max(1, Math.floor(Number(attack
 // the hands held while the character attacks: every equipped held item (handsFor: a two-handed weapon takes both,
 // a shield or torch one, a buckler none), and a manufactured melee weapon given by no item (2 two-handed, else 1).
 // an unarmed strike holds nothing
-const handsHeld = (melee: Attack[], raw: Character): {hands: number, by: string[]} => {
+const handsHeld = (melee: Attack[], raw: Character, baseSize: number): {hands: number, by: string[]} => {
   let hands = 0;
   const by: string[] = [];
   for (const item of raw.inventory || []) {
     if (!item?.equipped) continue;
-    const held = handsFor(item);
+    const held = handsFor(item, baseSize);
     if (!held) continue;
     hands += held;
     by.push(item.name || 'an item');
@@ -206,9 +207,29 @@ const extraDiceOf = (attack: Attack, list: AttackList, index: number, s: AttackS
   return [...summed.values()].map(d => ({dice: `${d.count}d${d.die}${d.kind ? ` ${d.kind}` : ''}`, origin: d.origin}));
 };
 
+// a weapon made for a creature of another size (rules/item-size.ts): -2 for each size category between it and its
+// wielder, held as the effort it takes the wielder (a Medium longsword in a halfling's two hands, 1 1/2 Strength),
+// told when it can't be wielded at all. the attack (a copy) is changed in place
+const fitToWielder = (attack: Attack, s: AttackSituation, notes: string[]): {itemSize?: number, penalty: number} => {
+  const item = attack.itemId ? (s.raw.inventory || []).find(i => i?.id === attack.itemId) : undefined;
+  const itemSize = itemSizeOf(item);
+  if (!item || itemSize === undefined) return {penalty: 0};
+  const steps = sizeStepsOf(item, s.baseSize);
+  if (!steps) return {itemSize, penalty: 0};
+  const effort = effortFor(item, s.baseSize);
+  if (!effort) notes.push(`made for a ${sizes[itemSize]} creature, too ${steps > 0 ? 'large' : 'small'} for a ${sizes[s.baseSize]} one to wield`);
+  else {
+    attack.light = effort === 'light';
+    if (effort === 'two-handed') attack.hand = 'two-handed';
+    notes.push(`made for a ${sizes[itemSize]} creature: a ${effort} weapon for a ${sizes[s.baseSize]} one`);
+  }
+  return {itemSize, penalty: -2 * Math.abs(steps)};
+};
+
 const workOutAttack = (attack: Attack, list: AttackList, index: number, s: AttackSituation): AttackResult => {
   const {applied, context} = s;
   const notes: string[] = [];
+  const sized = fitToWielder(attack, s, notes);
   const bab = Number(applied.bab) || 0;
   const natural = isNatural(attack);
   const hpDamage = Boolean((attack.damage || '').trim()) && !attack.touch;
@@ -237,6 +258,7 @@ const workOutAttack = (attack: Attack, list: AttackList, index: number, s: Attac
     toHit.push({value: -5, origin: attack.secondary ? 'secondary natural attack' : 'secondary natural attack (with manufactured weapons)'});
   }
   if (!isProficient(attack, s)) toHit.push({value: -4, origin: 'nonproficient'});
+  if (sized.penalty) toHit.push({value: sized.penalty, origin: `made for a ${sizes[sized.itemSize!]} creature`});
   if (attack.bow === 'composite' && list === 'ranged' && abilityModifier(applied, 'str') < (Number(attack.compositeRating) || 0)) {
     toHit.push({value: -2, origin: `str below the composite rating (+${attack.compositeRating})`});
   }
@@ -253,10 +275,13 @@ const workOutAttack = (attack: Attack, list: AttackList, index: number, s: Attac
   const baseDice = diceAtLevel(attack, applied) || attack.damage || '';
   const size = clampSize(applied.size);
   // the dice are for the race's size, or the size the attack says (a form's bite as the creature's stat block has it)
+  // a weapon made for another size has the dice of its size, grown or shrunk with its wielder (enlarge person)
   const named = sizes.findIndex(name => name.toLowerCase() === String(attack.sizedFor || '').trim().toLowerCase());
-  const sizedFor = named >= 0 ? named : s.baseSize;
-  const dice = sizedFor === size ? baseDice : scaleDamageDice(baseDice, sizedFor, size);
-  if (dice !== baseDice) notes.push(`${baseDice} at ${sizes[sizedFor]}, ${dice} at ${sizes[size]}`);
+  const madeFor = sized.itemSize ?? s.baseSize;
+  const sizedFor = named >= 0 ? named : madeFor;
+  const target = clampSize(madeFor + size - s.baseSize);
+  const dice = sizedFor === target ? baseDice : scaleDamageDice(baseDice, sizedFor, target);
+  if (dice !== baseDice) notes.push(`${baseDice} at ${sizes[sizedFor]}, ${dice} at ${sizes[target]}`);
   const damage: AttackPart[] = [];
   for (const ability of damageAbilities(attack, list)) {
     damage.push(ability === 'str' ? strengthDamage(attack, list, s) : {value: abilityModifier(applied, ability), origin: ability});
@@ -320,6 +345,12 @@ const workOutAttack = (attack: Attack, list: AttackList, index: number, s: Attac
     notes.push(`-2 per range increment beyond the first, ${maxIncrements} increments at most (${increment * maxIncrements} ft.)`);
   }
 
+  const bypasses = bypassesOf(attack);
+  if (bypasses.length) {
+    result.bypasses = bypasses;
+    notes.push(`overcomes DR/${bypasses.join(', DR/')}`);
+  }
+
   if (attack.ammunitionId) {
     const item = (s.raw.inventory || []).find(i => i.id === attack.ammunitionId);
     if (!item) notes.push('its ammunition is not in the inventory');
@@ -354,7 +385,8 @@ export const attacksRule: RuleModule = {
     const offHand = all.filter(a => !isNatural(a) && a.hand === 'off');
     // anyone can fight with two weapons, with an off-hand weapon the option shows (core rulebook, combat)
     if (offHand.length) applied.availableCombatOptions = {...applied.availableCombatOptions, twoWeaponFighting: true};
-    const held = handsHeld(melee, raw);
+    const baseSize = baseSizeOf(raw, applied, context.adjustmentsMap['size']);
+    const held = handsHeld(melee, raw, baseSize);
     // the copies carry the results, the rolls are worked out on them so they can be looked up by attack
     const copies = {
       melee: melee.map(a => a && typeof a === 'object' ? {...new Attack(), ...a} : a),
@@ -365,7 +397,7 @@ export const attacksRule: RuleModule = {
     const manufactured = melee.some(a => !isNatural(a));
     const situation: AttackSituation = {
       raw, applied, context,
-      baseSize: baseSizeOf(raw, applied, context.adjustmentsMap['size']),
+      baseSize,
       manufactured,
       singleNatural: naturalRolls === 1 && !manufactured,
       twoWeaponFighting: offHand.length > 0 && inEffect(applied, 'twoWeaponFighting'),
@@ -378,7 +410,9 @@ export const attacksRule: RuleModule = {
       attacks.forEach((attack, index) => {
         if (!attack || typeof attack !== 'object') return;
         const copy = copies[list][index];
-        attacks[index] = {...copy, result: workOutAttack(copy, list, index, situation)};
+        // worked out first: it may change the copy (a weapon made for another size is held in two hands)
+        const result = workOutAttack(copy, list, index, situation);
+        attacks[index] = {...copy, result};
       });
     }
   },

@@ -45,6 +45,8 @@ export interface AttackResult {
   critical: string;
   range?: {increment: number, maxIncrements: number, maxRange: number, kind: 'thrown' | 'projectile'};
   ammunition?: {itemId: string, name: string, quantity: number};
+  // the damage reduction it overcomes: its own (a material's) and its enhancement's (bypassesOf)
+  bypasses?: string[];
   notes: string[];
 }
 
@@ -100,6 +102,9 @@ export class Attack {
   // {"1": "1d6", "4": "1d8", ..., "20": "2d10"}), in place of damage once the character has the level. damageLevel
   // names the class whose levels count ("monk"), the character level when left out. the size chart scales them after
   damageByLevel: {[level: string]: string} = {};
+  // the damage reduction it overcomes besides what its enhancement does: a material's (silver, cold iron, adamantine),
+  // an alignment's ("good"), magic. a material writes it on its weapon's attacks ("melee.@this.bypasses": ["silver"])
+  bypasses: string[] = [];
   damageLevel: string = '';
   // the inventory item giving the attack, filled in by the engine for the attacks of equipped items
   itemId?: string;
@@ -114,7 +119,9 @@ export class Attack {
 export const ATTACK_SELECTOR = /^(melee|ranged)\.@([^.]+)\.(.+)$/;
 const words = (value: string): string => value.toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim()
   .split(' ').map(word => word.length > 3 ? word.replace(/(?<!s)s$/, '') : word).join(' ');
+// @#<item id> is the attacks of one item: what @this on an item's feature becomes (rules/attacks.util.ts, ownAttacks)
 export const attackMatches = (attack: Partial<Attack>, selector: string): boolean => {
+  if (selector.startsWith('#')) return !!attack.itemId && attack.itemId === selector.slice(1);
   const wanted = words(selector);
   if (!wanted) return false;
   const joined = wanted.replace(/ /g, '');

@@ -34,11 +34,37 @@ export class Item {
   hands?: number;
   // the spells it casts: a wand, scroll, staff or potion (rules/spell-items.ts)
   casts?: SpellItem;
+  // the size of creature it is made for, left out for its wielder's own size. a halfling with a Medium longsword
+  // wields it as a two-handed weapon at -2, with a Medium longsword's dice (rules/item-size.ts)
+  sizedFor?: Size;
+  // the library entry it was taken from (item/weapon/longsword), and what it was put together from: the material,
+  // enhancement and special abilities of a magic weapon or armor, the grade of a graded wondrous item, the spell of a
+  // potion, scroll or wand (library/library-items.ts)
+  libraryId?: string;
+  parts?: ItemParts;
+}
+
+// what an item from the library was put together from, each part the id of its entry
+export interface ItemParts {
+  base?: string;
+  material?: string;
+  masterwork?: boolean;
+  enhancement?: number;
+  abilities?: string[];
+  grade?: string;
+  // a potion, scroll or wand: the spell's entry and the caster level it is made at
+  spell?: string;
+  casterLevel?: number;
+  // a double weapon's second end, its own enhancement and abilities
+  second?: {enhancement?: number; abilities?: string[]};
+  // a composite bow's strength rating
+  rating?: number;
+  // the picks of its parts' choices (a bane's creature type)
+  picks?: {[choice: string]: string};
 }
 
 export class Gear extends Item {
   proficiency: string = '';
-  size: Size = 'Medium';
 }
 
 export class Weapon extends Gear {

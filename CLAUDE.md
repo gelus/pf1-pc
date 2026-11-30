@@ -135,6 +135,15 @@ is written by someone other than the code.
   takes "climb" as the skill and "climb speed" as the speed.
 - **Defenses that don't stack** (`rules/defenses.ts`): energy resistance, DR, SR, concealment, `fastHealing` and
   `regeneration` keep the best source, the others crossed out.
+- **An item's own attacks**: `melee.@this.<field>` on an item's feature is that item's attacks, melee and ranged both
+  (a flaming weapon's `"melee.@this.damageDice": "1d6 fire"`, a material's `bypasses`). The engine writes it for the
+  item's id (`ownAttacks`). An attack's `bypasses` and its enhancement give the DR it overcomes (`bypassesOf`).
+- **Armor's enhancement** is `armorEnhancement` (`shieldEnhancement`), typed enhancement: the worn armor's own armor bonus
+  reads it (`rules/item-enhancement.ts`), so a +1 chain shirt is one armor bonus of 5 that bracers beat or not whole, and
+  magic vestment's enhancement takes the place of the armor's own.
+- **The size an item is made for** is `Item.sizedFor`, left out for its wielder's own (`rules/item-size.ts`). A weapon
+  made for another size is wielded at -2 a size category, a step harder (light, one-handed, two-handed, or not at all),
+  with its own size's dice. An attack's page dice are a Medium weapon's (`sizedFor: 'Medium'` on the attack).
 - **A doubled threat range** is a flag on an attack, `threatRangeDoubled` (Improved Critical, keen edge: 19–20 becomes
   17–20), set by a selector. Two sources don't stack, so it is a flag, not a number.
 - **A feature's amount** (`amounts.<feature>`): its number that is no bonus of its own, sneak attack's dice, channel
@@ -518,6 +527,17 @@ the general path as before, which keeps being improved: an entry never stands in
   Giant while raging). The checks build it on its class at every level, hold it to the rules of archetypes, and hold
   what it trades to what its page says (`facts`). A feature that gives more at later levels than a number grows by
   (a sense at 10th, another at 13th) is gained again at each (`stages` in the authoring).
+- **Items** (`ItemData`, `library/library-items.ts`) are put together from their parts, never listed whole: a weapon,
+  armor or shield is its table row (`item/weapon/longsword`), and a material (`item/material/mithral`), special
+  abilities (`item/weapon-ability/flaming`) and an enhancement are parts of it, as archetypes are of a class.
+  `composeItem` builds the `Item` with its features and prices it by the rules of magic items (masterwork, the square of
+  the total bonus, a material's price rule, size), every problem at once. What is one thing on its page is one entry: gear
+  (variants as `grades`), wondrous items, rings, rods, staves, specific weapons and armor (`base` plus their own parts and
+  price). A graded item (a cloak of resistance +1 to +5) names `{choice:grade}`. Potions, scrolls and wands have no
+  entries: `spellItem` makes them from a spell's entry at the level and caster level the Core Rulebook's tables price.
+  A taken item keeps `libraryId` and its `parts`. The player and the AI take them by `takeItem` / `takeSpellItem`.
+  Artifacts and cursed items are left out for now. An item's checks hold its stats to its page's facts and its examples'
+  name, price, weight and engine results (equipped on a blank character with a 30 ft. speed).
 - **Writing an archetype** (`gen_archetype.py`'s authoring): a feature that "functions as the class ability, but..." takes
   `likeClass` (the class feature's adjustments, under its changes); `stages` (a feature gained again later) may grant
   feats and grow; `tradesAt` on a feature names steps the page trades without saying "replaces" ("doesn't gain additional

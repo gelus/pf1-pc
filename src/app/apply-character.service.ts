@@ -49,6 +49,7 @@ import {
 } from './rules/spell-sources';
 import {RestOptions, RestSummary, restChange} from './rules/rest';
 import {tagItemAttacks} from './rules/attacks.util';
+import {withEnhancement} from './rules/item-enhancement';
 import {ATTACK_SELECTOR, Attack, attackMatches, defaultTwoWeaponFighting} from './utils/attack.class';
 import {CharacterHistory, HistoryState} from './utils/character-history';
 import {withChoice} from './rules/feature-choices';
@@ -488,7 +489,8 @@ export class ApplyCharacterService {
     this.applyFeatureList(appliedChar, (appliedChar.inventory || []).reduce((cur, item): Feature[] => {
       // the attacks an item gives know the item, for its proficiency, ammunition, ... (see rules/attacks.ts)
       if (!item.equipped) return cur;
-      const features = namedAfterItem(item, tagItemAttacks(item));
+      tagItemAttacks(item);
+      const features = namedAfterItem(item, withEnhancement(item));
       // gear melded into a form: its armor, shield and attacks set aside, what else it gives goes on
       if (form?.form?.meldsGear || (form?.form?.meldsArmor && isArmor(item))) {
         const melded = meldedFeatures(features);
@@ -634,6 +636,9 @@ export class ApplyCharacterService {
     appliedChar.skillCheckBonus ??= 0;
     appliedChar.abilityCheckBonus ??= 0;
     appliedChar.armorCheckPenalty ??= 0;
+    // (read by the worn armor's own bonus, rules/item-enhancement.ts: a save made before it had none)
+    appliedChar.armorEnhancement ??= 0;
+    appliedChar.shieldEnhancement ??= 0;
     appliedChar.arcaneSpellFailureChance ??= 0;
     appliedChar.spellFailureChance ??= 0;
     appliedChar.spellSchoolDcBonus = {...(appliedChar.spellSchoolDcBonus || {})};
@@ -991,6 +996,10 @@ export class ApplyCharacterService {
     if (typeof character.senses === 'string' || !character.senses) character.senses = sensesOf(character.senses);
     // and damage reduction as a list of {value, bypass}, it is now keyed by bypass, see rules/defenses.ts
     migrateDamageReduction(character);
+    // and weapons and armor with a size every one was made with (Medium, which the sheet never read): the size an item
+    // is made for is sizedFor now, left out for its wielder's own (rules/item-size.ts), so a halfling's old longsword
+    // is not taken for a Medium one
+    for (const item of character.inventory || []) if (item && 'size' in item) delete (item as {size?: unknown}).size;
     this.saveOnUpdate = saveOnUpdate;
     this.lastRest.set(undefined);
     this.raw.set(character);
@@ -1075,7 +1084,9 @@ export class ApplyCharacterService {
       if (!attackMatches(attack, selector)) return;
       const one: AdjustmentMapEntry = {...entry, adjusting: `${list}.${index}.${field}`};
       this.recordEntry(one);
-      if (one.variant === undefined) this.assignToChar(char, one);
+      // (extra dice are read off the entries by the attacks rule, as trackAdjustment leaves them: written on the
+      // attack too, a flaming longsword's 1d6 fire was rolled twice)
+      if (one.variant === undefined && field !== 'damageDice') this.assignToChar(char, one);
     });
     return true;
   }

@@ -94,15 +94,17 @@
       </label>
 
       <label class="inline-field">
-        <b>Size</b>
+        <b>Made for</b>
         <select
           name="itemSize"
           class="item-size-select"
-          [(ngModel)]="item.size"
+          [(ngModel)]="item.sizedFor"
           (ngModelChange)="emitChange()"
+          title="the size of creature it is made for: a weapon made for another size than its wielder's is wielded at a penalty"
         >
+          <option [ngValue]="undefined">its wielder's size</option>
           @for (sz of sizes; track sz) {
-            <option [value]="sz">{{sz}}</option>
+            <option [ngValue]="sz">{{sz}}</option>
           }
         </select>
       </label>

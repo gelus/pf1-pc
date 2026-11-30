@@ -113,6 +113,11 @@ export class Character {
   // the highest dex bonus to ac the character can have, undefined when nothing caps it
   maxDexBonus?: number = undefined;
   armorCheckPenalty: number = 0;
+  // the enhancement bonus of the armor worn and of the shield held: the armor's own (a +1 chain shirt) or a spell's
+  // (magic vestment), the best counting. it adds to the armor's (or shield's) own bonus to ac, so the two are one
+  // armor bonus, which bracers of armor's beat or not as a whole (rules/item-enhancement.ts)
+  armorEnhancement: number = 0;
+  shieldEnhancement: number = 0;
   arcaneSpellFailureChance: number = 0;
   spellFailureChance: number = 0;
   // added to the save DC of the spells of a school (lower case), Spell Focus gives spellSchoolDcBonus.evocation: 1

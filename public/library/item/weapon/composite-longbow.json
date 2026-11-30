@@ -1,0 +1,52 @@
+{
+  "id": "item/weapon/composite-longbow",
+  "kind": "item",
+  "name": "Composite Longbow",
+  "source": {
+    "book": "core-rulebook",
+    "page": "143",
+    "url": "https://aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Composite%20longbow"
+  },
+  "schemaVersion": 1,
+  "text": "**Composite longbow**\n\n**Source** Ranged Tactics Toolbox pg. 0, PRPG Core Rulebook pg. 143, Ultimate Equipment pg. 19\n**Statistics**\n**Cost** 100 gp **Weight** 3 lbs.\n**Damage** 1d6 (small), 1d8 (medium); **Critical** x3; **Range** 110 ft.; **Type** P; **Special** —\n**Category** Ranged; **Proficiency** Martial\n**Weapon Groups** Bows\n**Description**\nYou need at least two hands to use a bow, regardless of its size. You can use a composite longbow while mounted. All composite bows are made with a particular strength rating (that is, each requires a minimum Strength modifier to use it with proficiency). If your Strength modifier is less than the strength rating of the composite bow, you can’t effectively use it, so you take a –2 penalty on attacks with it. The default composite longbow requires a Strength modifier of +0 or higher to use with proficiency. A composite longbow can be made with a high strength rating to take advantage of an aboveaverage Strength score; this feature allows you to add your Strength modifier on damage rolls, up to the maximum bonus indicated for the bow. Each point of Strength bonus granted by the bow adds 100 gp to its cost. If you have a negative modifier due to low Strength, apply it to damage rolls when you use a composite longbow. A composite longbow fires arrows.\n\nFor the purposes of Weapon Proficiency and similar feats, a composite longbow is treated as if it were a longbow.\n",
+  "facts": {
+    "price": "100 gp",
+    "weight": "3 lbs.",
+    "damage": "1d8",
+    "critical": "x3",
+    "range": "110 ft."
+  },
+  "data": {
+    "category": "weapon",
+    "price": 100,
+    "weight": 3,
+    "weapon": {
+      "groups": [
+        "bows"
+      ],
+      "special": [],
+      "proficiency": "martial",
+      "use": "ranged",
+      "damage": "1d8",
+      "critical": "x3",
+      "damageType": "P",
+      "range": 110,
+      "bow": "composite",
+      "compositePrice": 100
+    }
+  },
+  "examples": [
+    {
+      "item": {
+        "rating": 2
+      },
+      "name": "Composite longbow",
+      "price": 300,
+      "expect": {
+        "ranged.0.result.damage.dice": "1d8",
+        "ranged.0.compositeRating": 2,
+        "ranged.0.result.critical": "20/x3"
+      }
+    }
+  ]
+}

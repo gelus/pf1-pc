@@ -150,7 +150,7 @@ export class ItemFormComponent implements OnInit, OnChanges {
 
   get isGear(): boolean {
     return this.itemKind === 'Weapon' || this.itemKind === 'Armor' || this.itemKind === 'Shield'
-      || 'proficiency' in this.item || 'size' in this.item;
+      || 'proficiency' in this.item;
   }
 
   get isWeapon(): boolean {

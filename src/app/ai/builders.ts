@@ -253,6 +253,8 @@ export const weaponAttack = (
   const ranged = kind === 'ranged' || kind === 'thrown';
   const attack = Object.assign(ranged ? new RangeAttack() : new MeleeAttack(), {
     name, damage: damage.toLowerCase(), toHitAbility: ranged ? 'dex' : 'str', damageAbility: ranged ? '' : 'str',
+    // the page's dice are a Medium weapon's: a halfling's longsword (made for its wielder) does 1d6, not 1d8
+    sizedFor: 'Medium',
     ...weaponKind(args),
   });
   const critical = text(args['critical']).toLowerCase();

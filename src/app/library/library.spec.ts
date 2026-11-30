@@ -133,7 +133,8 @@ describe('library entries', () => {
       .toContain('a variant is the situation alone');
     expect(entryProblems(changed(e => { e.data.features[2].adjustments = {'savingThrowBonus[fear, despair]': 2}; }), service).join(' '))
       .toContain('one variant for each situation');
-    expect(entryProblems(changed(e => { e.kind = 'item'; e.id = 'item/half-orc'; }), service).join(' ')).toContain('not written yet');
+    // an item is held to the shape of its category (library-items.ts)
+    expect(entryProblems(changed(e => { e.kind = 'item'; e.id = 'item/half-orc'; }), service).join(' ')).toContain('data.category is one of');
   });
 
   it('holds an archetype to its class: what it trades is a class feature, and none it replaces is left', async () => {

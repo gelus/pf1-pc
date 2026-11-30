@@ -16,6 +16,10 @@ import {choiceShapeProblems, optionNamed} from '../rules/feature-choices';
 import {ArchetypeData, ClassData, LibraryEntry, LibraryFavoredOption, RaceData, SpellData, choiceProblems, classLevelsOf, entryFeatures, raceFeaturesWith} from './library-entry';
 import {LibraryExample, adjustedPaths, entryShapeProblems} from './library-index';
 import {nameKey} from './library.service';
+import {ITEM_CATEGORIES, ItemEntry, ItemOrder, TAKEN_WHOLE, composeItem} from './library-items';
+import {sizes} from '../interfaces/character.interface';
+import {ARMOR_CATEGORIES, SHIELD_CATEGORIES} from '../utils/item.class';
+import {priceInGp} from '../utils/wealth.util';
 
 // what is wrong with an entry of the library, all at once. an entry is the authority where it exists, so it is held
 // to everything the AI's own writing is held to and more:
@@ -353,6 +357,7 @@ export const entryProblems = (entry: LibraryEntry, service: ApplyCharacterServic
   const problems = entryShapeProblems(entry);
   if (problems.length) return problems;
   problems.push(...variantProblems(entry), ...pickProblems(entry), ...notedPickProblems(entry));
+  if (entry.kind === 'item') return [...problems, ...itemProblems(entry as ItemEntry, service, library)];
   if (entry.kind === 'class') return [...problems, ...classProblems(entry, service)];
   if (entry.kind === 'archetype') {
     const data = entry.data as ArchetypeData;
@@ -420,6 +425,134 @@ export const entryProblems = (entry: LibraryEntry, service: ApplyCharacterServic
         problems.push(...racialTraitProblems(facts(race), features).map(p => `${entry.id}: ${p}`));
       }
       problems.push(...textProblems(entry.text, own, entry.kind === 'race' ? racialStatsIndex(own) : -1).map(p => `${entry.id}: ${p}`));
+    }
+    problems.push(...expectProblems(service.applied(), example, where));
+  });
+  return problems;
+};
+
+// an item (library-items.ts): its data in the shape of its category, its stats against its page's (its facts), what it
+// gives as any feature is held (the validator, its text, the builders' reading), and every example taken onto a blank
+// character, equipped: the name, price and weight it comes to and what the engine gives
+const DICE = /^(\d+d\d+|\d+)?$/;
+const CRITICAL = /^((1[5-9])-20\/)?x[2-6]$|^(1[5-9])-20$|^x[2-6]$/i;
+const USES = ['unarmed', 'light', 'one-handed', 'two-handed', 'ranged', 'ammunition'];
+const APPLIES = {material: ['weapon', 'ammunition', 'armor', 'shield'], ability: ['melee', 'ranged', 'ammunition', 'armor', 'shield']};
+const itemShapeProblems = (entry: ItemEntry, library: LibraryEntry[]): string[] => {
+  const data = entry.data;
+  const where = entry.id;
+  if (!data || !ITEM_CATEGORIES.includes(data.category)) return [`${where}: its data.category is one of ${ITEM_CATEGORIES.join(', ')}`];
+  const problems: string[] = [];
+  if (!entry.id.startsWith(`item/${data.category}/`)) problems.push(`${where}: an item's id is item/<its category>/<its name> (item/${data.category}/...)`);
+  const whole = TAKEN_WHOLE.includes(data.category);
+  if (whole && !(data.price !== undefined && data.price >= 0) && !data.grades) problems.push(`${where}: its price in gp (data.price), 0 for one with none`);
+  if (whole && data.category !== 'specific-weapon' && data.category !== 'specific-armor' && !(data.weight !== undefined && data.weight >= 0)
+    && !Object.values(data.grades || {}).every(grade => grade.weight !== undefined && grade.weight >= 0)) problems.push(`${where}: its weight in lbs. (data.weight), 0 for one with none`);
+  const needs = {weapon: 'weapon', armor: 'armor', shield: 'shield', material: 'material', 'weapon-ability': 'ability', 'armor-ability': 'ability'} as {[c: string]: keyof typeof data};
+  if (needs[data.category] && !data[needs[data.category]]) problems.push(`${where}: a ${data.category} has its data.${String(needs[data.category])}`);
+  const w = data.weapon;
+  if (w) {
+    if (!['simple', 'martial', 'exotic'].includes(w.proficiency)) problems.push(`${where}: weapon.proficiency is simple, martial or exotic`);
+    if (!USES.includes(w.use)) problems.push(`${where}: weapon.use is one of ${USES.join(', ')}`);
+    if (!DICE.test(w.damage ?? '')) problems.push(`${where}: weapon.damage is a Medium weapon's dice ("1d8"), "" for none`);
+    if (w.damage && !CRITICAL.test((w.critical ?? '').replace(/[×–]/g, m => m === '×' ? 'x' : '-'))) problems.push(`${where}: weapon.critical as its table gives it ("19-20/x2", "x3")`);
+    if (!Array.isArray(w.groups) || !Array.isArray(w.special)) problems.push(`${where}: weapon.groups and weapon.special are lists`);
+    if ((w.use === 'ranged' || w.thrown) && !(Number(w.range) > 0)) problems.push(`${where}: a ranged or thrown weapon has its range increment (weapon.range)`);
+    if (w.double && !DICE.test(w.double.damage)) problems.push(`${where}: weapon.double.damage is its other end's dice`);
+  }
+  for (const [stats, categories] of [[data.armor, ARMOR_CATEGORIES], [data.shield, SHIELD_CATEGORIES]] as const) {
+    if (!stats) continue;
+    if (!(categories as readonly string[]).includes(stats.category)) problems.push(`${where}: its category is one of ${categories.join(', ')}`);
+    if (!(stats.bonus >= 0) || !(stats.acp <= 0) || !(stats.asf >= 0)) problems.push(`${where}: its bonus (0 or more), acp (0 or less) and asf (percent)`);
+  }
+  for (const [part, applies] of [[data.material, APPLIES.material], [data.ability, APPLIES.ability]] as const) {
+    if (!part) continue;
+    if (!Array.isArray(part.appliesTo) || !part.appliesTo.length || part.appliesTo.some(a => !(applies as string[]).includes(a))) problems.push(`${where}: appliesTo lists what it goes on, of ${applies.join(', ')}`);
+  }
+  if (data.ability && data.ability.bonus === undefined && data.ability.price === undefined) problems.push(`${where}: a special ability's price, as a bonus equivalent (ability.bonus) or in gp (ability.price)`);
+  if (data.base && !library.some(e => e.id === data.base)) problems.push(`${where}: its base ${data.base} is no entry of the library`);
+  for (const id of [data.madeOf, ...(data.abilities || []), ...(data.contents || []).map(c => c.id)].filter((id): id is string => !!id)) {
+    if (!library.some(e => e.id === id)) problems.push(`${where}: ${id} is no entry of the library`);
+  }
+  for (const spell of data.casts?.spells || []) if (!library.some(e => e.id === spell.spell)) problems.push(`${where}: its spell ${spell.spell} is no entry of the library`);
+  return problems;
+};
+
+// the page's own numbers (its facts, read from the page) against the data: its price and weight, a weapon's damage,
+// critical and range, armor's bonus, max Dex, check penalty and spell failure
+const factNumber = (text: string | undefined): number | undefined => {
+  if (text === undefined) return undefined;
+  const t = text.trim();
+  if (!t || /^[—–-]+$/.test(t)) return 0;
+  const fraction = /^(\d+)\s*\/\s*(\d+)/.exec(t);
+  if (fraction) return Number(fraction[1]) / Number(fraction[2]);
+  const n = /[+-]?\d[\d,]*(\.\d+)?/.exec(t.replace(/–/g, '-'));
+  return n ? Number(n[0].replace(/,/g, '')) : undefined;
+};
+const itemFactProblems = (entry: ItemEntry): string[] => {
+  const f = facts(entry);
+  const d = entry.data;
+  const problems: string[] = [];
+  const same = (fact: string, wanted: number | undefined, given: number | undefined) => {
+    if (wanted === undefined || given === undefined) return;
+    if (Math.abs(wanted - given) > 1e-6) problems.push(`${entry.id}: its page's ${fact} is ${f[fact]}, its data ${given}`);
+  };
+  if (f['price'] !== undefined && !d.grades) same('price', /[a-z]/i.test(f['price']) && !/gp|sp|cp|pp/i.test(f['price']) ? undefined : (/^[—–-]+$/.test(f['price'].trim()) ? 0 : priceInGp(f['price'])), d.price);
+  same('weight', factNumber(f['weight']), d.weight);
+  if (d.weapon) {
+    if (f['damage'] !== undefined && f['damage'].trim().replace(/^[—–-]$/, '') !== (d.weapon.damage ?? '')) problems.push(`${entry.id}: its page's damage is ${f['damage']}, its data ${d.weapon.damage}`);
+    same('range', factNumber(f['range']), d.weapon.range ?? 0);
+  }
+  const armor = d.armor ?? d.shield;
+  if (armor) {
+    same('armor bonus', factNumber(f['armor bonus'] ?? f['shield bonus']), armor.bonus);
+    if (f['max dex bonus'] !== undefined && !/^[—–-]+$/.test(f['max dex bonus'].trim())) same('max dex bonus', factNumber(f['max dex bonus']), armor.maxDex);
+    same('armor check penalty', factNumber(f['armor check penalty']), armor.acp);
+    same('arcane spell failure chance', factNumber(f['arcane spell failure chance']), armor.asf);
+  }
+  return problems;
+};
+
+const itemProblems = (entry: ItemEntry, service: ApplyCharacterService, library: LibraryEntry[]): string[] => {
+  const problems = itemShapeProblems(entry, library);
+  if (problems.length) return problems;
+  problems.push(...itemFactProblems(entry));
+  const items = library.filter((e): e is ItemEntry => e.kind === 'item') as ItemEntry[];
+  const lookup = (id: string) => (id === entry.id ? entry : items.find(e => e.id === id));
+  // what it gives as a feature does: a magic item's, a special ability's, a material's
+  const data = entry.data;
+  const own = [...(data.features || []), ...(data.ability?.features || []), ...(data.material?.features || [])];
+  if (!entry.examples?.length) problems.push(`${entry.id}: an example, what it comes to once taken`);
+  (entry.examples || []).forEach((example, n) => {
+    const where = `${entry.id} example ${n + 1}`;
+    const order = {...(example.item || {})} as unknown as ItemOrder;
+    if (!TAKEN_WHOLE.includes(data.category)) {
+      if (!order.base) { problems.push(`${where}: a ${data.category} is taken on another item: its example's item names that item's base`); return; }
+      const field = data.category === 'material' ? 'material' : 'abilities';
+      if (field === 'material' && !order.material) order.material = entry.id;
+      if (field === 'abilities' && !(order.abilities || []).includes(entry.id)) order.abilities = [...(order.abilities || []), entry.id];
+    } else order.base = order.base ?? entry.id;
+    order.picks = {...(order.picks || {}), ...(example.choices || {})};
+    const wielder = example.wielder ? sizes.indexOf(example.wielder) : 4;
+    if (wielder < 0) { problems.push(`${where}: its wielder is no size (${example.wielder})`); return; }
+    const built = composeItem(order, lookup, wielder);
+    if (!built.item) { problems.push(...built.problems.map(p => `${where}: ${p}`)); return; }
+    if (example.name !== undefined && built.item.name !== example.name) problems.push(`${where}: it is named ${built.item.name}, the example expects ${example.name}`);
+    if (example.price !== undefined && Math.abs(built.price - example.price) > 0.001) problems.push(`${where}: it costs ${built.price} gp, the example expects ${example.price}`);
+    if (example.weight !== undefined && Math.abs(built.item.weight - example.weight) > 0.001) problems.push(`${where}: it weighs ${built.item.weight} lbs., the example expects ${example.weight}`);
+    // (with a speed of 30 feet, for what armor does to it)
+    const character = blank();
+    character.size = wielder;
+    character.speed = {...character.speed, land: 30};
+    character.inventory = [Object.assign(built.item, {equipped: true})];
+    service.initializeCharacter(JSON.parse(JSON.stringify(character)));
+    const invalid = built.item.features.flatMap((feature, i) => validateFeature(JSON.parse(JSON.stringify(feature)), {reference: service.applied()}, `${feature.name || 'feature'} [${i}]`))
+      .filter(problem => problem.severity === 'error');
+    problems.push(...formatProblems(invalid).split('\n').filter(Boolean).map(p => `${where}: ${p}`));
+    if (n === 0 && own.length) {
+      const features = own.map(f => new Feature({...f, adjustments: f.adjustments || {}}));
+      problems.push(...mechanicsProblems(withEveryOption(entry, features)).map(p => `${entry.id}: ${p}`));
+      problems.push(...textProblems(entry.text, features, -1).map(p => `${entry.id}: ${p}`));
     }
     problems.push(...expectProblems(service.applied(), example, where));
   });
