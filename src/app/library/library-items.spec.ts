@@ -63,4 +63,57 @@ describe('library items', () => {
     expect(refused.error).toContain('nothing was added');
     expect(service.raw().inventory.length).toBe(2);
   });
+
+  // entries of the shapes phase 2 authors, made here
+  const entry = (id: string, data: object, extra: object = {}): ItemEntry => ({id, kind: 'item', name: id.split('/').pop()!.replace(/-/g, ' '),
+    source: {book: 'core-rulebook'}, schemaVersion: 1, text: '', data, ...extra} as unknown as ItemEntry);
+  const more = (list: ItemEntry[]) => (id: string) => list.find(e => e.id === id) ?? lookup(id);
+
+  it('prices a special ability by its grade, and holds it to the weapons or armor it goes on', () => {
+    const fortification = entry('item/armor-ability/fortification', {category: 'armor-ability', ability: {appliesTo: ['armor', 'shield'], features: [],
+      grades: {light: {bonus: 1}, moderate: {bonus: 3}, heavy: {bonus: 5}}, gradeChoice: 'fortification'}},
+      {choices: [{id: 'fortification', kind: 'text', label: 'its grade', options: ['light', 'moderate', 'heavy']}]});
+    const smashing = entry('item/weapon-ability/smashing', {category: 'weapon-ability', ability: {appliesTo: ['melee'], bonus: 1, features: [], only: {damageTypes: ['B']}}});
+    const at = more([fortification, smashing]);
+    expect(composeItem({base: 'item/armor/chain-shirt', enhancement: 1, abilities: [fortification.id]}, at).problems.join(' ')).toContain('pick its grade');
+    expect(composeItem({base: 'item/armor/chain-shirt', enhancement: 1, abilities: [fortification.id], picks: {fortification: 'moderate'}}, at).price)
+      .toBe(100 + 150 + 1000 * 16);
+    expect(composeItem({base: 'item/weapon/longsword', enhancement: 1, abilities: [smashing.id]}, at).problems.join(' ')).toContain('goes only on B weapons');
+  });
+
+  it('gives each end of a double weapon its own special abilities', async () => {
+    entries.set('item/weapon/quarterstaff', (await defaultLibrary.get('item/weapon/quarterstaff'))!);
+    const built = composeItem({base: 'item/weapon/quarterstaff', enhancement: 1, second: {enhancement: 1, abilities: ['item/weapon-ability/flaming']}}, lookup);
+    expect(built.problems).toEqual([]);
+    expect(built.price).toBe(600 + 2000 + 8000);
+    service.update({inventory: [Object.assign(built.item!, {equipped: true})]});
+    const [one, other] = service.applied().melee;
+    expect(one.result!.damage.expression).not.toContain('fire');
+    expect(other.result!.damage.expression).toContain('1d6 fire');
+  });
+
+  it('puts add-ons on armor and a bash on a shield, prices darkwood on top of masterwork, and makes a staff of its spells', async () => {
+    const bash = entry('item/weapon/heavy-shield', {category: 'weapon', addOn: {to: ['shield'], price: 0}, weapon: {proficiency: 'martial', use: 'one-handed', damage: '1d4', critical: 'x2', damageType: 'B', groups: ['close'], special: []}});
+    const spikes = entry('item/weapon/armor-spikes', {category: 'weapon', addOn: {to: ['armor'], price: 50, weight: 10}, weapon: {proficiency: 'martial', use: 'light', damage: '1d6', critical: 'x2', damageType: 'P', groups: ['close'], special: []}});
+    const shield = entry('item/shield/heavy-wooden-shield', {category: 'shield', price: 7, weight: 10, shield: {category: 'heavy', bonus: 2, acp: -2, asf: 15, bash: bash.id}});
+    const darkwood = entry('item/material/darkwood', {category: 'material', material: {appliesTo: ['shield', 'weapon'], price: {perPound: 10}, weight: 0.5, acp: 2, masterwork: 'added'}});
+    const staff = entry('item/staff/staff-of-fire', {category: 'staff', price: 18950, weight: 5, casterLevel: 8, slot: 'held',
+      casts: {kind: 'staff', charges: 10, spells: [{spell: 'spell/fireball', level: 3, charges: 1}]}});
+    const fireball = (await defaultLibrary.get('spell/fireball'))! as unknown as ItemEntry;
+    const at = more([bash, spikes, shield, darkwood, staff, fireball]);
+    expect(composeItem({base: bash.id}, at).problems.join(' ')).toContain('part of shield');
+    const shirt = composeItem({base: 'item/armor/chain-shirt', extras: [spikes.id]}, at);
+    expect(shirt.price).toBe(150);
+    expect(shirt.item!.weight).toBe(35);
+    const plain = composeItem({base: shield.id}, at).item!;
+    expect(plain.features.some(f => JSON.stringify(f.adjustments).includes('1d4'))).toBeTrue();
+    const dark = composeItem({base: shield.id, material: darkwood.id}, at);
+    expect(dark.price).toBe(7 + 150 + 100);
+    expect(dark.item!.name).toBe('Darkwood heavy wooden shield');
+    const made = composeItem({base: staff.id}, at).item!;
+    expect(made.casts!.charges!.total).toBe(10);
+    expect(made.casts!.spells[0].spell.name).toBe('Fireball');
+    expect(made.casts!.spells[0].casterLevel).toBe(8);
+  });
 });
+

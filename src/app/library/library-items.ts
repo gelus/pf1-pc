@@ -3,6 +3,7 @@ import {weaponAttacks} from '../ai/builders';
 import {ArmorCategory, ARMOR_CATEGORIES, Armor, Item, ItemParts, Shield, ShieldCategory, Slot, Weapon} from '../utils/item.class';
 import {MeleeAttack} from '../utils/attack.class';
 import {gpToPurse} from '../utils/wealth.util';
+import type {ItemSpell} from '../rules/spell-items';
 import {withChoices} from '../utils/choices';
 import {clampSize} from '../utils/size.util';
 import type {LibraryFeature} from './library-entry';
@@ -51,6 +52,11 @@ export interface WeaponStats {
   compositePrice?: number;
   // a double weapon's other end
   double?: {damage: string; critical: string; damageType: string};
+  // a touch attack (an alchemical weapon thrown at a creature), its splash damage as its page gives it ("1 fire")
+  touch?: boolean;
+  splash?: string;
+  // a firearm's misfire range ("1-2") and capacity, as its page gives them
+  firearm?: {misfire: string; capacity: number | string};
 }
 
 export interface ArmorStats {
@@ -71,6 +77,16 @@ export interface ShieldStats {
   maxDex?: number;
   acp: number;
   asf: number;
+  // the weapon entry of its shield bash (item/weapon/heavy-shield), an attack it gives unless spikes replace it
+  bash?: string;
+}
+
+// an item priced and worn as part of armor or a shield (armor spikes, shield spikes): taken with it (ItemOrder.extras),
+// its price and weight added, its attack given (a weapon's table row) in place of a shield's plain bash
+export interface AddOnData {
+  to: ('armor' | 'shield')[];
+  price: number;
+  weight?: number;
 }
 
 // what a material changes of what is made of it (Core Rulebook, special materials). prices are added to the item's,
@@ -100,8 +116,9 @@ export interface MaterialData {
   asf?: number;
   // armor treated as this many categories lighter for movement (mithral 1: medium armor slows no one)
   lighter?: number;
-  // what is made of it is masterwork (mithral, adamantine), its price included
-  masterwork?: boolean;
+  // what is made of it is masterwork: its price included (true: mithral, adamantine), or added to the material's
+  // ('added': darkwood's +10 gp a pound is on top of the masterwork price)
+  masterwork?: true | 'added';
   // what it gives its wielder or wearer (adamantine armor's DR), as a feature's adjustments; a weapon's on its own
   // attacks (melee.@this.<field>)
   features?: LibraryFeature[];
@@ -116,6 +133,18 @@ export interface SpecialAbilityData {
   casterLevel?: number;
   aura?: string;
   features: LibraryFeature[];
+  // an ability in grades (fortification light, moderate, heavy): each grade's price, picked by the entry's choice
+  // gradeChoice names (its features name it too, a choice of sets)
+  grades?: {[grade: string]: {bonus?: number; price?: number; casterLevel?: number}};
+  gradeChoice?: string;
+  // what it can be put on beyond appliesTo, as its page says ("can be placed only on bludgeoning weapons"): damage
+  // types (B, P, S: one of them), weapons (a weapon, a group or a special quality: "bows", "finesse", "thrown"),
+  // uses, armor or shield categories, and the abilities it needs first (corrosive for catalytic). what no field says
+  // is in note
+  only?: {
+    damageTypes?: string[]; weapons?: string[]; uses?: WeaponUse[]; armorCategories?: ArmorCategory[];
+    shieldCategories?: ShieldCategory[]; requires?: string[]; note?: string;
+  };
 }
 
 // a magic item's price and what changes with its grade (a cloak of resistance +1 to +5): its features name the grade
@@ -128,8 +157,10 @@ export interface ItemGrade {
 
 export interface ItemData {
   category: ItemCategory;
-  // its price in gp and weight in lbs., for one (a Medium one), left out for a material or special ability
+  // its price in gp and weight in lbs., for one (a Medium one), left out for a material or special ability. a price
+  // that is no one number (a range, "varies") is priceNote, and the price is the player's to set
   price?: number;
+  priceNote?: string;
   weight?: number;
   slot?: Slot;
   weapon?: WeaponStats;
@@ -150,9 +181,15 @@ export interface ItemData {
   grades?: {[grade: string]: ItemGrade};
   // a staff's spells, by the library's spell ids, each its level and charges
   casts?: {kind: 'staff'; charges: number; spells: {spell: string; level: number; charges?: number}[]};
-  // a kit: the items in it
-  contents?: {id: string; quantity?: number}[];
+  // a kit: the items in it, each an item of the library or a potion, scroll or wand of a spell of it
+  contents?: KitItem[];
+  // used up when used (a potion, an alchemist's fire, a dose of antitoxin)
+  consumable?: boolean;
+  // part of armor or a shield, taken with it (armor spikes)
+  addOn?: AddOnData;
 }
+
+export type KitItem = {id: string; quantity?: number} | {spell: string; kind: 'potion' | 'scroll' | 'wand'; casterLevel?: number; quantity?: number};
 
 export type ItemEntry = LibraryEntryBase & {kind: 'item'; data: ItemData};
 
@@ -171,6 +208,8 @@ export interface ItemOrder {
   picks?: {[choice: string]: string};
   sizedFor?: Size;
   quantity?: number;
+  // add-ons of armor or a shield (armor spikes), by their entries' ids
+  extras?: string[];
 }
 
 export interface ComposedItem {
@@ -178,6 +217,8 @@ export interface ComposedItem {
   // the price of one, in gp
   price: number;
   problems: string[];
+  // what the taker is told (a price that is the player's to set)
+  notes?: string[];
 }
 
 // a Medium creature's armor and weapons, for a creature of another size (Core Rulebook, armor for unusual creatures):
@@ -194,27 +235,73 @@ const MAX_TOTAL = 10;
 export const MASTERWORK_PRICE = {weapon: 300, ammunition: 6, armor: 150, shield: 150} as const;
 export const BONUS_PRICE = {weapon: 2000, armor: 1000, shield: 1000} as const;
 
+// an entry of the library by its id: an item's parts are items, a staff's spells and a kit's spell items spells
 type Lookup = (id: string) => ItemEntry | undefined;
+type SpellEntry = {id: string; name: string; text: string; kind?: string; data: {spell: Partial<Spell>; levels: {[cls: string]: number}}};
+const spellOf = (lookup: Lookup, id: string): SpellEntry | undefined => {
+  const found = lookup(id) as unknown as SpellEntry | undefined;
+  return found?.kind === 'spell' ? found : undefined;
+};
 
 const lower = (text: string) => text.trim().toLowerCase();
 const round2 = (gp: number) => Math.round(gp * 100) / 100;
 const featureFrom = (feature: LibraryFeature): Feature => new Feature({...feature, adjustments: JSON.parse(JSON.stringify(feature.adjustments || {}))});
 
+// what a special ability costs as taken: its grade's (fortification heavy +5), else its own
+const abilityCost = (ability: ItemEntry, picks: {[id: string]: string}): {bonus: number, price: number, problem?: string} => {
+  const data = ability.data.ability!;
+  if (!data.grades) return {bonus: data.bonus ?? 0, price: data.price ?? 0};
+  const choice = data.gradeChoice ?? 'grade';
+  const grade = data.grades[String(picks[choice] ?? '').trim().toLowerCase()];
+  if (!grade) return {bonus: 0, price: 0, problem: `${ability.name}: pick its grade (${choice}: ${Object.keys(data.grades).join(', ')})`};
+  return {bonus: grade.bonus ?? 0, price: grade.price ?? 0};
+};
+
+// what an item a special ability goes on is, for its limits (SpecialAbilityData.only)
+interface AbilityHost {
+  damageType?: string;
+  // the words a weapon answers to: its name, groups, special qualities and use
+  weapon?: string[];
+  use?: WeaponUse;
+  armorCategory?: ArmorCategory;
+  shieldCategory?: ShieldCategory;
+}
+const limitProblem = (ability: ItemEntry, host: AbilityHost, abilities: ItemEntry[]): string | undefined => {
+  const only = ability.data.ability?.only;
+  if (!only) return undefined;
+  const say = (what: string) => `${ability.name} goes only on ${what}${only.note ? ` (${only.note})` : ''}`;
+  const types: string[] = (host.damageType || '').toUpperCase().match(/\b[BPS]\b/g) || [];
+  if (only.damageTypes?.length && !only.damageTypes.some(t => types.includes(t.toUpperCase()))) return say(`${only.damageTypes.join(' or ')} weapons`);
+  if (only.weapons?.length && !only.weapons.some(w => (host.weapon || []).includes(lower(w)))) return say(only.weapons.join(' or '));
+  if (only.uses?.length && !(host.use && only.uses.includes(host.use))) return say(`${only.uses.join(' or ')} weapons`);
+  if (only.armorCategories?.length && !(host.armorCategory && only.armorCategories.includes(host.armorCategory))) return say(`${only.armorCategories.join(' or ')} armor`);
+  if (only.shieldCategories?.length && !(host.shieldCategory && only.shieldCategories.includes(host.shieldCategory))) return say(`${only.shieldCategories.join(' or ')} shields`);
+  const missing = (only.requires || []).filter(id => !abilities.some(a => a.id === id));
+  if (missing.length) return `${ability.name} needs ${missing.join(' and ')} on it first`;
+  return undefined;
+};
+
 // a weapon's or armor's enhancement and special abilities: their price, and what is wrong with them
 const enchantment = (
   kind: 'weapon' | 'armor' | 'shield', enhancement: number, abilities: ItemEntry[], on: string[], ammunition: boolean,
+  picks: {[id: string]: string} = {}, host: AbilityHost = {},
 ): {price: number, problems: string[]} => {
   const problems: string[] = [];
   if (enhancement < 0 || enhancement > MAX_ENHANCEMENT || !Number.isInteger(enhancement)) problems.push(`an enhancement is +1 to +${MAX_ENHANCEMENT}, not ${enhancement}`);
   if (abilities.length && enhancement < 1) problems.push('a special ability needs an enhancement of at least +1 first');
-  for (const ability of abilities) {
+  const costs = abilities.map(ability => {
     const data = ability.data.ability;
-    if (!data) { problems.push(`${ability.name} is no special ability`); continue; }
+    if (!data) { problems.push(`${ability.name} is no special ability`); return {bonus: 0, price: 0}; }
     if (!data.appliesTo.some(kind => on.includes(kind))) problems.push(`${ability.name} goes on ${data.appliesTo.join(' or ')}, not on this`);
-  }
-  const total = enhancement + abilities.reduce((sum, a) => sum + (a.data.ability?.bonus ?? 0), 0);
+    const limit = limitProblem(ability, host, abilities);
+    if (limit) problems.push(limit);
+    const cost = abilityCost(ability, picks);
+    if (cost.problem) problems.push(cost.problem);
+    return cost;
+  });
+  const total = enhancement + costs.reduce((sum, c) => sum + c.bonus, 0);
   if (total > MAX_TOTAL) problems.push(`its enhancement and special abilities come to +${total}, +${MAX_TOTAL} at most`);
-  const flat = abilities.reduce((sum, a) => sum + (a.data.ability?.price ?? 0), 0);
+  const flat = costs.reduce((sum, c) => sum + c.price, 0);
   // ammunition is enchanted fifty at a time
   const per = ammunition ? 50 : 1;
   return {price: total ? (BONUS_PRICE[kind] * total * total + flat) / per : flat / per, problems};
@@ -245,13 +332,14 @@ export const composeItem = (order: ItemOrder, lookup: Lookup, wielderSize = 4): 
   if (!entry) return {price: 0, problems: [`${order.base} is no item of the library`]};
   const data = entry.data;
   if (!TAKEN_WHOLE.includes(data.category)) return {price: 0, problems: [`${entry.name} is a ${data.category}, a part of another item: take it with one`]};
+  if (data.addOn) return {price: 0, problems: [`${entry.name} is part of ${data.addOn.to.join(' or ')}: take it with one (its extras)`]};
   const size = order.sizedFor ? sizes.indexOf(order.sizedFor) : clampSize(wielderSize);
   if (size < 0) return {price: 0, problems: [`${order.sizedFor} is no size`]};
   // a specific magic weapon or armor is its base with its own parts, at its own price
   if (data.category === 'specific-weapon' || data.category === 'specific-armor') return specificItem(entry, order, lookup, size);
   if (data.weapon) return weaponItem(entry, order, lookup, size);
   if (data.armor || data.shield) return armorItem(entry, order, lookup, size);
-  return otherItem(entry, order);
+  return otherItem(entry, order, lookup);
 };
 
 const partsOf = (order: ItemOrder): ItemParts => ({
@@ -279,34 +367,45 @@ const partFeatures = (parts: ItemEntry[], picks: {[id: string]: string} = {}): F
 const unpicked = (parts: ItemEntry[], picks: {[id: string]: string} = {}): string[] => parts.flatMap(part =>
   (part.choices || []).filter(choice => !String(picks[choice.id] ?? '').trim()).map(choice => `${part.name}: pick ${choice.id} (${choice.label}${choice.options?.length ? `: ${choice.options.join(', ')}` : ''})`));
 
+// a double weapon's ends each take their own special abilities: what an ability gives the weapon's own attacks
+// (melee.@this) goes on its end (melee.@this:1, the engine's ownAttacks)
+const onEnd = (features: Feature[], end: number): Feature[] => features.map(f => new Feature({...f, adjustments: Object.fromEntries(
+  Object.entries(f.adjustments || {}).map(([path, value]) => [path.replace(/^(melee|ranged)\.@this\./, `$1.@this:${end}.`), value]),
+) as Feature['adjustments']}));
+
 const weaponItem = (entry: ItemEntry, order: ItemOrder, lookup: Lookup, size: number): ComposedItem => {
   const stats = entry.data.weapon!;
   const problems: string[] = [];
+  const picks = order.picks || {};
   const ammunition = stats.use === 'ammunition';
   const material = order.material ? lookUpAll([order.material], lookup, problems)[0] : undefined;
   problems.push(...materialProblems(material, ammunition ? 'ammunition' : 'weapon'));
   const abilities = lookUpAll(order.abilities, lookup, problems);
   const enhancement = Number(order.enhancement) || 0;
   const on = ammunition ? ['ammunition'] : stats.use === 'ranged' ? ['ranged'] : stats.thrown ? ['melee', 'ranged'] : ['melee'];
-  const magic = enchantment('weapon', enhancement, abilities, on, ammunition);
+  const host: AbilityHost = {
+    damageType: stats.damageType, use: stats.use,
+    weapon: [entry.name, ...stats.groups, ...stats.special, stats.use, ...(stats.thrown ? ['thrown'] : []), ...(stats.bow ? ['bows'] : [])].map(lower),
+  };
+  const magic = enchantment('weapon', enhancement, abilities, on, ammunition, picks, host);
   problems.push(...magic.problems);
   const second = stats.double && order.second ? lookUpAll(order.second.abilities, lookup, problems) : [];
-  const secondMagic = stats.double && order.second ? enchantment('weapon', Number(order.second.enhancement) || 0, second, on, false) : {price: 0, problems: []};
+  const secondMagic = stats.double && order.second ? enchantment('weapon', Number(order.second.enhancement) || 0, second, on, false, picks, host) : {price: 0, problems: []};
   problems.push(...secondMagic.problems.map(p => `its other end: ${p}`));
   if (!stats.double && order.second) problems.push(`${entry.name} is no double weapon: it has one end`);
-  if (second.length) problems.push('a double weapon\'s ends with special abilities of their own are not kept apart yet: give its abilities to the first end');
-  problems.push(...unpicked([...abilities, ...(material ? [material] : [])], order.picks));
+  problems.push(...unpicked([...abilities, ...second, ...(material ? [material] : [])], picks));
   if (order.rating && stats.bow !== 'composite') problems.push(`${entry.name} is no composite bow: it has no strength rating`);
+  if (order.extras?.length) problems.push(`${entry.name} takes no add-ons: armor and shields do`);
 
-  const masterwork = !!(order.masterwork || enhancement || order.second?.enhancement || material?.data.material?.masterwork);
+  const mat = material?.data.material;
+  const masterwork = !!(order.masterwork || enhancement || order.second?.enhancement || mat?.masterwork);
   const bundle = stats.bundle || 1;
   const factors = sizeFactors(size);
   const baseWeight = (entry.data.weight ?? 0) / bundle * factors.weight;
-  const mat = material?.data.material;
   const weight = round2(baseWeight * (mat?.weight ?? 1));
   let price = (entry.data.price ?? 0) / bundle * factors.cost * (mat?.price.multiplier ?? 1);
   if (stats.bow === 'composite') price += (Number(order.rating) || 0) * (stats.compositePrice ?? 0);
-  if (masterwork && !mat?.masterwork) price += ammunition ? MASTERWORK_PRICE.ammunition : MASTERWORK_PRICE.weapon * (stats.double ? 2 : 1);
+  if (masterwork && mat?.masterwork !== true) price += ammunition ? MASTERWORK_PRICE.ammunition : MASTERWORK_PRICE.weapon * (stats.double ? 2 : 1);
   if (mat) {
     price += ammunition ? (mat.price.ammunition ?? 0) : (mat.price.flat ?? 0) + (mat.price.byUse?.[stats.use] ?? 0) + (mat.price.perPound ?? 0) * baseWeight;
     if (enhancement && mat.price.enchanted) price += mat.price.enchanted / (ammunition ? 50 : 1);
@@ -318,16 +417,21 @@ const weaponItem = (entry: ItemEntry, order: ItemOrder, lookup: Lookup, size: nu
   Object.assign(item, {name, description: entry.text, weight, quantity: Math.max(1, Math.floor(order.quantity ?? 1)),
     libraryId: entry.id, parts: partsOf(order), cost: gpToPurse(round2(price))});
   if (order.sizedFor) item.sizedFor = order.sizedFor;
+  if (entry.data.consumable) item.consumable = true;
   if (!ammunition) {
     (item as Weapon).proficiency = stats.proficiency ?? '';
-    (item as Weapon).special = [...stats.special];
+    (item as Weapon).special = [...stats.special, ...(stats.firearm ? [`misfire ${stats.firearm.misfire}`, `capacity ${stats.firearm.capacity}`] : []),
+      ...(stats.splash ? [`splash ${stats.splash}`] : [])];
     (item as Weapon).category = stats.use;
     const attacks = attacksOf(entry, stats, name, masterwork, enhancement, Number(order.rating) || 0);
     if (stats.double && order.second?.enhancement) {
       const ends = (attacks['melee'] as MeleeAttack[]) || [];
       if (ends[1]) ends[1].enhancement = Number(order.second.enhancement) || 0;
     }
-    item.features = [new Feature({name, description: '', adjustments: attacks as Feature['adjustments']}), ...partFeatures([...(material ? [material] : []), ...abilities], order.picks)];
+    const materialFeatures = partFeatures(material ? [material] : [], picks);
+    const abilityFeatures = partFeatures(abilities, picks);
+    item.features = [new Feature({name, description: '', adjustments: attacks as Feature['adjustments']}), ...materialFeatures,
+      ...(stats.double ? [...onEnd(abilityFeatures, 1), ...onEnd(partFeatures(second, picks), 2)] : abilityFeatures)];
     if (stats.use === 'two-handed') item.hands = 2;
     else if (stats.use !== 'unarmed') item.hands = 1;
   } else {
@@ -353,12 +457,13 @@ const attacksOf = (entry: ItemEntry, stats: WeaponStats, name: string, masterwor
     if (stats.bow) attack.bow = stats.bow;
     if (stats.bow === 'composite') attack.compositeRating = rating;
     if (stats.strengthToDamage) attack.damageAbility = 'str';
+    if (stats.touch) attack.touch = true;
   }
   if (stats.double) {
     const other = weaponAttacks({...args, damage: stats.double.damage, critical: stats.double.critical, damage_type: stats.double.damageType, attack_kind: 'melee'}, name)?.melee[0];
     if (other) {
-      Object.assign(other, {masterwork, enhancement: 0, hand: 'off', name: `${name} (other end)`});
-      made.melee[0].name = `${name} (one end)`;
+      Object.assign(other, {masterwork, enhancement: 0, hand: 'off', name: `${name} (other end)`, end: 2});
+      Object.assign(made.melee[0], {name: `${name} (one end)`, end: 1});
       made.melee.push(other);
     }
   }
@@ -374,9 +479,13 @@ const armorItem = (entry: ItemEntry, order: ItemOrder, lookup: Lookup, size: num
   problems.push(...materialProblems(material, kind));
   const abilities = lookUpAll(order.abilities, lookup, problems);
   const enhancement = Number(order.enhancement) || 0;
-  const magic = enchantment(kind, enhancement, abilities, [kind], false);
+  const host: AbilityHost = shield ? {shieldCategory: (stats as ShieldStats).category} : {armorCategory: (stats as ArmorStats).category};
+  const magic = enchantment(kind, enhancement, abilities, [kind], false, order.picks, host);
   problems.push(...magic.problems, ...unpicked([...abilities, ...(material ? [material] : [])], order.picks));
   if (order.second || order.rating) problems.push(`${entry.name} has no other end and no strength rating`);
+  // its add-ons (armor spikes, shield spikes): each part of it, its price and weight added, its attack given
+  const extras = lookUpAll(order.extras, lookup, problems);
+  for (const extra of extras) if (!extra.data.addOn?.to.includes(kind)) problems.push(`${extra.name} is no add-on of ${kind === 'shield' ? 'a shield' : 'armor'}`);
   const mat = material?.data.material;
   const masterwork = !!(order.masterwork || enhancement || mat?.masterwork);
 
@@ -384,7 +493,8 @@ const armorItem = (entry: ItemEntry, order: ItemOrder, lookup: Lookup, size: num
   const baseWeight = (entry.data.weight ?? 0) * factors.weight;
   const category: string = shield ? 'shield' : (stats as ArmorStats).category;
   let price = (entry.data.price ?? 0) * factors.cost * (mat?.price.multiplier ?? 1);
-  if (masterwork && !mat?.masterwork) price += MASTERWORK_PRICE[kind];
+  if (masterwork && mat?.masterwork !== true) price += MASTERWORK_PRICE[kind];
+  price += extras.reduce((sum, extra) => sum + (extra.data.addOn?.price ?? 0), 0);
   if (mat) {
     // by the armor's category where the material prices armor so (mithral), else by the pound (darkwood)
     const byArmor = mat.price.byArmor?.[category as 'light'];
@@ -407,11 +517,19 @@ const armorItem = (entry: ItemEntry, order: ItemOrder, lookup: Lookup, size: num
     ...(enhancement ? {[shield ? 'shieldEnhancement' : 'armorEnhancement']: {value: enhancement, type: 'enhancement'}} : {}),
   };
   const item: Item = shield ? new Shield() : new Armor();
-  Object.assign(item, {name, description: entry.text, weight: round2(baseWeight * (mat?.weight ?? 1)),
+  const extraWeight = extras.reduce((sum, extra) => sum + (extra.data.addOn?.weight ?? 0), 0) * factors.weight;
+  Object.assign(item, {name, description: entry.text, weight: round2(baseWeight * (mat?.weight ?? 1) + extraWeight),
     quantity: Math.max(1, Math.floor(order.quantity ?? 1)), libraryId: entry.id, parts: partsOf(order), cost: gpToPurse(round2(price)),
     proficiency: shield ? 'shield' : category});
   if (order.sizedFor) item.sizedFor = order.sizedFor;
-  item.features = [new Feature({name, description: '', adjustments: adjustments as Feature['adjustments']}), ...partFeatures([...(material ? [material] : []), ...abilities], order.picks)];
+  // the attacks it makes: its add-ons' (spikes), else a shield's plain bash
+  const bash = shield && !extras.some(e => e.data.weapon) && (stats as ShieldStats).bash ? lookUpAll([(stats as ShieldStats).bash!], lookup, problems) : [];
+  const attackFeatures = [...extras, ...bash].filter(e => e.data.weapon).map(e => {
+    const attackName = `${name} (${lower(e.name)})`;
+    return new Feature({name: attackName, description: '', adjustments: attacksOf(e, e.data.weapon!, attackName, masterwork, 0, 0) as Feature['adjustments']});
+  });
+  item.features = [new Feature({name, description: '', adjustments: adjustments as Feature['adjustments']}), ...attackFeatures, ...partFeatures([...(material ? [material] : []), ...abilities], order.picks)];
+  if (order.extras?.length) item.parts = {...item.parts, extras: order.extras};
   if (shield) (item as Shield).shieldCategory = (stats as ShieldStats).category;
   else {
     (item as Armor).armorCategory = (stats as ArmorStats).category;
@@ -447,7 +565,7 @@ const specificItem = (entry: ItemEntry, order: ItemOrder, lookup: Lookup, size: 
 const gradedName = (name: string, grade: string): string => /^\+?\d+$/.test(grade) ? `${name} +${grade.replace(/^\+/, '')}` : `${name} (${grade})`;
 
 // gear, a wondrous item, a ring, a rod or a staff: as it is, at its price (its grade's)
-const otherItem = (entry: ItemEntry, order: ItemOrder): ComposedItem => {
+const otherItem = (entry: ItemEntry, order: ItemOrder, lookup: Lookup): ComposedItem => {
   const data = entry.data;
   const problems: string[] = [];
   const grades = Object.keys(data.grades || {});
@@ -464,7 +582,21 @@ const otherItem = (entry: ItemEntry, order: ItemOrder): ComposedItem => {
     libraryId: entry.id, parts: partsOf(order), cost: gpToPurse(price),
     features: withChoices(data.features || [], picks).map(featureFrom),
   });
-  return {item: problems.length ? undefined : item, price, problems};
+  if (data.consumable) item.consumable = true;
+  // a staff's spells, from the library's (Core Rulebook, staves: 10 charges, its own caster level)
+  if (data.casts) {
+    const spells: ItemSpell[] = [];
+    for (const cast of data.casts.spells) {
+      const spell = spellOf(lookup, cast.spell);
+      if (!spell) { problems.push(`${entry.name}: its spell ${cast.spell} is no spell of the library`); continue; }
+      spells.push({spell: {...JSON.parse(JSON.stringify(spell.data.spell)), name: spell.name} as Spell, level: cast.level,
+        casterLevel: row?.casterLevel ?? data.casterLevel ?? 1, ...(cast.charges && cast.charges > 1 ? {charges: cast.charges} : {})});
+    }
+    const total = data.casts.charges || 10;
+    item.casts = {kind: data.casts.kind, spells, charges: {total, current: total, per: 'none', label: 'charges'}};
+  }
+  const notes = data.priceNote && data.price === undefined && !row ? [`${entry.name}'s price is the player's to set: ${data.priceNote}`] : undefined;
+  return {item: problems.length ? undefined : item, price, problems, ...(notes ? {notes} : {})};
 };
 
 // a potion, scroll or wand of a spell of the library (Core Rulebook, magic items): its price is the spell's level x

@@ -445,7 +445,7 @@ const itemShapeProblems = (entry: ItemEntry, library: LibraryEntry[]): string[] 
   const problems: string[] = [];
   if (!entry.id.startsWith(`item/${data.category}/`)) problems.push(`${where}: an item's id is item/<its category>/<its name> (item/${data.category}/...)`);
   const whole = TAKEN_WHOLE.includes(data.category);
-  if (whole && !(data.price !== undefined && data.price >= 0) && !data.grades) problems.push(`${where}: its price in gp (data.price), 0 for one with none`);
+  if (whole && !(data.price !== undefined && data.price >= 0) && !data.grades && !data.priceNote && !data.addOn) problems.push(`${where}: its price in gp (data.price), 0 for one with none`);
   if (whole && data.category !== 'specific-weapon' && data.category !== 'specific-armor' && !(data.weight !== undefined && data.weight >= 0)
     && !Object.values(data.grades || {}).every(grade => grade.weight !== undefined && grade.weight >= 0)) problems.push(`${where}: its weight in lbs. (data.weight), 0 for one with none`);
   const needs = {weapon: 'weapon', armor: 'armor', shield: 'shield', material: 'material', 'weapon-ability': 'ability', 'armor-ability': 'ability'} as {[c: string]: keyof typeof data};
@@ -470,9 +470,18 @@ const itemShapeProblems = (entry: ItemEntry, library: LibraryEntry[]): string[] 
     if (!part) continue;
     if (!Array.isArray(part.appliesTo) || !part.appliesTo.length || part.appliesTo.some(a => !(applies as string[]).includes(a))) problems.push(`${where}: appliesTo lists what it goes on, of ${applies.join(', ')}`);
   }
-  if (data.ability && data.ability.bonus === undefined && data.ability.price === undefined) problems.push(`${where}: a special ability's price, as a bonus equivalent (ability.bonus) or in gp (ability.price)`);
+  if (data.ability && data.ability.bonus === undefined && data.ability.price === undefined && !data.ability.grades) problems.push(`${where}: a special ability's price, as a bonus equivalent (ability.bonus) or in gp (ability.price), or its grades'`);
+  if (data.ability?.grades) {
+    const choice = (entry.choices || []).find(c => c.id === (data.ability!.gradeChoice ?? 'grade'));
+    const grades = Object.keys(data.ability.grades);
+    if (!choice) problems.push(`${where}: a special ability in grades has a choice of its grade (${data.ability.gradeChoice ?? 'grade'})`);
+    else if ((choice.options || []).map(o => o.toLowerCase()).sort().join() !== grades.map(g => g.toLowerCase()).sort().join()) problems.push(`${where}: its grade choice's options are its grades (${grades.join(', ')})`);
+  }
+  for (const id of data.ability?.only?.requires || []) if (!library.some(e => e.id === id)) problems.push(`${where}: it needs ${id}, no entry of the library`);
+  if (data.addOn && !data.addOn.to?.length) problems.push(`${where}: an add-on says what it goes on (addOn.to: armor, shield)`);
+  if (data.shield?.bash && !library.some(e => e.id === data.shield!.bash)) problems.push(`${where}: its bash ${data.shield.bash} is no entry of the library`);
   if (data.base && !library.some(e => e.id === data.base)) problems.push(`${where}: its base ${data.base} is no entry of the library`);
-  for (const id of [data.madeOf, ...(data.abilities || []), ...(data.contents || []).map(c => c.id)].filter((id): id is string => !!id)) {
+  for (const id of [data.madeOf, ...(data.abilities || []), ...(data.contents || []).map(c => 'id' in c ? c.id : c.spell)].filter((id): id is string => !!id)) {
     if (!library.some(e => e.id === id)) problems.push(`${where}: ${id} is no entry of the library`);
   }
   for (const spell of data.casts?.spells || []) if (!library.some(e => e.id === spell.spell)) problems.push(`${where}: its spell ${spell.spell} is no entry of the library`);
@@ -520,8 +529,8 @@ const itemProblems = (entry: ItemEntry, service: ApplyCharacterService, library:
   const problems = itemShapeProblems(entry, library);
   if (problems.length) return problems;
   problems.push(...itemFactProblems(entry));
-  const items = library.filter((e): e is ItemEntry => e.kind === 'item') as ItemEntry[];
-  const lookup = (id: string) => (id === entry.id ? entry : items.find(e => e.id === id));
+  // (a staff's spells are entries it is made from too)
+  const lookup = (id: string) => (id === entry.id ? entry : library.find(e => e.id === id) as ItemEntry | undefined);
   // what it gives as a feature does: a magic item's, a special ability's, a material's
   const data = entry.data;
   const own = [...(data.features || []), ...(data.ability?.features || []), ...(data.material?.features || [])];
@@ -534,6 +543,10 @@ const itemProblems = (entry: ItemEntry, service: ApplyCharacterService, library:
       const field = data.category === 'material' ? 'material' : 'abilities';
       if (field === 'material' && !order.material) order.material = entry.id;
       if (field === 'abilities' && !(order.abilities || []).includes(entry.id)) order.abilities = [...(order.abilities || []), entry.id];
+    } else if (data.addOn) {
+      // an add-on (armor spikes) is taken on the armor or shield its example names
+      if (!order.base) { problems.push(`${where}: an add-on is taken on armor or a shield: its example's item names that base`); return; }
+      if (!(order.extras || []).includes(entry.id)) order.extras = [...(order.extras || []), entry.id];
     } else order.base = order.base ?? entry.id;
     order.picks = {...(order.picks || {}), ...(example.choices || {})};
     const wielder = example.wielder ? sizes.indexOf(example.wielder) : 4;

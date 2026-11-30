@@ -8,17 +8,17 @@ import {clampSize} from '../utils/size.util';
 // melee.@this.<field> (or ranged.@this) on an item's feature is a field of the item's own attacks, melee and ranged
 // both (a flaming dagger thrown is flaming): a weapon's special ability, a bane's bonus. written so on the applied
 // copy for the item's id (melee.@#<id>, attackMatches). a feature on no item has no attacks of its own: @this there
-// matches nothing
+// matches nothing. melee.@this:2 is one end of a double weapon (Attack.end)
 export const ownAttacks = (item: Item): void => {
   for (const feature of item.features || []) {
     const adjustments = feature?.adjustments as {[path: string]: unknown} | undefined;
     if (!adjustments) continue;
     for (const path of Object.keys(adjustments)) {
-      const match = /^(melee|ranged)\.@this\.(.+)$/.exec(path);
+      const match = /^(melee|ranged)\.@this(:\d)?\.(.+)$/.exec(path);
       if (!match) continue;
       const value = adjustments[path];
       delete adjustments[path];
-      for (const list of ['melee', 'ranged']) adjustments[`${list}.@#${item.id}.${match[2]}`] = value;
+      for (const list of ['melee', 'ranged']) adjustments[`${list}.@#${item.id}${match[2] ?? ''}.${match[3]}`] = value;
     }
   }
 };

@@ -120,7 +120,13 @@ const entriesFor = async (library: LibraryService, ids: string[]): Promise<Map<s
     if (entry?.kind !== 'item') continue;
     const item = entry as ItemEntry;
     found.set(id, item);
-    queue.push(...[item.data.base, item.data.madeOf, ...(item.data.abilities || [])].filter((more): more is string => !!more));
+    queue.push(...[item.data.base, item.data.madeOf, ...(item.data.abilities || []), ...(item.data.shield?.bash ? [item.data.shield.bash] : [])]
+      .filter((more): more is string => !!more));
+    // a staff's spells are entries it is made from too (spellOf in library-items.ts)
+    for (const cast of item.data.casts?.spells || []) {
+      const spell = await library.get(cast.spell);
+      if (spell) found.set(cast.spell, spell as unknown as ItemEntry);
+    }
   }
   return found;
 };
@@ -145,13 +151,17 @@ const addItem = (service: ApplyCharacterService, item: Item, equip: boolean | un
 };
 
 export const takeItem = async (service: ApplyCharacterService, library: LibraryService, take: TakeItem): Promise<TakeResult> => {
-  const entries = await entriesFor(library, [take.base, ...(take.material ? [take.material] : []), ...(take.abilities || []), ...(take.second?.abilities || [])]);
+  const entries = await entriesFor(library, [take.base, ...(take.material ? [take.material] : []), ...(take.abilities || []), ...(take.second?.abilities || []), ...(take.extras || [])]);
   const base = entries.get(take.base);
   if (!base) return {error: `${take.base} is no item of the library`};
-  // a kit: each of its items, as one undo step
+  // a kit: each of its items, as one undo step (a potion, scroll or wand of it made from its spell)
   if (base.data.contents?.length) {
-    const parts = await entriesFor(library, base.data.contents.map(c => c.id));
-    const made = base.data.contents.map(c => composeItem({base: c.id, quantity: c.quantity}, id => parts.get(id), Number(service.applied().size ?? 4)));
+    const contents = base.data.contents;
+    const parts = await entriesFor(library, contents.flatMap(c => 'id' in c ? [c.id] : []));
+    const spells = new Map(await Promise.all(contents.flatMap(c => 'spell' in c ? [c.spell] : []).map(async id => [id, await library.get(id)] as const)));
+    const made = contents.map(c => 'id' in c
+      ? composeItem({base: c.id, quantity: c.quantity}, id => parts.get(id), Number(service.applied().size ?? 4))
+      : spellItem({spell: c.spell, kind: c.kind, casterLevel: c.casterLevel, quantity: c.quantity}, spells.get(c.spell) as Parameters<typeof spellItem>[1]));
     const problems = made.flatMap(m => m.problems);
     if (problems.length) return {error: `nothing was added: ${base.name} could not be put together`, problems};
     return service.labelled(`add ${base.name}`, () => {
@@ -161,7 +171,8 @@ export const takeItem = async (service: ApplyCharacterService, library: LibraryS
   }
   const built = composeItem(take, id => entries.get(id), Number(service.applied().size ?? 4));
   if (!built.item) return {error: `nothing was added: fix every one of these`, problems: built.problems};
-  return addItem(service, built.item, take.equip, `add ${built.item.name}`);
+  const added = addItem(service, built.item, take.equip, `add ${built.item.name}`);
+  return built.notes?.length ? {...added, notes: [...(added.notes || []), ...built.notes]} : added;
 };
 
 // a potion, scroll or wand of a spell of the library (library-items.ts spellItem)

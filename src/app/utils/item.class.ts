@@ -42,6 +42,8 @@ export class Item {
   // potion, scroll or wand (library/library-items.ts)
   libraryId?: string;
   parts?: ItemParts;
+  // used up when it is used (a potion, an alchemist's fire, a dose of antitoxin): its quantity goes down
+  consumable?: boolean;
 }
 
 // what an item from the library was put together from, each part the id of its entry
@@ -59,6 +61,8 @@ export interface ItemParts {
   second?: {enhancement?: number; abilities?: string[]};
   // a composite bow's strength rating
   rating?: number;
+  // the add-ons of armor or a shield (armor spikes)
+  extras?: string[];
   // the picks of its parts' choices (a bane's creature type)
   picks?: {[choice: string]: string};
 }

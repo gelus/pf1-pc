@@ -106,6 +106,8 @@ export class Attack {
   // an alignment's ("good"), magic. a material writes it on its weapon's attacks ("melee.@this.bypasses": ["silver"])
   bypasses: string[] = [];
   damageLevel: string = '';
+  // a double weapon's end, 1 or 2: what an ability of one end gives goes on its attack alone (melee.@this:2)
+  end?: number;
   // the inventory item giving the attack, filled in by the engine for the attacks of equipped items
   itemId?: string;
   // worked out by the attacks rule on the applied character only
@@ -119,9 +121,13 @@ export class Attack {
 export const ATTACK_SELECTOR = /^(melee|ranged)\.@([^.]+)\.(.+)$/;
 const words = (value: string): string => value.toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim()
   .split(' ').map(word => word.length > 3 ? word.replace(/(?<!s)s$/, '') : word).join(' ');
-// @#<item id> is the attacks of one item: what @this on an item's feature becomes (rules/attacks.util.ts, ownAttacks)
+// @#<item id> is the attacks of one item: what @this on an item's feature becomes (rules/attacks.util.ts, ownAttacks),
+// @#<item id>:2 one end of a double weapon
 export const attackMatches = (attack: Partial<Attack>, selector: string): boolean => {
-  if (selector.startsWith('#')) return !!attack.itemId && attack.itemId === selector.slice(1);
+  if (selector.startsWith('#')) {
+    const [id, end] = selector.slice(1).split(':');
+    return !!attack.itemId && attack.itemId === id && (!end || Number(attack.end) === Number(end));
+  }
   const wanted = words(selector);
   if (!wanted) return false;
   const joined = wanted.replace(/ /g, '');
