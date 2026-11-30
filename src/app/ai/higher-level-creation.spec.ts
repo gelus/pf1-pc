@@ -12,6 +12,7 @@ import { checkCreationStep } from './character-check';
 import { setCharacterDetails } from './creation';
 import { CreationConversation, completeCreationStep } from './creation-script';
 import { addClassLevel } from './level-up';
+import {finishCreation} from '../creation/finish-creation';
 import { finishCharacter } from './finished-character.spec-helper';
 
 // a character made above 1st level: its 1st level built as usual, the others at the higher levels step, its gear
@@ -60,15 +61,18 @@ describe('creating a character above 1st level', () => {
 
   it('adds the levels after the 1st at their own step, and ends with the experience of its level', () => {
     finishCharacter(service);
-    service.update({startingLevel: 3, creation: {step: 'levels', decisions: {concept: 'a 3rd-level dwarf fighter'}}});
+    service.update({startingLevel: 3, creation: {step: 'levels', decisions: {concept: 'a 3rd-level dwarf fighter', traits: 'none'}}});
     expect(levelsStep().error).toContain('levels 2 to 3');
     expect(fighter().done).toContain('Fighter 2');
     expect(fighter().done).toContain('Fighter 3');
     expect(levelsStep().error).toContain('skill ranks');
     spendAll();
     const end = levelsStep();
-    // the rest is on the sheet already (the gear, the name), a fighter casts nothing: the creation ends
-    expect(end.done).toContain('the character is created');
+    // the rest is on the sheet already (the gear, the name), a fighter casts nothing: every step is done, and the
+    // player ends the creation
+    expect(end.done).toContain('every step of the creation is done');
+    expect(service.raw().creation).toBeDefined();
+    expect(finishCreation(service).done).toContain('the character is created');
     expect(service.raw().creation).toBeUndefined();
     expect(service.raw().experience).toBe(xpForLevel(3)!);
   });

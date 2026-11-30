@@ -59,6 +59,12 @@
 }
 <div class="pf-sheet">
 @if(character.raw(); as rawCharacter) {
+  <!-- a character's own creation: its steps across the top, Done ends it (loaded off the first bundle) -->
+  @if (rawCharacter.creation && !rawCharacter.creation.script) {
+    @defer (on idle) {
+      <app-creation-bar></app-creation-bar>
+    }
+  }
   @if(character.applied(); as char) {
     <!-- the stat block's opening: the name, the numbers asked for most, the level and its bar -->
     <div #sheetTop class="sheet-top">

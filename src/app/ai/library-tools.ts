@@ -1,4 +1,5 @@
 import {ApplyCharacterService} from '../apply-character.service';
+import {withLibraryChoices} from '../library/library-choices';
 import {FavoredClassOption} from '../interfaces/character.interface';
 import {LibraryService, nameKey} from '../library/library.service';
 import {LIBRARY_KINDS, LibraryIndexRow, LibraryKind} from '../library/library-index';
@@ -148,6 +149,7 @@ export const raceFromLibrary = async (service: ApplyCharacterService, library: L
     const from = alternates.find(a => (a.data as {feature?: {name?: string}}).feature?.name === feature.name);
     return Object.assign(feature, {libraryId: from?.id ?? race.id});
   });
+  withLibraryChoices(features, raceFeaturesWith(race, alternates, {}), [...(race.choices || []), ...alternates.flatMap(a => a.choices || [])], picks.picks);
   problems.push(...pickProblems([...(race.choices || []), ...alternates.flatMap(a => a.choices || [])], picks.picks, features));
   const raceFacts: {[fact: string]: string} = Object.fromEntries(Object.entries(race.facts || {}).map(([fact, value]) => [fact, Array.isArray(value) ? value.join(', ') : String(value)]));
   problems.push(...racialTraitProblems(raceFacts, features));
@@ -224,6 +226,8 @@ export const classLevelFromLibrary = async (
     const own = archetypes.find(a => (a.data as ArchetypeData).features.some(f => f.name === feature.name && f.gainedAt === level));
     return Object.assign(feature, {libraryId: own?.id ?? cls.id});
   });
+  withLibraryChoices(features, classLevelsOf(cls as LibraryEntry & {kind: 'class'}, level, {}, service.applied(), archetypes).levels[level - 1]?.features || [],
+    [...(cls.choices || []), ...archetypes.flatMap(a => a.choices || [])], picks.picks);
   // the class's picks (a ranger's favored enemy) are asked at the level whose features name them
   problems.push(...pickProblems([...(cls.choices || []), ...archetypes.flatMap(a => a.choices || [])], picks.picks, features), ...built.problems);
   const entry = new ClassLevel({...plain.levels[level - 1], libraryId: cls.id, features: []});
@@ -240,7 +244,8 @@ export const featureFromLibrary = async (library: LibraryService, args: {[name: 
   }
   if (entry.kind === 'racial-trait') return {error: `${entry.name} is an alternate racial trait: set_race of the ${entry.facts?.['race']}, with it in alternate_traits`};
   const picks = picksOf(args['choices']);
-  const features = entryFeatures(entry, picks.picks).map(feature => Object.assign(feature, {libraryId: entry.id}));
+  const features = withLibraryChoices(entryFeatures(entry, picks.picks).map(feature => Object.assign(feature, {libraryId: entry.id})),
+    entryFeatures(entry, {}), entry.choices, picks.picks);
   const problems = [...(picks.error ? [picks.error] : []), ...pickProblems(entry.choices, picks.picks, features)];
   if (problems.length) return {error: 'nothing was changed', problems};
   return {entry, features};

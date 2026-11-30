@@ -52,11 +52,13 @@ import {RaceModalComponent} from '../race-modal/race-modal.component';
 import {AlignmentModalComponent} from '../alignment-modal/alignment-modal.component';
 import {alignmentDescription, alignmentName, alignmentTooltip} from '../rules/alignments';
 import {TipDirective} from '../tip/tip.directive';
+import {CreationBarComponent} from '../creation/creation-bar.component';
 type SheetTab = 'sheet' | 'skills' | 'equipment' | 'bio';
 
 @Component({
   selector: 'app-character-sheet',
   imports: [
+    CreationBarComponent,
     AiChatComponent,
     RetrainDialogComponent,
     HpBarComponent,

@@ -3,6 +3,7 @@ import {ApplyCharacterService} from '../apply-character.service';
 import {Character} from '../utils/character.class';
 import {AI_PROVIDER, AiChatService} from './ai-chat.service';
 import {AiInput, AiPageRequest, AiPageResult, AiProvider, AiSessionOptions, AiToolCall, AiTurn} from './ai-provider';
+import {finishCreation} from '../creation/finish-creation';
 import {clearLookups} from './rules-lookup';
 
 // a whole creation and a level up through the chat, as the AI would make them: the app's own tools, gates, steps and
@@ -230,6 +231,9 @@ describe('a creation and a level up through the chat: a human totem warrior barb
       turn('', call('get_character_summary')),
       turn('Brakka is done: anything to change?'));
     expect(r.filter(x => x.error || x.problems).map(x => x.problems ?? x.error)).toEqual([]);
+    // every step done, the AI ends nothing: the player does, with Done on the creation bar
+    expect(character.raw().creation?.step).toBe('review');
+    expect(finishCreation(character).done).toContain('the character is created');
     expect(character.raw().creation).toBeUndefined();
     const purse = character.raw().wealth;
     expect(purse.gp + purse.sp / 10 + purse.cp / 100).toBeCloseTo(105 - 41.6, 2);

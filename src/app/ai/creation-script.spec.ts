@@ -11,6 +11,7 @@ import {
 import { addClassLevel } from './level-up';
 import { createFeature } from './builders';
 import { Item } from '../utils/item.class';
+import {finishCreation} from '../creation/finish-creation';
 import { finishCharacter } from './finished-character.spec-helper';
 
 describe('creation script', () => {
@@ -80,19 +81,26 @@ describe('creation script', () => {
     expect((completeCreationStep(service, conversation, {step: 'equipment', decisions: 'a kit'}) as any).next.step).toBe('details');
     setCharacterDetails(service, {name: 'Thora'});
     answer();
-    // the app's check holds the end until every error is fixed
+    // the last step reached with steps not done: the AI goes back to them, the creation never ends here
     const held = completeCreationStep(service, conversation, {step: 'details', decisions: 'Thora'}) as any;
-    expect(held.error).toContain('the character is not finished');
-    expect(held.problems).toEqual(['there is no favored class (usually the first class)']);
-    expect(service.raw().creation?.step).toBe('details');
+    expect(held.done).toContain('the creation is not');
+    expect(JSON.stringify(held.left)).toContain('there is no favored class (usually the first class)');
+    expect(service.raw().creation?.step).toBe(held.left[0].step);
+    expect(finishCreation(service).error).toBe('the creation is not done');
     setCharacterDetails(service, {alignment: 'lawful neutral', favored_classes: 'Fighter'});
-    // the review needs no completing, which the AI forgot: the character is created once it is shown
+    service.update({creation: {...service.raw().creation!, step: 'details', decisions: {...service.raw().creation!.decisions, concept: 'a fighter', traits: 'none'}}});
+    // every step done: the AI shows the character, and the player ends the creation with Done
+    getCreationStep(service, conversation);
+    answer();
     const done = completeCreationStep(service, conversation, {step: 'details', decisions: 'Thora'}) as any;
+    expect(done.done).toBe('Description and personality done: every step of the creation is done');
+    expect(done.now).toContain('get_character_summary');
+    expect(done.now).toContain('Done');
+    expect(service.raw().creation?.step).toBe('review');
     // the fighter bought a longsword: the rest of its starting gold goes in the purse
     const gold = service.raw().classLevels[0].startingWealth - 15;
-    expect(done.done).toBe(`Description and personality done: the character is created, the ${gold} gp of starting gold left put in the purse`);
+    expect(finishCreation(service).done).toBe(`the character is created, the ${gold} gp of starting gold left put in the purse`);
     expect(service.raw().wealth.gp).toBe(gold);
-    expect(done.now).toContain('get_character_summary');
     expect(service.raw().creation).toBeUndefined();
     expect(completeCreationStep(service, conversation, {step: 'review', decisions: 'all good'})).toEqual({note: 'no creation or level up is under way: nothing to complete (get_level_up_step starts a level up)'});
   });
@@ -362,7 +370,8 @@ describe('creation script', () => {
     service.update({creation: {step: 'equipment', decisions: {concept: 'a fighter'}}});
     const gone = completedBy(service, conversation, 'equipment', 'set_character_details', details, 'named Amara') as any;
     expect(gone.done).toContain('Equipment done');
-    expect(service.raw().creation).toBeUndefined();
+    // the details on the sheet already, the last step is reached: the creation goes back to the traits, never asked
+    expect(step()).toBe('traits');
   });
 });
 

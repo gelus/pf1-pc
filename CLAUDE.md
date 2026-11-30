@@ -433,7 +433,20 @@ A companion (`rules/companions.ts`: cohort, familiar, animal companion, mount, e
   Lookups are capped per player turn, so the AI reads a list page with a focus instead of guessing names.
 - **Creation follows the Core Rulebook steps** (`creation-script.ts`). Each step's changes are held until the player
   answered it, and `character-check.ts` (no AI in it) must pass before the creation ends. Errors hold it open, and
-  warnings go to the player. An AI that ends its turn with its step open (changes made and no question, or telling the
+  warnings go to the player.
+- **Where a creation stands is worked out from the character** (`creation/creation-steps.ts`, `creationState`), never
+  from the AI's step. A step is done when its checks pass and the sheet shows what it decided, or the player confirmed
+  it (a concept, no traits: `setCreationDecision`). Every pick a feature leaves is a **sub-step** that holds its step
+  open: a class feature's `choice`, a `picks` level, a `classOptions` count, a caster's school or domains, a favored
+  class bonus, a linked companion, and a library copy's unmade choice (`Feature.libraryChoices`, made or changed with
+  `setLibraryPick`). An error a sub-step owns is told under it, not on its step.
+- **The creation bar** (`creation/creation-bar.component.ts`, deferred) shows the steps across the top of the sheet,
+  each ticked when done, with a pop-out of its choices, owed items and picks to make by hand. The player goes to any
+  step; opening one points the AI at it (`openCreationStep`, no undo step). A change the AI makes elsewhere ticks its
+  step and leaves the bar where it is. **Only the player ends a creation**, with Done (`finishCreation`), once every step
+  is done. `complete_creation_step` records a step's decision and moves on; at the last step it sends the AI back to the
+  first step not done (`creationLeft`, also in every `get_creation_step`). A new character starts its creation at once,
+  with or without the AI. Companion and level-up scripts still end by their last step. An AI that ends its turn with its step open (changes made and no question, or telling the
   player the character is done) is sent back once to finish it (`unfinishedStepNote`). The player's choices are held
   to the player's own words: text the app writes for the player (a point buy confirmed) is not counted as theirs.
 - **A character can be made above 1st level.** The concept step sets `startingLevel` (`set_character_details

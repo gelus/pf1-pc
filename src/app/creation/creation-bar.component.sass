@@ -1,0 +1,136 @@
+// the creation's steps above the sheet, and the pop-out of the one opened
+:host
+  display: block
+  position: sticky
+  top: 0
+  z-index: 20
+  background: var(--surface)
+  border-bottom: 1px solid var(--rule)
+  margin-bottom: var(--space-4)
+
+.creation-bar
+  display: flex
+  align-items: center
+  gap: var(--space-2)
+  padding: var(--space-2) 0
+
+.creation-bar__steps
+  display: flex
+  gap: var(--space-1)
+  list-style: none
+  margin: 0
+  padding: 0
+  overflow-x: auto
+  scrollbar-width: none
+  flex: 1
+  min-width: 0
+
+.creation-bar__done
+  flex: none
+
+.creation-step
+  all: unset
+  cursor: pointer
+  display: inline-flex
+  align-items: center
+  gap: var(--space-1)
+  white-space: nowrap
+  padding: 4px 10px
+  border: 1px solid var(--rule-strong)
+  border-radius: var(--radius-full)
+  font: 600 12px/16px var(--font-sans)
+  color: var(--ink-muted)
+  &:hover
+    background: var(--brand-tint)
+  &:focus-visible
+    outline: 2px solid var(--focus)
+  &.done
+    color: var(--positive)
+    border-color: var(--positive)
+  &.open
+    background: var(--brand-tint)
+    color: var(--brand-text)
+    border-color: var(--brand)
+
+.creation-step__mark
+  min-width: 1em
+  text-align: center
+
+.creation-step__count
+  font-size: 11px
+  padding: 0 6px
+  border-radius: var(--radius-full)
+  background: var(--warning)
+  color: var(--surface)
+
+.creation-pop
+  padding: var(--space-3) 0 var(--space-4)
+  max-height: 60vh
+  overflow-y: auto
+  h3
+    margin: 0
+    font: 600 16px/24px var(--font-display)
+  h4
+    margin: var(--space-3) 0 var(--space-1)
+
+.creation-pop__head
+  display: flex
+  align-items: center
+  gap: var(--space-2)
+
+.creation-pop__spacer
+  flex: 1
+
+.creation-pop__list
+  list-style: none
+  margin: var(--space-1) 0
+  padding: 0
+  display: flex
+  flex-direction: column
+  gap: var(--space-1)
+  li
+    font: 14px/20px var(--font-sans)
+    color: var(--ink)
+  .owed
+    color: var(--ink)
+  &.warnings li
+    color: var(--warning)
+
+.box
+  color: var(--ink-muted)
+  margin-right: var(--space-1)
+
+.sub__title
+  font-weight: 600
+
+.sub__value
+  color: var(--ink-muted)
+  margin-left: var(--space-2)
+
+.sub__pick
+  display: flex
+  flex-wrap: wrap
+  gap: var(--space-1)
+  margin: var(--space-1) 0 0 var(--space-6)
+  select, input
+    max-width: 240px
+
+.creation-pop__confirm
+  display: flex
+  flex-direction: column
+  gap: var(--space-1)
+  margin-top: var(--space-3)
+  textarea
+    width: 100%
+    box-sizing: border-box
+  .sub__pick
+    margin-left: 0
+
+.creation-pop__decision
+  margin: var(--space-3) 0 0
+  font: 14px/20px var(--font-sans)
+
+.creation-pop__message
+  color: var(--negative)
+  font: 14px/20px var(--font-sans)
+  margin: var(--space-2) 0 0

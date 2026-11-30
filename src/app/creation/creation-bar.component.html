@@ -1,0 +1,113 @@
+<!-- the creation's steps: each a pill, ticked when done, its pop-out below the bar -->
+<div class="creation-bar" role="region" aria-label="Character creation">
+  <ol class="creation-bar__steps">
+    @for (step of state().steps; track step.id; let i = $index) {
+      <li>
+        <button type="button" class="creation-step" [class.done]="step.done" [class.open]="open() === step.id"
+                [attr.aria-expanded]="open() === step.id" (click)="toggle(step)"
+                [title]="step.done ? step.title + ': done' : step.title + ': ' + owedCount(step) + ' left'">
+          <span class="creation-step__mark" aria-hidden="true">{{step.done ? '✓' : i + 1}}</span>
+          <span class="creation-step__title">{{step.title}}</span>
+          @if (!step.done && step.substeps.length && owedCount(step)) {
+            <span class="creation-step__count" [attr.aria-label]="owedCount(step) + ' left'">{{owedCount(step)}}</span>
+          }
+        </button>
+      </li>
+    }
+  </ol>
+  <button type="button" class="creation-bar__done pf-btn pf-btn--sm" [class.pf-btn--secondary]="!state().ready"
+          [disabled]="!state().ready" (click)="done()"
+          [title]="state().ready ? 'Finish the creation' : 'Still to do: ' + left().join(', ')">Done</button>
+</div>
+
+@if (openStep(); as step) {
+  <div class="creation-pop" role="dialog" [attr.aria-label]="step.title">
+    <div class="creation-pop__head">
+      <h3>{{step.title}}</h3>
+      @if (step.done) { <span class="pf-tag pf-tag--pos">done</span> } @else { <span class="pf-tag">open</span> }
+      <span class="creation-pop__spacer"></span>
+      <button type="button" class="pf-btn pf-btn--quiet pf-btn--sm" (click)="ask(step)">Ask the AI</button>
+      <button type="button" class="pf-btn pf-btn--quiet pf-btn--sm" aria-label="Close" (click)="close()">✕</button>
+    </div>
+
+    @if (step.waitsFor.length) {
+      <p class="pf-small pf-muted">Builds on {{step.waitsFor.map(titleOf).join(', ')}}, not done yet.</p>
+    }
+
+    @if (step.owed.length) {
+      <ul class="creation-pop__list">
+        @for (owed of step.owed; track owed) {
+          <li class="owed"><span class="box" aria-hidden="true">☐</span> {{owed}}</li>
+        }
+      </ul>
+    }
+
+    @if (step.substeps.length) {
+      <h4 class="pf-label">Picks</h4>
+      <ul class="creation-pop__list">
+        @for (sub of step.substeps; track sub.id) {
+          <li [class.owed]="!sub.done">
+            <span class="box" aria-hidden="true">{{sub.done ? '☑' : '☐'}}</span>
+            <span class="sub__title">{{sub.title}}</span>
+            @if (sub.value) { <span class="sub__value">{{sub.value}}</span> }
+            @if (!sub.done && sub.owed.length && !sub.pick) { <div class="pf-small pf-muted">{{sub.owed[0]}}</div> }
+            @if (sub.pick && (!sub.done || sub.pick.kind === 'library')) {
+              <div class="sub__pick">
+                @for (option of optionsOf(sub); track option) {
+                  <button type="button" class="pf-btn pf-btn--secondary pf-btn--sm" [attr.aria-pressed]="sub.value?.toLowerCase() === option.toLowerCase()"
+                          (click)="pick(sub, option)">{{option}}</button>
+                }
+                @if (pickedBySkill(sub)) {
+                  <select class="pf-input" [attr.aria-label]="sub.title" (change)="pick(sub, $any($event.target).value)">
+                    <option value="">pick a skill…</option>
+                    @for (skill of skills; track skill) { <option [value]="skill" [selected]="sub.value === skill">{{skill}}</option> }
+                  </select>
+                }
+                @if (writtenIn(sub)) {
+                  <input class="pf-input" type="text" [attr.aria-label]="sub.title" [(ngModel)]="drafts[sub.id]" (keydown.enter)="pick(sub, drafts[sub.id])"/>
+                  <button type="button" class="pf-btn pf-btn--secondary pf-btn--sm" (click)="pick(sub, drafts[sub.id])">Set</button>
+                }
+              </div>
+            }
+          </li>
+        }
+      </ul>
+    }
+
+    @if (step.choices.length) {
+      <h4 class="pf-label">Chosen</h4>
+      <ul class="creation-pop__list">
+        @for (choice of step.choices; track $index) {
+          <li><span class="sub__title">{{choice.label}}</span> <span class="sub__value">{{choice.value}}</span>
+            @if (choice.libraryId) { <span class="pf-tag" [title]="choice.libraryId">library</span> }</li>
+        }
+      </ul>
+    }
+
+    @if (step.decision) {
+      <p class="creation-pop__decision"><span class="pf-label">Decided</span> {{step.decision}}
+        @if (step.confirmed) { <button type="button" class="pf-btn pf-btn--quiet pf-btn--sm" (click)="confirm(step, '')">Reopen</button> }</p>
+    }
+    @if (step.confirmable) {
+      <div class="creation-pop__confirm">
+        <label class="pf-label" [attr.for]="'decide-' + step.id">{{step.id === 'concept' ? 'The concept' : 'What was decided'}}</label>
+        <textarea class="pf-input" rows="2" [id]="'decide-' + step.id" [(ngModel)]="drafts[step.id]"></textarea>
+        <div class="sub__pick">
+          <button type="button" class="pf-btn pf-btn--sm" [disabled]="!(drafts[step.id] || '').trim()" (click)="confirm(step, drafts[step.id])">Confirm</button>
+          @if (step.id === 'traits') {
+            <button type="button" class="pf-btn pf-btn--secondary pf-btn--sm" (click)="confirm(step, 'no traits')">No traits</button>
+          }
+        </div>
+      </div>
+    }
+
+    @if (step.warnings.length) {
+      <ul class="creation-pop__list warnings">
+        @for (warning of step.warnings; track warning) { <li>⚠ {{warning}}</li> }
+      </ul>
+    }
+    @if (message()) { <p class="creation-pop__message" role="alert">{{message()}}</p> }
+  </div>
+} @else if (message()) {
+  <p class="creation-pop__message" role="alert">{{message()}}</p>
+}

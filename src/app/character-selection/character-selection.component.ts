@@ -23,6 +23,8 @@ export class CharacterSelectionComponent {
   // a blank character, opened on its sheet. with the AI, the sheet opens the chat to create it in conversation
   newCharacter(withAi = false){
     const newCharacter = new Character();
+    // its creation starts at once, with the AI or by hand: the creation bar takes it step by step to Done
+    newCharacter.creation = {step: 'concept', decisions: {}};
     this.characters.push(newCharacter);
     ls.setItem('character-'+newCharacter.id, newCharacter);
     this.updateLocalStorage();

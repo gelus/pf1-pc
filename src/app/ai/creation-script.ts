@@ -12,13 +12,11 @@ import {POINT_BUY_MAX, POINT_BUY_MIN} from '../rules/point-buy';
 import {parseJsonArg} from './json-arg';
 import {checkCreatedCharacter, checkCreationStep, checkLeveledCharacter, stepRequirements} from './character-check';
 import {LEVEL_UP_STEPS} from './level-up-script';
-import {levelUpAvailable, nextLevelXp, xpForLevel} from '../rules/experience';
+import {levelUpAvailable, nextLevelXp} from '../rules/experience';
 import {startingLevelOf} from '../rules/starting-wealth';
 import {CLASS_FEATURE_RECIPE} from './mechanics';
-import {RemainingStartingWealthPipe} from '../characterPipes/remaining-starting-wealth.pipe';
-import {copperToPurse, purseToCopper} from '../utils/wealth.util';
-import {Purse} from '../utils/item.class';
 import {ActionResult} from './play-actions';
+import {creationLeft, creationState} from '../creation/creation-steps';
 
 // the script of creating a character with the AI, the steps of the Core Rulebook (d20pfsrd, character creation):
 // ability scores, race, class, skills, feats, then the rest. each step has the questions the AI asks, how it helps,
@@ -378,8 +376,8 @@ export const CREATION_STEPS: CreationStep[] = [
       'Their backstory: where they come from, and what made them who they are?',
     ],
     guide: 'Suggest what fits the concept for what the player leaves open, then set_character_details with all of it, the deity the concept named too. '
-      + 'Completing this step ends the creation once the app\'s check of the whole character passes: get_creation_status shows it (check). '
-      + 'Fix each error it lists with the tools, asking the player where it is their choice.',
+      + 'The app\'s check of the whole character (get_creation_status, check) lists what is left: fix each error with the '
+      + 'tools, asking the player where it is their choice. The player ends the creation with Done on the creation bar.',
     tools: ['set_character_details'],
     completesWith: ['set_character_details'],
     answeredEarly: /\b(named|call(ed)? (him|her|them|it)|my name|\d+ ?(years|yrs|lbs|pounds)|lawful|chaotic|neutral (good|evil)|true neutral|worships?|deity)\b|\d'\s?\d+"/i,
@@ -395,8 +393,9 @@ export const CREATION_STEPS: CreationStep[] = [
     title: 'Review',
     ends: true,
     ask: ['Here is the character (hit points, AC, saves, initiative, attacks, skills): anything to change?'],
-    guide: 'The creation is over: read get_character_summary and show what the sheet worked out, from it (never your own '
-      + 'numbers), and ask if anything should change (edit_feature, edit_item and the other tools change it).',
+    guide: 'Every step is done: read get_character_summary and show what the sheet worked out, from it (never your own '
+      + 'numbers), and ask if anything should change (edit_feature, edit_item and the other tools change it). The player '
+      + 'ends the creation with Done on the creation bar above the sheet.',
     tools: [],
   },
 ];
@@ -650,12 +649,15 @@ const SUGGESTED: {[step: string]: string[]} = {
   feats: ['feat'], traits: ['trait'], equipment: ['weapon', 'armor', 'gear', 'magic item'], 'level-feats': ['feat'],
 };
 
-const stepView = (step: CreationStep, progress: CreationProgress) => ({
+const stepView = (step: CreationStep, progress: CreationProgress, service?: ApplyCharacterService) => ({
   step: step.id, title: step.title, number: `${stepsOf(progress).indexOf(step) + 1} of ${stepsOf(progress).length}`,
   ask: step.ask, guide: step.guide, tools: step.tools,
   // what the app checks before the step completes: built to it, the step completes at the first try
   ...(checkedBy(step).flatMap(stepRequirements).length ? {appRequires: checkedBy(step).flatMap(stepRequirements)} : {}),
   decidedSoFar: progress.decisions,
+  // a character's own creation: every step not done yet and what holds it open (the player may have done some by hand,
+  // or opened another step on the creation bar)
+  ...(!progress.script && service ? {creationLeft: creationLeft(creationState(service))} : {}),
   howTo: 'This is the step to ask about now, no need to read it again. When the player already answered all of it, '
     + 'make its changes now (player_answer: their words). Otherwise ask what is left (suggest answers from what they '
     + 'decided so far, and say why), then end your message and wait. Make the changes once they answered, then '
@@ -681,7 +683,7 @@ export const getCreationStep = (service: ApplyCharacterService, conversation: Cr
   if (conversation.asked?.step !== step.id) conversation.asked = {step: step.id, turn: conversation.playerTurns};
   // a companion: what it is and what its kind allows, for every step's suggestions
   const companion = companionLine(service.raw());
-  return {...stepView(step, progress), ...(companion ? {companion: `${service.raw().name} is ${companion}. `
+  return {...stepView(step, progress, service), ...(companion ? {companion: `${service.raw().name} is ${companion}. `
     + (service.raw().master?.kind === 'cohort' ? 'A cohort (the Leadership feat) is at least 2 levels below its leader: its level comes from the Leadership score (the feat\'s page, look it up), set it with set_character_details starting_level.' : '')} : {})};
 };
 
@@ -704,7 +706,7 @@ export const getLevelUpStep = (service: ApplyCharacterService, conversation: Cre
     return {step: step.id, title: step.title, note: 'this step was given in this turn already: ask its questions from that and end your message'};
   }
   if (conversation.asked?.step !== step.id) conversation.asked = {step: step.id, turn: conversation.playerTurns};
-  return {...stepView(step, progress), level: `${progress.fromLevel} -> ${(progress.fromLevel ?? 0) + 1}`, ...(notes.length ? {notes} : {})};
+  return {...stepView(step, progress, service), level: `${progress.fromLevel} -> ${(progress.fromLevel ?? 0) + 1}`, ...(notes.length ? {notes} : {})};
 };
 
 // trusted: the app completes it (completedBy), the player's answer was checked when the change was made
@@ -752,8 +754,11 @@ export const completeCreationStep = (
   const {step: next, filled} = nextStep(service, step.id, progress.decisions, steps);
   // the end: the app checks the whole character first, and holds the creation open until every error is fixed
   const ending = !next || !!next.ends;
-  const check = !ending ? undefined : leveling ? checkLeveledCharacter(service, progress.known)
-    : (progress.script ?? '') in COMPANION_STEPS ? {errors: [], warnings: [...companionWarnings(service.raw()), ...eidolonWarnings(service.raw(), service.applied())]} : checkCreatedCharacter(service);
+  // a character's own creation never ends here: the player ends it with the creation bar's Done, once every step is
+  // done (creation/creation-steps.ts). an AI that skipped around once ended a creation with its name never asked
+  const creating = !leveling && !((progress.script ?? '') in COMPANION_STEPS);
+  const check = !ending || creating ? undefined : leveling ? checkLeveledCharacter(service, progress.known)
+    : {errors: [], warnings: [...companionWarnings(service.raw()), ...eidolonWarnings(service.raw(), service.applied())]};
   if (check?.errors.length) {
     return {
       error: `nothing was changed: ${leveling ? 'the level up' : 'the character'} is not finished. Fix each of these with the tools (the steps they belong to can still be changed), asking the player where it is their choice, then complete "${step.title}" again`,
@@ -782,29 +787,34 @@ export const completeCreationStep = (
         ...(next ? {now: `${next.guide}${check?.warnings.length ? ` Your answer starts with what the app found, in plain words: ${check.warnings.join('; ')}.` : ''} Nothing more to complete.`} : {}),
       };
     }
-    // the review is the end: the character is created when it is reached, the AI shows it and the player changes what
-    // they want with the usual tools (the creation used to wait for a completion of the review the AI never sent)
+    // the last step reached: the AI goes back to a step that is not done, or, every step done, shows the character and
+    // tells the player to finish it with Done. it is never created here
     if (ending) {
-      // the starting gold not spent goes in the purse, as the new character page does on save (it stayed out of it)
-      const raw = service.raw();
-      const left = purseToCopper(new RemainingStartingWealthPipe().transform(raw));
-      const purse = left > 0 ? copperToPurse(purseToCopper({...new Purse(), ...(raw.wealth || {})}) + left, 'gp') : undefined;
-      // a character made above 1st level has the experience of its level
-      const xp = startingLevelOf(raw) > 1 ? xpForLevel(characterLevel(raw), raw.advancementTrack) : undefined;
-      service.update({creation: undefined, ...(purse ? {wealth: purse} : {}),
-        ...(xp !== undefined && xp > (Number(raw.experience) || 0) ? {experience: xp} : {})});
+      saveProgress(service, progress, {...progress, decisions});
+      const state = creationState(service);
+      const left = creationLeft(state);
+      const back = left.length ? stepById(left[0].step, steps) : undefined;
+      const at: CreationProgress = {...progress, decisions, step: back?.id ?? next?.id ?? step.id};
+      saveProgress(service, progress, at);
+      conversation.asked = {step: at.step, turn: conversation.playerTurns};
+      if (back) {
+        return {
+          done: `${step.title} done, and the creation is not: ${left.map(l => l.title).join(', ')} ${left.length > 1 ? 'are' : 'is'} not done`,
+          left, next: stepView(back, at, service),
+        };
+      }
+      const warnings = checkCreatedCharacter(service).warnings;
       return {
-        done: `${step.title} done: the character is created${purse ? `, the ${left / 100} gp of starting gold left put in the purse` : ''}`,
-        checked: check?.warnings.length ? `the app checked the character: tell the player of ${check.warnings.join('; ')}` : 'the app checked the character: nothing is missing',
-        // what the app found is said to the player in the AI's answer (a medium load went unmentioned)
-        ...(next ? {now: `${next.guide}${check?.warnings.length ? ` Your answer starts with what the app found, in plain words: ${check.warnings.join('; ')}.` : ''} Nothing more to complete.`} : {}),
+        done: `${step.title} done: every step of the creation is done`,
+        ...(next ? {now: `${next.guide} The player finishes the creation with Done on the creation bar above the sheet: tell them so. `
+          + `Never say the character is created before they do.${warnings.length ? ` Your answer starts with what the app found, in plain words: ${warnings.join('; ')}.` : ''}`} : {}),
       };
     }
     const now: CreationProgress = {...progress, step: next!.id, decisions};
     saveProgress(service, progress, now);
     conversation.asked = {step: next!.id, turn: conversation.playerTurns};
     const past = Object.keys(filled).map(id => stepById(id, steps)!.title);
-    return {done: `${step.title} done${past.length ? `, ${past.join(', ')} already on the sheet` : ''}`, next: stepView(next!, now)};
+    return {done: `${step.title} done${past.length ? `, ${past.join(', ')} already on the sheet` : ''}`, next: stepView(next!, now, service)};
   });
 };
 

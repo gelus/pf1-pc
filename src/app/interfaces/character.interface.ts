@@ -136,6 +136,9 @@ export class Feature {
   prerequisites?: string;
   // the library entry it was copied from ("racial-trait/dwarf/minesight"), see library/: the copy keeps all it needs
   libraryId?: string;
+  // the picks of its library entry's choices that it names (Skill Focus's skill, a human's +2): each with what it asks
+  // and the pick made, none while it is still owed ({choice:<id>} left in the copy). see library/library-choices.ts
+  libraryChoices?: LibraryPick[];
   // a form the character changes into (a condition: beast shape, wild shape), and what the form does, see rules/forms.ts
   form?: FormRules;
   // the level it applies from: a companion's own level (an animal companion growing at 4th or 7th), else the
@@ -290,6 +293,15 @@ export interface Race {
 // included ("spells.wizard.casterLevel[necromancy]": 0.25): the picks add up and the total is rounded down, as the
 // rules have it. an option that changes no number is told in its description and listed on the sheet
 // a pick a rule leaves to the player, named in its adjustments as {choice:<id>} ("energyResistance.{choice:energy}")
+// a choice of a library entry as a copy of it keeps it: what it asks, of what kind, and the player's pick once made
+export interface LibraryPick {
+  id: string;
+  label: string;
+  kind?: string;
+  options?: string[];
+  pick?: string;
+}
+
 export interface PickChoice {
   id: string;
   label: string;

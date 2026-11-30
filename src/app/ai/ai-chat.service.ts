@@ -137,6 +137,9 @@ const creationPrompt = [
   'complete_creation_step with what they decided, which gives the next step: ask its questions in the same message.',
   'Players often answer a step before it comes up (the race with the concept, the name early): then make its changes',
   'without asking again, with player_answer quoting their words. A point buy goes to the player with offer_point_buy, once.',
+  'The player sees the steps on the creation bar above the sheet and may do any of them by hand, or open another step',
+  'there: get_creation_step gives the step they are at and creationLeft, what is not done yet. Never tell the player the',
+  'character is finished: they end the creation with Done on the bar once every step is done.',
   PATHS_GUIDE,
 ];
 
