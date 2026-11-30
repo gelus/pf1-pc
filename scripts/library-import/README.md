@@ -78,3 +78,19 @@ Spells, by book (only books with a notice):
   creature it affects (damage, healing, a DC, the target's save against it, the hit points or attacks of what it
   creates, an area's numbers) is noted: `descriptionOnly` starting "no path:" when the spell has no effect, else a note
   naming the number ("+2, +1 more for every six caster levels, +5 at most").
+
+Items (library-items.ts), by category:
+
+- `item_pages.py` is what the item parsers share: a page fetched and cached (`.pages/items/`), its text as the library
+  keeps it (book marks cut), its sources, statistics, numbers, weights and prices, and a parsed item written to
+  `parsed/item/<category>/<slug>.json` (an item of no book with a notice is left out).
+- The parsers read the Archives of Nethys lists and every item's page, each rerunnable from the cache:
+  `parse_items_arms.py` (weapon, armor, shield, material), `parse_items_gear.py` (gear),
+  `parse_items_magic_arms.py` (weapon-ability, armor-ability, specific-weapon, specific-armor),
+  `parse_items_magic.py` (wondrous, ring, rod, staff). A page pricing several items (a backpack's kinds, a cloak's
+  grades) is one item with `variants`.
+- `gen_item.py <category> <book>` writes the entries of a category's items of one book from their parse and the
+  authoring file (`author/item/<category>/<book>.json`, by name): the page's numbers give the data (a weapon's table
+  row, armor's, a price, variants as grades), the authoring adds what only judgment gives (features, a material's or
+  special ability's rules, a specific item's base and parts, choices, examples) and puts the rest right. An item is
+  the Core Rulebook's when it is among its sources, else its first book's with a notice.

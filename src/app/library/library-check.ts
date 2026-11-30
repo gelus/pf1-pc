@@ -452,7 +452,8 @@ const itemShapeProblems = (entry: ItemEntry, library: LibraryEntry[]): string[] 
   if (needs[data.category] && !data[needs[data.category]]) problems.push(`${where}: a ${data.category} has its data.${String(needs[data.category])}`);
   const w = data.weapon;
   if (w) {
-    if (!['simple', 'martial', 'exotic'].includes(w.proficiency)) problems.push(`${where}: weapon.proficiency is simple, martial or exotic`);
+    // (ammunition takes the proficiency of what fires it)
+    if (!['simple', 'martial', 'exotic'].includes(w.proficiency ?? '') && !(w.use === 'ammunition' && !w.proficiency)) problems.push(`${where}: weapon.proficiency is simple, martial or exotic (left out for ammunition)`);
     if (!USES.includes(w.use)) problems.push(`${where}: weapon.use is one of ${USES.join(', ')}`);
     if (!DICE.test(w.damage ?? '')) problems.push(`${where}: weapon.damage is a Medium weapon's dice ("1d8"), "" for none`);
     if (w.damage && !CRITICAL.test((w.critical ?? '').replace(/[×–]/g, m => m === '×' ? 'x' : '-'))) problems.push(`${where}: weapon.critical as its table gives it ("19-20/x2", "x3")`);
@@ -500,7 +501,9 @@ const itemFactProblems = (entry: ItemEntry): string[] => {
   if (f['price'] !== undefined && !d.grades) same('price', /[a-z]/i.test(f['price']) && !/gp|sp|cp|pp/i.test(f['price']) ? undefined : (/^[—–-]+$/.test(f['price'].trim()) ? 0 : priceInGp(f['price'])), d.price);
   same('weight', factNumber(f['weight']), d.weight);
   if (d.weapon) {
-    if (f['damage'] !== undefined && f['damage'].trim().replace(/^[—–-]$/, '') !== (d.weapon.damage ?? '')) problems.push(`${entry.id}: its page's damage is ${f['damage']}, its data ${d.weapon.damage}`);
+    // (a double weapon's page gives both ends, "1d8/1d6")
+    const damage = d.weapon.double ? `${d.weapon.damage}/${d.weapon.double.damage}` : d.weapon.damage ?? '';
+    if (f['damage'] !== undefined && f['damage'].trim().replace(/^[—–-]$/, '') !== damage) problems.push(`${entry.id}: its page's damage is ${f['damage']}, its data ${d.weapon.damage}`);
     same('range', factNumber(f['range']), d.weapon.range ?? 0);
   }
   const armor = d.armor ?? d.shield;

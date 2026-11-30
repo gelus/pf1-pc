@@ -29,7 +29,8 @@ export type WeaponUse = 'unarmed' | 'light' | 'one-handed' | 'two-handed' | 'ran
 
 // a weapon as its table row gives it, for a Medium creature (a Small one's dice are worked out by size)
 export interface WeaponStats {
-  proficiency: 'simple' | 'martial' | 'exotic';
+  // left out for ammunition, which takes the proficiency of what fires it
+  proficiency?: 'simple' | 'martial' | 'exotic';
   use: WeaponUse;
   // its dice ("1d8"), "" for a weapon that deals none (a net); "19-20/x2", "x3"; "P or S"
   damage: string;
@@ -318,7 +319,7 @@ const weaponItem = (entry: ItemEntry, order: ItemOrder, lookup: Lookup, size: nu
     libraryId: entry.id, parts: partsOf(order), cost: gpToPurse(round2(price))});
   if (order.sizedFor) item.sizedFor = order.sizedFor;
   if (!ammunition) {
-    (item as Weapon).proficiency = stats.proficiency;
+    (item as Weapon).proficiency = stats.proficiency ?? '';
     (item as Weapon).special = [...stats.special];
     (item as Weapon).category = stats.use;
     const attacks = attacksOf(entry, stats, name, masterwork, enhancement, Number(order.rating) || 0);
