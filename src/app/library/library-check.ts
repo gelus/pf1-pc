@@ -435,6 +435,7 @@ export const entryProblems = (entry: LibraryEntry, service: ApplyCharacterServic
 // gives as any feature is held (the validator, its text, the builders' reading), and every example taken onto a blank
 // character, equipped: the name, price and weight it comes to and what the engine gives
 const DICE = /^(\d+d\d+|\d+)?$/;
+const EFFECTS = ['wondrous', 'ring', 'rod', 'staff', 'specific-weapon', 'specific-armor', 'weapon-ability', 'armor-ability'];
 const CRITICAL = /^((1[5-9])-20\/)?x[2-6]$|^(1[5-9])-20$|^x[2-6]$/i;
 const USES = ['unarmed', 'light', 'one-handed', 'two-handed', 'ranged', 'ammunition'];
 const APPLIES = {material: ['weapon', 'ammunition', 'armor', 'shield'], ability: ['melee', 'ranged', 'ammunition', 'armor', 'shield']};
@@ -535,6 +536,8 @@ const itemProblems = (entry: ItemEntry, service: ApplyCharacterService, library:
   const data = entry.data;
   const own = [...(data.features || []), ...(data.ability?.features || []), ...(data.material?.features || [])];
   if (!entry.examples?.length) problems.push(`${entry.id}: an example, what it comes to once taken`);
+  // what an item with effects does is its features, as a feat's is: its text's numbers are held to them
+  if (EFFECTS.includes(data.category) && !own.length) problems.push(`${entry.id}: what it does, as features (its description, with the adjustments its numbers give, or a note why none)`);
   (entry.examples || []).forEach((example, n) => {
     const where = `${entry.id} example ${n + 1}`;
     const order = {...(example.item || {})} as unknown as ItemOrder;

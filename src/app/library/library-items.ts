@@ -189,7 +189,7 @@ export interface ItemData {
   addOn?: AddOnData;
 }
 
-export type KitItem = {id: string; quantity?: number} | {spell: string; kind: 'potion' | 'scroll' | 'wand'; casterLevel?: number; quantity?: number};
+export type KitItem = {id: string; grade?: string; quantity?: number} | {spell: string; kind: 'potion' | 'scroll' | 'wand'; casterLevel?: number; quantity?: number};
 
 export type ItemEntry = LibraryEntryBase & {kind: 'item'; data: ItemData};
 

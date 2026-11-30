@@ -13,6 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from book_code import BOOKS
 from item_pages import slug
+from entry_parts import extras
 
 category, book = sys.argv[1], sys.argv[2]
 out = sys.argv[3] if len(sys.argv) > 3 else os.path.join(HERE, '..', '..', 'public', 'library')
@@ -73,6 +74,27 @@ def read_data(item):
     return data
 
 
+# what an item does is a feature, as a feat's is: an item with effects (a magic item, a quality, a material) that the
+# authoring gives no feature has its page's description as one with no adjustments, so the checks hold the numbers
+# its text gives to paths (or to the note saying why none)
+EFFECTS = {'wondrous', 'ring', 'rod', 'staff', 'specific-weapon', 'specific-armor', 'weapon-ability', 'armor-ability', 'material'}
+
+
+def description_of(item):
+    """its page's description: the text between **Description** and **Construction**, else its text past the stats"""
+    text = item['text']
+    m = re.search(r'\*\*Description\*\*\s*(.*?)(?=\n\*\*Construction\*\*|\Z)', text, re.S)
+    body = m.group(1) if m else re.sub(r'^.*?\n\n', '', text, count=1, flags=re.S)
+    return re.sub(r'\n{3,}', '\n\n', body).strip()
+
+
+def default_feature(item, data):
+    if category not in EFFECTS: return
+    holder = data['ability'] if category.endswith('-ability') else data.setdefault('material', {}) if category == 'material' else data
+    if holder.get('features'): return
+    holder['features'] = [{'name': item['name'], 'description': description_of(item), 'adjustments': {}}]
+
+
 def merge(read, given):
     """the authoring's data over what was read: a key of it replaces the one read, a part's object (weapon, armor,
     ability, material) is merged key by key"""
@@ -110,11 +132,22 @@ for item in items:
     if a.get('skip'): skipped += 1; continue
     src = book_of(item)
     data = merge(read_data(item), a.get('data', {}))
+    default_feature(item, data)
+    # an authored feature's spell-like abilities ("sla": {"spells": [{"name": "Charm Monster", "uses": 3}], "ability":
+    # "cha", "casterLevel": 8}, at the item's caster level) and granted feats ("grantsFeat"), written from the rules'
+    # own pages as the race and trait generators write them
+    cites = set(a.get('cites', []))
+    for holder in (data, data.get('ability') or {}, data.get('material') or {}):
+        for f in holder.get('features') or []:
+            if 'sla' in f or 'grantsFeat' in f:
+                f['adjustments'] = extras(f, f['name'], cites)
+                f.pop('sla', None); f.pop('grantsFeat', None)
+    cites.discard(src['book'])
     examples = a.get('examples') or [e for e in [default_example(item, data)] if e]
     entry = {'id': f"item/{category}/{slug(item['name'])}", 'kind': 'item', 'name': item['name'],
              **({'aliases': a['aliases']} if a.get('aliases') else {}),
              'source': {'book': src['book'], 'page': src['page'], 'url': item['url']},
-             **({'cites': sorted(a['cites'])} if a.get('cites') else {}), 'schemaVersion': 1, 'text': item['text'],
+             **({'cites': sorted(cites)} if cites else {}), 'schemaVersion': 1, 'text': item['text'],
              **({'tags': a['tags']} if a.get('tags') else {}),
              'facts': {k: v for k, v in (item.get('facts') or {}).items() if v is not None},
              **({'choices': a['choices']} if a.get('choices') else {}),

@@ -160,7 +160,7 @@ export const takeItem = async (service: ApplyCharacterService, library: LibraryS
     const parts = await entriesFor(library, contents.flatMap(c => 'id' in c ? [c.id] : []));
     const spells = new Map(await Promise.all(contents.flatMap(c => 'spell' in c ? [c.spell] : []).map(async id => [id, await library.get(id)] as const)));
     const made = contents.map(c => 'id' in c
-      ? composeItem({base: c.id, quantity: c.quantity}, id => parts.get(id), Number(service.applied().size ?? 4))
+      ? composeItem({base: c.id, grade: c.grade, quantity: c.quantity}, id => parts.get(id), Number(service.applied().size ?? 4))
       : spellItem({spell: c.spell, kind: c.kind, casterLevel: c.casterLevel, quantity: c.quantity}, spells.get(c.spell) as Parameters<typeof spellItem>[1]));
     const problems = made.flatMap(m => m.problems);
     if (problems.length) return {error: `nothing was added: ${base.name} could not be put together`, problems};
