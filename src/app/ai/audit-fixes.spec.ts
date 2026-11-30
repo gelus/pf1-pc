@@ -50,18 +50,18 @@ describe('fixes from the audit of two created casters', () => {
     expect((service.raw().inventory[1].features[0].adjustments as any).melee[0].light).toBeTrue();
   });
 
-  it('applies the bonuses of an entry a feature gives in the defensive abilities, not the character\'s own entries there', () => {
+  it('applies the bonuses of an entry a feature gives in the defensive abilities, and not again a copy of a feature kept there', () => {
     const base = Number(service.applied().ac);
     const raw = service.raw();
     raw.feats.push(new Feature({name: 'Shield Stance', description: '', adjustments: {
       defensiveAbilities: {name: 'Shield Stance', description: 'on in the stance', active: true, adjustments: {ac: {value: 2, type: 'dodge'}}},
     }}));
-    // an older character's copy of a class feature, kept for show
-    raw.specialQuality = [new Feature({name: 'Copy', description: '', adjustments: {ac: 5}})];
+    // an older character's copy of a feature it has, kept for show (ownListFeatures)
+    raw.specialQuality = [new Feature({name: 'Shield Stance', description: '', adjustments: {ac: 5}})];
     service.update();
     expect(service.applied().ac).toBe(base + 2);
     expect(service.adjustmentsMap['ac'].some(e => e.origin === 'Shield Stance')).toBeTrue();
-    expect(service.adjustmentsMap['ac'].some(e => e.origin === 'Copy')).toBeFalse();
+    expect(service.adjustmentsMap['ac'].some(e => e.value === 5)).toBeFalse();
   });
 
   it('asks for every standard racial trait the race page lists, or the alternate one replacing it', async () => {

@@ -96,4 +96,23 @@ describe('CreationBarComponent', () => {
     expect(el(fixture).querySelector('app-library-dialog')).not.toBeNull();
   });
 
+
+  let finishedInit = 0;
+  it('removes a trait or drawback the player took, and the step opens again', () => {
+    finishCharacter(service);
+    finishedInit = service.applied().init;
+    service.update({traits: [new Feature({name: 'Reactionary', description: '+2 init', adjustments: {init: 2}}), new Feature({name: 'Resilient', description: '+1 fort', adjustments: {}})],
+      drawbacks: [new Feature({name: 'Paranoid', description: 'a drawback', adjustments: {}})]});
+    const fixture = render();
+    pill(fixture, 'Traits').click();
+    fixture.detectChanges();
+    const removeOf = (name: string) => el(fixture).querySelector<HTMLButtonElement>(`[aria-label="Remove ${name}"]`)!;
+    removeOf('Paranoid').click();
+    fixture.detectChanges();
+    expect(service.raw().drawbacks).toEqual([]);
+    removeOf('Reactionary').click();
+    fixture.detectChanges();
+    expect(service.raw().traits.map(t => t.name)).toEqual(['Resilient']);
+    expect(service.applied().init).toBe(finishedInit);
+  });
 });

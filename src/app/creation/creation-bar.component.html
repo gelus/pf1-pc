@@ -33,6 +33,9 @@
       <button type="button" class="pf-btn pf-btn--quiet pf-btn--sm" aria-label="Close" (click)="close()">✕</button>
     </div>
 
+    @if (step.id === 'ability-scores') {
+      <app-ability-scores-panel></app-ability-scores-panel>
+    }
     @if (step.waitsFor.length) {
       <p class="pf-small pf-muted">Builds on {{step.waitsFor.map(titleOf).join(', ')}}, not done yet.</p>
     }
@@ -69,7 +72,11 @@
       <h4 class="pf-label">Chosen</h4>
       <ul class="creation-pop__list">
         @for (choice of step.choices; track $index) {
-          <li><span class="sub__title">{{choice.label}}</span> <span class="sub__value">{{choice.value}}</span></li>
+          <li><span class="sub__title">{{choice.label}}</span> <span class="sub__value">{{choice.value}}</span>
+            @if (choice.remove) {
+              <button type="button" class="creation-pop__remove pf-btn pf-btn--quiet pf-btn--sm" [attr.aria-label]="'Remove ' + choice.value"
+                      [title]="'Remove ' + choice.value" (click)="remove(choice)">×</button>
+            }</li>
         }
       </ul>
     }

@@ -47,6 +47,22 @@ describe('CharacterSheetComponent', () => {
 
   const feature = (name: string, adjustments: any): Feature => new Feature({name, active: true, adjustments});
 
+  // the spell lists only for a character that has them
+  it('shows the spells and spell-like abilities only to a character that has them', () => {
+    const lists = () => [...fixture.nativeElement.querySelectorAll('app-spell-casting-list')].map((l: Element) => l.getAttribute('type'));
+    showCharacter(char => { char.classLevels = [classLevelFromPreset(CLASS_PRESETS.find(p => p.name === 'Fighter')!, 1, true)]; });
+    expect(lists()).toEqual([]);
+    expect(fixture.nativeElement.querySelector('.spell-lists')).toBeNull();
+    showCharacter(char => { char.classLevels = [classLevelFromPreset(CLASS_PRESETS.find(p => p.name === 'Wizard')!, 1, true)]; });
+    expect(lists()).toEqual(['spells']);
+    showCharacter(char => {
+      char.classLevels = [classLevelFromPreset(CLASS_PRESETS.find(p => p.name === 'Fighter')!, 1, true)];
+      char.race.features = [feature('Gnome Magic', {'spellLikeAbilities.gnome magic': {name: 'Gnome Magic', ability: 'cha', casterLevel: 0, concentration: 0,
+        spells: [{perDay: {total: 0, current: 0}, spells: [{name: 'Ghost Sound', uses: {total: 1, current: 1, per: 'day'}}]}]}})];
+    });
+    expect(lists()).toEqual(['spellLikeAbilities']);
+  });
+
   // leveling up goes through the AI: the link asks the chat for the next level
   it('asks the AI to level the character up from the level up link', () => {
     showCharacter(char => {

@@ -1,6 +1,7 @@
 import {CasterType, Feature, Spell, SpellCasting, SpellLevel, chargesPer} from '../interfaces/character.interface';
 import {Character} from '../utils/character.class';
 import {getByPath} from '../utils/object.util';
+import {featureKey} from '../utils/classlevel.class';
 
 // where the raw character keeps what a caster is made of: the caster itself (spells.<origin>) and the features that
 // add to it (a caster, its spell levels or its spells given as adjustments). what the character does with its spells
@@ -12,6 +13,18 @@ export type SpellCastingType = 'spells' | 'spellLikeAbilities';
 // the lists of features of the character, besides those of its class levels and its items
 export const FEATURE_LIST_LOCATIONS = ['race.features', 'conditions', 'feats', 'specialAttack', 'traits', 'drawbacks'];
 
+// the character's own entries in its defensive abilities and special qualities that apply: every one but a copy of a
+// feature it has already (older saves kept copies of their class features there, which would count twice), found by
+// its id or its name. an SQ the player adds (one giving a spell-like ability) applies as a feat does
+export const ownListFeatures = (char: Character): Feature[] => {
+  const had = [...(char.classLevels || []).flatMap(l => l.features || []), ...(char.race?.features || []),
+    ...(char.feats || []), ...(char.traits || []), ...(char.drawbacks || []), ...(char.specialAttack || [])];
+  const ids = new Set(had.map(f => f?.id).filter(Boolean));
+  const names = new Set(had.map(f => featureKey(f?.name || '')).filter(Boolean));
+  return [...(char.defensiveAbilities || []), ...(char.specialQuality || [])]
+    .filter(f => f && typeof f === 'object' && !ids.has(f.id) && !names.has(featureKey(f.name || '')));
+};
+
 // the active features that apply to the character: those of its class levels, its feature lists and its equipped items
 export const activeRawFeatures = (char: Character, locations: string[] = FEATURE_LIST_LOCATIONS): Feature[] => {
   const featureLists = locations
@@ -20,6 +33,7 @@ export const activeRawFeatures = (char: Character, locations: string[] = FEATURE
   return [
     ...(char.classLevels || []).flatMap(classLevel => classLevel.features || []),
     ...featureLists.flat(),
+    ...ownListFeatures(char),
     ...(char.inventory || []).filter(item => item.equipped).flatMap(item => item.features || []),
   ].filter(feature => feature && feature.active !== false);
 };

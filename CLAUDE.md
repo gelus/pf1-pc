@@ -230,8 +230,9 @@ they give**. That entry is where the sheet shows the checkbox, and the class fea
 `day` and `encounter` charges.
 
 Entries that features give in `defensiveAbilities` and `specialQuality` are applied after the equipped items, like
-`specialAttack` entries. The character's own entries in those two lists are display only: older saves keep copies of
-their class features there, and applying them would count them twice.
+`specialAttack` entries. The character's own entries in those two lists apply as feats do (an SQ the player adds,
+giving a spell-like ability), except a copy of a feature it has already, by id or name (`ownListFeatures`): older saves
+keep copies of their class features there, which would count twice.
 
 ### Style feats
 
@@ -577,7 +578,9 @@ the general path as before, which keeps being improved: an entry never stands in
   (alternate racial traits, two replacing one trait never together, its picks), the class panel (a new class or the
   next level of one, archetypes that trade the same feature never together, every favored class bonus, the hit die
   past 1st, an ability increase on a 4th), the feature panel (feats, or traits and drawbacks, taken one after another).
-  `app-choice-pick` is the one pick widget, the creation bar's too. `app-library-dialog` holds a panel (its head and the panel's
+  `app-choice-pick` is the one pick widget, the creation bar's too. The Ability scores step's pop-out holds
+  `app-ability-scores-panel` (`ability-scores/`): a point buy (the chat's widget, at the concept's points or 20) or the
+  scores entered as rolled or given, set by `setAbilityScores` as the AI's are. `app-library-dialog` holds a panel (its head and the panel's
   Take button stay in view); a From the library button opens it, the same in the creation bar's step pop-outs and on the
   sheet's race, classes, feats, traits and drawbacks. The panels are plain components, so a full-page
   flow or the level up can hold them inline.

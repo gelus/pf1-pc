@@ -160,8 +160,7 @@
               }
             </span>
           }
-          {{' '}}<button type="button" class="library-class pf-btn pf-btn--secondary pf-btn--sm sheet-library" (click)="libraryOpen.set('class')" title="Add a class level from the library">From the library</button>
-          @if (levelUpAvailable(char) || pendingAbilityIncreases(char)) {
+                    @if (levelUpAvailable(char) || pendingAbilityIncreases(char)) {
             <span class="advancement__todo">
               @if (levelUpAvailable(char)) {
                 <a class="level-up" (click)="levelUpWithAi(char)">Level up available</a>
@@ -239,6 +238,8 @@
           </div>
           <div class="pf-dialog__actions">
             <button type="button" class="open-retrain pf-btn pf-btn--quiet" (click)="levelOpen.set(false); retrainOpen.set(true)">Retrain…</button>
+            <button type="button" class="library-class pf-btn pf-btn--secondary" (click)="levelOpen.set(false); libraryOpen.set('class')"
+                    title="Add a class level from the library, by hand">Add a class level…</button>
             @if (levelUpAvailable(char)) {
               <button type="button" class="pf-btn pf-btn--secondary" (click)="levelOpen.set(false); levelUpWithAi(char)">Level up</button>
             }
@@ -371,10 +372,13 @@
             <span class="stat-line__items"><app-feature-list path='specialAttack' charType=applied display="inline"></app-feature-list></span>
           </div>
         </div>
-        <div class="spell-lists">
-          <app-spell-casting-list type="spellLikeAbilities" label="Spell-like Abilities" />
-          <app-spell-casting-list type="spells" label="Spells" />
-        </div>
+        <!-- each list only for a character that has it: a class that casts, a feature giving spell-like abilities -->
+        @if (hasCasters(char, 'spellLikeAbilities') || hasCasters(char, 'spells')) {
+          <div class="spell-lists">
+            @if (hasCasters(char, 'spellLikeAbilities')) { <app-spell-casting-list type="spellLikeAbilities" label="Spell-like Abilities" /> }
+            @if (hasCasters(char, 'spells')) { <app-spell-casting-list type="spells" label="Spells" /> }
+          </div>
+        }
       </section>
 
       <section class="statistics">

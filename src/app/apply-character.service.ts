@@ -45,7 +45,7 @@ import {carryingCapacity, loadFor, purseWeight, reducedSpeed} from './utils/encu
 import {RuleContext, RuleModule, conditionKey} from './rules/rule-module';
 import {RULE_MODULES} from './rules';
 import {
-  FEATURE_LIST_LOCATIONS, SpellCastingType, rawSpellArrays, rawSpellLevelSources, restSpellLevel,
+  FEATURE_LIST_LOCATIONS, SpellCastingType, ownListFeatures, rawSpellArrays, rawSpellLevelSources, restSpellLevel,
 } from './rules/spell-sources';
 import {RestOptions, RestSummary, restChange} from './rules/rest';
 import {tagItemAttacks} from './rules/attacks.util';
@@ -505,10 +505,12 @@ export class ApplyCharacterService {
       this.applyLateConditions(appliedChar, lateConditions);
     }
 
-    // the entries features give in the defensive abilities and special qualities apply, as those in the special attacks
-    // do (a defense the player switches on, its bonuses on its entry). the character's own entries there do not: they
-    // are kept for show, older characters keep copies of their class features there
-    const ownEntries = new Set([...(character.defensiveAbilities || []), ...(character.specialQuality || [])].map(f => f?.id));
+    // the entries in the defensive abilities and special qualities apply, as those in the special attacks do (a defense
+    // the player switches on, its bonuses on its entry): those features give, and the character's own (an SQ the player
+    // added). an own entry that copies a feature the character has (older saves kept copies of their class features
+    // there) is kept for show only, or it would count twice (ownListFeatures)
+    const applying = new Set(ownListFeatures(character).map(f => f.id));
+    const ownEntries = new Set([...(character.defensiveAbilities || []), ...(character.specialQuality || [])].map(f => f?.id).filter(id => !applying.has(id)));
     for (const list of ['defensiveAbilities', 'specialQuality'] as const) {
       const entries = ([] as Feature[]).concat((appliedChar[list] as unknown as Feature | Feature[]) || []);
       this.applyFeatureList(appliedChar, entries.filter(entry => entry && typeof entry === 'object' && !ownEntries.has(entry.id)

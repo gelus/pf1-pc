@@ -46,7 +46,8 @@
   gap: var(--space-2)
   align-items: center
 
-// the panel's Take button: always in view at the bottom of the dialog, however long the entry
+// the panel's Take button: always in view at the bottom of the dialog, however long the entry, at its right (a note
+// on the left)
 .panel__detail > .panel__actions
   position: sticky
   bottom: 0
@@ -54,6 +55,11 @@
   background: var(--surface-raised)
   border-top: 1px solid var(--rule)
   padding: var(--space-3) 0
+  justify-content: flex-end
+  .pf-btn--primary
+    order: 2
+  > :not(.pf-btn--primary)
+    margin-right: auto
 
 .panel__status
   font: 600 13px/20px var(--font-sans)

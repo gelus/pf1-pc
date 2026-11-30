@@ -1,0 +1,44 @@
+// the base ability scores set by hand, in a step's pop-out
+.scores
+  display: flex
+  flex-direction: column
+  gap: var(--space-3)
+  margin-top: var(--space-2)
+
+.scores__methods
+  display: flex
+  gap: var(--space-1)
+  button[aria-selected="true"]
+    background: var(--brand-tint)
+    border-color: var(--brand)
+    color: var(--brand-text)
+
+.scores__grid
+  display: grid
+  grid-template-columns: repeat(6, minmax(64px, 1fr))
+  gap: var(--space-2)
+  @media (max-width: 520px)
+    grid-template-columns: repeat(3, 1fr)
+
+.scores__cell
+  display: flex
+  flex-direction: column
+  gap: 2px
+  align-items: flex-start
+
+.scores__actions
+  display: flex
+  gap: var(--space-2)
+
+.scores__final
+  margin: 0
+
+.scores__done
+  color: var(--positive)
+  margin: 0
+  font: 14px/20px var(--font-sans)
+
+.scores__error
+  color: var(--negative)
+  margin: 0
+  font: 14px/20px var(--font-sans)

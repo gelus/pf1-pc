@@ -346,6 +346,11 @@ export class CharacterSheetComponent {
 
   // the race's editor and the alignment chart, opened from the line under the name
   raceOpen = signal(false);
+  // a character with a caster of the kind: its class casts (spells), or a race trait, feat or item gives it spell-like
+  // abilities. the sheet shows that list only then
+  hasCasters(char: Character, type: 'spells' | 'spellLikeAbilities'): boolean {
+    return Object.keys(char[type] || {}).length > 0;
+  }
   // the library picker open, by what it picks
   libraryOpen = signal<LibraryPanelKind | undefined>(undefined);
   alignmentOpen = signal(false);

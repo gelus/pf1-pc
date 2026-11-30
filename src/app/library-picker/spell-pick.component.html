@@ -1,0 +1,32 @@
+<!-- spells picked from the library's: a search dropping the spells it finds, those picked as chips -->
+<div class="spell-pick">
+  <div class="spell-pick__chips" [attr.aria-label]="label() + ': picked'">
+    @for (name of chosen(); track name) {
+      <span class="pf-tag spell-pick__chip" [pfTip]="describe(name)" [pfTipLabel]="name" [pfTipNote]="stats(name)" tabindex="0">
+        {{name}} <button type="button" [attr.aria-label]="'Remove ' + name" (click)="remove(name)">×</button>
+      </span>
+    }
+    <span class="pf-small pf-muted">{{chosen().length}} of {{needed()}} picked</span>
+  </div>
+  @if (chosen().length < needed()) {
+    <div class="spell-pick__combo">
+      <input class="pf-input" type="search" role="combobox" [attr.aria-expanded]="open()" [attr.aria-label]="'Search ' + label()"
+             placeholder="Search spells…" [ngModel]="text()" (ngModelChange)="text.set($event); open.set(true)"
+             (focus)="open.set(true)" (blur)="open.set(false)" (keydown.escape)="open.set(false)"
+             (keydown.enter)="found().length && add(found()[0].name)"/>
+      @if (open()) {
+        <ul class="spell-pick__list" role="listbox" [attr.aria-label]="label()">
+          @for (row of found(); track row.id) {
+            <li role="option" class="spell-pick__option" (mousedown)="$event.preventDefault(); add(row.name)"
+                [pfTip]="describe(row.name)" [pfTipLabel]="row.name" [pfTipNote]="stats(row.name)">
+              <span class="spell-pick__name">{{row.name}}</span>
+              <span class="pf-small pf-muted">{{row.facts?.['school']}}</span>
+            </li>
+          } @empty {
+            <li class="pf-small pf-muted spell-pick__empty">No spell of the library matches.</li>
+          }
+        </ul>
+      }
+    </div>
+  }
+</div>

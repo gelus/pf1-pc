@@ -7,7 +7,8 @@ import {setFavoredClassBonus, setFeatureChoice} from '../ai/level-up';
 import {ChatRequestsService} from '../ai-chat/chat-requests.service';
 import {ChoicePickComponent} from '../library-picker/choice-pick.component';
 import {LibraryDialogComponent, LibraryPanelKind} from '../library-picker/library-dialog.component';
-import {CreationStepState, CreationSubstep, creationState, openCreationStep, setCreationDecision} from './creation-steps';
+import {AbilityScoresPanelComponent} from '../ability-scores/ability-scores-panel.component';
+import {CreationChoice, CreationStepState, CreationSubstep, creationState, openCreationStep, setCreationDecision} from './creation-steps';
 import {finishCreation} from './finish-creation';
 
 // the creation's steps across the top of the sheet: each ticked once it is done (worked out from the character, see
@@ -16,7 +17,7 @@ import {finishCreation} from './finish-creation';
 // ends the creation, and only once every step is done
 @Component({
   selector: 'app-creation-bar',
-  imports: [FormsModule, ChoicePickComponent, LibraryDialogComponent],
+  imports: [FormsModule, ChoicePickComponent, LibraryDialogComponent, AbilityScoresPanelComponent],
   templateUrl: './creation-bar.component.html',
   styleUrl: './creation-bar.component.sass',
 })
@@ -79,6 +80,14 @@ export class CreationBarComponent {
       ? setFavoredClassBonus(this.character, {level: sub.pick.level, favored_class_bonus: favored?.bonus, favored_class_option: favored?.option})
       : await setLibraryPick(this.character, this.library, sub.pick.featureId, sub.pick.choice.id, picked);
     this.message.set(String(result.error ?? ''));
+  }
+
+  // a feat, trait or drawback the player took, taken off again (one undo step): its sub-steps go with it
+  remove(choice: CreationChoice): void {
+    if (!choice.remove) return;
+    const list = this.character.raw()[choice.remove.list] || [];
+    const feature = list.find(f => f.id === choice.remove!.id);
+    if (feature) this.character.removeFeature(list, feature);
   }
 
   confirm(step: CreationStepState, decision: string | undefined): void {

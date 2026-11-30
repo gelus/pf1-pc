@@ -4,6 +4,7 @@ import {ComponentFixture} from '@angular/core/testing';
 import {ApplyCharacterService} from '../apply-character.service';
 import {Character} from '../utils/character.class';
 import {ChoicePickComponent} from './choice-pick.component';
+import {SpellPickComponent} from './spell-pick.component';
 import {LibraryPickerComponent} from './library-picker.component';
 import {RacePanelComponent} from './race-panel.component';
 import {ClassPanelComponent} from './class-panel.component';
@@ -50,7 +51,7 @@ describe('library pickers', () => {
     expect(picked).toBe('dex');
   });
 
-  it('picks spells of a list and level, as many as it takes, and offers the terrains', async () => {
+  it('picks spells of a list and level from a dropped list, each told on hover, and offers the terrains', async () => {
     const fixture = TestBed.createComponent(ChoicePickComponent);
     fixture.componentRef.setInput('kind', 'spell');
     fixture.componentRef.setInput('list', 'druid');
@@ -58,15 +59,25 @@ describe('library pickers', () => {
     fixture.componentRef.setInput('count', 2);
     let picked = '';
     fixture.componentInstance.picked.subscribe(v => picked = v);
-    await until(fixture, () => !!button(fixture, 'Light'), 'the druid 0 spells');
-    expect(button(fixture, 'Fireball')).toBeUndefined();
-    button(fixture, 'Light')!.click();
+    fixture.detectChanges();
+    const el: HTMLElement = fixture.nativeElement;
+    const pick = fixture.debugElement.query(d => d.componentInstance instanceof SpellPickComponent).componentInstance as SpellPickComponent;
+    el.querySelector<HTMLInputElement>('input[role=combobox]')!.dispatchEvent(new Event('focus'));
+    const option = (name: string) => [...el.querySelectorAll<HTMLElement>('[role=option]')].find(o => o.querySelector('.spell-pick__name')?.textContent === name);
+    await until(fixture, () => !!option('Light') && !!pick.describe('Light'), 'the druid 0 spells, read');
+    expect(option('Fireball')).toBeUndefined();
+    expect(pick.stats('Light')).toContain('evocation');
+    option('Light')!.dispatchEvent(new MouseEvent('mousedown'));
     fixture.detectChanges();
     expect(picked).toBe('');
-    button(fixture, 'Stabilize')!.click();
+    expect(option('Light')).toBeUndefined();
+    pick.text.set('stab');
+    fixture.detectChanges();
+    option('Stabilize')!.dispatchEvent(new MouseEvent('mousedown'));
     fixture.detectChanges();
     expect(picked).toBe('Light, Stabilize');
-    expect(button(fixture, 'Know Direction')!.disabled).toBeTrue();
+    expect(el.querySelectorAll('.spell-pick__chip').length).toBe(2);
+    expect(el.querySelector('input[role=combobox]')).toBeNull();
 
     const terrain = TestBed.createComponent(ChoicePickComponent);
     terrain.componentRef.setInput('kind', 'terrain');

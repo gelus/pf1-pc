@@ -1699,3 +1699,44 @@ describe('ApplyCharacterService specialties with ranks', () => {
     expect(skillRankBudget(service.applied()).spent).toBe(1);
   });
 });
+
+// the character's own special qualities and defensive abilities apply, as its feats do: an SQ the player added giving a
+// spell-like ability showed nothing. a copy of a class feature kept there by an older save is shown, never counted twice
+describe('ApplyCharacterService own special qualities', () => {
+  let service: ApplyCharacterService;
+  const sla = (name: string) => new Feature({name, description: 'a spell-like ability', adjustments: {
+    [`spellLikeAbilities.${name.toLowerCase()}`]: {name, ability: 'cha', casterLevel: 0, concentration: 0,
+      spells: [{perDay: {total: 0, current: 0}, spells: [{name: 'Ghost Sound', uses: {total: 1, current: 1, per: 'day', label: 'per day'}}]}]},
+  } as any});
+  beforeEach(() => {
+    TestBed.configureTestingModule({});
+    service = TestBed.inject(ApplyCharacterService);
+    const char = new Character();
+    char.classLevels = [new ClassLevel({name: 'Fighter', level: 1, hitDice: 10, features: [
+      new Feature({name: 'Bravery', adjustments: {'saves.will': 1} as any}),
+    ]})];
+    // an SQ of the player's, and an older save's copy of its class feature
+    char.specialQuality = [sla('Whispers'), new Feature({name: 'Bravery', adjustments: {'saves.will': 1} as any})];
+    char.defensiveAbilities = [new Feature({name: 'Thick Hide', adjustments: {ac: {value: 1, type: 'natural armor'}} as any})];
+    service.initializeCharacter(char);
+  });
+
+  it('applies an SQ the player added, its spell-like ability and its uses, and a defensive ability\'s bonus', () => {
+    const applied = service.applied();
+    expect(applied.spellLikeAbilities['whispers'].spells[0].spells.map(s => s.name)).toEqual(['Ghost Sound']);
+    expect(applied.ac).toBe(11);
+    // its uses are spent on the raw SQ, and come back with a rest
+    const ghost = () => service.applied().spellLikeAbilities['whispers'].spells[0].spells[0];
+    service.castSpell('spellLikeAbilities', 'whispers', 0, ghost());
+    expect(ghost().uses!.current).toBe(0);
+    expect(service.raw().specialQuality[0].adjustments['spellLikeAbilities.whispers'].spells[0].spells[0].uses.current).toBe(0);
+    service.restCaster('spellLikeAbilities', 'whispers');
+    expect(ghost().uses!.current).toBe(1);
+  });
+
+  it('counts a copy of a class feature once', () => {
+    const withCopy = service.applied().saves.will;
+    service.update({specialQuality: [service.raw().specialQuality[0]]});
+    expect(withCopy).toBe(service.applied().saves.will);
+  });
+});

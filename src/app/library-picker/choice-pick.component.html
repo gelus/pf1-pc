@@ -10,21 +10,7 @@
     </select>
   }
   @if (bySpell()) {
-    <div class="choice-pick__spells">
-      <div class="choice-pick__spell-head">
-        <input class="pf-input" type="search" [attr.aria-label]="'Search ' + label()" placeholder="Search spells…"
-               [ngModel]="spellText()" (ngModelChange)="spellText.set($event)"/>
-        <span class="pf-small pf-muted">{{chosen().length}} of {{needed()}} picked</span>
-      </div>
-      <div class="choice-pick__spell-list">
-        @for (spell of spells(); track spell.id) {
-          <button type="button" class="pf-btn pf-btn--secondary pf-btn--sm" [attr.aria-pressed]="chosen().includes(spell.name)"
-                  [disabled]="!chosen().includes(spell.name) && chosen().length >= needed()" (click)="toggleSpell(spell.name)">{{spell.name}}</button>
-        } @empty {
-          <span class="pf-small pf-muted">No spell of the library matches.</span>
-        }
-      </div>
-    </div>
+    <app-spell-pick [label]="label()" [list]="list()" [level]="level()" [count]="count()" [value]="value()" (picked)="picked.emit($event)"></app-spell-pick>
   }
   @if (writtenIn()) {
     <input class="pf-input" type="text" [attr.aria-label]="label()" [(ngModel)]="draft" (keydown.enter)="emit(draft)"/>

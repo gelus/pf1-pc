@@ -53,6 +53,8 @@ export interface CreationChoice {
   value: string;
   // the library entry it came from, to show its text
   libraryId?: string;
+  // a feat, trait or drawback the player took, which the step's pop-out removes: its list and id
+  remove?: {list: 'feats' | 'traits' | 'drawbacks', id: string};
 }
 
 export interface CreationStepState {
@@ -222,6 +224,7 @@ const companionSubsteps = (raw: Character): CreationSubstep[] => {
 // the choices a step made, as its log shows them
 const choicesOf = (step: string, raw: Character, applied: Character): CreationChoice[] => {
   const libraryOf = (id?: string) => id ? {libraryId: id} : {};
+  const removable = (list: 'feats' | 'traits' | 'drawbacks', feature: Feature) => feature.id ? {remove: {list, id: feature.id}} : {};
   switch (step) {
     case 'race': {
       if (!raw.race?.name) return [];
@@ -239,10 +242,10 @@ const choicesOf = (step: string, raw: Character, applied: Character): CreationCh
         ...(level.abilityIncrease ? [{label: 'Ability increase', value: level.abilityIncrease}] : []),
       ]);
     }
-    case 'feats': return (raw.feats || []).map(f => ({label: 'Feat', value: f.name || '', ...libraryOf(f.libraryId)}));
+    case 'feats': return (raw.feats || []).map(f => ({label: 'Feat', value: f.name || '', ...libraryOf(f.libraryId), ...removable('feats', f)}));
     case 'traits': return [
-      ...(raw.traits || []).map(f => ({label: 'Trait', value: f.name || '', ...libraryOf(f.libraryId)})),
-      ...(raw.drawbacks || []).map(f => ({label: 'Drawback', value: f.name || '', ...libraryOf(f.libraryId)})),
+      ...(raw.traits || []).map(f => ({label: 'Trait', value: f.name || '', ...libraryOf(f.libraryId), ...removable('traits', f)})),
+      ...(raw.drawbacks || []).map(f => ({label: 'Drawback', value: f.name || '', ...libraryOf(f.libraryId), ...removable('drawbacks', f)})),
     ];
     case 'skills': return Object.entries(applied.skills || {}).flatMap(([name, skill]) => [
       ...(skill?.ranks > 0 ? [{label: name, value: `${skill.ranks} rank${skill.ranks > 1 ? 's' : ''}`}] : []),

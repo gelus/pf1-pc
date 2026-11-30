@@ -1,0 +1,35 @@
+<!-- the base ability scores: a point buy, or the scores entered as rolled or given -->
+<div class="scores">
+  <div class="scores__methods" role="tablist" aria-label="How the scores are made">
+    <button type="button" role="tab" class="pf-btn pf-btn--secondary pf-btn--sm" [attr.aria-selected]="method() === 'point buy'"
+            (click)="method.set('point buy')">Point buy</button>
+    <button type="button" role="tab" class="pf-btn pf-btn--secondary pf-btn--sm" [attr.aria-selected]="method() === 'entered'"
+            (click)="method.set('entered')">Enter scores</button>
+  </div>
+
+  @if (method() === 'point buy') {
+    <app-point-buy-widget [scores]="pointBuyScores()" [budget]="budget()" (confirm)="setPointBuy($event)"></app-point-buy-widget>
+  } @else {
+    <p class="pf-small pf-muted">The base scores as rolled or given, before the race.</p>
+    <div class="scores__grid" role="group" aria-label="Base ability scores">
+      @for (ability of abilities; track ability) {
+        <label class="scores__cell">
+          <span class="pf-label">{{ability}}</span>
+          <input class="pf-input pf-input--num" type="number" min="3" max="20" [attr.aria-label]="ability"
+                 [ngModel]="entered()[ability]" (ngModelChange)="enter(ability, $event)"/>
+          <span class="pf-small pf-muted">{{modifier(entered()[ability])}}</span>
+        </label>
+      }
+    </div>
+    <div class="scores__actions">
+      <button type="button" class="pf-btn pf-btn--primary pf-btn--sm" (click)="setEntered()">Set scores</button>
+    </div>
+  }
+
+  <p class="pf-small scores__final"><span class="pf-label">On the sheet</span>
+    @for (ability of abilities; track ability; let last = $last) {
+      {{ability}} {{final()[ability]}}@if (!last) {, }
+    }
+  </p>
+  @if (message(); as m) { <p [class]="'scores__' + m.kind" role="status">{{m.text}}</p> }
+</div>
