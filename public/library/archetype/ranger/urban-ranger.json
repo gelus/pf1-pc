@@ -59,15 +59,42 @@
     "name": "Favored Community",
     "description": "At 3rd level, the urban ranger forms a bond with a community. While inside the limits of this community, he gains a +2 bonus on initiative checks and Knowledge (local), Perception, Stealth, and Survival skill checks. An urban ranger traveling through his favored community leaves no trail and cannot be tracked (although he may leave a trail if he so desires).\n\nAt 8th level, and every five levels thereafter, an urban ranger may select an additional favored community. In addition, at each such interval, the skill bonus and initiative bonus in any one favored community (including the one just selected, if so desired) increases by +2.\n\nFor the purposes of this ability, a community is any settlement consisting of 100 or more individuals. The community may be larger than this minimum. Outlying farms, fields, and houses are not considered part of a community. This ability replaces favored terrain.",
     "adjustments": {
-     "init[favored community]": 2,
-     "skills.knowledge.subSkills.local.value[favored community]": 2,
-     "skills.perception.value[favored community]": 2,
-     "skills.stealth.value[favored community]": 2,
-     "skills.survival.value[favored community]": 2
+     "init[{pick}]": {
+      "value": "{pick.amount}",
+      "type": "favored community"
+     },
+     "skills.knowledge.subSkills.local.value[{pick}]": {
+      "value": "{pick.amount}",
+      "type": "favored community"
+     },
+     "skills.perception.value[{pick}]": {
+      "value": "{pick.amount}",
+      "type": "favored community"
+     },
+     "skills.stealth.value[{pick}]": {
+      "value": "{pick.amount}",
+      "type": "favored community"
+     },
+     "skills.survival.value[{pick}]": {
+      "value": "{pick.amount}",
+      "type": "favored community"
+     }
     },
     "gainedAt": 3,
     "shownIn": "specialQuality",
-    "descriptionOnly": "no growth: its later communities, and which one each +2 goes to, are the player's picks"
+    "descriptionOnly": "each favored community is the pick of the level that gives it (3rd, 8th, 13th, 18th), at +2; each later one also raises one of them by 2; leaving no trail in it is at the table",
+    "picks": {
+     "at": [
+      3,
+      8,
+      13,
+      18
+     ],
+     "first": 2,
+     "by": 2,
+     "more": "one",
+     "label": "a community of 100 or more"
+    }
    },
    {
     "name": "Trapfinding",

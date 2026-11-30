@@ -13,7 +13,6 @@
   "class": "Monk",
   "replaced features": [
    "Purity of Body",
-   "Slow Fall",
    "High Jump",
    "Wholeness of Body",
    "Diamond Body",
@@ -37,7 +36,6 @@
    "name": "Qinggong Monk",
    "replaces": [
     "Purity of Body",
-    "Slow Fall",
     "High Jump",
     "Wholeness of Body",
     "Diamond Body",
@@ -51,16 +49,37 @@
    "partial": [
     "moon (17th)"
    ],
+   "tradesAt": {
+    "Slow Fall": [
+     4
+    ]
+   },
    "sourceUrl": "https://aonprd.com/ArchetypeDisplay.aspx?FixedName=Monk%20Qinggong%20Monk"
   },
   "features": [
    {
     "name": "Ki Power",
     "description": "A qinggong monk can select a ki power (see below) for which she qualifies in place of the following monk class abilities: slow fall (4th), high jump (5th), wholeness of body (7th), diamond body (11th), abundant step (12th), diamond soul (13th), quivering palm (15th), timeless body (17th), tongue of the sun and moon (17th), empty body (19th), and perfect self (20th). This replaces the monk class ability the qinggong monk gives up for this ki power. \n## Ki Powers\n Ki powers are abilities that draw on the power of a monk’s ki. The standard monk has several abilities that count as ki powers, such as wholeness of body, abundant step, and empty body. A qinggong monk can learn additional ki powers, which often replaces a non-ki monk ability such as purity of body. Ki powers are divided into three categories: feats, monk abilities, and spells.\n\nFeats: These ki powers duplicate the effects of specific feats. A monk does not need to qualify for a feat to select it as a ki power. For example, a qinggong monk can select Spring Attack as a ki power even if she doesn’t meet the prerequisites for selecting Spring Attack as a feat. Activating one of these ki powers is a free action on the monk’s turn; until the start of her next turn, the monk is treated as if she had that feat. Some of these ki powers that duplicate feats may also be activated as an immediate action; these powers are noted in the ki powers list.\n\nMonk Abilities: Some ki powers are standard monk abilities. Even if a qinggong monk selects a different ki power in place of a standard monk ability, she can select that monk ability later as one of her ki powers.\n\nSpells: These ki powers duplicate the effects of a spell, and are spell-like abilities. A qinggong monk’s class level is the caster level for these spell-like abilities, and she uses Wisdom to determine her concentration check bonus.",
-    "adjustments": {},
+    "adjustments": {
+     "classOptions.ki power": 1
+    },
     "gainedAt": 1,
     "shownIn": "specialAttack",
-    "descriptionOnly": "no path: its ki powers are the player's picks"
+    "descriptionOnly": "no path: each ki power is a class option of its own, one for each monk ability it stands in for, activated by spending ki points",
+    "grows": {
+     "classOptions.ki power": {
+      "4": 1,
+      "5": 2,
+      "7": 3,
+      "11": 4,
+      "12": 5,
+      "13": 6,
+      "15": 7,
+      "17": 9,
+      "19": 10,
+      "20": 11
+     }
+    }
    },
    {
     "name": "Requirements",

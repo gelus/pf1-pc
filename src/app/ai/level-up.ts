@@ -4,7 +4,7 @@ import {Feature, LevelPick} from '../interfaces/character.interface';
 import {formatProblems, hasErrors, validateFeature} from '../rules/adjustment-schema';
 import {CLASS_PRESETS, classLevelFromPreset} from '../rules/class-presets';
 import {
-  ABILITIES, SAVES, availableFeats, babFor, saveFor, isAbilityIncreaseLevel, isFavoredClassLevel, pendingAbilityIncreases,
+  ABILITIES, SAVES, availableFeats, babFor, saveFor, isAbilityIncreaseLevel, isFavoredClassLevel, pendingAbilityIncreases, featsTaken,
 } from '../rules/class-progression';
 import {levelUpAvailable, nextLevelXp} from '../rules/experience';
 import {Archetype, BabProgression, ClassLevel, FavoredClassBonus, Proficiencies, SaveName, archetypesOf, characterLevel, featureKey} from '../utils/classlevel.class';
@@ -18,6 +18,8 @@ import {lookedUpUrlFor, pageFactsFor, rulesTextFor} from './rules-lookup';
 import {pageFactProblems} from './page-facts';
 import {unmetRequirementsOf} from '../rules/prerequisites';
 import {classCasters} from '../rules/spellcasting';
+import {advancesWithMaster} from '../rules/companions';
+import {aKind, choiceShapeProblems, classSpellcastingOf, optionNamed} from '../rules/feature-choices';
 import {ActionResult} from './play-actions';
 import {alteredFeatures, applyArchetypes, archetypeProblems, archetypesFrom, archetypesOverview, replacedFeatures} from './archetypes';
 import {CasterChoices, archetypeCasting, casterChoicesFrom, castsSpells, setCasterChoices, spellcastingFrom} from './spells';
@@ -67,7 +69,7 @@ export const levelUpStatus = (service: ApplyCharacterService): object => {
     abilityIncreasesOwed: owedIncreases(levels),
     // what each class's archetypes trade away: a later level leaves those class features out
     ...(archetypesOverview(levels) ? {archetypes: archetypesOverview(levels)} : {}),
-    feats: {taken: (applied.feats || []).length, allowed: availableFeats(applied)},
+    feats: {taken: featsTaken(applied), allowed: availableFeats(applied)},
     skillRanks: {left: ranks.available - ranks.spent, total: ranks.available, maxPerSkill: Math.max(1, level)},
     coreClasses: CLASS_PRESETS.map(p => p.name),
     nextLevel: level + 1,
@@ -258,6 +260,11 @@ export const addClassLevel = (service: ApplyCharacterService, args: {[name: stri
   const levels = raw.classLevels || [];
   const className = text(args['class_name']);
   if (!className) return {error: 'class_name is the class the level is in'};
+  // a companion whose levels come from its master (an animal companion, a familiar, a mount, an eidolon) has no class
+  // levels: Ash the wolf was given a level of Druid, and its master's druid level twice over
+  if (raw.master && advancesWithMaster(raw)) {
+    return {error: `nothing was changed: ${aKind(raw.master.kind)} has no class levels, its level is its master's class level (set_companion classes): its Hit Dice, saves, skill ranks and feats come from that`};
+  }
   // what is missing to build the level at all: refused with everything else the call gets wrong
   const early: string[] = [];
   const newCharacterLevel = levels.length + 1;
@@ -555,11 +562,17 @@ export const addClassLevel = (service: ApplyCharacterService, args: {[name: stri
     if (twice.length) problems.push(`${twice.join(', ')}: the library's ${entry.name} gives ${twice.length > 1 ? 'these' : 'it'} already at this level, leave ${twice.length > 1 ? 'them' : 'it'} out of features (features are only what it lacks, a 1st-level choice's powers)`);
     features = [...library.features, ...features];
   }
+  // the picks of the features this level gains that leave one (a druid's nature bond: a domain or an animal companion),
+  // the player's: a level is refused until each has one of its options
+  const featureChoices = featureChoicesFrom(args['feature_choices'], features, entry.name, problems);
+  if (Object.keys(featureChoices).length) entry.choices = featureChoices;
+  // how the class casts once the picks change it (a druid's domain gives it domain slots, and so domains)
+  const castingNow = classSpellcastingOf([...ofClass, {...entry, features} as ClassLevel]) ?? entry.spellcasting;
   // the choices of its caster: a specialist's school, a domain caster's domains, once, at the class's first level
   let choices: CasterChoices = {};
-  if (entry.spellcasting && (entry.spellcasting.specialistSchool || entry.spellcasting.domainSlots)) {
+  if (entry.spellcasting && castingNow && (castingNow.specialistSchool || castingNow.domainSlots)) {
     const have = raw.spells?.[entry.spellcasting.origin] ?? {};
-    const read = casterChoicesFrom(args, entry.spellcasting, have);
+    const read = casterChoicesFrom(args, castingNow, have);
     problems.push(...read.problems);
     choices = read.choices;
   }
@@ -587,7 +600,7 @@ export const addClassLevel = (service: ApplyCharacterService, args: {[name: stri
     const after = service.applied();
     const ranks = skillRankBudget(after);
     const owed = owedIncreases(service.raw().classLevels || []);
-    const featsOwed = availableFeats(after) - (after.feats || []).length;
+    const featsOwed = availableFeats(after) - featsTaken(after);
     return {
       done: `level ${newCharacterLevel}: ${entry.name} ${entry.level}${newArchetypes.archetypes.length ? ` (${newArchetypes.archetypes.map(a => a.name).join(', ')})` : ''}${features.length ? ` with ${features.map(f => f.name).join(', ')}${unchecked(source!.basedOn!)}` : ''}`,
       ...(notes.length ? {notes} : {}),
@@ -727,5 +740,61 @@ export const setFavoredClassBonus = (service: ApplyCharacterService, args: {[nam
       ...(isNew ? {race: {...raw.race, favoredClassOptions: [...(raw.race?.favoredClassOptions || []), option!]}} : {}),
     });
     return {done: `${entry.name} ${entry.level} (character level ${at}) gives ${favored === 'hp' ? '+1 hp' : favored === 'skill' ? '+1 skill rank' : option!.description}`, hp: service.applied().hp};
+  });
+};
+
+// the player's picks for the features a level gains that leave one (Feature.choice), from add_class_level's
+// feature_choices ({"Nature Bond": "animal companion"}): each one an option of its feature, and every feature that
+// leaves a pick given one. the problems go on the list given, all at once
+const featureChoicesFrom = (
+  given: unknown, features: Feature[], className: string, problems: string[],
+): {[feature: string]: string} => {
+  const read = given === undefined || given === '' || given === null ? {value: {}}
+    : typeof given === 'string' ? parseJsonArg(given, 'feature_choices') : {value: given};
+  if ('error' in read && read.error) { problems.push(String(read.error)); return {}; }
+  const choosing = features.filter(feature => feature.choice?.options?.length);
+  for (const feature of choosing) problems.push(...choiceShapeProblems(feature));
+  const chosen: {[feature: string]: string} = {};
+  for (const [named, value] of Object.entries((read as {value?: unknown}).value as {[k: string]: unknown} || {})) {
+    const feature = choosing.find(f => featureKey(f.name || '') === featureKey(named));
+    if (!feature) { problems.push(`feature_choices: this level of ${className} gains no feature ${named} that leaves a pick (${choosing.map(f => f.name).join(', ') || 'none does'})`); continue; }
+    const option = optionNamed(feature, String(value ?? ''));
+    if (!option) { problems.push(`feature_choices: ${feature.name}'s ${feature.choice!.label} is one of ${feature.choice!.options.map(o => `"${o.name}"`).join(', ')}, not "${value}"`); continue; }
+    chosen[feature.name || named] = option.name;
+  }
+  for (const feature of choosing) {
+    if (chosen[feature.name || '']) continue;
+    problems.push(`feature_choices: ${feature.name} leaves ${feature.choice!.label} to the player (${feature.choice!.options.map(o => o.name).join(' or ')}): ask which, then give it, {"${feature.name}": "${feature.choice!.options[0].name}"}`);
+  }
+  return chosen;
+};
+
+
+// the player's pick for a feature a level the character has gained, that leaves one (a druid's nature bond): one
+// undo step. a level made by hand, or made before the feature kept its choice, picks it so
+export const setFeatureChoice = (service: ApplyCharacterService, args: {[name: string]: unknown}): ActionResult => {
+  const levels = service.raw().classLevels || [];
+  const named = text(args['feature']);
+  // the level that gained it: the one given, else the one level whose features have it
+  const at = args['level'] === undefined || args['level'] === '' ? undefined : Math.floor(Number(args['level']));
+  const holding = levels.map((level, i) => ({level, i})).filter(({level, i}) => (at === undefined || i === at - 1)
+    && (level.features || []).some(f => f.choice?.options?.length && featureKey(f.name || '') === featureKey(named)));
+  if (!holding.length) {
+    const any = levels.flatMap((level, i) => (level.features || []).filter(f => f.choice?.options?.length).map(f => `${f.name} (level ${i + 1})`));
+    return {error: `nothing was changed: no level${at ? ` ${at}` : ''} gains a feature ${named} that leaves a pick (${any.join(', ') || 'none does'})`};
+  }
+  if (holding.length > 1) return {error: `nothing was changed: ${named} is gained at levels ${holding.map(h => h.i + 1).join(', ')}: give level`};
+  const {level, i} = holding[0];
+  const feature = (level.features || []).find(f => featureKey(f.name || '') === featureKey(named))!;
+  const option = optionNamed(feature, text(args['option']));
+  if (!option) return {error: `nothing was changed: ${feature.name}'s ${feature.choice!.label} is one of ${feature.choice!.options.map(o => `"${o.name}"`).join(', ')}`};
+  return service.labelled(`${feature.name}: ${option.name}`, () => {
+    const classLevels = levels.map((l, n) => n === i ? {...l, choices: {...(l.choices || {}), [feature.name || named]: option.name}} : l);
+    service.update({classLevels});
+    return {
+      done: `${level.name} ${level.level}'s ${feature.name}: ${option.name}`,
+      ...(option.companion ? {stillToDo: [`${aKind(option.companion.kind)} of its own, linked to the character (its creation is the next step, or the side bar's + )`]} : {}),
+      ...(option.spellcasting?.domainSlots ? {alsoNeeds: ['its domain (set_caster_choices domains), from the domains the feature lists']} : {}),
+    };
   });
 };

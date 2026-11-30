@@ -535,10 +535,22 @@
    {
     "name": "Mercy",
     "description": "At 3rd level, and every three levels thereafter, a paladin can select one mercy. Each mercy adds an effect to the paladin's lay on hands ability. Whenever the paladin uses lay on hands to heal damage to one target, the target also receives the additional effects from all of the mercies possessed by the paladin. A mercy can remove a condition caused by a curse, disease, or poison without curing the affliction. Such conditions return after 1 hour unless the mercy actually removes the affliction that causes the condition.\n\nAll available mercy options can be found **here**.\n\nThese abilities are cumulative. For example, a 12th-level paladin's lay on hands ability heals 6d6 points of damage and might also cure fatigued and exhausted conditions as well as removing diseases and neutralizing poisons. Once a condition or spell effect is chosen, it can't be changed.",
-    "adjustments": {},
+    "adjustments": {
+     "classOptions.mercy": 1
+    },
     "gainedAt": 3,
     "shownIn": "specialAttack",
-    "descriptionOnly": "no path: each mercy is a class option the player picks"
+    "descriptionOnly": "no path: each mercy taken is a feature of its own, a class option, and what it adds to lay on hands is used at the table",
+    "grows": {
+     "classOptions.mercy": {
+      "3": 1,
+      "6": 2,
+      "9": 3,
+      "12": 4,
+      "15": 5,
+      "18": 6
+     }
+    }
    },
    {
     "name": "Channel Positive Energy",
@@ -561,7 +573,24 @@
     "adjustments": {},
     "gainedAt": 5,
     "shownIn": "specialQuality",
-    "descriptionOnly": "no path: the bond (a weapon or a mount) is the player's pick"
+    "descriptionOnly": "no path: what the bond gives is its option's: its weapon's enhancement, used at the table, or a mount of its own",
+    "choice": {
+     "label": "the bond",
+     "options": [
+      {
+       "name": "weapon",
+       "description": "once a day, a celestial spirit enhances its weapon for 1 minute per paladin level"
+      },
+      {
+       "name": "mount",
+       "description": "a mount of its own, at its paladin level",
+       "companion": {
+        "kind": "mount",
+        "levelOffset": 0
+       }
+      }
+     ]
+    }
    },
    {
     "name": "Aura of Resolve",

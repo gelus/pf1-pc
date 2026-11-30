@@ -11,6 +11,8 @@
     "watch": "ng build --watch --configuration development",
     "pretest": "npm run library",
     "test": "ng test --watch=false --browsers=ChromeHeadlessNoSandbox",
+    "test:quick": "node scripts/test-quick.mjs",
+    "check:library": "node scripts/check-library.mjs",
     "serve:ssr:pf1-character-app": "node dist/pf1-character-app/server/server.mjs",
     "e2e": "ng e2e",
     "deploy": "npm run build && firebase deploy --only hosting",

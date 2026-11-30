@@ -1,9 +1,45 @@
-{"archetype": {"class": "barbarian", "url": "https://aonprd.com/ArchetypeDisplay.aspx?FixedName=Barbarian%20Raging%20Cannibal",
-  "examples": [{"level": 6, "expect": {"damageReduction.-": null}}]},
+{
+ "archetype": {
+  "class": "barbarian",
+  "url": "https://aonprd.com/ArchetypeDisplay.aspx?FixedName=Barbarian%20Raging%20Cannibal",
+  "examples": [
+   {
+    "level": 6,
+    "expect": {
+     "damageReduction.-": null
+    }
+   }
+  ]
+ },
  "features": {
-  "Animal Fury": {"descriptionOnly": "no path: the animal fury rage power is her first pick, a class option of its own", "shownIn": "specialAttack"},
-  "Consume Vigor": {"shownIn": "specialAttack"},
-  "Intimidating Gouge": {"descriptionOnly": "no path: the Intimidate bonus after a critical bite lasts the rage, judged at the table", "shownIn": "specialAttack"},
-  "Feed from Fury": {"descriptionOnly": "no path: the temporary hit points from a critical bite are taken at the table", "shownIn": "specialAttack"},
-  "Razor-Toothed Fury": {"descriptionOnly": "no path: the bleed traded for an attack penalty is chosen with each bite", "shownIn": "specialAttack"},
-  "Rage Powers": {"skip": true}}}
+  "Animal Fury": {
+   "descriptionOnly": "no path: her 2nd-level rage power is animal fury, its bite while raging told by that rage power's rules; it takes the rage power of 2nd level",
+   "shownIn": "specialAttack",
+   "tradesAt": {
+    "Rage Powers": [
+     2
+    ]
+   },
+   "alters": [],
+   "partial": []
+  },
+  "Consume Vigor": {
+   "shownIn": "specialAttack"
+  },
+  "Intimidating Gouge": {
+   "descriptionOnly": "no path: the Intimidate bonus after a critical bite lasts the rage, judged at the table",
+   "shownIn": "specialAttack"
+  },
+  "Feed from Fury": {
+   "descriptionOnly": "no path: the temporary hit points from a critical bite are taken at the table",
+   "shownIn": "specialAttack"
+  },
+  "Razor-Toothed Fury": {
+   "descriptionOnly": "picked in play: the -1 on the bite's attack roll for 2 bleed (-1 and +2 more at 10th and every 4 levels after) is taken with each bite",
+   "shownIn": "specialAttack"
+  },
+  "Rage Powers": {
+   "skip": true
+  }
+ }
+}

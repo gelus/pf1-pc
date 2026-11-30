@@ -12,7 +12,34 @@
  "features": {
   "Favored Yokai": {
    "shownIn": "specialAttack",
-   "descriptionOnly": "no path: its yokai, one at 1st level and another every 5 levels, are the player's picks; its bonus is against them"
+   "descriptionOnly": "each favored yokai is the pick of the level that gives it (1st, 5th, 10th, 15th, 20th), +2 on weapon attack and damage rolls against it; its check to identify one is at the table",
+   "adjustments": {
+    "attackRollBonus[{pick}]": {
+     "value": "{pick.amount}",
+     "type": "favored yokai"
+    },
+    "melee.*.damageBonus[{pick}]": {
+     "value": "{pick.amount}",
+     "type": "favored yokai"
+    },
+    "ranged.*.damageBonus[{pick}]": {
+     "value": "{pick.amount}",
+     "type": "favored yokai"
+    }
+   },
+   "picks": {
+    "at": [
+     1,
+     5,
+     10,
+     15,
+     20
+    ],
+    "first": 2,
+    "by": 0,
+    "more": "all",
+    "label": "a yokai: aberration, dragon, fey, magical beast, outsider (native) or undead (incorporeal)"
+   }
   },
   "Yokai Sense": {
    "shownIn": "specialQuality"

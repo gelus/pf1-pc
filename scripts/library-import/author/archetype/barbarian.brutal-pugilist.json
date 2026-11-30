@@ -1,7 +1,46 @@
-{"archetype": {"class": "barbarian", "url": "https://aonprd.com/ArchetypeDisplay.aspx?FixedName=Barbarian%20Brutal%20Pugilist",
-  "examples": [{"level": 5, "expect": {"bab": 5, "defensiveAbilities": []}}]},
+{
+ "archetype": {
+  "class": "barbarian",
+  "url": "https://aonprd.com/ArchetypeDisplay.aspx?FixedName=Barbarian%20Brutal%20Pugilist",
+  "examples": [
+   {
+    "level": 5,
+    "expect": {
+     "bab": 5,
+     "defensiveAbilities": []
+    }
+   }
+  ]
+ },
  "features": {
-  "Savage Grapple": {"descriptionOnly": "no path: halved grappled penalties and the attack of opportunity's +2 against that grapple are judged at the table", "shownIn": "specialAttack"},
-  "Pit Fighter": {"descriptionOnly": "no path: each maneuver, and whether its bonus goes to CMB or CMD, is the player's pick", "shownIn": "specialAttack"},
-  "Improved Savage Grapple": {"descriptionOnly": "no path: no grappled penalties and counting as a size larger against grab and swallow are judged at the table", "shownIn": "specialAttack"},
-  "Rage Powers": {"skip": true}}}
+  "Savage Grapple": {
+   "descriptionOnly": "no path: halved grappled penalties and the attack of opportunity's +2 against that grapple are judged at the table",
+   "shownIn": "specialAttack"
+  },
+  "Pit Fighter": {
+   "descriptionOnly": "no path: the +1 insight bonus (+2 in no armor) on the picked maneuver's CMB or to its CMD, at most twice a maneuver (once each), is judged at the table",
+   "shownIn": "specialAttack",
+   "picks": {
+    "at": [
+     3,
+     6,
+     9,
+     12,
+     15,
+     18
+    ],
+    "first": 0,
+    "by": 0,
+    "more": "all",
+    "label": "a combat maneuver, and whether its bonus goes on CMB or to CMD (\"trip CMB\")"
+   }
+  },
+  "Improved Savage Grapple": {
+   "descriptionOnly": "no path: no grappled penalties and counting as a size larger against grab and swallow are judged at the table",
+   "shownIn": "specialAttack"
+  },
+  "Rage Powers": {
+   "skip": true
+  }
+ }
+}

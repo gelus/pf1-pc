@@ -44,6 +44,18 @@
      "poison"
     ]
    }
+  },
+  {
+   "level": 1,
+   "abilityScores": {
+    "wis": 30
+   },
+   "featureChoices": {
+    "Nature Bond": "domain"
+   },
+   "expect": {
+    "spells.druid.domainSlots": true
+   }
   }
  ],
  "data": {
@@ -478,7 +490,27 @@
     "adjustments": {},
     "gainedAt": 1,
     "shownIn": "specialQuality",
-    "descriptionOnly": "no path: the bond (a domain or an animal companion) is the player's pick"
+    "descriptionOnly": "no path: what the bond gives is its option's: a domain (its powers are class options), or an animal companion of its own",
+    "choice": {
+     "label": "the bond",
+     "options": [
+      {
+       "name": "domain",
+       "description": "one of the cleric domains Air, Animal, Earth, Fire, Plant, Water or Weather: its powers at its druid level, and one domain spell slot a spell level",
+       "spellcasting": {
+        "domainSlots": true
+       }
+      },
+      {
+       "name": "animal companion",
+       "description": "an animal companion of its own, at its druid level",
+       "companion": {
+        "kind": "animal companion",
+        "levelOffset": 0
+       }
+      }
+     ]
+    }
    },
    {
     "name": "Nature Sense",

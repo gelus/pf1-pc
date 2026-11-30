@@ -38,10 +38,36 @@
    {
     "name": "Favored Yokai",
     "description": "A yokai hunter possesses a supernatural ability to sense beings connected to the spirit world, such as kami, oni, and ghosts, and is formidable at fighting them. At 1st level, a yokai hunter gains a +2 bonus on weapon attacks and damage rolls against one of the following creature types (and subtypes, if applicable), which are considered yokai for the purposes of this archetype: aberration, dragon, fey, magical beast, outsider (native), and undead (incorporeal). (A GM may choose to alter this list for the purposes of her campaign.) At 5th level and every five levels thereafter, a yokai hunter may select another favored yokai from this list, gaining a +2 bonus on weapon attacks and damage rolls against that yokai.\n\nIn addition, whenever a yokai hunter sees a favored yokai that is disguised or has not made its otherworldly essence known, he gains an automatic check to identify the creature as such. To make this check, a yokai hunter rolls 1d20 and adds his yokai hunter level and Charisma modifier (DC 10 + 1/2 the yokai’s Hit Dice + the yokai’s Cha modifier). A successful check means that the yokai hunter recognizes the creature’s ties to the spiritual world. Regardless of whether the check is successful, a yokai hunter gains the bonus on weapon attacks and damage rolls against favored yokai.\n\nThis ability replaces favored enemy. Ranger abilities that rely on a favored enemy instead rely on this ability.",
-    "adjustments": {},
+    "adjustments": {
+     "attackRollBonus[{pick}]": {
+      "value": "{pick.amount}",
+      "type": "favored yokai"
+     },
+     "melee.*.damageBonus[{pick}]": {
+      "value": "{pick.amount}",
+      "type": "favored yokai"
+     },
+     "ranged.*.damageBonus[{pick}]": {
+      "value": "{pick.amount}",
+      "type": "favored yokai"
+     }
+    },
     "gainedAt": 1,
     "shownIn": "specialAttack",
-    "descriptionOnly": "no path: its yokai, one at 1st level and another every 5 levels, are the player's picks; its bonus is against them"
+    "descriptionOnly": "each favored yokai is the pick of the level that gives it (1st, 5th, 10th, 15th, 20th), +2 on weapon attack and damage rolls against it; its check to identify one is at the table",
+    "picks": {
+     "at": [
+      1,
+      5,
+      10,
+      15,
+      20
+     ],
+     "first": 2,
+     "by": 0,
+     "more": "all",
+     "label": "a yokai: aberration, dragon, fey, magical beast, outsider (native) or undead (incorporeal)"
+    }
    },
    {
     "name": "Yokai Sense",

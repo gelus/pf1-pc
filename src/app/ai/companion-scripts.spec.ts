@@ -22,7 +22,8 @@ describe('creating a familiar', () => {
     return Object.assign(new Character(), {name: 'Whiskers', master: {masterId: master.id, kind: 'familiar', copy: masterCopyOf(master, master)}});
   };
   const cat = () => setRace(service, {name: 'Cat', subtype: 'Animal', based_on: 'own knowledge', features: JSON.stringify([
-    {name: 'Cat', adjustments: {size: {value: 2, mode: 'set'}, 'speed.land': {value: 30, mode: 'set'}, senses: 'low-light vision, scent'}},
+    {name: 'Cat', adjustments: {size: {value: 2, mode: 'set'}, 'speed.land': {value: 30, mode: 'set'}, senses: 'low-light vision, scent',
+      melee: [{name: 'Claws', damage: '1d2', sizedFor: 2}, {name: 'Bite', damage: '1d3', sizedFor: 2}]}},
   ])}) as any;
 
   beforeEach(() => {
@@ -47,6 +48,7 @@ describe('creating a familiar', () => {
 
   it('goes from the creature to its master\'s classes, its name, and ends', () => {
     getCreationStep(service, conversation);
+    setAbilityScores(service, {scores: '{"str": 3, "dex": 15, "con": 8, "int": 2, "wis": 12, "cha": 7}', method: 'rolled'});
     const done = String(cat().done);
     const toClasses = completedBy(service, conversation, 'creature', 'set_race', {}, done) as any;
     expect(toClasses.next.step).toBe('grants');

@@ -52,6 +52,12 @@
               <button type="button" class="pay-gold pf-btn pf-btn--secondary pf-btn--sm" (click)="pay(message)">Pay {{message.pay.gp}} gp</button>
             }
           </div>
+        } @else if (message.role === 'next' && message.next) {
+          <!-- a companion its class feature gave, created next: opened only when the player clicks -->
+          <div class="message action next">
+            <span class="text">Next: {{message.text}}</span>
+            <button type="button" class="open-next pf-btn pf-btn--primary pf-btn--sm" (click)="chat.openNext(message)">Create {{message.next.name}}</button>
+          </div>
         } @else if (message.role === 'pointBuy' && message.pointBuy) {
           <app-point-buy-widget [scores]="message.pointBuy.scores" [budget]="message.pointBuy.budget"
             [confirmed]="!!message.pointBuy.confirmed" [disabled]="chat.busy()" [problem]="pointBuyProblem.get(message)"

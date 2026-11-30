@@ -30,13 +30,15 @@
   {
    "level": 3,
    "expect": {
-    "bab": 2
+    "bab": 2,
+    "classOptions.rogue talent": 1
    }
   },
   {
    "level": 20,
    "expect": {
-    "bab": 15
+    "bab": 15,
+    "classOptions.rogue talent": 10
    }
   }
  ],
@@ -304,10 +306,26 @@
    {
     "name": "Rogue Talents",
     "description": "As a rogue gains experience, she learns a number of talents that aid her and confound her foes. Starting at 2nd level, a rogue gains one rogue talent. She gains an additional rogue talent for every 2 levels of rogue attained after 2nd level. A rogue cannot select an individual talent more than once.",
-    "adjustments": {},
+    "adjustments": {
+     "classOptions.rogue talent": 1
+    },
     "gainedAt": 2,
     "shownIn": "specialQuality",
-    "descriptionOnly": "no path: each rogue talent is a class option the player picks"
+    "descriptionOnly": "no path: what each rogue talent gives is its own, a class option of its own",
+    "grows": {
+     "classOptions.rogue talent": {
+      "2": 1,
+      "4": 2,
+      "6": 3,
+      "8": 4,
+      "10": 5,
+      "12": 6,
+      "14": 7,
+      "16": 8,
+      "18": 9,
+      "20": 10
+     }
+    }
    },
    {
     "name": "Trap Sense",
@@ -360,7 +378,7 @@
     "adjustments": {},
     "gainedAt": 10,
     "shownIn": "specialQuality",
-    "descriptionOnly": "no path: each advanced talent is a class option the player picks"
+    "descriptionOnly": "no path: from 10th level on, an advanced talent may be taken in place of a rogue talent, counted with them (option_of \"rogue talent\")"
    },
    {
     "name": "Master Strike",

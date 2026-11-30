@@ -7,7 +7,7 @@ import {loadEffects, sizedWeight} from './gear-prices';
 import {ApplyCharacterService} from '../apply-character.service';
 import {mechanicsProblems, mechanicsRefusal, normalizedFeature} from './mechanics';
 import {parseJsonArg, parseJsonList} from './json-arg';
-import {availableFeats} from '../rules/class-progression';
+import {availableFeats, featsTaken} from '../rules/class-progression';
 import {Adjustments, Charges, Feature} from '../interfaces/character.interface';
 import {AdjustmentProblem, formatProblems, hasErrors, validateFeature} from '../rules/adjustment-schema';
 import {itemsToUnequip} from '../utils/equipment.util';
@@ -190,7 +190,7 @@ export const createFeature = (service: ApplyCharacterService, args: {[name: stri
   if (list === 'feats' && raw.creation) {
     const applied = service.applied();
     const allowed = availableFeats(applied);
-    if ((applied.feats || []).length >= allowed) {
+    if (featsTaken(applied) >= allowed) {
       return {error: `nothing was added: the character can take ${allowed} feat${allowed === 1 ? '' : 's'} and has them. A bonus `
         + 'feat of the race or class (a human\'s, a fighter\'s) needs "bonusFeats": 1 on the feature that gives it '
         + '(edit_feature), then add the feat'};
@@ -209,6 +209,8 @@ export const createFeature = (service: ApplyCharacterService, args: {[name: stri
     ...(list === 'conditions' || args['can_turn_off'] === true ? {active: true} : {}),
     // a style feat: a stance entered in a fight, so it starts off (Feature.style)
     ...(args['style'] === true ? {style: true, active: false} : {}),
+    // a class option taken (a rage power, a rogue talent): its kind, counted against what the class gives (class-options.ts)
+    ...(typeof args['option_of'] === 'string' && args['option_of'].trim() ? {optionOf: args['option_of'].trim().toLowerCase()} : {}),
     // a bonus that builds up: how many times it has, read as {stacks} in its formulas (Feature.stacks)
     ...(Number(args['stacks_max']) > 0 || JSON.stringify(args['adjustments'] ?? '').includes('{stacks}')
       ? {stacks: {current: 0, ...(Number(args['stacks_max']) > 0 ? {max: Number(args['stacks_max'])} : {}), ...(args['stacks_label'] ? {label: String(args['stacks_label'])} : {})}} : {}),

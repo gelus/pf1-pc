@@ -148,6 +148,22 @@ is written by someone other than the code.
   written once for every pick, so `{feature:Favored Enemy:attackRollBonus[undead]}` reads one pick's bonus. A level owed
   its pick is told by the class step's check; `add_class_level picks` and the class level form set them. An archetype
   that takes a step takes its pick level too.
+- **A pick made when a feature is gained** (`Feature.choice`, `rules/feature-choices.ts`): a druid's nature bond (a
+  domain or an animal companion), a ranger's hunter's bond, a wizard's arcane bond, a paladin's divine bond. The
+  feature lists its options, and what each gives is data of a few kinds, never a feature's name: adjustments, a
+  `companion` (its kind and level offset, a ranger's -3), a `spellcasting` change (`domainSlots`). The level that gains
+  it keeps the answer (`ClassLevel.choices`), the engine applies the option with the feature (`withChoice`), and a
+  class's casting takes the change (`classSpellcastingOf`). `add_class_level` refuses a level until every such pick is
+  given (`feature_choices`), held to the player's words. `set_feature_choice` and the class level form set one later,
+  and the class step's check owes every pick left (`owedChoices`). Library examples prove an option with
+  `featureChoices`.
+- **Class options picked from a list** (`classOptions.<kind>`, `rules/class-options.ts`): rage powers, rogue talents,
+  hexes, swords secrets. The class feature owes a count by level (`"classOptions.rage power"` with `grows`), each one
+  taken is a feature with `optionOf` its kind (`create_feature option_of`), and the class step's check counts them, as
+  bonus feats are counted against the feats taken.
+- **Every pick a class feature leaves is asked.** The library refuses a class or archetype feature whose note says
+  the player picks with nothing that asks it (`classPickProblems`): it has a `choice`, `picks`, a `classOptions` count,
+  or its note says the pick is "picked in play" (each time it is used). A caster's choices are set_caster_choices'.
 - **Another feature's picks** are read by any feature: `{pick:Favored Terrain}` in a path writes the adjustment once
   for every pick of that feature, with `{pick.amount}` its bonus ("half your favored terrain bonus in any of your
   favored terrains"). A two-situation bonus names both in its variant, `[{pick:Favored Terrain} on the Shadow Plane]`.
@@ -261,6 +277,13 @@ A companion (`rules/companions.ts`: cohort, familiar, animal companion, mount, e
   with a pop-out of name, init, AC, saves and hp that opens that character's hit points dialog.
 - **Reusable parts.** The hp bar, hp text and hit points dialog (`hit-points/`) take the character they show.
 - **The character list** shows companions under their master. Deleting a master asks whether its companions go too.
+- **A companion a class feature's pick gives** (a nature bond picked as an animal companion, an arcane bond as a
+  familiar, `rules/feature-choices.ts`) is made in the master's creation: its **Companions** step (skipped when no pick
+  gives one) asks its name, and `create_companion` makes and links it with the kind, class and level offset the pick
+  says, its own creation started. The check holds the master until each is linked (`unlinkedCompanions`). When the
+  master's creation ends, the chat offers the companion's creation next, a button, so the master's summary stays in
+  view. A companion's creature step needs its scores and natural attacks (`creatureMissing`), its master's classes
+  already linked are not asked again, and a companion that advances with its master takes no class level.
 - **A companion's kind has its own rules**, as warnings (`companionWarnings`: a cohort is at least 2 levels below its
   leader). The AI is told what it builds (`companionLine`) in the creation's opener and steps. The master's level up
   says its companions may advance. A companion is created from the side bar, by hand or with the AI (`?create=ai`,
@@ -532,7 +555,10 @@ the general path as before, which keeps being improved: an entry never stands in
 
 ## Working conventions
 
-- Unit tests: `npm test` (Karma, headless Chrome; it writes the library's index first). E2E on macOS 13: `npx playwright test -c playwright.local.config.ts`.
+- Unit tests: `npm test` (Karma, headless Chrome; it writes the library's index first). It checks the whole library
+  and takes about 4 minutes: run it once, at the end. While working, `npm run test:quick -- <spec paths or globs>`
+  runs only those specs (about 20 s), and `npm run check:library -- <id prefixes>` checks only those entries
+  (`class/druid archetype/ranger/ feat/`), printing each problem on a line, without writing the index. E2E on macOS 13: `npx playwright test -c playwright.local.config.ts`.
 - `pf1.*` console commands: `reference`, `validate`, `importCharacter`, `importExample`.
 - The adjustment schema documents every Character field, and a spec fails when a new field isn't documented. When
   adding a field, document it in `adjustment-schema.ts`.

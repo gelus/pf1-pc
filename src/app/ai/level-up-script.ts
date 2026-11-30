@@ -1,7 +1,7 @@
 import type {CreationStep} from './creation-script';
 import {ApplyCharacterService} from '../apply-character.service';
 import {skillRankBudget} from '../characterPipes/remaining-ranks.pipe';
-import {availableFeats, pendingAbilityIncreases} from '../rules/class-progression';
+import {availableFeats, pendingAbilityIncreases, featsTaken} from '../rules/class-progression';
 import {characterLevel} from '../utils/classlevel.class';
 import {CLASS_FEATURE_RECIPE} from './mechanics';
 import {spellsToDo} from './level-up';
@@ -52,7 +52,7 @@ export const LEVEL_UP_STEPS: CreationStep[] = [
       + 'A class feature picked for again (a fighter\'s weapon training group, a ranger\'s favored enemy and terrain) takes the level\'s pick, the player\'s: add_class_level picks {"Favored Enemy": {"pick": "undead"}} (with "raise" naming the pick a later level raises). '
       + 'A class feature with a fixed number that grows at this level '
       + '(add_class_level lists them) is changed with edit_feature. ' + CLASS_FEATURE_RECIPE,
-    tools: ['add_class_level', 'set_favored_class_bonus'],
+    tools: ['add_class_level', 'set_favored_class_bonus', 'set_feature_choice'],
     completesWith: ['add_class_level'],
     answeredEarly: /\b(rolled|roll(ed)? an? \d+|\d+ on the (die|d\d+)|(take|takes|taking) the average|average hp|level (in|of) [a-z]+)\b/i,
     missing: service => added(service) ? undefined : 'add the class level (add_class_level)',
@@ -101,10 +101,10 @@ export const LEVEL_UP_STEPS: CreationStep[] = [
     tools: ['create_feature'],
     completesWith: ['create_feature'],
     answeredEarly: /\bfeats?\b/i,
-    skip: service => availableFeats(service.applied()) <= (service.applied().feats || []).length,
+    skip: service => availableFeats(service.applied()) <= featsTaken(service.applied()),
     missing: service => {
       const applied = service.applied();
-      const left = availableFeats(applied) - (applied.feats || []).length;
+      const left = availableFeats(applied) - featsTaken(applied);
       return left > 0 ? `${left} feat${left > 1 ? 's are' : ' is'} left to pick` : undefined;
     },
     checks: 'feats',

@@ -41,10 +41,25 @@
    {
     "name": "Trench Warfare",
     "description": "Starting at 3rd level, a trench fighter\n can select one specific type of firearm (such as a machine\n gun, revolver, or rifle). He gains a bonus equal to his\n Dexterity modifier on damage rolls when firing that type\n of firearm. Every 4 levels thereafter (7th, 11th, and 15th), the\n trench fighter picks up another type of firearm, gaining\n these bonuses for those types as well. Furthermore, when\n behind partial, normal, or improved cover, a trench fighter\n gains an additional +2 AC bonus from the cover. This ability\n replaces armor training 1, 2, 3, and 4.",
-    "adjustments": {},
+    "adjustments": {
+     "ranged.@{pick}.damageBonus": "{mod:abilityScores.dex}",
+     "ac[cover]": 2
+    },
     "gainedAt": 3,
     "shownIn": "specialAttack",
-    "descriptionOnly": "no path: its firearm types are the player's picks"
+    "descriptionOnly": "no growth: its +2 AC behind cover stays the same; what comes every 4 levels is another firearm type, the pick of 3rd, 7th, 11th and 15th level",
+    "picks": {
+     "at": [
+      3,
+      7,
+      11,
+      15
+     ],
+     "first": 0,
+     "by": 0,
+     "more": "all",
+     "label": "a type of firearm"
+    }
    }
   ]
  }

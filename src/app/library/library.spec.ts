@@ -7,6 +7,12 @@ import {LibraryService, searchIndex} from './library.service';
 import {applyArchetypes, archetypeRuleProblems} from '../rules/archetypes';
 import {Archetype, ClassLevel} from '../utils/classlevel.class';
 
+// the entries to check, by id prefix, when the run names some (LIBRARY_ONLY, npm run check:library): all are still read,
+// for the class an archetype is of and the race of a racial trait
+const ONLY: string[] = String(((window as unknown as {__karma__?: {config?: {args?: string[]}}}).__karma__?.config?.args || [])[0] || '')
+  .split(',').map(prefix => prefix.trim()).filter(Boolean);
+const checked = (id: string): boolean => !ONLY.length || ONLY.some(prefix => id.startsWith(prefix));
+
 // the library's every entry, read as the app reads them (the files served from public/library), held to the checks
 describe('the library', () => {
   let service: ApplyCharacterService;
@@ -32,18 +38,25 @@ describe('the library', () => {
   it('holds every entry to its checks', async () => {
     expect(entries.length).toBeGreaterThan(0);
     const problems: string[] = [];
-    for (const entry of entries) {
+    const picked = entries.filter(entry => checked(entry.id));
+    expect(picked.length).withContext(`no entry starts with ${ONLY.join(', ')}`).toBeGreaterThan(0);
+    for (const entry of picked) {
       problems.push(...entryProblems(entry, service, entries));
       await new Promise(resolve => setTimeout(resolve));
     }
+    // each on a line of its own, for scripts/check-library.mjs to read
+    problems.forEach(problem => console.log('LIBPROBLEM ' + problem));
+    console.log(`LIBCHECKED ${picked.length}`);
     expect(problems).withContext(problems.join('\n')).toEqual([]);
   }, 600000);
 
   it('has an index made from its entries as they are now (npm run library writes it)', () => {
+    if (ONLY.length) return pending('only some entries are checked');
     expect(index.entries).toEqual(entries.map(indexRow).sort((a, b) => a.id.localeCompare(b.id)));
   });
 
   it('cites only books the OGL notice lists', async () => {
+    if (ONLY.length) return pending('only some entries are checked');
     const books = await (await fetch('library/books.json')).json();
     expect(entries.filter(entry => booksOf(entry).some(book => !(book in books))).map(entry => entry.id)).toEqual([]);
   });

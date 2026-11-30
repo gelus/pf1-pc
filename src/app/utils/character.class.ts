@@ -123,6 +123,10 @@ export class Character {
   // (amounts.sneak attack: 3 for +3d6), channel energy's dice, smite's damage. its class table gives it by level (a
   // feature's grows), others add to it (a feat's +1d6 sneak attack), and {feature:<name>} reads it
   amounts: {[feature: string]: number} = {};
+  // the class options the character is owed, by their kind in lower case: rage powers, rogue talents, hexes, a swords
+  // secret (classOptions.rage power: 3). its class table gives it by level (a feature's grows), and each one taken is a
+  // feature with optionOf its kind, counted against it (rules/class-options.ts)
+  classOptions: {[kind: string]: number} = {};
   denyDexBonus: DenyDexBonus = {ac: false, cmd: false};
   // added to the strength score for carrying capacity only (muleback cords, ...)
   // armor and loads do not slow the character down (a dwarf's slow and steady), see applyArmorSpeed

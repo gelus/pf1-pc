@@ -1,4 +1,7 @@
 import {pickProblemsOf} from '../rules/picks';
+import {classOptionProblems} from '../rules/class-options';
+import {aKind, classSpellcastingOf, owedChoiceText, owedChoices, unlinkedCompanions} from '../rules/feature-choices';
+import {ls} from '../utils/localstorage.util';
 import {missingPicks} from '../utils/choices';
 import {allowsAlignment} from '../rules/alignments';
 import {eidolonWarnings} from '../rules/eidolon.rule';
@@ -12,7 +15,7 @@ import {ApplyCharacterService} from '../apply-character.service';
 import {skillRankBudget} from '../characterPipes/remaining-ranks.pipe';
 import {RemainingStartingWealthPipe} from '../characterPipes/remaining-starting-wealth.pipe';
 import {Feature} from '../interfaces/character.interface';
-import {ABILITIES, availableFeats, pendingAbilityIncreases} from '../rules/class-progression';
+import {ABILITIES, availableFeats, pendingAbilityIncreases, featsTaken} from '../rules/class-progression';
 import {pointBuyTotal} from '../rules/point-buy';
 import {Character} from '../utils/character.class';
 import {archetypesOf, characterLevel, featureKey} from '../utils/classlevel.class';
@@ -83,6 +86,10 @@ const blankFeatures = (kind: string, features: Feature[]): string[] => {
   const blank = features.filter(f => !changesSomething(f) && !saysSomething(f)).map(f => f.name || kind);
   return blank.length ? [`${blank.join(', ')}: a ${kind} with no adjustments and no description of its rules`] : [];
 };
+
+// the kinds of a character's linked companions, as their saved links say them
+export const linkedCompanionKinds = (raw: Pick<Character, 'companions'>): string[] =>
+  (raw.companions || []).map(id => (ls.getItem('character-' + id) as Character | null)?.master?.kind).filter((k): k is NonNullable<typeof k> => !!k);
 
 const REQUIREMENTS: Requirement[] = [
   // ability scores
@@ -155,6 +162,11 @@ const REQUIREMENTS: Requirement[] = [
   }},
   // the picks a class feature is owed at its levels (weapon training's groups, favored enemy's creatures)
   {step: 'class', requires: 'the picks of the class features picked for again', check: ({raw}) => pickProblemsOf(raw)},
+  // the class options its features owe it (rage powers, rogue talents), each taken as a feature of its kind
+  {step: 'class', requires: 'every class option its class features give (a rage power, a rogue talent), the player\'s picks', check: ({applied}) => classOptionProblems(applied)},
+  // and a class feature that leaves a pick when it is gained (a druid's nature bond), the player's
+  {step: 'class', requires: 'the player\'s pick for every class feature that leaves one (a bond, a combat style)', check: ({raw}) =>
+    owedChoices(raw).map(owed => `${owedChoiceText(owed)}: ask which, then set_feature_choice (or add_class_level feature_choices)`)},
   {step: 'class', requires: 'hit points', check: ({levels, applied}) =>
     !levels.length || Number(applied.hp) >= 1 ? [] : ['the character has no hit points']},
   {step: 'class', requires: 'every class feature of the 1st-level row, with its numbers as adjustments or its rules in its description', check: ({levels}) =>
@@ -170,7 +182,7 @@ const REQUIREMENTS: Requirement[] = [
     const errors: string[] = [];
     for (const name of [...new Set(levels.map(l => l.name))]) {
       const ofClass = levels.filter(l => l.name === name);
-      const info = ofClass.find(l => l.spellcasting)?.spellcasting;
+      const info = classSpellcastingOf(ofClass);
       if (!info) {
         const texts = ofClass.flatMap(l => (l.features || []).flatMap(f => [f.name || '', f.description || '']));
         // a prestige class advancing another class's spellcasting casts with that class
@@ -185,6 +197,10 @@ const REQUIREMENTS: Requirement[] = [
     }
     return errors;
   }},
+
+  // a companion a class feature's pick gives (a druid's animal companion), made and linked to the character
+  {step: 'companions', requires: 'a companion of its own for every pick that gives one (a druid\'s animal companion), linked to the character', check: ({raw}) =>
+    unlinkedCompanions(raw, linkedCompanionKinds(raw)).map(c => `${c.className}'s ${c.feature} gives ${aKind(c.kind)} of its own, and the character has none: ask its name, then create_companion`)},
 
   // skills
   {step: 'skills', requires: 'every skill rank spent, at most one per character level in a skill', check: ({raw, applied}) => {
@@ -204,7 +220,7 @@ const REQUIREMENTS: Requirement[] = [
   // feats
   {step: 'feats', requires: 'every feat the character has taken, each with its numbers or its rules', check: ({raw, applied}) => {
     // the feats taken, those features give included (a wizard's Scribe Scroll): what the feat count of the sheet counts
-    const feats = (applied.feats || []).length;
+    const feats = featsTaken(applied);
     const allowed = availableFeats(applied);
     return [
       ...(feats < allowed ? [`${allowed - feats} of ${allowed} feats are not taken`] : []),

@@ -3,9 +3,10 @@ import {eidolonWarnings} from '../rules/eidolon.rule';
 import {COMPANION_STEPS, CompanionScript, companionScriptOf} from './companion-scripts';
 import {ApplyCharacterService} from '../apply-character.service';
 import {skillRankBudget} from '../characterPipes/remaining-ranks.pipe';
-import {ABILITIES, availableFeats, pendingAbilityIncreases} from '../rules/class-progression';
+import {ABILITIES, availableFeats, pendingAbilityIncreases, featsTaken} from '../rules/class-progression';
 import {Character, CreationProgress} from '../utils/character.class';
 import {characterLevel} from '../utils/classlevel.class';
+import {grantedCompanions} from '../rules/feature-choices';
 import {POINT_BUY_COST, pointBuyTotal, tableRollsScores} from './creation';
 import {POINT_BUY_MAX, POINT_BUY_MIN} from '../rules/point-buy';
 import {parseJsonArg} from './json-arg';
@@ -151,7 +152,7 @@ export const CREATION_STEPS: CreationStep[] = [
     ask: [
       'Which class? (suggest the ones that fit the concept)',
       'Your favored class (usually this one), and its bonus at each of its levels: +1 hit point, +1 skill rank, or the race\'s alternate bonus for this class? (look the race page up with focus "favored class options" before you ask, and name this class\'s one as the third choice, so the player picks from all three)',
-      'The class\'s 1st-level choices (a domain, bloodline, school, order, totem, bonus feat, ...)?',
+      'The class\'s 1st-level choices (a domain, bloodline, school, order, totem, bonus feat, a bond such as a druid\'s nature bond: a domain or an animal companion, ...)? add_class_level names every class feature that leaves a pick, with its options: ask each, never pick one',
       'An archetype? (one or more that fit the concept, if the table uses them)',
     ],
     guide: 'A class of the app\'s library (look_up_rules answers from it, or search_library kind class) is taken as it is '
@@ -181,7 +182,7 @@ export const CREATION_STEPS: CreationStep[] = [
       + 'level as archetypes, with every class feature it replaces or alters: the level\'s features are then its '
       + '1st-level features with those of the class it keeps, and its class skills and proficiencies as it changes them. '
       + CLASS_FEATURE_RECIPE,
-    tools: ['add_class_level', 'set_character_details', 'create_feature', 'set_caster_choices', 'set_class_spellcasting', 'set_favored_class_bonus'],
+    tools: ['add_class_level', 'set_character_details', 'create_feature', 'set_caster_choices', 'set_class_spellcasting', 'set_favored_class_bonus', 'set_feature_choice'],
     completesWith: ['add_class_level'],
     // the class is often said with the concept, the favored class bonus is the player's choice
     answeredEarly: /\b(hp|hit points?|skill ranks?|favou?red)\b/i,
@@ -236,7 +237,7 @@ export const CREATION_STEPS: CreationStep[] = [
     answeredEarly: /\bfeats?\b/i,
     missing: service => {
       const applied = service.applied();
-      const left = availableFeats(applied) - (applied.feats || []).length;
+      const left = availableFeats(applied) - featsTaken(applied);
       return left > 0 ? `${left} feat${left > 1 ? 's are' : ' is'} left to pick` : undefined;
     },
     onSheet: service => {
@@ -277,7 +278,7 @@ export const CREATION_STEPS: CreationStep[] = [
       + 'level in a skill), a feat for every odd level and each bonus feat (create_feature), and what each class '
       + 'feature lets the player choose. Ask the player level by level, or for a plan of all of them; never choose for '
       + 'them. get_level_up_status says what is left. ' + CLASS_FEATURE_RECIPE,
-    tools: ['add_class_level', 'set_favored_class_bonus', 'choose_ability_increase', 'set_skill_ranks', 'create_feature'],
+    tools: ['add_class_level', 'set_favored_class_bonus', 'set_feature_choice', 'choose_ability_increase', 'set_skill_ranks', 'create_feature'],
     completesWith: ['add_class_level', 'set_skill_ranks', 'create_feature', 'choose_ability_increase'],
     answeredEarly: /(rolled|roll(ed)? an? \d+|(take|takes|taking) the average|average hp|levels? (in|of) [a-z]+)\b/i,
     skip: service => startingLevelOf(service.raw()) <= 1,
@@ -287,7 +288,7 @@ export const CREATION_STEPS: CreationStep[] = [
       const level = characterLevel(raw);
       const target = startingLevelOf(raw);
       const {available, spent} = skillRankBudget(applied);
-      const feats = availableFeats(applied) - (applied.feats || []).length;
+      const feats = availableFeats(applied) - featsTaken(applied);
       const increases = pendingAbilityIncreases(raw);
       const left = [
         ...(level < target ? [`levels ${level + 1} to ${target} (add_class_level, one call per level)`] : []),
@@ -354,6 +355,18 @@ export const CREATION_STEPS: CreationStep[] = [
         `${origin}: ${(caster?.spells || []).flatMap(level => level?.spells || []).map(s => s.name).join(', ')}`);
       return lists.some(l => !l.endsWith(': ')) ? lists.join('; ') : undefined;
     },
+  },
+  // a companion a class feature's pick gives (a druid's animal companion, a wizard's familiar): made and linked here, its
+  // own creation (its creature, its choices) opened by the app once this one is done
+  {
+    id: 'companions',
+    title: 'Companions',
+    ask: ['Its class feature gives it a companion of its own (get_creation_status check names each): what is its name? Its creature and its choices are made in its own creation, which opens once this character is done.'],
+    guide: 'For each companion a class feature\'s pick gives, create_companion with its kind and the name the player gave. '
+      + 'Never set its creature, skills or feats here: its own creation does, right after this one.',
+    tools: ['create_companion'],
+    completesWith: ['create_companion'],
+    skip: service => !grantedCompanions(service.raw()).length,
   },
   {
     id: 'details',
@@ -573,6 +586,12 @@ const CHOICES: {tool: string, arg: string, said: RegExp | ((args: {[name: string
   when?: (args: {[name: string]: unknown}) => boolean, asked?: {step: string, named: RegExp}}[] = [
   {tool: 'add_class_level', arg: 'favored_class_bonus', said: FAVORED_SAID, ask: FAVORED_ASK},
   {tool: 'set_favored_class_bonus', arg: 'favored_class_bonus', said: FAVORED_SAID, ask: FAVORED_ASK},
+  // a class feature's pick (a druid's nature bond): the option the player named, never the AI's (Fenna's creation
+  // never asked it, and ended with no companion)
+  {tool: 'add_class_level', arg: 'feature_choices', said: args => optionsSaid(args['feature_choices']),
+    ask: 'which option they pick for each class feature that leaves one (its options, named in the refusal)'},
+  {tool: 'set_feature_choice', arg: 'option', said: args => optionsSaid({_: args['option']}),
+    ask: 'which option they pick for the feature (its options)'},
   {tool: 'set_race', arg: 'name', ask: 'which ability gets the race\'s +2 (its choice to make)',
     said: PLUS_TWO_SAID,
     when: args => FLEXIBLE_RACE.test(String(args['name'] ?? '')), asked: {step: 'race', named: new RegExp(`\\b${ABILITY}\\b`, 'i')}},
@@ -582,6 +601,16 @@ const CHOICES: {tool: string, arg: string, said: RegExp | ((args: {[name: string
     when: args => new RegExp(`"${ABILITY}"`, 'i').test(typeof args['choices'] === 'string' ? args['choices'] : JSON.stringify(args['choices'] ?? '')),
     asked: {step: 'race', named: new RegExp(`\\b${ABILITY}\\b`, 'i')}},
 ];
+
+// the options a pick names, each of them said by the player ("animal companion", "the companion")
+const optionsSaid = (given: unknown): RegExp => {
+  let picks: unknown = given;
+  if (typeof given === 'string') { try { picks = JSON.parse(given); } catch { picks = {_: given}; } }
+  const names = Object.values(picks && typeof picks === 'object' ? picks as object : {}).map(v => String(v ?? '').trim()).filter(Boolean);
+  // a word of each option the player would say: "animal companion" as "companion", "bonded object" as "object"
+  const words = names.map(name => name.toLowerCase().split(/\s+/).filter(w => w.length > 3).pop() || name.toLowerCase());
+  return words.length ? new RegExp(words.map(w => `\\b${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).join('|'), 'i') : /$^/;
+};
 
 const heldChoice = (tool: string, conversation: CreationConversation, args: {[name: string]: unknown}): string | undefined => {
   for (const choice of CHOICES) {
@@ -819,7 +848,10 @@ export const unfinishedStepNote = (service: ApplyCharacterService, changedTools:
   const steps = stepsOf(progress);
   const step = progress && stepById(progress.step, steps);
   if (!step || step.ends) return undefined;
-  const asks = /\?\s*(\*\*)?\s*$/.test(reply.trim()) || /\?\s*\n/.test(reply);
+  // a question anywhere in its last paragraph asks: "Which two traits? (For example, Reactionary ...)" asked, and the
+  // note sent it back, and the AI took that for leave to pick the traits itself
+  const last = reply.trim().split(/\n\s*\n/).pop() || '';
+  const asks = /\?(\s|\*|\)|$)/.test(last) || /\?\s*\n/.test(reply);
   if (asks) return undefined;
   const worked = changedTools.some(tool => step.tools.includes(tool));
   if (!worked && !SAYS_DONE.test(reply)) return undefined;

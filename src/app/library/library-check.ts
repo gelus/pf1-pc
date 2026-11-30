@@ -12,6 +12,7 @@ import {missingRacialTraits, racialTraitProblems} from '../ai/page-facts';
 import {racialStatsIndex} from '../race-modal/race-modal.component';
 import {archetypeRuleProblems, archetypeWarnings, traded} from '../rules/archetypes';
 import {featureKey} from '../utils/classlevel.class';
+import {choiceShapeProblems, optionNamed} from '../rules/feature-choices';
 import {ArchetypeData, ClassData, LibraryEntry, LibraryFavoredOption, RaceData, SpellData, choiceProblems, classLevelsOf, entryFeatures, raceFeaturesWith} from './library-entry';
 import {LibraryExample, adjustedPaths, entryShapeProblems} from './library-index';
 import {nameKey} from './library.service';
@@ -199,14 +200,24 @@ const classProblems = (
 ): string[] => {
   const problems: string[] = [];
   const data = entry.data as ClassData;
-  const at = (levels: number, picks?: {[choice: string]: string}, scores?: {[ability: string]: number}): ReturnType<typeof classLevelsOf> => {
-    const once = classLevelsOf(entry, levels, picks, undefined, archetypes);
+  // (with the picks of features that leave one when gained, set on the level that gains each: a druid's nature bond)
+  const answered = (built: ReturnType<typeof classLevelsOf>, featureChoices?: {[feature: string]: string}) => {
+    for (const level of built.levels) {
+      for (const feature of level.features) {
+        const answer = Object.entries(featureChoices || {}).find(([named]) => featureKey(named) === featureKey(feature.name || ''))?.[1];
+        if (feature.choice && answer) level.choices = {...(level.choices || {}), [feature.name || '']: answer};
+      }
+    }
+    return built;
+  };
+  const at = (levels: number, picks?: {[choice: string]: string}, scores?: {[ability: string]: number}, featureChoices?: {[feature: string]: string}): ReturnType<typeof classLevelsOf> => {
+    const once = answered(classLevelsOf(entry, levels, picks, undefined, archetypes), featureChoices);
     const character = blank();
     Object.assign(character.abilityScores, scores || {});
     character.classLevels = once.levels;
     service.initializeCharacter(JSON.parse(JSON.stringify(character)));
     // the uses a day need the character's ability modifiers: built again with them, as a level up does
-    const again = classLevelsOf(entry, levels, picks, service.applied(), archetypes);
+    const again = answered(classLevelsOf(entry, levels, picks, service.applied(), archetypes), featureChoices);
     character.classLevels = again.levels;
     service.initializeCharacter(JSON.parse(JSON.stringify(character)));
     return again;
@@ -245,7 +256,11 @@ const classProblems = (
     problems.push(...archetypeRuleProblems([], top[0], archetypes.map(a => a.data.archetype)).map(p => `${shown.id}: ${p}`));
     problems.push(...archetypeWarnings(top).map(p => `${shown.id}: ${p}`));
   }
-  const invalid = all.flatMap((feature, i) => validateFeature(JSON.parse(JSON.stringify(feature)), {reference: service.applied()}, `${feature.name || 'feature'} [${i}]`))
+  // a feature that leaves a pick: its choice in shape, each option's adjustments valid as a feature's
+  problems.push(...all.flatMap(choiceShapeProblems).map(p => `${shown.id}: ${p}`));
+  const options = all.flatMap(feature => (feature.choice?.options || []).filter(option => option.adjustments)
+    .map(option => ({name: `${feature.name}: ${option.name}`, description: option.description || '', adjustments: option.adjustments!})));
+  const invalid = [...all, ...options].flatMap((feature, i) => validateFeature(JSON.parse(JSON.stringify(feature)), {reference: service.applied()}, `${feature.name || 'feature'} [${i}]`))
     .filter(problem => problem.severity === 'error');
   problems.push(...formatProblems(invalid).split('\n').filter(Boolean).map(p => `${shown.id}: ${p}`));
   // read as the builders read them, once their tables are fitted (feature-form.ts)
@@ -253,6 +268,7 @@ const classProblems = (
   // (by its own text too: a class feature an archetype only tells what it changes, kept beside it, is the class's)
   const mine = archetypes.length ? all.filter(f => archetypes.some(a => a.data.features.some(g => g.name === f.name && g.description === f.description))) : all;
   problems.push(...mechanicsProblems(mine, {classFeatures: true}).map(p => `${shown.id}: ${p}`));
+  problems.push(...classPickProblems(mine).map(p => `${shown.id}: ${p}`));
   // (a feature gained again at later levels, an archetype's stages, grows by them: a nine-tailed heir's Magical Tail)
   const again = new Set(mine.map(f => f.name).filter((name, i, names) => names.indexOf(name) !== i));
   problems.push(...mine.filter(f => !again.has(f.name)).flatMap(growthProblems).map(p => `${shown.id}: ${p}`));
@@ -266,11 +282,33 @@ const classProblems = (
     const chosen = {...classPicks, ...(example.choices || {})};
     const picks = choiceProblems([...(shown.choices || []), ...(shown === entry ? [] : entry.choices || [])], chosen);
     if (picks.length) { problems.push(...picks.map(p => `${where}: pick ${p}`)); return; }
-    at(example.level ?? 1, chosen, example.abilityScores);
+    // an example's pick for a feature is one of its options
+    for (const [named, answer] of Object.entries(example.featureChoices || {})) {
+      const feature = all.find(f => featureKey(f.name || '') === featureKey(named));
+      if (!feature?.choice) problems.push(`${where}: featureChoices names ${named}, which leaves no pick`);
+      else if (!optionNamed(feature, answer)) problems.push(`${where}: ${named}'s pick is one of ${feature.choice.options.map(o => o.name).join(', ')}, not ${answer}`);
+    }
+    at(example.level ?? 1, chosen, example.abilityScores, example.featureChoices);
     problems.push(...expectProblems(service.applied(), example, where));
   });
   return problems;
 };
+
+// a class feature whose note says the player picks something is held to a way the app asks it and keeps it: a choice (a
+// closed set of options, each with what it gives: a druid's nature bond), picks (a value picked at levels: weapon
+// mastery's weapon, a perform type), classOptions.<kind> or bonusFeats (picks from a list, counted: rage powers, rogue
+// talents, a list's bonus feats), or
+// its note saying the pick is made in play, each time it is used. a caster's choices (domains, a school) are the
+// caster's, asked by set_caster_choices. a note alone was how a druid's creation never asked its bond
+const PICK_NOTE = /\b(pick|picks|picked|choice|choices|chosen|choose|chooses|selects?|selected|selection)\b/i;
+const classPickProblems = (features: Feature[]): string[] => features.flatMap(feature => {
+  const note = String((feature as {descriptionOnly?: unknown}).descriptionOnly ?? '');
+  // (bonus feats picked from a list are counted by bonusFeats and asked at the feats step, as classOptions are)
+  if (feature.choice || feature.picks || Object.keys(feature.adjustments || {}).some(path => /^(classOptions\.|bonusFeats$)/.test(path))) return [];
+  // (and a feat the player may take in place of a class option, with option_of its kind: counted with those options)
+  if (!PICK_NOTE.test(note) || /\bpicked in play\b|\bcaster'?s choices?\b|\boption_of\b/i.test(note)) return [];
+  return [`${feature.name}: its note says the player picks ("${note.slice(0, 80)}"), and nothing asks it: give it a choice (its options and what each gives), picks (a value picked at levels), "classOptions.<kind>" (picks from a list, counted, with grows by level), or say "picked in play" in its note when the pick is made each time it is used`];
+});
 
 // a text that leaves a pick to the player ("choose one of the following", "if the form you take is") written with no
 // choice gives every option at once, or one option for everyone: a beast shape's Small and Medium bonuses summed. an

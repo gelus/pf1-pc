@@ -188,6 +188,18 @@ export class ClassLevelFormComponent implements OnInit, OnChanges {
     this.emitChange();
   }
 
+  // the features the level gains that leave a pick when gained (a druid's nature bond), see rules/feature-choices.ts
+  choosing(cl: ClassLevel): Feature[] {
+    return (cl.features || []).filter(f => f.choice?.options?.length);
+  }
+
+  setChoice(cl: ClassLevel, feature: string, option: string): void {
+    const choices = {...(cl.choices || {})};
+    if (option.trim()) choices[feature] = option.trim(); else delete choices[feature];
+    if (Object.keys(choices).length) cl.choices = choices; else delete cl.choices;
+    this.emitChange();
+  }
+
   setFavoredChoice(cl: ClassLevel, id: string, pick: string): void {
     const picks = {...(cl.favoredClassChoices || {})};
     if (pick.trim()) picks[id] = pick.trim(); else delete picks[id];

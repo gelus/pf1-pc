@@ -50,9 +50,28 @@
     "name": "Bonded Domain",
     "description": "A triadic priest selects only one domain granted by her deity. However, while she is within 10 feet of least one of her bonded allies, she gains the following benefits.\n\nThis alters the domains class feature.\n\nBonded Power (Su): A triadic priest gains either a witch’s coven hex or the Allied Spellcaster feat as a bonus feat.\n\nBonded Unity (Su): As a move action, a triadic priest can share one teamwork feat she has with up to two bonded companions that are within 10 feet of her. Her bonded companions do not need to meet the feat’s prerequisites and gain the benefits of the feat for 1 round plus 1 additional round for every 5 class levels the triadic priest has. A bonded companion can gain only one teamwork feat in this way at a time. The triadic priest can use this ability a number of times per day equal to 3 + her Wisdom modifier.\n\nBonded Ritual: A triadic priest can prepare any of the spells below as though they were domain spells, though she can cast these domain spells only while she is within 10 feet of one of her bonded allies. At 8th level, once per day while within 10 feet of both her bonded allies, a triadic priest can cast any one of her domain spells of a spell level she can cast, whether she has prepared the spell or not, without expending a spell slot. If one of these domain spells has a casting time of more than one standard action, the triadic priest must succeed at a concentration check (DC = 20 + double the spell’s level) or lose the spell if at any point during the casting she does not have a bonded ally within 10 feet.",
     "adjustments": {},
-    "gainedAt": 8,
+    "gainedAt": 1,
     "shownIn": "specialQuality",
-    "descriptionOnly": "no path: its bonded power (a coven hex or Allied Spellcaster) and unity are the player's picks, near bonded allies"
+    "descriptionOnly": "no path: the single domain is the caster's choices; bonded unity's teamwork feat shared with bonded companions (3 + Wisdom modifier times a day) is picked in play, and the bonded ritual's spells near bonded allies are cast at the table",
+    "choice": {
+     "label": "the bonded power",
+     "options": [
+      {
+       "name": "coven hex",
+       "description": "a witch's coven hex, taken as a hex (option_of hex)",
+       "adjustments": {
+        "classOptions.hex": 1
+       }
+      },
+      {
+       "name": "Allied Spellcaster",
+       "description": "the Allied Spellcaster feat as a bonus feat",
+       "adjustments": {
+        "bonusFeats": 1
+       }
+      }
+     ]
+    }
    },
    {
     "name": "Domain Spells",

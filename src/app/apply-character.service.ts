@@ -51,6 +51,7 @@ import {RestOptions, RestSummary, restChange} from './rules/rest';
 import {tagItemAttacks} from './rules/attacks.util';
 import {ATTACK_SELECTOR, Attack, attackMatches, defaultTwoWeaponFighting} from './utils/attack.class';
 import {CharacterHistory, HistoryState} from './utils/character-history';
+import {withChoice} from './rules/feature-choices';
 import {PERCENTILE_ROLL, fitsExtraSlot, isOppositionSpell, preparedSlotsUsed, spellFailureChanceFor} from './rules/spellcasting';
 import {damageReductionMap, migrateDamageReduction, migrateDamageReductionAdjustments} from './rules/defenses';
 
@@ -455,9 +456,11 @@ export class ApplyCharacterService {
     this.applyFeatureList(appliedChar, this.runRuleHook('base', character, appliedChar));
 
     // apply class features, the hit points of every level are given by the class progression rule
-    // (a feature picked for again, weapon training's groups, written once for every pick: rules/picks.ts)
+    // (a feature picked for again, weapon training's groups, written once for every pick: rules/picks.ts; and one that
+    // leaves a pick when gained, as the level picked it: rules/feature-choices.ts)
     for (const classLevel of character.classLevels || []) {
-      this.applyFeatureList(appliedChar, (classLevel.features || []).map(feature => feature.picks ? withPicks(feature, character, classLevel.name) : feature));
+      this.applyFeatureList(appliedChar, (classLevel.features || [])
+        .map(feature => withChoice(feature.picks ? withPicks(feature, character, classLevel.name) : feature, classLevel)));
     }
 
     const initialRawConditionsCount = (appliedChar.conditions || []).length;
@@ -579,9 +582,12 @@ export class ApplyCharacterService {
   private action?: {label: string, recorded: boolean};
 
   constructor() {
+    // the raw character is read before the flag: an effect tracks only the signals it read, so one whose first run met
+    // saveOnUpdate still false (the service built on the character list, before a character opened) read none and
+    // never ran again, and a character made with the AI from the list was never saved
     effect(() => {
-      if (!this.saveOnUpdate) return;
       const rawChar = this.raw();
+      if (!this.saveOnUpdate) return;
       ls.setItem('character-'+rawChar.id, rawChar);
     });
   }

@@ -69,7 +69,60 @@
     "adjustments": {},
     "gainedAt": 17,
     "shownIn": "specialAttack",
-    "descriptionOnly": "no path: its aspect is the player's pick"
+    "descriptionOnly": "no path: the aspect's alignment restriction, and the oni's gaseous form and the tiger's charge, are judged at the table",
+    "choice": {
+     "label": "the aspect",
+     "options": [
+      {
+       "name": "carp",
+       "description": "breathes water and gains a swim speed equal to his land speed (nonevil)",
+       "adjustments": {
+        "speed.swim": {
+         "value": "{stat:speed.land}",
+         "mode": "max"
+        }
+       }
+      },
+      {
+       "name": "ki-rin",
+       "description": "a fly speed equal to his land speed, ending each turn on the ground (lawful good)",
+       "adjustments": {
+        "speed.fly": {
+         "value": "{stat:speed.land}",
+         "mode": "max"
+        }
+       }
+      },
+      {
+       "name": "monkey",
+       "description": "a prehensile tail he can make unarmed attacks with, and a climb speed equal to his land speed",
+       "adjustments": {
+        "speed.climb": {
+         "value": "{stat:speed.land}",
+         "mode": "max"
+        }
+       }
+      },
+      {
+       "name": "oni",
+       "description": "gaseous form as a standard action, 1 minute a day per monk level (evil)"
+      },
+      {
+       "name": "owl",
+       "description": "a fly speed of 30 feet",
+       "adjustments": {
+        "speed.fly": {
+         "value": 30,
+         "mode": "max"
+        }
+       }
+      },
+      {
+       "name": "tiger",
+       "description": "once an hour, a charge at 10 times his land speed, with pounce"
+      }
+     ]
+    }
    },
    {
     "name": "Immortality",

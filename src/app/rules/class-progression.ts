@@ -74,6 +74,10 @@ export const pendingAbilityIncreases = (char: Pick<Character, 'classLevels'>): n
   ).length;
 
 // a character gets a feat at every odd character level, plus its bonus feats (racial, class, ...)
+// the feats taken that count against those available: a feat taken in place of a class option (a teamwork feat in place
+// of a rage power, optionOf "rage power") counts against that option instead (rules/class-options.ts)
+export const featsTaken = (char: Pick<Character, 'feats'>): number => (char.feats || []).filter(feat => !feat?.optionOf?.trim()).length;
+
 export const availableFeats = (char: Pick<Character, 'classLevels' | 'bonusFeats'>): number =>
   Math.floor((characterLevel(char) + 1) / 2) + (Number(char.bonusFeats) || 0);
 

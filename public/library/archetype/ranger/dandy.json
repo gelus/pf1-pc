@@ -61,19 +61,59 @@
     "name": "Favored Nation",
     "description": "Each time he would select a favored enemy, a dandy instead selects a country with whose courtly graces he is wholly versed and studied. He gains a +2 bonus on Bluff, Diplomacy, Knowledge, Perception, Sense Motive, and Survival checks against courtiers, officials, nobles, and gentry from that nation. Likewise, he gains a +2 bonus on weapon attack and damage rolls against them.\n\nA dandy can attempt the appropriate Knowledge checks untrained to identify such people from the selected country. A dandy gains additional favored nations, and can increase the bonuses of one of his current favored nations, in the same way he would with a normal ranger’s favored enemy.\n\nThis ability replaces favored enemy.",
     "adjustments": {
-     "skills.bluff.value[favored nation]": 2,
-     "skills.diplomacy.value[favored nation]": 2,
-     "skills.knowledge.subSkills.*.value[favored nation]": 2,
-     "skills.perception.value[favored nation]": 2,
-     "skills.sense motive.value[favored nation]": 2,
-     "skills.survival.value[favored nation]": 2,
-     "attackRollBonus[favored nation]": 2,
-     "melee.*.damageBonus[favored nation]": 2,
-     "ranged.*.damageBonus[favored nation]": 2
+     "skills.bluff.value[{pick}]": {
+      "value": "{pick.amount}",
+      "type": "favored nation"
+     },
+     "skills.diplomacy.value[{pick}]": {
+      "value": "{pick.amount}",
+      "type": "favored nation"
+     },
+     "skills.knowledge.subSkills.*.value[{pick}]": {
+      "value": "{pick.amount}",
+      "type": "favored nation"
+     },
+     "skills.perception.value[{pick}]": {
+      "value": "{pick.amount}",
+      "type": "favored nation"
+     },
+     "skills.sense motive.value[{pick}]": {
+      "value": "{pick.amount}",
+      "type": "favored nation"
+     },
+     "skills.survival.value[{pick}]": {
+      "value": "{pick.amount}",
+      "type": "favored nation"
+     },
+     "attackRollBonus[{pick}]": {
+      "value": "{pick.amount}",
+      "type": "favored nation"
+     },
+     "melee.*.damageBonus[{pick}]": {
+      "value": "{pick.amount}",
+      "type": "favored nation"
+     },
+     "ranged.*.damageBonus[{pick}]": {
+      "value": "{pick.amount}",
+      "type": "favored nation"
+     }
     },
     "gainedAt": 1,
     "shownIn": "specialAttack",
-    "descriptionOnly": "no growth: its nations, and which one each +2 goes to, are the player's picks as a favored enemy's"
+    "descriptionOnly": "each favored nation is the pick of the level that gives it (1st, 5th, 10th, 15th, 20th), at +2 against its courtiers, officials, nobles and gentry; each later one also raises one of them by 2; Knowledge untrained to identify them is at the table",
+    "picks": {
+     "at": [
+      1,
+      5,
+      10,
+      15,
+      20
+     ],
+     "first": 2,
+     "by": 2,
+     "more": "one",
+     "label": "a nation"
+    }
    },
    {
     "name": "Rumor Empathy",

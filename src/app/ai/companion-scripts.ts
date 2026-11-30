@@ -2,7 +2,22 @@ import type {CreationStep} from './creation-script';
 import {Character} from '../utils/character.class';
 import {masterClassLevel, owedCompanionIncreases} from '../rules/companions';
 import {skillRankBudget} from '../characterPipes/remaining-ranks.pipe';
-import {availableFeats} from '../rules/class-progression';
+import {availableFeats, featsTaken} from '../rules/class-progression';
+
+// what a companion's creature still lacks: its traits (set_race), its own scores (a wolf's Str 13, not the blank's 10s),
+// and its natural attacks as melee entries. Ash the wolf finished the step with all 10s and no bite
+export const creatureMissing = (raw: Pick<Character, 'race' | 'abilityScores'>): string | undefined => {
+  const features = raw.race?.features || [];
+  const missing: string[] = [];
+  if (!features.length) missing.push('its creature (set_race)');
+  const scores = Object.values(raw.abilityScores || {}).map(Number);
+  if (!scores.length || scores.every(score => score === 10)) missing.push('its ability scores as its stat block gives them (set_ability_scores, method "rolled")');
+  const text = JSON.stringify(features);
+  if (features.length && !/"melee"/.test(text) && !/\bno (natural )?attacks?\b/i.test(text)) {
+    missing.push('its natural attacks (bite, claws) as melee entries in set_race, with "sizedFor" its size');
+  }
+  return missing.length ? `set ${missing.join('; ')}` : undefined;
+};
 
 // the scripts of creating a companion with the AI whose levels come from its master (rules/companions.ts), run by the
 // creation's steps (creation-script.ts): the creature it is, which of its master's classes it comes from, its details.
@@ -22,7 +37,7 @@ export const FAMILIAR_STEPS: CreationStep[] = [
     tools: ['set_ability_scores', 'set_race'],
     completesWith: ['set_race'],
     answeredSoFar: true,
-    missing: service => service.raw().race?.features?.length ? undefined : 'set the creature (set_race, with set_ability_scores)',
+    missing: service => creatureMissing(service.raw()),
   },
   {
     id: 'grants',
@@ -70,7 +85,7 @@ export const ANIMAL_COMPANION_STEPS: CreationStep[] = [
     tools: ['set_ability_scores', 'set_race'],
     completesWith: ['set_race'],
     answeredSoFar: true,
-    missing: service => service.raw().race?.features?.length ? undefined : 'set the creature (set_race, with set_ability_scores)',
+    missing: service => creatureMissing(service.raw()),
   },
   {
     id: 'grants',
@@ -81,6 +96,11 @@ export const ANIMAL_COMPANION_STEPS: CreationStep[] = [
     tools: ['set_companion'],
     completesWith: ['set_companion'],
     missing: service => masterClassLevel(service.raw().master) ? undefined : 'say which of the master\'s classes grant it (set_companion)',
+
+    // classes linked already (the side bar's add dialog, or the pick of its master's class feature that made it): the
+    // step goes past with them, and the player is not asked again (Ash was asked his druid's level three times)
+    onSheet: service => masterClassLevel(service.raw().master)
+      ? `${(service.raw().master!.classes || []).join(', ')}${service.raw().master!.levelOffset ? ` ${service.raw().master!.levelOffset}` : ''}` : undefined,
   },
   {
     id: 'companion-choices',
@@ -96,7 +116,7 @@ export const ANIMAL_COMPANION_STEPS: CreationStep[] = [
       const raw = service.raw();
       const applied = service.applied();
       const {available, spent} = skillRankBudget(applied);
-      const feats = availableFeats(applied) - (applied.feats || []).length;
+      const feats = availableFeats(applied) - featsTaken(applied);
       const owed = owedCompanionIncreases(raw);
       const left = [...(available > spent ? [`${available - spent} skill ranks`] : []),
         ...(feats > 0 ? [`${feats} feat${feats > 1 ? 's' : ''}`] : []), ...(owed ? [`${owed} ability score increase${owed > 1 ? 's' : ''}`] : [])];

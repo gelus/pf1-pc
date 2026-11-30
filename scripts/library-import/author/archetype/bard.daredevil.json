@@ -36,7 +36,24 @@
   },
   "Canny Foe": {
    "shownIn": "specialAttack",
-   "descriptionOnly": "no path: +2 on the maneuvers it picks, one at 2nd and another every four levels from 6th, at the table"
+   "adjustments": {
+    "cmb[{pick}]": "{pick.amount}",
+    "cmd[{pick}]": "{pick.amount}"
+   },
+   "picks": {
+    "at": [
+     2,
+     6,
+     10,
+     14,
+     18
+    ],
+    "first": 2,
+    "by": 0,
+    "more": "all",
+    "label": "a combat maneuver, a different one each time"
+   },
+   "descriptionOnly": "each combat maneuver picked at 2nd, 6th, 10th, 14th and 18th gets +2 on its CMB and to its CMD; never the same one twice"
   },
   "Dauntless": {
    "shownIn": "specialQuality",

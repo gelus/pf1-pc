@@ -164,6 +164,7 @@ export const characterFields: {[path: string]: FieldDoc} = {
   spellSchoolDcBonus: {kind: 'group', description: 'added to the save DC of the spells of a school, spellSchoolDcBonus.<school>', example: '"spellSchoolDcBonus.evocation": 1 (spell focus)'},
   amounts: {kind: 'group', description: 'the number of a feature that is no bonus of its own, by its name in lower case: sneak attack\'s dice, channel energy\'s dice. read by {feature:<name>}', example: '"amounts.sneak attack": 1 (one more die of sneak attack)'},
   extraUses: {kind: 'group', description: 'uses added to the charges of a feature, by its name in lower case, extraUses.<feature>', example: '"extraUses.channel energy": 2 (extra channel)'},
+  classOptions: {kind: 'group', description: 'the class options the character picks, by their kind in lower case (rage power, rogue talent, hex), as its class table gives them; each taken is a feature with optionOf its kind', example: '"classOptions.rage power": 1 (with grows by level)'},
   denyDexBonus: {kind: 'group', description: 'the character loses its Dex bonus to ac or cmd: denyDexBonus.ac, denyDexBonus.cmd'},
   speedUnslowedByArmorAndLoad: {kind: 'boolean', description: 'medium and heavy armor and loads do not reduce the speed', example: '"speedUnslowedByArmorAndLoad": true (dwarf)'},
   carryingCapacityStrBonus: {kind: 'number', description: 'added to Str for carrying capacity only', example: '"carryingCapacityStrBonus": 8 (muleback cords)'},
@@ -205,6 +206,7 @@ export const openGroups: {[path: string]: {keys: readonly string[] | string, kin
   spellSchoolDcBonus: {keys: spellSchools, kind: 'number'},
   amounts: {keys: 'the name of a feature, in lower case (sneak attack, channel energy)', kind: 'number'},
   extraUses: {keys: 'the name of a feature with charges, in lower case (channel energy, rage, lay on hands)', kind: 'number'},
+  classOptions: {keys: 'a kind of class option, in lower case and singular (rage power, rogue talent, hex, swords secret)', kind: 'number'},
   availableCombatOptions: {keys: Object.keys(combatOptionLabels), kind: 'boolean'},
 };
 
@@ -219,7 +221,7 @@ export const adjustmentObjectFields: {[field: string]: string} = {
   always: 'true: it applies even while its feature is switched off (a style feat\'s bonus that needs no stance)',
 };
 
-export const featureFields = ['id', 'name', 'description', 'adjustments', 'active', 'charges', 'shownIn', 'usesByLevel', 'source', 'reason', 'replaces', 'prerequisites', 'form', 'atLevel', 'cost', 'metamagic', 'style', 'stacks', 'picks'];
+export const featureFields = ['id', 'name', 'description', 'adjustments', 'active', 'charges', 'shownIn', 'usesByLevel', 'source', 'reason', 'replaces', 'prerequisites', 'form', 'atLevel', 'cost', 'metamagic', 'style', 'stacks', 'picks', 'choice', 'optionOf'];
 const attackFields = Object.keys(new MeleeAttack());
 const casterFields = [
   'name', 'ability', 'casterLevel', 'concentration', 'spells', 'dcBonus', 'casting', 'arcane', 'classTable',

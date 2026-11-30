@@ -40,6 +40,9 @@ export interface LibraryExample {
   // a class's: the levels of it the character has, and ability scores other than 10 (a caster's casting ability)
   level?: number;
   abilityScores?: {[ability: string]: number};
+  // a class's: the player's picks for its features that leave one when gained ({"Nature Bond": "domain"}), what the
+  // example shows them give
+  featureChoices?: {[feature: string]: string};
   // a race's alternate favored class bonus picked on this many levels of its class (the option whose text starts
   // with option, or the class's only one)
   favored?: {class: string; option?: string; picks: number; choices?: {[choice: string]: string}};

@@ -116,9 +116,17 @@ const halfLevelProblem = (feature: Feature, table: LevelTable): string | undefin
   const read = readTable(table);
   if (!read.points) return undefined;
   const minimum = Number(/\bminimum (of )?(\d+)\b|\bmin\.? (\d+)\b/i.exec(text)?.slice(2).find(Boolean) ?? 0);
+  const halfOf = (points: ReturnType<typeof readTable>['points']) => !!points
+    && [...expanded(points)].every(([level, value]) => value === Math.max(minimum, Math.floor(level / 2)));
   const values = expanded(read.points);
   const wrong = [...values].find(([level, value]) => value !== Math.max(minimum, Math.floor(level / 2)));
   if (!wrong) return undefined;
+  // the half its text gives is another of its numbers, kept already: its uses a day (a skirmisher's tricks, used 1/2 its
+  // ranger level times a day, while their count grows by its own table), or another table it grows by
+  const f = feature as Feature & {grows?: {[path: string]: LevelTable}, uses_by_level?: {at?: LevelTable}};
+  const others = [f.uses_by_level?.at, ...Object.values(f.grows || {}).filter(other => other !== table)]
+    .filter((other): other is LevelTable => !!other && typeof other === 'object');
+  if (others.some(other => halfOf(readTable(other).points))) return undefined;
   const [level, value] = wrong;
   return `its text says half the level${minimum ? `, minimum ${minimum}` : ''}, which rounds down: at level ${level} that is ${Math.max(minimum, Math.floor(level / 2))}, the table says ${value}`;
 };

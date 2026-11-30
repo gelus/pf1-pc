@@ -15,7 +15,23 @@
   },
   "Trench Warfare": {
    "shownIn": "specialAttack",
-   "descriptionOnly": "no path: its firearm types are the player's picks"
+   "descriptionOnly": "no growth: its +2 AC behind cover stays the same; what comes every 4 levels is another firearm type, the pick of 3rd, 7th, 11th and 15th level",
+   "picks": {
+    "at": [
+     3,
+     7,
+     11,
+     15
+    ],
+    "first": 0,
+    "by": 0,
+    "more": "all",
+    "label": "a type of firearm"
+   },
+   "adjustments": {
+    "ranged.@{pick}.damageBonus": "{mod:abilityScores.dex}",
+    "ac[cover]": 2
+   }
   }
  }
 }

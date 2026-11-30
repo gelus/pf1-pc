@@ -89,7 +89,52 @@
     "adjustments": {},
     "gainedAt": 4,
     "shownIn": "specialAttack",
-    "descriptionOnly": "no path: its bonuses are in the illumination she picked, judged at the table"
+    "descriptionOnly": "no path: its +2, and +1 more at 6th and every 3 levels after, is the picked option's own, within that illumination; taking 10 on Stealth there and the illumination points a critical hit restores are at the table",
+    "choice": {
+     "label": "the illumination level",
+     "options": [
+      {
+       "name": "bright light",
+       "description": "its bonuses within bright light",
+       "adjustments": {
+        "init[bright light]": "2 + floor(({level.rogue} - 3) / 3)",
+        "skills.acrobatics.value[bright light]": "2 + floor(({level.rogue} - 3) / 3)",
+        "skills.perception.value[bright light]": "2 + floor(({level.rogue} - 3) / 3)",
+        "skills.sleight of hand.value[bright light]": "2 + floor(({level.rogue} - 3) / 3)"
+       }
+      },
+      {
+       "name": "normal light",
+       "description": "its bonuses within normal light",
+       "adjustments": {
+        "init[normal light]": "2 + floor(({level.rogue} - 3) / 3)",
+        "skills.acrobatics.value[normal light]": "2 + floor(({level.rogue} - 3) / 3)",
+        "skills.perception.value[normal light]": "2 + floor(({level.rogue} - 3) / 3)",
+        "skills.sleight of hand.value[normal light]": "2 + floor(({level.rogue} - 3) / 3)"
+       }
+      },
+      {
+       "name": "dim light",
+       "description": "its bonuses within dim light",
+       "adjustments": {
+        "init[dim light]": "2 + floor(({level.rogue} - 3) / 3)",
+        "skills.acrobatics.value[dim light]": "2 + floor(({level.rogue} - 3) / 3)",
+        "skills.perception.value[dim light]": "2 + floor(({level.rogue} - 3) / 3)",
+        "skills.sleight of hand.value[dim light]": "2 + floor(({level.rogue} - 3) / 3)"
+       }
+      },
+      {
+       "name": "darkness",
+       "description": "its bonuses within darkness",
+       "adjustments": {
+        "init[darkness]": "2 + floor(({level.rogue} - 3) / 3)",
+        "skills.acrobatics.value[darkness]": "2 + floor(({level.rogue} - 3) / 3)",
+        "skills.perception.value[darkness]": "2 + floor(({level.rogue} - 3) / 3)",
+        "skills.sleight of hand.value[darkness]": "2 + floor(({level.rogue} - 3) / 3)"
+       }
+      }
+     ]
+    }
    }
   ]
  }

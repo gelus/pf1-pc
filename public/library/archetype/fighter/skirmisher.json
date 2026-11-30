@@ -69,7 +69,45 @@
     "adjustments": {},
     "gainedAt": 2,
     "shownIn": "specialAttack",
-    "descriptionOnly": "no path: its specialization is the player's pick"
+    "descriptionOnly": "no path: its +1, and +1 more every 4 levels beyond 2nd, is the picked option's own",
+    "choice": {
+     "label": "the specialization",
+     "options": [
+      {
+       "name": "alpine training",
+       "description": "a bonus on Fortitude saves against altitude sickness, cold weather, fatigue and exhaustion",
+       "adjustments": {
+        "saves.fort[altitude sickness]": "1 + floor(({level.fighter} - 2) / 4)",
+        "saves.fort[cold weather]": "1 + floor(({level.fighter} - 2) / 4)",
+        "saves.fort[fatigue]": "1 + floor(({level.fighter} - 2) / 4)",
+        "saves.fort[exhaustion]": "1 + floor(({level.fighter} - 2) / 4)"
+       }
+      },
+      {
+       "name": "counter-interrogation training",
+       "description": "a bonus on Will saves against charms and divinations",
+       "adjustments": {
+        "saves.will[charm]": "1 + floor(({level.fighter} - 2) / 4)",
+        "saves.will[divination]": "1 + floor(({level.fighter} - 2) / 4)"
+       }
+      },
+      {
+       "name": "jungle training",
+       "description": "a bonus on Fortitude saves against disease and poison",
+       "adjustments": {
+        "saves.fort[disease]": "1 + floor(({level.fighter} - 2) / 4)",
+        "saves.fort[poison]": "1 + floor(({level.fighter} - 2) / 4)"
+       }
+      },
+      {
+       "name": "light infantry training",
+       "description": "a bonus on Reflex saves against attacks that deal half damage on a successful save",
+       "adjustments": {
+        "saves.ref[half damage on a successful save]": "1 + floor(({level.fighter} - 2) / 4)"
+       }
+      }
+     ]
+    }
    },
    {
     "name": "Reconnaissance Training",

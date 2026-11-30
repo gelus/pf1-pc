@@ -12,7 +12,9 @@ import {adjustmentReference} from '../rules/adjustment-reference';
 import {AiProvider, AiToolDeclaration} from './ai-provider';
 import {basedOnKinds, createFeature, createItem, createItems, featureLists, itemTypes, slots} from './builders';
 import {editFeature, editItem, removeFeature, removeItem} from './editors';
-import {addClassLevel, chooseAbilityIncrease, levelUpStatus, setFavoredClassBonus, setSkillRanks} from './level-up';
+import {createGrantedCompanion} from './granted-companions';
+import type {CharacterRegistry} from '../character-registry.service';
+import {addClassLevel, chooseAbilityIncrease, levelUpStatus, setFavoredClassBonus, setFeatureChoice, setSkillRanks} from './level-up';
 import {creationStatus, priceGear, setAbilityScores, setCharacterDetails, setRace} from './creation';
 import {CREATION_STEPS, CreationConversation, completeCreationStep, getCreationStep, getLevelUpStep, offerPointBuy} from './creation-script';
 import {RuleKind, lookUpRule, ruleKinds} from './rules-lookup';
@@ -40,6 +42,8 @@ export interface AiToolContext {
   conversation?: CreationConversation;
   // the app's library of rules (library/), read by the library tools and look_up_rules
   library?: LibraryService;
+  // the characters the app shows, for a tool that makes another (a companion a class feature gives)
+  registry?: CharacterRegistry;
 }
 
 export interface AiTool extends AiToolDeclaration {
@@ -390,6 +394,7 @@ export const aiTools: AiTool[] = [
         spell_like_caster_level: {type: 'string', description: 'with spell_like_abilities: "level" when their caster level is the character\'s level (most racial ones), else a number'},
         shown_in: {type: 'string', enum: ['specialAttack', 'defensiveAbilities', 'specialQuality', 'hidden'], description: 'a racial trait (race.features): the section of the sheet it is listed in'},
         style: {type: 'boolean', description: 'a style feat (Crane Style, Snake Style): the stance it starts, switched on and off, one style at a time'},
+        option_of: {type: 'string', description: 'a class option the player picked (a rage power, a rogue talent, a hex, a swords secret): its kind, singular and in lower case, as the class feature that gives it names it ("rage power"): counted against what the class gives. A feat the player takes in place of one (a teamwork feat in place of a rage power) is a feat with option_of that kind: it counts with those, not with the feats'},
         stacks_max: {type: 'number', description: 'a bonus that builds up as it is played (+2 for every 5 damage taken, +1 a kill): the most times it can, its formulas reading {stacks}'},
         stacks_label: {type: 'string', description: 'what one of its stacks is: "kills", "times 5 damage"'},
         metamagic_levels: {type: 'integer', description: 'a metamagic feat: the spell levels it adds to a spell\'s slot, from its page (Empower Spell 2, Quicken Spell 4)'},
@@ -962,6 +967,7 @@ export const aiTools: AiTool[] = [
         library_id: {type: 'string', description: 'a class of the library (search_library kind class): the level is built from it, its features and fixed values as written there; class_name, features, the class\'s page facts, table_row and spellcasting are then left out (rolled_hp, favored_class_bonus, ability_increase and a caster\'s school or domains are still given)'},
         library_archetypes: {type: 'string', description: 'with library_id: the archetypes of the library taken at this level, their ids, comma separated (get_library_entry of the class lists them)'},
         choices: {type: 'string', description: 'with library_id: the player\'s picks for the choices of the features this level gains (a ranger\'s favored enemy), a JSON object by their ids'},
+        feature_choices: {type: 'string', description: 'the player\'s pick for each feature this level gains that leaves one (a druid\'s nature bond: a domain or an animal companion; a wizard\'s arcane bond), a JSON object by feature: {"Nature Bond": "animal companion"}. The level is refused without one for each, naming the options: ask the player, never pick for them'},
         archetypes: {type: 'string', description: `without library_id only (a library class takes library_archetypes): the archetypes the player takes at this level (usually the class's 1st), each looked up (kind archetype, the class first: "Barbarian Invulnerable Rager"), a JSON array: ${ARCHETYPE_FORM}. "replaces" and "alters" are the class features of the class it replaces or changes, as the page says; its class skills and proficiencies as it changes them. The level's features are then the archetype's of this level with the class's it keeps. A later level of the class leaves out what an archetype of it replaced`},
       },
       required: [],
@@ -992,6 +998,41 @@ export const aiTools: AiTool[] = [
     changes: true,
     label: () => 'setting the favored class bonus',
     run: (args, {character}) => setFavoredClassBonus(character, args),
+  },
+  {
+    name: 'create_companion',
+    description: 'Makes the companion a class feature\'s pick gives the character (a druid\'s nature bond picked as an '
+      + 'animal companion, a wizard\'s arcane bond as a familiar), linked to it, with the kind and levels the pick says. '
+      + 'Its creature and choices are its own creation, which the app opens once this character is done.',
+    parameters: {
+      type: 'object',
+      properties: {
+        name: {type: 'string', description: 'the companion\'s name, the player\'s'},
+        kind: {type: 'string', description: 'when the character is owed more than one: "animal companion", "familiar", "mount"'},
+      },
+      required: ['name'],
+    },
+    changes: true,
+    label: args => `making the companion ${text(args['name'])}`,
+    run: (args, {character, registry}) => createGrantedCompanion(character, registry, args),
+  },
+  {
+    name: 'set_feature_choice',
+    description: 'Sets the player\'s pick for a class feature the character has that leaves one when it is gained (a '
+      + 'druid\'s nature bond, a ranger\'s hunter\'s bond, a wizard\'s arcane bond, a paladin\'s divine bond): one of the '
+      + 'options the feature lists. The checks name every pick still owed.',
+    parameters: {
+      type: 'object',
+      properties: {
+        feature: {type: 'string', description: 'the feature, "Nature Bond"'},
+        option: {type: 'string', description: 'the option the player picked, as the feature names it: "animal companion"'},
+        level: {type: 'integer', description: 'the character level that gained it, when more than one did'},
+      },
+      required: ['feature', 'option'],
+    },
+    changes: true,
+    label: args => `setting ${text(args['feature']) || 'a feature'}'s pick`,
+    run: (args, {character}) => setFeatureChoice(character, args),
   },
   {
     name: 'set_skill_ranks',

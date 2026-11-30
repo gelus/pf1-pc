@@ -1,4 +1,6 @@
 import {LibraryService} from '../library/library.service';
+import {Router} from '@angular/router';
+import {CharacterRegistry} from '../character-registry.service';
 import {Injectable, InjectionToken, computed, inject, signal} from '@angular/core';
 import {ApplyCharacterService} from '../apply-character.service';
 import {aiConfig} from './ai-config';
@@ -18,7 +20,7 @@ import {ActionResult} from './play-actions';
 // another character is opened
 
 export interface ChatMessage {
-  role: 'player' | 'ai' | 'tool' | 'action' | 'source' | 'error' | 'pointBuy' | 'pay';
+  role: 'player' | 'ai' | 'tool' | 'action' | 'source' | 'error' | 'pointBuy' | 'pay' | 'next';
   text: string;
   // a player's message: what the AI is sent, when it is more than what the player sees (a point buy they confirmed)
   sent?: string;
@@ -26,6 +28,9 @@ export interface ChatMessage {
   pointBuy?: PointBuyOffer & {confirmed?: boolean};
   // the gold a retraining costs (retrain), for the player to pay from the purse in the chat, or not
   pay?: {gp: number, what: string, paid?: boolean};
+  // a character to create next, once this one's creation is done (a companion its class feature gave): opened in the
+  // chat only when the player clicks, so this one's summary stays in view
+  next?: {id: string, name: string};
   // an action: the step of the undo history it made, and whether the chat's undo took it back
   stepId?: number;
   undone?: boolean;
@@ -167,6 +172,8 @@ export const systemPromptFor = (mode: AiMode): string =>
 export class AiChatService {
   private character = inject(ApplyCharacterService);
   private library = inject(LibraryService);
+  private registry = inject(CharacterRegistry);
+  private router = inject(Router, {optional: true});
   private providerFactory = inject(AI_PROVIDER);
 
   readonly auth = inject(AiAuthService);
@@ -248,6 +255,7 @@ export class AiChatService {
     const question = sent?.trim() || shown;
     this.forCurrentCharacter();
     const provider = this.currentProvider();
+    const wasCreating = !!this.character.raw().creation;
     this.add({role: 'player', text: shown, ...(sent ? {sent: question} : {})});
     this.record({kind: 'player', text: question});
     this.conversation.playerTurns++;
@@ -349,7 +357,7 @@ export class AiChatService {
           const waiting = waitForPlayer && !answersNow && (tool?.changes || ['complete_creation_step', 'get_creation_step', 'complete_level_up_step', 'get_level_up_step'].includes(call.name))
             ? 'nothing was changed: the player has to answer first. Ask your question and end your message, calling no more tools' : undefined;
           let result: object = waiting ? {error: waiting} : held ? {error: held} : notLookedUp ? notLookedUp : tooOften ? {error: tooOften}
-            : await runAiTool(call.name, call.args, {character: this.character, provider, conversation: this.conversation, library: this.library});
+            : await runAiTool(call.name, call.args, {character: this.character, provider, conversation: this.conversation, library: this.library, registry: this.registry});
           const done = (result as {done?: unknown}).done;
           if (tool?.changes && typeof done === 'string') changedTools.push(call.name);
           const stepId = this.character.history.lastStepId();
@@ -404,8 +412,26 @@ export class AiChatService {
       this.record({kind: 'error', text: e instanceof AiError ? e.message : String((e as Error)?.stack || e)});
     } finally {
       widgets.forEach(widget => this.add(widget));
+      // a creation that ended with a companion still to create (its class feature's pick made it): offered next
+      if (wasCreating && !this.character.raw().creation) this.offerNextCreation();
       this.busy.set(false);
     }
+  }
+
+  // the first companion of the character whose own creation is under way (create_companion starts it)
+  private offerNextCreation(): void {
+    for (const id of this.character.raw().companions || []) {
+      const companion = this.registry.serviceFor(id)?.raw();
+      if (!companion?.creation) continue;
+      this.add({role: 'next', text: `${companion.name}'s creation`, next: {id, name: companion.name || 'the companion'}});
+      return;
+    }
+  }
+
+  // opens a character's creation in the chat (a companion offered next)
+  openNext(message: ChatMessage): void {
+    if (!message.next || this.busy()) return;
+    void this.router?.navigate(['/', message.next.id], {queryParams: {create: 'ai', at: Date.now()}});
   }
 
   // the player confirmed a point buy in the chat: the app sets the scores (no AI in between), completes the step the

@@ -423,7 +423,20 @@
     },
     "gainedAt": 2,
     "shownIn": "specialAttack",
-    "descriptionOnly": "the combat style (archery or two-weapon combat) is the player's pick, and each bonus feat the pick from its list",
+    "descriptionOnly": "the combat style is its choice; each bonus feat is a feat of its own, taken from the style's list (prerequisites waived as the page says)",
+    "choice": {
+     "label": "the combat style",
+     "options": [
+      {
+       "name": "archery",
+       "description": "its bonus feats are taken from the archery style's list"
+      },
+      {
+       "name": "two-weapon combat",
+       "description": "its bonus feats are taken from the two-weapon combat style's list"
+      }
+     ]
+    },
     "grows": {
      "bonusFeats": {
       "2": 1,
@@ -507,7 +520,24 @@
     "adjustments": {},
     "gainedAt": 4,
     "shownIn": "specialQuality",
-    "descriptionOnly": "no path: the bond (companions or an animal companion) is the player's pick"
+    "descriptionOnly": "no path: what the bond gives is its option's: its companions' bonus, used at the table, or an animal companion of its own",
+    "choice": {
+     "label": "the bond",
+     "options": [
+      {
+       "name": "companions",
+       "description": "as a move action, half its favored enemy bonus against a target to allies within 30 feet who can see or hear it, for rounds equal to its Wisdom modifier"
+      },
+      {
+       "name": "animal companion",
+       "description": "an animal companion of its own, at its ranger level - 3",
+       "companion": {
+        "kind": "animal companion",
+        "levelOffset": -3
+       }
+      }
+     ]
+    }
    },
    {
     "name": "Spells",

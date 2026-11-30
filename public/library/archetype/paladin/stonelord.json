@@ -43,12 +43,12 @@
     "Aura of Justice",
     "Holy Champion"
    ],
-   "partial": [
-    "her mercies gained at 3rd, 9th, 15th level"
-   ],
    "tradesAt": {
     "Mercy": [
+     3,
+     9,
      12,
+     15,
      18
     ]
    },
@@ -143,10 +143,21 @@
    {
     "name": "Defensive Stance",
     "description": "At 4th level, a stonelord gains the defensive stance ability, as a stalwart defender (Advanced Player’s Guide 277), and may select one defensive power at 8th level and every four levels thereafter. Levels of stalwart defender stack with her paladin levels when determining the total number of rounds that she can maintain her defensive stance per day. A stonelord does not gain any spells or spellcasting abilities, does not have a caster level, and cannot use spell trigger or spell completion magic items.",
-    "adjustments": {},
+    "adjustments": {
+     "classOptions.defensive power": 1
+    },
     "gainedAt": 4,
     "shownIn": "specialQuality",
-    "descriptionOnly": "no path: a stalwart defender's defensive stance and its powers, the player's picks"
+    "descriptionOnly": "no path: the stance (a stalwart defender's) is used at the table; each defensive power taken is a feature of its own, a class option",
+    "grows": {
+     "classOptions.defensive power": {
+      "4": 0,
+      "8": 1,
+      "12": 2,
+      "16": 3,
+      "20": 4
+     }
+    }
    },
    {
     "name": "Earth Channel",

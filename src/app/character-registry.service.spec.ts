@@ -74,4 +74,15 @@ describe('CharacterRegistry', () => {
     expect(open.raw().name).toBe('Moss the Green');
     expect(open.history.undoLabel()).toBe('rename');
   });
+
+  it('saves the open character once the service was built before any character opened', () => {
+    // the character list builds the service and its first effect run meets saveOnUpdate still false: a character
+    // made with the AI from the list was never saved
+    TestBed.flushEffects();
+    const id = save(druid());
+    registry.openCharacter(id);
+    open.update({name: 'Moss the Green'});
+    TestBed.flushEffects();
+    expect(ls.getItem('character-' + id).name).toBe('Moss the Green');
+  });
 });

@@ -13,7 +13,8 @@
   "class": "Ranger",
   "replaced features": [
    "Favored Enemy",
-   "Hunter's Bond"
+   "Hunter's Bond",
+   "Combat Style Feat"
   ]
  },
  "examples": [
@@ -28,17 +29,9 @@
    "name": "Wild Stalker",
    "replaces": [
     "Favored Enemy",
-    "Hunter's Bond"
+    "Hunter's Bond",
+    "Combat Style Feat"
    ],
-   "partial": [
-    "ranger’s 6th-, 10th-, 14th-"
-   ],
-   "tradesAt": {
-    "Combat Style Feat": [
-     2,
-     18
-    ]
-   },
    "sourceUrl": "https://aonprd.com/ArchetypeDisplay.aspx?FixedName=Ranger%20Wild%20Stalker"
   },
   "features": [
@@ -77,12 +70,40 @@
     "shownIn": "specialQuality"
    },
    {
+    "name": "Rage Powers",
+    "description": "At 5th level, a wild stalker ranger gains a single rage power, as the barbarian class feature. He gains another rage power each five levels after 5th (to a maximum of four rage powers at 20th level). This ability replaces the ranger’s second, third, fourth, and fifth favored enemy abilities.",
+    "adjustments": {
+     "classOptions.rage power": 1
+    },
+    "gainedAt": 5,
+    "shownIn": "specialAttack",
+    "descriptionOnly": "no path: each rage power taken is a feature of its own, a class option",
+    "grows": {
+     "classOptions.rage power": {
+      "5": 1,
+      "10": 2,
+      "15": 3,
+      "20": 4
+     }
+    }
+   },
+   {
     "name": "Wild Talents",
     "description": "At 6th level, a wild stalker can either take a rage power, or gains a +2 insight bonus into any one of the following skills: Acrobatics, Climb, Perception, Stealth, Survival, or Swim. The wild stalker can gain one of these two benefits again every five levels after 6th (to a maximum of 4 times at 20th level). This ability replaces the ranger’s 6th-, 10th-, 14th-, and 18th-level combat style feat abilities.",
-    "adjustments": {},
+    "adjustments": {
+     "classOptions.wild talent": 1
+    },
     "gainedAt": 6,
     "shownIn": "specialAttack",
-    "descriptionOnly": "no path: a rage power or +2 insight on a skill it picks, at the table"
+    "descriptionOnly": "no path: each wild talent taken is a feature of its own, a class option: a rage power, or +2 insight on Acrobatics, Climb, Perception, Stealth, Survival or Swim; at the levels of the combat style feats it replaces, four by 20th",
+    "grows": {
+     "classOptions.wild talent": {
+      "6": 1,
+      "10": 2,
+      "14": 3,
+      "18": 4
+     }
+    }
    }
   ]
  }

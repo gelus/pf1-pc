@@ -1,4 +1,5 @@
 import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
+import {EMPTY, combineLatest} from 'rxjs';
 import {Component, ElementRef, HostBinding, Input, ViewChild, booleanAttribute, effect, inject, output, untracked} from '@angular/core';
 import {FormsModule} from '@angular/forms';
 import {ActivatedRoute} from '@angular/router';
@@ -34,8 +35,12 @@ export class AiChatComponent {
 
   // what a new conversation suggests: creating the character while it has no class levels, else questions about it
   get suggestions(): string[] {
-    return (this.character.raw().classLevels || []).length
-      ? ['Why is my AC what it is?', 'What does my character do best?', 'Explain my main attack']
+    const raw = this.character.raw();
+    if ((raw.classLevels || []).length || (raw.master && raw.race?.name && !raw.creation)) {
+      return ['Why is my AC what it is?', 'What does my character do best?', 'Explain my main attack'];
+    }
+    // a companion is made from its creature and its master's levels, not a race and class
+    return raw.master ? ['Help me create this companion', `It is a ${raw.master.kind === 'familiar' ? 'cat' : 'wolf'}`, 'Suggest a creature for it']
       : ['Help me create this character', 'I want to play a dwarven fighter', 'Make me a 15-point buy elf wizard'];
   }
 
@@ -43,7 +48,10 @@ export class AiChatComponent {
     // a character created with the AI opens with the chat
     // and so does a companion created with the AI from the side bar, which reuses this chat: the router tells the query
     // before the sheet opened the new character, so the creation starts once it has
-    this.route?.queryParamMap?.pipe(takeUntilDestroyed()).subscribe(query => {
+    // (with the character's id: a companion created from the side bar of a master created with the AI kept the same
+    // query, and its creation never started)
+    const route = this.route;
+    (route?.queryParamMap && route.paramMap ? combineLatest([route.paramMap, route.queryParamMap]) : EMPTY).pipe(takeUntilDestroyed()).subscribe(([, query]) => {
       if (query.get('create') !== 'ai') return;
       this.open = true;
       setTimeout(() => this.chat.startCreation());

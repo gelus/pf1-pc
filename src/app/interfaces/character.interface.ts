@@ -99,6 +99,27 @@ export interface FeaturePicks {at: number[], first: number, by: number, more: 'a
 // what a level picked for a feature: the pick, and for a feature whose level raises one, the pick it raises
 export interface LevelPick {pick: string, raise?: string}
 
+// a feature that leaves a pick to the player when it is gained (a druid's nature bond: a domain or an animal
+// companion; a wizard's arcane bond: a familiar or a bonded object), see rules/feature-choices.ts. the level that gains
+// the feature keeps the answer (ClassLevel.choices), and the character is not done until it has one. what an option
+// gives is data of a few kinds, never a feature's name: adjustments, a companion, a change to the class's casting
+export interface ChoiceOption {
+  name: string;
+  description?: string;
+  // what the feature adjusts besides its own once this is picked
+  adjustments?: Adjustments;
+  // a companion of this kind (rules/companions.ts: 'familiar', 'animal companion', 'mount', 'eidolon', 'cohort') the
+  // pick gives, linked to the character: its levels are the class's, plus levelOffset (a ranger's -3)
+  companion?: {kind: string, levelOffset?: number};
+  // a change to the class's spellcasting ({"domainSlots": true}: a druid's domain, one domain slot a spell level)
+  spellcasting?: Partial<ClassSpellcasting>;
+}
+export interface FeatureChoice {
+  // what is picked ("the bond")
+  label: string;
+  options: ChoiceOption[];
+}
+
 export class Feature {
   id: string = v4();
   name?: string = 'A New Feature';
@@ -134,6 +155,11 @@ export class Feature {
   // a class feature the player picks for again as the class levels (weapon training's groups, favored enemy's
   // creatures): see rules/picks.ts. its adjustments name the pick, {pick} and {pick.amount}
   picks?: FeaturePicks;
+  // a pick the player makes when the feature is gained (nature bond's domain or animal companion), see FeatureChoice
+  choice?: FeatureChoice;
+  // a class option taken (a rage power, a rogue talent, a hex): its kind, in lower case and singular, counted against
+  // what the character is owed of that kind (Character.classOptions, rules/class-options.ts)
+  optionOf?: string;
   // a condition a rule gave (see RuleModule): where it comes from ("from hit points") and why ("-3 hp")
   source?: string;
   reason?: string;

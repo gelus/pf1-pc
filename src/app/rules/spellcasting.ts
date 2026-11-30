@@ -3,6 +3,7 @@ import {CasterType, ClassSpellcasting, Feature, Spell, SpellLevel} from '../inte
 import {Character} from '../utils/character.class';
 import {abilityModifier} from '../ability-mod.pipe';
 import {ClassGroup, classGroups} from './class-progression';
+import {classSpellcastingOf} from './feature-choices';
 import {RuleModule, ruleFeature} from './rule-module';
 import {SpellTableSource, bonusSpells, castableSpellLevels, spellsKnown, spellsPerDay} from './spell-tables';
 
@@ -49,7 +50,8 @@ const lower = (value: string | undefined): string => (value || '').trim().toLowe
 // class's "+1 level of existing spellcasting class"), which give spells per day, spells known and caster level only
 export const classCasters = (raw: Pick<Character, 'classLevels'>): ClassCaster[] =>
   classGroups(raw.classLevels).flatMap(group => {
-    const info = group.entries.find(entry => entry.spellcasting?.origin)?.spellcasting;
+    // (with what the class's picks change: a druid's domain)
+    const info = classSpellcastingOf(group.entries);
     if (!info) return [];
     const named = (name: string) => [group.name, info.origin].some(n => n.trim().toLowerCase() === name.trim().toLowerCase());
     const advanced = (raw.classLevels || []).filter(entry => !group.entries.includes(entry)

@@ -108,7 +108,8 @@ describe('the library in the AI\'s tools', () => {
 
   it('adds spells of the library at the level of the caster\'s class, their effect cast on oneself', async () => {
     service.update({abilityScores: {...service.raw().abilityScores, int: 16}});
-    const level = await run('add_class_level', {library_id: 'class/wizard', favored_class_bonus: 'hp', school: 'universalist'});
+    const level = await run('add_class_level', {library_id: 'class/wizard', favored_class_bonus: 'hp', school: 'universalist',
+      feature_choices: JSON.stringify({'Arcane Bond': 'bonded object'})});
     expect(level.done).withContext(JSON.stringify(level)).toBeDefined();
     const origin = Object.keys(service.applied().spells || {})[0];
     expect(origin).withContext(JSON.stringify(service.applied().spells)).toBeDefined();

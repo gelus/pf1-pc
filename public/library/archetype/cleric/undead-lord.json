@@ -52,7 +52,7 @@
     "name": "Bonus Feats",
     "description": "All undead lords gain Command Undead as a bonus feat. In addition, at 10th level, she may select one of the following as a bonus feat: Channel Smite, Extra Channel, Improved Channel, Quick Channel, Skeleton Summoner, Undead Master.",
     "adjustments": {
-     "bonusFeats": 1,
+     "bonusFeats": "1 + min(1, floor({level.cleric} / 10))",
      "feats": [
       {
        "name": "Command Undead",
@@ -62,9 +62,9 @@
       }
      ]
     },
-    "gainedAt": 10,
+    "gainedAt": 1,
     "shownIn": "specialQuality",
-    "descriptionOnly": "its 10th-level bonus feat is the player's pick from the page's list"
+    "descriptionOnly": "Command Undead at 1st; its 10th-level bonus feat is picked from Channel Smite, Extra Channel, Improved Channel, Quick Channel, Skeleton Summoner or Undead Master"
    },
    {
     "name": "Unlife Healer",

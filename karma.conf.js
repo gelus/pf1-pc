@@ -13,6 +13,9 @@ module.exports = function (config) {
       require('@angular-devkit/build-angular/plugins/karma')
     ],
     client: {
+      // the library entries to check, by id prefix ("feat/,class/druid"), from LIBRARY_ONLY: scripts/check-library.mjs.
+      // none checks every entry
+      args: process.env.LIBRARY_ONLY ? [process.env.LIBRARY_ONLY] : [],
       jasmine: {
         // you can add configuration options for Jasmine here
         // the possible options are listed at https://jasmine.github.io/api/edge/Configuration.html

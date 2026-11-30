@@ -31,7 +31,66 @@
   },
   "Planar Bond": {
    "shownIn": "specialAttack",
-   "descriptionOnly": "no path: its plane's traits are the player's pick"
+   "descriptionOnly": "no path: what the bond gives is its option's: what lasts rounds or minutes, a teleport, ghost touch and amphibious are used at the table",
+   "choice": {
+    "label": "the plane",
+    "options": [
+     {
+      "name": "aligned plane",
+      "description": "+1 on attack and damage rolls against outsiders and extraplanar creatures of the opposed alignment, +1 more at 8th and every 4 levels after",
+      "adjustments": {
+       "attackRollBonus[opposed-alignment outsiders]": "1 + floor(({level.ranger} - 4) / 4)",
+       "melee.*.damageBonus[opposed-alignment outsiders]": "1 + floor(({level.ranger} - 4) / 4)",
+       "ranged.*.damageBonus[opposed-alignment outsiders]": "1 + floor(({level.ranger} - 4) / 4)"
+      }
+     },
+     {
+      "name": "astral plane",
+      "description": "teleports 5 feet per ranger level a day as a move action, a swift action from 10th"
+     },
+     {
+      "name": "ethereal plane",
+      "description": "its mundane weapons hit incorporeal creatures as ghost touch ones, and from 10th it deals them critical hits and precision damage"
+     },
+     {
+      "name": "first world",
+      "description": "fast healing 2 for rounds equal to its ranger level, as a swift action a number of times a day equal to its Wisdom modifier"
+     },
+     {
+      "name": "plane of air",
+      "description": "a fly speed (average) equal to its base speed for minutes equal to its ranger level, as a swift action"
+     },
+     {
+      "name": "plane of earth",
+      "description": "+1 natural armor, +1 more for every 4 levels beyond 4th",
+      "adjustments": {
+       "ac": {
+        "value": "1 + floor(({level.ranger} - 4) / 4)",
+        "type": "natural armor"
+       }
+      }
+     },
+     {
+      "name": "plane of fire",
+      "description": "as a swift action, for rounds a day equal to its level, fire resistance 5 (10 at 9th, 15 at 14th) and 1d4 fire damage on its melee attacks"
+     },
+     {
+      "name": "plane of shadow",
+      "description": "darkvision 60 feet and +4 on Stealth checks, +2 more at 8th and every 4 levels after",
+      "adjustments": {
+       "senses.darkvision": 60,
+       "skills.stealth.value": "4 + 2 * floor(({level.ranger} - 4) / 4)"
+      }
+     },
+     {
+      "name": "plane of water",
+      "description": "the amphibious subtype and a swim speed equal to its base speed",
+      "adjustments": {
+       "speed.swim": "{stat:speed.land}"
+      }
+     }
+    ]
+   }
   },
   "Planar Adaptation": {
    "shownIn": "specialQuality"

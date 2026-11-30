@@ -30,13 +30,15 @@
    {
     "level": 3,
     "expect": {
-     "bab": 2
+     "bab": 2,
+     "classOptions.rogue talent": 1
     }
    },
    {
     "level": 20,
     "expect": {
-     "bab": 15
+     "bab": 15,
+     "classOptions.rogue talent": 10
     }
    }
   ]
@@ -87,9 +89,15 @@
    "shownIn": "defensiveAbilities"
   },
   "Rogue Talents": {
-   "descriptionOnly": "no path: each rogue talent is a class option the player picks",
+   "descriptionOnly": "no path: what each rogue talent gives is its own, a class option of its own",
    "tableKey": "rogue talent",
-   "shownIn": "specialQuality"
+   "shownIn": "specialQuality",
+   "adjustments": {
+    "classOptions.rogue talent": 1
+   },
+   "grows": {
+    "classOptions.rogue talent": "count"
+   }
   },
   "Trap Sense": {
    "adjustments": {
@@ -112,7 +120,7 @@
    "shownIn": "defensiveAbilities"
   },
   "Advanced Talents": {
-   "descriptionOnly": "no path: each advanced talent is a class option the player picks",
+   "descriptionOnly": "no path: from 10th level on, an advanced talent may be taken in place of a rogue talent, counted with them (option_of \"rogue talent\")",
    "shownIn": "specialQuality"
   },
   "Master Strike": {

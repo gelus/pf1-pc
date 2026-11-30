@@ -5,7 +5,15 @@
   "examples": [
    {
     "level": 3,
-    "expect": {}
+    "expect": {
+     "classOptions.swords secret": 1
+    }
+   },
+   {
+    "level": 19,
+    "expect": {
+     "classOptions.swords secret": 5
+    }
    }
   ],
   "proficiencies": {
@@ -41,7 +49,10 @@
   },
   "Swords Secret": {
    "shownIn": "specialAttack",
-   "descriptionOnly": "no path: its swords secrets, one at 3rd level and every 4 levels after, are the player's picks"
+   "descriptionOnly": "no path: what each swords secret gives is its own, a class option of its own",
+   "adjustments": {
+    "classOptions.swords secret": "1 + floor(({level.fighter} - 3) / 4)"
+   }
   }
  }
 }

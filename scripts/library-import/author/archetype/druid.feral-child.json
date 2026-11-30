@@ -49,7 +49,22 @@
   },
   "Beast Family": {
    "shownIn": "specialQuality",
-   "descriptionOnly": "no path: its bonus is with the animal type the player picks, and its speech with them is nonmagical"
+   "descriptionOnly": "no path: its +2 on wild empathy checks with the animal type picked, and its speech with them, which is nonmagical",
+   "picks": {
+    "at": [
+     1
+    ],
+    "first": 2,
+    "by": 0,
+    "more": "all",
+    "label": "an animal type"
+   },
+   "adjustments": {
+    "skills.handle animal.value[{pick}]": {
+     "value": "{pick.amount}",
+     "type": "circumstance"
+    }
+   }
   },
   "Nature Bond": {
    "shownIn": "specialQuality"

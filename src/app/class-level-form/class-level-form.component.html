@@ -181,6 +181,20 @@
           }
         </div>
 
+        <!-- the player's pick for a feature the level gains that leaves one (rules/feature-choices.ts, ClassLevel.choices) -->
+        @for (feature of choosing(cl); track feature.id) {
+          <label class="inline-field class-level-choice">
+            <span>{{feature.name}}: {{feature.choice?.label}}</span>
+            <select name="classChoice-{{i}}-{{feature.name}}" class="class-choice-select" [ngModel]="cl.choices?.[feature.name || '']"
+                    (ngModelChange)="setChoice(cl, feature.name || '', $event || '')" [attr.aria-label]="feature.name + ' pick (level ' + (i + 1) + ')'">
+              <option [ngValue]="undefined">pick one</option>
+              @for (option of feature.choice?.options || []; track option.name) {
+                <option [ngValue]="option.name">{{option.name}}</option>
+              }
+            </select>
+          </label>
+        }
+
         <!-- what the level picks for the class's features picked for again (rules/picks.ts, ClassLevel.picks) -->
         @for (feature of pickedAt(i); track feature.name) {
           <div class="inline-field class-level-pick">

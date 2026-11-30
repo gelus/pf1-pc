@@ -60,11 +60,24 @@
     "description": "At 4th level, a wildcat gains additional training with the dirty trick combat maneuver (Advanced Player’s Guide 320). He gains a +1 bonus on combat maneuver checks when attempting this combat maneuver and a +1 bonus to his CMD when defending against this maneuver.\n\nAt 7th, 10th, and 16th levels, a wildcat becomes further trained in another combat maneuver, gaining the above +1 bonus on combat maneuver checks and to CMD. In addition, the bonuses granted by previous maneuver training increase by 1 each. For example, when a wildcat reaches 7th level, he gains a +1 bonus on one type of combat maneuver, +1 to her CMD against that combat maneuver, and the bonuses for the dirty trick combat maneuver increase to +2.\n\nThis ability replaces ki pool and high jump.",
     "adjustments": {
      "cmb[dirty trick]": 1,
-     "cmd[dirty trick]": 1
+     "cmd[dirty trick]": 1,
+     "cmb[{pick}]": "{pick.amount}",
+     "cmd[{pick}]": "{pick.amount}"
     },
     "gainedAt": 4,
     "shownIn": "specialAttack",
-    "descriptionOnly": "its other maneuvers are the player's picks",
+    "descriptionOnly": "the maneuvers of 7th, 10th and 16th are the levels' picks, every earlier one +1 more with each",
+    "picks": {
+     "at": [
+      7,
+      10,
+      16
+     ],
+     "first": 1,
+     "by": 1,
+     "more": "all",
+     "label": "a combat maneuver"
+    },
     "grows": {
      "cmb[dirty trick]": {
       "4": 1,
@@ -93,7 +106,7 @@
     "adjustments": {},
     "gainedAt": 6,
     "shownIn": "specialQuality",
-    "descriptionOnly": "no path: its bonus feats are the monk's own, picked from its list"
+    "descriptionOnly": "no path: its list of bonus feats is the monk's as this changes it, counted by the monk's own bonus feats"
    },
    {
     "name": "Knockout",

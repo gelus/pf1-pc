@@ -26,13 +26,40 @@
   "Favored Community": {
    "shownIn": "specialQuality",
    "adjustments": {
-    "init[favored community]": 2,
-    "skills.knowledge.subSkills.local.value[favored community]": 2,
-    "skills.perception.value[favored community]": 2,
-    "skills.stealth.value[favored community]": 2,
-    "skills.survival.value[favored community]": 2
+    "init[{pick}]": {
+     "value": "{pick.amount}",
+     "type": "favored community"
+    },
+    "skills.knowledge.subSkills.local.value[{pick}]": {
+     "value": "{pick.amount}",
+     "type": "favored community"
+    },
+    "skills.perception.value[{pick}]": {
+     "value": "{pick.amount}",
+     "type": "favored community"
+    },
+    "skills.stealth.value[{pick}]": {
+     "value": "{pick.amount}",
+     "type": "favored community"
+    },
+    "skills.survival.value[{pick}]": {
+     "value": "{pick.amount}",
+     "type": "favored community"
+    }
    },
-   "descriptionOnly": "no growth: its later communities, and which one each +2 goes to, are the player's picks"
+   "descriptionOnly": "each favored community is the pick of the level that gives it (3rd, 8th, 13th, 18th), at +2; each later one also raises one of them by 2; leaving no trail in it is at the table",
+   "picks": {
+    "at": [
+     3,
+     8,
+     13,
+     18
+    ],
+    "first": 2,
+    "by": 2,
+    "more": "one",
+    "label": "a community of 100 or more"
+   }
   },
   "Trapfinding": {
    "shownIn": "specialQuality"

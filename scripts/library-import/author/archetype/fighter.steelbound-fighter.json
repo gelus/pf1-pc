@@ -12,7 +12,28 @@
  "features": {
   "Steelbound Weapon": {
    "shownIn": "specialQuality",
-   "descriptionOnly": "no path: Weapon Focus with the weapon the player picks is taken as a feat with that pick; its penalty without one is judged at the table"
+   "descriptionOnly": "its Weapon Focus is with the 1st level's weapon; its –2 Wisdom and lost class abilities without one are judged at the table",
+   "picks": {
+    "at": [
+     1
+    ],
+    "first": 0,
+    "by": 0,
+    "more": "all",
+    "label": "a type of weapon"
+   },
+   "adjustments": {
+    "feats": [
+     {
+      "name": "Weapon Focus ({pick})",
+      "description": "You are especially good at using this weapon. You gain a +1 bonus on all attack rolls you make using the selected weapon.",
+      "adjustments": {
+       "melee.@{pick}.toHitBonus": 1,
+       "ranged.@{pick}.toHitBonus": 1
+      }
+     }
+    ]
+   }
   },
   "Steelbound Awakening": {
    "shownIn": "specialAttack",

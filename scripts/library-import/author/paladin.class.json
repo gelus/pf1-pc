@@ -172,8 +172,14 @@
    "shownIn": "defensiveAbilities"
   },
   "Mercy": {
-   "descriptionOnly": "no path: each mercy is a class option the player picks",
-   "shownIn": "specialAttack"
+   "descriptionOnly": "no path: each mercy taken is a feature of its own, a class option, and what it adds to lay on hands is used at the table",
+   "shownIn": "specialAttack",
+   "adjustments": {
+    "classOptions.mercy": 1
+   },
+   "grows": {
+    "classOptions.mercy": "count"
+   }
   },
   "Channel Positive Energy": {
    "shownIn": "specialAttack"
@@ -184,8 +190,25 @@
    "descriptionOnly": "no uses: its spells per day come from the class's spellcasting"
   },
   "Divine Bond": {
-   "descriptionOnly": "no path: the bond (a weapon or a mount) is the player's pick",
-   "shownIn": "specialQuality"
+   "descriptionOnly": "no path: what the bond gives is its option's: its weapon's enhancement, used at the table, or a mount of its own",
+   "shownIn": "specialQuality",
+   "choice": {
+    "label": "the bond",
+    "options": [
+     {
+      "name": "weapon",
+      "description": "once a day, a celestial spirit enhances its weapon for 1 minute per paladin level"
+     },
+     {
+      "name": "mount",
+      "description": "a mount of its own, at its paladin level",
+      "companion": {
+       "kind": "mount",
+       "levelOffset": 0
+      }
+     }
+    ]
+   }
   },
   "Medium Paladins": {
    "partOf": "Divine Bond"

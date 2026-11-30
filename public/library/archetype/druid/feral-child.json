@@ -91,10 +91,24 @@
    {
     "name": "Beast Family",
     "description": "At 1st level, a feral child may choose one specific type of animal as the type that raised her. She gains a +2 circumstance bonus on Handle Animal and wild empathy checks with animals of that type, and she can communicate with them as if using a continual speak with animals spell-like ability, but this ability is nonmagical.",
-    "adjustments": {},
+    "adjustments": {
+     "skills.handle animal.value[{pick}]": {
+      "value": "{pick.amount}",
+      "type": "circumstance"
+     }
+    },
     "gainedAt": 1,
     "shownIn": "specialQuality",
-    "descriptionOnly": "no path: its bonus is with the animal type the player picks, and its speech with them is nonmagical"
+    "descriptionOnly": "no path: its +2 on wild empathy checks with the animal type picked, and its speech with them, which is nonmagical",
+    "picks": {
+     "at": [
+      1
+     ],
+     "first": 2,
+     "by": 0,
+     "more": "all",
+     "label": "an animal type"
+    }
    },
    {
     "name": "Nature Bond",

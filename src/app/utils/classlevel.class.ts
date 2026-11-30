@@ -67,6 +67,9 @@ export class ClassLevel {
   // what this level picked for the class's features that are picked for again (rules/picks.ts), by the feature's name:
   // {"Weapon Training": {"pick": "bows"}}, {"Favored Enemy": {"pick": "humanoid (orc)", "raise": "undead"}}
   picks?: {[feature: string]: LevelPick};
+  // what the player picked for the features this level gains that leave a pick (Feature.choice), by the feature's name:
+  // {"Nature Bond": "animal companion"}, see rules/feature-choices.ts
+  choices?: {[feature: string]: string};
   // the ability score raised at this character level (every 4th character level raises one)
   abilityIncrease?: string;
   // the proficiencies the class grants, usually listed on the first level of the class only

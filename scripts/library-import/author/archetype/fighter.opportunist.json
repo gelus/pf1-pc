@@ -5,7 +5,9 @@
   "examples": [
    {
     "level": 5,
-    "expect": {}
+    "expect": {
+     "classOptions.cunning edge": 1
+    }
    }
   ]
  },
@@ -29,7 +31,19 @@
   },
   "Cunning Edge": {
    "shownIn": "specialAttack",
-   "descriptionOnly": "no path: its edges, one at 4th level and every 4 levels after, are the player's picks"
+   "descriptionOnly": "no path: what each edge gives is its own, a class option of its own",
+   "adjustments": {
+    "classOptions.cunning edge": 1
+   },
+   "grows": {
+    "classOptions.cunning edge": {
+     "4": 1,
+     "8": 2,
+     "12": 3,
+     "16": 4,
+     "20": 5
+    }
+   }
   },
   "Alchemical Onslaught": {
    "shownIn": "specialAttack",

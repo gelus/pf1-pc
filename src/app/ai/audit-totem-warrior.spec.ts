@@ -57,6 +57,8 @@ describe('fixes from the audit of a totem warrior barbarian', () => {
       expect(unfinishedStepNote(service, ['create_items'], 'Here is the kit. Anything to change?')).toBeUndefined();
       expect(unfinishedStepNote(service, [], 'Which kit would you like?')).toBeUndefined();
       expect(unfinishedStepNote(service, [], 'Here are some kits to pick from.')).toBeUndefined();
+      // a question followed by its examples asks too (a druid's traits: the AI picked them itself once sent back)
+      expect(unfinishedStepNote(service, ['create_items'], 'Which kit would you like? (For example, *the explorer\'s kit*.)')).toBeUndefined();
     });
 
     it('says nothing once the creation is over', () => {

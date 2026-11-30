@@ -28,7 +28,7 @@ describe('creation script', () => {
 
   it('follows the Core Rulebook\'s steps', () => {
     expect(CREATION_STEPS.map(s => s.id)).toEqual(
-      ['concept', 'ability-scores', 'race', 'class', 'skills', 'feats', 'traits', 'levels', 'equipment', 'spells', 'details', 'review']);
+      ['concept', 'ability-scores', 'race', 'class', 'skills', 'feats', 'traits', 'levels', 'equipment', 'spells', 'companions', 'details', 'review']);
   });
 
   it('starts at the concept with its questions, which the first message may answer', () => {
