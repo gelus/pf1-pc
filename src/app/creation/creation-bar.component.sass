@@ -1,18 +1,27 @@
-// the creation's steps above the sheet, and the pop-out of the one opened
+// the creation's steps above the sheet, and the pop-out of the one opened: one panel of its own, raised off the sheet
+// with the brand's strip along its top, so the builder reads apart from the character it builds
 :host
   display: block
   position: sticky
-  top: 0
+  top: var(--space-2)
   z-index: 20
-  background: var(--surface)
-  border-bottom: 1px solid var(--rule)
-  margin-bottom: var(--space-4)
+  margin-bottom: var(--space-6)
+  background: var(--surface-raised)
+  border: 1px solid var(--rule-strong)
+  border-radius: var(--radius-md)
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08)
+  overflow: hidden
+  &::before
+    content: ''
+    display: block
+    height: 4px
+    background: var(--brand-gradient)
 
 .creation-bar
   display: flex
   align-items: center
   gap: var(--space-2)
-  padding: var(--space-2) 0
+  padding: var(--space-2) var(--space-4)
 
 .creation-bar__steps
   display: flex
@@ -64,9 +73,11 @@
   color: var(--surface)
 
 .creation-pop
-  padding: var(--space-3) 0 var(--space-4)
+  padding: var(--space-3) var(--space-4) 0
   max-height: 60vh
   overflow-y: auto
+  border-top: 1px solid var(--rule)
+  background: var(--surface-raised)
   h3
     margin: 0
     font: 600 16px/24px var(--font-display)
@@ -143,3 +154,21 @@
   &:hover
     color: var(--negative)
     text-decoration: none
+
+// the pop-out's foot: back to the step before, on to the next. kept in view at the bottom of the pop-out
+.creation-pop__foot
+  position: sticky
+  bottom: 0
+  display: flex
+  align-items: center
+  gap: var(--space-2)
+  margin: var(--space-4) calc(-1 * var(--space-4)) 0
+  padding: var(--space-3) var(--space-4)
+  border-top: 1px solid var(--rule)
+  background: var(--surface-raised)
+  .creation-pop__next
+    margin-left: auto
+
+// a message with no pop-out open, under the steps
+:host > .creation-pop__message
+  padding: 0 var(--space-4) var(--space-3)

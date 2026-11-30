@@ -104,6 +104,18 @@
       </ul>
     }
     @if (message()) { <p class="creation-pop__message" role="alert">{{message()}}</p> }
+
+    <div class="creation-pop__foot">
+      @if (stepBefore(step); as before) {
+        <button type="button" class="pf-btn pf-btn--quiet pf-btn--sm" (click)="toggle(before)">← {{before.title}}</button>
+      }
+      @if (stepAfter(step); as after) {
+        <button type="button" class="creation-pop__next pf-btn pf-btn--sm" [class.pf-btn--primary]="step.done" [class.pf-btn--secondary]="!step.done"
+                [title]="step.done ? 'On to ' + after.title : after.title + ': ' + title(step) + ' is not done yet'" (click)="toggle(after)">Next: {{after.title}} →</button>
+      } @else if (state().ready) {
+        <button type="button" class="creation-pop__next pf-btn pf-btn--primary pf-btn--sm" (click)="done()">Done</button>
+      }
+    </div>
   </div>
 } @else if (message()) {
   <p class="creation-pop__message" role="alert">{{message()}}</p>

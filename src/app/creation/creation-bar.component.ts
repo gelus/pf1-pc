@@ -47,6 +47,11 @@ export class CreationBarComponent {
     this.open.set(undefined);
   }
 
+  // the steps either side of one, in the creation's order: the pop-out's Back and Next
+  stepBefore = (step: CreationStepState): CreationStepState | undefined => this.state().steps[this.state().steps.findIndex(s => s.id === step.id) - 1];
+  stepAfter = (step: CreationStepState): CreationStepState | undefined => this.state().steps[this.state().steps.findIndex(s => s.id === step.id) + 1];
+  title = (step: CreationStepState): string => step.title;
+
   titleOf = (id: string): string => this.state().steps.find(s => s.id === id)?.title ?? id;
   owedCount = (step: CreationStepState): number => step.owed.length + step.substeps.filter(s => !s.done).length;
 

@@ -1,12 +1,13 @@
 import {Component, computed, effect, inject, output, signal} from '@angular/core';
 import {ApplyCharacterService} from '../apply-character.service';
 import {LibraryService, nameKey} from '../library/library.service';
-import {ClassData, LibraryEntry} from '../library/library-entry';
+import {ArchetypeData, ClassData, LibraryEntry} from '../library/library-entry';
+import {archetypeRuleProblems} from '../rules/archetypes';
 import {LibraryIndexRow} from '../library/library-index';
 import {takeClassLevel} from '../library/library-actions';
 import {favoredBonusChoices} from '../creation/creation-steps';
 import {ABILITIES} from '../rules/ability-damage';
-import {featureKey} from '../utils/classlevel.class';
+import {Archetype, ClassLevel} from '../utils/classlevel.class';
 import {LibraryPickerComponent} from './library-picker.component';
 import {EntryTextComponent} from './entry-text.component';
 import {ChoicePickComponent} from './choice-pick.component';
@@ -32,6 +33,7 @@ export class ClassPanelComponent {
   readonly row = signal<LibraryIndexRow | undefined>(undefined);
   readonly entry = signal<LibraryEntry | undefined>(undefined);
   readonly archetypes = signal<LibraryIndexRow[]>([]);
+  private readonly archetypeData = signal<{[id: string]: Archetype}>({});
   readonly chosen = signal<string[]>([]);
   readonly favored = signal<string | undefined>(undefined);
   readonly rolled = signal<number | undefined>(undefined);
@@ -50,7 +52,11 @@ export class ClassPanelComponent {
       const entry = await this.library.get(row.id);
       this.entry.set(entry);
       const found = entry ? await this.library.search({kind: 'archetype', facts: {class: entry.name}, limit: 1000}) : [];
-      this.archetypes.set(found.filter(a => nameKey(String(a.facts?.['class'] ?? '')) === nameKey(entry!.name)));
+      const own = found.filter(a => nameKey(String(a.facts?.['class'] ?? '')) === nameKey(entry!.name));
+      this.archetypes.set(own);
+      // what each trades, as the rules of archetypes read it
+      const read = await Promise.all(own.map(a => this.library.get(a.id)));
+      this.archetypeData.set(Object.fromEntries(read.filter(e => e?.kind === 'archetype').map(e => [e!.id, (e!.data as ArchetypeData).archetype])));
     });
   }
 
@@ -86,13 +92,18 @@ export class ClassPanelComponent {
     this.library.search({text: '', kind: 'class', limit: 50}).then(rows => this.row.set(rows.find(r => r.id === id)));
   }
 
-  // an archetype that trades a feature another one picked, or one the class has, trades already
+  // why an archetype can not be taken at this level, by the rules of archetypes (rules/archetypes.ts, as the level
+  // itself is held to): the class has it, it trades a feature the class has gained already (a barbarian with uncanny
+  // dodge), it changes proficiencies past the class's 1st level, or it trades what another one picked trades
   clashOf(row: LibraryIndexRow): string | undefined {
     if (this.had().includes(row.id)) return 'taken already';
-    const own = list(row.facts?.['replaced features']).map(featureKey);
-    const other = this.archetypes().find(a => a.id !== row.id && (this.chosen().includes(a.id) || this.had().includes(a.id))
-      && list(a.facts?.['replaced features']).some(r => own.includes(featureKey(r))));
-    return other ? `${other.name} replaces ${list(other.facts?.['replaced features']).filter(r => own.includes(featureKey(r))).join(', ')} already` : undefined;
+    const archetype = this.archetypeData()[row.id];
+    const name = this.entry()?.name;
+    if (!archetype || !name) return undefined;
+    const others = this.chosen().filter(id => id !== row.id).map(id => this.archetypeData()[id]).filter((a): a is Archetype => !!a);
+    const levels = this.character.raw().classLevels || [];
+    const problems = archetypeRuleProblems(levels, {name, level: this.level()} as ClassLevel, [...others, archetype]);
+    return problems.find(p => p.startsWith(archetype.name) || p.includes(` ${archetype.name} `));
   }
 
   toggle(row: LibraryIndexRow, on: boolean): void {

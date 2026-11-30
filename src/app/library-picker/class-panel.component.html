@@ -28,7 +28,8 @@
                   <input type="checkbox" [checked]="chosen().includes(arch.id) || had().includes(arch.id)" [disabled]="!!clashOf(arch)"
                          (change)="toggle(arch, $any($event.target).checked)"/>
                   <span><strong>{{arch.name}}</strong>
-                    <span class="pf-muted">replaces {{listOf(arch.facts?.['replaced features']).join(', ') || 'nothing'}}</span></span>
+                    <span class="pf-muted">replaces {{listOf(arch.facts?.['replaced features']).join(', ') || 'nothing'}}</span>
+                    @if (clashOf(arch); as why) { @if (why !== 'taken already') { <span class="pf-small panel__why">{{why}}</span> } }</span>
                 </label>
               </li>
             }

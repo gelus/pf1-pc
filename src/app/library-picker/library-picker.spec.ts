@@ -9,6 +9,8 @@ import {LibraryPickerComponent} from './library-picker.component';
 import {RacePanelComponent} from './race-panel.component';
 import {ClassPanelComponent} from './class-panel.component';
 import {FeaturePanelComponent} from './feature-panel.component';
+import {defaultLibrary} from '../ai/library-tools';
+import {takeClassLevel} from '../library/library-actions';
 
 // waits for the library's files and the panels' effects, until the page shows what is wanted
 const until = async (fixture: ComponentFixture<unknown>, done: () => boolean, what: string): Promise<void> => {
@@ -155,6 +157,22 @@ describe('library pickers', () => {
     button(fixture, 'Take Fighter 2')!.click();
     await until(fixture, () => service.raw().classLevels.length === 2, 'the 2nd level');
     expect(service.raw().classLevels[1].rolledHp).toBe(6);
+  });
+
+  it('greys out an archetype trading a feature the class has gained, at its next level', async () => {
+    await takeClassLevel(service, defaultLibrary, {classId: 'class/barbarian', favored: {bonus: 'hp'}});
+    const fixture = TestBed.createComponent(ClassPanelComponent);
+    const panel = fixture.componentInstance;
+    await until(fixture, () => !!button(fixture, 'Barbarian 2'), 'the next level');
+    button(fixture, 'Barbarian 2')!.click();
+    await until(fixture, () => panel.archetypes().length > 0 && !!panel.clashOf(panel.archetypes().find(a => a.id === 'archetype/barbarian/breaker')!), 'the archetypes, read');
+    const breaker = panel.archetypes().find(a => a.id === 'archetype/barbarian/breaker')!;
+    expect(panel.clashOf(breaker)).toContain('Fast Movement');
+    expect(panel.clashOf(panel.archetypes().find(a => a.id === 'archetype/barbarian/totem-warrior')!)).toBeUndefined();
+    fixture.detectChanges();
+    const box = [...(fixture.nativeElement as HTMLElement).querySelectorAll<HTMLLabelElement>('.panel__checks label')]
+      .find(l => l.textContent!.includes('Breaker'))!.querySelector('input')!;
+    expect(box.disabled).toBeTrue();
   });
 
   it('takes a feat whose prerequisites are unmet, with a warning', async () => {

@@ -115,4 +115,20 @@ describe('CreationBarComponent', () => {
     expect(service.raw().traits.map(t => t.name)).toEqual(['Resilient']);
     expect(service.applied().init).toBe(finishedInit);
   });
+
+  it('goes on to the next step, and back, from the pop-out\'s foot', () => {
+    const fixture = render();
+    pill(fixture, 'concept').click();
+    fixture.detectChanges();
+    const foot = () => [...el(fixture).querySelectorAll<HTMLButtonElement>('.creation-pop__foot button')];
+    expect(foot().map(b => b.textContent!.trim())).toEqual(['Next: Ability scores →']);
+    foot()[0].click();
+    fixture.detectChanges();
+    expect(el(fixture).querySelector('.creation-pop h3')!.textContent).toBe('Ability scores');
+    expect(service.raw().creation!.step).toBe('ability-scores');
+    expect(foot()[0].textContent).toContain('concept');
+    foot()[0].click();
+    fixture.detectChanges();
+    expect(el(fixture).querySelector('.creation-pop h3')!.textContent).toContain('concept');
+  });
 });
