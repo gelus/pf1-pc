@@ -107,14 +107,29 @@
     "value": 1,
     "type": "trait"
    },
-   "skills.linguistics.classSkill": true
+   "skills.linguistics.classSkill": true,
+   "languages": [
+    "{choice:language}"
+   ]
   },
-  "drafted": true,
+  "choices": [
+   {
+    "id": "language",
+    "kind": "text",
+    "label": "Linguistic Genius: one more language of its racial languages"
+   }
+  ],
   "examples": [
    {
+    "choices": {
+     "language": "Tien"
+    },
     "expect": {
      "skills.linguistics.value": 1,
-     "skills.linguistics.classSkill": true
+     "skills.linguistics.classSkill": true,
+     "languages": [
+      "Tien"
+     ]
     }
    }
   ]
@@ -152,24 +167,15 @@
  },
  "proud-progenitor": {
   "adjustments": {
-   "melee.*.damageBonus[creatures you have seen attack]": {
+   "melee.*.damageBonus[attackers of its spawn]": {
     "value": 1,
     "type": "trait"
    },
-   "melee.*.damageBonus[creatures you have seen harm any of your vampire spawn]": {
-    "value": 1,
-    "type": "trait"
-   },
-   "ranged.*.damageBonus[creatures you have seen attack]": {
-    "value": 1,
-    "type": "trait"
-   },
-   "ranged.*.damageBonus[creatures you have seen harm any of your vampire spawn]": {
+   "ranged.*.damageBonus[attackers of its spawn]": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -185,7 +191,6 @@
    },
    "skills.sense motive.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -197,12 +202,11 @@
  },
  "sensual-graces": {
   "adjustments": {
-   "skills.bluff.value[humanoids who would be attracted to you]": {
+   "skills.bluff.value[humanoids attracted to it]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -265,12 +269,11 @@
     "value": 1,
     "type": "trait"
    },
-   "skills.diplomacy.value[influence those who would be attracted to you]": {
+   "skills.diplomacy.value[those attracted to it]": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {

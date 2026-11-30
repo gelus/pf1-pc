@@ -16,10 +16,25 @@
   "category": "Regional",
   "requirements": "Tian Xia Darklands"
  },
+ "choices": [
+  {
+   "id": "class-skill",
+   "kind": "text",
+   "label": "the skill it makes a class skill",
+   "options": [
+    "knowledge (dungeoneering)",
+    "survival"
+   ]
+  }
+ ],
  "examples": [
   {
+   "choices": {
+    "class-skill": "survival"
+   },
    "expect": {
-    "skills.knowledge.subSkills.dungeoneering.value": 1
+    "skills.knowledge.subSkills.dungeoneering.value": 1,
+    "skills.survival.classSkill": true
    }
   }
  ],
@@ -32,10 +47,11 @@
      "value": 1,
      "type": "trait"
     },
-    "skills.survival.value[the Darklands]": {
+    "skills.survival.value[Darklands]": {
      "value": 1,
      "type": "trait"
-    }
+    },
+    "skills.{choice:class-skill}.classSkill": true
    }
   }
  }

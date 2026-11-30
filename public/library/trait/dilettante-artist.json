@@ -18,11 +18,16 @@
  },
  "choices": [
   {
+   "id": "perform",
+   "kind": "text",
+   "label": "Dilettante Artist: the Perform"
+  },
+  {
    "id": "class-skill",
    "kind": "text",
-   "label": "the skill it makes a class skill",
+   "label": "Dilettante Artist: the skill it makes a class skill",
    "options": [
-    "perform (*)",
+    "perform",
     "diplomacy"
    ]
   }
@@ -30,10 +35,21 @@
  "examples": [
   {
    "choices": {
-    "class-skill": "perform (*)"
+    "perform": "sing",
+    "class-skill": "perform"
    },
    "expect": {
-    "skills.diplomacy.value": 1
+    "skills.perform.subSkills.sing.value": 1,
+    "skills.perform.subSkills.sing.classSkill": true
+   }
+  },
+  {
+   "choices": {
+    "perform": "dance",
+    "class-skill": "diplomacy"
+   },
+   "expect": {
+    "skills.diplomacy.classSkill": true
    }
   }
  ],
@@ -42,7 +58,7 @@
    "name": "Dilettante Artist",
    "description": "Art for you is a social gateway and you use it to influence and penetrate high society. You gain a +1 trait bonus to one category of Perform checks and a +1 trait bonus to Diplomacy checks. One of these skills (your choice) is always a class skill for you.",
    "adjustments": {
-    "skills.perform.subSkills.*.value": {
+    "skills.perform.subSkills.{choice:perform}.value": {
      "value": 1,
      "type": "trait"
     },
@@ -50,7 +66,14 @@
      "value": 1,
      "type": "trait"
     },
-    "skills.{choice:class-skill}.classSkill": true
+    "{choice:class-skill}": {
+     "perform": {
+      "skills.perform.subSkills.{choice:perform}.classSkill": true
+     },
+     "diplomacy": {
+      "skills.diplomacy.classSkill": true
+     }
+    }
    }
   }
  }

@@ -12,12 +12,28 @@
  "facts": {
   "prerequisites": "Disguise 1 rank or dual identity class feature"
  },
+ "choices": [
+  {
+   "id": "symbol",
+   "kind": "text",
+   "label": "Masked Symbol: the symbol",
+   "options": [
+    "faith",
+    "fear",
+    "hope",
+    "leadership",
+    "mystery",
+    "the people",
+    "trust"
+   ]
+  }
+ ],
  "examples": [
   {
-   "expect": {
-    "skills.intimidate.value": 3,
-    "skills.diplomacy.value": 3
-   }
+   "choices": {
+    "symbol": "fear"
+   },
+   "expect": {}
   }
  ],
  "data": {
@@ -25,17 +41,65 @@
    "name": "Masked Symbol",
    "description": "Your masked persona represents a particular concept, granting you a benefit while in your masked persona or vigilante identity. Each time you gain a new character level, you can choose to embody a different symbol, forgoing your previous bonus and gaining a new one. Faith: +2 circumstance bonus on Diplomacy checks against creatures of your faith; +2 circumstance bonus on Intimidate checks against enemies of your faith.\n\n Fear: +3 circumstance bonus on Intimidate checks.\n\n Hope: +3 circumstance bonus on Diplomacy checks.\n\n Leadership: +2 bonus to your Leadership score.\n\n Mystery: +2 circumstance bonus on Disguise checks to conceal your true identity; +2 circumstance bonus on Stealth checks to enter or escape unseen.\n\n The People: +2 circumstance bonus on checks to influence crowds.\n\n Trust: +2 circumstance bonus on Bluff checks to lie and Diplomacy checks to make requests.",
    "adjustments": {
-    "skills.diplomacy.value[creatures of your faith]": 2,
-    "skills.intimidate.value[enemies of your faith]": 2,
-    "skills.intimidate.value": 3,
-    "skills.diplomacy.value": 3,
-    "skills.disguise.value[conceal your true identity]": 2,
-    "skills.stealth.value[enter unseen]": 2,
-    "skills.stealth.value[escape unseen]": 2,
-    "skills.bluff.value[lie]": 2,
-    "skills.diplomacy.value[make requests]": 2
+    "{choice:symbol}": {
+     "faith": {
+      "skills.diplomacy.value[creatures of its faith]": {
+       "value": 2,
+       "type": "circumstance"
+      },
+      "skills.intimidate.value[enemies of its faith]": {
+       "value": 2,
+       "type": "circumstance"
+      }
+     },
+     "fear": {
+      "skills.intimidate.value": {
+       "value": 3,
+       "type": "circumstance"
+      }
+     },
+     "hope": {
+      "skills.diplomacy.value": {
+       "value": 3,
+       "type": "circumstance"
+      }
+     },
+     "leadership": {},
+     "mystery": {
+      "skills.disguise.value[conceal its true identity]": {
+       "value": 2,
+       "type": "circumstance"
+      },
+      "skills.stealth.value[enter unseen]": {
+       "value": 2,
+       "type": "circumstance"
+      },
+      "skills.stealth.value[escape unseen]": {
+       "value": 2,
+       "type": "circumstance"
+      }
+     },
+     "the people": {
+      "skillCheckBonus[influence crowds]": {
+       "value": 2,
+       "type": "circumstance"
+      }
+     },
+     "trust": {
+      "skills.bluff.value[lie]": {
+       "value": 2,
+       "type": "circumstance"
+      },
+      "skills.diplomacy.value[make requests]": {
+       "value": 2,
+       "type": "circumstance"
+      }
+     }
+    }
    },
-   "prerequisites": "Disguise 1 rank or dual identity class feature"
+   "prerequisites": "Disguise 1 rank or dual identity class feature",
+   "descriptionOnly": "switched on in its masked persona or vigilante identity; leadership's +2 to its Leadership score has no path",
+   "active": false
   }
  }
 }

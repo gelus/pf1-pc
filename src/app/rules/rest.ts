@@ -57,6 +57,8 @@ export interface RestOptions {
   kind: RestKind;
   // a caregiver made a DC 15 Heal check (long-term care): hp and ability damage come back twice as fast
   longTermCare?: boolean;
+  // a week has passed since the weekly charges were last refilled: they come back with this rest
+  weekPassed?: boolean;
   // the condition templates (ConditionsService.list), for the Fatigued an exhausted character becomes
   conditionTemplates?: Feature[];
   // the feature lists whose features add to casters (ApplyCharacterService.featureListLocations)
@@ -169,11 +171,11 @@ const GIVEN_FEATURE_LISTS = ['feats', 'specialAttack', 'conditions', 'traits', '
 
 // refills the daily and per-encounter charges of every feature, inactive ones and those of items not equipped too
 // (a ring's 3/day comes back whether it is worn or not). changes the character it is given
-const refillCharges = (char: Character): RestChargesChange[] => featureListsOf(char).flatMap(({location, features}) =>
+const refillCharges = (char: Character, weekPassed = false): RestChargesChange[] => featureListsOf(char).flatMap(({location, features}) =>
   features.flatMap(feature => {
     const charges = feature?.charges;
     const per = chargesPer(charges);
-    if (!charges || per === 'none') return [];
+    if (!charges || per === 'none' || (per === 'week' && !weekPassed)) return [];
     const total = Number(charges.total) || 0;
     const before = Number(charges.current) || 0;
     if (before >= total) return [];
@@ -286,7 +288,7 @@ export const restChange = (raw: Character, applied: Character, options: RestOpti
   if (summary.abilityDamage.length) copy.abilityDamage = abilityDamage;
 
   summary.spellcasting = refillCasters(raw, applied, copy, options.featureListLocations);
-  summary.charges = refillCharges(copy);
+  summary.charges = refillCharges(copy, options.weekPassed);
   summary.conditions = restConditions(copy, kind, options.conditionTemplates || new ConditionsService().list);
 
   if ((Number(applied.currentTempHp) || 0) > 0 || (Number(applied.tempHp) || 0) > 0) {

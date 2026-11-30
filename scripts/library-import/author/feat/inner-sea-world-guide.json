@@ -38,34 +38,35 @@
  "Careful Speaker": {
   "adjustments": {
    "skills.bluff.value[fool someone]": 2,
-   "skills.bluff.value[fool pass secret messages (but not to feint in combat)]": 2,
-   "saves.will[attempts to scry upon you]": 2,
-   "saves.will[attempts to scry upon read your mind]": 2
+   "skills.bluff.value[secret messages]": 2,
+   "saves.will[scrying]": 2,
+   "saves.will[mind reading]": 2
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "not to feint in combat"
  },
  "Demon Hunter": {
   "adjustments": {
-   "skills.knowledge.subSkills.planes.value[know the powers]": 2,
-   "skills.knowledge.subSkills.planes.value[know the abilities of demons]": 2,
-   "attackRollBonus": {
+   "skills.knowledge.subSkills.planes.value[demons]": 2,
+   "attackRollBonus[demons]": {
+    "value": 2,
+    "type": "morale"
+   },
+   "spells.*.casterLevel[demon spell resistance]": {
     "value": 2,
     "type": "morale"
    }
   },
-  "drafted": true,
   "examples": [
    {
-    "expect": {
-     "attackRollBonus": 2
-    }
+    "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "against demons it recognizes as such"
  },
  "Dervish Dance": {},
  "Desperate Battler": {
@@ -101,26 +102,42 @@
   "adjustments": {
    "savingThrowBonus[death]": 2
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "its 2 more hit points a die of magical healing, and its +1 damage taken from cold iron weapons, at the table"
  },
  "Flagbearer": {
   "descriptionOnly": "no path: its flag's morale bonus to its allegiance"
  },
  "Focused Discipline": {
   "adjustments": {
-   "savingThrowBonus[fear]": 2
+   "savingThrowBonus[fear]": 2,
+   "attackRollBonus[a fear's failed source]": {
+    "value": 2,
+    "type": "morale"
+   },
+   "melee.*.damageBonus[a fear's failed source]": {
+    "value": 2,
+    "type": "morale"
+   },
+   "ranged.*.damageBonus[a fear's failed source]": {
+    "value": 2,
+    "type": "morale"
+   },
+   "cmb[a fear's failed source]": {
+    "value": 2,
+    "type": "morale"
+   }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "for 1 round after a fear effect fails to affect it, against that creature"
  },
  "Fortune Teller": {
   "descriptionOnly": "no path: its divination focus item, at the table"
@@ -135,12 +152,15 @@
     "value": 2,
     "type": "morale"
    },
-   "skills.escape artist.value[escape a to escape from bonds]": {
+   "cmb[escape a grapple]": {
+    "value": 2,
+    "type": "morale"
+   },
+   "skills.escape artist.value[escape bonds]": {
     "value": 2,
     "type": "morale"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -246,16 +266,16 @@
   "adjustments": {
    "savingThrowBonus[fear]": 1
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "immune to that source's fear effects for 24 hours after a save, at the table"
  },
  "Survivor": {
   "adjustments": {
-   "abilityCheckBonus[stabilize while dying]": 5
+   "abilityCheckBonus[stabilize]": 5
   },
   "examples": [
    {
@@ -276,34 +296,66 @@
  },
  "Totem Spirit": {
   "adjustments": {
-   "saves.will": 1,
-   "skills.perception.value": 2,
-   "skills.intimidate.value": 2,
-   "init": 2,
-   "skills.ride.value": 2,
-   "saves.fort": 1,
-   "saves.ref": 1,
-   "skills.acrobatics.value": 2,
-   "melee.*.damageBonus[undead]": 2,
-   "ranged.*.damageBonus[undead]": 2,
-   "skills.heal.value": 2
-  },
-  "drafted": true,
-  "examples": [
-   {
-    "expect": {
+   "{choice:tribe}": {
+    "lyrune-quah": {
      "saves.will": 1,
-     "skills.perception.value": 2,
-     "skills.intimidate.value": 2,
+     "skills.perception.value": 2
+    },
+    "shadde-quah": {
+     "extraUses.rage": 3,
+     "skills.intimidate.value": 2
+    },
+    "shriikirri-quah": {
      "init": 2,
-     "skills.ride.value": 2,
+     "skills.ride.value": 2
+    },
+    "shundar-quah": {
      "saves.fort": 1,
+     "skills.perception.value": 2
+    },
+    "sklar-quah": {
      "saves.ref": 1,
-     "skills.acrobatics.value": 2,
+     "skills.acrobatics.value": 2
+    },
+    "skoan-quah": {
+     "melee.*.damageBonus[undead]": 2,
+     "ranged.*.damageBonus[undead]": 2,
      "skills.heal.value": 2
+    },
+    "tamiir-quah": {
+     "speed.land": 5,
+     "skills.acrobatics.value": 2
     }
    }
-  ]
+  },
+  "examples": [
+   {
+    "choices": {
+     "tribe": "sklar-quah"
+    },
+    "expect": {
+     "saves.ref": 1,
+     "skills.acrobatics.value": 2
+    }
+   }
+  ],
+  "choices": [
+   {
+    "id": "tribe",
+    "kind": "text",
+    "label": "Totem Spirit: the Shoanti tribe",
+    "options": [
+     "lyrune-quah",
+     "shadde-quah",
+     "shriikirri-quah",
+     "shundar-quah",
+     "sklar-quah",
+     "skoan-quah",
+     "tamiir-quah"
+    ]
+   }
+  ],
+  "descriptionOnly": "the rage rounds only with the rage ability"
  },
  "Varisian Tattoo": {
   "examples": [

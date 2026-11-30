@@ -11,15 +11,47 @@
   "descriptionOnly": "a 50% chance to negate shaken or scared is told here"
  },
  "Alleviate Corruption": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: it lowers the target's corruption stage by 1 or removes 1 manifestation level"
  },
  "Appearance of Life": {},
  "Assume Appearance": {
   "adjustments": {
-   "skills.disguise.value[appear as the imitated creature]": 10
+   "skills.disguise.value": 10,
+   "{choice:size}": {
+    "small": {
+     "abilityScores.dex": {
+      "value": 2,
+      "type": "size"
+     }
+    },
+    "medium": {
+     "abilityScores.str": {
+      "value": 2,
+      "type": "size"
+     }
+    }
+   }
   },
-  "drafted": true
+  "choices": [
+   {
+    "id": "size",
+    "kind": "text",
+    "label": "Assume Appearance: the dead humanoid's size",
+    "options": [
+     "small",
+     "medium"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "choices": {
+     "size": "medium"
+    },
+    "expect": {}
+   }
+  ],
+  "descriptionOnly": "as alter self (its +2 size bonus by the form's size), the +10 on Disguise to appear as the dead creature; none of its abilities"
  },
  "Ban Corruption": {},
  "Barbed Chains": {},
@@ -42,8 +74,7 @@
  "Curse of Night": {},
  "Damnation": {},
  "Death Clutch": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: the negative hit points, staggering, death and the Constitution drain and bleed are the target's"
  },
  "Decapitate": {},
  "Decollate": {
@@ -85,8 +116,7 @@
  "Locate Gate": {},
  "Mad Sultan's Melody": {},
  "Massacre": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: the deaths, and the 10d6 + 1 a caster level damage when none die, are the creatures' in its line"
  },
  "Maze of Madness and Suffering": {},
  "Night Terrors": {},
@@ -108,8 +138,7 @@
  "Phobia": {},
  "Plundered Power": {},
  "Profane Nimbus": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: the 1d6 + 1 a caster level (15 at most) is the damage of the good creatures that strike it; its half damage from good magical attacks is told at the table"
  },
  "Pyrotechnic Eruption": {},
  "Quick Change": {},
@@ -124,8 +153,7 @@
   "descriptionOnly": "no path: the trapped creature can't act and is immune to spells and spell-like abilities; the haunts it makes away from the caster (CR 1/4 and later 1/2 its Hit Dice) are told here"
  },
  "Sacred Nimbus": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: the 1d6 + 1 a caster level (15 at most) is the damage of the evil creatures that strike it; its half damage from evil magical attacks is told at the table"
  },
  "Screaming Flames": {
   "descriptionOnly": "no path: its fire and Wisdom damage, saves against it and the +4 a deaf creature has on its Will save are told at the table"
@@ -154,16 +182,15 @@
  },
  "Stave Off Corruption": {
   "adjustments": {
-   "savingThrowBonus[the advancement of its corruption]": {
+   "savingThrowBonus[corruption]": {
     "value": 2,
     "type": "circumstance"
    }
   },
-  "drafted": true
+  "descriptionOnly": "on saves against its corruption's advancement; it doesn't stack with morale, profane or sacred bonuses on them"
  },
  "Straitjacket": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: its combat maneuver (caster level + 5) restrains the target, whose escape DC is 10 + caster level + its best mental modifier"
  },
  "Symbol of Exsanguination": {},
  "Temporary Graft": {

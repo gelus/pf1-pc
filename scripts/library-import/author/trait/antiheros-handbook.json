@@ -19,14 +19,17 @@
     "value": 1,
     "type": "trait"
    },
+   "skills.knowledge.subSkills.nobility.value": {
+    "value": 1,
+    "type": "trait"
+   },
    "skills.{choice:class-skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "class-skill",
     "kind": "text",
-    "label": "the skill it makes a class skill",
+    "label": "Contemptuous: the class skill",
     "options": [
      "knowledge (local)",
      "knowledge (nobility)"
@@ -39,27 +42,76 @@
      "class-skill": "knowledge (local)"
     },
     "expect": {
-     "skills.knowledge.subSkills.local.value": 1
+     "skills.knowledge.subSkills.local.value": 1,
+     "skills.knowledge.subSkills.nobility.value": 1,
+     "skills.knowledge.subSkills.local.classSkill": true
     }
    }
   ]
  },
  "cowardly": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "adjustments": {
+   "speed.land": {
+    "value": 5,
+    "ifAny": [
+     "Frightened",
+     "Panicked"
+    ]
+   },
+   "attackRollBonus": {
+    "value": -1,
+    "ifAny": [
+     "Shaken",
+     "Frightened"
+    ]
+   },
+   "savingThrowBonus": {
+    "value": -1,
+    "ifAny": [
+     "Shaken",
+     "Frightened",
+     "Panicked"
+    ]
+   },
+   "skillCheckBonus": {
+    "value": -1,
+    "ifAny": [
+     "Shaken",
+     "Frightened",
+     "Panicked"
+    ]
+   },
+   "abilityCheckBonus": {
+    "value": -1,
+    "ifAny": [
+     "Shaken",
+     "Frightened",
+     "Panicked"
+    ]
+   },
+   "ac": {
+    "value": -1,
+    "if": "Cowering"
+   }
+  },
+  "examples": [
+   {
+    "expect": {}
+   }
+  ],
+  "descriptionOnly": "a creature immune to fear loses that immunity instead of taking the penalties, told here"
  },
  "criminally-connected": {
   "adjustments": {
-   "skills.knowledge.subSkills.local.value[in settlements]": {
+   "skills.knowledge.subSkills.local.value[settlements]": {
     "value": 1,
     "type": "trait"
    },
-   "skills.diplomacy.value[gather information while in settlements]": {
+   "skills.diplomacy.value[gathering information in settlements]": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -77,7 +129,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -86,17 +137,17 @@
  },
  "dirty-trickster": {
   "adjustments": {
-   "cmb[attempt a dirty trick]": {
+   "cmb[dirty trick]": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "taking Improved Dirty Trick without its prerequisites is told here"
  },
  "entomophobe": {
   "adjustments": {
@@ -139,12 +190,11 @@
  "insatiable": {},
  "irreverent": {
   "adjustments": {
-   "savingThrowBonus[divine spells that target only you]": {
+   "savingThrowBonus[divine spells targeting it alone]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -239,16 +289,33 @@
  },
  "vengeful-social": {
   "adjustments": {
-   "skills.intimidate.value[creatures with that subtype]": {
+   "skills.intimidate.value[{choice:subtype}]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
+  "choices": [
+   {
+    "id": "subtype",
+    "kind": "text",
+    "label": "Vengeful: the humanoid subtype",
+    "options": [
+     "dwarf",
+     "elf",
+     "gnome",
+     "halfling",
+     "human"
+    ]
+   }
+  ],
   "examples": [
    {
+    "choices": {
+     "subtype": "elf"
+    },
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "the pick is a subtype not its own"
  }
 }

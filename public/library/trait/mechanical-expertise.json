@@ -20,7 +20,7 @@
   {
    "id": "skill",
    "kind": "text",
-   "label": "the skill it picks",
+   "label": "Mechanical Expertise: the skill",
    "options": [
     "craft (*)",
     "knowledge (engineering)",
@@ -31,9 +31,12 @@
  "examples": [
   {
    "choices": {
-    "skill": "craft (*)"
+    "skill": "disable device"
    },
-   "expect": {}
+   "expect": {
+    "skills.disable device.value": 1,
+    "skills.disable device.classSkill": true
+   }
   }
  ],
  "data": {
@@ -46,7 +49,8 @@
      "type": "trait"
     },
     "skills.{choice:skill}.classSkill": true
-   }
+   },
+   "descriptionOnly": "a Craft pick is one craft of the player's choice"
   }
  }
 }

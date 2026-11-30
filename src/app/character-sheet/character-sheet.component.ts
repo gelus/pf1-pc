@@ -171,6 +171,7 @@ export class CharacterSheetComponent {
   restLabels = REST_LABELS;
   // a caregiver tends the character while it rests (long-term care), see rules/rest.ts
   restLongTermCare = false;
+  restWeekPassed = false;
 
   // a dead or dying character can not rest
   restBlocked(char: Character): 'dead' | 'dying' | undefined {
@@ -187,7 +188,7 @@ export class CharacterSheetComponent {
 
   // a rest taken closes the dialog: the sheet shows what came back, and Undo takes it back
   rest(kind: RestKind): void {
-    this.character.rest({kind, longTermCare: this.restLongTermCare});
+    this.character.rest({kind, longTermCare: this.restLongTermCare, weekPassed: this.restWeekPassed});
     this.closeRest();
   }
 

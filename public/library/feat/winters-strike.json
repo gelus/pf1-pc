@@ -27,9 +27,17 @@
   "feature": {
    "name": "Winter's Strike",
    "description": "A number of times per day equal to your Wisdom modifier (minimum 1), when you use Vital Strike (or Improved Vital Strike or Greater Vital Strike), your strike saps the strength of your opponent. The creature hit must succeed at a Fortitude save (DC = 10 + 1/2 your character level + your Wisdom modifier) or become fatigued for a number of rounds equal to your Wisdom modifier (minimum 1). You can choose to use this ability as a free action after you hit the target with the attack. This is a supernatural ability.",
-   "adjustments": {},
+   "adjustments": {
+    "extraUses.winter's strike": "max(1, {mod:abilityScores.wis})"
+   },
    "prerequisites": "Nature Magic or the ability to cast druid or ranger spells; Vital Strike, Knowledge (nature) 5 ranks",
-   "descriptionOnly": "its rules change no number the sheet keeps"
+   "charges": {
+    "total": 0,
+    "current": 0,
+    "per": "day",
+    "label": "per day"
+   },
+   "descriptionOnly": "its uses a day, its Wisdom modifier (1 at least), kept as its charges; the fatigue for rounds of its Wisdom modifier and its Fortitude DC (10 + half its level + its Wisdom modifier) are the foe's it hits with Vital Strike"
   }
  }
 }

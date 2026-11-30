@@ -25,8 +25,17 @@
   "feature": {
    "name": "Starlit Hexer",
    "description": "Your spellcasting powers are infused with the powers of the occult Outer Gods. Whenever you cast a spell or spell-like ability with the curse descriptor (Pathfinder RPG Ultimate Magic 251), increase the DC of the spell’s saving throw by 1. If you cast such a spell or spell-like ability at night, as long as the sky is clear and the stars are visible, treat your caster level as 1 higher when determining the spell’s duration.",
-   "adjustments": {},
-   "descriptionOnly": "its rules change no number the sheet keeps"
+   "adjustments": {
+    "spells.*.dcBonus[curse spells]": {
+     "value": 1,
+     "type": "trait"
+    },
+    "spells.*.casterLevel[curse spell duration at night]": {
+     "value": 1,
+     "type": "trait"
+    }
+   },
+   "descriptionOnly": "its spells and spell-like abilities with the curse descriptor; the caster level only for their duration, under a clear night sky"
   }
  }
 }

@@ -83,8 +83,29 @@
   }
  },
  "Blaze of Glory": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "adjustments": {
+   "attackRollBonus": {
+    "value": 1,
+    "type": "luck"
+   },
+   "melee.*.damageBonus": {
+    "value": 1,
+    "type": "luck"
+   },
+   "ranged.*.damageBonus": {
+    "value": 1,
+    "type": "luck"
+   },
+   "savingThrowBonus": {
+    "value": 1,
+    "type": "luck"
+   },
+   "skillCheckBonus": {
+    "value": 1,
+    "type": "luck"
+   }
+  },
+  "descriptionOnly": "its allies' prayer; its foes take –1 on the same; its healing of good creatures (damage to evil ones) of 1d6 a two caster levels, and the caster's fall to –1 hit points, at the table"
  },
  "Blessing of Courage and Life": {
   "adjustments": {
@@ -174,12 +195,12 @@
  "Bloody Claws": {},
  "Bomber's Eye": {
   "adjustments": {
-   "attackRollBonus[thrown weapons]": {
+   "ranged.@thrown.toHitBonus": {
     "value": 1,
     "type": "insight"
    }
   },
-  "drafted": true
+  "descriptionOnly": "its thrown weapons' range increments 10 feet longer, at the table"
  },
  "Borrow Fortune": {},
  "Borrow Skill": {
@@ -201,8 +222,7 @@
  "Call Animal": {},
  "Campfire Wall": {},
  "Cast Out": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: its 2d8 + 1 a caster level damage (+15 at most) and its dispel checks against magic jar and compulsions are the target's"
  },
  "Castigate": {
   "descriptionOnly": "no path: its –2 is on the save of a target who worships the caster's god; it cowers on a failed save or is shaken 1 round on a success, at the table"
@@ -226,8 +246,7 @@
   "descriptionOnly": "no path: the rocks' +28 on the Strength check to burst barriers and their damage are their own"
  },
  "Cleanse": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: its healing, 4d8 + 1 a caster level (+25 at most), the conditions it ends and its break enchantment, at the table"
  },
  "Cloak of Dreams": {
   "descriptionOnly": "no path: the –4 on saves of creatures with scent is theirs"
@@ -486,12 +505,12 @@
  },
  "Hunter's Eye": {
   "adjustments": {
-   "skills.perception.value[locate the target]": {
+   "skills.perception.value[locating the target]": {
     "value": 20,
     "type": "competence"
    }
   },
-  "drafted": true
+  "descriptionOnly": "seeing the one target invisible or ethereal and ignoring its concealment (not darkness) is judged at the table"
  },
  "Hunter's Howl": {
   "adjustments": {
@@ -511,12 +530,11 @@
  "Ill Omen": {},
  "Innocence": {
   "adjustments": {
-   "skills.bluff.value[convince others of your innocence]": {
+   "skills.bluff.value[convincing others of its innocence]": {
     "value": 10,
     "type": "competence"
    }
-  },
-  "drafted": true
+  }
  },
  "Instant Armor": {
   "adjustments": {
@@ -557,8 +575,7 @@
   "descriptionOnly": "the grab of one natural attack, its pick; its +4 to start or maintain a grapple"
  },
  "Malediction (Hero Points)": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: the dying target's death on a failed save, and the hero points it gives (1 a 5 HD, 1 to 3, lasting a minute a HD), are kept at the table"
  },
  "Marks Of Forbiddance": {},
  "Mask Dweomer": {},
@@ -603,18 +620,15 @@
     "value": 5,
     "type": "competence"
    }
-  },
-  "drafted": true
+  }
  },
  "Phantasmal Revenge": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: the killer's 10 damage a caster level (5d6 + 1 a caster level on a Fortitude save) and its saves are the killer's"
  },
  "Phantasmal Web": {},
  "Pied Piping": {},
  "Pillar of Life": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: the pillar's healing, 2d8 + 1 a caster level (+20 at most), and its 1d6 (1d8 for light-vulnerable) a caster level damage to undead (10 dice at most) are the creatures' that touch or enter it"
  },
  "Planar Adaptation": {
   "adjustments": {
@@ -655,8 +669,7 @@
  },
  "Rebuke": {},
  "Rejuvenate Eidolon, Lesser": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: its healing of the eidolon, 1d10 + 1 a caster level (+5 at most), at the table"
  },
  "Residual Tracking": {},
  "Resounding Blow": {},
@@ -736,8 +749,15 @@
  "Seek Thoughts": {},
  "Severed Fate": {},
  "Shadow Projection": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "adjustments": {
+   "senses.darkvision": 60,
+   "speed.fly": {
+    "value": 40,
+    "mode": "set"
+   },
+   "flyManeuverability": "good"
+  },
+  "descriptionOnly": "the Bestiary shadow's darkvision 60 ft. and fly 40 ft. (good); its incorporeal and undead defenses, Stealth modifier and Strength-damage touch, its hit points equal to its own, the comatose body, and its fall to –1 hit points when the shadow is slain are judged at the table"
  },
  "Share Language": {},
  "Share Senses": {},
@@ -781,14 +801,15 @@
  },
  "Stunning Finale": {},
  "Suffocation": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: the target's suffocation, to 0 then –1 hit points and death over 3 rounds (staggered 1 round on a save), and its saves, at the table"
  },
  "Summon Eidolon": {},
  "Swarm Skin": {},
  "Thorn Body": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "adjustments": {
+   "melee.@unarmed strike.damageDice": "1d6"
+  },
+  "descriptionOnly": "its unarmed strikes' 1d6 piercing; its natural attacks' 1d6 piercing too, at the table; the attackers' 1d6 + 1 a caster level and grapplers' 2d6 + 1 a caster level piercing damage (+15 at most) are theirs"
  },
  "Threefold Aspect": {
   "adjustments": {
@@ -870,12 +891,10 @@
  "Transmute Potion to Poison": {},
  "Treasure Stitching": {},
  "True Form": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: its caster level check (1d20 + caster level, +15 at most) against DC 11 + the polymorph's caster level, and the shapechangers' Will saves, end the targets' forms at the table"
  },
  "Tsunami": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: the wave's 8d6 and 6d6 bludgeoning damage, its CMB (caster level + spellcasting modifier + 8) and the saves against it are the creatures' and objects' it strikes"
  },
  "Twilight Knife": {},
  "Twin Form": {},

@@ -31,6 +31,7 @@ export const PATHS_GUIDE = 'Paths the rules need most: a bonus feat "bonusFeats"
   + 'Spell Focus "spellSchoolDcBonus.evocation": 1; "energyResistance.fire": 5; a sense "senses.darkvision": 60 (its range, 0 for low-light vision or scent); '
   + 'fast healing "fastHealing": 2 and regeneration "regeneration": 5 (what stops it in the note); a defense taken away "energyResistance.fire": {"value": 10, "mode": "lower"} (damageReduction, spellResistance too); a doubled threat range "melee.@longsword.threatRangeDoubled": true; '
   + 'a number of a feature that is no bonus (sneak attack\'s dice, channel energy\'s dice) is its amount "amounts.sneak attack": 1 (growing by the class table, "grows"), a feat\'s +1d6 adds to it; dice it adds to attacks while it is on go on its toggle entry: "melee.*.damageDice": "{feature:Sneak Attack}d6" (and "ranged.*.damageDice"); '
+  + 'a bonus in each of another feature\'s picks ("in any of your favored terrains") names them: "skills.climb.value[{pick:Favored Terrain}]": "floor({pick.amount} / 2)"; the bonus of a type the character has ("your shield bonus") reads it: "{bonus:ac:shield}"; '
   + 'a bonus equal to another feature\'s ("your bravery bonus", "half your favored enemy bonus") reads it: "{feature:Bravery}", "floor({feature:Favored Enemy} / 2)", on one of its paths "{feature:Bravery:saves.will[fear]}"; '
   + 'a bonus that builds up (+2 for every 5 damage taken, +1 a kill) a formula of {stacks} ("2 * {stacks}") with the feature\'s "stacks": {"current": 0, "max": 5, "label": "kills"}; '
   + 'saves "saves.will" (every save "savingThrowBonus"), weapon and armor proficiencies "proficiencies.weapons": '
@@ -484,7 +485,9 @@ const coverageProblems = (name: string, text: string, paths: string[], values: {
   // nor what the checks oppose ("Sense Motive checks that oppose the Bluff checks of ...", "opposed checks against the
   // Bluff and Disguise skills"), nor what a roll is made for ("attack rolls to perform the aid another action")
   // (nor checks made in place of others: "such checks instead of Perception checks")
-  const purposeless = (clause: string) => clause.replace(/\b(instead of|in place of|rather than)\s+[^,;.]*?\bchecks?\b/gi, '')
+  // (nor a skill whose ranks a bonus waits for: "if you have 10 or more ranks in Knowledge (dungeoneering)")
+  const purposeless = (clause: string) => clause.replace(/\branks in\s+[A-Z][\w ]*?(\s*\([^)]*\))?(?=[,;.]|\s+(this|the|you)\b|$)/g, 'ranks')
+    .replace(/\b(instead of|in place of|rather than)\s+[^,;.]*?\bchecks?\b/gi, '')
     .replace(/\bchecks?\s+(?:made\s+)?to\s+[^,;]*?(?=,|;|\band on\b|$)/gi, 'checks')
     .replace(/\b(that oppose|opposed by|opposed checks against)\s+(the\s+)?[^,;]*?\b(checks?|skills?)\b/gi, '')
     .replace(/\brolls?\s+to\s+[^,;]*/gi, 'rolls')
@@ -667,6 +670,9 @@ export const variantNameProblems = (name: string, paths: string[]): string[] => 
     ((situation.match(/\(/g) || []).length !== (situation.match(/\)/g) || []).length || /pathfinder|\bpage \d|rulebook/i.test(situation))
       && 'it keeps a citation or half a parenthesis',
     situation.split(/\s+/).length > 10 && 'it is more than ten words',
+    // (a "while" or "when" inside names how it is gated: "with a greataxe while raging" is a selector and an if)
+    /\s(while|whenever|when you|as long as)\s/i.test(situation)
+      && 'it holds a condition ("while ...") that is a toggle or an "if", not a situation',
     /^(it|this|that|these|those|such|so|them|him|her|the spell|this spell|doing so|the target|the subject|the creature|the effect)$/i.test(situation)
       && 'it is a pronoun or a filler, not a situation',
     /\bfor the duration\b|\bthe spell lasts\b|\bwhile the spell\b|\bspell is in effect\b|\buntil the (end|start|beginning)\b/i.test(situation)
@@ -756,7 +762,8 @@ export const mechanicsProblems = (
       problems.push(`${name} is a combat option the sheet works out: its adjustments are {"availableCombatOptions.${option}": true}, nothing else`);
       continue;
     }
-    if (!paths.length && !feature.shownIn) {
+    // a metamagic feat keeps its slot's levels, which is what it changes (Empower Spell: two levels higher)
+    if (!paths.length && !feature.shownIn && !feature.metamagic) {
       if (typeof reason !== 'string' || !reason.trim()) {
         // its rules written and no number in them: it is description only, as the AI meant (Orc Blood, Weapon
         // Familiarity were refused for not saying so, a call each)

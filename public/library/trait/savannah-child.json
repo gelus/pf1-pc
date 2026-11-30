@@ -20,10 +20,10 @@
   {
    "id": "skill",
    "kind": "text",
-   "label": "the skill it picks",
+   "label": "Savannah Child: the skill",
    "options": [
-    "knowledge (nature)",
     "handle animal",
+    "knowledge (nature)",
     "ride"
    ]
   }
@@ -31,9 +31,12 @@
  "examples": [
   {
    "choices": {
-    "skill": "knowledge (nature)"
+    "skill": "ride"
    },
-   "expect": {}
+   "expect": {
+    "skills.ride.value": 1,
+    "skills.ride.classSkill": true
+   }
   }
  ],
  "data": {

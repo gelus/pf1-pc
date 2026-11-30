@@ -28,15 +28,13 @@
    "name": "Glimpse Beyond",
    "description": "You gain a +2 bonus on Knowledge\n (dungeoneering) checks to identify the vulnerabilities\n and powers of aberrations, Knowledge (planes) checks\n to identify the vulnerabilities and powers of evil\n outsiders, and Knowledge (religion) checks to identify the\n vulnerabilities and powers of undead, and you can make\n such checks untrained. If you have 10 or more ranks in\n any of these Knowledge skills, the bonus increases to +4\n for the appropriate skill. In addition, you gain a +2 bonus\n on saves against fear effects.",
    "adjustments": {
-    "skills.knowledge.subSkills.dungeoneering.value[identify the vulnerabilities]": 2,
-    "skills.knowledge.subSkills.dungeoneering.value[identify the powers of aberrations]": 2,
-    "skills.knowledge.subSkills.planes.value[identify the vulnerabilities]": 2,
-    "skills.knowledge.subSkills.planes.value[identify the powers of evil outsiders]": 2,
-    "skills.knowledge.subSkills.religion.value[identify the vulnerabilities]": 2,
-    "skills.knowledge.subSkills.religion.value[identify the powers of undead]": 2,
+    "skills.knowledge.subSkills.dungeoneering.value[identify aberrations]": "2 + 2 * min(1, floor({skills.knowledge.subSkills.dungeoneering.ranks} / 10))",
+    "skills.knowledge.subSkills.planes.value[identify evil outsiders]": "2 + 2 * min(1, floor({skills.knowledge.subSkills.planes.ranks} / 10))",
+    "skills.knowledge.subSkills.religion.value[identify undead]": "2 + 2 * min(1, floor({skills.knowledge.subSkills.religion.ranks} / 10))",
     "savingThrowBonus[fear]": 2
    },
-   "prerequisites": "You must have faced an undead, evil outsider, or aberration with a CR greater than your level +4, or have\n the Raised Among the Dead or The Dead One background"
+   "prerequisites": "You must have faced an undead, evil outsider, or aberration with a CR greater than your level +4, or have\n the Raised Among the Dead or The Dead One background",
+   "descriptionOnly": "+4 from 10 ranks in that skill, used untrained; its completion benefit (the 1d6 Wisdom damage to a mind reader, halved penalties to mental scores, its –2 on Will saves and rolling twice against mind-affecting effects) is told here"
   }
  }
 }

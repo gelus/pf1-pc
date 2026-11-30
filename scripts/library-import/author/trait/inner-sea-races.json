@@ -11,7 +11,6 @@
    },
    "skills.{choice:class-skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "class-skill",
@@ -38,22 +37,21 @@
  "adrenaline-rush": {},
  "aerial-harrier": {
   "adjustments": {
-   "ac[melee attacks from creatures on the ground while flying]": {
+   "ac[melee attacks from the ground]": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "the +1 AC holds only while it flies"
  },
  "animal-rustler": {},
  "augmented-spell-poisons": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: it spends a use of its toxic racial trait to raise the save DC of one poison-descriptor spell it casts by 1"
  },
  "azlanti-engineering": {
   "adjustments": {
@@ -62,14 +60,14 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
      "skills.knowledge.subSkills.engineering.value": 1
     }
    }
-  ]
+  ],
+  "descriptionOnly": "the +1 hardness and break DC are the masterwork items it crafts"
  },
  "bellflower-contact": {
   "adjustments": {
@@ -86,7 +84,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -97,7 +94,37 @@
  },
  "bifurcated-magic": {
   "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "adjustments": {
+   "spells.{choice:class1}.casterLevel": {
+    "value": "min(1, {level} - {level.{choice:class1}})",
+    "type": "trait"
+   },
+   "spells.{choice:class2}.casterLevel": {
+    "value": "min(1, {level} - {level.{choice:class2}})",
+    "type": "trait"
+   }
+  },
+  "examples": [
+   {
+    "choices": {
+     "class1": "wizard",
+     "class2": "cleric"
+    },
+    "expect": {}
+   }
+  ],
+  "choices": [
+   {
+    "id": "class1",
+    "kind": "text",
+    "label": "Bifurcated Magic: the first class"
+   },
+   {
+    "id": "class2",
+    "kind": "text",
+    "label": "Bifurcated Magic: the second class"
+   }
+  ]
  },
  "brimstone-seer": {
   "adjustments": {
@@ -134,16 +161,15 @@
     "value": 2,
     "type": "trait"
    },
-   "skills.knowledge.subSkills.local.value[related to laws enforcers]": {
+   "skills.knowledge.subSkills.local.value[laws]": {
     "value": 2,
     "type": "trait"
    },
-   "skills.knowledge.subSkills.local.value[related to their enforcers]": {
+   "skills.knowledge.subSkills.local.value[law enforcers]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -194,14 +220,14 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
      "skills.intimidate.value": 1
     }
    }
-  ]
+  ],
+  "descriptionOnly": "the +1 on the save DC of its language-dependent compulsion spells is told here"
  },
  "covered-sniper": {
   "adjustments": {
@@ -228,7 +254,6 @@
    },
    "skills.intimidate.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -259,16 +284,15 @@
  "enduring-spellcraft": {},
  "experimental-escapee": {
   "adjustments": {
-   "skills.escape artist.value[break free of bonds]": {
+   "skills.escape artist.value[break free]": {
     "value": 2,
     "type": "trait"
    },
-   "skills.escape artist.value[break free of grapples]": {
+   "abilityCheckBonus[Strength to break free]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -277,35 +301,26 @@
  },
  "experimental-rebel": {
   "adjustments": {
-   "savingThrowBonus[spells]": {
-    "value": 2,
-    "type": "trait"
-   },
-   "savingThrowBonus[abilities created by elves]": {
+   "savingThrowBonus[elves]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "the +2 is on saves against spells and abilities created by elves"
  },
  "favored-champion": {},
  "fierce-flanker": {
   "adjustments": {
-   "melee.*.damageBonus[foes you flank]": {
-    "value": 1,
-    "type": "trait"
-   },
-   "ranged.*.damageBonus[foes you flank]": {
+   "melee.*.damageBonus[flanking]": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -314,21 +329,17 @@
  },
  "fleshwarp-exposure": {
   "adjustments": {
-   "savingThrowBonus[transmutation spells]": {
-    "value": 1,
-    "type": "trait"
-   },
    "savingThrowBonus[transmutation]": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "transmutations it willingly accepts last as if cast at 1 caster level higher, told here"
  },
  "friend-to-animals": {
   "adjustments": {
@@ -405,7 +416,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -426,7 +436,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -442,9 +451,12 @@
    "skills.craft.subSkills.*.value[explosives]": {
     "value": 2,
     "type": "trait"
+   },
+   "skills.craft.subSkills.*.value[fire alchemical weapons]": {
+    "value": 2,
+    "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -517,16 +529,15 @@
  },
  "inciter-hobgoblin": {
   "adjustments": {
-   "skills.bluff.value[convince others that their allies have wronged them]": {
+   "skills.bluff.value[sow distrust of allies]": {
     "value": 2,
     "type": "trait"
    },
-   "skills.diplomacy.value[persuade others to betray their allies’ trust]": {
+   "skills.diplomacy.value[persuade to betray allies]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -535,16 +546,15 @@
  },
  "ingratiating": {
   "adjustments": {
-   "skills.bluff.value[interacting with people in positions of authority over you]": {
+   "skills.bluff.value[those in authority]": {
     "value": 2,
     "type": "trait"
    },
-   "skills.diplomacy.value[interacting with people in positions of authority over you]": {
+   "skills.diplomacy.value[those in authority]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -553,21 +563,25 @@
  },
  "insular-elf": {
   "adjustments": {
-   "saves.will[charm]": {
+   "saves.will[charm from non-elves]": {
     "value": 2,
     "type": "trait"
    },
-   "saves.will[compulsion]": {
+   "saves.will[compulsion from non-elves]": {
+    "value": 2,
+    "type": "trait"
+   },
+   "saves.will[fear from non-elves]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "the +2 holds against effects created by humanoids other than elves"
  },
  "intrepid-volunteer": {},
  "jungle-opportunist": {
@@ -598,9 +612,10 @@
    "skills.survival.value": {
     "value": 1,
     "type": "trait"
-   }
+   },
+   "skills.survival.value[underground]": 1,
+   "skills.survival.value[mountains]": 1
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -627,19 +642,86 @@
  "magaambyan-arcana": {},
  "magic-survivor": {
   "adjustments": {
-   "savingThrowBonus[of the types you chose against spells abilities]": {
-    "value": 1,
-    "type": "trait"
-   },
-   "savingThrowBonus[of the types you chose against spell-like abilities]": {
-    "value": 1,
-    "type": "trait"
+   "{choice:weak}": {
+    "fort": {
+     "saves.ref[spells]": {
+      "value": 1,
+      "type": "trait"
+     },
+     "saves.will[spells]": {
+      "value": 1,
+      "type": "trait"
+     },
+     "saves.ref[spell-like abilities]": {
+      "value": 1,
+      "type": "trait"
+     },
+     "saves.will[spell-like abilities]": {
+      "value": 1,
+      "type": "trait"
+     },
+     "saves.fort": -1
+    },
+    "ref": {
+     "saves.fort[spells]": {
+      "value": 1,
+      "type": "trait"
+     },
+     "saves.will[spells]": {
+      "value": 1,
+      "type": "trait"
+     },
+     "saves.fort[spell-like abilities]": {
+      "value": 1,
+      "type": "trait"
+     },
+     "saves.will[spell-like abilities]": {
+      "value": 1,
+      "type": "trait"
+     },
+     "saves.ref": -1
+    },
+    "will": {
+     "saves.fort[spells]": {
+      "value": 1,
+      "type": "trait"
+     },
+     "saves.ref[spells]": {
+      "value": 1,
+      "type": "trait"
+     },
+     "saves.fort[spell-like abilities]": {
+      "value": 1,
+      "type": "trait"
+     },
+     "saves.ref[spell-like abilities]": {
+      "value": 1,
+      "type": "trait"
+     },
+     "saves.will": -1
+    }
    }
   },
-  "drafted": true,
   "examples": [
    {
-    "expect": {}
+    "choices": {
+     "weak": "ref"
+    },
+    "expect": {
+     "saves.ref": -1
+    }
+   }
+  ],
+  "choices": [
+   {
+    "id": "weak",
+    "kind": "text",
+    "label": "Magic Survivor: the save it doesn't choose (–1)",
+    "options": [
+     "fort",
+     "ref",
+     "will"
+    ]
    }
   ]
  },
@@ -655,7 +737,6 @@
    },
    "skills.knowledge.subSkills.nature.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -697,29 +778,21 @@
     "value": 2,
     "type": "trait"
    },
-   "skills.bluff.value[imply you serve a powerful sinister conspiracy]": {
+   "skills.bluff.value[imply serving sinister powers]": {
     "value": 2,
     "type": "trait"
    },
-   "skills.bluff.value[evil authority figure]": {
-    "value": 2,
-    "type": "trait"
-   },
-   "skills.bluff.value[shadow government]": {
-    "value": 2,
-    "type": "trait"
-   },
-   "skills.diplomacy.value[interacting with such entities]": {
+   "skills.diplomacy.value[sinister powers]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "the sinister powers are a conspiracy, evil authority figure or shadow government"
  },
  "my-word-is-my-bond": {
   "charges": {
@@ -749,16 +822,15 @@
  },
  "nearly-blinded": {
   "adjustments": {
-   "savingThrowBonus[avoid being blinded]": {
+   "savingThrowBonus[blindness]": {
     "value": 2,
     "type": "trait"
    },
-   "savingThrowBonus[avoid being dazzled]": {
+   "savingThrowBonus[dazzled]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -852,12 +924,11 @@
     "value": 2,
     "type": "trait"
    },
-   "abilityCheckBonus[stabilize while dying]": {
+   "abilityCheckBonus[stabilize]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -866,20 +937,19 @@
  },
  "planetary-traveler": {
   "adjustments": {
-   "skills.knowledge.subSkills.geography.value[regarding other planets]": {
+   "skills.knowledge.subSkills.geography.value[other planets]": {
     "value": 1,
     "type": "trait"
    },
-   "skills.knowledge.subSkills.local.value[regarding other planets]": {
+   "skills.knowledge.subSkills.local.value[other planets]": {
     "value": 1,
     "type": "trait"
    },
-   "skills.knowledge.subSkills.nature.value[regarding other planets]": {
+   "skills.knowledge.subSkills.nature.value[other planets]": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -895,9 +965,10 @@
    "skills.sleight of hand.value": {
     "value": 1,
     "type": "trait"
-   }
+   },
+   "skills.bluff.value[gambling]": 1,
+   "skills.sleight of hand.value[gambling]": 1
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -917,12 +988,23 @@
     "value": 2,
     "type": "trait"
    },
-   "skills.diplomacy.value[members of those races]": {
+   "skills.knowledge.subSkills.local.value[humans]": {
+    "value": 2,
+    "type": "trait"
+   },
+   "skills.diplomacy.value[orcs]": {
+    "value": 2,
+    "type": "trait"
+   },
+   "skills.diplomacy.value[half-orcs]": {
+    "value": 2,
+    "type": "trait"
+   },
+   "skills.diplomacy.value[humans]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -949,17 +1031,10 @@
  "resilient-construction": {},
  "river-trader": {
   "adjustments": {
-   "skills.appraise.value": {
-    "value": 1,
-    "type": "trait"
-   },
-   "skills.swim.value": {
-    "value": 1,
-    "type": "trait"
-   },
+   "skills.appraise.value": 1,
+   "skills.swim.value": 1,
    "skills.{choice:class-skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "class-skill",
@@ -994,7 +1069,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -1008,25 +1082,21 @@
  },
  "secret-keeper-svirfneblin": {
   "adjustments": {
-   "savingThrowBonus[divinations]": {
+   "savingThrowBonus[revealing secrets]": {
     "value": 2,
     "type": "trait"
    },
-   "savingThrowBonus[enchantments that would compel you to reveal a secret]": {
-    "value": 2,
-    "type": "trait"
-   },
-   "savingThrowBonus[allow anyone to read your mind]": {
+   "savingThrowBonus[mind reading]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "the +2 holds against divinations and enchantments that would make it reveal a secret or read its mind"
  },
  "sharp-wits": {
   "adjustments": {
@@ -1039,7 +1109,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -1060,7 +1129,6 @@
    },
    "skills.{choice:class-skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "class-skill",
@@ -1137,7 +1205,6 @@
    },
    "skills.{choice:class-skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "class-skill",
@@ -1173,7 +1240,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -1187,16 +1253,9 @@
     "value": 1,
     "type": "trait"
    },
-   "skills.stealth.value[watercraft]": {
-    "value": 2,
-    "type": "trait"
-   },
-   "skills.stealth.value[at least half-submerged in water]": {
-    "value": 2,
-    "type": "trait"
-   }
+   "skills.stealth.value[watercraft]": 2,
+   "skills.stealth.value[half-submerged]": 2
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -1210,104 +1269,103 @@
  },
  "weapon-training": {
   "adjustments": {
-   "melee.*.damageBonus[the following weapons: bastard sword]": {
+   "melee.@bastard sword.damageBonus": {
     "value": 1,
     "type": "trait"
    },
-   "melee.*.damageBonus[battleaxe]": {
+   "ranged.@bastard sword.damageBonus": {
     "value": 1,
     "type": "trait"
    },
-   "melee.*.damageBonus[greataxe]": {
+   "melee.@battleaxe.damageBonus": {
     "value": 1,
     "type": "trait"
    },
-   "melee.*.damageBonus[greatsword]": {
+   "ranged.@battleaxe.damageBonus": {
     "value": 1,
     "type": "trait"
    },
-   "melee.*.damageBonus[handaxe]": {
+   "melee.@greataxe.damageBonus": {
     "value": 1,
     "type": "trait"
    },
-   "melee.*.damageBonus[light hammer]": {
+   "ranged.@greataxe.damageBonus": {
     "value": 1,
     "type": "trait"
    },
-   "melee.*.damageBonus[longbow]": {
+   "melee.@greatsword.damageBonus": {
     "value": 1,
     "type": "trait"
    },
-   "melee.*.damageBonus[longsword]": {
+   "ranged.@greatsword.damageBonus": {
     "value": 1,
     "type": "trait"
    },
-   "melee.*.damageBonus[shortbow]": {
+   "melee.@handaxe.damageBonus": {
     "value": 1,
     "type": "trait"
    },
-   "melee.*.damageBonus[short sword]": {
+   "ranged.@handaxe.damageBonus": {
     "value": 1,
     "type": "trait"
    },
-   "melee.*.damageBonus[throwing axe]": {
+   "melee.@light hammer.damageBonus": {
     "value": 1,
     "type": "trait"
    },
-   "melee.*.damageBonus[warhammer]": {
+   "ranged.@light hammer.damageBonus": {
     "value": 1,
     "type": "trait"
    },
-   "ranged.*.damageBonus[the following weapons: bastard sword]": {
+   "melee.@longbow.damageBonus": {
     "value": 1,
     "type": "trait"
    },
-   "ranged.*.damageBonus[battleaxe]": {
+   "ranged.@longbow.damageBonus": {
     "value": 1,
     "type": "trait"
    },
-   "ranged.*.damageBonus[greataxe]": {
+   "melee.@longsword.damageBonus": {
     "value": 1,
     "type": "trait"
    },
-   "ranged.*.damageBonus[greatsword]": {
+   "ranged.@longsword.damageBonus": {
     "value": 1,
     "type": "trait"
    },
-   "ranged.*.damageBonus[handaxe]": {
+   "melee.@shortbow.damageBonus": {
     "value": 1,
     "type": "trait"
    },
-   "ranged.*.damageBonus[light hammer]": {
+   "ranged.@shortbow.damageBonus": {
     "value": 1,
     "type": "trait"
    },
-   "ranged.*.damageBonus[longbow]": {
+   "melee.@short sword.damageBonus": {
     "value": 1,
     "type": "trait"
    },
-   "ranged.*.damageBonus[longsword]": {
+   "ranged.@short sword.damageBonus": {
     "value": 1,
     "type": "trait"
    },
-   "ranged.*.damageBonus[shortbow]": {
+   "melee.@throwing axe.damageBonus": {
     "value": 1,
     "type": "trait"
    },
-   "ranged.*.damageBonus[short sword]": {
+   "ranged.@throwing axe.damageBonus": {
     "value": 1,
     "type": "trait"
    },
-   "ranged.*.damageBonus[throwing axe]": {
+   "melee.@warhammer.damageBonus": {
     "value": 1,
     "type": "trait"
    },
-   "ranged.*.damageBonus[warhammer]": {
+   "ranged.@warhammer.damageBonus": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -1342,17 +1400,16 @@
  },
  "witness-to-natures-cruelty": {
   "adjustments": {
-   "skills.heal.value[behalf of others]": {
+   "skills.heal.value[on behalf of others]": {
     "value": 1,
     "type": "trait"
    },
-   "skills.survival.value[behalf of others]": {
+   "skills.survival.value[on behalf of others]": {
     "value": 1,
     "type": "trait"
    },
    "skills.{choice:class-skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "class-skill",

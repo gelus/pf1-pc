@@ -6,7 +6,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -24,7 +23,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -44,9 +42,16 @@
     "value": 1,
     "type": "trait"
    },
+   "skills.knowledge.subSkills.local.value[Razmiri faith]": {
+    "value": 2,
+    "type": "trait"
+   },
+   "skills.knowledge.subSkills.religion.value[Razmiri faith]": {
+    "value": 2,
+    "type": "trait"
+   },
    "skills.{choice:class-skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "class-skill",
@@ -89,7 +94,7 @@
     "value": 1,
     "type": "trait"
    },
-   "attackRollBonus[any creature holding someone against their will]": {
+   "attackRollBonus[captors]": {
     "value": 1,
     "type": "trait"
    },
@@ -97,7 +102,7 @@
     "value": 1,
     "type": "trait"
    },
-   "melee.*.damageBonus[any creature holding someone against their will]": {
+   "melee.*.damageBonus[captors]": {
     "value": 1,
     "type": "trait"
    },
@@ -105,12 +110,11 @@
     "value": 1,
     "type": "trait"
    },
-   "ranged.*.damageBonus[any creature holding someone against their will]": {
+   "ranged.*.damageBonus[captors]": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -125,7 +129,6 @@
    },
    "skills.{choice:skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "skill",
@@ -189,7 +192,6 @@
    },
    "skills.intimidate.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -207,7 +209,6 @@
    },
    "skills.{choice:skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "skill",
@@ -244,7 +245,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -271,7 +271,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -289,7 +288,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -311,7 +309,6 @@
    },
    "skills.{choice:class-skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "class-skill",
@@ -343,7 +340,6 @@
    },
    "skills.sense motive.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -376,12 +372,11 @@
     "value": 1,
     "type": "trait"
    },
-   "skills.bluff.value[trying to make a deal with nonbelievers]": {
+   "skills.bluff.value[deals with nonbelievers]": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -405,16 +400,15 @@
  },
  "enemy-of-the-undead": {
   "adjustments": {
-   "savingThrowBonus[any spells]": {
+   "savingThrowBonus[undead spells]": {
     "value": 2,
     "type": "trait"
    },
-   "savingThrowBonus[any spell-like abilities from an undead creature]": {
+   "savingThrowBonus[undead spell-like abilities]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -429,7 +423,6 @@
    },
    "skills.diplomacy.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -446,7 +439,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -462,7 +454,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -476,7 +467,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -491,7 +481,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -502,17 +491,21 @@
  },
  "iadaran-illusionist": {
   "adjustments": {
-   "saves.will[disbelieve illusions]": {
+   "spells.*.casterLevel[illusion]": {
+    "value": 1,
+    "type": "trait"
+   },
+   "saves.will[disbelieving illusions]": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "its +1 on caster level checks with illusion spells is the illusion variant of its caster level"
  },
  "imperial-soldier": {
   "adjustments": {
@@ -522,7 +515,6 @@
    },
    "skills.{choice:skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "skill",
@@ -546,29 +538,21 @@
  },
  "inspiring-speaker": {
   "adjustments": {
-   "skills.bluff.value[addressing crowds of 10 people]": {
+   "skills.bluff.value[addressing crowds]": {
     "value": 1,
     "type": "trait"
    },
-   "skills.bluff.value[addressing crowds of 10 more]": {
-    "value": 1,
-    "type": "trait"
-   },
-   "skills.diplomacy.value[addressing crowds of 10 people]": {
-    "value": 1,
-    "type": "trait"
-   },
-   "skills.diplomacy.value[addressing crowds of 10 more]": {
+   "skills.diplomacy.value[addressing crowds]": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "only addressing crowds of 10 people or more"
  },
  "isgeri-orphan": {
   "adjustments": {
@@ -577,7 +561,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -597,7 +580,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -619,7 +601,6 @@
    },
    "skills.{choice:class-skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "class-skill",
@@ -649,7 +630,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -664,7 +644,6 @@
    },
    "skills.ride.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -677,17 +656,17 @@
  "linebreaker": {},
  "mammoth-master": {
   "adjustments": {
-   "skills.handle animal.value[related to these creatures]": {
+   "skills.handle animal.value[megafauna]": {
     "value": 4,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "megafauna: mammoths, mastodons, woolly rhinoceroses and the like"
  },
  "mana-wastes-survivalist": {
   "adjustments": {
@@ -696,7 +675,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -713,7 +691,6 @@
    },
    "skills.appraise.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -734,7 +711,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -745,17 +721,16 @@
  },
  "mountain-guide": {
   "adjustments": {
-   "skills.knowledge.subSkills.geography.value[in mountainous areas]": {
+   "skills.knowledge.subSkills.geography.value[mountainous areas]": {
     "value": 1,
     "type": "trait"
    },
-   "skills.survival.value[in mountainous areas]": {
+   "skills.survival.value[mountainous areas]": {
     "value": 1,
     "type": "trait"
    },
    "skills.knowledge.subSkills.geography.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -795,7 +770,6 @@
    },
    "skills.{choice:skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "skill",
@@ -825,7 +799,6 @@
    },
    "skills.swim.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -842,7 +815,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -915,7 +887,6 @@
    },
    "skills.{choice:class-skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "class-skill",
@@ -939,17 +910,17 @@
      "skills.sense motive.value": 1
     }
    }
-  ]
+  ],
+  "descriptionOnly": "it starts with half the normal starting cash, at creation"
  },
  "purchased-loyalty": {},
  "quantium-university-graduate": {
   "adjustments": {
-   "spells.*.concentration": {
+   "spells.*.concentration[arcane spells]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -958,21 +929,21 @@
  },
  "rahadoumi-cultist": {
   "adjustments": {
-   "skills.bluff.value[receive secret messages]": {
+   "skills.bluff.value[receiving secret messages]": {
     "value": 5,
     "type": "trait"
    },
-   "skills.sense motive.value[intercept secret messages from others of your faith]": {
+   "skills.sense motive.value[intercepting secret messages]": {
     "value": 5,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "its Sense Motive bonus only on messages from others of its faith"
  },
  "rahadoumi-disbeliever": {
   "adjustments": {
@@ -1060,7 +1031,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -1083,7 +1053,6 @@
    },
    "skills.swim.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -1122,16 +1091,15 @@
  },
  "signaler": {
   "adjustments": {
-   "skills.bluff.value[receive secret messages]": {
+   "skills.bluff.value[receiving secret messages]": {
     "value": 5,
     "type": "trait"
    },
-   "skills.sense motive.value[intercept messages]": {
+   "skills.sense motive.value[intercepting messages]": {
     "value": 5,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -1149,7 +1117,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -1164,7 +1131,6 @@
    },
    "skills.intimidate.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -1176,21 +1142,21 @@
  },
  "stormrunner": {
   "adjustments": {
-   "skills.acrobatics.value[keep your footing on uneven ground surfaces]": {
+   "skills.acrobatics.value[uneven ground]": {
     "value": 2,
     "type": "trait"
    },
-   "skills.acrobatics.value[keep your footing on uneven unsteady surfaces]": {
+   "skills.acrobatics.value[unsteady surfaces]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "only to keep its footing"
  },
  "superstitious": {
   "adjustments": {
@@ -1261,11 +1227,11 @@
     "value": 2,
     "type": "trait"
    },
-   "melee.*.damageBonus[plants]": {
+   "melee.*.damageBonus[corrupted plants]": {
     "value": 2,
     "type": "trait"
    },
-   "melee.*.damageBonus[animals corrupted by evil]": {
+   "melee.*.damageBonus[corrupted animals]": {
     "value": 2,
     "type": "trait"
    },
@@ -1277,21 +1243,21 @@
     "value": 2,
     "type": "trait"
    },
-   "ranged.*.damageBonus[plants]": {
+   "ranged.*.damageBonus[corrupted plants]": {
     "value": 2,
     "type": "trait"
    },
-   "ranged.*.damageBonus[animals corrupted by evil]": {
+   "ranged.*.damageBonus[corrupted animals]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "its plants and animals are those corrupted by evil"
  },
  "uskwood-hunter": {
   "adjustments": {
@@ -1301,7 +1267,6 @@
    },
    "skills.stealth.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -1322,7 +1287,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -1330,7 +1294,8 @@
      "skills.diplomacy.value": 1
     }
    }
-  ]
+  ],
+  "descriptionOnly": "its 100 gp more starting money is its gold at creation"
  },
  "varisian-wanderer": {
   "adjustments": {
@@ -1367,7 +1332,6 @@
    },
    "skills.intimidate.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -1380,7 +1344,7 @@
  "wealthy-dabbler": {},
  "winter-warrior": {
   "adjustments": {
-   "skills.stealth.value[ice- terrain]": {
+   "skills.stealth.value[ice-covered terrain]": {
     "value": 1,
     "type": "trait"
    },
@@ -1388,7 +1352,7 @@
     "value": 1,
     "type": "trait"
    },
-   "skills.survival.value[ice- terrain]": {
+   "skills.survival.value[ice-covered terrain]": {
     "value": 1,
     "type": "trait"
    },
@@ -1397,7 +1361,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}

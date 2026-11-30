@@ -27,9 +27,17 @@
   "feature": {
    "name": "Spit Venom",
    "description": "As a full-round action, you can spit poison up to 10 feet as a ranged touch attack. If you hit, the target must make a successful Fortitude save or be blinded for 1d6 rounds. The DC of this save is equal to 10 + 1/2 your total Hit Dice + your Constitution modifier. You can use this ability once per day plus one additional time per day for every three Hit Dice you have.",
-   "adjustments": {},
+   "adjustments": {
+    "extraUses.spit venom": "floor({level} / 3)"
+   },
    "prerequisites": "Nagaji",
-   "descriptionOnly": "its rules change no number the sheet keeps"
+   "charges": {
+    "total": 1,
+    "current": 1,
+    "per": "day",
+    "label": "per day"
+   },
+   "descriptionOnly": "its blindness for 1d6 rounds and its DC are the target's save"
   }
  }
 }

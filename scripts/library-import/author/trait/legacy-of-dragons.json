@@ -2,17 +2,17 @@
  "balanced-determination": {},
  "draconic-destiny": {
   "adjustments": {
-   "abilityCheckBonus[become stable while dying]": {
+   "abilityCheckBonus[stabilizing]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "its Constitution checks to stabilize while dying; it dies only at negative hit points of its Constitution score + 2, at the table"
  },
  "draconic-infusion": {},
  "draconic-lineage": {
@@ -21,26 +21,29 @@
     "value": 1,
     "type": "trait"
    },
-   "savingThrowBonus[any effect created by a creature of the dragon type]": {
+   "savingThrowBonus[dragon effects]": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "a bloodrager or sorcerer bloodline it gains must be draconic"
  },
  "dragon-hunted": {
   "adjustments": {
    "saves.will[fear]": {
     "value": 1,
     "type": "trait"
+   },
+   "savingThrowBonus[dragon effects]": {
+    "value": 1,
+    "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -62,47 +65,40 @@
  },
  "drake-anatomist": {
   "adjustments": {
-   "melee.*.damageBonus[creatures with the dragon creature type]": {
+   "melee.*.damageBonus[dragons]": {
     "value": 1,
     "type": "trait"
    },
-   "ranged.*.damageBonus[creatures with the dragon creature type]": {
+   "ranged.*.damageBonus[dragons]": {
     "value": 1,
     "type": "trait"
    },
-   "skills.knowledge.subSkills.arcana.value[identify dragons]": {
-    "value": 2,
-    "type": "trait"
-   },
-   "skills.knowledge.subSkills.arcana.value[their special powers]": {
-    "value": 2,
-    "type": "trait"
-   },
-   "skills.knowledge.subSkills.arcana.value[vulnerabilities]": {
+   "skills.knowledge.subSkills.arcana.value[identifying dragons]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "its Knowledge (arcana) bonus also on dragons' special powers and vulnerabilities"
  },
  "fury-of-the-red": {
   "adjustments": {
-   "saves.will[for a full round]": {
+   "saves.will": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "active": false,
+  "descriptionOnly": "switched on for a full round after a charge; a draconic heritage it selects must be red"
  },
  "king-in-waiting": {
   "adjustments": {
@@ -110,21 +106,17 @@
     "value": 1,
     "type": "trait"
    },
-   "savingThrowBonus[spells with the curse descriptor]": {
-    "value": 1,
-    "type": "trait"
-   },
-   "savingThrowBonus[curses originating from a linnorm]": {
+   "savingThrowBonus[linnorm curses]": {
     "value": 3,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "its curses include spells with the curse descriptor"
  },
  "rugged-dragon-hunter": {
   "adjustments": {
@@ -145,9 +137,12 @@
    "skills.perception.value": {
     "value": 1,
     "type": "trait"
+   },
+   "skillCheckBonus[influencing dragons]": {
+    "value": 1,
+    "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {

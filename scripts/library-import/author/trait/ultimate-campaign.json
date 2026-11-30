@@ -29,7 +29,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -53,7 +52,6 @@
    },
    "skills.disguise.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -114,7 +112,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -164,12 +161,8 @@
  "ascendant-recollection": {},
  "asmodean-demon-hunter": {
   "adjustments": {
-   "skills.knowledge.subSkills.planes.value[about demons]": {
+   "skills.knowledge.subSkills.planes.value[demons]": {
     "value": 3,
-    "type": "trait"
-   },
-   "saves.will[mind-affecting spells]": {
-    "value": 2,
     "type": "trait"
    },
    "saves.will[mind-affecting effects from demons]": {
@@ -177,7 +170,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -187,7 +179,7 @@
  "attached": {
   "adjustments": {
    "saves.will[its attachment in danger]": -1,
-   "savingThrowBonus[fear while its attachment is in danger]": -2
+   "savingThrowBonus[fear with its attachment in danger]": -2
   },
   "examples": [
    {
@@ -207,7 +199,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -222,7 +213,6 @@
    },
    "skills.sense motive.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -239,32 +229,25 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "the 1 its aid another adds is on the ally's next attack roll"
  },
  "beacon-of-faith": {},
  "beast-bond": {
   "adjustments": {
-   "skills.handle animal.value": {
-    "value": 1,
-    "type": "trait"
-   },
-   "skills.ride.value": {
-    "value": 1,
-    "type": "trait"
-   },
+   "skills.handle animal.value": 1,
+   "skills.ride.value": 1,
    "skills.{choice:class-skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "class-skill",
     "kind": "text",
-    "label": "the skill it makes a class skill",
+    "label": "Beast Bond: the skill it makes a class skill",
     "options": [
      "handle animal",
      "ride"
@@ -278,7 +261,8 @@
     },
     "expect": {
      "skills.handle animal.value": 1,
-     "skills.ride.value": 1
+     "skills.ride.value": 1,
+     "skills.handle animal.classSkill": true
     }
    }
   ]
@@ -294,7 +278,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -303,17 +286,22 @@
  },
  "black-powder-bravado": {},
  "black-powder-fortune": {
+  "active": false,
   "adjustments": {
-   "savingThrowBonus[curse while wielding a firearm]": {
+   "savingThrowBonus[curse]": {
     "value": 2,
     "type": "trait"
    },
-   "savingThrowBonus[fear while wielding a firearm]": {
+   "savingThrowBonus[fear]": {
+    "value": 2,
+    "type": "trait"
+   },
+   "savingThrowBonus[emotion]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
+  "descriptionOnly": "switched on while it wields a firearm",
   "examples": [
    {
     "expect": {}
@@ -332,7 +320,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -461,9 +448,10 @@
  },
  "bruising-intellect": {
   "adjustments": {
-   "skills.intimidate.classSkill": true
+   "skills.intimidate.classSkill": true,
+   "skills.intimidate.value": "max(0, {mod:abilityScores.int} - {mod:abilityScores.cha})"
   },
-  "drafted": true,
+  "descriptionOnly": "its Intelligence in place of Charisma on Intimidate is the difference of the two modifiers, when Intelligence's is higher",
   "examples": [
    {
     "expect": {
@@ -480,7 +468,6 @@
    },
    "skills.intimidate.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -506,7 +493,6 @@
    },
    "skills.intimidate.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -522,14 +508,17 @@
     "value": 1,
     "type": "trait"
    },
+   "skills.diplomacy.value[gather information]": {
+    "value": 1,
+    "type": "trait"
+   },
    "skills.{choice:class-skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "class-skill",
     "kind": "text",
-    "label": "the skill it makes a class skill",
+    "label": "Calistrian Courtesan: the skill it makes a class skill",
     "options": [
      "diplomacy",
      "sense motive"
@@ -542,24 +531,23 @@
      "class-skill": "diplomacy"
     },
     "expect": {
-     "skills.sense motive.value": 1
+     "skills.sense motive.value": 1,
+     "skills.diplomacy.classSkill": true
     }
    }
   ]
  },
  "canter": {
   "adjustments": {
-   "skills.bluff.value": {
+   "skills.sense motive.value[intercept a secret message]": {
     "value": 5,
     "type": "trait"
    }
   },
-  "drafted": true,
+  "descriptionOnly": "no path: the +5 on Bluff is the sender's, delivering it a secret message",
   "examples": [
    {
-    "expect": {
-     "skills.bluff.value": 5
-    }
+    "expect": {}
    }
   ]
  },
@@ -571,7 +559,6 @@
    },
    "skills.heal.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -602,7 +589,6 @@
    },
    "skills.sleight of hand.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -624,7 +610,6 @@
    },
    "skills.{choice:class-skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "class-skill",
@@ -660,7 +645,6 @@
    },
    "skills.knowledge.subSkills.local.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -679,7 +663,6 @@
    },
    "skills.spellcraft.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -691,12 +674,15 @@
  },
  "cold-and-calculating": {
   "adjustments": {
-   "skills.bluff.value[favored enemies that share one of your subtypes]": {
+   "skills.bluff.value[favored enemies of its subtype]": {
+    "value": 1,
+    "type": "trait"
+   },
+   "attackRollBonus[favored enemies of its subtype in the surprise round]": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -723,7 +709,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -738,7 +723,6 @@
    },
    "skills.{choice:skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "skill",
@@ -764,13 +748,9 @@
  "cross-knowledge": {},
  "dangerously-curious": {
   "adjustments": {
-   "skills.use magic device.value": {
-    "value": 1,
-    "type": "trait"
-   },
+   "skills.use magic device.value": 1,
    "skills.use magic device.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -859,7 +839,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -871,7 +850,7 @@
  "dependent": {},
  "desert-child": {
   "adjustments": {
-   "savingThrowBonus[the effects of being in hot conditions]": {
+   "savingThrowBonus[hot conditions]": {
     "value": 4,
     "type": "trait"
    },
@@ -880,7 +859,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -927,7 +905,6 @@
    },
    "skills.diplomacy.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -948,7 +925,6 @@
    },
    "skills.{choice:class-skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "class-skill",
@@ -987,7 +963,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -1058,13 +1033,9 @@
  },
  "ease-of-faith": {
   "adjustments": {
-   "skills.diplomacy.value": {
-    "value": 1,
-    "type": "trait"
-   },
+   "skills.diplomacy.value": 1,
    "skills.diplomacy.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -1086,9 +1057,12 @@
    "skills.knowledge.subSkills.history.value": {
     "value": 1,
     "type": "trait"
+   },
+   "spells.*.casterLevel[teleportation spells]": {
+    "value": 1,
+    "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -1105,7 +1079,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -1115,8 +1088,7 @@
   ]
  },
  "enduring-mutagen": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: its 1 minute per alchemist level is added to its mutagens' duration"
  },
  "evasive-sting": {
   "adjustments": {
@@ -1139,7 +1111,6 @@
    },
    "skills.perception.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -1156,7 +1127,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -1175,7 +1145,6 @@
    },
    "skills.bluff.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -1189,13 +1158,19 @@
   "descriptionOnly": "no path: the 1 it adds is to each luck bonus it is under, whichever feature gives it, at the table"
  },
  "fearless-defiance": {
+  "active": false,
   "adjustments": {
    "savingThrowBonus[fear]": {
+    "value": 1,
+    "type": "trait",
+    "always": true
+   },
+   "attackRollBonus[favored enemies]": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
+  "descriptionOnly": "switched on for 1 round after it saves against a fear effect; its +1 on saves against fear holds always",
   "examples": [
    {
     "expect": {}
@@ -1218,7 +1193,6 @@
    },
    "skills.{choice:skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "skill",
@@ -1259,7 +1233,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -1273,7 +1246,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -1287,7 +1259,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -1334,7 +1305,6 @@
    },
    "skills.{choice:class-skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "class-skill",
@@ -1364,12 +1334,8 @@
     "value": 1,
     "type": "trait"
    },
-   "skills.survival.value[get along in the wild]": {
-    "value": 1,
-    "type": "trait"
-   }
+   "skills.survival.value[get along in the wild]": 1
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -1403,16 +1369,19 @@
  },
  "goldsniffer": {
   "adjustments": {
-   "skills.perception.value[related to metals]": {
+   "skills.perception.value[metals]": {
     "value": 2,
     "type": "trait"
    },
-   "skills.perception.value[related to jewels]": {
+   "skills.perception.value[jewels]": {
+    "value": 2,
+    "type": "trait"
+   },
+   "skills.perception.value[gemstones]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -1426,12 +1395,11 @@
     "value": 1,
     "type": "trait"
    },
-   "abilityCheckBonus[stabilize while dying]": {
+   "abilityCheckBonus[stabilize]": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -1440,16 +1408,11 @@
  },
  "grief-filled": {
   "adjustments": {
-   "savingThrowBonus[emotion spells]": {
-    "value": 2,
-    "type": "trait"
-   },
    "savingThrowBonus[emotion]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -1468,7 +1431,6 @@
    },
    "skills.{choice:class-skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "class-skill",
@@ -1503,7 +1465,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -1521,9 +1482,12 @@
    "skills.sleight of hand.value[conceal light weapons]": {
     "value": 1,
     "type": "trait"
+   },
+   "attackRollBonus[light weapons in the surprise round]": {
+    "value": 1,
+    "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -1610,7 +1574,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -1627,7 +1590,6 @@
    },
    "skills.{choice:skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "skill",
@@ -1728,7 +1690,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -1743,9 +1704,13 @@
    "skills.acrobatics.value": {
     "value": 1,
     "type": "trait"
+   },
+   "cmd[trip]": {
+    "value": 1,
+    "type": "trait"
    }
   },
-  "drafted": true,
+  "descriptionOnly": "its +1 \"to CMB when resisting trip attacks\" is on its CMD against trip, which is what resists a trip",
   "examples": [
    {
     "expect": {
@@ -1766,22 +1731,7 @@
   ]
  },
  "loyalty-across-lifetimes": {
-  "adjustments": {
-   "saves.will[enchantment spells]": {
-    "value": 1,
-    "type": "trait"
-   },
-   "saves.will[enchantment]": {
-    "value": 1,
-    "type": "trait"
-   }
-  },
-  "drafted": true,
-  "examples": [
-   {
-    "expect": {}
-   }
-  ]
+  "descriptionOnly": "no path: its +1 on Will saves against enchantment and its Constitution counted 2 higher are its eidolon's, written on the eidolon's sheet"
  },
  "magic-crafter": {
   "adjustments": {
@@ -1789,12 +1739,8 @@
     "value": 1,
     "type": "trait"
    },
-   "skills.craft.subSkills.*.value[making magic items]": {
-    "value": 1,
-    "type": "trait"
-   }
+   "skills.craft.subSkills.*.value[making magic items]": 1
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -1804,13 +1750,14 @@
   ]
  },
  "magic-is-life": {
+  "active": false,
   "adjustments": {
-   "savingThrowBonus[death while under the effects of a spell]": {
+   "savingThrowBonus[death]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
+  "descriptionOnly": "switched on while a spell's effect is on it; then it also confirms stabilization checks automatically",
   "examples": [
    {
     "expect": {}
@@ -1905,22 +1852,15 @@
  },
  "mathematical-prodigy": {
   "adjustments": {
-   "skills.knowledge.subSkills.arcana.value": {
-    "value": 1,
-    "type": "trait"
-   },
-   "skills.knowledge.subSkills.engineering.value": {
-    "value": 1,
-    "type": "trait"
-   },
+   "skills.knowledge.subSkills.arcana.value": 1,
+   "skills.knowledge.subSkills.engineering.value": 1,
    "skills.{choice:class-skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "class-skill",
     "kind": "text",
-    "label": "the skill it makes a class skill",
+    "label": "Mathematical Prodigy: the skill it makes a class skill",
     "options": [
      "knowledge (arcana)",
      "knowledge (engineering)"
@@ -2012,7 +1952,6 @@
    },
    "skills.appraise.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -2048,7 +1987,6 @@
    },
    "skills.{choice:skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "skill",
@@ -2071,18 +2009,7 @@
   ]
  },
  "natural-born-leader-social": {
-  "adjustments": {
-   "saves.will[avoid mind-affecting]": {
-    "value": 1,
-    "type": "morale"
-   }
-  },
-  "drafted": true,
-  "examples": [
-   {
-    "expect": {}
-   }
-  ]
+  "descriptionOnly": "no path: its +1 morale bonus on Will saves is its cohorts', followers' and summoned creatures'; its +1 to a Leadership score has no path"
  },
  "natures-mimic": {
   "adjustments": {
@@ -2092,7 +2019,6 @@
    },
    "skills.knowledge.subSkills.nature.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -2112,7 +2038,13 @@
    },
    "skills.intimidate.classSkill": true
   },
-  "drafted": true,
+  "charges": {
+   "total": 1,
+   "current": 1,
+   "per": "day",
+   "label": "per day"
+  },
+  "descriptionOnly": "its use a day demoralizes as a swift action",
   "examples": [
    {
     "expect": {
@@ -2143,7 +2075,6 @@
    },
    "skills.survival.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -2161,7 +2092,6 @@
    },
    "skills.survival.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -2177,9 +2107,12 @@
     "value": 1,
     "type": "trait"
    },
-   "skills.sense motive.classSkill": true
+   "skills.sense motive.classSkill": true,
+   "spells.*.casterLevel[dispelling]": {
+    "value": 1,
+    "type": "trait"
+   }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -2213,7 +2146,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -2233,7 +2165,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -2251,7 +2182,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -2285,13 +2215,9 @@
  },
  "poverty-stricken": {
   "adjustments": {
-   "skills.survival.value": {
-    "value": 1,
-    "type": "trait"
-   },
+   "skills.survival.value": 1,
    "skills.survival.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -2322,7 +2248,7 @@
     "type": "trait"
    }
   },
-  "drafted": true,
+  "descriptionOnly": "its Intelligence in place of Wisdom on Heal checks is judged at the table",
   "examples": [
    {
     "expect": {
@@ -2344,6 +2270,7 @@
  },
  "principled": {
   "adjustments": {
+   "skills.bluff.value": -2,
    "savingThrowBonus[charm]": {
     "value": 2,
     "type": "trait"
@@ -2351,36 +2278,34 @@
    "savingThrowBonus[compulsion]": {
     "value": 2,
     "type": "trait"
+   },
+   "savingThrowBonus[emotion]": {
+    "value": 2,
+    "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
-    "expect": {}
+    "expect": {
+     "skills.bluff.value": -2
+    }
    }
   ]
  },
  "prophesied": {
   "adjustments": {
-   "skills.diplomacy.value": {
+   "skills.diplomacy.value[familiar with its reputation]": {
     "value": 1,
     "type": "trait"
    },
-   "skills.intimidate.value[interacting with anyone familiar with you reputation]": {
-    "value": 1,
-    "type": "trait"
-   },
-   "skills.intimidate.value[interacting with anyone familiar with your reputation]": {
+   "skills.intimidate.value[familiar with its reputation]": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
-    "expect": {
-     "skills.diplomacy.value": 1
-    }
+    "expect": {}
    }
   ]
  },
@@ -2408,7 +2333,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -2425,7 +2349,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -2436,13 +2359,9 @@
  },
  "reckless": {
   "adjustments": {
-   "skills.acrobatics.value": {
-    "value": 1,
-    "type": "trait"
-   },
+   "skills.acrobatics.value": 1,
    "skills.acrobatics.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -2471,7 +2390,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -2485,7 +2403,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -2501,7 +2418,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -2522,7 +2438,13 @@
     "type": "trait"
    }
   },
-  "drafted": true,
+  "charges": {
+   "total": 1,
+   "current": 1,
+   "per": "day",
+   "label": "per day"
+  },
+  "descriptionOnly": "its use a day regains 1 grit point after a successful save against charm or compulsion",
   "examples": [
    {
     "expect": {}
@@ -2530,16 +2452,15 @@
   ]
  },
  "rich-parents": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: its 900 gp is its starting wealth, given when the character is made"
  },
  "river-rat": {
   "adjustments": {
-   "melee.*.damageBonus[a dagger]": {
+   "melee.@dagger.damageBonus": {
     "value": 1,
     "type": "trait"
    },
-   "ranged.*.damageBonus[a dagger]": {
+   "ranged.@dagger.damageBonus": {
     "value": 1,
     "type": "trait"
    },
@@ -2549,7 +2470,6 @@
    },
    "skills.swim.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -2575,7 +2495,6 @@
    },
    "skills.knowledge.subSkills.nature.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -2593,7 +2512,6 @@
    },
    "skills.{choice:skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "skill",
@@ -2617,16 +2535,15 @@
  },
  "scarred-descendant": {
   "adjustments": {
-   "attackRollBonus[confirming critical hits against favored enemies of your own subtype]": {
+   "attackRollBonus[confirming critical hits on favored enemies of its subtype]": {
     "value": 1,
     "type": "trait"
    },
-   "skills.survival.value[track such creatures]": {
+   "skills.survival.value[tracking favored enemies of its subtype]": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -2645,7 +2562,6 @@
    },
    "skills.{choice:class-skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "class-skill",
@@ -2681,7 +2597,6 @@
    },
    "skills.{choice:class-skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "class-skill",
@@ -2707,24 +2622,15 @@
  },
  "schooled-inquisitor": {
   "adjustments": {
-   "skills.knowledge.subSkills.planes.value[identify the abilities]": {
+   "skills.knowledge.subSkills.planes.value[identify creatures]": {
     "value": 2,
     "type": "trait"
    },
-   "skills.knowledge.subSkills.planes.value[identify the weaknesses of creatures]": {
-    "value": 2,
-    "type": "trait"
-   },
-   "skills.knowledge.subSkills.religion.value[identify the abilities]": {
-    "value": 2,
-    "type": "trait"
-   },
-   "skills.knowledge.subSkills.religion.value[identify the weaknesses of creatures]": {
+   "skills.knowledge.subSkills.religion.value[identify creatures]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -2742,7 +2648,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -2756,7 +2661,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -2773,7 +2677,6 @@
    },
    "skills.perception.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -2795,7 +2698,6 @@
    },
    "skills.linguistics.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -2827,7 +2729,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -2879,7 +2780,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -2901,7 +2801,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -2915,7 +2814,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -2980,8 +2878,7 @@
   ]
  },
  "surface-stranger": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: its miss chance from darkness 10% lower and its being dazzled for 1 round in sudden bright light are judged at the table"
  },
  "surprise-weapon": {
   "adjustments": {
@@ -2990,7 +2887,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -3005,7 +2901,6 @@
    },
    "skills.sense motive.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -3072,7 +2967,6 @@
    },
    "skills.diplomacy.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -3088,16 +2982,16 @@
     "value": 1,
     "type": "trait"
    },
-   "skills.diplomacy.value[gather all Knowledge (local) checks]": {
+   "skills.knowledge.subSkills.local.value": {
     "value": 1,
     "type": "trait"
    },
    "skills.knowledge.subSkills.local.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
+     "skills.knowledge.subSkills.local.value": 1,
      "skills.knowledge.subSkills.local.classSkill": true
     }
    }
@@ -3105,7 +2999,7 @@
  },
  "tundra-child": {
   "adjustments": {
-   "savingThrowBonus[the effects of being in cold conditions]": {
+   "savingThrowBonus[cold conditions]": {
     "value": 4,
     "type": "trait"
    },
@@ -3114,7 +3008,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -3150,7 +3043,7 @@
    },
    "skills.intimidate.classSkill": true
   },
-  "drafted": true,
+  "descriptionOnly": "its eidolon's size modifier on Intimidate, while the eidolon is larger and within 30 feet, is judged at the table",
   "examples": [
    {
     "expect": {
@@ -3171,7 +3064,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -3192,7 +3084,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -3252,7 +3143,6 @@
    },
    "skills.intimidate.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -3269,7 +3159,6 @@
    },
    "skills.bluff.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -3280,8 +3169,7 @@
   ]
  },
  "unscathed": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: its 2 points are added to each energy resistance it already has, and no path adds to resistances that exist without giving new ones"
  },
  "unseen-but-not-undone": {},
  "unstable-mutagen": {
@@ -3301,7 +3189,6 @@
    },
    "skills.{choice:skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "skill",
@@ -3341,7 +3228,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -3389,12 +3275,12 @@
     "value": 1,
     "type": "trait"
    },
-   "savingThrowBonus[mindreading effects that allow saving throws]": {
+   "savingThrowBonus[mindreading]": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
+  "descriptionOnly": "its –1 is on others' Diplomacy checks to gather information about it",
   "examples": [
    {
     "expect": {}
@@ -3408,7 +3294,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -3435,7 +3320,6 @@
    },
    "skills.linguistics.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -3458,7 +3342,6 @@
    },
    "skills.{choice:class-skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "class-skill",
@@ -3523,7 +3406,6 @@
    },
    "skills.{choice:skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "skill",

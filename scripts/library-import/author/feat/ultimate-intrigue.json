@@ -18,8 +18,7 @@
   "descriptionOnly": "no path: its –2 cumulative is on the later Bluff checks it makes with the feat against those opponents"
  },
  "Call Truce": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: its Diplomacy check (DC 30 + the foes' highest Charisma modifier) and the foes' Sense Motive, at the table"
  },
  "Careful Flyer": {
   "adjustments": {
@@ -46,14 +45,15 @@
  },
  "City Sprinter": {
   "adjustments": {
-   "skills.acrobatics.value[move along rooftops]": 2
+   "skills.acrobatics.value[rooftops]": 2,
+   "skills.acrobatics.value[slippery streets and sewers]": 2
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "crowds not difficult terrain for it is told here"
  },
  "Clambering Escape": {},
  "Conceal Spell": {
@@ -65,21 +65,15 @@
  "Cooperative Disabling": {},
  "Criminal Reputation": {
   "adjustments": {
-   "skills.diplomacy.value[interacting with criminals]": 2,
-   "skills.diplomacy.value[whether they’re individual thieves]": 2,
-   "skills.diplomacy.value[cutpurses]": 2,
-   "skills.diplomacy.value[criminal organizations]": 2,
-   "skills.intimidate.value[interacting with criminals]": 2,
-   "skills.intimidate.value[whether they’re individual thieves]": 2,
-   "skills.intimidate.value[cutpurses]": 2,
-   "skills.intimidate.value[criminal organizations]": 2
+   "skills.diplomacy.value[criminals]": "2 + 2 * min(1, floor({skills.diplomacy.ranks} / 10))",
+   "skills.intimidate.value[criminals]": "2 + 2 * min(1, floor({skills.intimidate.ranks} / 10))"
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "not stacking with Persuasive, and counting as Persuasive for prerequisites, is told here"
  },
  "Cunning Intuition": {},
  "Cutting Humiliation": {
@@ -241,18 +235,17 @@
  "Nerve-Racking Negotiator": {},
  "Notorious Vigilante": {
   "adjustments": {
-   "skills.intimidate.value[wielding such a weapon]": 2
+   "skills.intimidate.value[dazzling display with its focus weapon]": 2
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "its Dazzling Display without a Weapon Focus weapon is told here"
  },
  "Omnipresent Mentor": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: the inspire competence bonus is its ally's, for 4 rounds of bardic performance a day"
  },
  "Ostentatious Rager": {
   "descriptionOnly": "no path: its –5 on Perception and –2 to AC are the distracted foe's"
@@ -305,7 +298,7 @@
  },
  "Piercing Grapple": {
   "adjustments": {
-   "skills.intimidate.value[your opponent while maintaining this grapple]": 2
+   "skills.intimidate.value[grappled foe]": 2
   },
   "examples": [
    {
@@ -317,18 +310,17 @@
  "Planar Wanderer": {},
  "Play to the Crowd": {
   "adjustments": {
-   "skills.diplomacy.value[succeed at the Sense Motive check]": 2
+   "skills.diplomacy.value[after a successful Sense Motive hunch]": 2
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "an extra bias, and no worsened attitude on failing by 5, are told here"
  },
  "Quick Favor": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: gathering information in 4d10 minutes once a day, at the table"
  },
  "Quick Study": {},
  "Quiet Death": {
@@ -413,12 +405,12 @@
    "skills.sense motive.value": "2 + 2 * min(1, floor({skills.sense motive.ranks} / 10))",
    "skills.knowledge.subSkills.local.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "its Sense Motive bonus not stacking with Alertness is told here"
  },
  "Street Style": {
   "examples": [
@@ -456,16 +448,16 @@
   "descriptionOnly": "its darkvision 60 feet is through its scrying sensor only, and the +2 of its prying eyes and insect spies is theirs"
  },
  "Swipe and Stash": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: its DC 20 (DC 30 unclothed) Sleight of Hand check to plant an object, at the table"
  },
  "Telepathy Tap": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: its DC 30 Sense Motive check and the target's save, at the table"
  },
  "Tenacious Spell": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: +2 to the DC to counter or dispel its spell, and the 1d4 rounds it lingers, at the table",
+  "metamagic": {
+   "levels": 1
+  }
  },
  "Threatening Negotiator": {},
  "Timely Coordination": {
@@ -484,14 +476,14 @@
  },
  "True Deception": {
   "adjustments": {
-   "skills.bluff.value[act like that individual]": 10
+   "skills.bluff.value[acting like the one it impersonates]": 10
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "fooling divinations as any guise is told here"
  },
  "Unimpeachable Honor": {
   "adjustments": {

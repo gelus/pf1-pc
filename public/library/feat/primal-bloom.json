@@ -27,9 +27,17 @@
   "feature": {
    "name": "Primal Bloom",
    "description": "As a standard action, you can create a 50-foot-radius spread of primal fey influence centered on yourself. This area is stationary and lasts for 1 minute. The affected area gains the wild magic planar trait (see page 63), except that the DC of the caster level check increases by 5. If the area already has the wild magic planar trait, the DC of the caster level check increases by 10 instead.\n\n You can use this feat once per day, plus an additional time per day once you have 15 ranks in Knowledge (planes) and three times per day once you have 20 ranks in Knowledge (planes).",
-   "adjustments": {},
+   "adjustments": {
+    "extraUses.primal bloom": "min(1, floor({skills.knowledge.subSkills.planes.ranks} / 15)) + min(1, floor({skills.knowledge.subSkills.planes.ranks} / 20))"
+   },
    "prerequisites": "Knowledge (planes) 10 ranks",
-   "descriptionOnly": "its rules change no number the sheet keeps"
+   "charges": {
+    "total": 1,
+    "current": 1,
+    "per": "day",
+    "label": "uses"
+   },
+   "descriptionOnly": "no path: its 50-foot spread of wild magic and the caster level check DCs (+5, or +10) are for those casting in it"
   }
  }
 }

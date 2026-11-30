@@ -28,9 +28,12 @@
    "name": "True Love",
    "description": "You add 1 to the save DC and caster level of your\n spells and spell-like abilities with the emotion descriptor.\n In addition, you gain a +2 bonus on Sense Motive checks.\n If you have 10 or more ranks in Sense Motive, this bonus\n increases to +4.\n\nSpecial: At the GM’s discretion, you can find true love\n with a person other than the one you designated when you\n chose this feat. In this case, the love you initially chose\n was wrong for you, but this became obvious only when\n you found the one truly meant for you.",
    "adjustments": {
-    "skills.sense motive.value": "2 + 2 * min(1, floor({skills.sense motive.ranks} / 10))"
+    "skills.sense motive.value": "2 + 2 * min(1, floor({skills.sense motive.ranks} / 10))",
+    "spells.*.casterLevel[emotion spells]": 1,
+    "spells.*.dcBonus[emotion spells]": 1
    },
-   "prerequisites": "You must have found love with a person\n you can’t be with, have a current lover, or have the\n Current Lover, For Love, or The Lover background.\n Possible complications include distance, your love being\n with another, your feelings being unrequited, or your\n relationship being forbidden"
+   "prerequisites": "You must have found love with a person\n you can’t be with, have a current lover, or have the\n Current Lover, For Love, or The Lover background.\n Possible complications include distance, your love being\n with another, your feelings being unrequited, or your\n relationship being forbidden",
+   "descriptionOnly": "+4 from 10 ranks; its spells and spell-like abilities with the emotion descriptor; its completion benefit, +2 on attacks, saves and skill checks below a quarter of its hit points, is told here"
   }
  }
 }

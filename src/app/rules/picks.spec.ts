@@ -41,4 +41,28 @@ describe('picks of a class feature', () => {
     expect(service.adjustmentsMap['attackRollBonus'].filter(e => e.origin === 'Favored Enemy').map(e => [e.variant, e.value])).toEqual([['undead', 4], ['humanoid (orc)', 2]]);
     expect(pickProblemsOf(char)).toEqual(['Ranger 10 gives a pick of Favored Enemy (a creature type) it has not made (add_class_level picks, or the class level form)']);
   });
+
+  const terrain = new Feature({name: 'Favored Terrain', adjustments: {'init[{pick}]': '{pick.amount}'},
+    picks: {at: [3, 8, 13, 18], first: 2, by: 2, more: 'one', label: 'a terrain'}} as any);
+
+  it('writes a feat once for every pick of another feature (any of its favored terrains)', () => {
+    const char = new Character();
+    char.classLevels = levels('Ranger', 8, new Feature({name: 'Track', adjustments: {}}), {3: {'Favored Terrain': {pick: 'forest'}}, 8: {'Favored Terrain': {pick: 'desert', raise: 'forest'}}});
+    char.classLevels[2].features = [terrain];
+    char.feats.push(new Feature({name: 'Natural Pathseeker', adjustments: {'skills.climb.value[{pick:Favored Terrain}]': 'floor({pick.amount} / 2)'}}));
+    service.initializeCharacter(char);
+    service.applied();
+    expect(service.adjustmentsMap['skills.climb.value'].filter(e => e.origin === 'Natural Pathseeker').map(e => [e.variant, e.value])).toEqual([['forest', 'floor(4 / 2)'], ['desert', 'floor(2 / 2)']]);
+  });
+
+  it('lets a raise go to another feature that takes it in place of a pick\'s', () => {
+    const char = new Character();
+    char.classLevels = levels('Ranger', 8, new Feature({name: 'Track', adjustments: {}}), {3: {'Favored Terrain': {pick: 'forest'}}, 8: {'Favored Terrain': {pick: 'desert', raise: 'Born to the Fire'}}});
+    char.classLevels[2].features = [terrain, new Feature({name: 'Born to the Fire', adjustments: {'saves.fort[heat]': '2 + 2 * {raises:Favored Terrain}'}})];
+    service.initializeCharacter(char);
+    expect(service.applied().saves.fort).toBeDefined();
+    expect(service.adjustmentsMap['saves.fort'].find(e => e.origin === 'Born to the Fire')?.value).toBe('2 + 2 * 1');
+    expect(service.adjustmentsMap['init'].filter(e => e.origin === 'Favored Terrain').map(e => e.value)).toEqual([2, 2]);
+    expect(pickProblemsOf(char)).toEqual([]);
+  });
 });

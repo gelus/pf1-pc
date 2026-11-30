@@ -19,7 +19,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -33,7 +32,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -78,12 +76,11 @@
  },
  "border-guard": {
   "adjustments": {
-   "attackRollBonus[confirming critical hits against foes with the aquatic subtype]": {
+   "attackRollBonus[confirming critical hits on aquatic foes]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -91,8 +88,7 @@
   ]
  },
  "chosen-child": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: its 900 gp more starting money is gold the character starts with, put in its purse when it is made, not a number the sheet keeps"
  },
  "clan-artisan": {
   "adjustments": {
@@ -133,7 +129,6 @@
    },
    "skills.profession.subSkills.miner.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -152,7 +147,6 @@
    },
    "skills.linguistics.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -168,16 +162,31 @@
     "value": 1,
     "type": "trait"
    },
-   "skills.survival.value[the Darklands]": {
+   "skills.survival.value[Darklands]": {
     "value": 1,
     "type": "trait"
-   }
+   },
+   "skills.{choice:class-skill}.classSkill": true
   },
-  "drafted": true,
+  "choices": [
+   {
+    "id": "class-skill",
+    "kind": "text",
+    "label": "the skill it makes a class skill",
+    "options": [
+     "knowledge (dungeoneering)",
+     "survival"
+    ]
+   }
+  ],
   "examples": [
    {
+    "choices": {
+     "class-skill": "survival"
+    },
     "expect": {
-     "skills.knowledge.subSkills.dungeoneering.value": 1
+     "skills.knowledge.subSkills.dungeoneering.value": 1,
+     "skills.survival.classSkill": true
     }
    }
   ]
@@ -189,7 +198,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -251,7 +259,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -269,7 +276,6 @@
    },
    "skills.diplomacy.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -290,7 +296,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -368,7 +373,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -385,7 +389,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -403,7 +406,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -420,7 +422,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -429,16 +430,15 @@
  },
  "kami-talker": {
   "adjustments": {
-   "skills.diplomacy.value[outsiders that have the native subtype]": {
+   "skills.diplomacy.value[native outsiders]": {
     "value": 2,
     "type": "trait"
    },
-   "skills.intimidate.value[outsiders that have the native subtype]": {
+   "skills.intimidate.value[native outsiders]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -447,12 +447,11 @@
  },
  "kwanlai-believer": {
   "adjustments": {
-   "spells.*.concentration": {
+   "spells.*.concentration[divine spells]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -474,16 +473,15 @@
  },
  "master-of-peaks": {
   "adjustments": {
-   "saves.fort[the effects of cold dangers sickness]": {
+   "saves.fort[cold dangers]": {
     "value": 2,
     "type": "trait"
    },
-   "saves.fort[the effects of cold altitude sickness]": {
+   "saves.fort[altitude sickness]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -511,7 +509,6 @@
    },
    "skills.bluff.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -523,16 +520,11 @@
  },
  "mizu-ki-hikari-rebel": {
   "adjustments": {
-   "melee.*.damageBonus[unarmed attacks]": {
-    "value": 1,
-    "type": "trait"
-   },
-   "ranged.*.damageBonus[unarmed attacks]": {
+   "melee.@unarmed strike.damageBonus": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -545,12 +537,11 @@
     "value": 1,
     "type": "trait"
    },
-   "skills.survival.value[the desert]": {
+   "skills.survival.value[desert]": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -566,7 +557,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -584,7 +574,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -602,7 +591,6 @@
    },
    "skills.bluff.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -614,16 +602,11 @@
  },
  "quain-martial-artist": {
   "adjustments": {
-   "melee.*.damageBonus[using unarmed strikes]": {
-    "value": 1,
-    "type": "trait"
-   },
-   "ranged.*.damageBonus[using unarmed strikes]": {
+   "melee.@unarmed strike.damageBonus": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -641,7 +624,6 @@
    },
    "skills.acrobatics.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -659,7 +641,6 @@
    },
    "skills.climb.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -680,7 +661,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -701,7 +681,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -718,7 +697,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -727,16 +705,15 @@
  },
  "slayer-of-the-deep": {
   "adjustments": {
-   "melee.*.damageBonus[creatures of the aberration type]": {
+   "melee.*.damageBonus[aberrations]": {
     "value": 1,
     "type": "trait"
    },
-   "ranged.*.damageBonus[creatures of the aberration type]": {
+   "ranged.*.damageBonus[aberrations]": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -751,7 +728,6 @@
    },
    "skills.craft.subSkills.alchemy.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -767,7 +743,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -786,7 +761,6 @@
    },
    "skills.{choice:class-skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "class-skill",
@@ -811,8 +785,7 @@
   ]
  },
  "storm-hunter": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: in windy weather it treats the wind as one category lower for the penalties on its ranged attacks with normal weapons, judged at the table"
  },
  "swamp-rebel": {
   "adjustments": {
@@ -822,7 +795,6 @@
    },
    "skills.stealth.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -839,7 +811,6 @@
    },
    "skills.appraise.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -864,17 +835,12 @@
  },
  "tiger-brigadier": {
   "adjustments": {
-   "skills.intimidate.value[anyone whose age is one]": {
-    "value": 2,
-    "type": "trait"
-   },
-   "skills.intimidate.value[anyone whose age is more aging steps above yours]": {
+   "skills.intimidate.value[older by an aging step]": {
     "value": 2,
     "type": "trait"
    },
    "skills.intimidate.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -895,7 +861,6 @@
    },
    "skills.{choice:class-skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "class-skill",
@@ -930,7 +895,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -952,7 +916,6 @@
    },
    "skills.{choice:class-skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "class-skill",
@@ -983,7 +946,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {

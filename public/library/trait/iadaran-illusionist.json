@@ -26,11 +26,16 @@
    "name": "Iadaran Illusionist",
    "description": "You have lived in Iadara for so long that you are very familiar with illusions. You gain a +1 trait bonus on caster level checks with illusion spells and a +1 trait bonus on Will saves to disbelieve illusions.",
    "adjustments": {
-    "saves.will[disbelieve illusions]": {
+    "spells.*.casterLevel[illusion]": {
+     "value": 1,
+     "type": "trait"
+    },
+    "saves.will[disbelieving illusions]": {
      "value": 1,
      "type": "trait"
     }
-   }
+   },
+   "descriptionOnly": "its +1 on caster level checks with illusion spells is the illusion variant of its caster level"
   }
  }
 }

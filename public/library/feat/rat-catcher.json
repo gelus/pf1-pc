@@ -28,11 +28,16 @@
    "name": "Rat Catcher",
    "description": "You gain a +1 dodge bonus against attacks made by creatures at least two size categories smaller than yourself, and gain a +1 bonus to attack and damage rolls against such creatures. Additionally, you take only half damage from swarm attacks, and as a full-round action can make a single attack with a natural or bludgeoning weapon against an adjacent swarm. If the attack hits, you deal half damage to the target, even if the swarm is small enough to normally be immune to such attacks.",
    "adjustments": {
-    "attackRollBonus[such creatures]": 1,
-    "melee.*.damageBonus[such creatures]": 1,
-    "ranged.*.damageBonus[such creatures]": 1
+    "ac[creatures two sizes smaller]": {
+     "value": 1,
+     "type": "dodge"
+    },
+    "attackRollBonus[creatures two sizes smaller]": 1,
+    "melee.*.damageBonus[creatures two sizes smaller]": 1,
+    "ranged.*.damageBonus[creatures two sizes smaller]": 1
    },
-   "prerequisites": "Knowledge (dungeoneering) 1 rank, base attack bonus +1"
+   "prerequisites": "Knowledge (dungeoneering) 1 rank, base attack bonus +1",
+   "descriptionOnly": "half damage from swarms, and its attack on a swarm, are told here"
   }
  }
 }

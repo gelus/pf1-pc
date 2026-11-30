@@ -35,43 +35,47 @@
  },
  "coincunning": {
   "adjustments": {
-   "skills.perception.value[notice coins]": {
+   "skills.perception.value[noticing coins]": {
     "value": 2,
     "type": "trait"
    },
-   "skills.perception.value[notice gems]": {
+   "skills.perception.value[noticing gems]": {
     "value": 2,
     "type": "trait"
    },
-   "skills.perception.value[notice jewelry]": {
+   "skills.perception.value[noticing jewelry]": {
+    "value": 2,
+    "type": "trait"
+   },
+   "skills.perception.value[noticing valuable trade goods]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "a chance to notice them passing within 10 feet, looking or not, at the table"
  },
  "cypher-resistance": {
   "adjustments": {
-   "savingThrowBonus[spells with the word “glyph”]": {
+   "savingThrowBonus[glyph spells]": {
     "value": 2,
     "type": "trait"
    },
-   "savingThrowBonus[spells with the word “symbol” in their name]": {
+   "savingThrowBonus[symbol spells]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "spells with glyph or symbol in their name"
  },
  "daring-doomsayer": {
   "adjustments": {
@@ -91,7 +95,7 @@
  },
  "emissary": {
   "adjustments": {
-   "skills.diplomacy.value[dealing with aberrations]": {
+   "skills.diplomacy.value[aberrations]": {
     "value": 2,
     "type": "trait"
    },
@@ -102,42 +106,49 @@
    "skills.diplomacy.value[undead]": {
     "value": 2,
     "type": "trait"
-   }
-  },
-  "drafted": true,
-  "examples": [
-   {
-    "expect": {}
-   }
-  ]
- },
- "empyreal-cultist": {
-  "adjustments": {
-   "skills.diplomacy.value[dealing with good-aligned humanoids]": {
-    "value": 1,
-    "type": "trait"
-   }
-  },
-  "drafted": true,
-  "examples": [
-   {
-    "expect": {}
-   }
-  ]
- },
- "ex-sczarni": {
-  "adjustments": {
-   "skills.bluff.value[pass hidden messages]": {
+   },
+   "skills.diplomacy.value[giants]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "its giants are creatures of the giant subtype"
+ },
+ "empyreal-cultist": {
+  "adjustments": {
+   "languages": [
+    "Celestial"
+   ],
+   "skills.diplomacy.value[good-aligned humanoids]": {
+    "value": 1,
+    "type": "trait"
+   }
+  },
+  "examples": [
+   {
+    "expect": {}
+   }
+  ],
+  "descriptionOnly": "its empyreal lord is picked as its patron deity"
+ },
+ "ex-sczarni": {
+  "adjustments": {
+   "skills.bluff.value[passing hidden messages]": {
+    "value": 2,
+    "type": "trait"
+   }
+  },
+  "examples": [
+   {
+    "expect": {}
+   }
+  ],
+  "descriptionOnly": "its 1d6 more damage on a coup de grace, at the table"
  },
  "exchange-agent": {
   "adjustments": {
@@ -189,17 +200,17 @@
  "humble-beginnings": {},
  "local-know-it-all": {
   "adjustments": {
-   "skills.knowledge.subSkills.local.value[related to that community]": {
+   "skills.knowledge.subSkills.local.value[its home community]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "the community, one it lived in 5 years or more, is picked at the table"
  },
  "monument-scholar": {
   "adjustments": {
@@ -423,17 +434,17 @@
  },
  "savage-breaker": {
   "adjustments": {
-   "cmb[sunder clubs]": {
+   "cmb[sundering barbarian-made gear]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "its barbarian-made gear: clubs, earth breakers, klars, hide armor, primitive armor and weapons, and what the GM deems so"
  },
  "serpent-runner": {
   "adjustments": {
@@ -478,9 +489,13 @@
    "savingThrowBonus[fear]": {
     "value": 1,
     "type": "trait"
-   }
+   },
+   "proficiencies.weapons": [
+    "earth breaker",
+    "klar",
+    "Shoanti bola"
+   ]
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -488,22 +503,30 @@
   ]
  },
  "thrill-seeker-campaign": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
- },
- "town-gossip": {
+  "descriptionOnly": "switched on for the first round of a combat; its three star candle fireworks are starting gear",
   "adjustments": {
-   "skills.diplomacy.value[in that community]": {
-    "value": 2,
-    "type": "trait"
-   }
+   "speed.land": 5
   },
-  "drafted": true,
+  "active": false,
   "examples": [
    {
     "expect": {}
    }
   ]
+ },
+ "town-gossip": {
+  "adjustments": {
+   "skills.diplomacy.value[its home community]": {
+    "value": 2,
+    "type": "trait"
+   }
+  },
+  "examples": [
+   {
+    "expect": {}
+   }
+  ],
+  "descriptionOnly": "the community, one it lived in 5 years or more, is picked at the table"
  },
  "underbridge-dweller": {
   "adjustments": {
@@ -513,7 +536,6 @@
    },
    "skills.perception.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -543,9 +565,12 @@
    "savingThrowBonus[compulsion]": {
     "value": 1,
     "type": "trait"
-   }
+   },
+   "proficiencies.weapons": [
+    "bladed scarf",
+    "starknife"
+   ]
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}

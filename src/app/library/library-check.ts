@@ -55,7 +55,9 @@ const textProblems = (text: string, features: Feature[], skip: number): string[]
   const problems: string[] = [];
   features.forEach((feature, at) => {
     if (at === skip) return;
-    if (!nameKey(text).includes(nameKey(feature.name || ''))) problems.push(`${feature.name}: its rules text does not name it`);
+    // a feat taken for a pick is named with it, "Preferred Spell (cure light wounds)", and its text names the feat alone
+    const named = (name: string) => nameKey(text).includes(nameKey(name));
+    if (!named(feature.name || '') && !named((feature.name || '').replace(/\s*\([^)]*\)$/, ''))) problems.push(`${feature.name}: its rules text does not name it`);
     // a count of the feats it gives is said by naming them ("gains Improved Unarmed Strike and Catch Off-Guard as bonus feats")
     const given = ((feature.adjustments as {feats?: unknown[]}).feats || []).length;
     for (const {path, said} of numbersOf(feature.adjustments as {[path: string]: unknown})) {
@@ -329,9 +331,14 @@ export const entryProblems = (entry: LibraryEntry, service: ApplyCharacterServic
   const racePicks = race && race !== entry ? race.examples?.find(example => example.choices)?.choices || {} : {};
   (entry.examples || []).map(example => ({...example, choices: {...racePicks, ...(example.choices || {})}})).forEach((example, n) => {
     const where = `${entry.id} example ${n + 1}`;
-    const picks = choiceProblems([...(entry.choices || []), ...(race && race !== entry ? race.choices || [] : [])], example.choices);
-    if (picks.length) { problems.push(...picks.map(p => `${where}: pick ${p}`)); return; }
+    // a pick is asked for while what it builds still names it: a skill only one option of a set uses (Black Sheep's
+    // bitter nobleman) is not asked of the other, as the AI's tools take it
     const own = entryFeatures(entry, example.choices);
+    const written = JSON.stringify(own);
+    const asked = [...(entry.choices || []), ...(race && race !== entry ? race.choices || [] : [])]
+      .filter(choice => written.includes(`{choice:${choice.id}}`) || example.choices?.[choice.id] !== undefined);
+    const picks = choiceProblems(asked, example.choices);
+    if (picks.length) { problems.push(...picks.map(p => `${where}: pick ${p}`)); return; }
     const features = entry.kind === 'race' ? own : race ? raceFeaturesWith(race, [entry], example.choices) : own;
     const character = blank();
     if (race) {

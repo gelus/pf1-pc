@@ -22,8 +22,15 @@
    "name": "Noble Spell Resistance",
    "description": "Your spell resistance is equal to 11 + your character level.\n\nSpecial: You receive a +1 circumstance bonus on Diplomacy and Intimidate checks made against any drow.",
    "adjustments": {
-    "skills.diplomacy.value[any drow]": 1,
-    "skills.intimidate.value[any drow]": 1
+    "spellResistance": "11 + {level}",
+    "skills.diplomacy.value[drow]": {
+     "value": 1,
+     "type": "circumstance"
+    },
+    "skills.intimidate.value[drow]": {
+     "value": 1,
+     "type": "circumstance"
+    }
    },
    "prerequisites": "Cha 13, Wis 13, Greater Drow Nobility, character level 13th, drow"
   }

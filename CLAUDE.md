@@ -148,6 +148,14 @@ is written by someone other than the code.
   written once for every pick, so `{feature:Favored Enemy:attackRollBonus[undead]}` reads one pick's bonus. A level owed
   its pick is told by the class step's check; `add_class_level picks` and the class level form set them. An archetype
   that takes a step takes its pick level too.
+- **Another feature's picks** are read by any feature: `{pick:Favored Terrain}` in a path writes the adjustment once
+  for every pick of that feature, with `{pick.amount}` its bonus ("half your favored terrain bonus in any of your
+  favored terrains"). A two-situation bonus names both in its variant, `[{pick:Favored Terrain} on the Shadow Plane]`.
+  A level's raise may name another feature instead of a pick, and that feature counts them with `{raises:Favored
+  Terrain}` ("improve this in place of a favored terrain's bonus").
+- **The bonus of a type a path has**, `{bonus:ac:shield}` ("your shield's bonus to AC"): the highest of that type (the
+  sum for dodge, untyped, circumstance), 0 without one. An item's own numbers (armor's enhancement) aren't kept apart
+  yet, so only what its bonus type says can be read.
 - **A formula reading another feature**, `{feature:Bravery}` (or `{feature:Bravery:saves.will[fear]}` for one path):
   that feature's amount, else what it gave once everything is applied, 0 when the character lacks it ("your bravery
   bonus"), NaN for a loop. A symbol on the applied character answers it, so it is never saved.

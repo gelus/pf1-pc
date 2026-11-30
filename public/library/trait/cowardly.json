@@ -24,8 +24,51 @@
   "feature": {
    "name": "Cowardly",
    "description": "You might face dangerous situations with bravado, but you are constantly afraid. Your base speed when frightened and fleeing increases by 5 feet, and the penalties you take from having the cowering, frightened, panicked, or shaken conditions increase by 1. If you would normally be immune to fear, you do not take these penalties but instead lose your immunity to fear (regardless of its source).",
-   "adjustments": {},
-   "descriptionOnly": "its rules change no number the sheet keeps"
+   "adjustments": {
+    "speed.land": {
+     "value": 5,
+     "ifAny": [
+      "Frightened",
+      "Panicked"
+     ]
+    },
+    "attackRollBonus": {
+     "value": -1,
+     "ifAny": [
+      "Shaken",
+      "Frightened"
+     ]
+    },
+    "savingThrowBonus": {
+     "value": -1,
+     "ifAny": [
+      "Shaken",
+      "Frightened",
+      "Panicked"
+     ]
+    },
+    "skillCheckBonus": {
+     "value": -1,
+     "ifAny": [
+      "Shaken",
+      "Frightened",
+      "Panicked"
+     ]
+    },
+    "abilityCheckBonus": {
+     "value": -1,
+     "ifAny": [
+      "Shaken",
+      "Frightened",
+      "Panicked"
+     ]
+    },
+    "ac": {
+     "value": -1,
+     "if": "Cowering"
+    }
+   },
+   "descriptionOnly": "a creature immune to fear loses that immunity instead of taking the penalties, told here"
   }
  }
 }

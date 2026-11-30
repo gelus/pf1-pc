@@ -62,8 +62,7 @@
   "descriptionOnly": "no path: the morale bonus or penalty is its targets'"
  },
  "Channel Deific Essence": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: for a use of channel energy it gains one domain's ability from invoke deity for rounds equal to its channel energy dice (two uses give it to a willing target), told here"
  },
  "Chaos Reigns": {
   "adjustments": {
@@ -125,13 +124,25 @@
   "descriptionOnly": "no path: dimension door at its Knowledge (planes) ranks, once a day and more by its ranks"
  },
  "Gloomstorm": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "its rounds a day are its ranks in Knowledge (planes); while it lasts it creates shadow weapons as a free action",
+  "adjustments": {
+   "extraUses.gloomstorm": "{skills.knowledge.subSkills.planes.ranks}"
+  },
+  "examples": [
+   {
+    "expect": {}
+   }
+  ],
+  "charges": {
+   "total": 0,
+   "current": 0,
+   "per": "day",
+   "label": "rounds"
+  }
  },
  "Grasping Tail": {},
  "Gravitational Vital Strike": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: in light or heavy gravity its Vital Strike rolls the weapon's damage dice one more time"
  },
  "Greater Planar Infusion": {},
  "Greater Subjective Slam": {
@@ -142,8 +153,17 @@
  },
  "Heaven's Light": {},
  "Heavy Gravity Acclimation": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "it takes no penalties for heavy gravity, told here",
+  "adjustments": {
+   "carryingCapacityStrBonus": 4
+  },
+  "examples": [
+   {
+    "expect": {
+     "carryingCapacityStrBonus": 4
+    }
+   }
+  ]
  },
  "Hollow Soul": {
   "adjustments": {
@@ -172,8 +192,21 @@
   "descriptionOnly": "no path: its numbers are another feature's, a form's, an action's or others', at the table"
  },
  "Last Rites": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: its touch's 3d6 positive energy damage (1d6 more per 5 ranks in Knowledge (planes)) and stagger are the haunt's or undead's",
+  "adjustments": {
+   "extraUses.last rites": "floor({skills.knowledge.subSkills.planes.ranks} / 5)"
+  },
+  "examples": [
+   {
+    "expect": {}
+   }
+  ],
+  "charges": {
+   "total": 1,
+   "current": 1,
+   "per": "day",
+   "label": "uses"
+  }
  },
  "Light Gravity Acclimation": {
   "examples": [
@@ -198,20 +231,35 @@
  },
  "Mischievous Tail": {
   "adjustments": {
-   "skills.sleight of hand.value[performed using only your tail]": 2
+   "cmb[disarm with its tail]": 2,
+   "cmb[steal with its tail]": 2,
+   "skills.sleight of hand.value[with only its tail]": 2
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "its tail works as a free hand except to wield weapons or shields, and its tail's maneuvers provoke no attacks of opportunity"
  },
  "Open Conduit": {},
  "Peace of Mind": {},
  "Phase Strike": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: as a move action its next melee or thrown attack with the phased weapon is a touch attack that ignores cover",
+  "adjustments": {
+   "extraUses.phase strike": "floor({skills.knowledge.subSkills.planes.ranks} / 10)"
+  },
+  "examples": [
+   {
+    "expect": {}
+   }
+  ],
+  "charges": {
+   "total": 1,
+   "current": 1,
+   "per": "day",
+   "label": "uses"
+  }
  },
  "Planar Heritage": {},
  "Planar Infusion": {
@@ -224,39 +272,53 @@
  },
  "Planar Survivor": {
   "adjustments": {
-   "skills.survival.value[planes other than the Material Plane]": 2,
-   "savingThrowBonus[hazards encountered in such environments]": 2
+   "skills.survival.value[other planes]": "2 + 2 * min(1, floor({skills.survival.ranks} / 10))",
+   "savingThrowBonus[planar hazards]": 2
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "the Survival bonus doesn't stack with Self-Sufficient's"
  },
  "Planewalker's Insight": {
   "adjustments": {
    "skills.knowledge.subSkills.planes.value": "2 + 2 * min(1, floor({skills.knowledge.subSkills.planes.ranks} / 10))",
-   "skills.sense motive.value[outsiders]": 2,
+   "skills.sense motive.value[outsiders]": "2 + 2 * min(1, floor({skills.sense motive.ranks} / 10))",
    "skills.knowledge.subSkills.planes.classSkill": true
   },
-  "drafted": true,
+  "examples": [
+   {
+    "expect": {
+     "skills.knowledge.subSkills.planes.value": 2
+    }
+   }
+  ],
+  "descriptionOnly": "its bonuses don't stack with those of Alertness or Scholar"
+ },
+ "Primal Bloom": {
+  "descriptionOnly": "no path: its 50-foot spread of wild magic and the caster level check DCs (+5, or +10) are for those casting in it",
+  "adjustments": {
+   "extraUses.primal bloom": "min(1, floor({skills.knowledge.subSkills.planes.ranks} / 15)) + min(1, floor({skills.knowledge.subSkills.planes.ranks} / 20))"
+  },
   "examples": [
    {
     "expect": {}
    }
-  ]
- },
- "Primal Bloom": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  ],
+  "charges": {
+   "total": 1,
+   "current": 1,
+   "per": "day",
+   "label": "uses"
+  }
  },
  "Shadow's Shroud": {},
  "Stony Rampart": {},
  "Stygian Spell": {},
  "Subjective Mobility": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: it succeeds at Wisdom checks to set gravity's direction and changes its own falling speed, on planes of subjective gravity"
  },
  "Subjective Slam": {
   "descriptionOnly": "no path: its cumulative \u20131 for every 50 feet of falling speed is on the touch attack of the slam it makes"

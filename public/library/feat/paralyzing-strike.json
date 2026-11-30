@@ -27,9 +27,17 @@
   "feature": {
    "name": "Paralyzing Strike",
    "description": "You must declare that you are using this feat before you make your attack roll (thus, a failed attack roll ruins the attempt). Paralyzing Strike forces a foe damaged by your unarmed attack to attempt a Fortitude saving throw (DC = 10 + 1/2 your character level + your Wisdom modifier), in addition to dealing damage normally. A defender who fails this saving throw is paralyzed for 1 round, until just before your next turn. You can attempt to use Paralyzing Strike once per day for every 4 character levels you have, but no more than once per round. Constructs, incorporeal creatures, plants, undead, and creatures that are immune to critical hits cannot be affected by this ability.",
-   "adjustments": {},
+   "adjustments": {
+    "extraUses.paralyzing strike": "floor({level} / 4)"
+   },
    "prerequisites": "Dex 13, Wis 13, Improved Unarmed Strike, base attack bonus +14",
-   "descriptionOnly": "its rules change no number the sheet keeps"
+   "charges": {
+    "total": 0,
+    "current": 0,
+    "per": "day",
+    "label": "per day"
+   },
+   "descriptionOnly": "its uses a day, 1 for every 4 character levels, kept as its charges, once a round at most; the 1 round paralyzed and its Fortitude DC (10 + half its level + its Wisdom modifier) are the foe's"
   }
  }
 }

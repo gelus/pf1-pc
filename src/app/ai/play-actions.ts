@@ -234,10 +234,10 @@ export const castSpell = (
   });
 };
 
-export const rest = (service: ApplyCharacterService, kind: unknown = 'night'): ActionResult => {
+export const rest = (service: ApplyCharacterService, kind: unknown = 'night', weekPassed: unknown = false): ActionResult => {
   const restKind: RestKind = lower(kind).includes('bed') ? 'bedRest' : 'night';
   const before = hpNow(service);
-  const summary = service.rest({kind: restKind, longTermCare: false});
+  const summary = service.rest({kind: restKind, longTermCare: false, weekPassed: weekPassed === true || weekPassed === 'true'});
   if (!summary.rested) return {error: 'the character could not rest', summary};
   // what came back in words, as the sheet says it: only what is in it changed
   return {

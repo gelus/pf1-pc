@@ -40,7 +40,29 @@
    "savingThrow": "Will partial",
    "spellResistance": true,
    "description": "You fall unconscious but also unleash a spectacular wave of holy energy that heartens and heals your allies while leaving your opponents daunted and damaged. You can cast this spell as either a standard action on your turn, or as an immediate action when brought to below 0 hit points. If cast as a standard action, you are immediately reduced to –1 hit points, but stable, after casting the spell. \n\nWhen you cast this spell, any good creature within range is healed for 1d6 points of damage per two caster levels. All evil creatures within range take the same amount as damage instead (a successful Will save halves this damage). In addition, all allies and enemies within range are affected as if by the prayer spell for 1 round per caster level.",
-   "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table"
+   "adjustments": {
+    "attackRollBonus": {
+     "value": 1,
+     "type": "luck"
+    },
+    "melee.*.damageBonus": {
+     "value": 1,
+     "type": "luck"
+    },
+    "ranged.*.damageBonus": {
+     "value": 1,
+     "type": "luck"
+    },
+    "savingThrowBonus": {
+     "value": 1,
+     "type": "luck"
+    },
+    "skillCheckBonus": {
+     "value": 1,
+     "type": "luck"
+    }
+   },
+   "descriptionOnly": "its allies' prayer; its foes take –1 on the same; its healing of good creatures (damage to evil ones) of 1d6 a two caster levels, and the caster's fall to –1 hit points, at the table"
   },
   "levels": {
    "paladin": 4

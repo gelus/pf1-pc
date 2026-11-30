@@ -24,12 +24,22 @@
     "knowledge (arcana)",
     "spellcraft"
    ]
+  },
+  {
+   "id": "language",
+   "kind": "text",
+   "label": "Failed Winter Witch Apprentice: the bonus language",
+   "options": [
+    "Hallit",
+    "Skald"
+   ]
   }
  ],
  "examples": [
   {
    "choices": {
-    "class-skill": "knowledge (arcana)"
+    "class-skill": "knowledge (arcana)",
+    "language": "Skald"
    },
    "expect": {}
   }
@@ -39,24 +49,20 @@
    "name": "Failed Winter Witch Apprentice",
    "description": "As a child, you were apprenticed as a winter witch in the frozen land of Irrisen, but you did not complete your training. Perhaps you disagreed with the politics of Irrisen’s White Witches, or you had an altercation with one of your teachers, or maybe you were just ill-suited to the practice of witchcraft. Whatever the reason, you left the ranks of the winter witches and left Irrisen. Whether or not you have continued your training on your own, you still retain some small knowledge of witchery and the magic of the icy north. You gain a +1 trait bonus on Knowledge (arcana) and Spellcraft checks to identify spells or magical effects with the cold descriptor, and one of these skills (your choice) is a class skill for you. In addition, you gain Hallit or Skald (this does not count toward your number of languages).",
    "adjustments": {
-    "skills.knowledge.subSkills.arcana.value[identify spells]": {
+    "skills.knowledge.subSkills.arcana.value[identify cold magic]": {
      "value": 1,
      "type": "trait"
     },
-    "skills.knowledge.subSkills.arcana.value[identify magical effects with the cold descriptor]": {
+    "skills.spellcraft.value[identify cold magic]": {
      "value": 1,
      "type": "trait"
     },
-    "skills.spellcraft.value[identify spells]": {
-     "value": 1,
-     "type": "trait"
-    },
-    "skills.spellcraft.value[identify magical effects with the cold descriptor]": {
-     "value": 1,
-     "type": "trait"
-    },
-    "skills.{choice:class-skill}.classSkill": true
-   }
+    "skills.{choice:class-skill}.classSkill": true,
+    "languages": [
+     "{choice:language}"
+    ]
+   },
+   "descriptionOnly": "to identify spells and magical effects with the cold descriptor"
   }
  }
 }

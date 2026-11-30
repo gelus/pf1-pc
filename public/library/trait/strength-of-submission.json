@@ -17,7 +17,9 @@
  },
  "examples": [
   {
-   "expect": {}
+   "expect": {
+    "attackRollBonus": 0
+   }
   }
  ],
  "data": {
@@ -25,19 +27,20 @@
    "name": "Strength of Submission",
    "description": "Your faith in the church of Razmir and willingness to surrender yourself to him lend you strength and clarity. Whenever you are under the effects of a compulsion effect, you gain a +1 trait bonus on attack and damage rolls.",
    "adjustments": {
-    "attackRollBonus[under the effects of a compulsion effect]": {
+    "attackRollBonus": {
      "value": 1,
      "type": "trait"
     },
-    "melee.*.damageBonus[under the effects of a compulsion effect]": {
+    "melee.*.damageBonus": {
      "value": 1,
      "type": "trait"
     },
-    "ranged.*.damageBonus[under the effects of a compulsion effect]": {
+    "ranged.*.damageBonus": {
      "value": 1,
      "type": "trait"
     }
-   }
+   },
+   "active": false
   }
  }
 }

@@ -9,23 +9,24 @@
   "adjustments": {
    "skills.heal.value": "2 + 2 * min(1, floor({skills.heal.ranks} / 10))"
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "first aid as a move action, no penalty treating deadly wounds without a kit; its completion benefit is told in its rules text"
  },
  "Eldritch Researcher": {
   "adjustments": {
-   "skills.spellcraft.value": "2 + 2 * min(1, floor({skills.spellcraft.ranks} / 10))"
+   "skills.spellcraft.value": "2 + 2 * min(1, floor({skills.spellcraft.ranks} / 10))",
+   "spells.*.casterLevel[spells it created]": 1
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "+4 from 10 ranks; its completion benefit, +1 to the DCs of the spells it created and 1 less metamagic level on them, is told here"
  },
  "Fearless Zeal": {
   "charges": {
@@ -53,40 +54,43 @@
   "adjustments": {
    "skills.perception.value": "2 + 2 * min(1, floor({skills.perception.ranks} / 10))"
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "+4 from 10 ranks; mind-affecting spells last half as long on it, and its completion benefit (rolling twice against mind-affecting effects) is told here"
  },
  "Glimpse Beyond": {
   "adjustments": {
-   "skills.knowledge.subSkills.dungeoneering.value[identify the vulnerabilities]": 2,
-   "skills.knowledge.subSkills.dungeoneering.value[identify the powers of aberrations]": 2,
-   "skills.knowledge.subSkills.planes.value[identify the vulnerabilities]": 2,
-   "skills.knowledge.subSkills.planes.value[identify the powers of evil outsiders]": 2,
-   "skills.knowledge.subSkills.religion.value[identify the vulnerabilities]": 2,
-   "skills.knowledge.subSkills.religion.value[identify the powers of undead]": 2,
+   "skills.knowledge.subSkills.dungeoneering.value[identify aberrations]": "2 + 2 * min(1, floor({skills.knowledge.subSkills.dungeoneering.ranks} / 10))",
+   "skills.knowledge.subSkills.planes.value[identify evil outsiders]": "2 + 2 * min(1, floor({skills.knowledge.subSkills.planes.ranks} / 10))",
+   "skills.knowledge.subSkills.religion.value[identify undead]": "2 + 2 * min(1, floor({skills.knowledge.subSkills.religion.ranks} / 10))",
    "savingThrowBonus[fear]": 2
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "+4 from 10 ranks in that skill, used untrained; its completion benefit (the 1d6 Wisdom damage to a mind reader, halved penalties to mental scores, its –2 on Will saves and rolling twice against mind-affecting effects) is told here"
  },
  "Innocent Blood": {
   "adjustments": {
-   "skills.intimidate.value": "2 + 2 * min(1, floor({skills.intimidate.ranks} / 10))"
+   "skills.intimidate.value": {
+    "value": "2 + 2 * min(1, floor({skills.intimidate.ranks} / 10))",
+    "always": true
+   },
+   "attackRollBonus": 1,
+   "spells.*.casterLevel[caster level checks]": 1
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "active": false,
+  "descriptionOnly": "+4 from 10 ranks; switched on for 1 minute after it slays an intelligent creature, the +1 on attacks and caster level checks; its completion benefit (shaken creatures' doubled penalties against it) is told here"
  },
  "Lost Legacy": {
   "adjustments": {
@@ -104,12 +108,12 @@
   "adjustments": {
    "skills.knowledge.subSkills.engineering.value": "2 + 2 * min(1, floor({skills.knowledge.subSkills.engineering.ranks} / 10))"
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "+4 from 10 ranks; 10% less raw material for its constructions, and its completion benefit, at the table"
  },
  "Nation Builder": {
   "adjustments": {
@@ -153,27 +157,29 @@
  },
  "True Love": {
   "adjustments": {
-   "skills.sense motive.value": "2 + 2 * min(1, floor({skills.sense motive.ranks} / 10))"
+   "skills.sense motive.value": "2 + 2 * min(1, floor({skills.sense motive.ranks} / 10))",
+   "spells.*.casterLevel[emotion spells]": 1,
+   "spells.*.dcBonus[emotion spells]": 1
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "+4 from 10 ranks; its spells and spell-like abilities with the emotion descriptor; its completion benefit, +2 on attacks, saves and skill checks below a quarter of its hit points, is told here"
  },
  "Unforgotten": {
   "adjustments": {
    "saves.will": 1
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
      "saves.will": 1
     }
    }
-  ]
+  ],
+  "descriptionOnly": "1 point less of nonlethal damage taken (1 at least), and its completion benefit, +1 on all saves in place of the +1 on Will saves, at the table"
  },
  "Vengeance": {
   "adjustments": {

@@ -22,10 +22,11 @@
    "name": "Stone Read",
    "description": "You gain a +3 bonus on Perception checks in underground or mountainous environments. If you have 10 or more ranks in Knowledge (dungeoneering), this bonus increases to +6.",
    "adjustments": {
-    "skills.perception.value[underground environments]": 3,
-    "skills.perception.value[mountainous environments]": 3
+    "skills.perception.value[underground]": "3 + 3 * min(1, floor({stat:skills.knowledge.subSkills.dungeoneering.ranks} / 10))",
+    "skills.perception.value[mountainous environments]": "3 + 3 * min(1, floor({stat:skills.knowledge.subSkills.dungeoneering.ranks} / 10))"
    },
-   "prerequisites": "Knowledge (dungeoneering) 4 ranks"
+   "prerequisites": "Knowledge (dungeoneering) 4 ranks",
+   "descriptionOnly": "+3, +6 with 10 ranks in Knowledge (dungeoneering)"
   }
  }
 }

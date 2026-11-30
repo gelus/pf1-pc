@@ -40,41 +40,16 @@
  },
  "crocodile-swim": {
   "adjustments": {
-   "skills.stealth.value[moving at half speed underwater]": {
+   "skills.stealth.value[moving slowly underwater]": {
     "value": 2,
     "type": "trait"
    },
-   "skills.stealth.value[moving at half less underwater]": {
-    "value": 2,
-    "type": "trait"
-   },
-   "skills.stealth.value[moving at half mostly underwater]": {
-    "value": 2,
-    "type": "trait"
-   },
-   "skills.stealth.value[moving at half completely underwater]": {
-    "value": 2,
-    "type": "trait"
-   },
-   "skills.swim.value[moving at half speed underwater]": {
-    "value": 2,
-    "type": "trait"
-   },
-   "skills.swim.value[moving at half less underwater]": {
-    "value": 2,
-    "type": "trait"
-   },
-   "skills.swim.value[moving at half mostly underwater]": {
-    "value": 2,
-    "type": "trait"
-   },
-   "skills.swim.value[moving at half completely underwater]": {
+   "skills.swim.value[moving slowly underwater]": {
     "value": 2,
     "type": "trait"
    },
    "skills.{choice:class-skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "class-skill",
@@ -91,7 +66,9 @@
     "choices": {
      "class-skill": "stealth"
     },
-    "expect": {}
+    "expect": {
+     "skills.stealth.classSkill": true
+    }
    }
   ]
  },
@@ -133,7 +110,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -156,7 +132,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -165,8 +140,7 @@
  },
  "precision-hearing": {},
  "rat-squeeze": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: in its bestial form it squeezes through spaces half its width without slowing, each move counting 1 square, judged at the table"
  },
  "reviving-rest": {},
  "shared-curse": {},
@@ -177,7 +151,7 @@
     "type": "trait"
    }
   },
-  "drafted": true,
+  "descriptionOnly": "running at 5 times its swim speed straight up or down in water is judged at the table",
   "examples": [
    {
     "expect": {
@@ -205,7 +179,13 @@
   "adjustments": {
    "skills.intimidate.classSkill": true
   },
-  "drafted": true,
+  "charges": {
+   "total": 1,
+   "current": 1,
+   "per": "day",
+   "label": "per day"
+  },
+  "descriptionOnly": "its use a day is a swift demoralize after hitting a flat-footed foe in melee, at the table",
   "examples": [
    {
     "expect": {
@@ -235,7 +215,6 @@
    },
    "skills.bluff.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {

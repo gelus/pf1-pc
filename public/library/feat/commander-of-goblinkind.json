@@ -14,9 +14,7 @@
  },
  "examples": [
   {
-   "expect": {
-    "skills.knowledge.subSkills.local.value": 5
-   }
+   "expect": {}
   }
  ],
  "data": {
@@ -24,12 +22,17 @@
    "name": "Commander of Goblinkind",
    "description": "You receive a +5 competence bonus on Knowledge (local) checks and Charisma-based skill checks regarding other goblinoids. If you have the Leadership feat, treat your leadership score as 2 higher when taking followers or a cohort with the goblinoid subtype.",
    "adjustments": {
-    "skills.knowledge.subSkills.local.value": {
+    "skills.knowledge.subSkills.local.value[goblinoids]": {
+     "value": 5,
+     "type": "competence"
+    },
+    "skills.@cha.value[goblinoids]": {
      "value": 5,
      "type": "competence"
     }
    },
-   "prerequisites": "Cha 13, hobgoblin"
+   "prerequisites": "Cha 13, hobgoblin",
+   "descriptionOnly": "its leadership score 2 higher for goblinoid followers and cohorts is judged at the table"
   }
  }
 }

@@ -16,11 +16,24 @@
   "category": "Race",
   "requirements": "Dhampir—Ru-Shi"
  },
+ "choices": [
+  {
+   "id": "language",
+   "kind": "text",
+   "label": "Linguistic Genius: one more language of its racial languages"
+  }
+ ],
  "examples": [
   {
+   "choices": {
+    "language": "Tien"
+   },
    "expect": {
     "skills.linguistics.value": 1,
-    "skills.linguistics.classSkill": true
+    "skills.linguistics.classSkill": true,
+    "languages": [
+     "Tien"
+    ]
    }
   }
  ],
@@ -33,7 +46,10 @@
      "value": 1,
      "type": "trait"
     },
-    "skills.linguistics.classSkill": true
+    "skills.linguistics.classSkill": true,
+    "languages": [
+     "{choice:language}"
+    ]
    }
   }
  }

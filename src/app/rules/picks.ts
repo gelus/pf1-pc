@@ -73,10 +73,54 @@ export const pickProblemsOf = (char: Pick<Character, 'classLevels'>): string[] =
         }
         if (own?.raise?.trim()) {
           const made = picksOf({classLevels: levels.slice(0, i + 1)}, className, feature.name || '').map(p => p.pick.pick.trim().toLowerCase());
-          if (!made.includes(own.raise.trim().toLowerCase())) problems.push(`${levels[0].name} ${i + 1} raises ${own.raise}, which is no pick of ${feature.name}`);
+          // (or a feature of the character's that takes a raise in its place, reading {raises:<this feature>})
+          const takes = (char.classLevels || []).flatMap(l => l.features || [])
+            .some(f => featureKey(f.name || '') === featureKey(own.raise!) && JSON.stringify(f.adjustments || {}).toLowerCase().includes(`{raises:${(feature.name || '').toLowerCase()}`));
+          if (!made.includes(own.raise.trim().toLowerCase()) && !takes) problems.push(`${levels[0].name} ${i + 1} raises ${own.raise}, which is no pick of ${feature.name}`);
         }
       });
     }
   }
   return problems;
+};
+
+// what another feature's picks give a feature that reads them, written in (any class's levels):
+//  {pick:<Feature>} in a path or value: written once for every pick of that feature, the pick's name in its place and
+//    {pick.amount} its bonus ("half your favored terrain bonus in any of your favored terrains": Natural Pathseeker's
+//    "skills.climb.value[{pick:Favored Terrain}]": "floor({pick.amount} / 2)")
+//  {raises:<Feature>}: how many of that feature's raises the character gave this feature instead ("improve this bonus
+//    in place of a favored terrain's": a cinderwalker's Born to the Fire, "2 + 2 * {raises:Favored Terrain}")
+const OTHERS_PICK = /\{pick:([^{}]+)\}/i;
+const RAISES = /\{raises:([^{}]+)\}/gi;
+const pickRuleOf = (char: Pick<Character, 'classLevels'>, feature: string): {className: string, rule: FeaturePicks} | undefined => {
+  const key = featureKey(feature);
+  for (const level of char.classLevels || []) {
+    const found = (level.features || []).find(f => f.picks && featureKey(f.name || '') === key);
+    if (found) return {className: level.name || '', rule: found.picks!};
+  }
+  return undefined;
+};
+export const raisesOf = (char: Pick<Character, 'classLevels'>, feature: string, by: string): number => {
+  const key = featureKey(by), own = featureKey(feature);
+  return (char.classLevels || []).filter(level => Object.entries(level.picks || {})
+    .some(([named, pick]) => featureKey(named) === key && pick?.raise && featureKey(pick.raise) === own)).length;
+};
+export const withOthersPicks = (feature: Feature, char: Pick<Character, 'classLevels'>): Feature => {
+  const written = JSON.stringify(feature.adjustments || {});
+  if (!OTHERS_PICK.test(written) && !/\{raises:/i.test(written)) return feature;
+  const raised = (text: string) => text.replace(RAISES, (_, by: string) => String(raisesOf(char, feature.name || '', by.trim())));
+  const adjustments: {[path: string]: unknown} = {};
+  for (const [path, value] of Object.entries(feature.adjustments || {})) {
+    const text = raised(JSON.stringify(value ?? null));
+    const named = OTHERS_PICK.exec(path) ?? OTHERS_PICK.exec(text);
+    if (!named) { adjustments[raised(path)] = JSON.parse(text); continue; }
+    const of = pickRuleOf(char, named[1].trim());
+    if (!of) continue;
+    const picks = pickAmounts(of.rule, picksOf(char, of.className, named[1].trim()).map(p => p.pick));
+    for (const {name, amount} of picks) {
+      const fill = (t: string) => t.replace(/\{pick:[^{}]+\}/gi, name).replace(/"\{pick\.amount\}"/gi, String(amount)).replace(/\{pick\.amount\}/gi, String(amount));
+      adjustments[fill(raised(path))] = JSON.parse(fill(text));
+    }
+  }
+  return new Feature({...feature, adjustments: adjustments as Feature['adjustments']});
 };

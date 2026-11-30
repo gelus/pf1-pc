@@ -6,7 +6,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -22,34 +21,36 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "it may replace another faith trait when it gains a level, until atonement"
  },
  "devout-visionary": {
   "adjustments": {
-   "saves.will[spells]": {
+   "saves.will[confusion]": {
     "value": 1,
     "type": "trait"
    },
-   "saves.will[effects that grant the confused]": {
-    "value": 1,
-    "type": "trait"
-   },
-   "saves.will[dazed condition]": {
+   "saves.will[daze]": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "charges": {
+   "total": 1,
+   "current": 1,
+   "per": "day",
+   "label": "per day"
+  },
+  "descriptionOnly": "once a day as a full-round action, an adjacent ally's new Will save against confusion or daze, at the table"
  },
  "divine-denier": {},
  "monastic": {
@@ -86,8 +87,13 @@
   }
  },
  "priest-blessed": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: its 1 more is on the caster level of a harmless divine spell cast on it, for its effect on it alone, three times a day",
+  "charges": {
+   "total": 3,
+   "current": 3,
+   "per": "day",
+   "label": "per day"
+  }
  },
  "proxy-of-many": {
   "adjustments": {

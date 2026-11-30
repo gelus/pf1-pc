@@ -12,18 +12,28 @@
  "facts": {
   "prerequisites": "Weapon Focus with the chosen weapon, studied combat class feature"
  },
+ "choices": [
+  {
+   "id": "weapon",
+   "kind": "text",
+   "label": "Ranged Study: the kind of ranged weapon"
+  }
+ ],
  "examples": [
   {
+   "choices": {
+    "weapon": "longbow"
+   },
    "expect": {}
   }
  ],
  "data": {
   "feature": {
-   "name": "Ranged Study",
+   "name": "Ranged Study ({choice:weapon})",
    "description": "Choose one kind of ranged weapon. You gain the bonuses for studied combat with your chosen weapon and can use studied strike with your chosen weapon as long as the target of your studied strike is within 30 feet of you.",
    "adjustments": {},
    "prerequisites": "Weapon Focus with the chosen weapon, studied combat class feature",
-   "descriptionOnly": "its rules change no number the sheet keeps"
+   "descriptionOnly": "no path: the pick is a kind of ranged weapon its studied combat and studied strike work with, against a target within 30 feet"
   }
  }
 }

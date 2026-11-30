@@ -33,19 +33,16 @@
  },
  "Breaker of Barriers": {
   "adjustments": {
-   "abilityCheckBonus[break down doors barriers]": 2,
-   "abilityCheckBonus[break down walls barriers]": 2,
-   "abilityCheckBonus[break down dams barriers]": 2,
-   "abilityCheckBonus[break down other barriers]": 2,
-   "cmb[bull rush opponents]": 2,
-   "cmb[bull overrun opponents]": 2
+   "abilityCheckBonus[breaking barriers]": 2,
+   "cmb[bull rush]": 2,
+   "cmb[overrun]": 2
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "its Strength checks to break doors, walls, dams and other barriers; ignoring their first 5 points of hardness, at the table"
  },
  "Bullseye Shot": {
   "adjustments": {
@@ -117,15 +114,15 @@
  },
  "Fearsome Finish": {
   "adjustments": {
-   "skills.intimidate.value[demoralize opponents who can see both you]": 4,
-   "skills.intimidate.value[demoralize opponents who can see both the opponent you dropped]": 4
+   "skills.intimidate.value[demoralizing]": 4
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "active": false,
+  "descriptionOnly": "switched on after it drops an enemy to 0 hit points, for the rest of the combat, against opponents who saw both"
  },
  "Fey Friend": {
   "adjustments": {
@@ -133,23 +130,23 @@
    "skills.diplomacy.value[fey]": 2,
    "skills.sense motive.value[fey]": 2
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "fey abilities treat it as fey or its own type, whichever is better, at the table"
  },
  "Flagellant": {
   "adjustments": {
    "savingThrowBonus[pain]": 4
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "staggered only when its nonlethal damage exceeds its hit points, never unconscious from it, at the table"
  },
  "Forceful Channel": {},
  "Glorious Heat": {
@@ -171,8 +168,22 @@
   }
  },
  "Hunter of Dahak": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "its favored enemy (dragon) bonuses, 2 more against metallic dragons",
+  "adjustments": {
+   "attackRollBonus[metallic dragons]": 2,
+   "melee.*.damageBonus[metallic dragons]": 2,
+   "ranged.*.damageBonus[metallic dragons]": 2,
+   "skills.bluff.value[metallic dragons]": 2,
+   "skills.knowledge.subSkills.arcana.value[metallic dragons]": 2,
+   "skills.perception.value[metallic dragons]": 2,
+   "skills.sense motive.value[metallic dragons]": 2,
+   "skills.survival.value[metallic dragons]": 2
+  },
+  "examples": [
+   {
+    "expect": {}
+   }
+  ]
  },
  "Intrepid Rescuer": {
   "descriptionOnly": "no path: the –4 is the foe's, on its attack"
@@ -183,8 +194,7 @@
  "Magical Epiphany": {},
  "Master of Knowledge": {},
  "Measured Response": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: dealing average damage on a hit is its choice at the table"
  },
  "Merciless Rush": {},
  "Messenger of Fate": {
@@ -199,20 +209,24 @@
  },
  "Nightmare Scars": {
   "adjustments": {
-   "skills.diplomacy.value[affect the attitudes of magical beasts humanoids]": 2,
-   "skills.diplomacy.value[affect the attitudes of magical monstrous humanoids]": 2,
-   "skills.handle animal.value[affect the attitudes of magical beasts humanoids]": 2,
-   "skills.handle animal.value[affect the attitudes of magical monstrous humanoids]": 2,
+   "skills.diplomacy.value[magical beasts]": 2,
+   "skills.diplomacy.value[monstrous humanoids]": 2,
+   "skills.diplomacy.value[worshipers of Lamashtu]": 2,
+   "skills.handle animal.value[magical beasts]": 2,
+   "skills.handle animal.value[monstrous humanoids]": 2,
+   "skills.handle animal.value[worshipers of Lamashtu]": 2,
+   "skills.diplomacy.value[other creatures]": -2,
+   "skills.handle animal.value[other creatures]": -2,
    "skills.intimidate.value": 2
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
      "skills.intimidate.value": 2
     }
    }
-  ]
+  ],
+  "descriptionOnly": "its Diplomacy and Handle Animal bonus and penalty only to change attitudes; no size penalty on Intimidate, at the table"
  },
  "Nimble Natural Summons": {},
  "Oath of the Unbound": {
@@ -280,8 +294,13 @@
  },
  "Shatter Resolve": {},
  "Siphon Channel": {
-  "descriptionOnly": "no path: its numbers are other creatures'",
-  "drafted": true
+  "descriptionOnly": "no path: its temporary hit points, half its channel's dice + 1 a creature harmed and 1 more a creature that failed its save, for 1 hour, once a day",
+  "charges": {
+   "total": 1,
+   "current": 1,
+   "per": "day",
+   "label": "per day"
+  }
  },
  "Spear Dancer": {},
  "Spiked Destroyer": {
@@ -300,23 +319,22 @@
  },
  "Stone Read": {
   "adjustments": {
-   "skills.perception.value[underground environments]": 3,
-   "skills.perception.value[mountainous environments]": 3
+   "skills.perception.value[underground]": "3 + 3 * min(1, floor({stat:skills.knowledge.subSkills.dungeoneering.ranks} / 10))",
+   "skills.perception.value[mountainous environments]": "3 + 3 * min(1, floor({stat:skills.knowledge.subSkills.dungeoneering.ranks} / 10))"
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "+3, +6 with 10 ranks in Knowledge (dungeoneering)"
  },
  "Stone Strider": {},
  "Sun Striker": {},
  "Thicket Channel": {},
  "To the Last": {},
  "Torch Bearer": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: its torch is a light weapon of a light mace's damage + 1 fire, without improvised penalties; the torch's numbers"
  },
  "Trailblazing Channel": {},
  "Undermining Exploit": {

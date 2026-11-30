@@ -154,29 +154,25 @@
  "destined-pioneer": {},
  "divine-the-mystery": {
   "adjustments": {
-   "skills.knowledge.subSkills.engineering.value[identify creatures with the robot subtype]": {
+   "skills.knowledge.subSkills.engineering.value[identify robots]": {
     "value": 2,
     "type": "trait"
    },
-   "skills.knowledge.subSkills.engineering.value[identify creatures with the robot relics of Numerian technology]": {
+   "skills.knowledge.subSkills.engineering.value[identify Numerian relics]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "no penalty to feint an intelligent construct, at the table"
  },
  "fey-wise": {
   "adjustments": {
-   "savingThrowBonus[the spell-like]": {
-    "value": 1,
-    "type": "trait"
-   },
-   "savingThrowBonus[the supernatural abilities of fey]": {
+   "savingThrowBonus[fey abilities]": {
     "value": 1,
     "type": "trait"
    },
@@ -185,12 +181,12 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "the fey's spell-like and supernatural abilities"
  },
  "industrious": {
   "descriptionOnly": "no path: +1 more on an ally's Craft or Profession it aids, the ally's"
@@ -241,20 +237,19 @@
  },
  "noble-in-exile": {
   "adjustments": {
-   "skills.diplomacy.value[interacting with aristocrats]": {
+   "skills.diplomacy.value[aristocrats]": {
     "value": 1,
     "type": "trait"
    },
-   "skills.diplomacy.value[interacting with nobles]": {
+   "skills.diplomacy.value[nobles]": {
     "value": 1,
     "type": "trait"
    },
-   "skills.intimidate.value[interacting with commoners]": {
+   "skills.intimidate.value[commoners]": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -302,12 +297,11 @@
     "value": 1,
     "type": "trait"
    },
-   "ac[attacks made by robots]": {
+   "ac[robots]": {
     "value": 1,
     "type": "dodge"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -413,22 +407,21 @@
  },
  "wary-daggermark": {
   "adjustments": {
-   "skills.perception.value": {
+   "skills.perception.value[opposed checks]": {
     "value": 1,
     "type": "trait"
    },
-   "skills.sense motive.value": {
+   "skills.sense motive.value[opposed checks]": {
     "value": 1,
     "type": "trait"
    },
    "skills.{choice:class-skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "class-skill",
     "kind": "text",
-    "label": "the skill it makes a class skill",
+    "label": "Wary (Daggermark): the class skill",
     "options": [
      "perception",
      "sense motive"
@@ -441,8 +434,7 @@
      "class-skill": "perception"
     },
     "expect": {
-     "skills.perception.value": 1,
-     "skills.sense motive.value": 1
+     "skills.perception.classSkill": true
     }
    }
   ]

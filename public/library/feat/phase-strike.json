@@ -29,9 +29,17 @@
   "feature": {
    "name": "Phase Strike",
    "description": "As a move action, you can phase out one manufactured weapon or piece of ammunition you are holding. The next melee attack or thrown ranged attack you make with that weapon before the end of your turn is resolved as a touch attack and ignores cover, but does not ignore armor bonuses from force effects. You can attack through total cover this way, although you must still select the correct square for your target.\n\n You can use this feat’s benefit once per day, plus an additional time per day for every 10 ranks you have in Knowledge (planes). This feat does not function on planes that are not coterminous with the Ethereal Plane.",
-   "adjustments": {},
+   "adjustments": {
+    "extraUses.phase strike": "floor({skills.knowledge.subSkills.planes.ranks} / 10)"
+   },
    "prerequisites": "Knowledge (planes) 10 ranks",
-   "descriptionOnly": "its rules change no number the sheet keeps"
+   "charges": {
+    "total": 1,
+    "current": 1,
+    "per": "day",
+    "label": "uses"
+   },
+   "descriptionOnly": "no path: as a move action its next melee or thrown attack with the phased weapon is a touch attack that ignores cover"
   }
  }
 }

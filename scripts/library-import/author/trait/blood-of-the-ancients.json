@@ -5,29 +5,21 @@
  },
  "arcane-researcher": {
   "adjustments": {
-   "skills.knowledge.subSkills.arcana.value[research]": {
+   "skills.knowledge.subSkills.arcana.value[spell research]": {
     "value": 4,
     "type": "trait"
    },
-   "skills.knowledge.subSkills.arcana.value[modify]": {
-    "value": 4,
-    "type": "trait"
-   },
-   "skills.spellcraft.value[research]": {
-    "value": 4,
-    "type": "trait"
-   },
-   "skills.spellcraft.value[modify]": {
+   "skills.spellcraft.value[spell research]": {
     "value": 4,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "to research, modify and create new spells"
  },
  "brave-words": {},
  "clockwork-surgeon": {},
@@ -56,61 +48,16 @@
  },
  "exhibition-fighter": {
   "adjustments": {
-   "attackRollBonus[fighting as part of a tournament]": {
-    "value": 1,
-    "type": "trait"
-   },
-   "attackRollBonus[other structured setting with rules]": {
-    "value": 1,
-    "type": "trait"
-   },
-   "attackRollBonus[restrictions]": {
-    "value": 1,
-    "type": "trait"
-   },
-   "attackRollBonus[so long as you do not break these rules]": {
-    "value": 1,
-    "type": "trait"
-   },
-   "melee.*.damageBonus[fighting as part of a tournament]": {
-    "value": 1,
-    "type": "trait"
-   },
-   "melee.*.damageBonus[other structured setting with rules]": {
-    "value": 1,
-    "type": "trait"
-   },
-   "melee.*.damageBonus[restrictions]": {
-    "value": 1,
-    "type": "trait"
-   },
-   "melee.*.damageBonus[so long as you do not break these rules]": {
-    "value": 1,
-    "type": "trait"
-   },
-   "ranged.*.damageBonus[fighting as part of a tournament]": {
-    "value": 1,
-    "type": "trait"
-   },
-   "ranged.*.damageBonus[other structured setting with rules]": {
-    "value": 1,
-    "type": "trait"
-   },
-   "ranged.*.damageBonus[restrictions]": {
-    "value": 1,
-    "type": "trait"
-   },
-   "ranged.*.damageBonus[so long as you do not break these rules]": {
-    "value": 1,
-    "type": "trait"
-   }
+   "attackRollBonus[tournaments]": 1,
+   "melee.*.damageBonus[tournaments]": 1,
+   "ranged.*.damageBonus[tournaments]": 1
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "in a tournament or other fight with rules, while it keeps them"
  },
  "fruits-of-your-labor": {
   "charges": {
@@ -123,12 +70,14 @@
  },
  "jistkan-scholar": {
   "adjustments": {
-   "skills.knowledge.subSkills.*.value[related to the Jistka Imperium]": {
+   "skills.knowledge.subSkills.*.value[Jistka Imperium]": {
     "value": 1,
     "type": "trait"
-   }
+   },
+   "languages": [
+    "Jistka"
+   ]
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -158,12 +107,11 @@
  },
  "naturalist": {
   "adjustments": {
-   "skills.survival.value[attempting to survive in the wilderness]": {
+   "skills.survival.value[surviving in the wilderness]": {
     "value": 3,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -257,7 +205,6 @@
    },
    "skills.{choice:class-skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "class-skill",
@@ -283,20 +230,20 @@
  },
  "tar-taargadth-trained": {
   "adjustments": {
-   "melee.*.damageBonus[using any weapon with the word “dwarven” in its name]": {
+   "melee.@dwarven.damageBonus": {
     "value": 1,
     "type": "trait"
    },
-   "ranged.*.damageBonus[using any weapon with the word “dwarven” in its name]": {
+   "ranged.@dwarven.damageBonus": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "weapons with dwarven in their name"
  }
 }

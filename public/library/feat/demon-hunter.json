@@ -20,9 +20,7 @@
  },
  "examples": [
   {
-   "expect": {
-    "attackRollBonus": 2
-   }
+   "expect": {}
   }
  ],
  "data": {
@@ -30,14 +28,18 @@
    "name": "Demon Hunter",
    "description": "You gain a +2 bonus on Knowledge (planes) checks to know the powers and abilities of demons. You gain a +2 morale bonus on all attack rolls and a +2 morale bonus on caster level checks to penetrate spell resistance made against creatures with the demon subtype you recognize as demons.",
    "adjustments": {
-    "skills.knowledge.subSkills.planes.value[know the powers]": 2,
-    "skills.knowledge.subSkills.planes.value[know the abilities of demons]": 2,
-    "attackRollBonus": {
+    "skills.knowledge.subSkills.planes.value[demons]": 2,
+    "attackRollBonus[demons]": {
+     "value": 2,
+     "type": "morale"
+    },
+    "spells.*.casterLevel[demon spell resistance]": {
      "value": 2,
      "type": "morale"
     }
    },
-   "prerequisites": "Knowledge (planes) 6 ranks"
+   "prerequisites": "Knowledge (planes) 6 ranks",
+   "descriptionOnly": "against demons it recognizes as such"
   }
  }
 }

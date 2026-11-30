@@ -16,9 +16,26 @@
   "category": "Race",
   "requirements": "Trox"
  },
+ "choices": [
+  {
+   "id": "weak",
+   "kind": "text",
+   "label": "Magic Survivor: the save it doesn't choose (–1)",
+   "options": [
+    "fort",
+    "ref",
+    "will"
+   ]
+  }
+ ],
  "examples": [
   {
-   "expect": {}
+   "choices": {
+    "weak": "ref"
+   },
+   "expect": {
+    "saves.ref": -1
+   }
   }
  ],
  "data": {
@@ -26,13 +43,64 @@
    "name": "Magic Survivor",
    "description": "You fought off devious magic in order to escape duergar captors. Choose two of Fortitude, Reflex, or Will saves. You gain a +1 trait bonus on saves of the types you chose against spells and spell-like abilities, and you take a –1 penalty on all saves of the remaining type.",
    "adjustments": {
-    "savingThrowBonus[of the types you chose against spells abilities]": {
-     "value": 1,
-     "type": "trait"
-    },
-    "savingThrowBonus[of the types you chose against spell-like abilities]": {
-     "value": 1,
-     "type": "trait"
+    "{choice:weak}": {
+     "fort": {
+      "saves.ref[spells]": {
+       "value": 1,
+       "type": "trait"
+      },
+      "saves.will[spells]": {
+       "value": 1,
+       "type": "trait"
+      },
+      "saves.ref[spell-like abilities]": {
+       "value": 1,
+       "type": "trait"
+      },
+      "saves.will[spell-like abilities]": {
+       "value": 1,
+       "type": "trait"
+      },
+      "saves.fort": -1
+     },
+     "ref": {
+      "saves.fort[spells]": {
+       "value": 1,
+       "type": "trait"
+      },
+      "saves.will[spells]": {
+       "value": 1,
+       "type": "trait"
+      },
+      "saves.fort[spell-like abilities]": {
+       "value": 1,
+       "type": "trait"
+      },
+      "saves.will[spell-like abilities]": {
+       "value": 1,
+       "type": "trait"
+      },
+      "saves.ref": -1
+     },
+     "will": {
+      "saves.fort[spells]": {
+       "value": 1,
+       "type": "trait"
+      },
+      "saves.ref[spells]": {
+       "value": 1,
+       "type": "trait"
+      },
+      "saves.fort[spell-like abilities]": {
+       "value": 1,
+       "type": "trait"
+      },
+      "saves.ref[spell-like abilities]": {
+       "value": 1,
+       "type": "trait"
+      },
+      "saves.will": -1
+     }
     }
    }
   }

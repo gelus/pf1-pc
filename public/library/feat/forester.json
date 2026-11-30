@@ -22,12 +22,18 @@
    "name": "Forester",
    "description": "You ignore difficult terrain created by light or heavy undergrowth, and you ignore increased DCs for Acrobatics and Stealth checks in light or heavy undergrowth. In addition, you can use trees to shield yourself from attacks, gaining a +1 cover bonus to your AC whenever you are adjacent to a tree (including while climbing). If you are adjacent to two or more trees simultaneously, you gain a +2 cover bonus to your AC and a +1 bonus on Reflex saving throws.",
    "adjustments": {
-    "ac[adjacent to two]": 2,
-    "ac[adjacent to more trees simultaneously]": 2,
-    "saves.ref[adjacent to two]": 1,
-    "saves.ref[adjacent to more trees simultaneously]": 1
+    "ac[beside a tree]": {
+     "value": 1,
+     "type": "cover"
+    },
+    "ac[beside two trees]": {
+     "value": 2,
+     "type": "cover"
+    },
+    "saves.ref[beside two trees]": 1
    },
-   "prerequisites": "Favored terrain (forest) class feature"
+   "prerequisites": "Favored terrain (forest) class feature",
+   "descriptionOnly": "ignoring undergrowth's difficult terrain and its higher Acrobatics and Stealth DCs is told here"
   }
  }
 }

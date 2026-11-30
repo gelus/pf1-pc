@@ -12,8 +12,25 @@
  "facts": {
   "prerequisites": "Cha 13; draconic or elemental bloodline"
  },
+ "choices": [
+  {
+   "id": "energy",
+   "kind": "energy",
+   "label": "Manifested Blood: its bloodline's energy",
+   "options": [
+    "acid",
+    "cold",
+    "electricity",
+    "fire",
+    "sonic"
+   ]
+  }
+ ],
  "examples": [
   {
+   "choices": {
+    "energy": "fire"
+   },
    "expect": {}
   }
  ],
@@ -21,9 +38,18 @@
   "feature": {
    "name": "Manifested Blood",
    "description": "Once per day, you can surround yourself with the element associated with your bloodline. For a number of rounds equal to your Charisma modifier (minimum 1), you gain resistance 5 to that energy type, and all creatures that attempt a natural weapon attack or an unarmed strike against you take 2 points of damage of that same energy type. If you already have resistance to that energy type, the resistance increases by 5.\n\nSpecial: You can take this feat multiple times. Each time you do, you gain an additional daily use of this feat.",
-   "adjustments": {},
+   "adjustments": {
+    "energyResistance.{choice:energy}": 5
+   },
    "prerequisites": "Cha 13; draconic or elemental bloodline",
-   "descriptionOnly": "its rules change no number the sheet keeps"
+   "charges": {
+    "total": 1,
+    "current": 1,
+    "per": "day",
+    "label": "per day"
+   },
+   "descriptionOnly": "on for rounds equal to its Charisma modifier (1 at least), once a day and once more each time it is taken again; the 2 damage of that energy is the attackers' that hit it with natural weapons or unarmed strikes",
+   "active": false
   }
  }
 }

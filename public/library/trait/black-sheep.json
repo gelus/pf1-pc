@@ -17,9 +17,18 @@
  },
  "choices": [
   {
+   "id": "ally",
+   "kind": "text",
+   "label": "Black Sheep: the notorious citizen",
+   "options": [
+    "apothecary",
+    "bitter nobleman"
+   ]
+  },
+  {
    "id": "skill",
    "kind": "text",
-   "label": "the skill it picks",
+   "label": "Black Sheep: the bitter nobleman's skill",
    "options": [
     "bluff",
     "sleight of hand",
@@ -30,11 +39,21 @@
  "examples": [
   {
    "choices": {
-    "skill": "bluff"
+    "ally": "bitter nobleman",
+    "skill": "stealth"
    },
    "expect": {
-    "skills.knowledge.subSkills.local.value": 1,
-    "skills.knowledge.subSkills.local.classSkill": true
+    "skills.stealth.value": 1,
+    "skills.stealth.classSkill": true,
+    "skills.knowledge.subSkills.local.value": 1
+   }
+  },
+  {
+   "choices": {
+    "ally": "apothecary"
+   },
+   "expect": {
+    "skills.knowledge.subSkills.local.value": 1
    }
   }
  ],
@@ -47,13 +66,19 @@
      "value": 1,
      "type": "trait"
     },
-    "skills.{choice:skill}.value": {
-     "value": 1,
-     "type": "trait"
-    },
-    "skills.{choice:skill}.classSkill": true,
-    "skills.knowledge.subSkills.local.classSkill": true
-   }
+    "skills.knowledge.subSkills.local.classSkill": true,
+    "{choice:ally}": {
+     "apothecary": {},
+     "bitter nobleman": {
+      "skills.{choice:skill}.value": {
+       "value": 1,
+       "type": "trait"
+      },
+      "skills.{choice:skill}.classSkill": true
+     }
+    }
+   },
+   "descriptionOnly": "the apothecary's 400 gp of poison is starting gear"
   }
  }
 }

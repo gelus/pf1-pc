@@ -15,11 +15,24 @@
  "facts": {
   "category": "Social"
  },
+ "choices": [
+  {
+   "id": "skill",
+   "kind": "text",
+   "label": "Deep Cover: the class skill",
+   "options": [
+    "bluff",
+    "disguise"
+   ]
+  }
+ ],
  "examples": [
   {
+   "choices": {
+    "skill": "bluff"
+   },
    "expect": {
-    "skills.bluff.classSkill": true,
-    "skills.disguise.classSkill": true
+    "skills.bluff.classSkill": true
    }
   }
  ],
@@ -28,9 +41,9 @@
    "name": "Deep Cover",
    "description": "You have lived a double life since your youth, perhaps to avoid persecution for your true identity or in service to an enemy of the people or group associated with your cover identity. You can always take 10 on Bluff and Disguise checks to assume and maintain your cover identity. Bluff or Disguise (your choice) is a class skill for you.",
    "adjustments": {
-    "skills.bluff.classSkill": true,
-    "skills.disguise.classSkill": true
-   }
+    "skills.{choice:skill}.classSkill": true
+   },
+   "descriptionOnly": "taking 10 on Bluff and Disguise to keep its cover identity is told here"
   }
  }
 }

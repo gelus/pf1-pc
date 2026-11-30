@@ -20,7 +20,7 @@
   {
    "id": "class-skill",
    "kind": "text",
-   "label": "the skill it makes a class skill",
+   "label": "Calistrian Courtesan: the skill it makes a class skill",
    "options": [
     "diplomacy",
     "sense motive"
@@ -33,7 +33,8 @@
     "class-skill": "diplomacy"
    },
    "expect": {
-    "skills.sense motive.value": 1
+    "skills.sense motive.value": 1,
+    "skills.diplomacy.classSkill": true
    }
   }
  ],
@@ -43,6 +44,10 @@
    "description": "You worked in one of Calistria’s temples as a sacred courtesan, and you know how to flatter, please, and (most of all) listen. You gain a +1 trait bonus on Sense Motive checks and Diplomacy checks to gather information, and one of these skills (your choice) is always a class skill for you.",
    "adjustments": {
     "skills.sense motive.value": {
+     "value": 1,
+     "type": "trait"
+    },
+    "skills.diplomacy.value[gather information]": {
      "value": 1,
      "type": "trait"
     },

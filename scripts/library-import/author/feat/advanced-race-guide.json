@@ -13,16 +13,15 @@
  "Agile Tongue": {},
  "Airy Step": {
   "adjustments": {
-   "savingThrowBonus[effects with the air]": 2,
-   "savingThrowBonus[electricity descriptors]": 2,
-   "savingThrowBonus[effects that deal electricity damage]": 2
+   "savingThrowBonus[air]": 2,
+   "savingThrowBonus[electricity]": 2
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "ignoring the first 30 feet of a fall is told here"
  },
  "Angel Wings": {
   "adjustments": {
@@ -122,8 +121,7 @@
   ]
  },
  "Blood Beak": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: the beak's 1d6 damage and the 1 bleed on a critical hit are its beak attack's, told here"
  },
  "Blood Drinker": {
   "active": false,
@@ -167,7 +165,6 @@
    "skills.craft.subSkills.alchemy.value": 2,
    "skills.profession.subSkills.brewer.value": 2
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -175,48 +172,49 @@
      "skills.profession.subSkills.brewer.value": 2
     }
    }
-  ]
+  ],
+  "descriptionOnly": "the +1 to the DC of the ingested poisons it makes is the poisons'"
  },
  "Bullying Blow": {
   "descriptionOnly": "no path: the –2 is on the melee attack it makes as a standard action, which can demoralize as a free action"
  },
  "Burn! Burn! Burn!": {
   "adjustments": {
-   "saves.ref[avoid catching on fire]": {
+   "saves.ref[catching fire]": {
     "value": 4,
     "type": "competence"
    },
-   "saves.ref[avoid catching on to put yourself out when on fire]": {
+   "saves.ref[putting out flames]": {
     "value": 4,
     "type": "competence"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "the extra 1d4 fire damage of its nonmagical fire attacks is told here"
  },
  "Burrowing Teeth": {},
  "Carrion Feeder": {
   "adjustments": {
-   "savingThrowBonus[diseases]": {
+   "savingThrowBonus[disease]": {
     "value": 2,
     "type": "racial"
    },
-   "savingThrowBonus[ingested poisons (but not other poisons)]": {
+   "savingThrowBonus[ingested poisons]": {
     "value": 2,
     "type": "racial"
    },
-   "skills.survival.value[find food for yourself (and only yourself)]": 2
+   "skills.survival.value[finding food]": 2
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "the Survival bonus finds food for itself alone"
  },
  "Casual Illusionist": {
   "examples": [
@@ -271,14 +269,20 @@
  "Dark Sight": {},
  "Dauntless Destiny": {
   "adjustments": {
-   "savingThrowBonus[effects with the emotion descriptor]": 1
+   "savingThrowBonus[emotion]": 1
   },
-  "drafted": true,
+  "charges": {
+   "total": 1,
+   "current": 1,
+   "per": "day",
+   "label": "per day"
+  },
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "its use a day rerolls a natural 1 on a save or attack, and a success lets it demoralize, at the table"
  },
  "Deafening Explosion": {},
  "Defiant Luck": {},
@@ -306,21 +310,18 @@
  "Destroyer's Blessing": {},
  "Discerning Eye": {
   "adjustments": {
-   "savingThrowBonus[illusion spells]": {
-    "value": 2,
-    "type": "racial"
-   },
    "savingThrowBonus[illusion]": {
     "value": 2,
     "type": "racial"
-   }
+   },
+   "skills.linguistics.value[detecting forgeries]": 2
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "detecting forgeries with Linguistics untrained is told here"
  },
  "Diverse Palate": {},
  "Draconic Aspect": {
@@ -405,21 +406,17 @@
     "value": 4,
     "type": "racial"
    },
-   "skills.survival.value[avoid becoming lost in caverns areas]": {
-    "value": 4,
-    "type": "racial"
-   },
-   "skills.survival.value[avoid becoming lost in rocky areas]": {
+   "skills.survival.value[avoiding getting lost underground]": {
     "value": 4,
     "type": "racial"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "the Survival bonus is to avoid becoming lost in caverns and rocky areas"
  },
  "Elemental Jaunt": {
   "sla": {
@@ -448,21 +445,21 @@
  },
  "Elven Spirit": {
   "adjustments": {
-   "spells.*.casterLevel[overcoming spell resistance]": {
+   "spells.*.casterLevel[spell resistance]": {
     "value": 2,
     "type": "racial"
    },
-   "skills.spellcraft.value[identify the properties of magic items]": {
+   "skills.spellcraft.value[identifying magic items]": {
     "value": 2,
     "type": "racial"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "the choice of an elven alternate racial trait for elven magic instead is told here"
  },
  "Exile's Path": {},
  "Expanded Fiendish Resistance": {},
@@ -505,20 +502,23 @@
  },
  "Fearless Curiosity": {
   "adjustments": {
-   "savingThrowBonus[effects with the emotion descriptor]": 1
+   "savingThrowBonus[emotion]": 1
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "the new save each round to lessen a fear effect is at the table"
  },
  "Feline Grace": {
   "adjustments": {
-   "cmd[bull rush]": 2
+   "cmd[bull rush]": 2,
+   "cmd[grapple]": 2,
+   "cmd[overrun]": 2,
+   "cmd[reposition]": 2,
+   "cmd[trip]": 2
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -553,22 +553,30 @@
  },
  "Fire Hand": {
   "adjustments": {
-   "attackRollBonus[melee weapons that deal fire damage]": 1
+   "proficiencies.weapons": [
+    "torch"
+   ],
+   "melee.*.toHitBonus[fire weapons]": 1
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "the attack bonus is with melee weapons that deal fire damage"
  },
  "Fire Tamer": {
   "adjustments": {
-   "savingThrowBonus[spells with the fire descriptor]": 2,
-   "skills.diplomacy.value[dealing with other goblins]": 2,
-   "skills.intimidate.value[dealing with other goblins]": 2
+   "savingThrowBonus[fire spells]": 2,
+   "skills.diplomacy.value[goblins]": {
+    "value": 2,
+    "type": "circumstance"
+   },
+   "skills.intimidate.value[goblins]": {
+    "value": 2,
+    "type": "circumstance"
+   }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -620,8 +628,14 @@
   "descriptionOnly": "switched on when it channels so, until its next turn, in place of the channel's effect on orcs; the other orcs in the burst get the same bonus"
  },
  "Fortunate One": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "adjustments": {
+   "extraUses.adaptable luck": 1
+  },
+  "examples": [
+   {
+    "expect": {}
+   }
+  ]
  },
  "Giant Killer": {
   "adjustments": {
@@ -672,14 +686,15 @@
  },
  "Gnome Weapon Focus": {
   "adjustments": {
-   "attackRollBonus[gnome weapons (weapons with \"gnome\" in the title)]": 1
+   "melee.@gnome.toHitBonus": 1,
+   "ranged.@gnome.toHitBonus": 1
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "the bonus is with weapons with gnome in their name"
  },
  "Goblin Cleaver": {
   "adjustments": {
@@ -772,11 +787,11 @@
  },
  "Hard-Headed": {
   "adjustments": {
-   "savingThrowBonus[spells]": 2,
-   "savingThrowBonus[special abilities that cause you to become staggered]": 2,
+   "attackRollBonus[helmet]": 1,
+   "cmb[helmet]": 1,
+   "savingThrowBonus[staggered]": 2,
    "savingThrowBonus[stunned]": 2
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -797,17 +812,17 @@
  "Heroic Will": {},
  "Hobgoblin Discipline": {
   "adjustments": {
-   "savingThrowBonus[within 30 feet of at least two other hobgoblins]": {
+   "savingThrowBonus[near two other hobgoblins]": {
     "value": 1,
     "type": "morale"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "the hobgoblins are within 30 feet"
  },
  "Horde Charge": {
   "adjustments": {
@@ -1050,10 +1065,16 @@
  },
  "Noble Spell Resistance": {
   "adjustments": {
-   "skills.diplomacy.value[any drow]": 1,
-   "skills.intimidate.value[any drow]": 1
+   "spellResistance": "11 + {level}",
+   "skills.diplomacy.value[drow]": {
+    "value": 1,
+    "type": "circumstance"
+   },
+   "skills.intimidate.value[drow]": {
+    "value": 1,
+    "type": "circumstance"
+   }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -1125,29 +1146,29 @@
  },
  "Scavenger's Eye": {
   "adjustments": {
-   "skills.appraise.value": 2
+   "skills.appraise.value": 2,
+   "skills.appraise.value[most valuable item]": 2
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
      "skills.appraise.value": 2
     }
    }
-  ]
+  ],
+  "descriptionOnly": "finding a hoard's most valuable item as a standard action, and a check failed by 5 or more counting as failed by less than 5, are at the table"
  },
  "Scorching Weapons": {
   "adjustments": {
-   "savingThrowBonus[fire attacks]": 2,
-   "savingThrowBonus[spells with the fire descriptor]": 2,
-   "savingThrowBonus[light descriptor]": 2
+   "savingThrowBonus[fire]": 2,
+   "savingThrowBonus[light]": 2
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "its two red-hot weapons' 1 fire damage for 1 round, a swift action, is the weapons'"
  },
  "Sea Hunter": {},
  "Seen and Unseen": {
@@ -1204,8 +1225,7 @@
   ]
  },
  "Spider Summoner": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: the spiders it may summon, and the +2 to their poison and web DCs, are the summoned creatures'"
  },
  "Spirit of the Wild": {
   "adjustments": {
@@ -1219,12 +1239,24 @@
   "descriptionOnly": "its blindsense in the surprise round is told here"
  },
  "Spit Venom": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "adjustments": {
+   "extraUses.spit venom": "floor({level} / 3)"
+  },
+  "charges": {
+   "total": 1,
+   "current": 1,
+   "per": "day",
+   "label": "per day"
+  },
+  "examples": [
+   {
+    "expect": {}
+   }
+  ],
+  "descriptionOnly": "its blindness for 1d6 rounds and its DC are the target's save"
  },
  "Steam Caster": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: it changes a fire spell's casting time and descriptor as it is cast, at the table"
  },
  "Stoic Pose": {},
  "Stony Step": {},
@@ -1247,7 +1279,6 @@
     "type": "racial"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -1360,21 +1391,26 @@
  "Terrorizing Display": {},
  "Thrill of the Kill": {},
  "Toxic Recovery": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: the ability damage it heals after a save against poison, and the extra point healed, are at the table"
  },
  "Trap Wrecker": {},
  "Tree Hanger": {
   "adjustments": {
-   "cmd[all trip attacks]": 2,
-   "cmd[bull rush while hanging]": 2
+   "cmd[trip]": {
+    "value": 2,
+    "always": true
+   },
+   "cmd[bull rush]": 2,
+   "cmd[drag]": 2,
+   "cmd[reposition]": 2
   },
-  "drafted": true,
+  "active": false,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "switched on while it hangs by its tail (a swift action and a DC 15 Acrobatics check): it can't be tripped and ignores difficult terrain in its square"
  },
  "Triton Portal": {
   "descriptionOnly": "no path: its numbers are an action's, a style's or others', taken at the table"

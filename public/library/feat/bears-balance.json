@@ -20,7 +20,9 @@
  },
  "examples": [
   {
-   "expect": {}
+   "expect": {
+    "skills.intimidate.value": 2
+   }
   }
  ],
  "data": {
@@ -28,9 +30,13 @@
    "name": "Bear's Balance",
    "description": "You gain a +2 bonus on Intimidate checks when not raging. When you fail a saving throw against a fear effect, you can choose to enter your rage rather than succumb to fear. You can not voluntarily end your rage until the fear effect expires or is ended in some other way (such as due to the death of the fear-inducing creature) or you exhaust your rounds of rage for the day. This feat has no effect if you are already raging when exposed to a fear effect.",
    "adjustments": {
-    "skills.intimidate.value[not raging]": 2
+    "skills.intimidate.value": {
+     "value": 2,
+     "unless": "Rage"
+    }
    },
-   "prerequisites": "Iron Will, rage class feature"
+   "prerequisites": "Iron Will, rage class feature",
+   "descriptionOnly": "entering its rage instead of succumbing to a failed fear save is at the table"
   }
  }
 }

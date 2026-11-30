@@ -62,9 +62,10 @@ export type Size = 'Fine'| 'Diminutive'| 'Tiny'| 'Small'| 'Medium'| 'Large'| 'La
 export type Alignment = 'LG'|'NG'|'CG'|'LN'|'N'|'CN'|'LE'|'NE'|'CE';
 
 // how often the charges of a feature come back: once a day (rage, channel energy, a ring's 3/day), once an encounter,
-// or never by themselves (a wand's charges, a potion). a rest refills daily and per-encounter charges, see rules/rest.ts
-export type ChargesPer = 'day' | 'encounter' | 'none';
-export const CHARGES_PER: ChargesPer[] = ['day', 'encounter', 'none'];
+// once a week (a ritual, a weekly boon), or never by themselves (a wand's charges, a potion). a rest refills daily and
+// per-encounter charges, and weekly ones when a week has passed, see rules/rest.ts
+export type ChargesPer = 'day' | 'encounter' | 'week' | 'none';
+export const CHARGES_PER: ChargesPer[] = ['day', 'encounter', 'week', 'none'];
 
 export interface Charges {
   total: number;
@@ -82,6 +83,7 @@ export const chargesPer = (charges: Charges | undefined): ChargesPer => {
   const label = (charges.label || '').toLowerCase();
   if (/\bday\b|\bdays\b|\bdaily\b|\/\s*day/.test(label)) return 'day';
   if (/encounter|combat/.test(label)) return 'encounter';
+  if (/\bweek\b|\bweekly\b|\/\s*week/.test(label)) return 'week';
   return 'none';
 };
 

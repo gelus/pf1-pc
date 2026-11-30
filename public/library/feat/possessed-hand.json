@@ -25,6 +25,7 @@
    "name": "Possessed Hand",
    "description": "You attract a ghost, spirit, or outsider with personal motivations to possess your hand. This usually involves some sort of mutually beneficial pact or agreement. Your possessed hand helps you in numerous ways, but its periodic, uncontrolled antics are distracting; you take a permanent –2 penalty on concentration checks once you gain this feat. \n\n Any attack you make with a one-handed weapon, light weapon, unarmed strike, or natural attack with your possessed hand gains a +1 insight bonus on the attack roll and damage roll. You also gain a +1 insight bonus on Disable Device and Sleight of Hand checks. Once per day as a swift action, you can retrieve any stowed object you carry on your person, provided the object weighs no more than 5 pounds.",
    "adjustments": {
+    "spells.*.concentration": -2,
     "skills.disable device.value": {
      "value": 1,
      "type": "insight"
@@ -32,8 +33,27 @@
     "skills.sleight of hand.value": {
      "value": 1,
      "type": "insight"
+    },
+    "attackRollBonus[possessed hand]": {
+     "value": 1,
+     "type": "insight"
+    },
+    "melee.*.damageBonus[possessed hand]": {
+     "value": 1,
+     "type": "insight"
+    },
+    "ranged.*.damageBonus[possessed hand]": {
+     "value": 1,
+     "type": "insight"
     }
-   }
+   },
+   "charges": {
+    "total": 1,
+    "current": 1,
+    "per": "day",
+    "label": "per day"
+   },
+   "descriptionOnly": "the attack and damage bonus is with a one-handed or light weapon, unarmed strike or natural attack of that hand; its use a day retrieves a stowed object of 5 pounds at most"
   }
  }
 }

@@ -106,8 +106,7 @@
  "Bristling Bull Rush": {},
  "Bristling Drag": {},
  "Camouflaged Trap": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: the +5 is on the Perception DC to find the traps it sets in the wilderness"
  },
  "Climbing Vine": {
   "adjustments": {
@@ -149,15 +148,15 @@
  },
  "Delectable Feint": {
   "adjustments": {
-   "skills.bluff.value[feint living herbivorous creatures]": 2,
-   "skills.bluff.value[feint living omnivorous creatures]": 2
+   "skills.bluff.value[feinting herbivores]": 2,
+   "skills.bluff.value[feinting omnivores]": 2
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "the creatures are living; the -2 on Perception and concentration checks is the feinted opponent's"
  },
  "Desert Dweller": {
   "adjustments": {
@@ -203,12 +202,18 @@
   "descriptionOnly": "no path: its distance modifier on vision-based Perception"
  },
  "Earth Magic": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "adjustments": {
+   "spells.*.casterLevel[favored terrain]": 1
+  },
+  "examples": [
+   {
+    "expect": {}
+   }
+  ],
+  "descriptionOnly": "the caster level is for spell effects only, and gives no more spells"
  },
  "Eidolon Mount": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: its eidolon serves as a combat-trained mount and changes its base form and size, the eidolon's"
  },
  "Energized Wild Shape": {
   "descriptionOnly": "no path: an energy resistance and 1d6 energy in its wild shape, picked as it changes"
@@ -363,11 +368,10 @@
  },
  "Fey Insight": {
   "adjustments": {
-   "skills.bluff.value[interacting with creatures of the fey type]": 2,
-   "skills.diplomacy.value[interacting with creatures of the fey type]": 2,
-   "skills.sense motive.value[interacting with creatures of the fey type]": 2
+   "skills.bluff.value[fey]": "2 + 2 * min(1, floor({skills.bluff.ranks} / 10))",
+   "skills.diplomacy.value[fey]": "2 + 2 * min(1, floor({skills.diplomacy.ranks} / 10))",
+   "skills.sense motive.value[fey]": "2 + 2 * min(1, floor({skills.sense motive.ranks} / 10))"
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -375,68 +379,58 @@
   ]
  },
  "Fey Performance": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: the extra round of bardic performance it spends and the performance's range 30 feet longer are at the table"
  },
  "Fey-Guarded": {
   "adjustments": {
-   "savingThrowBonus[enchantment]": {
+   "savingThrowBonus[fey enchantments]": {
     "value": 2,
     "type": "morale"
    },
-   "savingThrowBonus[illusion spells]": {
-    "value": 2,
-    "type": "morale"
-   },
-   "savingThrowBonus[spell-like abilities cast by creatures of the fey type]": {
+   "savingThrowBonus[fey illusions]": {
     "value": 2,
     "type": "morale"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "against the spells and spell-like abilities of creatures of the fey type"
  },
  "Flinging Charge": {
   "descriptionOnly": "no path: a thrown attack in a charge, at the table"
  },
  "Foebane Magic": {
   "adjustments": {
-   "skills.spellcraft.value[identify spells of {choice:enemy}]": "{feature:Favored Enemy:attackRollBonus[{choice:enemy}]}"
+   "skills.spellcraft.value[spells of {pick:Favored Enemy}]": "{pick.amount}"
   },
-  "choices": [
-   {
-    "id": "enemy",
-    "kind": "text",
-    "label": "Foebane Magic: the favored enemy type"
-   }
-  ],
   "examples": [
    {
-    "choices": {
-     "enemy": "undead"
-    },
     "expect": {}
    }
   ],
-  "descriptionOnly": "the –1 on saves is its favored enemies'; written for the favored enemy picked, each other one's bonus at the table"
+  "descriptionOnly": "its bonus to identify the spells of each of its favored enemies; the –1 on saves against its spells is its favored enemies'"
  },
  "Forester": {
   "adjustments": {
-   "ac[adjacent to two]": 2,
-   "ac[adjacent to more trees simultaneously]": 2,
-   "saves.ref[adjacent to two]": 1,
-   "saves.ref[adjacent to more trees simultaneously]": 1
+   "ac[beside a tree]": {
+    "value": 1,
+    "type": "cover"
+   },
+   "ac[beside two trees]": {
+    "value": 2,
+    "type": "cover"
+   },
+   "saves.ref[beside two trees]": 1
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "ignoring undergrowth's difficult terrain and its higher Acrobatics and Stealth DCs is told here"
  },
  "Frightful Shape": {},
  "Greater Beast Hunter": {
@@ -615,19 +609,18 @@
   "descriptionOnly": "no path: its mutated appendage's attack"
  },
  "Natural Poison Antitoxin": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: the hours its antitoxin lasts are the antitoxin's"
  },
  "Natural Poison Harvester": {
   "adjustments": {
-   "skills.craft.subSkills.alchemy.value[creating poison harvested from poisonous monsters]": 2
+   "skills.craft.subSkills.alchemy.value[harvested monster poisons]": 2
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "the +2 to the DC of the poisons it makes is the poisons'"
  },
  "Nature's Freedom": {
   "examples": [
@@ -639,40 +632,28 @@
  },
  "Nature's Weapons": {},
  "Night Sky Hex": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: the pick is one single-target hex; the +2 is on that hex's DC under the night sky"
  },
  "One Eye Open": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: its Perception DCs don't increase by 10 while it sleeps, at the table"
  },
  "One with the Land": {
   "adjustments": {
-   "savingThrowBonus[cold exposure in {choice:terrain}]": "floor({feature:Favored Terrain:init[{choice:terrain}]} / 2)",
-   "abilityCheckBonus[cold exposure in {choice:terrain}]": "floor({feature:Favored Terrain:init[{choice:terrain}]} / 2)",
-   "savingThrowBonus[heat exposure in {choice:terrain}]": "floor({feature:Favored Terrain:init[{choice:terrain}]} / 2)",
-   "abilityCheckBonus[heat exposure in {choice:terrain}]": "floor({feature:Favored Terrain:init[{choice:terrain}]} / 2)",
-   "savingThrowBonus[starvation in {choice:terrain}]": "floor({feature:Favored Terrain:init[{choice:terrain}]} / 2)",
-   "abilityCheckBonus[starvation in {choice:terrain}]": "floor({feature:Favored Terrain:init[{choice:terrain}]} / 2)",
-   "savingThrowBonus[thirst in {choice:terrain}]": "floor({feature:Favored Terrain:init[{choice:terrain}]} / 2)",
-   "abilityCheckBonus[thirst in {choice:terrain}]": "floor({feature:Favored Terrain:init[{choice:terrain}]} / 2)"
+   "savingThrowBonus[cold exposure in {pick:Favored Terrain}]": "floor({pick.amount} / 2)",
+   "abilityCheckBonus[cold exposure in {pick:Favored Terrain}]": "floor({pick.amount} / 2)",
+   "savingThrowBonus[heat exposure in {pick:Favored Terrain}]": "floor({pick.amount} / 2)",
+   "abilityCheckBonus[heat exposure in {pick:Favored Terrain}]": "floor({pick.amount} / 2)",
+   "savingThrowBonus[starvation in {pick:Favored Terrain}]": "floor({pick.amount} / 2)",
+   "abilityCheckBonus[starvation in {pick:Favored Terrain}]": "floor({pick.amount} / 2)",
+   "savingThrowBonus[thirst in {pick:Favored Terrain}]": "floor({pick.amount} / 2)",
+   "abilityCheckBonus[thirst in {pick:Favored Terrain}]": "floor({pick.amount} / 2)"
   },
-  "choices": [
-   {
-    "id": "terrain",
-    "kind": "text",
-    "label": "One with the Land: the favored terrain"
-   }
-  ],
   "examples": [
    {
-    "choices": {
-     "terrain": "forest"
-    },
     "expect": {}
    }
   ],
-  "descriptionOnly": "the ability checks are Constitution checks; written for the favored terrain picked, each other one's at the table; half the food, water and sleep and doubled natural healing in it, at the table"
+  "descriptionOnly": "in each of its favored terrains; the ability checks are Constitution checks; half the food, water and sleep and doubled natural healing in them, at the table"
  },
  "Out of the Sun": {
   "adjustments": {
@@ -694,16 +675,16 @@
  "Photosynthetic Healing": {},
  "Plains Nomad": {
   "adjustments": {
-   "abilityCheckBonus[avoid damage]": 2,
-   "abilityCheckBonus[fatigue from hustling]": 2,
-   "abilityCheckBonus[a forced march]": 2
+   "abilityCheckBonus[hustling]": 2,
+   "abilityCheckBonus[forced march]": 2,
+   "skills.survival.value[plains]": 4
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "the Constitution checks' bonus is doubled to 4 on plains; the Survival bonus is to avoid getting lost, find food and water, and endure or predict weather; its mount's bonus is the mount's"
  },
  "Reactive Reversion": {},
  "Reflexive Interception": {},
@@ -740,16 +721,16 @@
  },
  "Scion of the Land": {
   "adjustments": {
-   "skills.knowledge.subSkills.nature.value[in that terrain]": 1,
-   "skills.perception.value[in that terrain]": 1,
-   "skills.survival.value[in that terrain]": 1
+   "skills.knowledge.subSkills.nature.value[trackless terrain]": 1,
+   "skills.perception.value[trackless terrain]": 1,
+   "skills.survival.value[trackless terrain]": 1
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "with an ally within 60 feet who has this feat and moves there without tracks; granting its trackless step to such allies is told here"
  },
  "Seasoned Flier": {},
  "Share Feature": {},
@@ -831,25 +812,47 @@
  },
  "Thrill of the Hunt": {
   "adjustments": {
-   "skills.survival.value[follow your prize’s tracks]": {
+   "skills.survival.value[following its prize]": {
+    "value": 2,
+    "type": "morale",
+    "always": true
+   },
+   "melee.*.damageBonus[its prize]": {
+    "value": 2,
+    "type": "morale",
+    "always": true
+   },
+   "ranged.*.damageBonus[its prize]": {
+    "value": 2,
+    "type": "morale",
+    "always": true
+   },
+   "attackRollBonus": {
     "value": 2,
     "type": "morale"
    },
-   "melee.*.damageBonus[your prize]": {
+   "savingThrowBonus": {
     "value": 2,
     "type": "morale"
    },
-   "ranged.*.damageBonus[your prize]": {
+   "skillCheckBonus": {
     "value": 2,
     "type": "morale"
    }
   },
-  "drafted": true,
+  "active": false,
+  "charges": {
+   "total": 1,
+   "current": 1,
+   "per": "day",
+   "label": "per day"
+  },
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "its use a day names a prize for 4 + Survival ranks hours; switched on for hours equal to its Survival ranks after the prize is dead or helpless"
  },
  "Torrid Tolerance": {
   "descriptionOnly": "no path: hot environments count one step less severe, and armor gives no penalty on Constitution checks in heat, at the table"
@@ -867,14 +870,14 @@
  "Wandering Mind": {},
  "Waterway Caster": {
   "adjustments": {
-   "spells.*.concentration": 4
+   "spells.*.concentration[underwater]": 4
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "succeeding at concentration checks against vigorous or violent motion while swimming or on a ship is told here"
  },
  "Wild Growth Channel": {
   "examples": [
@@ -930,16 +933,15 @@
  },
  "Witchbreaker": {
   "adjustments": {
-   "savingThrowBonus[the hexes abilities]": 2,
-   "savingThrowBonus[the spells abilities]": 2,
-   "savingThrowBonus[the spell-like abilities]": 2
+   "savingThrowBonus[hags]": 2,
+   "savingThrowBonus[witches]": 2
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "against their hexes, spells, spell-like and supernatural abilities; its allies' new saves after a critical hit are theirs"
  },
  "Wolf Rider": {
   "adjustments": {

@@ -20,20 +20,21 @@
   {
    "id": "class-skill",
    "kind": "text",
-   "label": "the skill it makes a class skill",
+   "label": "Caravan Nomad: the skill it makes a class skill",
    "options": [
-    "perform (*)",
-    "bluff"
+    "bluff",
+    "perform"
    ]
   }
  ],
  "examples": [
   {
    "choices": {
-    "class-skill": "perform (*)"
+    "class-skill": "bluff"
    },
    "expect": {
-    "skills.bluff.value": 1
+    "skills.bluff.value": 1,
+    "skills.bluff.classSkill": true
    }
   }
  ],
@@ -50,7 +51,14 @@
      "value": 1,
      "type": "trait"
     },
-    "skills.{choice:class-skill}.classSkill": true
+    "{choice:class-skill}": {
+     "bluff": {
+      "skills.bluff.classSkill": true
+     },
+     "perform": {
+      "skills.perform.subSkills.*.classSkill": true
+     }
+    }
    }
   }
  }

@@ -20,19 +20,28 @@
  "Restorative Vigor": {},
  "Take a Breather": {},
  "Unconquerable Resolve": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
- },
- "Vim and Vigor": {
+  "descriptionOnly": "1 temporary hit point a Hit Die each time it spends a use of resolve, for 1 minute; 1 more a Hit Die each time it is taken",
   "adjustments": {
-   "savingThrowBonus[effects that cause fatigue]": 2,
-   "savingThrowBonus[effects that cause exhaustion]": 2
+   "tempHp": "{level}"
   },
-  "drafted": true,
+  "active": false,
   "examples": [
    {
     "expect": {}
    }
   ]
+ },
+ "Vim and Vigor": {
+  "adjustments": {
+   "extraUses.combat vigor": 1,
+   "savingThrowBonus[fatigue]": 2,
+   "savingThrowBonus[exhaustion]": 2
+  },
+  "examples": [
+   {
+    "expect": {}
+   }
+  ],
+  "descriptionOnly": "the 1 point is Combat Vigor's vigor pool's; its fatigue lasting 3 rounds instead of 1 minute is told here"
  }
 }

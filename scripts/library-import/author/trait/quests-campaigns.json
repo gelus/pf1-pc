@@ -60,16 +60,15 @@
  },
  "crowd-dodger": {
   "adjustments": {
-   "skills.acrobatics.value[move through another creature’s space]": {
+   "skills.acrobatics.value[moving through a creature's space]": {
     "value": 2,
     "type": "trait"
    },
-   "skills.acrobatics.value[avoid attacks of opportunity for leaving a threatened square]": {
+   "skills.acrobatics.value[avoiding attacks of opportunity]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -78,7 +77,8 @@
  },
  "cruelty": {
   "adjustments": {
-   "attackRollBonus[foes able to fight while a foe lies dying near]": -2
+   "attackRollBonus[able foes near dying foes]": -2,
+   "attackRollBonus[able foes near helpless foes]": -2
   },
   "examples": [
    {
@@ -98,7 +98,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -131,16 +130,15 @@
  },
  "fey-protection": {
   "adjustments": {
-   "ac[attacks of opportunities made by fey]": {
+   "ac[fey attacks of opportunity]": {
     "value": 1,
     "type": "trait"
    },
-   "savingThrowBonus[the effects of fey creatures]": {
+   "savingThrowBonus[fey]": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -152,16 +150,15 @@
  },
  "firebug": {
   "adjustments": {
-   "attackRollBonus[thrown splash weapons bombs]": {
+   "attackRollBonus[thrown splash weapons]": {
     "value": 1,
     "type": "trait"
    },
-   "attackRollBonus[thrown splash alchemist bombs]": {
+   "attackRollBonus[alchemist bombs]": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -172,42 +169,47 @@
  "fortunate": {},
  "free-spirit": {
   "adjustments": {
-   "savingThrowBonus[languagedependent]": {
+   "savingThrowBonus[language-dependent]": {
     "value": 1,
     "type": "trait"
    },
-   "savingThrowBonus[effects with the sonic descriptor]": {
+   "savingThrowBonus[sonic]": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "the +2 to the DC to Intimidate it is told here"
  },
  "friends-in-high-places": {
   "adjustments": {
-   "skills.diplomacy.value": {
+   "skills.diplomacy.value[where it has gathered information]": {
     "value": 1,
     "type": "trait"
    },
-   "skills.intimidate.value": {
+   "skills.intimidate.value[where it has gathered information]": {
     "value": 1,
+    "type": "trait"
+   },
+   "skills.diplomacy.value[government officials]": {
+    "value": 2,
+    "type": "trait"
+   },
+   "skills.intimidate.value[government officials]": {
+    "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
-    "expect": {
-     "skills.diplomacy.value": 1,
-     "skills.intimidate.value": 1
-    }
+    "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "the +2 with government officials only where it has gathered information"
  },
  "gregarious": {},
  "grim-optimism": {
@@ -216,17 +218,24 @@
     "value": 2,
     "type": "morale"
    },
-   "savingThrowBonus[pain effects for 1d4 rounds]": {
+   "savingThrowBonus[pain]": {
     "value": 2,
     "type": "morale"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "active": false,
+  "charges": {
+   "total": 1,
+   "current": 1,
+   "per": "day",
+   "label": "per day"
+  },
+  "descriptionOnly": "switched on for 1d4 rounds after its joke, once in 24 hours; its allies within 30 feet gain the same"
  },
  "haunting-regret": {
   "adjustments": {
@@ -244,12 +253,11 @@
     "value": 1,
     "type": "trait"
    },
-   "cmd[steal combat maneuvers]": {
+   "cmd[steal]": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -283,7 +291,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -298,14 +305,14 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
      "skills.appraise.value": 1
     }
    }
-  ]
+  ],
+  "descriptionOnly": "telling magic properties by beating the Appraise DC by 2 is told here"
  },
  "loner": {
   "adjustments": {
@@ -320,8 +327,7 @@
   ]
  },
  "magical-flair": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: the +2 to the Spellcraft DC to identify its spells of the school it picks is the onlookers'"
  },
  "mark-of-slavery": {
   "descriptionOnly": "no path: –2 on the next check or attack after failing a skill check"
@@ -404,16 +410,15 @@
  "patient-calm": {},
  "pillager": {
   "adjustments": {
-   "cmb[perform disarm]": {
+   "cmb[disarm]": {
     "value": 1,
     "type": "trait"
    },
-   "cmb[perform steal combat maneuvers]": {
+   "cmb[steal]": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -427,16 +432,19 @@
     "value": 1,
     "type": "trait"
    },
-   "savingThrowBonus[divinations]": {
+   "savingThrowBonus[divination]": {
     "value": 1,
     "type": "trait"
    },
    "savingThrowBonus[domination]": {
     "value": 1,
     "type": "trait"
+   },
+   "savingThrowBonus[compelled truth]": {
+    "value": 1,
+    "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -466,12 +474,11 @@
     "value": 1,
     "type": "trait"
    },
-   "saves.fort[the effects of cold weather]": {
+   "saves.fort[cold weather]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -480,17 +487,16 @@
  },
  "soaring-sprinter": {
   "adjustments": {
-   "skills.acrobatics.value[keep your balance]": {
+   "skills.acrobatics.value[balance]": {
     "value": 2,
     "type": "trait"
    },
-   "skills.acrobatics.value[keep your jump]": {
+   "skills.acrobatics.value[jumping]": {
     "value": 2,
     "type": "trait"
    },
    "skills.acrobatics.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -507,7 +513,6 @@
    },
    "skills.spellcraft.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -565,12 +570,11 @@
     "value": 1,
     "type": "trait"
    },
-   "saves.fort[the effects of hot weather]": {
+   "saves.fort[hot weather]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}

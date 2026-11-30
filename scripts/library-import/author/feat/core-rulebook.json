@@ -4,7 +4,6 @@
    "skills.acrobatics.value": "2 + 2 * min(1, floor({skills.acrobatics.ranks} / 10))",
    "skills.fly.value": "2 + 2 * min(1, floor({skills.fly.ranks} / 10))"
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -28,7 +27,6 @@
    "skills.perception.value": "2 + 2 * min(1, floor({skills.perception.ranks} / 10))",
    "skills.sense motive.value": "2 + 2 * min(1, floor({skills.sense motive.ranks} / 10))"
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -41,7 +39,6 @@
    "skills.handle animal.value": "2 + 2 * min(1, floor({skills.handle animal.ranks} / 10))",
    "skills.ride.value": "2 + 2 * min(1, floor({skills.ride.ranks} / 10))"
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -127,7 +124,6 @@
    "skills.climb.value": "2 + 2 * min(1, floor({skills.climb.ranks} / 10))",
    "skills.swim.value": "2 + 2 * min(1, floor({skills.swim.ranks} / 10))"
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -146,8 +142,7 @@
  },
  "Brew Potion": {},
  "Catch Off-Guard": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: the –4 it no longer takes with an improvised melee weapon, and unarmed foes flat-footed against those attacks, at the table"
  },
  "Channel Smite": {},
  "Cleave": {
@@ -187,8 +182,7 @@
   "descriptionOnly": "no path: its extra attacks of opportunity a round equal its Dexterity bonus, a count the sheet doesn't keep"
  },
  "Command Undead": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: a use of channel negative energy, the undead's Will save against it (DC 10 + 1/2 its cleric level + its Charisma modifier) and the Hit Dice it controls, at the table"
  },
  "Craft Magic Arms and Armor": {},
  "Craft Rod": {},
@@ -197,9 +191,11 @@
  "Craft Wondrous Item": {},
  "Critical Focus": {
   "adjustments": {
-   "attackRollBonus[confirming critical hits]": 4
+   "attackRollBonus[confirming critical hits]": {
+    "value": 4,
+    "type": "circumstance"
+   }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -227,7 +223,6 @@
    "skills.bluff.value": "2 + 2 * min(1, floor({skills.bluff.ranks} / 10))",
    "skills.disguise.value": "2 + 2 * min(1, floor({skills.disguise.ranks} / 10))"
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -251,7 +246,6 @@
    "skills.disable device.value": "2 + 2 * min(1, floor({skills.disable device.ranks} / 10))",
    "skills.sleight of hand.value": "2 + 2 * min(1, floor({skills.sleight of hand.ranks} / 10))"
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -281,10 +275,7 @@
   "descriptionOnly": "no path: its full Strength bonus on off-hand damage is the off-hand attack's, at the table"
  },
  "Elemental Channel": {},
- "Empower Spell": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
- },
+ "Empower Spell": {},
  "Endurance": {
   "adjustments": {
    "skills.swim.value[resist nonlethal damage from exhaustion]": 4,
@@ -315,8 +306,9 @@
  "Exotic Weapon Proficiency": {},
  "Extend Spell": {},
  "Extra Ki": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "adjustments": {
+   "extraUses.ki pool": 2
+  }
  },
  "Extra Lay on Hands": {
   "adjustments": {
@@ -355,8 +347,7 @@
  },
  "Forge Ring": {},
  "Gorgon's Fist": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: one unarmed attack that staggers its target, whose Fortitude save (DC 10 + 1/2 its character level + its Wisdom modifier) is the target's, at the table"
  },
  "Great Cleave": {
   "adjustments": {
@@ -374,7 +365,6 @@
   "adjustments": {
    "saves.fort": 2
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -550,8 +540,10 @@
   ]
  },
  "Heighten Spell": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "metamagic": {
+   "levels": 0,
+   "heightens": true
+  }
  },
  "Improved Bull Rush": {
   "adjustments": {
@@ -602,7 +594,6 @@
   "adjustments": {
    "init": 4
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -666,15 +657,13 @@
   "descriptionOnly": "no path: its extra damage is the weapon's dice rolled three times, at the table"
  },
  "Improvised Weapon Mastery": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: the improvised weapon's –4 it no longer takes, its damage a step larger and its 19–20/×2 critical are the weapon's, at the table"
  },
  "Intimidating Prowess": {},
  "Iron Will": {
   "adjustments": {
    "saves.will": 2
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -688,7 +677,6 @@
   "adjustments": {
    "saves.ref": 2
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -706,7 +694,6 @@
    "skills.spellcraft.value": "2 + 2 * min(1, floor({skills.spellcraft.ranks} / 10))",
    "skills.use magic device.value": "2 + 2 * min(1, floor({skills.use magic device.ranks} / 10))"
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -784,7 +771,6 @@
    "skills.diplomacy.value": "2 + 2 * min(1, floor({skills.diplomacy.ranks} / 10))",
    "skills.intimidate.value": "2 + 2 * min(1, floor({skills.intimidate.ranks} / 10))"
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -792,8 +778,7 @@
   ]
  },
  "Pinpoint Targeting": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: one ranged attack its target takes without armor, natural armor or shield bonuses, at the table"
  },
  "Point-Blank Shot": {
   "adjustments": {
@@ -846,7 +831,6 @@
    "skills.heal.value": "2 + 2 * min(1, floor({skills.heal.ranks} / 10))",
    "skills.survival.value": "2 + 2 * min(1, floor({skills.survival.ranks} / 10))"
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -980,7 +964,6 @@
    "skills.escape artist.value": "2 + 2 * min(1, floor({skills.escape artist.ranks} / 10))",
    "skills.stealth.value": "2 + 2 * min(1, floor({skills.stealth.ranks} / 10))"
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -998,14 +981,17 @@
  },
  "Throw Anything": {
   "adjustments": {
-   "attackRollBonus[thrown splash weapons]": 1
+   "attackRollBonus[thrown splash weapons]": {
+    "value": 1,
+    "type": "circumstance"
+   }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "the –4 it no longer takes with an improvised ranged weapon is told here"
  },
  "Tiring Critical": {},
  "Toughness": {
@@ -1036,19 +1022,10 @@
   ]
  },
  "Trample": {
-  "adjustments": {
-   "attackRollBonus[prone targets]": 4
-  },
-  "drafted": true,
-  "examples": [
-   {
-    "expect": {}
-   }
-  ]
+  "descriptionOnly": "no path: the +4 is its mount's, on the hoof attack against a target it knocked prone"
  },
  "Turn Undead": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: a use of channel positive energy, the undead's Will save against it (DC 10 + 1/2 its cleric level + its Charisma modifier), at the table"
  },
  "Two-Weapon Defense": {
   "adjustments": {
@@ -1084,8 +1061,7 @@
   }
  },
  "Two-Weapon Rend": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: its 1d10 + 1-1/2 times its Strength modifier is extra damage once a round, at the table"
  },
  "Unseat": {},
  "Vital Strike": {
@@ -1139,9 +1115,6 @@
  "Whirlwind Attack": {
   "descriptionOnly": "no path: its attacks are a full attack's, at the table"
  },
- "Widen Spell": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
- },
+ "Widen Spell": {},
  "Wind Stance": {}
 }

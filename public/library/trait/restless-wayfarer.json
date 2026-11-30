@@ -24,12 +24,18 @@
     "knowledge (geography)",
     "knowledge (local)"
    ]
+  },
+  {
+   "id": "language",
+   "kind": "text",
+   "label": "Restless Wayfarer: the additional language"
   }
  ],
  "examples": [
   {
    "choices": {
-    "class-skill": "knowledge (geography)"
+    "class-skill": "knowledge (geography)",
+    "language": "Skald"
    },
    "expect": {
     "skills.knowledge.subSkills.geography.value": 1,
@@ -50,7 +56,10 @@
      "value": 1,
      "type": "trait"
     },
-    "skills.{choice:class-skill}.classSkill": true
+    "skills.{choice:class-skill}.classSkill": true,
+    "languages": [
+     "{choice:language}"
+    ]
    }
   }
  }

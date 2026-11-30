@@ -265,11 +265,14 @@ export const aiTools: AiTool[] = [
       + 'uses per day, ends fatigue. Gives what came back.',
     parameters: {
       type: 'object',
-      properties: {kind: {type: 'string', enum: ['night', 'bed rest'], description: 'night, or bed rest for a full day'}},
+      properties: {
+        kind: {type: 'string', enum: ['night', 'bed rest'], description: 'night, or bed rest for a full day'},
+        week_passed: {type: 'boolean', description: 'a week has passed since weekly uses came back (the player says so): they come back too'},
+      },
     },
     changes: true,
     label: () => 'resting',
-    run: (args, {character}) => rest(character, args['kind']),
+    run: (args, {character}) => rest(character, args['kind'], args['week_passed']),
   },
 
   // building: looking a rule up, then adding what it describes

@@ -28,9 +28,16 @@
    "name": "Innocent Blood",
    "description": "You gain a +2 bonus on Intimidate checks.\n If you have 10 or more ranks in Intimidate, this bonus\n increases to +4. Each time you slay an intelligent creature,\n you gain a +1 bonus on attack rolls and caster level checks\n for 1 minute (this bonus does not stack with itself ).",
    "adjustments": {
-    "skills.intimidate.value": "2 + 2 * min(1, floor({skills.intimidate.ranks} / 10))"
+    "skills.intimidate.value": {
+     "value": "2 + 2 * min(1, floor({skills.intimidate.ranks} / 10))",
+     "always": true
+    },
+    "attackRollBonus": 1,
+    "spells.*.casterLevel[caster level checks]": 1
    },
-   "prerequisites": "You must slay at least 50 intelligent\n noncombatants for either your own personal gain or for\n no cause at all, or have the Bloodthirsty, First Kill, or The\n Kill background"
+   "prerequisites": "You must slay at least 50 intelligent\n noncombatants for either your own personal gain or for\n no cause at all, or have the Bloodthirsty, First Kill, or The\n Kill background",
+   "descriptionOnly": "+4 from 10 ranks; switched on for 1 minute after it slays an intelligent creature, the +1 on attacks and caster level checks; its completion benefit (shaken creatures' doubled penalties against it) is told here",
+   "active": false
   }
  }
 }

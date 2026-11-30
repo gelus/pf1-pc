@@ -27,9 +27,17 @@
   "feature": {
    "name": "Blinded Master",
    "description": "While you are using Blinded Blade Style and you are blinded or unable to see, your ability to pinpoint creatures’ locations using Blinded Competence improves to function like blindsight rather than blindsense, and the range increases to 30 feet. In addition, you add half your character level to the DCs of Bluff checks to feint you in combat.",
-   "adjustments": {},
+   "adjustments": {
+    "senses.blindsight": {
+     "value": 30,
+     "if": [
+      "Blinded Blade Style",
+      "Blinded"
+     ]
+    }
+   },
    "prerequisites": "Blind-Fight, Blinded Competence, Blinded Blade Style, Greater Blind-Fight, Improved Blind-Fight, Perception 15 ranks",
-   "descriptionOnly": "its rules change no number the sheet keeps"
+   "descriptionOnly": "the blindsight holds in Blinded Blade Style while it can't see (switch on Blinded); half its character level added to the DCs of Bluff checks to feint it is the feinter's DC, at the table"
   }
  }
 }

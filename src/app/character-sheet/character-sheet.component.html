@@ -194,6 +194,10 @@
               <input type="checkbox" class="rest-long-term-care" [checked]="restLongTermCare" (change)="restLongTermCare = $any($event.target).checked" /> Long-term care
               <span class="pf-field__hint">A caregiver made a DC 15 Heal check: hit points and ability damage come back twice as fast.</span>
             </label>
+            <label class="rest-week" title="A week has passed: charges that come back once a week come back too">
+              <input type="checkbox" class="rest-week-passed" [checked]="restWeekPassed" (change)="restWeekPassed = $any($event.target).checked" /> A week has passed
+              <span class="pf-field__hint">Charges that come back once a week come back with this rest.</span>
+            </label>
             <p class="pf-small pf-muted rest-note">{{temporaryHpNote}}</p>
           </div>
           <div class="pf-dialog__actions">

@@ -19,7 +19,7 @@
   {
    "id": "class-skill",
    "kind": "text",
-   "label": "the skill it makes a class skill",
+   "label": "Beast Bond: the skill it makes a class skill",
    "options": [
     "handle animal",
     "ride"
@@ -33,7 +33,8 @@
    },
    "expect": {
     "skills.handle animal.value": 1,
-    "skills.ride.value": 1
+    "skills.ride.value": 1,
+    "skills.handle animal.classSkill": true
    }
   }
  ],
@@ -42,14 +43,8 @@
    "name": "Beast Bond",
    "description": "You share a close bond with animals. You gain a +1 bonus on Handle Animal checks and Ride checks. One of these skills (your choice) is always a class skill for you.",
    "adjustments": {
-    "skills.handle animal.value": {
-     "value": 1,
-     "type": "trait"
-    },
-    "skills.ride.value": {
-     "value": 1,
-     "type": "trait"
-    },
+    "skills.handle animal.value": 1,
+    "skills.ride.value": 1,
     "skills.{choice:class-skill}.classSkill": true
    }
   }

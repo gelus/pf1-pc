@@ -6,28 +6,32 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
      "skills.profession.subSkills.sailor.value": 2
     }
    }
-  ]
+  ],
+  "descriptionOnly": "wind effects count one step less for its ranged attack and Fly penalties and being checked or blown away, at the table"
  },
  "agent-of-the-sultana": {
   "adjustments": {
-   "skills.disable device.value[disarm any traps that you know deal fire damage]": {
+   "skills.disable device.value[fire traps]": {
+    "value": 2,
+    "type": "trait"
+   },
+   "attackRollBonus[confirming critical hits on fire creatures]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "its fire traps are those it knows deal fire damage; its fire creatures have the fire subtype"
  },
  "airship-captain": {
   "adjustments": {
@@ -104,12 +108,18 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "charges": {
+   "total": 1,
+   "current": 1,
+   "per": "day",
+   "label": "per day"
+  },
+  "descriptionOnly": "hiding in plain sight underwater once a day, only against blindsense, blindsight and tremorsense, at the table"
  },
  "armun-kelisk-scholar": {
   "adjustments": {
@@ -157,18 +167,7 @@
   "descriptionOnly": "no path: the DC to feint against it is 10 + its base attack bonus + its Wisdom modifier, or 10 + its Intimidate bonus if higher, at the table"
  },
  "channel-the-earth": {
-  "adjustments": {
-   "cmd[bull rush while channel positive energy to heal living creatures]": {
-    "value": 2,
-    "type": "profane"
-   }
-  },
-  "drafted": true,
-  "examples": [
-   {
-    "expect": {}
-   }
-  ]
+  "descriptionOnly": "no path: the +2 profane to CMD (healing) and the –2 to CMD (harming) against bull rush, reposition and trip are its channel's targets', for 1 round"
  },
  "dualborn": {
   "descriptionOnly": "no path: the two energy types it picks set its racial energy resistance and its elemental assault's bonus energy damage, at the table"
@@ -233,47 +232,47 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
      "skills.sense motive.value": 2
     }
    }
-  ]
+  ],
+  "descriptionOnly": "its DC 25 Sense Motive before an outsider's wish, at the table"
  },
  "thunderborn": {},
  "unflappable-arrogance": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: its +5 is on the DC of others' Intimidate to demoralize it, and their demoralizing lasts 1 round at most"
  },
  "vialesk-historian": {
   "adjustments": {
-   "skills.knowledge.subSkills.planes.value[identify outsiders with the water subtype]": {
+   "skills.knowledge.subSkills.planes.value[identifying water outsiders]": {
     "value": 2,
     "type": "trait"
-   }
+   },
+   "spells.*.casterLevel[summoning water outsiders]": 1
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "its water outsiders are outsiders with the water subtype"
  },
  "whiteout": {},
  "wind-carried-voices": {
   "adjustments": {
-   "skills.sense motive.value[tell when someone is lying to you]": {
+   "skills.sense motive.value[telling lies]": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "whispering to one creature within 30 feet at will outdoors or in moving air, as message (others hear on a DC 20 Perception), at the table"
  }
 }

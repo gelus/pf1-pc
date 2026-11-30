@@ -43,18 +43,18 @@
     "name": "Born to the Fire",
     "description": "At 3rd level, a cinderwalker gains a +2 bonus on initiative checks and Knowledge (geography), Perception, Stealth, and Survival checks when in volcanic or geothermally active areas. Such areas include calderas, hot springs, lava plains, and volcanically formed hills or mountains. In addition, the cinderwalker adds this bonus on any ability checks, saving throws, or skill checks to avoid geothermal or volcanic hazards. The cinderwalker can choose to improve this bonus in place of improving a favored terrain bonus. A cinderwalker traveling through volcanic or geothermally active areas leaves no trail and cannot be tracked (though he can leave a trail if he chooses). This ability replaces the cinderwalker’s first favored terrain and wild empathy.",
     "adjustments": {
-     "init[volcanic areas]": 2,
-     "skills.knowledge.subSkills.geography.value[volcanic areas]": 2,
-     "skills.perception.value[volcanic areas]": 2,
-     "skills.stealth.value[volcanic areas]": 2,
-     "skills.survival.value[volcanic areas]": 2,
-     "savingThrowBonus[volcanic hazards]": 2,
-     "skillCheckBonus[volcanic hazards]": 2,
-     "abilityCheckBonus[volcanic hazards]": 2
+     "init[volcanic areas]": "2 + 2 * {raises:Favored Terrain}",
+     "skills.knowledge.subSkills.geography.value[volcanic areas]": "2 + 2 * {raises:Favored Terrain}",
+     "skills.perception.value[volcanic areas]": "2 + 2 * {raises:Favored Terrain}",
+     "skills.stealth.value[volcanic areas]": "2 + 2 * {raises:Favored Terrain}",
+     "skills.survival.value[volcanic areas]": "2 + 2 * {raises:Favored Terrain}",
+     "savingThrowBonus[volcanic hazards]": "2 + 2 * {raises:Favored Terrain}",
+     "skillCheckBonus[volcanic hazards]": "2 + 2 * {raises:Favored Terrain}",
+     "abilityCheckBonus[volcanic hazards]": "2 + 2 * {raises:Favored Terrain}"
     },
     "gainedAt": 3,
     "shownIn": "specialQuality",
-    "descriptionOnly": "no growth: the player may raise it by a favored terrain's raise (in place of raising a favored terrain), and a raise given to another feature is no pick of favored terrain; leaving no trail is at the table"
+    "descriptionOnly": "no growth: it grows by each favored terrain raise the player gives it in place of a favored terrain's ({raises:Favored Terrain}); leaving no trail is at the table"
    },
    {
     "name": "Inured",

@@ -34,7 +34,8 @@ for feat in feats:
     # a metamagic feat's slot, as its benefit says it ("uses up a spell slot one level higher"), unless authored
     mm = re.search(r'spell slot (\w+) levels? higher', feat['benefit'])
     if 'metamagic' in a: f['metamagic'] = a['metamagic']
-    elif 'Metamagic' in feat['types'] and mm and mm.group(1).lower() in WORDS: f['metamagic'] = {'levels': WORDS[mm.group(1).lower()]}
+    # (in words or digits: "one level higher", "1 level higher")
+    elif 'Metamagic' in feat['types'] and mm and (mm.group(1).lower() in WORDS or mm.group(1).isdigit()): f['metamagic'] = {'levels': WORDS.get(mm.group(1).lower()) or int(mm.group(1))}
     for k in ('shownIn', 'charges', 'descriptionOnly', 'active', 'stacks'):
         if k in a: f[k] = a[k]
     # a style feat (its types say Style, or the authoring does for a page that leaves it out) starts a stance: a

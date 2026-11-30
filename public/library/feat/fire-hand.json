@@ -28,9 +28,13 @@
    "name": "Fire Hand",
    "description": "You can wield a torch as a weapon without taking the nonproficient penalty and gain a +1 bonus on attack rolls with melee weapons that deal fire damage.",
    "adjustments": {
-    "attackRollBonus[melee weapons that deal fire damage]": 1
+    "proficiencies.weapons": [
+     "torch"
+    ],
+    "melee.*.toHitBonus[fire weapons]": 1
    },
-   "prerequisites": "Goblin"
+   "prerequisites": "Goblin",
+   "descriptionOnly": "the attack bonus is with melee weapons that deal fire damage"
   }
  }
 }

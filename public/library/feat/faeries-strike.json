@@ -27,9 +27,17 @@
   "feature": {
    "name": "Faerie's Strike",
    "description": "When you use Vital Strike (or Improved Vital Strike or Greater Vital Strike), the creature you hit with the attack must succeed at a Will save (DC = 10 + 1/2 your character level + your Wisdom modifier) or be illuminated as if by faerie fire for 1 minute. You can use this benefit a number of times per day equal to your Wisdom modifier (minimum 1).",
-   "adjustments": {},
+   "adjustments": {
+    "extraUses.faerie's strike": "max(1, {mod:abilityScores.wis})"
+   },
    "prerequisites": "Nature Magic or the ability to cast druid or ranger spells; Vital Strike, Knowledge (nature) 5 ranks",
-   "descriptionOnly": "its rules change no number the sheet keeps"
+   "charges": {
+    "total": 0,
+    "current": 0,
+    "per": "day",
+    "label": "per day"
+   },
+   "descriptionOnly": "its uses a day, its Wisdom modifier (1 at least), kept as its charges; the faerie fire for 1 minute and its Will DC (10 + half its level + its Wisdom modifier) are the foe's it hits with Vital Strike"
   }
  }
 }

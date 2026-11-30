@@ -1,7 +1,7 @@
 {
  "artifact-hunter-gs": {
   "adjustments": {
-   "skills.spellcraft.value[identify the properties of magic items]": {
+   "skills.spellcraft.value[identifying magic items]": {
     "value": 1,
     "type": "trait"
    },
@@ -11,7 +11,6 @@
    },
    "skills.{choice:class-skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "class-skill",
@@ -23,20 +22,22 @@
     ]
    }
   ],
+  "descriptionOnly": "its 50% chance (+1% a level) to recognize an artifact is the GM's, at the table",
   "examples": [
    {
     "choices": {
      "class-skill": "spellcraft"
     },
     "expect": {
-     "skills.use magic device.value": 1
+     "skills.use magic device.value": 1,
+     "skills.spellcraft.classSkill": true
     }
    }
   ]
  },
  "chilled-by-brutality": {
   "adjustments": {
-   "attackRollBonus[confirming critical hits against giants]": {
+   "attackRollBonus[confirming critical hits on giants]": {
     "value": 2,
     "type": "trait"
    },
@@ -45,7 +46,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -54,16 +54,15 @@
  },
  "dragonfoe": {
   "adjustments": {
-   "ac[creatures with the dragon type]": {
+   "ac[dragons]": {
     "value": 1,
     "type": "dodge"
    },
-   "saves.ref[breath weapon attacks]": {
+   "saves.ref[breath weapons]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -118,12 +117,11 @@
     "value": 1,
     "type": "trait"
    },
-   "skills.perception.value[not be surprised in a surprise round of combat]": {
+   "skills.perception.value[avoiding surprise]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -135,12 +133,12 @@
  },
  "giant-blooded": {
   "adjustments": {
-   "cmd[awesome blow combat maneuvers]": {
+   "cmd[awesome blow]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
+  "descriptionOnly": "the halved penalty on attacks with a weapon sized larger than it, and a dwarf's stability applying against awesome blow, are judged at the table",
   "examples": [
    {
     "expect": {}
@@ -162,12 +160,15 @@
  },
  "giant-harried": {
   "adjustments": {
-   "cmd[such creatures]": {
+   "cmb[larger creatures]": {
+    "value": 1,
+    "type": "trait"
+   },
+   "cmd[larger creatures]": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -182,16 +183,15 @@
  },
  "orphaned-by-giants": {
   "adjustments": {
-   "attackRollBonus[creatures with the giant subtype]": {
+   "attackRollBonus[giants]": {
     "value": 1,
     "type": "trait"
    },
-   "attackRollBonus[confirming critical hits against creatures with the giant subtype]": {
+   "attackRollBonus[confirming critical hits on giants]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -205,7 +205,13 @@
     "type": "trait"
    }
   },
-  "drafted": true,
+  "charges": {
+   "total": 1,
+   "current": 1,
+   "per": "day",
+   "label": "rolls with a giant's critical"
+  },
+  "descriptionOnly": "its use a day turns a giant's confirmed critical hit by a weapon or slam into a normal hit, at the table; a dwarf or gnome has 2 uses a day",
   "examples": [
    {
     "expect": {
@@ -221,7 +227,7 @@
     "type": "trait"
    }
   },
-  "drafted": true,
+  "descriptionOnly": "keeping its Dexterity bonus to AC while climbing is judged at the table",
   "examples": [
    {
     "expect": {
@@ -232,17 +238,19 @@
  },
  "student-of-giantkind": {
   "adjustments": {
-   "skills.diplomacy.value[creatures with the giant subtype]": {
+   "skills.diplomacy.value[giants]": {
     "value": 1,
     "type": "trait"
    },
-   "skills.knowledge.subSkills.local.value[regarding creatures with the giant subtype]": {
+   "skills.knowledge.subSkills.local.value[giants]": {
     "value": 1,
     "type": "trait"
    },
-   "skills.{choice:class-skill}.classSkill": true
+   "skills.{choice:class-skill}.classSkill": true,
+   "languages": [
+    "Giant"
+   ]
   },
-  "drafted": true,
   "choices": [
    {
     "id": "class-skill",
@@ -259,7 +267,9 @@
     "choices": {
      "class-skill": "knowledge (local)"
     },
-    "expect": {}
+    "expect": {
+     "skills.knowledge.subSkills.local.classSkill": true
+    }
    }
   ]
  },
@@ -270,7 +280,7 @@
     "type": "trait"
    }
   },
-  "drafted": true,
+  "descriptionOnly": "its hopeknife (a masterwork dagger) is gear it starts with, added to the inventory",
   "examples": [
    {
     "expect": {

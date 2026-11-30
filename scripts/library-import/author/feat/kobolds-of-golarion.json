@@ -67,19 +67,36 @@
   "descriptionOnly": "no path: the pick is a ranger trap; it sets it its Wisdom bonus (1 at least) times a day, DC 10 + half its level + its Wisdom bonus (2 less for a non-ranger's extraordinary trap)"
  },
  "Merciless Magic": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "adjustments": {
+   "spells.*.dcBonus[afflicted targets]": 1
+  },
+  "descriptionOnly": "an afflicted target is blinded, dying, entangled, exhausted, frightened, helpless, nauseated, panicked, paralyzed or stunned",
+  "examples": [
+   {
+    "expect": {}
+   }
+  ]
  },
  "Merciless Precision": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "adjustments": {
+   "amounts.sneak attack[afflicted targets]": 1
+  },
+  "descriptionOnly": "its 1d6 is sneak attack against a target blinded, dying, entangled, exhausted, frightened, helpless, nauseated, panicked, paralyzed or stunned",
+  "examples": [
+   {
+    "expect": {}
+   }
+  ]
  },
  "Mixed Scales": {},
  "Redeemed Kobold": {
   "adjustments": {
-   "skills.diplomacy.value[interacting with good creatures]": 2
+   "skills.diplomacy.value[good creatures]": {
+    "value": 2,
+    "type": "circumstance"
+   }
   },
-  "drafted": true,
+  "descriptionOnly": "its Charisma counted 2 higher for channeling positive energy is judged at the table",
   "examples": [
    {
     "expect": {}

@@ -15,8 +15,25 @@
  "facts": {
   "category": "Social"
  },
+ "choices": [
+  {
+   "id": "subtype",
+   "kind": "text",
+   "label": "Vengeful: the humanoid subtype",
+   "options": [
+    "dwarf",
+    "elf",
+    "gnome",
+    "halfling",
+    "human"
+   ]
+  }
+ ],
  "examples": [
   {
+   "choices": {
+    "subtype": "elf"
+   },
    "expect": {}
   }
  ],
@@ -25,11 +42,12 @@
    "name": "Vengeful (Social)",
    "description": "You were brutally betrayed, and you have dedicated yourself to pursuing revenge. Choose a humanoid subtype that is not your own from the following list: dwarf, elf, gnome, halfling, or human. You gain a +2 trait bonus on Intimidate checks against creatures with that subtype.",
    "adjustments": {
-    "skills.intimidate.value[creatures with that subtype]": {
+    "skills.intimidate.value[{choice:subtype}]": {
      "value": 2,
      "type": "trait"
     }
-   }
+   },
+   "descriptionOnly": "the pick is a subtype not its own"
   }
  }
 }

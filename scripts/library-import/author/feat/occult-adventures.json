@@ -2,19 +2,16 @@
  "Alter Binary Mindscape": {},
  "Bleeding Stare": {},
  "Chakra Adept": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: its serpent-fire ki pool of 4 points is Chakra Initiate's pool, kept at the table; the save it picks and the lingering chakras are at the table"
  },
  "Chakra Initiate": {},
  "Chakra Master": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: its serpent-fire ki pool of 5 points is Chakra Initiate's pool, kept at the table; two chakras for 3 ki are at the table"
  },
  "Compounded Pain": {},
  "Delay Blast": {},
  "Demoralizing Stare": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: the shaken for 1 round and its Will DC are the stared target's"
  },
  "Disciplinary Devotee": {
   "adjustments": {
@@ -32,8 +29,7 @@
   ]
  },
  "Distant Delivery": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: the 20 feet more is its phantom's range to deliver touch spells"
  },
  "Efficient Focus Shift": {},
  "Elongated Cranium": {
@@ -44,17 +40,21 @@
   "descriptionOnly": "no path: its empathy, and –4 on fear and mind saves for a minute after"
  },
  "Excoriating Stare": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: the sickened for 1 round and its Will DC are the stared target's"
  },
  "Expanded Phrenic Pool": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "adjustments": {
+   "extraUses.phrenic pool": 2
+  },
+  "examples": [
+   {
+    "expect": {}
+   }
+  ]
  },
  "Extend Resonant Power": {},
  "Extended Stare": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: the 10 feet more is its hypnotic stare's range, for each time it is taken"
  },
  "Extra Amplification": {},
  "Extra Focus Power": {},
@@ -72,8 +72,7 @@
  },
  "Extra Wild Talent": {},
  "Fatiguing Stare": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: the fatigued for 1 round and its Fortitude DC are the stared target's"
  },
  "Fearsome Spell": {},
  "Focused Phantom": {
@@ -88,15 +87,25 @@
   ]
  },
  "Furious Spell": {
-  "adjustments": {
-   "spells.*.concentration": 2
+  "metamagic": {
+   "levels": 1
   },
-  "drafted": true,
+  "adjustments": {
+   "spells.*.concentration[furious spells]": {
+    "value": 2,
+    "type": "circumstance"
+   },
+   "spells.*.casterLevel[furious spells]": {
+    "value": 2,
+    "type": "circumstance"
+   }
+  },
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "the damage of twice the spell's level is the spell's; its +2 on caster level and concentration is while enraged, casting while enraged told here"
  },
  "Greater Mesmerizing Feint": {
   "descriptionOnly": "no path: feinting against mindless creatures at –4"
@@ -104,8 +113,7 @@
  "Hidden Presence": {},
  "Implement Focus": {},
  "Intense Pain": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: the 1d6 more damage (2d6 at mesmerist level 12th, 3d6 at 18th), and 1 a 4 mesmerist levels on an ally's target, are its painful stare's damage"
  },
  "Interweave Composite Blast": {
   "descriptionOnly": "no path: a shared blast's caster level"
@@ -225,15 +233,23 @@
  },
  "Shared Soul": {
   "adjustments": {
-   "savingThrowBonus[death effects drain while phantom is confined within your consciousness]": 2,
-   "savingThrowBonus[death energy drain while phantom is confined within your consciousness]": 2
+   "savingThrowBonus[death]": 2,
+   "savingThrowBonus[energy drain]": 2,
+   "savingThrowBonus[possession]": 2
   },
-  "drafted": true,
+  "active": false,
+  "charges": {
+   "total": 1,
+   "current": 1,
+   "per": "day",
+   "label": "per day"
+  },
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "switched on while its phantom is confined in its consciousness; its use a day shunts a failed death or possession effect or a negative level into the phantom"
  },
  "Shatter Mental Mask": {},
  "Spirit Focus": {
@@ -265,8 +281,10 @@
   "descriptionOnly": "no path: +4 and +8 on Perception with its third eye open, up to its Hit Dice"
  },
  "Traumatic Spell": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "metamagic": {
+   "levels": 2
+  },
+  "descriptionOnly": "no path: the nightmare and its DC, 2 lower each night, are the harmed creature's"
  },
  "Vigilant Phantom": {
   "adjustments": {
@@ -279,7 +297,14 @@
   ]
  },
  "Xenoglossy": {
-  "descriptionOnly": "no path: its numbers are an action's, taken at the table",
-  "drafted": true
+  "adjustments": {
+   "skills.linguistics.value[xenoglossy with a past partner]": 2
+  },
+  "examples": [
+   {
+    "expect": {}
+   }
+  ],
+  "descriptionOnly": "its DC 25 Linguistics check to speak with one creature, for 1 minute a level at most, is at the table"
  }
 }

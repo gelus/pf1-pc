@@ -20,7 +20,7 @@
   {
    "id": "class-skill",
    "kind": "text",
-   "label": "the skill it makes a class skill",
+   "label": "Wary (Daggermark): the class skill",
    "options": [
     "perception",
     "sense motive"
@@ -33,8 +33,7 @@
     "class-skill": "perception"
    },
    "expect": {
-    "skills.perception.value": 1,
-    "skills.sense motive.value": 1
+    "skills.perception.classSkill": true
    }
   }
  ],
@@ -43,11 +42,11 @@
    "name": "Wary (Daggermark)",
    "description": "You survived an assassination attempt once. You gain a +1 trait bonus on opposed Perception and Sense Motive checks. One of these skills is always a class skill for you.",
    "adjustments": {
-    "skills.perception.value": {
+    "skills.perception.value[opposed checks]": {
      "value": 1,
      "type": "trait"
     },
-    "skills.sense motive.value": {
+    "skills.sense motive.value[opposed checks]": {
      "value": 1,
      "type": "trait"
     },

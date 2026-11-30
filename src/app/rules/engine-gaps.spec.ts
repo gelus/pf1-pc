@@ -155,4 +155,12 @@ describe('engine: a feature\'s amount and the dice it adds to attacks', () => {
     service.initializeCharacter(char);
     expect(damage().extraDice).toEqual([{dice: '4d6', origin: 'Sneak Attack'}]);
   });
+
+  it('reads the bonus of a type a path has (Covering Shield\'s "your shield\'s bonus to AC")', () => {
+    const char = rogue(1, new Feature({name: 'Heavy Shield', adjustments: {ac: {value: 2, type: 'shield'}} as any}),
+      new Feature({name: 'Shield Focus', adjustments: {ac: {value: 1, type: 'shield'}} as any}),
+      new Feature({name: 'Covering Shield', adjustments: {'saves.ref': '{bonus:ac:shield}'}}));
+    service.initializeCharacter(char);
+    expect(service.applied().saves.ref).toBe(2);
+  });
 });

@@ -22,9 +22,15 @@
    "name": "Fire Tamer",
    "description": "You gain a +2 bonus on saves against spells with the fire descriptor. Additionally, your scars mark you as a talented fire tamer, granting you a +2 circumstance bonus on Diplomacy and Intimidate checks when dealing with other goblins.",
    "adjustments": {
-    "savingThrowBonus[spells with the fire descriptor]": 2,
-    "skills.diplomacy.value[dealing with other goblins]": 2,
-    "skills.intimidate.value[dealing with other goblins]": 2
+    "savingThrowBonus[fire spells]": 2,
+    "skills.diplomacy.value[goblins]": {
+     "value": 2,
+     "type": "circumstance"
+    },
+    "skills.intimidate.value[goblins]": {
+     "value": 2,
+     "type": "circumstance"
+    }
    },
    "prerequisites": "Goblin"
   }

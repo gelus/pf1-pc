@@ -22,9 +22,9 @@
    "name": "Fey Insight",
    "description": "You gain a +2 bonus on Bluff, Diplomacy, and Sense Motive skill checks when interacting with creatures of the fey type. If you have 10 or more ranks in one of these skills, the bonus gained when interacting with creatures of the fey type increases to +4 for that skill.",
    "adjustments": {
-    "skills.bluff.value[interacting with creatures of the fey type]": 2,
-    "skills.diplomacy.value[interacting with creatures of the fey type]": 2,
-    "skills.sense motive.value[interacting with creatures of the fey type]": 2
+    "skills.bluff.value[fey]": "2 + 2 * min(1, floor({skills.bluff.ranks} / 10))",
+    "skills.diplomacy.value[fey]": "2 + 2 * min(1, floor({skills.diplomacy.ranks} / 10))",
+    "skills.sense motive.value[fey]": "2 + 2 * min(1, floor({skills.sense motive.ranks} / 10))"
    },
    "prerequisites": "Wis 13; Knowledge (nature) or Knowledge (planes) 2 ranks"
   }

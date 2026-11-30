@@ -17,10 +17,7 @@
  },
  "examples": [
   {
-   "expect": {
-    "skills.diplomacy.value": 1,
-    "skills.intimidate.value": 1
-   }
+   "expect": {}
   }
  ],
  "data": {
@@ -28,15 +25,24 @@
    "name": "Friends in High Places",
    "description": "You have often seen lawbreakers go free when they demonstrate they have friends in high places, and so you put special effort into befriending powerful people yourself. Whenever you are in an area in which you have used the Diplomacy skill to gather information, you gain a +1 trait bonus on Diplomacy and Intimidate checks. This bonus increases to +2 when dealing with government officials.\n\nSuggested Characters: Absalom natives, Aspis Consortium agents, Taldans.",
    "adjustments": {
-    "skills.diplomacy.value": {
+    "skills.diplomacy.value[where it has gathered information]": {
      "value": 1,
      "type": "trait"
     },
-    "skills.intimidate.value": {
+    "skills.intimidate.value[where it has gathered information]": {
      "value": 1,
      "type": "trait"
+    },
+    "skills.diplomacy.value[government officials]": {
+     "value": 2,
+     "type": "trait"
+    },
+    "skills.intimidate.value[government officials]": {
+     "value": 2,
+     "type": "trait"
     }
-   }
+   },
+   "descriptionOnly": "the +2 with government officials only where it has gathered information"
   }
  }
 }

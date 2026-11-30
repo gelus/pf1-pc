@@ -28,12 +28,13 @@
    "name": "Ghost Guide",
    "description": "Whenever you communicate with a ghost or haunt, whether while adventuring or through use of spells such as call spirit, speak with haunt, and speak with dead, or seances and talking boards, you gain a +2 bonus on Diplomacy and Sense Motive checks. The GM can also extend this benefit to any intelligent undead creature that has an interest in being laid to rest. If you have more than 10 ranks in either these skills, you instead gain a +4 bonus on the appropriate skill.",
    "adjustments": {
-    "skills.diplomacy.value[communicate with a ghost]": 2,
-    "skills.diplomacy.value[communicate with a haunt]": 2,
-    "skills.sense motive.value[communicate with a ghost]": 2,
-    "skills.sense motive.value[communicate with a haunt]": 2
+    "skills.diplomacy.value[ghosts]": "2 + 2 * min(1, floor({stat:skills.diplomacy.ranks} / 11))",
+    "skills.diplomacy.value[haunts]": "2 + 2 * min(1, floor({stat:skills.diplomacy.ranks} / 11))",
+    "skills.sense motive.value[ghosts]": "2 + 2 * min(1, floor({stat:skills.sense motive.ranks} / 11))",
+    "skills.sense motive.value[haunts]": "2 + 2 * min(1, floor({stat:skills.sense motive.ranks} / 11))"
    },
-   "prerequisites": "You have encountered a ghost or haunt, or have the Bones, the Died, the Raised Among the Dead, or The Dead One background (all of which are found in Ultimate Campaign)"
+   "prerequisites": "You have encountered a ghost or haunt, or have the Bones, the Died, the Raised Among the Dead, or The Dead One background (all of which are found in Ultimate Campaign)",
+   "descriptionOnly": "the GM extending it to undead seeking rest is told here; its completion benefit (caster level 2 higher for call spirit, speak with haunt and speak with dead, and a lying spirit's new save) is told here"
   }
  }
 }

@@ -38,38 +38,53 @@
  },
  "footsteps-of-aganhei": {
   "adjustments": {
-   "saves.fort[the effects of cold weather]": {
+   "saves.fort[cold weather]": {
     "value": 1,
     "type": "trait"
    },
-   "skills.survival.classSkill": true
+   "skills.survival.classSkill": true,
+   "languages": [
+    "{choice:language}"
+   ]
   },
-  "drafted": true,
   "examples": [
    {
+    "choices": {
+     "language": "Skald"
+    },
     "expect": {
      "skills.survival.classSkill": true
     }
+   }
+  ],
+  "choices": [
+   {
+    "id": "language",
+    "kind": "text",
+    "label": "Footsteps of Aganhei: the bonus language",
+    "options": [
+     "Hallit",
+     "Hon-La",
+     "Minkaian",
+     "Skald",
+     "Tien"
+    ]
    }
   ]
  },
  "obari-veteran": {
   "adjustments": {
-   "skills.profession.subSkills.sailor.value": {
+   "skills.profession.subSkills.sailor.value": 1,
+   "melee.*.damageBonus[aquatic]": {
     "value": 1,
     "type": "trait"
    },
-   "melee.*.damageBonus[creatures with the aquatic subtype]": {
-    "value": 1,
-    "type": "trait"
-   },
-   "ranged.*.damageBonus[creatures with the aquatic subtype]": {
+   "ranged.*.damageBonus[aquatic]": {
     "value": 1,
     "type": "trait"
    },
    "skills.profession.subSkills.sailor.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {

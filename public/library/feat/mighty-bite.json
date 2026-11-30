@@ -27,9 +27,15 @@
   "feature": {
    "name": "Mighty Bite",
    "description": "If you deal damage to a creature with your rend ability, the critical threat range of your bite attack becomes 18–20 until the start of your next turn. This increase does not stack with other effects that increase your bite’s critical threat range (such as the keen weapon special ability or the Improved Critical feat).",
-   "adjustments": {},
+   "adjustments": {
+    "melee.@bite.crit": {
+     "value": 18,
+     "mode": "min"
+    }
+   },
    "prerequisites": "Base attack bonus +6, bite attack, rend, troll",
-   "descriptionOnly": "its rules change no number the sheet keeps"
+   "descriptionOnly": "switched on from its rend dealing damage until the start of its next turn; its bite threatens on 18-20, which does not stack with other increases",
+   "active": false
   }
  }
 }

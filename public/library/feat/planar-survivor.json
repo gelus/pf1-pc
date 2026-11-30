@@ -22,10 +22,11 @@
    "name": "Planar Survivor",
    "description": "You gain a +2 bonus on Survival checks on planes other than the Material Plane and a +2 bonus on saving throws against hazards encountered in such environments. If you have 10 or more ranks in Survival, the bonus on Survival checks increases to +4. This bonus does not stack with the bonus granted by the Self-Sufficient feat.",
    "adjustments": {
-    "skills.survival.value[planes other than the Material Plane]": 2,
-    "savingThrowBonus[hazards encountered in such environments]": 2
+    "skills.survival.value[other planes]": "2 + 2 * min(1, floor({skills.survival.ranks} / 10))",
+    "savingThrowBonus[planar hazards]": 2
    },
-   "prerequisites": "Knowledge (planes) 3 ranks, Survival 3 ranks"
+   "prerequisites": "Knowledge (planes) 3 ranks, Survival 3 ranks",
+   "descriptionOnly": "the Survival bonus doesn't stack with Self-Sufficient's"
   }
  }
 }

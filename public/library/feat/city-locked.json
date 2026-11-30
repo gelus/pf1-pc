@@ -20,9 +20,7 @@
  },
  "examples": [
   {
-   "expect": {
-    "saves.will": 1
-   }
+   "expect": {}
   }
  ],
  "data": {
@@ -30,12 +28,27 @@
    "name": "City-Locked",
    "description": "When interacting with NPCs who live in your settlement, you gain a +1 bonus on Bluff, Diplomacy, and Sense Motive checks.\n\nSpecial: Your newfound freedom inspires your body and mind. You gain a +1 bonus on Dexterity- and Intelligence-based ability checks and skill checks and on Will saving throws.",
    "adjustments": {
-    "skills.bluff.value[interacting with NPCs who live in your settlement]": 1,
-    "skills.diplomacy.value[interacting with NPCs who live in your settlement]": 1,
-    "skills.sense motive.value[interacting with NPCs who live in your settlement]": 1,
+    "skills.bluff.value[NPCs of its settlement]": {
+     "value": 1,
+     "always": true
+    },
+    "skills.diplomacy.value[NPCs of its settlement]": {
+     "value": 1,
+     "always": true
+    },
+    "skills.sense motive.value[NPCs of its settlement]": {
+     "value": 1,
+     "always": true
+    },
+    "skills.@dex.value": 1,
+    "skills.@int.value": 1,
+    "abilityCheckBonus[Dexterity checks]": 1,
+    "abilityCheckBonus[Intelligence checks]": 1,
     "saves.will": 1
    },
-   "prerequisites": "You must permanently dwell in a settlement at least as large as a large town. You must also have a fey ancestor somewhere in your family line, or have The Wanderer background (Ultimate Campaign 45)"
+   "prerequisites": "You must permanently dwell in a settlement at least as large as a large town. You must also have a fey ancestor somewhere in your family line, or have The Wanderer background (Ultimate Campaign 45)",
+   "descriptionOnly": "switched on once its goal is met, for its Special's bonuses",
+   "active": false
   }
  }
 }

@@ -22,7 +22,32 @@
    "name": "Dog Killer, Horse Hunter",
    "description": "You gain a +2 morale bonus on all attack and damage rolls made against dogs and horses (including doglike and horse-like targets such a nightmares or worgs). Additionally, you gain a +2 bonus on rolls to confirm critical hits against these foes.",
    "adjustments": {
-    "attackRollBonus[confirming critical hits against these foes]": 2
+    "attackRollBonus[dogs]": {
+     "value": 2,
+     "type": "morale"
+    },
+    "attackRollBonus[horses]": {
+     "value": 2,
+     "type": "morale"
+    },
+    "melee.*.damageBonus[dogs]": {
+     "value": 2,
+     "type": "morale"
+    },
+    "melee.*.damageBonus[horses]": {
+     "value": 2,
+     "type": "morale"
+    },
+    "ranged.*.damageBonus[dogs]": {
+     "value": 2,
+     "type": "morale"
+    },
+    "ranged.*.damageBonus[horses]": {
+     "value": 2,
+     "type": "morale"
+    },
+    "attackRollBonus[confirming critical hits on dogs]": 2,
+    "attackRollBonus[confirming critical hits on horses]": 2
    },
    "prerequisites": "Goblin, Handle Animal 1 rank"
   }

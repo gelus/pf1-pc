@@ -458,6 +458,16 @@ const formulaProblems = (formula: string, path: string, reference: Character): A
   for (const {path: ref, mod} of parsed.references) {
     // what another feature gives ({feature:Bravery}, {feature:Bravery:saves.will[fear]}): known once it is applied. a
     // path named must be one ({feature:Bravery:will} is no path)
+    // (what a feature's raises gave this one, written in: rules/picks.ts)
+    if (/^raises:/i.test(ref)) continue;
+    // (the bonus of a type a path has: {bonus:ac:shield}, its path a path)
+    if (/^bonus:/i.test(ref)) {
+      const [, on, type] = ref.split(':');
+      const resolved = on?.trim() ? resolvePath(on.trim(), reference) : {error: 'it names no path'};
+      if ('error' in resolved) problems.push({severity: 'error', path, message: `the formula "${formula}" references {${ref}}: ${resolved.error}`});
+      else if (!type?.trim()) problems.push({severity: 'error', path, message: `the formula "${formula}" references {${ref}}: name the bonus type, {bonus:ac:shield}`});
+      continue;
+    }
     if (/^feature:/i.test(ref)) {
       const [, name, ...on] = ref.split(':');
       if (!name?.trim()) problems.push({severity: 'error', path, message: `the formula "${formula}" references a feature with no name: {feature:<its name>}`});

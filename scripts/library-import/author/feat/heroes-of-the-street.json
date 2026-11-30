@@ -15,11 +15,10 @@
  },
  "Filth Forager": {
   "adjustments": {
-   "savingThrowBonus[diseases]": 4,
-   "savingThrowBonus[any effect that would cause you to become nauseated]": 4,
+   "savingThrowBonus[disease]": 4,
+   "savingThrowBonus[nauseated]": 4,
    "savingThrowBonus[sickened]": 4
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -35,16 +34,20 @@
  "Mud in Your Eye": {},
  "Rat Catcher": {
   "adjustments": {
-   "attackRollBonus[such creatures]": 1,
-   "melee.*.damageBonus[such creatures]": 1,
-   "ranged.*.damageBonus[such creatures]": 1
+   "ac[creatures two sizes smaller]": {
+    "value": 1,
+    "type": "dodge"
+   },
+   "attackRollBonus[creatures two sizes smaller]": 1,
+   "melee.*.damageBonus[creatures two sizes smaller]": 1,
+   "ranged.*.damageBonus[creatures two sizes smaller]": 1
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "half damage from swarms, and its attack on a swarm, are told here"
  },
  "Subtle Devices": {
   "descriptionOnly": "no path: the –4 is on the Stealth check its trigger makes"
@@ -52,17 +55,16 @@
  "Throat Slicer": {},
  "Underworld Connections": {
   "adjustments": {
-   "skills.knowledge.subSkills.dungeoneering.value": 2,
+   "skills.knowledge.subSkills.dungeoneering.value[underground]": 2,
+   "skills.knowledge.subSkills.dungeoneering.value[urban terrain]": 2,
    "skills.survival.value[underground]": 2,
-   "skills.survival.value[in urban terrain]": 2
+   "skills.survival.value[urban terrain]": 2
   },
-  "drafted": true,
   "examples": [
    {
-    "expect": {
-     "skills.knowledge.subSkills.dungeoneering.value": 2
-    }
+    "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "its +4 on a check its settlement's modifiers change is told here"
  }
 }

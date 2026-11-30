@@ -14,9 +14,7 @@
  },
  "examples": [
   {
-   "expect": {
-    "skills.bluff.value": 3
-   }
+   "expect": {}
   }
  ],
  "data": {
@@ -24,20 +22,17 @@
    "name": "Shrouded in Mystery",
    "description": "You gain a +2 insight bonus on Will saves against mind-affecting spells and effects and a +3 insight bonus on Bluff checks. Both benefits apply only against humanoid creatures of races other than your own.",
    "adjustments": {
-    "saves.will[mind-affecting spells]": {
-     "value": 2,
-     "type": "insight"
-    },
     "saves.will[mind-affecting]": {
      "value": 2,
      "type": "insight"
     },
-    "skills.bluff.value": {
+    "skills.bluff.value[other races]": {
      "value": 3,
      "type": "insight"
     }
    },
-   "prerequisites": "Bluff 1 rank; Disguise 1 rank; kitsune, nagaji, samsaran, tengu, or wayang"
+   "prerequisites": "Bluff 1 rank; Disguise 1 rank; kitsune, nagaji, samsaran, tengu, or wayang",
+   "descriptionOnly": "both only against humanoids of races other than its own"
   }
  }
 }

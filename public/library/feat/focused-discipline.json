@@ -28,8 +28,25 @@
    "name": "Focused Discipline",
    "description": "You gain a +2 bonus on all saving throws against fear effects. Whenever a fear effect targets you and fails to affect you (either because of a successful saving throw or because of immunity to fear), you gain a +2 morale bonus on attack rolls, weapon damage rolls, and CMB checks against the creature that attempted to use the fear affect on you for 1 round.",
    "adjustments": {
-    "savingThrowBonus[fear]": 2
-   }
+    "savingThrowBonus[fear]": 2,
+    "attackRollBonus[a fear's failed source]": {
+     "value": 2,
+     "type": "morale"
+    },
+    "melee.*.damageBonus[a fear's failed source]": {
+     "value": 2,
+     "type": "morale"
+    },
+    "ranged.*.damageBonus[a fear's failed source]": {
+     "value": 2,
+     "type": "morale"
+    },
+    "cmb[a fear's failed source]": {
+     "value": 2,
+     "type": "morale"
+    }
+   },
+   "descriptionOnly": "for 1 round after a fear effect fails to affect it, against that creature"
   }
  }
 }

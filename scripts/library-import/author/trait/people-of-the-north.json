@@ -11,7 +11,6 @@
    },
    "skills.use magic device.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -24,29 +23,21 @@
  },
  "big-game-hunter": {
   "adjustments": {
-   "melee.*.damageBonus[Large]": {
+   "melee.*.damageBonus[large animals]": {
     "value": 1,
     "type": "trait"
    },
-   "melee.*.damageBonus[larger creatures of the animal type]": {
-    "value": 1,
-    "type": "trait"
-   },
-   "ranged.*.damageBonus[Large]": {
-    "value": 1,
-    "type": "trait"
-   },
-   "ranged.*.damageBonus[larger creatures of the animal type]": {
+   "ranged.*.damageBonus[large animals]": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "animals of Large size or larger"
  },
  "blood-of-giants": {
   "adjustments": {
@@ -58,12 +49,11 @@
     "value": 1,
     "type": "trait"
    },
-   "cmd[bull overrun combat maneuvers]": {
+   "cmd[overrun]": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -75,9 +65,12 @@
    "skills.profession.subSkills.sailor.value": {
     "value": 1,
     "type": "trait"
+   },
+   "attackRollBonus[aboard ships]": {
+    "value": 1,
+    "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -97,12 +90,12 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "its parents' racial or ethnic languages are picked with its languages"
  },
  "chillblight-emissary": {
   "adjustments": {
@@ -112,25 +105,19 @@
  },
  "failed-winter-witch-apprentice": {
   "adjustments": {
-   "skills.knowledge.subSkills.arcana.value[identify spells]": {
+   "skills.knowledge.subSkills.arcana.value[identify cold magic]": {
     "value": 1,
     "type": "trait"
    },
-   "skills.knowledge.subSkills.arcana.value[identify magical effects with the cold descriptor]": {
+   "skills.spellcraft.value[identify cold magic]": {
     "value": 1,
     "type": "trait"
    },
-   "skills.spellcraft.value[identify spells]": {
-    "value": 1,
-    "type": "trait"
-   },
-   "skills.spellcraft.value[identify magical effects with the cold descriptor]": {
-    "value": 1,
-    "type": "trait"
-   },
-   "skills.{choice:class-skill}.classSkill": true
+   "skills.{choice:class-skill}.classSkill": true,
+   "languages": [
+    "{choice:language}"
+   ]
   },
-  "drafted": true,
   "choices": [
    {
     "id": "class-skill",
@@ -140,16 +127,27 @@
      "knowledge (arcana)",
      "spellcraft"
     ]
+   },
+   {
+    "id": "language",
+    "kind": "text",
+    "label": "Failed Winter Witch Apprentice: the bonus language",
+    "options": [
+     "Hallit",
+     "Skald"
+    ]
    }
   ],
   "examples": [
    {
     "choices": {
-     "class-skill": "knowledge (arcana)"
+     "class-skill": "knowledge (arcana)",
+     "language": "Skald"
     },
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "to identify spells and magical effects with the cold descriptor"
  },
  "glint-tongued": {
   "adjustments": {
@@ -182,7 +180,6 @@
    },
    "skills.sense motive.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -233,13 +230,12 @@
     "value": 1,
     "type": "trait"
    },
-   "skills.knowledge.subSkills.nobility.value[related to the Irrisen aristocracy]": {
+   "skills.knowledge.subSkills.nobility.value[Irrisen aristocracy]": {
     "value": 1,
     "type": "trait"
    },
    "skills.intimidate.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -278,9 +274,11 @@
     "value": 1,
     "type": "trait"
    },
-   "skills.{choice:class-skill}.classSkill": true
+   "skills.{choice:class-skill}.classSkill": true,
+   "languages": [
+    "{choice:language}"
+   ]
   },
-  "drafted": true,
   "choices": [
    {
     "id": "class-skill",
@@ -290,12 +288,18 @@
      "knowledge (geography)",
      "knowledge (local)"
     ]
+   },
+   {
+    "id": "language",
+    "kind": "text",
+    "label": "Restless Wayfarer: the additional language"
    }
   ],
   "examples": [
    {
     "choices": {
-     "class-skill": "knowledge (geography)"
+     "class-skill": "knowledge (geography)",
+     "language": "Skald"
     },
     "expect": {
      "skills.knowledge.subSkills.geography.value": 1,
@@ -375,25 +379,24 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "the miss chance it takes from concealment is 10% less, told here"
  },
  "storied-scars": {
   "adjustments": {
-   "skills.diplomacy.value[interact with other Kellids]": {
+   "skills.diplomacy.value[Kellids]": {
     "value": 1,
     "type": "trait"
    },
-   "skills.intimidate.value[dealing with non-Kellid peoples]": {
+   "skills.intimidate.value[non-Kellids]": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -426,7 +429,6 @@
    },
    "skills.sense motive.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -434,29 +436,26 @@
      "skills.sense motive.classSkill": true
     }
    }
-  ]
+  ],
+  "descriptionOnly": "its 1d4 hex nails are gear it starts with"
  },
  "warded-against-witchery": {
   "adjustments": {
-   "savingThrowBonus[the spells abilities]": {
+   "savingThrowBonus[evil arcane spellcasters]": {
     "value": 1,
     "type": "trait"
    },
-   "savingThrowBonus[the spell-like abilities]": {
-    "value": 1,
-    "type": "trait"
-   },
-   "skills.spellcraft.value[identify spells cast by evil arcane spellcasters]": {
+   "skills.spellcraft.value[identify evil arcane spells]": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "against their spells, spell-like and supernatural abilities, and to identify the spells they cast"
  },
  "wary-of-danger": {
   "adjustments": {
@@ -465,7 +464,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -476,20 +474,19 @@
  },
  "whitethrone-gourmand": {
   "adjustments": {
-   "savingThrowBonus[any effect causing the nauseated condition]": {
+   "savingThrowBonus[nausea]": {
     "value": 1,
     "type": "trait"
    },
-   "savingThrowBonus[any effect causing the sickened condition]": {
+   "savingThrowBonus[sickness]": {
     "value": 1,
     "type": "trait"
    },
-   "savingThrowBonus[all ingested poisons]": {
+   "savingThrowBonus[ingested poisons]": {
     "value": 1,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}

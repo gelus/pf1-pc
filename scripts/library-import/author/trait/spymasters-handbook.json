@@ -40,18 +40,30 @@
  },
  "deep-cover": {
   "adjustments": {
-   "skills.bluff.classSkill": true,
-   "skills.disguise.classSkill": true
+   "skills.{choice:skill}.classSkill": true
   },
-  "drafted": true,
+  "choices": [
+   {
+    "id": "skill",
+    "kind": "text",
+    "label": "Deep Cover: the class skill",
+    "options": [
+     "bluff",
+     "disguise"
+    ]
+   }
+  ],
   "examples": [
    {
+    "choices": {
+     "skill": "bluff"
+    },
     "expect": {
-     "skills.bluff.classSkill": true,
-     "skills.disguise.classSkill": true
+     "skills.bluff.classSkill": true
     }
    }
-  ]
+  ],
+  "descriptionOnly": "taking 10 on Bluff and Disguise to keep its cover identity is told here"
  },
  "divine-confidante": {
   "adjustments": {
@@ -219,17 +231,17 @@
  "wary-eye": {},
  "winter-witchcraft-survivor": {
   "adjustments": {
-   "savingThrowBonus[the fear effects of creatures with the cold subtype]": {
+   "savingThrowBonus[fear from cold creatures]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "its cold resistance 5 holds only against the first cold damage it takes each day, told here"
  },
  "youthful-infiltrator": {
   "adjustments": {

@@ -12,8 +12,21 @@
  },
  "Blinded Competence": {},
  "Blinded Master": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "adjustments": {
+   "senses.blindsight": {
+    "value": 30,
+    "if": [
+     "Blinded Blade Style",
+     "Blinded"
+    ]
+   }
+  },
+  "examples": [
+   {
+    "expect": {}
+   }
+  ],
+  "descriptionOnly": "the blindsight holds in Blinded Blade Style while it can't see (switch on Blinded); half its character level added to the DCs of Bluff checks to feint it is the feinter's DC, at the table"
  },
  "Cloak and Dagger Style": {},
  "Cloak and Dagger Subterfuge": {},
@@ -49,6 +62,7 @@
  "Flexible Shadow Jump": {},
  "Improved Shadowy Resistance": {
   "adjustments": {
+   "energyResistance.negative": 5,
    "savingThrowBonus[death]": {
     "value": 2,
     "type": "racial"
@@ -60,27 +74,29 @@
    "savingThrowBonus[negative energy]": {
     "value": 2,
     "type": "racial"
+   },
+   "savingThrowBonus[necromancy]": {
+    "value": 2,
+    "type": "racial"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "losing no hit points to a negative level is told here"
  },
  "Shadow Magic Defense": {
   "adjustments": {
-   "savingThrowBonus[spells]": 2,
-   "savingThrowBonus[spell-like abilities with the shadow descriptor]": 2,
-   "savingThrowBonus[spell-like abilities of the illusion (shadow) subschool]": 2
+   "savingThrowBonus[shadow]": 2
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "against shadow spells and spell-like abilities, and those of the illusion (shadow) subschool; 20% less of a shadow spell's damage after a successful save is at the table"
  },
  "Snuffing Spell": {},
  "Surface Scout": {

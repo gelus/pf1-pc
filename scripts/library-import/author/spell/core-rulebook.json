@@ -59,6 +59,7 @@
  "Analyze Dweomer": {},
  "Animal Growth": {
   "adjustments": {
+   "size": 1,
    "abilityScores.str": {
     "value": 8,
     "type": "size"
@@ -70,9 +71,13 @@
    "abilityScores.dex": {
     "value": -2,
     "type": "size"
+   },
+   "ac": {
+    "value": 2,
+    "type": "natural armor increase"
    }
   },
-  "drafted": true
+  "descriptionOnly": "its natural armor rises by 2; the size rule gives the larger size's modifiers to AC, attacks and damage, and the extra 2 hit points a Hit Die come with the Con"
  },
  "Animal Messenger": {},
  "Animal Shapes": {},
@@ -104,8 +109,7 @@
   "adjustments": {
    "attackRollBonus": -1,
    "savingThrowBonus[fear]": -1
-  },
-  "drafted": true
+  }
  },
  "Banishment": {
   "descriptionOnly": "no path: +1 on its caster level check and +2 to its DC for each object it presents, at the table"
@@ -125,8 +129,7 @@
     "value": 4,
     "type": "enhancement"
    }
-  },
-  "drafted": true
+  }
  },
  "Beast Shape I": {
   "adjustments": {
@@ -229,8 +232,7 @@
   "descriptionOnly": "no path: its effects by Hit Dice (the caster level, –1, –5 and –10), the weakened Strength loss and the banishment's –4 on the save are the nonevil creatures' in the area; the 3d6 + 1 a caster level damage (+25 at most) on a save is rolled at the table"
  },
  "Bleed": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: a stable dying creature at –1 or fewer hit points resumes dying, 1 point of damage a round, at the table"
  },
  "Bless": {
   "adjustments": {
@@ -258,12 +260,10 @@
  },
  "Blur": {},
  "Break Enchantment": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: its caster level check (+15 at most) against DC 11 + the effect's caster level frees the creature, at the table"
  },
  "Breath of Life": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: its healing, 5d8 + 1 a caster level (+25 at most), and the temporary negative level of a creature it brings back, at the table"
  },
  "Bull's Strength": {
   "adjustments": {
@@ -271,8 +271,7 @@
     "value": 4,
     "type": "enhancement"
    }
-  },
-  "drafted": true
+  }
  },
  "Burning Hands": {},
  "Call Lightning": {},
@@ -284,8 +283,7 @@
     "value": 4,
     "type": "enhancement"
    }
-  },
-  "drafted": true
+  }
  },
  "Cause Fear": {},
  "Chain Lightning": {},
@@ -312,9 +310,11 @@
    "savingThrowBonus": {
     "value": 4,
     "type": "resistance"
-   }
+   },
+   "spellResistance[lawful spells]": 25,
+   "spellResistance[lawful creatures]": 25
   },
-  "drafted": true
+  "descriptionOnly": "its protection from possession and mental influence, as protection from law, and the confusion of a lawful creature striking it in melee are told here"
  },
  "Clone": {},
  "Cloudkill": {},
@@ -355,43 +355,34 @@
    "skillCheckBonus": -2,
    "melee.*.damageBonus": -2,
    "ranged.*.damageBonus": -2
-  },
-  "drafted": true
+  }
  },
  "Crushing Hand": {
   "descriptionOnly": "no path: the hand's CMB, CMD and damage are its own"
  },
  "Cure Critical Wounds": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: its healing, 4d8 + 1 a caster level (+20 at most), and the same as damage to undead, at the table"
  },
  "Cure Critical Wounds, Mass": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: its healing, 4d8 + 1 a caster level (+40 at most) on each creature, and the same as damage to undead, at the table"
  },
  "Cure Light Wounds": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: its healing, 1d8 + 1 a caster level (+5 at most), and the same as damage to undead, at the table"
  },
  "Cure Light Wounds, Mass": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: its healing, 1d8 + 1 a caster level (+25 at most) on each creature, and the same as damage to undead, at the table"
  },
  "Cure Moderate Wounds": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: its healing, 2d8 + 1 a caster level (+10 at most), and the same as damage to undead, at the table"
  },
  "Cure Moderate Wounds, Mass": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: its healing, 2d8 + 1 a caster level (+30 at most) on each creature, and the same as damage to undead, at the table"
  },
  "Cure Serious Wounds": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: its healing, 3d8 + 1 a caster level (+15 at most), and the same as damage to undead, at the table"
  },
  "Cure Serious Wounds, Mass": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: its healing, 3d8 + 1 a caster level (+35 at most) on each creature, and the same as damage to undead, at the table"
  },
  "Curse Water": {},
  "Dancing Lights": {},
@@ -416,16 +407,16 @@
  },
  "Death Ward": {
   "adjustments": {
-   "savingThrowBonus[all death spells]": {
+   "savingThrowBonus[death effects]": {
     "value": 4,
     "type": "morale"
    },
-   "savingThrowBonus[all death magical death]": {
-    "value": 4,
-    "type": "morale"
-   }
+   "immunities": [
+    "energy drain",
+    "negative energy"
+   ]
   },
-  "drafted": true
+  "descriptionOnly": "a save against death effects even when none is allowed, and no penalties from negative levels it already has, at the table"
  },
  "Deathwatch": {},
  "Deep Slumber": {},
@@ -493,12 +484,12 @@
  "Dispel Chaos": {},
  "Dispel Evil": {
   "adjustments": {
-   "ac[attacks by evil creatures]": {
+   "ac[evil creatures]": {
     "value": 4,
     "type": "deflection"
    }
   },
-  "drafted": true
+  "descriptionOnly": "its touch that drives an evil outsider home or dispels an evil enchantment ends it, at the table"
  },
  "Dispel Good": {},
  "Dispel Law": {},
@@ -562,8 +553,7 @@
     "value": 4,
     "type": "enhancement"
    }
-  },
-  "drafted": true
+  }
  },
  "Eagle's Splendor, Mass": {},
  "Earthquake": {},
@@ -696,11 +686,10 @@
   "adjustments": {
    "skills.stealth.value": -20
   },
-  "drafted": true
+  "descriptionOnly": "no concealment from darkness, blur, displacement or invisibility while outlined, at the table"
  },
  "False Life": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: its temporary hit points, 1d10 + 1 a caster level (+10 at most), rolled at the table"
  },
  "False Vision": {},
  "Fear": {},
@@ -729,27 +718,22 @@
  },
  "Find the Path": {},
  "Finger of Death": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: its damage, 10 a caster level, or 3d6 + 1 a caster level on a Fortitude save, at the table"
  },
  "Fire Seeds": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: the acorn grenades' fire damage (1d4 a caster level, 20d4 at most, 10d4 an acorn) and the holly berries' 1d8 + 1 a caster level, at the table"
  },
  "Fire Shield": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: the attacker's 1d6 + 1 a caster level damage (+15 at most); the pick of a chill or warm shield halves the fire or cold damage taken (none on a Reflex save), at the table"
  },
  "Fire Storm": {},
  "Fire Trap": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: the explosion's fire damage, 1d4 + 1 a caster level (+20 at most), and the DC 25 + spell level to find and disable it, at the table"
  },
  "Fireball": {},
  "Flame Arrow": {},
  "Flame Blade": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: the blade's fire damage, 1d8 + 1 per two caster levels (+10 at most), is its touch attack's, at the table"
  },
  "Flame Strike": {},
  "Flaming Sphere": {},
@@ -778,9 +762,13 @@
    "ac": {
     "value": 2,
     "type": "insight"
+   },
+   "saves.ref": {
+    "value": 2,
+    "type": "insight"
    }
   },
-  "drafted": true
+  "descriptionOnly": "the caster's alone, lost with its Dex bonus to AC; never surprised or flat-footed, at the table"
  },
  "Form of the Dragon I": {
   "adjustments": {
@@ -898,8 +886,7 @@
     "value": 4,
     "type": "enhancement"
    }
-  },
-  "drafted": true
+  }
  },
  "Freedom": {},
  "Freedom of Movement": {},
@@ -929,6 +916,10 @@
  "Ghoul Touch": {},
  "Giant Form I": {
   "adjustments": {
+   "size": {
+    "value": 5,
+    "mode": "set"
+   },
    "abilityScores.str": {
     "value": 6,
     "type": "size"
@@ -937,22 +928,27 @@
    "abilityScores.con": {
     "value": 4,
     "type": "size"
-   }
+   },
+   "ac": {
+    "value": 4,
+    "type": "natural armor"
+   },
+   "senses.low-light vision": 0
   },
-  "drafted": true
+  "descriptionOnly": "a Large giant; what its form has is told here: darkvision 60 feet, rend (2d6), regeneration 5, rock catching and throwing (2d6), resistance 20 to the elements it is immune or resistant to, and its vulnerabilities"
  },
  "Giant Vermin": {},
  "Glibness": {
   "adjustments": {
-   "skills.bluff.value[convince another of the truth of your words]": 20
+   "skills.bluff.value[convincing lies]": 20
   },
-  "drafted": true
+  "descriptionOnly": "no other use of Bluff; the caster level check against DC 15 + its caster level is the one of a magic that detects its lies, at the table"
  },
  "Glitterdust": {
   "adjustments": {
    "skills.stealth.value": -40
   },
-  "drafted": true
+  "descriptionOnly": "on every creature in the dust; the blindness of a failed Will save is told here"
  },
  "Globe of Invulnerability": {},
  "Glyph of Warding": {},
@@ -982,8 +978,7 @@
     "value": 2,
     "type": "morale"
    }
-  },
-  "drafted": true
+  }
  },
  "Goodberry": {},
  "Grasping Hand": {
@@ -1013,9 +1008,10 @@
  "Gust of Wind": {
   "adjustments": {
    "skills.fly.value": -4,
-   "skills.perception.value[the area of a gust of wind]": -4
+   "skills.perception.value": -4,
+   "rangedAttackRollBonus": -4
   },
-  "drafted": true
+  "descriptionOnly": "while in the gust, the Fly penalty a flying creature's; the Fly DCs 25 and 20, the Strength DC 15 and the small creatures blown away or knocked down are told here"
  },
  "Hallow": {
   "descriptionOnly": "no path: an area's: its +4 sacred bonus and the –4 are on the DCs to resist positive and negative channeled energy in it; the spell effect it fixes is that spell's, and the magic circle against evil is told here"
@@ -1082,8 +1078,7 @@
     "value": 2,
     "type": "morale"
    }
-  },
-  "drafted": true
+  }
  },
  "Hide from Animals": {},
  "Hide from Undead": {},
@@ -1103,9 +1098,11 @@
    "savingThrowBonus": {
     "value": 4,
     "type": "resistance"
-   }
+   },
+   "spellResistance[evil spells]": 25,
+   "spellResistance[evil creatures]": 25
   },
-  "drafted": true
+  "descriptionOnly": "its protection from possession and mental influence, as protection from evil, and the blindness of a evil creature striking it in melee are told here"
  },
  "Holy Smite": {},
  "Holy Sword": {
@@ -1127,16 +1124,12 @@
  },
  "Identify": {
   "adjustments": {
-   "skills.spellcraft.value[identify the properties]": {
-    "value": 10,
-    "type": "enhancement"
-   },
-   "skills.spellcraft.value[identify the command words of magic items in your possession]": {
+   "skills.spellcraft.value[identify magic items]": {
     "value": 10,
     "type": "enhancement"
    }
   },
-  "drafted": true
+  "descriptionOnly": "on magic items in its possession, their properties and command words; as detect magic otherwise"
  },
  "Illusory Script": {},
  "Illusory Wall": {},
@@ -1147,20 +1140,16 @@
  },
  "Incendiary Cloud": {},
  "Inflict Critical Wounds": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: its damage, 4d8 + 1 a caster level (+20 at most), healing undead instead, at the table"
  },
  "Inflict Light Wounds": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: its damage, 1d8 + 1 a caster level (+5 at most), healing undead instead, at the table"
  },
  "Inflict Moderate Wounds": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: its damage, 2d8 + 1 a caster level (+10 at most), healing undead instead, at the table"
  },
  "Inflict Serious Wounds": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: its damage, 3d8 + 1 a caster level (+15 at most), healing undead instead, at the table"
  },
  "Insanity": {},
  "Insect Plague": {},
@@ -1209,7 +1198,7 @@
    "ac": -4,
    "saves.ref": -10
   },
-  "drafted": true
+  "descriptionOnly": "no shield's AC bonus while dancing, and attacks of opportunity provoked each round, at the table"
  },
  "Jump": {
   "adjustments": {
@@ -1257,8 +1246,7 @@
     "value": 4,
     "type": "armor"
    }
-  },
-  "drafted": true
+  }
  },
  "Mage Hand": {},
  "Mage's Disjunction": {
@@ -1293,58 +1281,19 @@
  "Magic Circle against Good": {},
  "Magic Circle against Law": {},
  "Magic Fang": {
-  "adjustments": {
-   "attackRollBonus": {
-    "value": 1,
-    "type": "enhancement"
-   },
-   "melee.*.damageBonus": {
-    "value": 1,
-    "type": "enhancement"
-   },
-   "ranged.*.damageBonus": {
-    "value": 1,
-    "type": "enhancement"
-   }
-  },
-  "drafted": true
+  "descriptionOnly": "no path: its +1 enhancement bonus on attack and damage rolls is the one natural weapon's or unarmed strike's it picks, at the table"
  },
  "Magic Jar": {},
  "Magic Missile": {},
  "Magic Mouth": {},
  "Magic Stone": {
-  "adjustments": {
-   "attackRollBonus": {
-    "value": 1,
-    "type": "enhancement"
-   },
-   "melee.*.damageBonus": {
-    "value": 1,
-    "type": "enhancement"
-   },
-   "ranged.*.damageBonus": {
-    "value": 1,
-    "type": "enhancement"
-   }
-  },
-  "drafted": true
+  "descriptionOnly": "no path: its +1 enhancement bonus on attack and damage rolls is the pebbles' own (1d6+1 damage, 2d6+2 against undead), at the table"
  },
  "Magic Vestment": {
   "descriptionOnly": "no path: its +1 enhancement bonus per four caster levels (+5 at most at 20th) is the armor's or shield's own, at the table"
  },
  "Magic Weapon": {
-  "adjustments": {
-   "attackRollBonus": 1,
-   "melee.*.damageBonus": {
-    "value": 1,
-    "type": "enhancement"
-   },
-   "ranged.*.damageBonus": {
-    "value": 1,
-    "type": "enhancement"
-   }
-  },
-  "drafted": true
+  "descriptionOnly": "no path: its +1 enhancement bonus on attack and damage rolls is the weapon's own, at the table"
  },
  "Make Whole": {},
  "Mark of Justice": {},
@@ -1357,16 +1306,12 @@
  },
  "Mind Blank": {
   "adjustments": {
-   "savingThrowBonus[all mind-affecting spells]": {
-    "value": 8,
-    "type": "resistance"
-   },
-   "savingThrowBonus[all mind-affecting]": {
+   "savingThrowBonus[mind-affecting]": {
     "value": 8,
     "type": "resistance"
    }
   },
-  "drafted": true
+  "descriptionOnly": "its protection from divination and scrying is told here"
  },
  "Mind Fog": {
   "adjustments": {
@@ -1390,8 +1335,7 @@
  "Move Earth": {},
  "Neutralize Poison": {},
  "Nightmare": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: its 1d10 damage, the fatigue and no arcane spells regained for 24 hours; the Will save modifiers by knowledge and connection (+10 to –10) are the subject's save, at the table"
  },
  "Nondetection": {},
  "Obscure Object": {},
@@ -1415,8 +1359,7 @@
     "value": 4,
     "type": "enhancement"
    }
-  },
-  "drafted": true
+  }
  },
  "Pass without Trace": {},
  "Passwall": {},
@@ -1488,8 +1431,7 @@
  "Polar Ray": {},
  "Polymorph": {},
  "Polymorph Any Object": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: as greater polymorph; its duration factors (+5, +2) and the scores of 10 and 5 it gives a form without them, at the table"
  },
  "Polymorph, Greater": {},
  "Power Word Blind": {},
@@ -1551,7 +1493,7 @@
  },
  "Protection from Spells": {
   "adjustments": {
-   "savingThrowBonus[spells abilities]": {
+   "savingThrowBonus[spells]": {
     "value": 8,
     "type": "resistance"
    },
@@ -1559,16 +1501,14 @@
     "value": 8,
     "type": "resistance"
    }
-  },
-  "drafted": true
+  }
  },
  "Prying Eyes": {
   "adjustments": {},
   "descriptionOnly": "no path: the eyes' own numbers"
  },
  "Prying Eyes, Greater": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: the eyes' Perception modifier (+25 at most) and true seeing are their own"
  },
  "Purify Food and Drink": {},
  "Pyrotechnics": {
@@ -1576,8 +1516,7 @@
   "descriptionOnly": "no path: the penalties of those caught in its smoke, at the table"
  },
  "Quench": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: its dispel check (+15 at most) against DC 11 + the fire spell's caster level, and 1d6 a caster level damage (10d6 at most) to fire creatures, at the table"
  },
  "Rage": {
   "adjustments": {
@@ -1595,7 +1534,7 @@
    },
    "ac": -2
   },
-  "drafted": true
+  "descriptionOnly": "otherwise as a barbarian's rage, with no fatigue after, at the table"
  },
  "Rainbow Pattern": {},
  "Raise Dead": {},
@@ -1623,8 +1562,7 @@
  },
  "Refuge": {},
  "Regenerate": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: its healing, 4d8 + 1 a caster level (+35 at most), and the regrown members, no fatigue or nonlethal damage, at the table"
  },
  "Reincarnate": {
   "descriptionOnly": "no path: the table's Str, Dex and Con adjustments (+4 to –4) are the new body's race, the one the d% roll gives, after the old race's are taken away; its two permanent negative levels are told here"
@@ -1682,8 +1620,7 @@
     "value": 1,
     "type": "resistance"
    }
-  },
-  "drafted": true
+  }
  },
  "Restoration": {},
  "Resurrection": {},
@@ -1715,8 +1652,7 @@
  },
  "Rope Trick": {},
  "Rusting Grasp": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: the 1d6 of a metal armor's AC it destroys and its 3d6 + 1 a caster level damage (+15 at most) to a ferrous creature, at the table"
  },
  "Sanctuary": {},
  "Scare": {},
@@ -1750,7 +1686,7 @@
     "type": "shield"
    }
   },
-  "drafted": true
+  "descriptionOnly": "it also negates magic missile and counts against incorporeal touch attacks"
  },
  "Shield Other": {
   "adjustments": {
@@ -1763,7 +1699,7 @@
     "type": "resistance"
    }
   },
-  "drafted": true
+  "descriptionOnly": "the subject's; half its hit point damage is taken by the caster, at the table"
  },
  "Shield of Faith": {
   "adjustments": {
@@ -1783,26 +1719,14 @@
    "savingThrowBonus": {
     "value": 4,
     "type": "resistance"
-   }
+   },
+   "spellResistance[chaotic spells]": 25,
+   "spellResistance[chaotic creatures]": 25
   },
-  "drafted": true
+  "descriptionOnly": "its protection from possession and mental influence, as protection from chaos, and the slowing of a chaotic creature striking it in melee are told here"
  },
  "Shillelagh": {
-  "adjustments": {
-   "attackRollBonus": {
-    "value": 1,
-    "type": "enhancement"
-   },
-   "melee.*.damageBonus": {
-    "value": 1,
-    "type": "enhancement"
-   },
-   "ranged.*.damageBonus": {
-    "value": 1,
-    "type": "enhancement"
-   }
-  },
-  "drafted": true
+  "descriptionOnly": "no path: its +1 enhancement bonus on attack and damage rolls and its damage as two sizes larger are the club's or quarterstaff's own, in the caster's hands, at the table"
  },
  "Shocking Grasp": {
   "adjustments": {
@@ -1816,8 +1740,7 @@
  "Silent Image": {},
  "Simulacrum": {},
  "Slay Living": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: its damage, 12d6 + 1 a caster level, or 3d6 + 1 a caster level on a Fortitude save, at the table"
  },
  "Sleep": {},
  "Sleet Storm": {},
@@ -1871,8 +1794,7 @@
   "descriptionOnly": "no path: the force weapon's: 1d8 force damage + 1 per three caster levels (+5 at most), its attack the caster's base attack bonus + Wisdom modifier, touch AC 12"
  },
  "Stabilize": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: a creature at –1 or fewer hit points stabilizes, at the table"
  },
  "Statue": {},
  "Status": {},
@@ -1907,7 +1829,7 @@
    "skillCheckBonus": -4,
    "abilityCheckBonus": -4
   },
-  "drafted": true
+  "descriptionOnly": "in the symbol's radius and for 1 hour after leaving it; the DC 30 to find and disable it is told here"
  },
  "Symbol of Persuasion": {},
  "Symbol of Sleep": {},
@@ -1937,6 +1859,10 @@
     "value": 4,
     "type": "enhancement"
    },
+   "abilityScores.con": {
+    "value": 4,
+    "type": "enhancement"
+   },
    "ac": {
     "value": 4,
     "type": "natural armor"
@@ -1944,17 +1870,20 @@
    "saves.fort": {
     "value": 5,
     "type": "competence"
-   }
+   },
+   "bab": {
+    "value": "{level}",
+    "mode": "set"
+   },
+   "proficiencies.weapons": [
+    "simple",
+    "martial"
+   ]
   },
-  "drafted": true
+  "descriptionOnly": "no spellcasting or spell completion and activation items while it lasts, at the table"
  },
  "Transmute Metal to Wood": {
-  "adjustments": {
-   "attackRollBonus": -2,
-   "melee.*.damageBonus": -2,
-   "ranged.*.damageBonus": -2
-  },
-  "drafted": true
+  "descriptionOnly": "no path: its –2 on attack and damage rolls is the wooden weapon's, and the 2 less armor bonus the wooden armor's, at the table"
  },
  "Transmute Mud to Rock": {},
  "Transmute Rock to Mud": {
@@ -2008,9 +1937,11 @@
    "savingThrowBonus": {
     "value": 4,
     "type": "resistance"
-   }
+   },
+   "spellResistance[good spells]": 25,
+   "spellResistance[good creatures]": 25
   },
-  "drafted": true
+  "descriptionOnly": "its protection from possession and mental influence, as protection from good, and the 1d6 Strength damage of a good creature striking it in melee are told here"
  },
  "Unholy Blight": {},
  "Unseen Servant": {},
@@ -2021,20 +1952,17 @@
  "Ventriloquism": {},
  "Virtue": {},
  "Vision": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: its caster level check (+25 at most) against DC 20, 25 or 30, and the fatigue after, at the table"
  },
  "Wail of the Banshee": {},
  "Wall of Fire": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: the wall's fire damage, 2d4 and 1d4 by distance, and 2d6 + 1 a caster level (+20 at most) to who passes through, double to undead, at the table"
  },
  "Wall of Force": {
   "descriptionOnly": "no path: the wall's: immune to dispel magic, hardness 30 and 20 hit points per caster level"
  },
  "Wall of Ice": {
-  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
-  "drafted": true
+  "descriptionOnly": "no path: the wall's 3 hit points an inch, the DC 15 + caster level to break through, and 1d6 + 1 a caster level cold damage to who steps through, at the table"
  },
  "Wall of Iron": {
   "descriptionOnly": "no path: the wall's hit points and DCs are its own"
@@ -2044,10 +1972,7 @@
  },
  "Wall of Thorns": {},
  "Warp Wood": {
-  "adjustments": {
-   "attackRollBonus": -4
-  },
-  "drafted": true
+  "descriptionOnly": "no path: its –4 on attack rolls is the warped melee weapon's, at the table"
  },
  "Water Breathing": {},
  "Water Walk": {},

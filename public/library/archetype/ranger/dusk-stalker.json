@@ -48,10 +48,21 @@
    {
     "name": "Shadow Guide",
     "description": "When a dusk stalker gains the favored terrain ability, that ability is modified in the following ways. At 3rd level, a dusk stalker picks his primary terrain normally, but only gains a +1 bonus on those checks while on a plane other than the Shadow Plane, and gains a +3 bonus on those checks while on the Shadow Plane. Each time he chooses to add a bonus in a favored terrain, he gains a +1 bonus on those checks while on a plane other than the Shadow Plane, and gains a +3 bonus on those checks while on the Shadow Plane. This ability modifies favored terrain.",
-    "adjustments": {},
+    "adjustments": {
+     "init[{pick:Favored Terrain}]": "0 - floor({pick.amount} / 2)",
+     "init[{pick:Favored Terrain} on the Shadow Plane]": "{pick.amount}",
+     "skills.knowledge.subSkills.geography.value[{pick:Favored Terrain}]": "0 - floor({pick.amount} / 2)",
+     "skills.knowledge.subSkills.geography.value[{pick:Favored Terrain} on the Shadow Plane]": "{pick.amount}",
+     "skills.perception.value[{pick:Favored Terrain}]": "0 - floor({pick.amount} / 2)",
+     "skills.perception.value[{pick:Favored Terrain} on the Shadow Plane]": "{pick.amount}",
+     "skills.stealth.value[{pick:Favored Terrain}]": "0 - floor({pick.amount} / 2)",
+     "skills.stealth.value[{pick:Favored Terrain} on the Shadow Plane]": "{pick.amount}",
+     "skills.survival.value[{pick:Favored Terrain}]": "0 - floor({pick.amount} / 2)",
+     "skills.survival.value[{pick:Favored Terrain} on the Shadow Plane]": "{pick.amount}"
+    },
     "gainedAt": 3,
     "shownIn": "specialQuality",
-    "descriptionOnly": "no path: each favored terrain's bonus becomes +1 off the Shadow Plane and +3 on it (in place of 2): a bonus in a terrain and on a plane at once is two situations, which one variant can't name, and an archetype's feature keeps no picks of favored terrain"
+    "descriptionOnly": "changes favored terrain: each terrain's +2 a step becomes +1 off the Shadow Plane and +3 on it (half its bonus taken away in the terrain, its bonus again in the terrain on the Shadow Plane)"
    },
    {
     "name": "Shadow Bond",

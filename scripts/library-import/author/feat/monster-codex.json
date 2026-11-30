@@ -4,7 +4,7 @@
    "melee.*.toHitBonus[dwarves]": 2,
    "melee.*.toHitBonus[gnomes]": 2
   },
-  "drafted": true,
+  "descriptionOnly": "taken twice, it is two feats and each gives its +2",
   "examples": [
    {
     "expect": {}
@@ -16,10 +16,9 @@
  "Aquatic Advantage": {},
  "Aversion Tolerance": {
   "adjustments": {
-   "savingThrowBonus[aversions to objects]": 2,
-   "savingThrowBonus[aversions to sounds]": 2
+   "savingThrowBonus[aversions]": 2
   },
-  "drafted": true,
+  "descriptionOnly": "saving at once instead of after 1 round is judged at the table",
   "examples": [
    {
     "expect": {}
@@ -60,17 +59,19 @@
  },
  "Commander of Goblinkind": {
   "adjustments": {
-   "skills.knowledge.subSkills.local.value": {
+   "skills.knowledge.subSkills.local.value[goblinoids]": {
+    "value": 5,
+    "type": "competence"
+   },
+   "skills.@cha.value[goblinoids]": {
     "value": 5,
     "type": "competence"
    }
   },
-  "drafted": true,
+  "descriptionOnly": "its leadership score 2 higher for goblinoid followers and cohorts is judged at the table",
   "examples": [
    {
-    "expect": {
-     "skills.knowledge.subSkills.local.value": 5
-    }
+    "expect": {}
    }
   ]
  },
@@ -80,8 +81,7 @@
   "descriptionOnly": "no path: its animal companion becomes undead, with no Constitution and Charisma 12"
  },
  "Corrupted Flesh": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: its stench is told here, and its DC is the creatures' save against it"
  },
  "Dangerous Tail": {
   "adjustments": {
@@ -121,8 +121,21 @@
   ]
  },
  "Fetid Breath": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "charges": {
+   "total": 2,
+   "current": 2,
+   "per": "day",
+   "label": "breaths"
+  },
+  "adjustments": {
+   "extraUses.fetid breath": "floor(max(0, {level} - 6) / 6)"
+  },
+  "descriptionOnly": "its cone's nausea and DC are the creatures' in it; 2 uses a day, 1 more for every 6 HD past 6",
+  "examples": [
+   {
+    "expect": {}
+   }
+  ]
  },
  "Gluttonous Gobbler": {},
  "Gnawer": {},
@@ -151,8 +164,7 @@
  },
  "Hurtful": {},
  "Icy Stare": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: its 1d6 cold damage, 1 point of Strength damage and DC are the target's"
  },
  "Improved Disarm Partner": {},
  "Innate Arcana": {},
@@ -165,8 +177,19 @@
   "descriptionOnly": "no path: its numbers are another feature's, a form's, an action's or others', at the table"
  },
  "Mighty Bite": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "active": false,
+  "adjustments": {
+   "melee.@bite.crit": {
+    "value": 18,
+    "mode": "min"
+   }
+  },
+  "descriptionOnly": "switched on from its rend dealing damage until the start of its next turn; its bite threatens on 18-20, which does not stack with other increases",
+  "examples": [
+   {
+    "expect": {}
+   }
+  ]
  },
  "Motivated March": {},
  "Mutual Hatred": {
@@ -182,11 +205,11 @@
   ]
  },
  "Night Stalker": {
+  "active": false,
   "adjustments": {
-   "attackRollBonus[flat-footed enemies while areas of dim lighting darkness]": 2,
-   "attackRollBonus[flat-footed enemies while areas of dim natural darkness]": 2
+   "attackRollBonus[flat-footed foes]": 2
   },
-  "drafted": true,
+  "descriptionOnly": "switched on in dim light or natural darkness; ignoring size penalties on Stealth there is judged at the table",
   "examples": [
    {
     "expect": {}
@@ -194,8 +217,7 @@
   ]
  },
  "Ogre Crush": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: its unarmed strike one damage step larger against smaller creatures it grapples, and its constrict, are the attack's damage"
  },
  "Old as Dust": {},
  "Pack Rat": {},
@@ -266,8 +288,7 @@
   "descriptionOnly": "no path: +2 insight on ranged attacks near its lantern's light"
  },
  "Sonic Croak": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: its 1d4 sonic damage a 3 HD, its cone and its DC are the creatures' in it"
  },
  "Spirit of the Corps": {
   "descriptionOnly": "no path: an ally's morale bonus (+2 from heroism) once on a roll of the same kind"
@@ -294,9 +315,9 @@
  "Stunning Croak": {},
  "Sure on Ice": {
   "adjustments": {
-   "skills.climb.value[climb ice]": 4
+   "skills.climb.value[climbing ice]": 4
   },
-  "drafted": true,
+  "descriptionOnly": "moving on ice and snow without penalty is judged at the table",
   "examples": [
    {
     "expect": {}
@@ -333,8 +354,7 @@
   "descriptionOnly": "no path: the target's –2 against mind-affecting effects and 1d6 nonlethal damage; half its Hit Dice in uses a day"
  },
  "Throat Pouch": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: its terrifying croak's range and the Perception DC to hear it are the croak's and the listeners', not numbers the sheet keeps"
  },
  "Tough as Iron": {
   "descriptionOnly": "no path: +2 more to its natural armor's enhancement"
@@ -349,8 +369,7 @@
   "descriptionOnly": "no path: its numbers are another feature's, a form's, an action's or others', at the table"
  },
  "Vestigial Head": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: its 25% chance (50% taken twice) that a hostile Will effect strikes the head, sickening it instead, is rolled at the table"
  },
  "Visceral Threat": {},
  "Warmonger": {

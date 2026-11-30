@@ -29,9 +29,13 @@
    "description": "You gain a +2 bonus on Intimidate checks. If you have 10 or more ranks in Intimidate, this bonus increases to +4. You also gain a +2 circumstance bonus on attack rolls made to confirm critical hits.\n\nSpecial: While a creature is shaken because you have demoralized it using the Intimidate skill, your attacks that deal damage to the creature also deal 1 point of bleed damage. Bleed damage from this ability does not stack with itself.",
    "adjustments": {
     "skills.intimidate.value": "2 + 2 * min(1, floor({skills.intimidate.ranks} / 10))",
-    "attackRollBonus[confirming critical hits]": 2
+    "attackRollBonus[confirming critical hits]": {
+     "value": 2,
+     "type": "circumstance"
+    }
    },
-   "prerequisites": "You must have an evil fey such as a quickling or redcap somewhere in your family line, or you must have the Shameful Heritage background (Ultimate Campaign 40)"
+   "prerequisites": "You must have an evil fey such as a quickling or redcap somewhere in your family line, or you must have the Shameful Heritage background (Ultimate Campaign 40)",
+   "descriptionOnly": "its 1 bleed against a creature it demoralized is told here"
   }
  }
 }

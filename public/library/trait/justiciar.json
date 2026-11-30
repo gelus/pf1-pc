@@ -26,23 +26,22 @@
    "name": "Justiciar",
    "description": "You are experienced in interpreting and applying legal doctrine, notably the Laws of Man, independent of any divine mandates. You gain a +1 trait bonus on Diplomacy and Knowledge (local) checks to settle disputes or arbitrate laws. Once per day if you succeed at an Intimidate check to demoralize a foe who has repudiated or ignored a pronounced judgment you’ve made, you may choose to cause the creature to be sickened instead of shaken. The duration of the effect remains the same.",
    "adjustments": {
-    "skills.knowledge.subSkills.local.value[settle disputes laws]": {
+    "skills.diplomacy.value[settling disputes]": {
      "value": 1,
      "type": "trait"
     },
-    "skills.knowledge.subSkills.local.value[settle arbitrate laws]": {
-     "value": 1,
-     "type": "trait"
-    },
-    "skills.diplomacy.value[settle disputes laws]": {
-     "value": 1,
-     "type": "trait"
-    },
-    "skills.diplomacy.value[settle arbitrate laws]": {
+    "skills.knowledge.subSkills.local.value[settling disputes]": {
      "value": 1,
      "type": "trait"
     }
-   }
+   },
+   "charges": {
+    "total": 1,
+    "current": 1,
+    "per": "day",
+    "label": "per day"
+   },
+   "descriptionOnly": "the bonus is also to arbitrate laws; its use a day sickens instead of shakes a demoralized foe who ignored its judgment"
   }
  }
 }

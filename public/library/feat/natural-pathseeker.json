@@ -12,18 +12,8 @@
  "facts": {
   "prerequisites": "Favored terrain class feature"
  },
- "choices": [
-  {
-   "id": "terrain",
-   "kind": "text",
-   "label": "Natural Pathseeker: the favored terrain"
-  }
- ],
  "examples": [
   {
-   "choices": {
-    "terrain": "forest"
-   },
    "expect": {}
   }
  ],
@@ -32,12 +22,11 @@
    "name": "Natural Pathseeker",
    "description": "While you’re in any of your favored terrains, you apply half your favored terrain bonus to Acrobatics, Climb, and Swim skill checks.",
    "adjustments": {
-    "skills.acrobatics.value[{choice:terrain}]": "floor({feature:Favored Terrain:init[{choice:terrain}]} / 2)",
-    "skills.climb.value[{choice:terrain}]": "floor({feature:Favored Terrain:init[{choice:terrain}]} / 2)",
-    "skills.swim.value[{choice:terrain}]": "floor({feature:Favored Terrain:init[{choice:terrain}]} / 2)"
+    "skills.acrobatics.value[{pick:Favored Terrain}]": "floor({pick.amount} / 2)",
+    "skills.climb.value[{pick:Favored Terrain}]": "floor({pick.amount} / 2)",
+    "skills.swim.value[{pick:Favored Terrain}]": "floor({pick.amount} / 2)"
    },
-   "prerequisites": "Favored terrain class feature",
-   "descriptionOnly": "written for the favored terrain picked; in each other favored terrain, half that terrain's bonus, at the table"
+   "prerequisites": "Favored terrain class feature"
   }
  }
 }

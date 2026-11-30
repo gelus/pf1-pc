@@ -33,12 +33,11 @@
  },
  "big-ears": {
   "adjustments": {
-   "skills.perception.value[hear noises while this might not quite be the case]": {
-    "value": 2,
-    "type": "trait"
+   "skills.perception.value[hearing noises]": {
+    "value": 2
    }
   },
-  "drafted": true,
+  "descriptionOnly": "hearing sounds only animals hear (a dog whistle) is judged at the table",
   "examples": [
    {
     "expect": {}
@@ -47,12 +46,12 @@
  },
  "bouncy": {
   "adjustments": {
-   "saves.ref[avoid unexpected falls]": {
+   "saves.ref[unexpected falls]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
+  "descriptionOnly": "the first 1d6 of a fall's lethal damage taken as nonlethal is judged at the table",
   "examples": [
    {
     "expect": {}
@@ -70,7 +69,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -99,12 +97,12 @@
  },
  "dog-sniff-hate": {
   "adjustments": {
-   "attackRollBonus[dogs you can smell]": {
+   "attackRollBonus[canines it can smell]": {
     "value": 2,
     "type": "trait"
    }
   },
-  "drafted": true,
+  "descriptionOnly": "its scent works only against canines, so it is no sense the sheet keeps; it is judged at the table",
   "examples": [
    {
     "expect": {}
@@ -118,7 +116,7 @@
     "type": "trait"
    }
   },
-  "drafted": true,
+  "descriptionOnly": "holding its breath for 3 times its Constitution score in rounds is judged at the table",
   "examples": [
    {
     "expect": {
@@ -154,7 +152,6 @@
    },
    "skills.swim.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -176,7 +173,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
@@ -208,8 +204,22 @@
  },
  "pustular": {},
  "restless-hunger": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "adjustments": {
+   "speed.land": 10
+  },
+  "active": false,
+  "charges": {
+   "total": 1,
+   "current": 1,
+   "per": "day",
+   "label": "per day"
+  },
+  "descriptionOnly": "switched on for the 1 round after it eats as part of a charge",
+  "examples": [
+   {
+    "expect": {}
+   }
+  ]
  },
  "rude-songs": {
   "adjustments": {
@@ -219,7 +229,6 @@
    },
    "skills.perform.subSkills.*.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -262,7 +271,6 @@
    },
    "skills.disguise.classSkill": true
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {

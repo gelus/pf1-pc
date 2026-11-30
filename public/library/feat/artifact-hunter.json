@@ -28,12 +28,10 @@
    "name": "Artifact Hunter",
    "description": "You gain a +2 bonus on Use Magic Device\n checks when emulating a class feature, ability score, race,\n or alignment. If you have 10 or more ranks in Use Magic\n Device, this bonus increases to +4. In addition, once per\n day, instead of attempting a Use Magic Device check\n normally, you can choose to determine the result as if you\n had rolled a 15. If you have 10 or more ranks in Use Magic\n Device, you can use this ability twice per day.",
    "adjustments": {
-    "skills.use magic device.value[emulating a class feature]": 2,
-    "skills.use magic device.value[ability score]": 2,
-    "skills.use magic device.value[race]": 2,
-    "skills.use magic device.value[alignment]": 2
+    "skills.use magic device.value[emulating]": "2 + 2 * min(1, floor({skills.use magic device.ranks} / 10))"
    },
-   "prerequisites": "You must have come within sight of a\n legendary artifact at some point in your past"
+   "prerequisites": "You must have come within sight of a\n legendary artifact at some point in your past",
+   "descriptionOnly": "its result of 15 once a day (twice at 10 ranks), and its completion benefit's +2 caster level to an item 3 times a day, are told here"
   }
  }
 }

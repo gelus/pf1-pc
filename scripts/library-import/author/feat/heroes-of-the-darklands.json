@@ -15,26 +15,15 @@
  },
  "Natural Pathseeker": {
   "adjustments": {
-   "skills.acrobatics.value[{choice:terrain}]": "floor({feature:Favored Terrain:init[{choice:terrain}]} / 2)",
-   "skills.climb.value[{choice:terrain}]": "floor({feature:Favored Terrain:init[{choice:terrain}]} / 2)",
-   "skills.swim.value[{choice:terrain}]": "floor({feature:Favored Terrain:init[{choice:terrain}]} / 2)"
+   "skills.acrobatics.value[{pick:Favored Terrain}]": "floor({pick.amount} / 2)",
+   "skills.climb.value[{pick:Favored Terrain}]": "floor({pick.amount} / 2)",
+   "skills.swim.value[{pick:Favored Terrain}]": "floor({pick.amount} / 2)"
   },
-  "choices": [
-   {
-    "id": "terrain",
-    "kind": "text",
-    "label": "Natural Pathseeker: the favored terrain"
-   }
-  ],
   "examples": [
    {
-    "choices": {
-     "terrain": "forest"
-    },
     "expect": {}
    }
-  ],
-  "descriptionOnly": "written for the favored terrain picked; in each other favored terrain, half that terrain's bonus, at the table"
+  ]
  },
  "Obscuring Beacon": {
   "descriptionOnly": "no path: its –1 is the foes' attacks within its light"
@@ -42,16 +31,15 @@
  "Searing Distraction": {},
  "Sense Metals and Minerals": {
   "adjustments": {
-   "skills.perception.value[notice natural deposits of precious metals]": 4,
-   "skills.perception.value[notice natural deposits of precious minerals]": 4,
-   "skills.appraise.value[determine their worth]": 4
+   "skills.perception.value[precious deposits]": 4,
+   "skills.appraise.value[precious deposits]": 4
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "natural deposits of precious metals or minerals; after 5 minutes it knows a vein's worth to within 1,000 gp"
  },
  "Terrain Celerity": {
   "adjustments": {

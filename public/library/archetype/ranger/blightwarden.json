@@ -71,18 +71,18 @@
     "name": "Blightwalker",
     "description": "At 3rd level, a blightwarden gains a +2 bonus on initiative checks and Knowledge (geography), Perception, Stealth, and Survival checks when in areas afflicted by a natural or supernatural blight. Blighted areas include cursed lands (Pathfinder RPG Horror Adventures 143), domains of evil (Horror Adventures 159), regions negatively affected by a spell or ability that affects at least a 300-square-foot area, or regions where a specific affliction is prevalent. In addition, the blightwarden adds this bonus to ability checks, saving throws, and skill checks to avoid natural and supernatural hazards in blighted areas. He can choose to improve this bonus in place of improving a favored terrain bonus. A blightwarden traveling through blighted areas leaves no trail and cannot be tracked (though he can leave a trail if he chooses).\n\nThis alters favored terrain and replaces the blightwarden’s first favored terrain.",
     "adjustments": {
-     "init[blighted areas]": 2,
-     "skills.knowledge.subSkills.geography.value[blighted areas]": 2,
-     "skills.perception.value[blighted areas]": 2,
-     "skills.stealth.value[blighted areas]": 2,
-     "skills.survival.value[blighted areas]": 2,
-     "savingThrowBonus[blight hazards]": 2,
-     "skillCheckBonus[blight hazards]": 2,
-     "abilityCheckBonus[blight hazards]": 2
+     "init[blighted areas]": "2 + 2 * {raises:Favored Terrain}",
+     "skills.knowledge.subSkills.geography.value[blighted areas]": "2 + 2 * {raises:Favored Terrain}",
+     "skills.perception.value[blighted areas]": "2 + 2 * {raises:Favored Terrain}",
+     "skills.stealth.value[blighted areas]": "2 + 2 * {raises:Favored Terrain}",
+     "skills.survival.value[blighted areas]": "2 + 2 * {raises:Favored Terrain}",
+     "savingThrowBonus[blight hazards]": "2 + 2 * {raises:Favored Terrain}",
+     "skillCheckBonus[blight hazards]": "2 + 2 * {raises:Favored Terrain}",
+     "abilityCheckBonus[blight hazards]": "2 + 2 * {raises:Favored Terrain}"
     },
     "gainedAt": 3,
     "shownIn": "specialQuality",
-    "descriptionOnly": "no growth: the player may raise it by a favored terrain's raise (in place of raising a favored terrain), and a raise given to another feature is no pick of favored terrain; leaving no trail is at the table"
+    "descriptionOnly": "no growth: it grows by each favored terrain raise the player gives it in place of a favored terrain's ({raises:Favored Terrain}); leaving no trail is at the table"
    },
    {
     "name": "Resist Corruption",

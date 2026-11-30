@@ -14,9 +14,7 @@
  },
  "examples": [
   {
-   "expect": {
-    "skills.knowledge.subSkills.dungeoneering.value": 2
-   }
+   "expect": {}
   }
  ],
  "data": {
@@ -24,10 +22,12 @@
    "name": "Underworld Connections",
    "description": "You gain a +2 bonus on all Knowledge (dungeoneering) checks and Survival checks while underground or in urban terrain. Additionally, while within a settlement and attempting a check modified by that settlement’s corruption, crime, or economy modifiers (see Pathfinder RPG GameMastery Guide 205), you can use your knowledge of local contacts to gain a +4 bonus on that roll. However, if the check fails, anyone witnessing your attempt sees you committing some violation of local law.",
    "adjustments": {
-    "skills.knowledge.subSkills.dungeoneering.value": 2,
+    "skills.knowledge.subSkills.dungeoneering.value[underground]": 2,
+    "skills.knowledge.subSkills.dungeoneering.value[urban terrain]": 2,
     "skills.survival.value[underground]": 2,
-    "skills.survival.value[in urban terrain]": 2
-   }
+    "skills.survival.value[urban terrain]": 2
+   },
+   "descriptionOnly": "its +4 on a check its settlement's modifiers change is told here"
   }
  }
 }

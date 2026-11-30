@@ -24,8 +24,8 @@ import {
   touchAcIgnoredBonusTypes,
 } from './interfaces/character.interface';
 import {featureKey} from './utils/classlevel.class';
-import {withPicks} from './rules/picks';
-import {FEATURE_VALUE, FeatureValue, assignByPath, atCasterLevel, evaluateVal, getByPath, isCalculatedString, setByPath} from './utils/object.util';
+import {withOthersPicks, withPicks} from './rules/picks';
+import {BONUS_VALUE, FEATURE_VALUE, FeatureValue, assignByPath, atCasterLevel, evaluateVal, getByPath, isCalculatedString, setByPath} from './utils/object.util';
 import {Item} from './utils/item.class';
 import {
   KNOWLEDGE_SPECIALTIES,
@@ -426,6 +426,7 @@ export class ApplyCharacterService {
     // {feature:<name>} in a formula reads what that feature gave (Social Bravery's "your bravery bonus"): a symbol, so
     // it is never saved, and it goes along when the applied character is spread
     (appliedChar as unknown as {[FEATURE_VALUE]: FeatureValue})[FEATURE_VALUE] = this.featureValueOf(appliedChar);
+    (appliedChar as unknown as {[BONUS_VALUE]: (path: string, type: string) => number})[BONUS_VALUE] = this.bonusValueOf(appliedChar);
     this.ensureCharacterDefaults(appliedChar, character);
     this.baseChar = clone(appliedChar);
     // until the adjustments of every attack, the attacks are those the character started out with
@@ -1333,6 +1334,27 @@ export class ApplyCharacterService {
   // named loosely, see variantKey), or with no path the largest it gives any one. its sets and bounds are no bonus.
   // a feature it doesn't have gives nothing, 0 ("your bravery bonus" without bravery); a loop of features reading each
   // other is NaN
+  // the bonus of one type a path has ({bonus:ac:shield}, "your shield's bonus to AC"): the highest of that type, or
+  // for a type that stacks (dodge, untyped, circumstance) their sum. its variants, sets and bounds are none
+  private bonusValueOf(char: Character): (path: string, type: string) => number {
+    let reading = false;
+    return (path: string, type: string): number => {
+      if (reading) return NaN;
+      reading = true;
+      try {
+        const wanted = type.trim().toLowerCase();
+        const values = ((this.adjustmentsMap[path] || []) as AdjustmentMapEntry[])
+          .filter(e => e && e.variant === undefined && !e.mode && String(e.type || '').trim().toLowerCase() === wanted)
+          .map(e => typeof e.value === 'number' ? e.value : isCalculatedString(e.value) ? evaluateVal(e.value, char) : NaN)
+          .filter(v => Number.isFinite(v));
+        if (!values.length) return 0;
+        return ['dodge', 'untyped', 'circumstance', ''].includes(wanted) ? values.reduce((a, b) => a + b, 0) : Math.max(...values);
+      } finally {
+        reading = false;
+      }
+    };
+  }
+
   private featureValueOf(char: Character): FeatureValue {
     const reading = new Set<string>();
     return (name: string, path?: string): number => {
@@ -1382,7 +1404,7 @@ export class ApplyCharacterService {
     if (isSpeedReduction(adjustmentMapEntry.value) && adjustmentMapEntry.adjusting.startsWith('speed.')) return;
     const adjusting = adjustmentMapEntry.adjusting;
     if (
-      (typeof adjustmentMapEntry.value === 'string' && /{(mod|stat|feature):/.test(adjustmentMapEntry.value)) ||
+      (typeof adjustmentMapEntry.value === 'string' && /{(mod|stat|feature|bonus):/.test(adjustmentMapEntry.value)) ||
       /^(melee|ranged)\.\*/.test(adjusting)
     ) {
       this.postAdjustments.push(adjustmentMapEntry);
@@ -1888,7 +1910,8 @@ export class ApplyCharacterService {
   applyFeatureList(char: Character, featureList: Feature[]) {
     if (!Array.isArray(featureList)) return;
     for (const listed of featureList) {
-      const feature = listed && inEffect(listed);
+      // (another feature's picks written in: Natural Pathseeker's bonus in each favored terrain, rules/picks.ts)
+      const feature = listed && inEffect(withOthersPicks(listed, char));
       if (!feature || !reachedLevel(char, feature)) continue;
       try {
         if (feature.adjustments) {
@@ -2165,14 +2188,15 @@ export class ApplyCharacterService {
 
   // the character rests (a night, or a full day of bed rest, with long-term care or not): it heals, its spell slots and
   // daily charges come back, its fatigue goes, see restChange. a dying or dead character does not rest, nothing changes
-  rest(options: Pick<RestOptions, 'kind' | 'longTermCare'>): RestSummary {
+  rest(options: Pick<RestOptions, 'kind' | 'longTermCare' | 'weekPassed'>): RestSummary {
     return this.labelled(options.kind === 'bedRest' ? 'a day of bed rest' : 'rest for the night', () => this.restNow(options));
   }
 
-  private restNow(options: Pick<RestOptions, 'kind' | 'longTermCare'>): RestSummary {
+  private restNow(options: Pick<RestOptions, 'kind' | 'longTermCare' | 'weekPassed'>): RestSummary {
     const {change, summary} = restChange(this.raw(), this.applied(), {
       kind: options.kind,
       longTermCare: options.longTermCare,
+      weekPassed: options.weekPassed,
       conditionTemplates: this.conditionsService.list,
       featureListLocations: this.featureListLocations,
     });

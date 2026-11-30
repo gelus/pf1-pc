@@ -6,7 +6,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -56,7 +55,6 @@
    },
    "skills.{choice:class-skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "class-skill",
@@ -91,7 +89,6 @@
     "type": "trait"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {
@@ -112,7 +109,6 @@
    },
    "skills.{choice:class-skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "class-skill",
@@ -138,7 +134,7 @@
  },
  "dilettante-artist": {
   "adjustments": {
-   "skills.perform.subSkills.*.value": {
+   "skills.perform.subSkills.{choice:perform}.value": {
     "value": 1,
     "type": "trait"
    },
@@ -146,16 +142,27 @@
     "value": 1,
     "type": "trait"
    },
-   "skills.{choice:class-skill}.classSkill": true
+   "{choice:class-skill}": {
+    "perform": {
+     "skills.perform.subSkills.{choice:perform}.classSkill": true
+    },
+    "diplomacy": {
+     "skills.diplomacy.classSkill": true
+    }
+   }
   },
-  "drafted": true,
   "choices": [
+   {
+    "id": "perform",
+    "kind": "text",
+    "label": "Dilettante Artist: the Perform"
+   },
    {
     "id": "class-skill",
     "kind": "text",
-    "label": "the skill it makes a class skill",
+    "label": "Dilettante Artist: the skill it makes a class skill",
     "options": [
-     "perform (*)",
+     "perform",
      "diplomacy"
     ]
    }
@@ -163,10 +170,21 @@
   "examples": [
    {
     "choices": {
-     "class-skill": "perform (*)"
+     "perform": "sing",
+     "class-skill": "perform"
     },
     "expect": {
-     "skills.diplomacy.value": 1
+     "skills.perform.subSkills.sing.value": 1,
+     "skills.perform.subSkills.sing.classSkill": true
+    }
+   },
+   {
+    "choices": {
+     "perform": "dance",
+     "class-skill": "diplomacy"
+    },
+    "expect": {
+     "skills.diplomacy.classSkill": true
     }
    }
   ]
@@ -219,7 +237,6 @@
    },
    "skills.{choice:class-skill}.classSkill": true
   },
-  "drafted": true,
   "choices": [
    {
     "id": "class-skill",

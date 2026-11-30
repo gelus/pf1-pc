@@ -16,8 +16,24 @@
   "category": "Race",
   "requirements": "Half-Elf"
  },
+ "choices": [
+  {
+   "id": "class1",
+   "kind": "text",
+   "label": "Bifurcated Magic: the first class"
+  },
+  {
+   "id": "class2",
+   "kind": "text",
+   "label": "Bifurcated Magic: the second class"
+  }
+ ],
  "examples": [
   {
+   "choices": {
+    "class1": "wizard",
+    "class2": "cleric"
+   },
    "expect": {}
   }
  ],
@@ -25,7 +41,16 @@
   "feature": {
    "name": "Bifurcated Magic",
    "description": "You’ve studied the methods of both elven and human spellcasters. Pick two classes when you gain this trait—your caster level in each of those classes is treated as 1 higher as long as this doesn’t raise your caster level above your total Hit Dice. This doesn’t stack with any similar increase from traits such as Magical Knack.",
-   "adjustments": {},
+   "adjustments": {
+    "spells.{choice:class1}.casterLevel": {
+     "value": "min(1, {level} - {level.{choice:class1}})",
+     "type": "trait"
+    },
+    "spells.{choice:class2}.casterLevel": {
+     "value": "min(1, {level} - {level.{choice:class2}})",
+     "type": "trait"
+    }
+   },
    "descriptionOnly": "its rules change no number the sheet keeps"
   }
  }

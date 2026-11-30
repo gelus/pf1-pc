@@ -3,52 +3,63 @@
  "Centered Spell": {},
  "City-Locked": {
   "adjustments": {
-   "skills.bluff.value[interacting with NPCs who live in your settlement]": 1,
-   "skills.diplomacy.value[interacting with NPCs who live in your settlement]": 1,
-   "skills.sense motive.value[interacting with NPCs who live in your settlement]": 1,
+   "skills.bluff.value[NPCs of its settlement]": {
+    "value": 1,
+    "always": true
+   },
+   "skills.diplomacy.value[NPCs of its settlement]": {
+    "value": 1,
+    "always": true
+   },
+   "skills.sense motive.value[NPCs of its settlement]": {
+    "value": 1,
+    "always": true
+   },
+   "skills.@dex.value": 1,
+   "skills.@int.value": 1,
+   "abilityCheckBonus[Dexterity checks]": 1,
+   "abilityCheckBonus[Intelligence checks]": 1,
    "saves.will": 1
   },
-  "drafted": true,
   "examples": [
    {
-    "expect": {
-     "saves.will": 1
-    }
+    "expect": {}
    }
-  ]
+  ],
+  "active": false,
+  "descriptionOnly": "switched on once its goal is met, for its Special's bonuses"
  },
  "Conduit Casting": {
   "descriptionOnly": "no path: casting through an ally with this feat, at the table"
  },
  "Eerily Centered": {
   "adjustments": {
-   "savingThrowBonus[spells]": {
-    "value": 4,
-    "type": "racial"
-   },
-   "savingThrowBonus[effects with the emotion descriptor]": {
+   "savingThrowBonus[emotion]": {
     "value": 4,
     "type": "racial"
    }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "fear and morale effects lasting half as long on it, and costing twice the uses, are told here"
  },
  "Embrace of the Dark Fey": {
   "adjustments": {
    "skills.intimidate.value": "2 + 2 * min(1, floor({skills.intimidate.ranks} / 10))",
-   "attackRollBonus[confirming critical hits]": 2
+   "attackRollBonus[confirming critical hits]": {
+    "value": 2,
+    "type": "circumstance"
+   }
   },
-  "drafted": true,
   "examples": [
    {
     "expect": {}
    }
-  ]
+  ],
+  "descriptionOnly": "its 1 bleed against a creature it demoralized is told here"
  },
  "Fascinated by the Mundane": {
   "adjustments": {
@@ -73,16 +84,13 @@
  "Improved Outflank": {},
  "Improved Precise Strike": {},
  "Introspective Performance": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: its performance's bonuses as by a class level 4 higher, while it alone is affected, at the table"
  },
  "Selfish Channel": {
-  "descriptionOnly": "no path: its numbers are an action's, taken at the table",
-  "drafted": true
+  "descriptionOnly": "no path: half again the hit points its channel heals it, healing it alone, at the table"
  },
  "Spell Synergy": {
-  "descriptionOnly": "its rules change no number the sheet keeps",
-  "drafted": true
+  "descriptionOnly": "no path: +3 caster level of a spell on itself, beside an ally with the feat, as an immediate action at the table"
  },
  "Step of the Flighty Fey": {
   "descriptionOnly": "no path: its DR 1/cold iron (DR 2 at 8 Hit Dice, DR 3 at 16) is the creature's its feather step affects"

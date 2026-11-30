@@ -19,24 +19,87 @@
  "Greater Stylized Spell": {},
  "Masked Renown": {},
  "Masked Symbol": {
+  "active": false,
   "adjustments": {
-   "skills.diplomacy.value[creatures of your faith]": 2,
-   "skills.intimidate.value[enemies of your faith]": 2,
-   "skills.intimidate.value": 3,
-   "skills.diplomacy.value": 3,
-   "skills.disguise.value[conceal your true identity]": 2,
-   "skills.stealth.value[enter unseen]": 2,
-   "skills.stealth.value[escape unseen]": 2,
-   "skills.bluff.value[lie]": 2,
-   "skills.diplomacy.value[make requests]": 2
+   "{choice:symbol}": {
+    "faith": {
+     "skills.diplomacy.value[creatures of its faith]": {
+      "value": 2,
+      "type": "circumstance"
+     },
+     "skills.intimidate.value[enemies of its faith]": {
+      "value": 2,
+      "type": "circumstance"
+     }
+    },
+    "fear": {
+     "skills.intimidate.value": {
+      "value": 3,
+      "type": "circumstance"
+     }
+    },
+    "hope": {
+     "skills.diplomacy.value": {
+      "value": 3,
+      "type": "circumstance"
+     }
+    },
+    "leadership": {},
+    "mystery": {
+     "skills.disguise.value[conceal its true identity]": {
+      "value": 2,
+      "type": "circumstance"
+     },
+     "skills.stealth.value[enter unseen]": {
+      "value": 2,
+      "type": "circumstance"
+     },
+     "skills.stealth.value[escape unseen]": {
+      "value": 2,
+      "type": "circumstance"
+     }
+    },
+    "the people": {
+     "skillCheckBonus[influence crowds]": {
+      "value": 2,
+      "type": "circumstance"
+     }
+    },
+    "trust": {
+     "skills.bluff.value[lie]": {
+      "value": 2,
+      "type": "circumstance"
+     },
+     "skills.diplomacy.value[make requests]": {
+      "value": 2,
+      "type": "circumstance"
+     }
+    }
+   }
   },
-  "drafted": true,
+  "choices": [
+   {
+    "id": "symbol",
+    "kind": "text",
+    "label": "Masked Symbol: the symbol",
+    "options": [
+     "faith",
+     "fear",
+     "hope",
+     "leadership",
+     "mystery",
+     "the people",
+     "trust"
+    ]
+   }
+  ],
+  "descriptionOnly": "switched on in its masked persona or vigilante identity; leadership's +2 to its Leadership score has no path",
   "examples": [
    {
-    "expect": {
-     "skills.intimidate.value": 3,
-     "skills.diplomacy.value": 3
-    }
+    "choices": {
+     "symbol": "fear"
+    },
+    "expect": {}
    }
   ]
  },
