@@ -1,0 +1,73 @@
+<!-- a class level of the library: the next level of a class the character has, or a new class -->
+<div class="panel">
+  <div class="panel__group">
+    @if (classes().length) {
+      <h4 class="pf-label">Next level of</h4>
+      @if (message(); as m) { <p [class]="m.kind" role="status">{{m.text}}</p> }
+      <div class="panel__actions">
+        @for (cls of classes(); track cls.id) {
+          <button type="button" class="pf-btn pf-btn--secondary pf-btn--sm" [attr.aria-pressed]="row()?.id === cls.id" (click)="next(cls.id)">{{cls.name}} {{cls.level + 1}}</button>
+        }
+      </div>
+      <h4 class="pf-label">Or a new class</h4>
+    }
+    <app-library-picker kind="class" [selected]="row()" (selectedChange)="row.set($event)"></app-library-picker>
+  </div>
+  <div class="panel__detail">
+    @if (entry(); as entry) {
+      <app-entry-text [entry]="entry"></app-entry-text>
+      <p class="panel__status">Character level {{characterLevel() + 1}}: {{entry.name}} {{level()}} · d{{hitDie()}}</p>
+
+      @if (archetypes().length) {
+        <section class="panel__group">
+          <h4 class="pf-label">Archetypes</h4>
+          <ul class="panel__checks">
+            @for (arch of archetypes(); track arch.id) {
+              <li>
+                <label [class.is-off]="clashOf(arch)" [title]="clashOf(arch) || ''">
+                  <input type="checkbox" [checked]="chosen().includes(arch.id) || had().includes(arch.id)" [disabled]="!!clashOf(arch)"
+                         (change)="toggle(arch, $any($event.target).checked)"/>
+                  <span><strong>{{arch.name}}</strong>
+                    <span class="pf-muted">replaces {{listOf(arch.facts?.['replaced features']).join(', ') || 'nothing'}}</span></span>
+                </label>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      @if (favoredLevel()) {
+        <section class="panel__group">
+          <h4 class="pf-label">Favored class bonus</h4>
+          <app-choice-pick label="Favored class bonus" [options]="favoredLabels()" [value]="favored()"
+                           (picked)="favored.set($event)"></app-choice-pick>
+        </section>
+      }
+
+      @if (characterLevel() > 0) {
+        <section class="panel__group">
+          <h4 class="pf-label">Hit points rolled (d{{hitDie()}})</h4>
+          <div class="panel__actions">
+            <input class="pf-input pf-input--num" type="number" min="1" [max]="hitDie() || 12" aria-label="Hit die rolled"
+                   [value]="rolled() ?? ''" (input)="rolled.set(+$any($event.target).value || undefined)"/>
+            <button type="button" class="pf-btn pf-btn--quiet pf-btn--sm" (click)="rolled.set((hitDie() || 8) / 2 + 1)">Take the average ({{(hitDie() || 8) / 2 + 1}})</button>
+          </div>
+        </section>
+      }
+
+      @if (increaseOwed()) {
+        <section class="panel__group">
+          <h4 class="pf-label">Ability increase</h4>
+          <app-choice-pick label="Ability increase" kind="ability" [value]="increase()" (picked)="increase.set($event)"></app-choice-pick>
+        </section>
+      }
+
+      <div class="panel__actions">
+        <button type="button" class="pf-btn pf-btn--primary pf-btn--sm" [disabled]="characterLevel() > 0 && !rolled()" (click)="take()">Take {{entry.name}} {{level()}}</button>
+        <span class="pf-small pf-muted">The picks its features leave are made after, on the creation bar.</span>
+      </div>
+    } @else {
+      <p class="pf-muted">Pick a class to read it.</p>
+    }
+  </div>
+</div>

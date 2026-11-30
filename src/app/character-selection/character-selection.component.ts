@@ -20,15 +20,15 @@ export class CharacterSelectionComponent {
 
   characters: Array<Character> = (ls.getItem('characters') || []).map((id: string) => new Character(id))
 
-  // a blank character, opened on its sheet. with the AI, the sheet opens the chat to create it in conversation
-  newCharacter(withAi = false){
+  // a blank character, opened on its sheet with its creation started: the creation bar takes it step by step to Done,
+  // by hand, and the AI is there to create it in conversation when the player asks (the bar's Create with the AI)
+  newCharacter(){
     const newCharacter = new Character();
-    // its creation starts at once, with the AI or by hand: the creation bar takes it step by step to Done
     newCharacter.creation = {step: 'concept', decisions: {}};
     this.characters.push(newCharacter);
     ls.setItem('character-'+newCharacter.id, newCharacter);
     this.updateLocalStorage();
-    this.router.navigate([newCharacter.id], withAi ? {queryParams: {create: 'ai'}} : {});
+    this.router.navigate([newCharacter.id]);
   }
 
   level(character: Character): number {

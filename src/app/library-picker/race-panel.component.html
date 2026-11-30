@@ -1,0 +1,74 @@
+<!-- a race of the library: picked from the list, its alternate traits and picks beside it -->
+<div class="panel">
+  <app-library-picker kind="race" [taken]="takenRace()"
+                      [selected]="row()" (selectedChange)="row.set($event)"></app-library-picker>
+  <div class="panel__detail">
+    @if (entry(); as entry) {
+      <app-entry-text [entry]="entry"></app-entry-text>
+
+      <section class="panel__group">
+        <h4 class="pf-label">Racial traits</h4>
+        <ul class="panel__traits">
+          @for (trait of traits(); track trait.name) {
+            <li [class.is-replaced]="trait.replacedBy" [class.is-alternate]="trait.alternate">
+              <span class="trait__name" [pfTip]="trait.description" [pfTipLabel]="trait.name" tabindex="0">{{trait.name}}</span>
+              @if (trait.replacedBy) { <span class="pf-small pf-muted">replaced by {{trait.replacedBy}}</span> }
+              @if (trait.alternate) {
+                <span class="pf-tag">alternate</span>
+                <p class="pf-small trait__text">{{trait.description}}</p>
+              }
+            </li>
+          }
+        </ul>
+      </section>
+
+      @if (alternates().length) {
+        <section class="panel__group">
+          <h4 class="pf-label">Alternate racial traits</h4>
+          <ul class="panel__checks">
+            @for (alt of alternates(); track alt.id) {
+              <li>
+                <label [class.is-off]="clashOf(alt)" [title]="clashOf(alt) || ''">
+                  <input type="checkbox" [checked]="chosen().includes(alt.id)" [disabled]="!!clashOf(alt)"
+                         (change)="toggle(alt, $any($event.target).checked)"/>
+                  <span [pfTip]="describe(alt)" [pfTipLabel]="alt.name" [pfTipNote]="'Replaces ' + listOf(alt.facts?.['replaces']).join(', ')"><strong>{{alt.name}}</strong> <span class="pf-muted">replaces {{listOf(alt.facts?.['replaces']).join(', ')}}</span></span>
+                </label>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      @for (choice of choices(); track choice.id) {
+        <section class="panel__group">
+          <h4 class="pf-label">{{choice.label}}</h4>
+          <app-choice-pick [label]="choice.label" [options]="choice.options || []" [kind]="choice.kind" [value]="picks()[choice.id]"
+                           (picked)="pick(choice.id, $event)"></app-choice-pick>
+        </section>
+      }
+
+      @if (data()?.favoredClassOptions?.length) {
+        <details class="panel__group">
+          <summary class="pf-label">Favored class options ({{data()!.favoredClassOptions!.length}})</summary>
+          <ul class="panel__checks">
+            @for (option of data()!.favoredClassOptions!; track $index) {
+              <li class="pf-small"><strong>{{option.class}}</strong>: {{option.description}}</li>
+            }
+          </ul>
+        </details>
+      }
+
+      @if (message(); as m) { <p [class]="m.kind" role="status">{{m.text}}</p> }
+      <div class="panel__actions">
+        <button type="button" class="pf-btn pf-btn--primary pf-btn--sm" (click)="take()">
+          {{character.raw().race.name && character.raw().race.features.length ? 'Replace ' + character.raw().race.name + ' with ' + entry.name : 'Take ' + entry.name}}
+        </button>
+        @if (choices().length && choices().length > Object.keys(picks()).length) {
+          <span class="pf-small pf-muted">Picks not made now are left on the creation bar.</span>
+        }
+      </div>
+    } @else {
+      <p class="pf-muted">Pick a race to read it.</p>
+    }
+  </div>
+</div>

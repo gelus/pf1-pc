@@ -27,6 +27,8 @@ export function racialStatsIndex(features: Feature[]): number {
 })
 export class RaceModalComponent implements OnInit {
   @Output() closed = new EventEmitter<void>();
+  // the library's race picker asked for instead of writing the race by hand
+  @Output() library = new EventEmitter<void>();
 
   character = inject(ApplyCharacterService);
   sizes = sizes;

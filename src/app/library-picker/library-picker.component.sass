@@ -1,0 +1,75 @@
+// the list of entries to pick from: a search, chips, the rows
+:host
+  display: block
+  min-width: 0
+
+.picker
+  display: flex
+  flex-direction: column
+  gap: var(--space-2)
+  min-height: 0
+
+.picker__search
+  width: 100%
+  box-sizing: border-box
+
+.picker__chips
+  display: flex
+  flex-wrap: wrap
+  gap: var(--space-1)
+  align-items: center
+
+.picker__chip
+  all: unset
+  cursor: pointer
+  padding: 2px 10px
+  border: 1px solid var(--rule-strong)
+  border-radius: var(--radius-full)
+  font: 600 12px/18px var(--font-sans)
+  color: var(--ink-muted)
+  &[aria-pressed="true"]
+    background: var(--brand-tint)
+    border-color: var(--brand)
+    color: var(--brand-text)
+  &:focus-visible
+    outline: 2px solid var(--focus)
+
+.picker__qualified
+  display: inline-flex
+  gap: var(--space-1)
+  align-items: center
+  margin-left: var(--space-2)
+
+.picker__list
+  list-style: none
+  margin: 0
+  padding: 0
+  overflow-y: auto
+  max-height: 52vh
+  border-top: 1px solid var(--rule)
+
+.picker__row
+  all: unset
+  box-sizing: border-box
+  cursor: pointer
+  width: 100%
+  display: flex
+  flex-wrap: wrap
+  align-items: baseline
+  gap: 2px var(--space-2)
+  padding: var(--space-2)
+  border-bottom: 1px solid var(--rule)
+  &:hover
+    background: var(--brand-tint)
+  &.selected
+    background: var(--brand-tint)
+    box-shadow: inset 3px 0 0 var(--brand)
+  &:focus-visible
+    outline: 2px solid var(--focus)
+
+.picker__name
+  font: 600 14px/20px var(--font-sans)
+  color: var(--ink)
+
+.picker__meta
+  flex-basis: 100%

@@ -183,6 +183,8 @@ export interface CasterChoices {school?: string, oppositionSchools?: string[], d
 // school and its opposition schools, a domain caster's domains. none needed by a caster that has no such slot
 export const casterChoicesFrom = (
   args: {[name: string]: unknown}, info: Pick<ClassSpellcasting, 'specialistSchool' | 'domainSlots'>, have: CasterChoices = {},
+  // the player taking a level by hand makes the choices left later, each owed on the creation bar
+  owedLater = false,
 ): {choices: CasterChoices, problems: string[]} => {
   const problems: string[] = [];
   const choices: CasterChoices = {};
@@ -208,6 +210,7 @@ export const casterChoicesFrom = (
   }
   const school = choices.school ?? have.school;
   const opposition = choices.oppositionSchools ?? have.oppositionSchools;
+  if (owedLater) return {choices, problems};
   if (info.specialistSchool) {
     if (!school) {
       problems.push(`school: this class specializes in a school of magic (its page): ask the player which (${SCHOOLS.join(', ')}, or "universalist" for none), and its opposition_schools`);

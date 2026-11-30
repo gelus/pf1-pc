@@ -160,6 +160,7 @@
               }
             </span>
           }
+          {{' '}}<button type="button" class="library-class pf-btn pf-btn--secondary pf-btn--sm sheet-library" (click)="libraryOpen.set('class')" title="Add a class level from the library">From the library</button>
           @if (levelUpAvailable(char) || pendingAbilityIncreases(char)) {
             <span class="advancement__todo">
               @if (levelUpAvailable(char)) {
@@ -416,6 +417,7 @@
                 </span>
               }
               <a class="add-feat" (click)="featureModal.openModal('feats')">Add</a>
+              <button type="button" class="library-feat pf-btn pf-btn--secondary pf-btn--sm sheet-library" (click)="libraryOpen.set('feat')" title="Pick feats from the library">From the library</button>
             </span>
           </div>
           <!-- rules:1d background: traits and drawbacks -->
@@ -424,6 +426,7 @@
             <span class="stat-line__items">
               <app-feature-list path='traits' display="inline"></app-feature-list>
               <a class="add-trait" (click)="featureModal.openModal('traits')">Add</a>
+              <button type="button" class="library-trait pf-btn pf-btn--secondary pf-btn--sm sheet-library" (click)="libraryOpen.set('trait')" title="Pick traits and drawbacks from the library">From the library</button>
             </span>
           </div>
           <div class="stat-line drawbacks featureList">
@@ -431,6 +434,7 @@
             <span class="stat-line__items">
               <app-feature-list path='drawbacks' display="inline"></app-feature-list>
               <a class="add-drawback" (click)="featureModal.openModal('drawbacks')">Add</a>
+              <button type="button" class="library-drawback pf-btn pf-btn--secondary pf-btn--sm sheet-library" (click)="libraryOpen.set('trait')" title="Pick traits and drawbacks from the library">From the library</button>
             </span>
           </div>
           <div class="stat-line languages">
@@ -535,7 +539,13 @@
     <!-- the race's editor and the alignment chart load when first opened, they are not in the first bundle -->
     @if (raceOpen()) {
       @defer (on immediate) {
-        <app-race-modal (closed)="raceOpen.set(false)"></app-race-modal>
+        <app-race-modal (closed)="raceOpen.set(false)" (library)="raceOpen.set(false); libraryOpen.set('race')"></app-race-modal>
+      }
+    }
+    <!-- the library's pickers, by hand: a race, a class level, feats, traits (library-picker/) -->
+    @if (libraryOpen(); as kind) {
+      @defer (on immediate) {
+        <app-library-dialog [kind]="kind" (closed)="libraryOpen.set(undefined)"></app-library-dialog>
       }
     }
     @if (alignmentOpen()) {

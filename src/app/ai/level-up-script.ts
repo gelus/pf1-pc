@@ -35,7 +35,7 @@ export const LEVEL_UP_STEPS: CreationStep[] = [
     ask: [
       'Which class does the new level go in? (the one they have, or a new one: suggest what fits)',
       'What did you roll on the hit die (or does the table take the average)?',
-      'For a level in the favored class: +1 hit point, +1 skill rank, or an alternate bonus of the race?',
+      'For a level in the favored class: +1 hit point, +1 skill rank, or an alternate bonus of the race? (offer every one of favoredClassBonusChoices, the plain two always)',
     ],
     guide: 'get_level_up_status says what the level gets. A class of the app\'s library (look_up_rules answers from it): '
       + 'add_class_level library_id builds the row as the library has it (its archetypes\' trades made), with the hit die '

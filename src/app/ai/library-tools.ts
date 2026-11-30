@@ -36,9 +36,10 @@ const picksOf = (value: unknown): {picks: {[choice: string]: string}, error?: st
 
 // the picks a taken entry still needs: each choice named in what it built and left unpicked (one an alternate trait
 // replaced is not asked for), and each given that its kind or options don't allow
-const pickProblems = (choices: LibraryEntry['choices'], picks: {[choice: string]: string}, built: unknown): string[] => {
+// a pick left for later (the player taking an entry by hand, picks_later) is owed on the creation bar, not refused
+const pickProblems = (choices: LibraryEntry['choices'], picks: {[choice: string]: string}, built: unknown, later = false): string[] => {
   const written = JSON.stringify(built);
-  return choiceProblems((choices || []).filter(choice => written.includes(`{choice:${choice.id}}`) || picks[choice.id] !== undefined), picks)
+  return choiceProblems((choices || []).filter(choice => later ? String(picks[choice.id] ?? '').trim() : written.includes(`{choice:${choice.id}}`) || picks[choice.id] !== undefined), picks)
     .map(problem => `choices: ${problem}`);
 };
 
@@ -150,7 +151,7 @@ export const raceFromLibrary = async (service: ApplyCharacterService, library: L
     return Object.assign(feature, {libraryId: from?.id ?? race.id});
   });
   withLibraryChoices(features, raceFeaturesWith(race, alternates, {}), [...(race.choices || []), ...alternates.flatMap(a => a.choices || [])], picks.picks);
-  problems.push(...pickProblems([...(race.choices || []), ...alternates.flatMap(a => a.choices || [])], picks.picks, features));
+  problems.push(...pickProblems([...(race.choices || []), ...alternates.flatMap(a => a.choices || [])], picks.picks, features, args['picks_later'] === true));
   const raceFacts: {[fact: string]: string} = Object.fromEntries(Object.entries(race.facts || {}).map(([fact, value]) => [fact, Array.isArray(value) ? value.join(', ') : String(value)]));
   problems.push(...racialTraitProblems(raceFacts, features));
   if (problems.length) return {error: 'nothing was changed: fix every one of these, all in one call', problems};
@@ -229,7 +230,7 @@ export const classLevelFromLibrary = async (
   withLibraryChoices(features, classLevelsOf(cls as LibraryEntry & {kind: 'class'}, level, {}, service.applied(), archetypes).levels[level - 1]?.features || [],
     [...(cls.choices || []), ...archetypes.flatMap(a => a.choices || [])], picks.picks);
   // the class's picks (a ranger's favored enemy) are asked at the level whose features name them
-  problems.push(...pickProblems([...(cls.choices || []), ...archetypes.flatMap(a => a.choices || [])], picks.picks, features), ...built.problems);
+  problems.push(...pickProblems([...(cls.choices || []), ...archetypes.flatMap(a => a.choices || [])], picks.picks, features, args['picks_later'] === true), ...built.problems);
   const entry = new ClassLevel({...plain.levels[level - 1], libraryId: cls.id, features: []});
   if (level === 1 && levels.length) entry.startingWealth = 0;
   const trades = taken.map(archetype => ({...JSON.parse(JSON.stringify((archetype.data as ArchetypeData).archetype)), libraryId: archetype.id}) as Archetype);
@@ -246,7 +247,7 @@ export const featureFromLibrary = async (library: LibraryService, args: {[name: 
   const picks = picksOf(args['choices']);
   const features = withLibraryChoices(entryFeatures(entry, picks.picks).map(feature => Object.assign(feature, {libraryId: entry.id})),
     entryFeatures(entry, {}), entry.choices, picks.picks);
-  const problems = [...(picks.error ? [picks.error] : []), ...pickProblems(entry.choices, picks.picks, features)];
+  const problems = [...(picks.error ? [picks.error] : []), ...pickProblems(entry.choices, picks.picks, features, args['picks_later'] === true)];
   if (problems.length) return {error: 'nothing was changed', problems};
   return {entry, features};
 };

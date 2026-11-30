@@ -16,7 +16,7 @@ import {levelUpAvailable, nextLevelXp} from '../rules/experience';
 import {startingLevelOf} from '../rules/starting-wealth';
 import {CLASS_FEATURE_RECIPE} from './mechanics';
 import {ActionResult} from './play-actions';
-import {creationLeft, creationState} from '../creation/creation-steps';
+import {creationLeft, creationState, favoredBonusChoices} from '../creation/creation-steps';
 
 // the script of creating a character with the AI, the steps of the Core Rulebook (d20pfsrd, character creation):
 // ability scores, race, class, skills, feats, then the rest. each step has the questions the AI asks, how it helps,
@@ -149,7 +149,7 @@ export const CREATION_STEPS: CreationStep[] = [
     title: 'Class',
     ask: [
       'Which class? (suggest the ones that fit the concept)',
-      'Your favored class (usually this one), and its bonus at each of its levels: +1 hit point, +1 skill rank, or the race\'s alternate bonus for this class? (look the race page up with focus "favored class options" before you ask, and name this class\'s one as the third choice, so the player picks from all three)',
+      'Your favored class (usually this one), and its bonus at each of its levels: +1 hit point, +1 skill rank, or the race\'s alternate bonus for this class? (always offer all of them in one question, favoredClassBonusChoices: +1 hit point and +1 skill rank every time, never only the race\'s alternate; a race not of the library: look its page up with focus "favored class options" before you ask)',
       'The class\'s 1st-level choices (a domain, bloodline, school, order, totem, bonus feat, a bond such as a druid\'s nature bond: a domain or an animal companion, ...)? add_class_level names every class feature that leaves a pick, with its options: ask each, never pick one',
       'An archetype? (one or more that fit the concept, if the table uses them)',
     ],
@@ -649,12 +649,23 @@ const SUGGESTED: {[step: string]: string[]} = {
   feats: ['feat'], traits: ['trait'], equipment: ['weapon', 'armor', 'gear', 'magic item'], 'level-feats': ['feat'],
 };
 
+// the steps whose class levels take a favored class bonus, and the bonuses to offer for them: +1 hit point, +1 skill
+// rank and each race alternate, for the favored classes once they are set (a player was offered the race's alone)
+const FAVORED_STEPS = ['class', 'levels', 'level-class'];
+const favoredChoicesToOffer = (raw: Character): string[] => {
+  const favored = raw.favoredClasses || [];
+  const choices = favored.length ? favored.flatMap(name => favoredBonusChoices(raw, name).map(c => c.option ? `${name}: ${c.label}` : c.label)) : favoredBonusChoices(raw).map(c => c.label);
+  return [...new Set(choices)].map(label => label === '+1 hit point' || label === '+1 skill rank' ? label : `${label} (other, favored_class_option)`);
+};
+
 const stepView = (step: CreationStep, progress: CreationProgress, service?: ApplyCharacterService) => ({
   step: step.id, title: step.title, number: `${stepsOf(progress).indexOf(step) + 1} of ${stepsOf(progress).length}`,
   ask: step.ask, guide: step.guide, tools: step.tools,
   // what the app checks before the step completes: built to it, the step completes at the first try
   ...(checkedBy(step).flatMap(stepRequirements).length ? {appRequires: checkedBy(step).flatMap(stepRequirements)} : {}),
   decidedSoFar: progress.decisions,
+  // a step that takes class levels: every favored class bonus to offer, the plain two always among them
+  ...(service && FAVORED_STEPS.includes(step.id) ? {favoredClassBonusChoices: favoredChoicesToOffer(service.raw())} : {}),
   // a character's own creation: every step not done yet and what holds it open (the player may have done some by hand,
   // or opened another step on the creation bar)
   ...(!progress.script && service ? {creationLeft: creationLeft(creationState(service))} : {}),

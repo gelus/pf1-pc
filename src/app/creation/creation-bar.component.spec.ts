@@ -1,4 +1,5 @@
 import {TestBed} from '@angular/core/testing';
+import {Router, provideRouter} from '@angular/router';
 
 import {ApplyCharacterService} from '../apply-character.service';
 import {Feature} from '../interfaces/character.interface';
@@ -20,7 +21,7 @@ describe('CreationBarComponent', () => {
     [...el(fixture).querySelectorAll<HTMLButtonElement>('.creation-step')].find(b => b.textContent!.includes(title))!;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({imports: [CreationBarComponent]});
+    TestBed.configureTestingModule({imports: [CreationBarComponent], providers: [provideRouter([])]});
     service = TestBed.inject(ApplyCharacterService);
     service.initializeCharacter(new Character());
     service.update({creation: {step: 'concept', decisions: {}}});
@@ -65,4 +66,34 @@ describe('CreationBarComponent', () => {
     expect(service.raw().classLevels[0].choices).toEqual({'Test Bond': 'ward'});
     expect(pill(fixture, 'Class').classList).toContain('done');
   });
+
+  it('offers every favored class bonus, the plain two with the race\'s, and marks the one taken', () => {
+    finishCharacter(service);
+    service.update({race: {...service.raw().race!, favoredClassOptions: [
+      {id: 'fco-test', class: 'Fighter', description: 'Add +1 to CMD against trip', adjustments: {}},
+      {id: 'fco-wizard', class: 'Wizard', description: 'Add one spell', adjustments: {}},
+    ]}});
+    const fixture = render();
+    pill(fixture, 'Class').click();
+    fixture.detectChanges();
+    const buttons = () => [...el(fixture).querySelectorAll<HTMLButtonElement>('.sub__pick button')];
+    expect(buttons().map(b => b.textContent!.trim())).toEqual(['+1 hit point', '+1 skill rank', 'Add +1 to CMD against trip']);
+    expect(buttons().find(b => b.getAttribute('aria-pressed') === 'true')!.textContent!.trim()).toBe('+1 hit point');
+    buttons()[1].click();
+    fixture.detectChanges();
+    expect(service.raw().classLevels[0].favoredClassBonus).toBe('skill');
+    expect(buttons().find(b => b.getAttribute('aria-pressed') === 'true')!.textContent!.trim()).toBe('+1 skill rank');
+  });
+
+  it('shows no library tag, and opens a step\'s library panel', () => {
+    finishCharacter(service);
+    const fixture = render();
+    pill(fixture, 'Feats').click();
+    fixture.detectChanges();
+    expect([...el(fixture).querySelectorAll('.pf-tag')].map(t => t.textContent!.trim())).not.toContain('library');
+    [...el(fixture).querySelectorAll<HTMLButtonElement>('.creation-pop button')].find(b => b.textContent!.trim() === 'From the library')!.click();
+    fixture.detectChanges();
+    expect(el(fixture).querySelector('app-library-dialog')).not.toBeNull();
+  });
+
 });

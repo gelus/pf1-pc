@@ -3,10 +3,10 @@ import {FormsModule} from '@angular/forms';
 import {ApplyCharacterService} from '../apply-character.service';
 import {LibraryService} from '../library/library.service';
 import {setLibraryPick} from '../library/library-choices';
-import {setFeatureChoice} from '../ai/level-up';
+import {setFavoredClassBonus, setFeatureChoice} from '../ai/level-up';
 import {ChatRequestsService} from '../ai-chat/chat-requests.service';
-import {ABILITIES} from '../rules/ability-damage';
-import {skillAbilityMap} from '../utils/skilllist.class';
+import {ChoicePickComponent} from '../library-picker/choice-pick.component';
+import {LibraryDialogComponent, LibraryPanelKind} from '../library-picker/library-dialog.component';
 import {CreationStepState, CreationSubstep, creationState, openCreationStep, setCreationDecision} from './creation-steps';
 import {finishCreation} from './finish-creation';
 
@@ -16,7 +16,7 @@ import {finishCreation} from './finish-creation';
 // ends the creation, and only once every step is done
 @Component({
   selector: 'app-creation-bar',
-  imports: [FormsModule],
+  imports: [FormsModule, ChoicePickComponent, LibraryDialogComponent],
   templateUrl: './creation-bar.component.html',
   styleUrl: './creation-bar.component.sass',
 })
@@ -30,10 +30,8 @@ export class CreationBarComponent {
   readonly openStep = computed(() => this.state().steps.find(s => s.id === this.open()));
   readonly left = computed(() => this.state().steps.filter(s => !s.done).map(s => s.title));
   readonly message = signal('');
-  readonly abilities = ABILITIES;
-  readonly skills = Object.keys(skillAbilityMap);
 
-  // what the player typed: a step's decision, a pick written in, by the step or sub-step
+  // what the player typed: a step's decision, by the step
   drafts: {[id: string]: string} = {};
 
   toggle(step: CreationStepState): void {
@@ -51,23 +49,33 @@ export class CreationBarComponent {
   titleOf = (id: string): string => this.state().steps.find(s => s.id === id)?.title ?? id;
   owedCount = (step: CreationStepState): number => step.owed.length + step.substeps.filter(s => !s.done).length;
 
-  // the options a library pick offers as buttons: its own, or the six abilities. a skill is picked from a list, the
-  // rest written in
+  // the options a pick offers as buttons (an ability's six and a skill's list are the pick widget's own)
   optionsOf(sub: CreationSubstep): string[] {
     const pick = sub.pick;
     if (!pick) return [];
     if (pick.kind === 'feature') return pick.options;
-    if (pick.choice.options?.length) return pick.choice.options;
-    return pick.choice.kind === 'ability' ? [...this.abilities] : [];
+    if (pick.kind === 'favored') return pick.options.map(o => o.label);
+    return pick.choice.options || [];
   }
-  pickedBySkill = (sub: CreationSubstep): boolean => sub.pick?.kind === 'library' && !sub.pick.choice.options?.length && sub.pick.choice.kind === 'skill';
-  writtenIn = (sub: CreationSubstep): boolean => sub.pick?.kind === 'library' && !this.optionsOf(sub).length && !this.pickedBySkill(sub);
+  kindOf = (sub: CreationSubstep): string | undefined => sub.pick?.kind === 'library' ? sub.pick.choice.kind : undefined;
+
+  // the library panel a step is done with by hand
+  readonly dialog = signal<LibraryPanelKind | undefined>(undefined);
+  readonly panelTitle: Record<LibraryPanelKind, string> = {
+    race: 'Pick a race from the library', class: 'Add a class level from the library',
+    feat: 'Pick feats from the library', trait: 'Pick traits and drawbacks from the library',
+  };
+  panelOf = (step: string): LibraryPanelKind | undefined =>
+    ({race: 'race', class: 'class', levels: 'class', feats: 'feat', traits: 'trait'} as {[step: string]: LibraryPanelKind})[step];
 
   async pick(sub: CreationSubstep, value: string | undefined): Promise<void> {
     const picked = String(value ?? '').trim();
     if (!sub.pick || !picked) return;
+    const favored = sub.pick.kind === 'favored' ? sub.pick.options.find(o => o.label === picked) : undefined;
     const result = sub.pick.kind === 'feature'
       ? setFeatureChoice(this.character, {feature: sub.pick.feature, level: sub.pick.level, option: picked})
+      : sub.pick.kind === 'favored'
+      ? setFavoredClassBonus(this.character, {level: sub.pick.level, favored_class_bonus: favored?.bonus, favored_class_option: favored?.option})
       : await setLibraryPick(this.character, this.library, sub.pick.featureId, sub.pick.choice.id, picked);
     this.message.set(String(result.error ?? ''));
   }

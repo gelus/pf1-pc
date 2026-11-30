@@ -43,6 +43,16 @@ describe('creation script', () => {
     expect(done.next.decidedSoFar).toEqual({concept: 'a human monk, 20 point buy'});
   });
 
+  it('gives the class step every favored class bonus to offer, the plain two always with the race\'s', () => {
+    service.update({race: {name: 'Half-Orc', subtype: '', features: [], favoredClassOptions: [
+      {id: 'fco-rage', class: 'Barbarian', description: 'Add 1 to the barbarian\'s total number of rage rounds per day', adjustments: {}},
+    ]}, creation: {step: 'class', decisions: {}}});
+    const view = getCreationStep(service, conversation) as any;
+    expect(view.favoredClassBonusChoices).toEqual(['+1 hit point', '+1 skill rank',
+      'Barbarian: Add 1 to the barbarian\'s total number of rage rounds per day (other, favored_class_option)']);
+    expect(view.ask.join(' ')).toContain('never only the race\'s alternate');
+  });
+
   it('holds a step\'s changes back until the player answered its questions', () => {
     getCreationStep(service, conversation);
     completeCreationStep(service, conversation, {step: 'concept', decisions: 'a monk'});

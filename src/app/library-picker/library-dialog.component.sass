@@ -1,0 +1,28 @@
+// a picker panel in a wide dialog, above the sticky creation bar. its head (the title and the close button) stays at
+// the top and the panel's Take button at the bottom (picker-panel.sass), the panel scrolling between them
+.library-scrim
+  z-index: 40
+
+.library-dialog
+  width: min(1040px, 100%)
+  padding: 0
+  display: flex
+  flex-direction: column
+  overflow: hidden
+
+.library-dialog__head
+  flex: none
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: var(--space-2)
+  padding: var(--space-4) var(--space-6)
+  border-bottom: 1px solid var(--rule)
+  .pf-dialog__title
+    margin: 0
+
+.library-dialog__body
+  flex: 1
+  min-height: 0
+  overflow-y: auto
+  padding: var(--space-4) var(--space-6) 0

@@ -20,8 +20,8 @@ import {CREATION_STEPS, CreationConversation, completeCreationStep, getCreationS
 import {RuleKind, lookUpRule, ruleKinds} from './rules-lookup';
 import {LibraryService} from '../library/library.service';
 import {LIBRARY_KINDS} from '../library/library-index';
-import {classLevelFromLibrary, defaultLibrary, featureFromLibrary, getLibraryEntry, libraryAnswer, raceFromLibrary, searchLibrary, spellsFromLibrary} from './library-tools';
-import {unmetPrerequisitesOf} from '../rules/prerequisites';
+import {Picks, takeFeature} from '../library/library-actions';
+import {classLevelFromLibrary, defaultLibrary, getLibraryEntry, libraryAnswer, raceFromLibrary, searchLibrary, spellsFromLibrary} from './library-tools';
 import {FeatureList} from './builders';
 import {addSpells, changeCasterChoices, prepareSpells, removeSpells, setClassSpellcasting} from './spells';
 import {characterSummary, explainAttack, explainStat, findFeature, findItem} from './character-reader';
@@ -414,18 +414,10 @@ export const aiTools: AiTool[] = [
     label: args => `building ${text(args['name']) || text(args['library_id']) || 'a feature'}`,
     run: async (args, {character, library}) => {
       if (!text(args['library_id'])) return createFeature(character, args);
-      const taken = await featureFromLibrary(library ?? defaultLibrary, args);
-      if (!('features' in taken) || !taken.features || !taken.entry) return taken;
-      const features = taken.features, entry = taken.entry;
-      // a trait goes in the traits, a drawback in the drawbacks, a feat in the feats
-      const list = (text(args['list']) || (entry.kind === 'trait' ? (entry.facts?.['category'] === 'Drawback' ? 'drawbacks' : 'traits') : 'feats')) as FeatureList;
-      // a feat's prerequisites, as for any feat: one the character does not meet is refused
-      const unmet = features.flatMap(f => f.prerequisites && !/^none$/i.test(f.prerequisites) ? unmetPrerequisitesOf(character.applied(), f.prerequisites) : []);
-      if (list === 'feats' && unmet.length) return {error: `nothing was added: the character does not meet the prerequisites of ${entry.name}: ${unmet.join('; ')}. Tell the player and suggest a feat it qualifies for`};
-      return character.labelled(`add ${entry.name}`, () => {
-        for (const feature of features) character.consumeFeature({feature, destination: list});
-        return {done: `added ${entry.name} from the library`};
-      });
+      // the same as the player's library picker, refused while a feat's prerequisites are unmet or a pick is left
+      return takeFeature(character, library ?? defaultLibrary,
+        {entryId: text(args['library_id']), list: (text(args['list']) || undefined) as FeatureList | undefined, picks: args['choices'] as Picks},
+        {refuseUnmet: true});
     },
   },
   {
@@ -978,7 +970,7 @@ export const aiTools: AiTool[] = [
       if (!text(args['library_id'])) return addClassLevel(character, args);
       const built = await classLevelFromLibrary(character, library ?? defaultLibrary, args);
       if (!built.level) return {error: built.error};
-      return addClassLevel(character, {...args, class_name: built.level.entry.name}, built.level);
+      return addClassLevel(character, {...args, class_name: built.level.entry.name}, built.level, {picksLater: false});
     },
   },
   {

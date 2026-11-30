@@ -445,8 +445,9 @@ A companion (`rules/companions.ts`: cohort, familiar, animal companion, mount, e
   step; opening one points the AI at it (`openCreationStep`, no undo step). A change the AI makes elsewhere ticks its
   step and leaves the bar where it is. **Only the player ends a creation**, with Done (`finishCreation`), once every step
   is done. `complete_creation_step` records a step's decision and moves on; at the last step it sends the AI back to the
-  first step not done (`creationLeft`, also in every `get_creation_step`). A new character starts its creation at once,
-  with or without the AI. Companion and level-up scripts still end by their last step. An AI that ends its turn with its step open (changes made and no question, or telling the
+  first step not done (`creationLeft`, also in every `get_creation_step`). A new character (the roster's one New Character
+  button) starts its creation at once, on its sheet with the bar. The AI is the player's option: the chat, in creation mode,
+  takes the creation on when the player asks it, and each step's Ask the AI asks about that step. Companion and level-up scripts still end by their last step. An AI that ends its turn with its step open (changes made and no question, or telling the
   player the character is done) is sent back once to finish it (`unfinishedStepNote`). The player's choices are held
   to the player's own words: text the app writes for the player (a point buy confirmed) is not counted as theirs.
 - **A character can be made above 1st level.** The concept step sets `startingLevel` (`set_character_details
@@ -558,6 +559,22 @@ the general path as before, which keeps being improved: an entry never stands in
   ability a library race's choices pick is held to the player's words, as a hand-written race's +2 is. A race's
   favored class options get ids made from their class and text, so taking the race again keeps the levels that picked
   them.
+- **The player takes entries by the same code** (`library/library-actions.ts`: `takeRace`, `takeClassLevel`,
+  `takeFeature`), which the AI's tools call too. What differs is held to who takes it: the AI is refused until every
+  pick is given and a feat's prerequisites are met; the player may leave picks for later (each a sub-step on the
+  creation bar, `addClassLevel`'s `picksLater`) and is warned of unmet prerequisites, never refused (a GM may allow it).
+- **The pickers** (`library-picker/`): `app-library-picker` lists a kind's entries (search, chips, a feat's unmet
+  prerequisites), and a panel for each kind holds it with the entry's text and options and takes it: the race panel
+  (alternate racial traits, two replacing one trait never together, its picks), the class panel (a new class or the
+  next level of one, archetypes that trade the same feature never together, every favored class bonus, the hit die
+  past 1st, an ability increase on a 4th), the feature panel (feats, or traits and drawbacks, taken one after another).
+  `app-choice-pick` is the one pick widget, the creation bar's too. `app-library-dialog` holds a panel (its head and the panel's
+  Take button stay in view); a From the library button opens it, the same in the creation bar's step pop-outs and on the
+  sheet's race, classes, feats, traits and drawbacks. The panels are plain components, so a full-page
+  flow or the level up can hold them inline.
+- **Every favored class bonus is offered**, the plain two always (`favoredBonusChoices`): the creation bar's favored
+  sub-step and the class panel offer +1 hit point, +1 skill rank and the race's for the class, and the AI's class
+  steps carry them as `favoredClassBonusChoices` (it had asked about the race's alternate alone).
 - **Writing entries** (`scripts/library-import/`, its README): the page is parsed verbatim (text, sources, what a
   trait replaces), only the judgment is authored, and a generator writes the entries. Only books whose section 15
   notice is in `books.json` are taken: Paizo's OGL page for the rulebooks, d20pfsrd's pages for the rest

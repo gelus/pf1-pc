@@ -27,8 +27,25 @@ export interface CreationSubstep {
   // how the pick is made by hand, so the step's panel can offer it: a library entry's choice on a copy of it
   // (setLibraryPick), or a class feature's options at the character level that gained it (setFeatureChoice)
   pick?: {kind: 'library', featureId: string, choice: LibraryPick}
-    | {kind: 'feature', feature: string, level: number, options: string[]};
+    | {kind: 'feature', feature: string, level: number, options: string[]}
+    // a favored class level's bonus: its character level, and the bonuses it may take
+    | {kind: 'favored', level: number, options: FavoredBonusChoice[]};
 }
+
+// a favored class bonus a level may take: +1 hit point and +1 skill rank always, and the race's alternate bonuses for
+// the class (a half-orc barbarian's extra round of rage). every one is offered, never only the race's: a player was
+// asked about the alternate alone
+export interface FavoredBonusChoice {
+  bonus: 'hp' | 'skill' | 'other';
+  label: string;
+  option?: string;
+}
+export const favoredBonusChoices = (raw: Character, className?: string): FavoredBonusChoice[] => [
+  {bonus: 'hp', label: '+1 hit point'},
+  {bonus: 'skill', label: '+1 skill rank'},
+  ...(raw.race?.favoredClassOptions || []).filter(o => !className || lower(o.class) === lower(className))
+    .map(o => ({bonus: 'other' as const, option: o.id, label: `${className ? '' : `${o.class}: `}${o.name || o.description}`})),
+];
 
 // a choice made at a step, for its log
 export interface CreationChoice {
@@ -170,6 +187,7 @@ const classSubsteps = (raw: Character, applied: Character, levels: ClassLevel[],
     const first = (raw.classLevels || [])[0] === level;
     substeps.push({
       id: `favored:${lower(level.name)}:${level.level}`, title: `Favored class bonus (${level.name} ${level.level})`,
+      pick: {kind: 'favored', level: (raw.classLevels || []).indexOf(level) + 1, options: favoredBonusChoices(raw, level.name)},
       done: !!value && !missing.length, ...(value ? {value} : {}),
       // (in the class check's own words, so its error is this sub-step's)
       owed: !bonus ? [first ? `${level.name} is the favored class but its level has no favored class bonus` : `${level.name} ${level.level} has no favored class bonus`]

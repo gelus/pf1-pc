@@ -1,6 +1,7 @@
 <div class="pf-scrim race-scrim" (click)="$event.target === $event.currentTarget ? close() : null">
   <div class="pf-dialog race-dialog" role="dialog" aria-modal="true" aria-labelledby="race-dialog-title">
     <h2 class="pf-dialog__title" id="race-dialog-title">Race</h2>
+    <p><button type="button" class="pf-btn pf-btn--secondary pf-btn--sm race-library" (click)="library.emit()" title="Pick a race from the library">From the library</button></p>
     <div class="pf-dialog__body">
       <div class="race-row">
         <label class="pf-field"><span class="pf-label">Name</span>

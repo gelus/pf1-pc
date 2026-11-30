@@ -15,7 +15,7 @@
       </li>
     }
   </ol>
-  <button type="button" class="creation-bar__done pf-btn pf-btn--sm" [class.pf-btn--secondary]="!state().ready"
+  <button type="button" class="creation-bar__done pf-btn pf-btn--sm" [class.pf-btn--primary]="state().ready" [class.pf-btn--secondary]="!state().ready"
           [disabled]="!state().ready" (click)="done()"
           [title]="state().ready ? 'Finish the creation' : 'Still to do: ' + left().join(', ')">Done</button>
 </div>
@@ -27,6 +27,9 @@
       @if (step.done) { <span class="pf-tag pf-tag--pos">done</span> } @else { <span class="pf-tag">open</span> }
       <span class="creation-pop__spacer"></span>
       <button type="button" class="pf-btn pf-btn--quiet pf-btn--sm" (click)="ask(step)">Ask the AI</button>
+      @if (panelOf(step.id); as panel) {
+        <button type="button" class="creation-pop__library pf-btn pf-btn--secondary pf-btn--sm" [title]="panelTitle[panel]" (click)="dialog.set(panel)">From the library</button>
+      }
       <button type="button" class="pf-btn pf-btn--quiet pf-btn--sm" aria-label="Close" (click)="close()">✕</button>
     </div>
 
@@ -51,22 +54,10 @@
             <span class="sub__title">{{sub.title}}</span>
             @if (sub.value) { <span class="sub__value">{{sub.value}}</span> }
             @if (!sub.done && sub.owed.length && !sub.pick) { <div class="pf-small pf-muted">{{sub.owed[0]}}</div> }
-            @if (sub.pick && (!sub.done || sub.pick.kind === 'library')) {
+            @if (sub.pick && (!sub.done || sub.pick.kind !== 'feature')) {
               <div class="sub__pick">
-                @for (option of optionsOf(sub); track option) {
-                  <button type="button" class="pf-btn pf-btn--secondary pf-btn--sm" [attr.aria-pressed]="sub.value?.toLowerCase() === option.toLowerCase()"
-                          (click)="pick(sub, option)">{{option}}</button>
-                }
-                @if (pickedBySkill(sub)) {
-                  <select class="pf-input" [attr.aria-label]="sub.title" (change)="pick(sub, $any($event.target).value)">
-                    <option value="">pick a skill…</option>
-                    @for (skill of skills; track skill) { <option [value]="skill" [selected]="sub.value === skill">{{skill}}</option> }
-                  </select>
-                }
-                @if (writtenIn(sub)) {
-                  <input class="pf-input" type="text" [attr.aria-label]="sub.title" [(ngModel)]="drafts[sub.id]" (keydown.enter)="pick(sub, drafts[sub.id])"/>
-                  <button type="button" class="pf-btn pf-btn--secondary pf-btn--sm" (click)="pick(sub, drafts[sub.id])">Set</button>
-                }
+                <app-choice-pick [label]="sub.title" [options]="optionsOf(sub)" [kind]="kindOf(sub)" [value]="sub.value"
+                                 (picked)="pick(sub, $event)"></app-choice-pick>
               </div>
             }
           </li>
@@ -78,8 +69,7 @@
       <h4 class="pf-label">Chosen</h4>
       <ul class="creation-pop__list">
         @for (choice of step.choices; track $index) {
-          <li><span class="sub__title">{{choice.label}}</span> <span class="sub__value">{{choice.value}}</span>
-            @if (choice.libraryId) { <span class="pf-tag" [title]="choice.libraryId">library</span> }</li>
+          <li><span class="sub__title">{{choice.label}}</span> <span class="sub__value">{{choice.value}}</span></li>
         }
       </ul>
     }
@@ -93,7 +83,7 @@
         <label class="pf-label" [attr.for]="'decide-' + step.id">{{step.id === 'concept' ? 'The concept' : 'What was decided'}}</label>
         <textarea class="pf-input" rows="2" [id]="'decide-' + step.id" [(ngModel)]="drafts[step.id]"></textarea>
         <div class="sub__pick">
-          <button type="button" class="pf-btn pf-btn--sm" [disabled]="!(drafts[step.id] || '').trim()" (click)="confirm(step, drafts[step.id])">Confirm</button>
+          <button type="button" class="pf-btn pf-btn--primary pf-btn--sm" [disabled]="!(drafts[step.id] || '').trim()" (click)="confirm(step, drafts[step.id])">Confirm</button>
           @if (step.id === 'traits') {
             <button type="button" class="pf-btn pf-btn--secondary pf-btn--sm" (click)="confirm(step, 'no traits')">No traits</button>
           }
@@ -110,4 +100,8 @@
   </div>
 } @else if (message()) {
   <p class="creation-pop__message" role="alert">{{message()}}</p>
+}
+
+@if (dialog(); as kind) {
+  <app-library-dialog [kind]="kind" (closed)="dialog.set(undefined)"></app-library-dialog>
 }

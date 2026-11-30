@@ -1,0 +1,34 @@
+<!-- feats or traits of the library, taken one after another -->
+<p class="panel__status" role="status">{{status()}}</p>
+<div class="panel">
+  <app-library-picker [kind]="kind()" [filters]="filters()" [taken]="takenIds()"
+                      [selected]="row()" (selectedChange)="row.set($event)"></app-library-picker>
+  <div class="panel__detail">
+    @if (entry(); as entry) {
+      <app-entry-text [entry]="entry"></app-entry-text>
+      @if (entry.facts?.['prerequisites']; as prerequisites) {
+        <p class="pf-small"><span class="pf-label">Prerequisites</span> {{prerequisites}}</p>
+      }
+      @if (unmet().length) {
+        <p class="warn">Not met: {{unmet().join('; ')}}. It can still be taken, if the GM allows it.</p>
+      }
+      @if (sameCategory()) {
+        <p class="warn">The character has a {{sameCategory()}} trait already: two traits are usually of different categories.</p>
+      }
+      @for (choice of entry.choices || []; track choice.id) {
+        <section class="panel__group">
+          <h4 class="pf-label">{{choice.label}}</h4>
+          <app-choice-pick [label]="choice.label" [options]="choice.options || []" [kind]="choice.kind" [value]="picks()[choice.id]"
+                           (picked)="pick(choice.id, $event)"></app-choice-pick>
+        </section>
+      }
+      @if (message(); as m) { <p [class]="m.kind" role="status">{{m.text}}</p> }
+      <div class="panel__actions">
+        <button type="button" class="pf-btn pf-btn--primary pf-btn--sm" (click)="take()">Take {{entry.name}}</button>
+        @if (takenIds().includes(entry.id)) { <span class="pf-small pf-muted">The character has it already.</span> }
+      </div>
+    } @else {
+      <p class="pf-muted">Pick a {{kind()}} to read it.</p>
+    }
+  </div>
+</div>

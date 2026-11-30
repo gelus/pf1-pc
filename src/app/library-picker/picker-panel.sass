@@ -1,0 +1,109 @@
+// a picker panel: the list on one side, the entry picked and its options on the other, stacked on a narrow screen
+:host
+  display: block
+
+.panel
+  display: grid
+  grid-template-columns: minmax(220px, 2fr) 3fr
+  gap: var(--space-6)
+  align-items: start
+  @media (max-width: 720px)
+    grid-template-columns: 1fr
+
+.panel__detail
+  display: flex
+  flex-direction: column
+  gap: var(--space-4)
+  min-width: 0
+
+.panel__group
+  display: flex
+  flex-direction: column
+  gap: var(--space-2)
+  h4
+    margin: 0
+
+.panel__checks
+  list-style: none
+  margin: 0
+  padding: 0
+  display: flex
+  flex-direction: column
+  gap: var(--space-1)
+  max-height: 260px
+  overflow-y: auto
+  label
+    display: flex
+    gap: var(--space-2)
+    align-items: baseline
+    font: 14px/20px var(--font-sans)
+  .is-off
+    color: var(--ink-faint)
+
+.panel__actions
+  display: flex
+  flex-wrap: wrap
+  gap: var(--space-2)
+  align-items: center
+
+// the panel's Take button: always in view at the bottom of the dialog, however long the entry
+.panel__detail > .panel__actions
+  position: sticky
+  bottom: 0
+  z-index: 1
+  background: var(--surface-raised)
+  border-top: 1px solid var(--rule)
+  padding: var(--space-3) 0
+
+.panel__status
+  font: 600 13px/20px var(--font-sans)
+  color: var(--ink-muted)
+
+.warn
+  color: var(--warning)
+  font: 14px/20px var(--font-sans)
+  margin: 0
+
+.error
+  color: var(--negative)
+  font: 14px/20px var(--font-sans)
+  margin: 0
+
+.done
+  color: var(--positive)
+  font: 14px/20px var(--font-sans)
+  margin: 0
+
+.struck
+  text-decoration: line-through
+  color: var(--ink-faint)
+
+// the race's traits: a replaced one greyed out, an alternate picked added at the bottom with its text
+.panel__traits
+  list-style: none
+  margin: 0
+  padding: 0
+  display: flex
+  flex-direction: column
+  gap: var(--space-1)
+  font: 14px/20px var(--font-sans)
+  li
+    display: flex
+    flex-wrap: wrap
+    align-items: baseline
+    gap: 0 var(--space-2)
+  .trait__name
+    font-weight: 600
+    cursor: help
+    text-decoration: underline dotted var(--rule-strong)
+    text-underline-offset: 4px
+  .is-replaced .trait__name
+    color: var(--ink-faint)
+    text-decoration: line-through
+  .is-alternate
+    border-top: 1px solid var(--rule)
+    padding-top: var(--space-1)
+  .trait__text
+    flex-basis: 100%
+    margin: 0
+    color: var(--ink-muted)

@@ -49,6 +49,7 @@ import {ConditionPickerComponent} from '../condition-picker/condition-picker.com
 import {ChatRequestsService} from '../ai-chat/chat-requests.service';
 import {ThemeMode, ThemeService} from '../theme.service';
 import {RaceModalComponent} from '../race-modal/race-modal.component';
+import {LibraryDialogComponent, LibraryPanelKind} from '../library-picker/library-dialog.component';
 import {AlignmentModalComponent} from '../alignment-modal/alignment-modal.component';
 import {alignmentDescription, alignmentName, alignmentTooltip} from '../rules/alignments';
 import {TipDirective} from '../tip/tip.directive';
@@ -81,6 +82,7 @@ type SheetTab = 'sheet' | 'skills' | 'equipment' | 'bio';
     DefensesComponent,
     CombatOptionsComponent,
     RaceModalComponent,
+    LibraryDialogComponent,
     AlignmentModalComponent,
   ],
   templateUrl: './character-sheet.component.html',
@@ -344,6 +346,8 @@ export class CharacterSheetComponent {
 
   // the race's editor and the alignment chart, opened from the line under the name
   raceOpen = signal(false);
+  // the library picker open, by what it picks
+  libraryOpen = signal<LibraryPanelKind | undefined>(undefined);
   alignmentOpen = signal(false);
   alignmentTooltip = alignmentTooltip;
   alignmentName = alignmentName;

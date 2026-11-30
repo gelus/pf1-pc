@@ -1,0 +1,33 @@
+<!-- the library's entries of a kind, searched and narrowed, one picked -->
+<div class="picker">
+  <input class="pf-input picker__search" type="search" [placeholder]="'Search ' + kind() + 's…'" [attr.aria-label]="'Search ' + kind() + 's'"
+         [ngModel]="text()" (ngModelChange)="text.set($event)"/>
+  @if (filters().length || kind() === 'feat') {
+    <div class="picker__chips">
+      @for (chip of filters(); track chip.label) {
+        <button type="button" class="picker__chip" [attr.aria-pressed]="filter() === chip" (click)="toggleFilter(chip)">{{chip.label}}</button>
+      }
+      @if (kind() === 'feat') {
+        <label class="picker__qualified pf-small"><input type="checkbox" [ngModel]="qualifiedOnly()" (ngModelChange)="qualifiedOnly.set($event)"/> Qualifies only</label>
+      }
+    </div>
+  }
+  @if (loading()) {
+    <p class="pf-small pf-muted">Reading the library…</p>
+  } @else if (!rows().length) {
+    <p class="pf-small pf-muted">Nothing in the library matches.</p>
+  }
+  <ul class="picker__list" role="listbox" [attr.aria-label]="kind() + 's'">
+    @for (found of rows(); track found.row.id) {
+      <li role="option" [attr.aria-selected]="selected()?.id === found.row.id">
+        <button type="button" class="picker__row" [class.selected]="selected()?.id === found.row.id" (click)="selected.set(found.row)">
+          <span class="picker__name">{{found.row.name}}</span>
+          @if (isTaken(found.row)) { <span class="pf-tag pf-tag--pos">taken</span> }
+          @if (found.unmet.length) { <span class="pf-tag pf-tag--warn" [title]="'Not met: ' + found.unmet.join('; ')">prerequisites</span> }
+          <span class="picker__meta pf-small pf-muted">{{bookName(found.row.source.book)}}@if (found.row.tags.length) { · {{found.row.tags.slice(0, 3).join(', ')}} }</span>
+        </button>
+      </li>
+    }
+  </ul>
+  @if (rows().length === LIMIT) { <p class="pf-small pf-muted">The first {{LIMIT}}: search to narrow them.</p> }
+</div>

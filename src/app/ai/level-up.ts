@@ -255,7 +255,16 @@ export interface LibraryClassLevel {
   problems: string[];
 }
 
-export const addClassLevel = (service: ApplyCharacterService, args: {[name: string]: unknown}, library?: LibraryClassLevel): ActionResult => {
+// how a level is taken: the AI is refused a level until every pick it leaves is given; the player taking one by hand
+// (the class level panel) makes them later, each a sub-step of the creation (creation-steps.ts) or a warning
+export interface AddLevelOptions {
+  picksLater?: boolean;
+}
+
+export const addClassLevel = (
+  service: ApplyCharacterService, args: {[name: string]: unknown}, library?: LibraryClassLevel, options: AddLevelOptions = {},
+): ActionResult => {
+  const later = !!options.picksLater;
   const raw = service.raw();
   const levels = raw.classLevels || [];
   const className = text(args['class_name']);
@@ -392,7 +401,7 @@ export const addClassLevel = (service: ApplyCharacterService, args: {[name: stri
       picks[feature.name || named] = {pick: pick.pick.trim(), ...(pick.raise?.trim() ? {raise: pick.raise.trim()} : {})};
     }
     for (const feature of candidates) {
-      if (!(feature.picks!.at || []).includes(at) || picks[feature.name || ""]) continue;
+      if (later || !(feature.picks!.at || []).includes(at) || picks[feature.name || ""]) continue;
       const earlier = ofClass.some(l => Object.keys(l.picks || {}).some(n => featureKey(n) === featureKey(feature.name || '')));
       problems.push(`picks: ${entry.name} ${at} gives a pick of ${feature.name} (${feature.picks!.label || 'the player\'s pick'}), the player's: `
         + `{"${feature.name}": {"pick": "..."${feature.picks!.more === 'one' && earlier ? ', "raise": "<one of its picks, or the new one>"' : ''}}}`);
@@ -401,7 +410,11 @@ export const addClassLevel = (service: ApplyCharacterService, args: {[name: stri
   }
   // the first level of a character with no favored class: its bonus is the player's pick and comes with the level
   // (left out, the level could not be changed and the AI undid the whole class to add it again)
-  if (!favored && raw.creation && newCharacterLevel === 1 && !(raw.favoredClasses || []).length) {
+  if (!favored && later && newCharacterLevel === 1 && !(raw.favoredClasses || []).length) {
+    // the class is the favored one, its bonus owed on the creation bar
+    favoredClasses = [entry.name];
+    notes.push(`${entry.name} is the favored class now`);
+  } else if (!favored && raw.creation && newCharacterLevel === 1 && !(raw.favoredClasses || []).length) {
     problems.push(`favored_class_bonus: the 1st level makes ${entry.name} the favored class, give the bonus the player picked for it (hp, skill, or other with favored_class_option)`);
   }
   if (favored) {
@@ -564,7 +577,7 @@ export const addClassLevel = (service: ApplyCharacterService, args: {[name: stri
   }
   // the picks of the features this level gains that leave one (a druid's nature bond: a domain or an animal companion),
   // the player's: a level is refused until each has one of its options
-  const featureChoices = featureChoicesFrom(args['feature_choices'], features, entry.name, problems);
+  const featureChoices = featureChoicesFrom(args['feature_choices'], features, entry.name, problems, later);
   if (Object.keys(featureChoices).length) entry.choices = featureChoices;
   // how the class casts once the picks change it (a druid's domain gives it domain slots, and so domains)
   const castingNow = classSpellcastingOf([...ofClass, {...entry, features} as ClassLevel]) ?? entry.spellcasting;
@@ -572,7 +585,7 @@ export const addClassLevel = (service: ApplyCharacterService, args: {[name: stri
   let choices: CasterChoices = {};
   if (entry.spellcasting && castingNow && (castingNow.specialistSchool || castingNow.domainSlots)) {
     const have = raw.spells?.[entry.spellcasting.origin] ?? {};
-    const read = casterChoicesFrom(args, castingNow, have);
+    const read = casterChoicesFrom(args, castingNow, have, later);
     problems.push(...read.problems);
     choices = read.choices;
   }
@@ -747,7 +760,7 @@ export const setFavoredClassBonus = (service: ApplyCharacterService, args: {[nam
 // feature_choices ({"Nature Bond": "animal companion"}): each one an option of its feature, and every feature that
 // leaves a pick given one. the problems go on the list given, all at once
 const featureChoicesFrom = (
-  given: unknown, features: Feature[], className: string, problems: string[],
+  given: unknown, features: Feature[], className: string, problems: string[], owedLater = false,
 ): {[feature: string]: string} => {
   const read = given === undefined || given === '' || given === null ? {value: {}}
     : typeof given === 'string' ? parseJsonArg(given, 'feature_choices') : {value: given};
@@ -763,7 +776,7 @@ const featureChoicesFrom = (
     chosen[feature.name || named] = option.name;
   }
   for (const feature of choosing) {
-    if (chosen[feature.name || '']) continue;
+    if (owedLater || chosen[feature.name || '']) continue;
     problems.push(`feature_choices: ${feature.name} leaves ${feature.choice!.label} to the player (${feature.choice!.options.map(o => o.name).join(' or ')}): ask which, then give it, {"${feature.name}": "${feature.choice!.options[0].name}"}`);
   }
   return chosen;
