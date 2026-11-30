@@ -1,0 +1,33 @@
+<div class="choice-pick" role="group" [attr.aria-label]="label()">
+  @for (option of shown(); track option) {
+    <button type="button" class="pf-btn pf-btn--secondary pf-btn--sm" [attr.aria-pressed]="isPicked(value(), option)"
+            (click)="picked.emit(option)">{{option}}</button>
+  }
+  @if (bySkill()) {
+    <select class="pf-select" [attr.aria-label]="label()" (change)="emit($any($event.target).value)">
+      <option value="">pick a skill…</option>
+      @for (skill of skills; track skill) { <option [value]="skill" [selected]="value() === skill">{{skill}}</option> }
+    </select>
+  }
+  @if (bySpell()) {
+    <div class="choice-pick__spells">
+      <div class="choice-pick__spell-head">
+        <input class="pf-input" type="search" [attr.aria-label]="'Search ' + label()" placeholder="Search spells…"
+               [ngModel]="spellText()" (ngModelChange)="spellText.set($event)"/>
+        <span class="pf-small pf-muted">{{chosen().length}} of {{needed()}} picked</span>
+      </div>
+      <div class="choice-pick__spell-list">
+        @for (spell of spells(); track spell.id) {
+          <button type="button" class="pf-btn pf-btn--secondary pf-btn--sm" [attr.aria-pressed]="chosen().includes(spell.name)"
+                  [disabled]="!chosen().includes(spell.name) && chosen().length >= needed()" (click)="toggleSpell(spell.name)">{{spell.name}}</button>
+        } @empty {
+          <span class="pf-small pf-muted">No spell of the library matches.</span>
+        }
+      </div>
+    </div>
+  }
+  @if (writtenIn()) {
+    <input class="pf-input" type="text" [attr.aria-label]="label()" [(ngModel)]="draft" (keydown.enter)="emit(draft)"/>
+    <button type="button" class="pf-btn pf-btn--secondary pf-btn--sm" (click)="emit(draft)">Set</button>
+  }
+</div>

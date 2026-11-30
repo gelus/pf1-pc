@@ -26,6 +26,15 @@ def extras(a, name, cites):
     if 'sla' in a:
         levels = []
         for given in a['sla']['spells']:
+            # spells the player picks ({"choice": "cantrips", "level": 0, "uses": 1}, Fey Magic's three 0-level druid
+            # spells): one item named by the choice, which the app makes one spell-like ability for each spell picked
+            # and writes out from the library's spell (withChoices, withLibrarySpells)
+            if 'choice' in given:
+                lvl = given['level']
+                while len(levels) <= lvl: levels.append({'perDay': {'total': 0, 'current': 0}, 'spells': []})
+                levels[lvl]['spells'].append({'name': '{choice:' + given['choice'] + '}',
+                    **({'uses': {'total': given['uses'], 'current': given['uses'], 'per': 'day', 'label': 'per day'}} if given.get('uses') else {})})
+                continue
             sp = rules_pages.spell(given['name']); cites.add(sp['source']['book'])
             lvl = SPELL_LEVEL(sp['levels'])
             while len(levels) <= lvl: levels.append({'perDay': {'total': 0, 'current': 0}, 'spells': []})

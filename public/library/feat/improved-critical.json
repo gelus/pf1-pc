@@ -18,14 +18,24 @@
    "Combat"
   ]
  },
+ "choices": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "label": "the weapon"
+  }
+ ],
  "examples": [
   {
-   "expect": {}
+   "expect": {},
+   "choices": {
+    "weapon": "longsword"
+   }
   }
  ],
  "data": {
   "feature": {
-   "name": "Improved Critical",
+   "name": "Improved Critical ({choice:weapon})",
    "description": "When using the weapon you selected, your threat range is doubled.\n\nSpecial: You can gain Improved Critical multiple times. The effects do not stack. Each time you take the feat, it applies to a new type of weapon. This effect doesn't stack with any other effect that expands the threat range of a weapon.",
    "adjustments": {},
    "prerequisites": "Proficient with weapon, base attack bonus +8",

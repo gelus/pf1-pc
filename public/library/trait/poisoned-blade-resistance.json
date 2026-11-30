@@ -16,14 +16,24 @@
   "category": "Regional",
   "requirements": "River Kingdoms"
  },
+ "choices": [
+  {
+   "id": "poison",
+   "kind": "text",
+   "label": "the poison"
+  }
+ ],
  "examples": [
   {
-   "expect": {}
+   "expect": {},
+   "choices": {
+    "poison": "black adder venom"
+   }
   }
  ],
  "data": {
   "feature": {
-   "name": "Poisoned Blade Resistance",
+   "name": "Poisoned Blade Resistance ({choice:poison})",
    "description": "In the River Kingdoms’ Daggermark, odds are good that any given blade is coated in some kind of poison, and people there are used to both poisoning and being poisoned. You gain a +2 trait bonus on Fortitude saving throws against injury poisons. Additionally, you are immune to one specific nonmagical injury poison. You must choose this poison when you choose this trait and cannot change it.",
    "adjustments": {
     "saves.fort[injury poisons]": {

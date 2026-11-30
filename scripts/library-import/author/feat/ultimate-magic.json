@@ -141,7 +141,23 @@
  "Eyes of Judgment": {},
  "Fast Empathy": {},
  "Favored Judgment": {
-  "descriptionOnly": "no path: the pick is a favored enemy race; its judgments' sacred or profane bonuses are 1 higher against it"
+  "descriptionOnly": "no path: the pick is a favored enemy race; its judgments' sacred or profane bonuses are 1 higher against it",
+  "choices": [
+   {
+    "id": "enemy",
+    "kind": "text",
+    "label": "the favored enemy"
+   }
+  ],
+  "as": "Favored Judgment ({choice:enemy})",
+  "examples": [
+   {
+    "expect": {},
+    "choices": {
+     "enemy": "undead"
+    }
+   }
+  ]
  },
  "Fearless Aura": {},
  "Fire Music": {
@@ -169,7 +185,30 @@
  },
  "Greater Spell Specialization": {},
  "Greater Wild Empathy": {
-  "descriptionOnly": "no path: the +2 insight is on its wild empathy checks; the pick is a kind of creature (elementals, fey, lycanthropes, plants or vermin) it can influence"
+  "descriptionOnly": "no path: the +2 insight is on its wild empathy checks; the pick is a kind of creature (elementals, fey, lycanthropes, plants or vermin) it can influence",
+  "choices": [
+   {
+    "id": "creatures",
+    "kind": "text",
+    "label": "the kind of creature",
+    "options": [
+     "elementals",
+     "fey",
+     "lycanthropes",
+     "plants",
+     "vermin"
+    ]
+   }
+  ],
+  "as": "Greater Wild Empathy ({choice:creatures})",
+  "examples": [
+   {
+    "expect": {},
+    "choices": {
+     "creatures": "fey"
+    }
+   }
+  ]
  },
  "Implant Bomb": {},
  "Improved Eldritch Heritage": {},
@@ -222,10 +261,21 @@
  "Prodigy": {
   "examples": [
    {
-    "expect": {}
+    "expect": {},
+    "choices": {
+     "skills": "perform (sing), craft (jewelry)"
+    }
    }
   ],
-  "descriptionOnly": "no path: +2 on two Craft, Perform or Profession skills it picks, +4 at 10 ranks"
+  "descriptionOnly": "no path: +2 on two Craft, Perform or Profession skills it picks, +4 at 10 ranks",
+  "choices": [
+   {
+    "id": "skills",
+    "kind": "text",
+    "label": "the two Craft, Perform or Profession skills"
+   }
+  ],
+  "as": "Prodigy ({choice:skills})"
  },
  "Prophetic Visionary": {},
  "Pure Faith": {

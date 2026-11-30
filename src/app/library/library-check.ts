@@ -57,8 +57,9 @@ const textProblems = (text: string, features: Feature[], skip: number): string[]
   features.forEach((feature, at) => {
     if (at === skip) return;
     // a feat taken for a pick is named with it, "Preferred Spell (cure light wounds)", and its text names the feat alone
+    // (a pick with parentheses of its own, "Master Craftsman (craft (weapons))", is the whole of the last ones)
     const named = (name: string) => nameKey(text).includes(nameKey(name));
-    if (!named(feature.name || '') && !named((feature.name || '').replace(/\s*\([^)]*\)$/, ''))) problems.push(`${feature.name}: its rules text does not name it`);
+    if (!named(feature.name || '') && !named((feature.name || '').replace(/\s*\(.*\)$/, ''))) problems.push(`${feature.name}: its rules text does not name it`);
     // a count of the feats it gives is said by naming them ("gains Improved Unarmed Strike and Catch Off-Guard as bonus feats")
     const given = ((feature.adjustments as {feats?: unknown[]}).feats || []).length;
     for (const {path, said} of numbersOf(feature.adjustments as {[path: string]: unknown})) {
@@ -310,6 +311,22 @@ const classPickProblems = (features: Feature[]): string[] => features.flatMap(fe
   return [`${feature.name}: its note says the player picks ("${note.slice(0, 80)}"), and nothing asks it: give it a choice (its options and what each gives), picks (a value picked at levels), "classOptions.<kind>" (picks from a list, counted, with grows by level), or say "picked in play" in its note when the pick is made each time it is used`];
 });
 
+// a feat, trait or racial trait whose note says the player picks something is held to a choice that asks it (and keeps
+// the pick, so the creation owes it until it is made), or to its note saying the pick is made in play, each time it is
+// used, or asked elsewhere (at the feats step, on a class level, on a companion's sheet). Fey Magic's terrain and spells
+// were a note alone, and a half-orc's creation never asked them
+const notedPickProblems = (entry: LibraryEntry): string[] => {
+  if (!['feat', 'trait', 'racial-trait'].includes(entry.kind) || entry.choices?.length) return [];
+  const feature = (entry.data as {feature?: Feature}).feature;
+  if (!feature) return [];
+  const note = String((feature as {descriptionOnly?: unknown}).descriptionOnly ?? '');
+  if (feature.choice || feature.picks || Object.keys(feature.adjustments || {}).some(path => /^(classOptions\.|bonusFeats$)/.test(path))) return [];
+  if (!PICK_NOTE.test(note) || /\bpicked in play\b|\basked (at|on|in|with|by)\b|\bcaster'?s choices?\b|\boption_of\b/i.test(note)) return [];
+  return [`${entry.id}: its note says the player picks ("${note.slice(0, 90)}"), and nothing asks it: give the entry choices `
+    + '(a terrain, spells of a list and level, a skill, a weapon, or text) named as "{choice:<id>}" where the pick goes, '
+    + 'or say "picked in play" when it is made each time it is used, or "asked at <where>" when another step asks it'];
+};
+
 // a text that leaves a pick to the player ("choose one of the following", "if the form you take is") written with no
 // choice gives every option at once, or one option for everyone: a beast shape's Small and Medium bonuses summed. an
 // entry leaves the pick to its choices (a choice of sets for options that are sets), unless its note says the pick
@@ -335,7 +352,7 @@ const pickProblems = (entry: LibraryEntry): string[] => {
 export const entryProblems = (entry: LibraryEntry, service: ApplyCharacterService, library: LibraryEntry[] = []): string[] => {
   const problems = entryShapeProblems(entry);
   if (problems.length) return problems;
-  problems.push(...variantProblems(entry), ...pickProblems(entry));
+  problems.push(...variantProblems(entry), ...pickProblems(entry), ...notedPickProblems(entry));
   if (entry.kind === 'class') return [...problems, ...classProblems(entry, service)];
   if (entry.kind === 'archetype') {
     const data = entry.data as ArchetypeData;

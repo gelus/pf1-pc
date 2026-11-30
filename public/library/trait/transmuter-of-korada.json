@@ -15,14 +15,32 @@
  "facts": {
   "category": "Magic"
  },
+ "choices": [
+  {
+   "id": "spell",
+   "kind": "text",
+   "label": "the spell",
+   "options": [
+    "bear's endurance",
+    "bull's strength",
+    "cat's grace",
+    "eagle's splendor",
+    "fox's cunning",
+    "owl's wisdom"
+   ]
+  }
+ ],
  "examples": [
   {
-   "expect": {}
+   "expect": {},
+   "choices": {
+    "spell": "bull's strength"
+   }
   }
  ],
  "data": {
   "feature": {
-   "name": "Transmuter of Korada",
+   "name": "Transmuter of Korada ({choice:spell})",
    "description": "You learned the secrets of transmutation from a follower of the empyreal lord Korada. Whenever you cast a spell from the transmutation school, its effects manifest at +1 caster level. Additionally, select one of the following transmutation spells: bear’s endurance, bull’s strength, cat’s grace, eagle’s splendor, fox’s cunning, or owl’s wisdom. Once per day when you cast that spell, its duration is doubled. A spell affected by this trait cannot be modified further by the Extend Spell metamagic feat or similar abilities.",
    "adjustments": {
     "spells.*.casterLevel[transmutation]": {

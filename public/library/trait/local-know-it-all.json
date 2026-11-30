@@ -16,14 +16,24 @@
   "category": "Regional",
   "requirements": "Varisia"
  },
+ "choices": [
+  {
+   "id": "community",
+   "kind": "text",
+   "label": "the community"
+  }
+ ],
  "examples": [
   {
-   "expect": {}
+   "expect": {},
+   "choices": {
+    "community": "Magnimar"
+   }
   }
  ],
  "data": {
   "feature": {
-   "name": "Local Know-It-All",
+   "name": "Local Know-It-All ({choice:community})",
    "description": "Choose a community that you’ve lived in for at least 5 years. You gain a +2 trait bonus on Knowledge (local) checks related to that community.",
    "adjustments": {
     "skills.knowledge.subSkills.local.value[its home community]": {

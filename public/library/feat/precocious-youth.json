@@ -12,14 +12,29 @@
  "facts": {
   "prerequisites": "Young age category"
  },
+ "choices": [
+  {
+   "id": "penalty",
+   "kind": "text",
+   "label": "the penalty lost",
+   "options": [
+    "Constitution",
+    "Strength",
+    "Wisdom"
+   ]
+  }
+ ],
  "examples": [
   {
-   "expect": {}
+   "expect": {},
+   "choices": {
+    "penalty": "Strength"
+   }
   }
  ],
  "data": {
   "feature": {
-   "name": "Precocious Youth",
+   "name": "Precocious Youth ({choice:penalty})",
    "description": "You lose one of the penalties associated\n with the young age category, either –2 Constitution, –2\n Strength, or –2 Wisdom. Upon reaching adulthood you\n may exchange this feat for Great Fortitude, Iron Will, or\n Lightning Reflexes.\n\nSpecial: You may take this feat up to three times. Each\n time you do, it affects a different penalty and must be\n exchanged for a different feat upon reaching adulthood.",
    "adjustments": {},
    "prerequisites": "Young age category",

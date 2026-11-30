@@ -6,7 +6,7 @@
   "descriptionOnly": "no path: the –2 it no longer takes is Ranged Trip's, on the maneuver it makes; the DC is the target's"
  },
  "Advanced Weapon Training": {
-  "descriptionOnly": "no path: the advanced weapon training option it picks is written as a feature of its own"
+  "descriptionOnly": "no path: the advanced weapon training option it picks is written as a feature of its own (asked at the feats step, its option a feature of its own)"
  },
  "Ascetic Form": {},
  "Ascetic Strike": {},
@@ -117,7 +117,7 @@
     "expect": {}
    }
   ],
-  "descriptionOnly": "the pick of a weapon special feature after a feint is made at the table, for its Charisma modifier (minimum 1) in rounds"
+  "descriptionOnly": "the pick of a weapon special feature after a feint is made at the table, for its Charisma modifier (minimum 1) in rounds (picked in play)"
  },
  "Impressive Grit": {},
  "Liberating Shot": {},
@@ -206,7 +206,7 @@
   ]
  },
  "Outslug Weave": {
-  "descriptionOnly": "no path: Outslug Style's +1 made +2; its damage on the style's chosen weapon is added at the table",
+  "descriptionOnly": "no path: Outslug Style's +1 made +2; its damage on the style's chosen weapon is added at the table (asked with Outslug Style)",
   "adjustments": {
    "ac[after a 5-foot step]": {
     "value": 1,
@@ -264,7 +264,23 @@
   "descriptionOnly": "no path: the 1 less armor bonus and 1 more armor check penalty are the sundered armor's"
  },
  "Smashing Style": {
-  "descriptionOnly": "no path: the pick is one axe, hammer or flail; a sunder against armor lets it bull rush or trip, at the table"
+  "descriptionOnly": "no path: the pick is one axe, hammer or flail; a sunder against armor lets it bull rush or trip, at the table",
+  "choices": [
+   {
+    "id": "weapon",
+    "kind": "weapon",
+    "label": "the axe, hammer or flail"
+   }
+  ],
+  "as": "Smashing Style ({choice:weapon})",
+  "examples": [
+   {
+    "expect": {},
+    "choices": {
+     "weapon": "warhammer"
+    }
+   }
+  ]
  },
  "Spear Dancing Reach": {},
  "Spear Dancing Spiral": {},
@@ -315,7 +331,7 @@
   ]
  },
  "Swordplay Style": {
-  "descriptionOnly": "only with the chosen blade; no Combat Expertise penalty on its first attack, at the table",
+  "descriptionOnly": "only with the chosen blade; no Combat Expertise penalty on its first attack, at the table (picked in play)",
   "adjustments": {
    "ac": {
     "value": 1,
@@ -381,6 +397,22 @@
     "mode": "max"
    }
   },
-  "descriptionOnly": "the second style beside its chosen weapon style; it doesn't stack with others that allow more styles"
+  "descriptionOnly": "the second style beside its chosen weapon style; it doesn't stack with others that allow more styles",
+  "choices": [
+   {
+    "id": "style",
+    "kind": "text",
+    "label": "the second style"
+   }
+  ],
+  "as": "Weapon Style Mastery ({choice:style})",
+  "examples": [
+   {
+    "expect": {},
+    "choices": {
+     "style": "Snake Style"
+    }
+   }
+  ]
  }
 }

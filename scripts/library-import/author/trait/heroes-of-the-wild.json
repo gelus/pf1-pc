@@ -10,6 +10,9 @@
    {
     "expect": {
      "skills.survival.value": 1
+    },
+    "choices": {
+     "animal": "wolves"
     }
    }
   ],
@@ -21,7 +24,15 @@
    ],
    "ability": "cha"
   },
-  "descriptionOnly": "the type of animal it picks (that raised it) is the one its speak with animals talks to, told here"
+  "descriptionOnly": "the type of animal it picks (that raised it) is the one its speak with animals talks to, told here",
+  "choices": [
+   {
+    "id": "animal",
+    "kind": "text",
+    "label": "the animal"
+   }
+  ],
+  "as": "Beastkin ({choice:animal})"
  },
  "feral-speech": {
   "adjustments": {
@@ -178,6 +189,22 @@
  "wild-ferocity": {},
  "wild-shadow": {},
  "wild-stride": {
-  "descriptionOnly": "no path: moving through natural difficult terrain without penalty in the favored terrain it picks is at the table"
+  "descriptionOnly": "no path: moving through natural difficult terrain without penalty in the favored terrain it picks is at the table",
+  "choices": [
+   {
+    "id": "terrain",
+    "kind": "terrain",
+    "label": "the favored terrain"
+   }
+  ],
+  "as": "Wild Stride ({choice:terrain})",
+  "examples": [
+   {
+    "expect": {},
+    "choices": {
+     "terrain": "forest"
+    }
+   }
+  ]
  }
 }

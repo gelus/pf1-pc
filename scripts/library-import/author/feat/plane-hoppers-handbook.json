@@ -63,7 +63,7 @@
    "per": "day",
    "label": "per day"
   },
-  "descriptionOnly": "no path: its speed raised up to its base speed until its turn ends, and lowered as much the next round, is picked at the table"
+  "descriptionOnly": "no path: its speed raised up to its base speed until its turn ends, and lowered as much the next round, is picked at the table (picked in play)"
  },
  "Knight of the Twisted Word": {},
  "Lady Luck's Guidance": {},
@@ -88,10 +88,30 @@
   "descriptionOnly": "no path: the –2 on combat maneuvers and CMD is the creature's it damaged"
  },
  "Personal Chronicler": {
-  "descriptionOnly": "no path: the familiar is a pick, a raven or a whippoorwill (its +3 on Intimidate kept with the familiar)"
+  "descriptionOnly": "no path: the familiar is a pick, a raven or a whippoorwill (its +3 on Intimidate kept with the familiar)",
+  "choices": [
+   {
+    "id": "familiar",
+    "kind": "text",
+    "label": "the familiar",
+    "options": [
+     "raven",
+     "whippoorwill"
+    ]
+   }
+  ],
+  "as": "Personal Chronicler ({choice:familiar})",
+  "examples": [
+   {
+    "expect": {},
+    "choices": {
+     "familiar": "raven"
+    }
+   }
+  ]
  },
  "Planar Mentor": {
-  "descriptionOnly": "no path: a mentor's boon: resistance to its energy equal to its level and its alignment's benefit (a +2 on saves, a 10% miss chance, bleed), for its Charisma modifier + 1 rounds; the outsider is a pick"
+  "descriptionOnly": "no path: a mentor's boon: resistance to its energy equal to its level and its alignment's benefit (a +2 on saves, a 10% miss chance, bleed), for its Charisma modifier + 1 rounds; the outsider is a pick (picked in play)"
  },
  "Practiced Dreamer": {
   "adjustments": {

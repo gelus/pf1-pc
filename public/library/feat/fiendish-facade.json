@@ -12,14 +12,24 @@
  "facts": {
   "prerequisites": "Must be taken at 1st level, tiefling"
  },
+ "choices": [
+  {
+   "id": "race",
+   "kind": "text",
+   "label": "the Medium race"
+  }
+ ],
  "examples": [
   {
-   "expect": {}
+   "expect": {},
+   "choices": {
+    "race": "human"
+   }
   }
  ],
  "data": {
   "feature": {
-   "name": "Fiendish Facade",
+   "name": "Fiendish Facade ({choice:race})",
    "description": "You gain a +5 racial bonus on Disguise checks when attempting to impersonate a particular race. You must select the race you are able to impersonate when you select this feat, and thereafter you cannot change the race you have chosen. That race must be Medium size.",
    "adjustments": {
     "skills.disguise.value[impersonating its chosen race]": {

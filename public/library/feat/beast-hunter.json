@@ -18,14 +18,24 @@
    "Combat"
   ]
  },
+ "choices": [
+  {
+   "id": "terrain",
+   "kind": "terrain",
+   "label": "the favored terrain"
+  }
+ ],
  "examples": [
   {
-   "expect": {}
+   "expect": {},
+   "choices": {
+    "terrain": "forest"
+   }
   }
  ],
  "data": {
   "feature": {
-   "name": "Beast Hunter",
+   "name": "Beast Hunter ({choice:terrain})",
    "description": "Pick one of the ranger’s favored terrains. You gain a +2 bonus on Survival checks to track animals native to that terrain. Additionally, against animals native to that terrain that are at least one size category larger than you, you gain a +1 dodge bonus to your AC and a +1 insight bonus on attack rolls.\n\nSpecial: You can take this feat multiple times. Each time you select this feat, you can choose an additional favored terrain to gain the listed benefits in.",
    "adjustments": {
     "skills.survival.value[tracking animals of its favored terrain]": 2,

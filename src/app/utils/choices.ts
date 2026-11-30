@@ -13,7 +13,13 @@ export const withChoices = <T>(data: T, picks: {[choice: string]: string} = {}):
     picks[id] === undefined ? whole : lower ? inPath(String(picks[id])) : String(picks[id]).trim());
   const copy = (value: unknown, path = false): unknown => {
     if (typeof value === 'string') return fill(value, path);
-    if (Array.isArray(value)) return value.map(item => copy(item));
+    // a list's item named by a choice alone ({"name": "{choice:cantrips}", "uses": ...}) is one item for each of the
+    // choice's picks, comma separated: the spell-like abilities of spells picked (Fey Magic's three 0-level spells)
+    if (Array.isArray(value)) return value.flatMap(item => {
+      const named = item && typeof item === 'object' && !Array.isArray(item) ? /^\{choice:([^}]+)\}$/.exec(String((item as {name?: unknown}).name ?? '')) : null;
+      if (!named || picks[named[1]] === undefined) return [copy(item)];
+      return String(picks[named[1]]).split(',').map(one => one.trim()).filter(Boolean).map(one => ({...(copy(item) as object), name: one}));
+    });
     if (!value || typeof value !== 'object') return value;
     return Object.fromEntries(Object.entries(value).map(([key, inner]) =>
       (key === 'adjustments' || key === 'grows') && inner && typeof inner === 'object' && !Array.isArray(inner)

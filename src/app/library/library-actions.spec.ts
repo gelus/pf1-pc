@@ -5,6 +5,7 @@ import {Character} from '../utils/character.class';
 import {defaultLibrary} from '../ai/library-tools';
 import {creationState} from '../creation/creation-steps';
 import {takeClassLevel, takeFeature, takeRace} from './library-actions';
+import {setLibraryPick} from './library-choices';
 
 // the player takes library entries by hand: picks may be left for later (each a sub-step of the creation), and a feat
 // whose prerequisites aren't met is warned of, never refused. the AI, through the same code, is refused both
@@ -61,5 +62,29 @@ describe('library actions', () => {
     const trait = (await defaultLibrary.search({kind: 'trait', limit: 1}))[0];
     await takeFeature(service, defaultLibrary, {entryId: trait.id});
     expect((service.raw()[trait.facts?.['category'] === 'Drawback' ? 'drawbacks' : 'traits'] || []).length).toBe(1);
+  });
+
+  it('owes a racial trait\'s terrain and spells, holds the spells to their list and level, and writes them out', async () => {
+    const result = await takeRace(service, defaultLibrary, {raceId: 'race/half-orc', alternates: ['racial-trait/half-orc/fey-magic']});
+    expect(result.error).withContext(JSON.stringify(result)).toBeUndefined();
+    const fey = service.raw().race!.features.find(f => f.name === 'Fey Magic')!;
+    expect(fey.libraryChoices!.map(c => c.id)).toEqual(['terrain', 'cantrips', 'spell']);
+    const feys = () => step('race').substeps.filter(s => s.id.startsWith(`library:${fey.id}:`));
+    expect(feys().map(s => s.done)).toEqual([false, false, false]);
+    // an unpicked spell is no spell on the sheet
+    expect(service.applied().spellLikeAbilities?.['fey magic']?.spells?.flatMap(l => l.spells) || []).toEqual([]);
+
+    expect((await setLibraryPick(service, defaultLibrary, fey.id!, 'cantrips', 'Light, Fireball, Stabilize')).error).toContain('Fireball');
+    expect((await setLibraryPick(service, defaultLibrary, fey.id!, 'cantrips', 'Light, Stabilize')).error).toContain('3 spells');
+    expect((await setLibraryPick(service, defaultLibrary, fey.id!, 'cantrips', 'Light, Stabilize, Know Direction')).done).toBeDefined();
+    expect((await setLibraryPick(service, defaultLibrary, fey.id!, 'spell', 'Entangle')).done).toBeDefined();
+    expect((await setLibraryPick(service, defaultLibrary, fey.id!, 'terrain', 'jungle')).done).toBeDefined();
+    const spells = service.applied().spellLikeAbilities['fey magic'].spells;
+    expect(spells[0].spells.map(s => s.name)).toEqual(['Light', 'Stabilize', 'Know Direction']);
+    expect(spells[0].spells[0].school).toBe('evocation');
+    expect(spells[1].spells[0].name).toBe('Entangle');
+    expect(spells[1].spells[0].uses?.total).toBe(1);
+    expect(service.rawFeature({id: fey.id} as any).descriptionOnly).toContain('jungle');
+    expect(feys().every(s => s.done)).toBeTrue();
   });
 });

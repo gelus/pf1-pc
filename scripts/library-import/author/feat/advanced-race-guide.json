@@ -131,10 +131,21 @@
   },
   "examples": [
    {
-    "expect": {}
+    "expect": {},
+    "choices": {
+     "subtype": "human"
+    }
    }
   ],
-  "descriptionOnly": "on for 1 hour after it drinks fresh blood; the pick is the humanoid subtype whose blood it drinks; its 5 temporary hit points (5 for every three Hit Dice at most) are told here"
+  "descriptionOnly": "on for 1 hour after it drinks fresh blood; the pick is the humanoid subtype whose blood it drinks; its 5 temporary hit points (5 for every three Hit Dice at most) are told here",
+  "choices": [
+   {
+    "id": "subtype",
+    "kind": "text",
+    "label": "the humanoid subtype"
+   }
+  ],
+  "as": "Blood Drinker ({choice:subtype})"
  },
  "Blood Feaster": {
   "adjustments": {
@@ -225,7 +236,23 @@
   "descriptionOnly": "no path: its gnome magic's spell-like abilities are its race's"
  },
  "Catfolk Exemplar": {
-  "descriptionOnly": "no path: its catlike manifestation is the player's pick, told here"
+  "descriptionOnly": "no path: its catlike manifestation is the player's pick, told here",
+  "choices": [
+   {
+    "id": "manifestation",
+    "kind": "text",
+    "label": "the catlike manifestation"
+   }
+  ],
+  "as": "Catfolk Exemplar ({choice:manifestation})",
+  "examples": [
+   {
+    "expect": {},
+    "choices": {
+     "manifestation": "nimble faller"
+    }
+   }
+  ]
  },
  "Cautious Fighter": {
   "examples": [
@@ -459,7 +486,7 @@
     "expect": {}
    }
   ],
-  "descriptionOnly": "the choice of an elven alternate racial trait for elven magic instead is told here"
+  "descriptionOnly": "the choice of an elven alternate racial trait for elven magic instead is told here (asked at the race step, as an alternate racial trait)"
  },
  "Exile's Path": {},
  "Expanded Fiendish Resistance": {},
@@ -498,7 +525,7 @@
  },
  "Extra Elemental Assault": {},
  "Fast Learner": {
-  "descriptionOnly": "no path: a favored class level gives +1 hp and +1 skill rank both, picked on the level"
+  "descriptionOnly": "no path: a favored class level gives +1 hp and +1 skill rank both, picked on the level (asked on each favored class level)"
  },
  "Fearless Curiosity": {
   "adjustments": {
@@ -804,10 +831,21 @@
   },
   "examples": [
    {
-    "expect": {}
+    "expect": {},
+    "choices": {
+     "spell": "daylight"
+    }
    }
   ],
-  "descriptionOnly": "the pick is the spell of the table its daylight uses may cast, at its minimum character level"
+  "descriptionOnly": "the pick is the spell of the table its daylight uses may cast, at its minimum character level",
+  "choices": [
+   {
+    "id": "spell",
+    "kind": "text",
+    "label": "the spell"
+   }
+  ],
+  "as": "Heavenly Radiance ({choice:spell})"
  },
  "Heroic Will": {},
  "Hobgoblin Discipline": {
@@ -1098,10 +1136,21 @@
  "Orc Weapon Expertise": {
   "examples": [
    {
-    "expect": {}
+    "expect": {},
+    "choices": {
+     "benefit": "falchion: +1 on critical confirmation rolls"
+    }
    }
   ],
-  "descriptionOnly": "no path: its weapon's benefit, picked from its list"
+  "descriptionOnly": "no path: its weapon's benefit, picked from its list",
+  "choices": [
+   {
+    "id": "benefit",
+    "kind": "text",
+    "label": "the weapon's benefit"
+   }
+  ],
+  "as": "Orc Weapon Expertise ({choice:benefit})"
  },
  "Oread Burrower": {},
  "Oread Earth Glider": {},
@@ -1186,7 +1235,7 @@
   "descriptionOnly": "no path: in dim light or darkness it takes no –5 on Stealth for moving at full speed"
  },
  "Shared Manipulation": {
-  "descriptionOnly": "no path: the +2 on Bluff or Intimidate (the skill picked each use) is its allies' within 30 feet"
+  "descriptionOnly": "no path: the +2 on Bluff or Intimidate (the skill picked each use) is its allies' within 30 feet (picked in play)"
  },
  "Sharpclaw": {
   "examples": [
@@ -1289,7 +1338,7 @@
   ]
  },
  "Surge of Success": {
-  "descriptionOnly": "no path: the +2 circumstance bonus is on one roll it picks after a confirmed critical hit or a natural 20 on a save"
+  "descriptionOnly": "no path: the +2 circumstance bonus is on one roll it picks after a confirmed critical hit or a natural 20 on a save (picked in play)"
  },
  "Surprise Follow-Through": {
   "descriptionOnly": "no path: the second foe it attacks with Cleave or Great Cleave loses its Dexterity bonus to AC against it"
@@ -1430,10 +1479,21 @@
  "Vast Hatred": {
   "examples": [
    {
-    "expect": {}
+    "expect": {},
+    "choices": {
+     "types": "giants, dragons"
+    }
    }
   ],
-  "descriptionOnly": "no path: the pick is two creature types its hatred racial trait's +1 on attacks also applies to"
+  "descriptionOnly": "no path: the pick is two creature types its hatred racial trait's +1 on attacks also applies to",
+  "choices": [
+   {
+    "id": "types",
+    "kind": "text",
+    "label": "the two creature types"
+   }
+  ],
+  "as": "Vast Hatred ({choice:types})"
  },
  "Water Skinned": {},
  "Wings of Air": {

@@ -260,6 +260,9 @@ const mergeSpellLevel = (target: SpellLevel, incoming: Partial<SpellLevel>): voi
   }
 
   for (const incomingSpell of incoming.spells ?? []) {
+    // a spell a library choice leaves to the player, not picked yet ("{choice:cantrips}"): no spell until it is
+    // (the creation owes the pick, creation-steps.ts)
+    if (/^\{choice:[^}]+\}$/.test(String(incomingSpell?.name ?? ''))) continue;
     const spell = clone(incomingSpell);
     const existing = target.spells.find(({name}) => name.toLowerCase() === spell.name.toLowerCase());
     if (existing) {

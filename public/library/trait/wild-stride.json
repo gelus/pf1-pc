@@ -16,14 +16,24 @@
   "category": "Race",
   "requirements": "Elf"
  },
+ "choices": [
+  {
+   "id": "terrain",
+   "kind": "terrain",
+   "label": "the favored terrain"
+  }
+ ],
  "examples": [
   {
-   "expect": {}
+   "expect": {},
+   "choices": {
+    "terrain": "forest"
+   }
   }
  ],
  "data": {
   "feature": {
-   "name": "Wild Stride",
+   "name": "Wild Stride ({choice:terrain})",
    "description": "Choose a favored terrain from those listed in the ranger favored terrain class ability. You can move through naturally occurring difficult terrain without any penalty while within your favored terrain. Terrain created or modified by magic or traps affects you normally.",
    "adjustments": {},
    "descriptionOnly": "no path: moving through natural difficult terrain without penalty in the favored terrain it picks is at the table"

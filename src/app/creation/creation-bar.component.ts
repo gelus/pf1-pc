@@ -58,6 +58,7 @@ export class CreationBarComponent {
     return pick.choice.options || [];
   }
   kindOf = (sub: CreationSubstep): string | undefined => sub.pick?.kind === 'library' ? sub.pick.choice.kind : undefined;
+  libraryChoiceOf = (sub: CreationSubstep) => sub.pick?.kind === 'library' ? sub.pick.choice : undefined;
 
   // the library panel a step is done with by hand
   readonly dialog = signal<LibraryPanelKind | undefined>(undefined);

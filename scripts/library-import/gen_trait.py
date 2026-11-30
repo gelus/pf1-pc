@@ -24,7 +24,8 @@ for t in traits:
     a = author[t['slug']]
     if a.get('skip'): skipped += 1; continue
     src = book_of(t); cites = set()
-    f = {'name': t['name'], 'description': t['text'], 'adjustments': extras(a, t['name'], cites)}
+    # (a trait taken for a pick is named with it, 'as': "Wild Stride ({choice:terrain})")
+    f = {'name': a.get('as', t['name']), 'description': t['text'], 'adjustments': extras(a, t['name'], cites)}
     for k in ('shownIn', 'charges', 'descriptionOnly', 'active', 'stacks'):
         if k in a: f[k] = a[k]
     cites.discard(src['book'])

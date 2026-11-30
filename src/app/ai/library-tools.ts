@@ -1,5 +1,5 @@
 import {ApplyCharacterService} from '../apply-character.service';
-import {withLibraryChoices} from '../library/library-choices';
+import {spellPickProblems, withLibraryChoices, withLibrarySpells} from '../library/library-choices';
 import {FavoredClassOption} from '../interfaces/character.interface';
 import {LibraryService, nameKey} from '../library/library.service';
 import {LIBRARY_KINDS, LibraryIndexRow, LibraryKind} from '../library/library-index';
@@ -151,7 +151,9 @@ export const raceFromLibrary = async (service: ApplyCharacterService, library: L
     return Object.assign(feature, {libraryId: from?.id ?? race.id});
   });
   withLibraryChoices(features, raceFeaturesWith(race, alternates, {}), [...(race.choices || []), ...alternates.flatMap(a => a.choices || [])], picks.picks);
-  problems.push(...pickProblems([...(race.choices || []), ...alternates.flatMap(a => a.choices || [])], picks.picks, features, args['picks_later'] === true));
+  problems.push(...pickProblems([...(race.choices || []), ...alternates.flatMap(a => a.choices || [])], picks.picks, features, args['picks_later'] === true),
+    ...await spellPickProblems(library, [...(race.choices || []), ...alternates.flatMap(a => a.choices || [])], picks.picks));
+  await withLibrarySpells(features, library);
   const raceFacts: {[fact: string]: string} = Object.fromEntries(Object.entries(race.facts || {}).map(([fact, value]) => [fact, Array.isArray(value) ? value.join(', ') : String(value)]));
   problems.push(...racialTraitProblems(raceFacts, features));
   if (problems.length) return {error: 'nothing was changed: fix every one of these, all in one call', problems};
@@ -230,7 +232,9 @@ export const classLevelFromLibrary = async (
   withLibraryChoices(features, classLevelsOf(cls as LibraryEntry & {kind: 'class'}, level, {}, service.applied(), archetypes).levels[level - 1]?.features || [],
     [...(cls.choices || []), ...archetypes.flatMap(a => a.choices || [])], picks.picks);
   // the class's picks (a ranger's favored enemy) are asked at the level whose features name them
-  problems.push(...pickProblems([...(cls.choices || []), ...archetypes.flatMap(a => a.choices || [])], picks.picks, features, args['picks_later'] === true), ...built.problems);
+  problems.push(...pickProblems([...(cls.choices || []), ...archetypes.flatMap(a => a.choices || [])], picks.picks, features, args['picks_later'] === true), ...built.problems,
+    ...await spellPickProblems(library, [...(cls.choices || []), ...archetypes.flatMap(a => a.choices || [])], picks.picks));
+  await withLibrarySpells(features, library);
   const entry = new ClassLevel({...plain.levels[level - 1], libraryId: cls.id, features: []});
   if (level === 1 && levels.length) entry.startingWealth = 0;
   const trades = taken.map(archetype => ({...JSON.parse(JSON.stringify((archetype.data as ArchetypeData).archetype)), libraryId: archetype.id}) as Archetype);
@@ -247,7 +251,9 @@ export const featureFromLibrary = async (library: LibraryService, args: {[name: 
   const picks = picksOf(args['choices']);
   const features = withLibraryChoices(entryFeatures(entry, picks.picks).map(feature => Object.assign(feature, {libraryId: entry.id})),
     entryFeatures(entry, {}), entry.choices, picks.picks);
-  const problems = [...(picks.error ? [picks.error] : []), ...pickProblems(entry.choices, picks.picks, features, args['picks_later'] === true)];
+  const problems = [...(picks.error ? [picks.error] : []), ...pickProblems(entry.choices, picks.picks, features, args['picks_later'] === true),
+    ...await spellPickProblems(library, entry.choices, picks.picks)];
+  await withLibrarySpells(features, library);
   if (problems.length) return {error: 'nothing was changed', problems};
   return {entry, features};
 };

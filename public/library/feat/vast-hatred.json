@@ -18,14 +18,24 @@
    "Combat"
   ]
  },
+ "choices": [
+  {
+   "id": "types",
+   "kind": "text",
+   "label": "the two creature types"
+  }
+ ],
  "examples": [
   {
-   "expect": {}
+   "expect": {},
+   "choices": {
+    "types": "giants, dragons"
+   }
   }
  ],
  "data": {
   "feature": {
-   "name": "Vast Hatred",
+   "name": "Vast Hatred ({choice:types})",
    "description": "Select two creature types (and subtypes where appropriate) from the list of potential favored enemies from the ranger class ability. Your +1 attack bonus from the hatred racial trait applies to creatures of the selected types (and subtypes).\n\nSpecial: You may take this feat more than once. Its benefits do not stack. Each time you select this feat, you select two additional creature types to which your hatred racial trait applies.",
    "adjustments": {},
    "prerequisites": "Gnome, hatred racial trait",

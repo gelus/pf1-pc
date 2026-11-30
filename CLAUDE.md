@@ -527,6 +527,15 @@ the general path as before, which keeps being improved: an entry never stands in
   `atCasterLevel`; a form's pick a choice of sets). The checks hold its statistics and every number its text gives to its
   effect or its note (`mechanicsProblems` with `spell`: its damage, DCs and saves against it are no effect, and its text's
   attacks and spell-like abilities are no feature's). `add_spells library_ids` takes them at the caster's class's level.
+- **Spells and terrains are picks too.** A choice of kind `spell` picks spells of a list at a level, as many as it says
+  (`list`, `level`, `count`: Fey Magic's three 0-level druid spells), each a spell of the library on that list
+  (`spellPickProblems`); a `terrain` is one of the favored terrains (`rules/terrains.ts`). A list item named by a choice
+  alone (`{"name": "{choice:cantrips}", "uses": ...}`) is one item for each spell picked (`withChoices`), written out
+  from the library's spell when taken (`withLibrarySpells`); unpicked, the engine keeps no spell of it.
+- **Every pick a note tells is asked.** A feat, trait or racial trait whose note says the player picks something has
+  choices (named in a path, a value or its name, "Improved Critical ({choice:weapon})"), or its note says "picked in
+  play" (each time it is used) or "asked at <where>" (another step asks it: languages, a favored class level)
+  (`notedPickProblems`). Fey Magic's spells were a note alone, and no creation asked them.
 - **A pick is a choice, never a sum.** An entry whose text leaves a pick ("choose one of the following", "if the form
   you take is") has choices, or a note saying what the pick is (`pickProblems`). The drafter leaves such texts to the
   hand.

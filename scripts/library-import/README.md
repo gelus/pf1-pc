@@ -21,6 +21,10 @@ memory: the rules text, sources and what a trait replaces are read from the page
   `patch_race.py <race> <patch.json>` merges what is written for them (`--where-present` for a patch of
   traits several races share). A favored class option is keyed by its class, or by its class and the start of its text
   when the class has several. An alternate the race can't take as its page says is left out with `"skip": "<reason>"`.
+- An authored spell-like ability may leave its spells to a choice: `{"sla": {"spells": [{"choice": "cantrips",
+  "level": 0, "uses": 1}]}}` with the entry's choice `{"id": "cantrips", "kind": "spell", "list": "druid", "level": 0,
+  "count": 3}`. A feat or trait taken for a pick that names no path is named with it: `"as": "Improved Critical
+  ({choice:weapon})"`.
 - `book_code.py` gives a source's book code as `books.json` keys it, whatever spelling of the title the page uses.
 
 Traits and feats, by book (only books with a notice):

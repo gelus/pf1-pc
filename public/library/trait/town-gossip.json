@@ -16,14 +16,24 @@
   "category": "Regional",
   "requirements": "Varisia"
  },
+ "choices": [
+  {
+   "id": "community",
+   "kind": "text",
+   "label": "the community"
+  }
+ ],
  "examples": [
   {
-   "expect": {}
+   "expect": {},
+   "choices": {
+    "community": "Sandpoint"
+   }
   }
  ],
  "data": {
   "feature": {
-   "name": "Town Gossip",
+   "name": "Town Gossip ({choice:community})",
    "description": "Choose a community that you’ve lived in for at least 5 years. You gain a +2 trait bonus on Diplomacy checks while in that community.",
    "adjustments": {
     "skills.diplomacy.value[its home community]": {

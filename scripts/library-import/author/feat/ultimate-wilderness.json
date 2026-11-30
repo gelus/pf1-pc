@@ -69,10 +69,21 @@
   },
   "examples": [
    {
-    "expect": {}
+    "expect": {},
+    "choices": {
+     "terrain": "forest"
+    }
    }
   ],
-  "descriptionOnly": "the pick is one of its favored terrains, the one its variants name; taken again, another terrain"
+  "descriptionOnly": "the pick is one of its favored terrains, the one its variants name; taken again, another terrain",
+  "choices": [
+   {
+    "id": "terrain",
+    "kind": "terrain",
+    "label": "the favored terrain"
+   }
+  ],
+  "as": "Beast Hunter ({choice:terrain})"
  },
  "Beastmaster Ire": {
   "adjustments": {
@@ -216,7 +227,7 @@
   "descriptionOnly": "no path: its eidolon serves as a combat-trained mount and changes its base form and size, the eidolon's"
  },
  "Energized Wild Shape": {
-  "descriptionOnly": "no path: an energy resistance and 1d6 energy in its wild shape, picked as it changes"
+  "descriptionOnly": "no path: an energy resistance and 1d6 energy in its wild shape, picked as it changes (picked in play)"
  },
  "Enhanced Gnome Magic": {
   "choices": [
@@ -358,7 +369,23 @@
   "descriptionOnly": "no path: the +5 and the DC are the tracker's"
  },
  "Feral Grace": {
-  "descriptionOnly": "no path: the pick is one of the animal companion's natural attacks, which adds 1/4 its Hit Dice to damage when made with Dexterity"
+  "descriptionOnly": "no path: the pick is one of the animal companion's natural attacks, which adds 1/4 its Hit Dice to damage when made with Dexterity",
+  "choices": [
+   {
+    "id": "attack",
+    "kind": "text",
+    "label": "the natural attack"
+   }
+  ],
+  "as": "Feral Grace ({choice:attack})",
+  "examples": [
+   {
+    "expect": {},
+    "choices": {
+     "attack": "bite"
+    }
+   }
+  ]
  },
  "Ferocious Beast": {
   "descriptionOnly": "no path: the animal companion uses half its master's class level in place of its Charisma bonus to demoralize, which its sheet doesn't hold"
@@ -632,7 +659,23 @@
  },
  "Nature's Weapons": {},
  "Night Sky Hex": {
-  "descriptionOnly": "no path: the pick is one single-target hex; the +2 is on that hex's DC under the night sky"
+  "descriptionOnly": "no path: the pick is one single-target hex; the +2 is on that hex's DC under the night sky",
+  "choices": [
+   {
+    "id": "hex",
+    "kind": "text",
+    "label": "the hex"
+   }
+  ],
+  "as": "Night Sky Hex ({choice:hex})",
+  "examples": [
+   {
+    "expect": {},
+    "choices": {
+     "hex": "evil eye"
+    }
+   }
+  ]
  },
  "One Eye Open": {
   "descriptionOnly": "no path: its Perception DCs don't increase by 10 while it sleeps, at the table"
@@ -859,7 +902,23 @@
  },
  "Totemic Disciple": {},
  "Totemic Initiate": {
-  "descriptionOnly": "no path: the pick is a lesser totem rage power, whose benefits it gains as a swift action for BAB + Con rounds a day"
+  "descriptionOnly": "no path: the pick is a lesser totem rage power, whose benefits it gains as a swift action for BAB + Con rounds a day",
+  "choices": [
+   {
+    "id": "power",
+    "kind": "text",
+    "label": "the lesser totem rage power"
+   }
+  ],
+  "as": "Totemic Initiate ({choice:power})",
+  "examples": [
+   {
+    "expect": {},
+    "choices": {
+     "power": "lesser beast totem"
+    }
+   }
+  ]
  },
  "Totemic Master": {},
  "Tree Leaper": {},
@@ -954,7 +1013,7 @@
     }
    }
   ],
-  "descriptionOnly": "the pick is a wolf as its mount, chosen in the companion's own sheet"
+  "descriptionOnly": "the pick is a wolf as its mount, chosen in the companion's own sheet (asked on the companion's sheet)"
  },
  "Wolf Savage": {},
  "Wolf Style": {
@@ -972,7 +1031,7 @@
     "if": "Wolf Style"
    }
   },
-  "descriptionOnly": "the pick of where a tripped creature lands is made at the table"
+  "descriptionOnly": "the pick of where a tripped creature lands is made at the table (picked in play)"
  },
  "Wood Crafter": {
   "adjustments": {

@@ -50,6 +50,30 @@ describe('library pickers', () => {
     expect(picked).toBe('dex');
   });
 
+  it('picks spells of a list and level, as many as it takes, and offers the terrains', async () => {
+    const fixture = TestBed.createComponent(ChoicePickComponent);
+    fixture.componentRef.setInput('kind', 'spell');
+    fixture.componentRef.setInput('list', 'druid');
+    fixture.componentRef.setInput('level', 0);
+    fixture.componentRef.setInput('count', 2);
+    let picked = '';
+    fixture.componentInstance.picked.subscribe(v => picked = v);
+    await until(fixture, () => !!button(fixture, 'Light'), 'the druid 0 spells');
+    expect(button(fixture, 'Fireball')).toBeUndefined();
+    button(fixture, 'Light')!.click();
+    fixture.detectChanges();
+    expect(picked).toBe('');
+    button(fixture, 'Stabilize')!.click();
+    fixture.detectChanges();
+    expect(picked).toBe('Light, Stabilize');
+    expect(button(fixture, 'Know Direction')!.disabled).toBeTrue();
+
+    const terrain = TestBed.createComponent(ChoicePickComponent);
+    terrain.componentRef.setInput('kind', 'terrain');
+    terrain.detectChanges();
+    expect(buttons(terrain).map(b => b.textContent!.trim())).toContain('underground');
+  });
+
   it('finds a feat, tells its unmet prerequisites, and hides it for qualifies only', async () => {
     const fixture = TestBed.createComponent(LibraryPickerComponent);
     fixture.componentRef.setInput('kind', 'feat');

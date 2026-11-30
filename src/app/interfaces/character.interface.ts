@@ -299,6 +299,10 @@ export interface LibraryPick {
   label: string;
   kind?: string;
   options?: string[];
+  // a spell pick's list, level on it and how many (library-index.ts LibraryChoice)
+  list?: string;
+  level?: number;
+  count?: number;
   pick?: string;
 }
 

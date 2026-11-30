@@ -56,7 +56,7 @@
             @if (!sub.done && sub.owed.length && !sub.pick) { <div class="pf-small pf-muted">{{sub.owed[0]}}</div> }
             @if (sub.pick && (!sub.done || sub.pick.kind !== 'feature')) {
               <div class="sub__pick">
-                <app-choice-pick [label]="sub.title" [options]="optionsOf(sub)" [kind]="kindOf(sub)" [value]="sub.value"
+                <app-choice-pick [label]="sub.title" [options]="optionsOf(sub)" [kind]="kindOf(sub)" [list]="libraryChoiceOf(sub)?.list" [level]="libraryChoiceOf(sub)?.level" [count]="libraryChoiceOf(sub)?.count" [value]="sub.value"
                                  (picked)="pick(sub, $event)"></app-choice-pick>
               </div>
             }

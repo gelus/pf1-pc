@@ -1,7 +1,23 @@
 {
  "Advanced Armor Training": {},
  "Armor Focus": {
-  "descriptionOnly": "no path: +1 to the armor bonus of the armor it picks, which its item holds"
+  "descriptionOnly": "no path: +1 to the armor bonus of the armor it picks, which its item holds",
+  "choices": [
+   {
+    "id": "armor",
+    "kind": "text",
+    "label": "the armor"
+   }
+  ],
+  "as": "Armor Focus ({choice:armor})",
+  "examples": [
+   {
+    "expect": {},
+    "choices": {
+     "armor": "breastplate"
+    }
+   }
+  ]
  },
  "Armor Material Expertise": {
   "descriptionOnly": "no path: its armor material's ability twice a day"
@@ -19,10 +35,21 @@
  "Armor Trick": {
   "examples": [
    {
-    "expect": {}
+    "expect": {},
+    "choices": {
+     "trick": "Armored Juggernaut"
+    }
    }
   ],
-  "descriptionOnly": "no path: the armor trick it picks is told by its option"
+  "descriptionOnly": "no path: the armor trick it picks is told by its option",
+  "choices": [
+   {
+    "id": "trick",
+    "kind": "text",
+    "label": "the armor trick"
+   }
+  ],
+  "as": "Armor Trick ({choice:trick})"
  },
  "Bulette Charge Style": {
   "adjustments": {
@@ -36,7 +63,7 @@
   "descriptionOnly": "no path: the +3 in medium armor and +2 in light armor of armor training are told here"
  },
  "Bulette Leap": {
-  "descriptionOnly": "no path: the \u20132 on each overrun after the first is taken at the table",
+  "descriptionOnly": "no path: the –2 on each overrun after the first is taken at the table",
   "examples": [
    {
     "expect": {}
@@ -75,7 +102,23 @@
  },
  "Imposing Bearing": {},
  "Improved Armor Focus": {
-  "descriptionOnly": "no path: 1 less armor check penalty of the selected armor"
+  "descriptionOnly": "no path: 1 less armor check penalty of the selected armor",
+  "choices": [
+   {
+    "id": "armor",
+    "kind": "text",
+    "label": "the armor"
+   }
+  ],
+  "as": "Improved Armor Focus ({choice:armor})",
+  "examples": [
+   {
+    "expect": {},
+    "choices": {
+     "armor": "breastplate"
+    }
+   }
+  ]
  },
  "Improved Shield Focus": {
   "descriptionOnly": "no path: 1 less armor check penalty of its shield"
@@ -90,7 +133,7 @@
  },
  "Ironclad Reactions": {},
  "Knocking Blows": {
-  "descriptionOnly": "no path: its \u20134 to CMD is the creature's it hits with Power Attack"
+  "descriptionOnly": "no path: its –4 to CMD is the creature's it hits with Power Attack"
  },
  "Mobile Bulwark Style": {
   "descriptionOnly": "no path: its tower shield's bonus to AC, enhancement included, on its CMD against bull rush and overrun, which the item holds"
@@ -153,7 +196,7 @@
   }
  },
  "Stumbling Bash": {
-  "descriptionOnly": "no path: its \u20132 to AC is the creature's its shield bash strikes"
+  "descriptionOnly": "no path: its –2 to AC is the creature's its shield bash strikes"
  },
  "Swift Iron Style": {
   "adjustments": {
@@ -169,7 +212,7 @@
  },
  "Swift Sprint": {},
  "Toppling Bash": {
-  "descriptionOnly": "no path: its \u20135 is on the trip it attempts after a shield bash"
+  "descriptionOnly": "no path: its –5 is on the trip it attempts after a shield bash"
  },
  "Tower Shield Specialist": {
   "descriptionOnly": "no path: a tower shield's armor check penalty is 3 less, which the shield item holds; with armor training a tower shield's penalty and max Dex change as armor's"
@@ -178,7 +221,7 @@
   "descriptionOnly": "no path: a buckler's bonus to AC, which its item holds, is kept while its shield hand is busy"
  },
  "Upsetting Shield Style": {
-  "descriptionOnly": "no path: its \u20132 is on the attacks against it of the opponent its buckler bash damages"
+  "descriptionOnly": "no path: its –2 is on the attacks against it of the opponent its buckler bash damages"
  },
  "Upsetting Strike": {
   "descriptionOnly": "no path: a foe under its style's attack penalty whose melee attack misses its AC by 5 or more provokes an attack of opportunity"

@@ -27,10 +27,15 @@ export interface LibrarySource {
 // in their paths as {choice:<id>} ("abilityScores.{choice:ability}"), filled from the pick
 export interface LibraryChoice {
   id: string;
-  kind: 'ability' | 'skill' | 'weapon' | 'school' | 'energy' | 'text';
+  kind: 'ability' | 'skill' | 'weapon' | 'school' | 'energy' | 'terrain' | 'spell' | 'text';
   label: string;
   // the picks allowed, when fewer than every one of its kind
   options?: string[];
+  // a spell's: the spell list it is picked from, its level on that list, and how many are picked (Fey Magic's three
+  // 0-level druid spells). the picks are the spells' names, comma separated
+  list?: string;
+  level?: number;
+  count?: number;
 }
 
 // a pick of every choice and what the engine gives for it, at the paths of the applied character: the checks apply

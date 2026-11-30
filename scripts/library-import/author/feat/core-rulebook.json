@@ -561,7 +561,23 @@
  "Improved Counterspell": {},
  "Improved Critical": {
   "adjustments": {},
-  "descriptionOnly": "no path: the chosen weapon's threat range doubled, at the table"
+  "descriptionOnly": "no path: the chosen weapon's threat range doubled, at the table",
+  "choices": [
+   {
+    "id": "weapon",
+    "kind": "weapon",
+    "label": "the weapon"
+   }
+  ],
+  "as": "Improved Critical ({choice:weapon})",
+  "examples": [
+   {
+    "expect": {},
+    "choices": {
+     "weapon": "longsword"
+    }
+   }
+  ]
  },
  "Improved Disarm": {
   "adjustments": {
@@ -733,9 +749,20 @@
   "descriptionOnly": "no path: +2 on a Craft or Profession it picks, and its ranks as caster level",
   "examples": [
    {
-    "expect": {}
+    "expect": {},
+    "choices": {
+     "skill": "craft (weapons)"
+    }
    }
-  ]
+  ],
+  "choices": [
+   {
+    "id": "skill",
+    "kind": "text",
+    "label": "the Craft or Profession"
+   }
+  ],
+  "as": "Master Craftsman ({choice:skill})"
  },
  "Maximize Spell": {},
  "Medusa's Wrath": {

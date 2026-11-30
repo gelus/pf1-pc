@@ -7,6 +7,29 @@
   "page": "5",
   "url": "https://aonprd.com/RacesDisplay.aspx?ItemName=Gnome"
  },
+ "choices": [
+  {
+   "id": "terrain",
+   "kind": "terrain",
+   "label": "the terrain of its fey magic"
+  },
+  {
+   "id": "cantrips",
+   "kind": "spell",
+   "label": "three 0-level druid spells",
+   "list": "druid",
+   "level": 0,
+   "count": 3
+  },
+  {
+   "id": "spell",
+   "kind": "spell",
+   "label": "one 1st-level druid spell",
+   "list": "druid",
+   "level": 1,
+   "count": 1
+  }
+ ],
  "schemaVersion": 1,
  "text": "**Fey Magic (HotW)**: The character has a mystic connection to one terrain type, selected from the ranger's favored terrain list. The character selects three 0-level druid spells and one 1st-level druid spell. If the character has a Charisma score of 11 or higher, when in the selected terrain, she gains these spells as spell-like abilities that can be cast once per day. The caster level for these effects is equal to the user's character level. The DC for the spell-like abilities is equal to 10 + the spell's level + the user's Charisma modifier. These spells are treated as being from a fey source for the purposes of the druid's resist nature's lure class feature and similar abilities.\n\nA dwarf can take this trait in place of greed and stonecunning. An elf, half-elf, or halfling can take this trait in place of keen senses. A gnome can take this trait in place of obsessive. A half-orc can take it in place of orc ferocity. A human can take it in place of skilled. A human who replaces skilled with fey magic also gains fey thoughts and low-light vision.\n",
  "facts": {
@@ -17,19 +40,71 @@
  },
  "examples": [
   {
-   "expect": {}
+   "choices": {
+    "terrain": "forest",
+    "cantrips": "Light, Stabilize, Know Direction",
+    "spell": "Entangle"
+   },
+   "expect": {
+    "spellLikeAbilities.fey magic (hotw).spells.0.spells.2.name": "Know Direction",
+    "spellLikeAbilities.fey magic (hotw).spells.1.spells.0.name": "Entangle"
+   }
   }
  ],
  "data": {
   "feature": {
    "name": "Fey Magic (HotW)",
    "description": "The character has a mystic connection to one terrain type, selected from the ranger's favored terrain list. The character selects three 0-level druid spells and one 1st-level druid spell. If the character has a Charisma score of 11 or higher, when in the selected terrain, she gains these spells as spell-like abilities that can be cast once per day. The caster level for these effects is equal to the user's character level. The DC for the spell-like abilities is equal to 10 + the spell's level + the user's Charisma modifier. These spells are treated as being from a fey source for the purposes of the druid's resist nature's lure class feature and similar abilities.\n\nA dwarf can take this trait in place of greed and stonecunning. An elf, half-elf, or halfling can take this trait in place of keen senses. A gnome can take this trait in place of obsessive. A half-orc can take it in place of orc ferocity. A human can take it in place of skilled. A human who replaces skilled with fey magic also gains fey thoughts and low-light vision.",
-   "adjustments": {},
+   "adjustments": {
+    "spellLikeAbilities.fey magic (hotw)": {
+     "name": "Fey Magic (HotW)",
+     "ability": "cha",
+     "casterLevel": 0,
+     "concentration": 0,
+     "spells": [
+      {
+       "perDay": {
+        "total": 0,
+        "current": 0
+       },
+       "spells": [
+        {
+         "name": "{choice:cantrips}",
+         "uses": {
+          "total": 1,
+          "current": 1,
+          "per": "day",
+          "label": "per day"
+         }
+        }
+       ]
+      },
+      {
+       "perDay": {
+        "total": 0,
+        "current": 0
+       },
+       "spells": [
+        {
+         "name": "{choice:spell}",
+         "uses": {
+          "total": 1,
+          "current": 1,
+          "per": "day",
+          "label": "per day"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "spellLikeAbilities.fey magic (hotw).casterLevel": "{level}"
+   },
    "replaces": [
     "Obsessive"
    ],
    "shownIn": "specialQuality",
-   "descriptionOnly": "no path: the spells are the player's picks, cast only in the chosen terrain, and given as spell-like abilities once picked"
+   "descriptionOnly": "its spell-like abilities are cast only in its terrain ({choice:terrain}), and only with a Charisma of 11 or higher: told here"
   }
  }
 }

@@ -68,7 +68,23 @@
    "per": "day",
    "label": "per day"
   },
-  "descriptionOnly": "no path: with the weapon it picks it takes no penalty for dealing nonlethal damage, and once a day a critical hit with it lets it demoralize, at the table"
+  "descriptionOnly": "no path: with the weapon it picks it takes no penalty for dealing nonlethal damage, and once a day a critical hit with it lets it demoralize, at the table",
+  "choices": [
+   {
+    "id": "weapon",
+    "kind": "weapon",
+    "label": "the weapon"
+   }
+  ],
+  "as": "Mock Gladiator ({choice:weapon})",
+  "examples": [
+   {
+    "expect": {},
+    "choices": {
+     "weapon": "trident"
+    }
+   }
+  ]
  },
  "practiced-disruptor": {
   "adjustments": {
@@ -135,10 +151,21 @@
    {
     "expect": {
      "skills.knowledge.subSkills.local.classSkill": true
+    },
+    "choices": {
+     "subdomain": "Leadership"
     }
    }
   ],
-  "descriptionOnly": "the subdomain it may pick is told here"
+  "descriptionOnly": "the subdomain it may pick is told here",
+  "choices": [
+   {
+    "id": "subdomain",
+    "kind": "text",
+    "label": "the subdomain"
+   }
+  ],
+  "as": "Urban Acolyte ({choice:subdomain})"
  },
  "vigilant-spycatcher": {},
  "wiscrani-ear": {}

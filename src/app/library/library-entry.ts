@@ -7,6 +7,7 @@ import {Archetype, ClassLevel, featureKey} from '../utils/classlevel.class';
 import {skillAbilityMap} from '../utils/skilllist.class';
 import {LibraryChoice, LibraryEntryBase, LibrarySource} from './library-index';
 import {withChoices} from '../utils/choices';
+import {FAVORED_TERRAINS, isTerrain} from '../rules/terrains';
 
 // what each kind of entry keeps as its data, in the app's own shapes. a feature is written as the character keeps it,
 // with no id: taking the entry gives it a new one, on the character's own copy
@@ -106,6 +107,19 @@ export const choiceProblems = (choices: LibraryChoice[] = [], picks: {[choice: s
       problems.push(`${choice.id}: ${choice.label}${choice.options?.length ? ` (${choice.options.join(', ')})` : ''}`);
       continue;
     }
+    // spells, as many as it picks (which spells are on its list at its level is held where the library is read,
+    // spellPickProblems)
+    if (choice.kind === 'spell') {
+      const spells = spellPicksOf(pick);
+      const count = choice.count ?? 1;
+      if (spells.length !== count) problems.push(`${choice.id}: ${choice.label} is ${count} spell${count > 1 ? 's' : ''}, comma separated, not ${spells.length} (${pick})`);
+      if (new Set(spells.map(s => s.toLowerCase())).size < spells.length) problems.push(`${choice.id}: a spell is picked twice (${pick})`);
+      continue;
+    }
+    if (choice.kind === 'terrain' && !choice.options?.length) {
+      if (!isTerrain(pick)) problems.push(`${choice.id}: ${pick} is not a terrain (${FAVORED_TERRAINS.join(', ')}, or "planes (<the plane>)")`);
+      continue;
+    }
     const allowed = choice.options?.length ? choice.options
       : choice.kind === 'ability' ? [...ABILITIES]
       : choice.kind === 'skill' ? SKILLS
@@ -116,6 +130,9 @@ export const choiceProblems = (choices: LibraryChoice[] = [], picks: {[choice: s
   }
   return problems;
 };
+
+// the spells a spell choice's pick names: "Light, Stabilize, Know Direction"
+export const spellPicksOf = (pick: string): string[] => pick.split(',').map(s => s.trim()).filter(Boolean);
 
 // the entry's data with its choices filled in (utils/choices.ts)
 export {withChoices};

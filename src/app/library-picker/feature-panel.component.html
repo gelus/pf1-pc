@@ -18,7 +18,7 @@
       @for (choice of entry.choices || []; track choice.id) {
         <section class="panel__group">
           <h4 class="pf-label">{{choice.label}}</h4>
-          <app-choice-pick [label]="choice.label" [options]="choice.options || []" [kind]="choice.kind" [value]="picks()[choice.id]"
+          <app-choice-pick [label]="choice.label" [options]="choice.options || []" [kind]="choice.kind" [list]="choice.list" [level]="choice.level" [count]="choice.count" [value]="picks()[choice.id]"
                            (picked)="pick(choice.id, $event)"></app-choice-pick>
         </section>
       }

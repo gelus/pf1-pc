@@ -902,7 +902,7 @@
     ],
     "ability": "cha"
    },
-   "descriptionOnly": "gnome magic's other parts it keeps, and its second favored class (druid and its pick of another), are told here",
+   "descriptionOnly": "gnome magic's other parts it keeps, and its second favored class (druid and its pick of another), are told here (asked with its favored classes)",
    "adjustments": {
     "immunities": [
      "the Bleaching"
@@ -1099,10 +1099,56 @@
    "shownIn": "specialQuality",
    "examples": [
     {
-     "expect": {}
+     "choices": {
+      "terrain": "forest",
+      "cantrips": "Light, Stabilize, Know Direction",
+      "spell": "Entangle"
+     },
+     "expect": {
+      "spellLikeAbilities.fey magic (hotw).spells.0.spells.2.name": "Know Direction",
+      "spellLikeAbilities.fey magic (hotw).spells.1.spells.0.name": "Entangle"
+     }
     }
    ],
-   "descriptionOnly": "no path: the spells are the player's picks, cast only in the chosen terrain, and given as spell-like abilities once picked"
+   "descriptionOnly": "its spell-like abilities are cast only in its terrain ({choice:terrain}), and only with a Charisma of 11 or higher: told here",
+   "choices": [
+    {
+     "id": "terrain",
+     "kind": "terrain",
+     "label": "the terrain of its fey magic"
+    },
+    {
+     "id": "cantrips",
+     "kind": "spell",
+     "label": "three 0-level druid spells",
+     "list": "druid",
+     "level": 0,
+     "count": 3
+    },
+    {
+     "id": "spell",
+     "kind": "spell",
+     "label": "one 1st-level druid spell",
+     "list": "druid",
+     "level": 1,
+     "count": 1
+    }
+   ],
+   "sla": {
+    "spells": [
+     {
+      "choice": "cantrips",
+      "level": 0,
+      "uses": 1
+     },
+     {
+      "choice": "spell",
+      "level": 1,
+      "uses": 1
+     }
+    ],
+    "ability": "cha"
+   }
   },
   "Nosophobia": {
    "shownIn": "defensiveAbilities",

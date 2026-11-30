@@ -143,7 +143,7 @@
     "expect": {}
    }
   ],
-  "descriptionOnly": "chosen before the attack, until its next turn: its melee hits deal 1d4 bleed, stopped by a DC 15 Heal check"
+  "descriptionOnly": "chosen before the attack, until its next turn: its melee hits deal 1d4 bleed, stopped by a DC 15 Heal check (picked in play)"
  },
  "Bodyguard": {},
  "Bouncing Spell": {},
@@ -264,7 +264,7 @@
     "expect": {}
    }
   ],
-  "descriptionOnly": "chosen before the attack, until its next turn: its melee hits daze for 1 round, Fortitude DC 10 + its base attack bonus negates"
+  "descriptionOnly": "chosen before the attack, until its next turn: its melee hits daze for 1 round, Fortitude DC 10 + its base attack bonus negates (picked in play)"
  },
  "Dazing Spell": {},
  "Deep Drinker": {},
@@ -464,7 +464,23 @@
   "descriptionOnly": "its other benefit is told here"
  },
  "Greater Shield Specialization": {
-  "descriptionOnly": "no path: +2 AC against confirmation with the selected shield"
+  "descriptionOnly": "no path: +2 AC against confirmation with the selected shield",
+  "choices": [
+   {
+    "id": "shield",
+    "kind": "text",
+    "label": "the shield"
+   }
+  ],
+  "as": "Greater Shield Specialization ({choice:shield})",
+  "examples": [
+   {
+    "expect": {},
+    "choices": {
+     "shield": "heavy steel shield"
+    }
+   }
+  ]
  },
  "Greater Steal": {
   "adjustments": {
@@ -812,7 +828,23 @@
   "descriptionOnly": "in place of keen senses' +2 racial bonus, which doesn't stack with it"
  },
  "Shield Specialization": {
-  "descriptionOnly": "no path: +2 AC against confirmation with the selected shield, its armor bonus applied to CMD"
+  "descriptionOnly": "no path: +2 AC against confirmation with the selected shield, its armor bonus applied to CMD",
+  "choices": [
+   {
+    "id": "shield",
+    "kind": "text",
+    "label": "the shield"
+   }
+  ],
+  "as": "Shield Specialization ({choice:shield})",
+  "examples": [
+   {
+    "expect": {},
+    "choices": {
+     "shield": "heavy steel shield"
+    }
+   }
+  ]
  },
  "Shield Wall": {
   "adjustments": {
@@ -895,7 +927,23 @@
   "descriptionOnly": "after a move action, for rounds equal to its Charisma modifier (1 at least); the +2 is also its allies' within 30 feet"
  },
  "Spell Perfection": {
-  "descriptionOnly": "no path: one spell it picks takes a metamagic feat at no higher level, and its feats' set bonuses to that spell are doubled, at the table"
+  "descriptionOnly": "no path: one spell it picks takes a metamagic feat at no higher level, and its feats' set bonuses to that spell are doubled, at the table",
+  "choices": [
+   {
+    "id": "spell",
+    "kind": "spell",
+    "label": "the spell"
+   }
+  ],
+  "as": "Spell Perfection ({choice:spell})",
+  "examples": [
+   {
+    "expect": {},
+    "choices": {
+     "spell": "Fireball"
+    }
+   }
+  ]
  },
  "Spider Step": {},
  "Stabbing Shot": {
@@ -948,7 +996,7 @@
     "expect": {}
    }
   ],
-  "descriptionOnly": "chosen before the attack, until its next turn: its melee hits stun for 1 round, Fortitude DC 10 + its base attack bonus negates"
+  "descriptionOnly": "chosen before the attack, until its next turn: its melee hits stun for 1 round, Fortitude DC 10 + its base attack bonus negates (picked in play)"
  },
  "Summoner's Call": {
   "descriptionOnly": "no path: its +2 enhancement bonus to Strength, Dexterity or Constitution is its eidolon's, for 10 minutes after the summoning"

@@ -12,14 +12,24 @@
  "facts": {
   "prerequisites": "Dex 15, Nimble Moves"
  },
+ "choices": [
+  {
+   "id": "terrain",
+   "kind": "terrain",
+   "label": "the favored terrain"
+  }
+ ],
  "examples": [
   {
-   "expect": {}
+   "expect": {},
+   "choices": {
+    "terrain": "forest"
+   }
   }
  ],
  "data": {
   "feature": {
-   "name": "Bounding Step",
+   "name": "Bounding Step ({choice:terrain})",
    "description": "You gain a +2 bonus on Acrobatics checks to keep your balance and Reflex saves to avoid falling. Additionally, select one terrain type from the ranger list of favored terrains. Within that terrain, the maximum number of feet of difficult terrain you can move through as if it were normal terrain increases by 10 feet.\n\nSpecial: If you have the favored terrain class feature, you do not select a terrain with this feat. Instead, this feat’s increased movement through difficult terrain applies to all of your favored terrains.",
    "adjustments": {
     "skills.acrobatics.value[keep your balance]": 2,

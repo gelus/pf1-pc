@@ -15,14 +15,24 @@
  "facts": {
   "category": "Combat"
  },
+ "choices": [
+  {
+   "id": "types",
+   "kind": "text",
+   "label": "the two creature types"
+  }
+ ],
  "examples": [
   {
-   "expect": {}
+   "expect": {},
+   "choices": {
+    "types": "giants, trolls"
+   }
   }
  ],
  "data": {
   "feature": {
-   "name": "Monster Challenger",
+   "name": "Monster Challenger ({choice:types})",
    "description": "You have made it your mission to bring down a fearsome beast. Choose two of the following: aberrations, animals, dragons, fey, magical beasts, oozes, and vermin. You can move at full speed without penalty while using Survival to follow tracks left by your chosen creature types.",
    "adjustments": {},
    "descriptionOnly": "no path: it follows the tracks of the two creature types it picks at full speed without penalty, at the table"

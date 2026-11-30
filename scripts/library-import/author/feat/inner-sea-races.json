@@ -22,7 +22,7 @@
   "descriptionOnly": "no path: a 10-foot aura of daylight while within 15 feet of an aasimar ally with this feat, both with a use of daylight left; the doubled penalties are those of creatures hurt by bright light"
  },
  "Ancestral Weapon Mastery": {
-  "descriptionOnly": "no path: its race's weapons are proficiencies of its weapon familiarity; Weapon Focus in their place is picked at the feats step"
+  "descriptionOnly": "no path: its race's weapons are proficiencies of its weapon familiarity; Weapon Focus in their place is picked at the feats step (asked at the feats step)"
  },
  "Artillery Team": {},
  "Barrage of Styles": {
@@ -110,7 +110,23 @@
   "descriptionOnly": "no path: its Elemental Strike's damage, rolled with it"
  },
  "Eternal Enmity": {
-  "descriptionOnly": "no path: 1d6 precision damage against its hatred's targets; the pick is one type when its hatred has two"
+  "descriptionOnly": "no path: 1d6 precision damage against its hatred's targets; the pick is one type when its hatred has two",
+  "choices": [
+   {
+    "id": "type",
+    "kind": "text",
+    "label": "the creature type"
+   }
+  ],
+  "as": "Eternal Enmity ({choice:type})",
+  "examples": [
+   {
+    "expect": {},
+    "choices": {
+     "type": "orc"
+    }
+   }
+  ]
  },
  "Extraplanar Conjunction": {
   "descriptionOnly": "no path: the +2 on the DC of a racial spell-like ability, while adjacent to an outsider ally with this feat and the same ability"
@@ -151,7 +167,23 @@
  "Inspiring Talent": {},
  "Juju Way": {},
  "Kinslayer": {
-  "descriptionOnly": "no path: 1d6 precision damage against its own creature type; the pick is one subtype when it has several"
+  "descriptionOnly": "no path: 1d6 precision damage against its own creature type; the pick is one subtype when it has several",
+  "choices": [
+   {
+    "id": "subtype",
+    "kind": "text",
+    "label": "the subtype"
+   }
+  ],
+  "as": "Kinslayer ({choice:subtype})",
+  "examples": [
+   {
+    "expect": {},
+    "choices": {
+     "subtype": "human"
+    }
+   }
+  ]
  },
  "Living Fortress": {
   "descriptionOnly": "only adjacent to an ally with this feat, raising a racial bonus it has",
