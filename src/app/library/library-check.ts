@@ -487,6 +487,57 @@ const itemShapeProblems = (entry: ItemEntry, library: LibraryEntry[]): string[] 
     if (!library.some(e => e.id === id)) problems.push(`${where}: ${id} is no entry of the library`);
   }
   for (const spell of data.casts?.spells || []) if (!library.some(e => e.id === spell.spell)) problems.push(`${where}: its spell ${spell.spell} is no entry of the library`);
+  problems.push(...specificPartProblems(entry, library));
+  return problems;
+};
+
+// what a specific weapon or armor fixes of its parts: each pick a choice of one of its parts, and allowed by it; an
+// other end on a double weapon; a rating on a composite bow; add-ons of its base's kind; a grade's parts entries. a
+// choice of its own with one option that only its parts name is a pick its page fixes, so data.picks
+const specificPartProblems = (entry: ItemEntry, library: LibraryEntry[]): string[] => {
+  const data = entry.data;
+  const where = entry.id;
+  const problems: string[] = [];
+  const fixes = data.picks || data.second || data.rating !== undefined || data.extras?.length
+    || Object.values(data.grades || {}).some(g => g.enhancement !== undefined || g.abilities || g.madeOf || g.picks);
+  if (!data.base) {
+    if (fixes) problems.push(`${where}: only a specific weapon or armor (one with data.base) fixes its parts`);
+    return problems;
+  }
+  const find = (id: string | undefined) => (id ? library.find(e => e.id === id) as ItemEntry | undefined : undefined);
+  const base = find(data.base);
+  const rows = Object.values(data.grades || {});
+  const partIds = [data.madeOf, ...(data.abilities || []), ...(data.second?.abilities || []),
+    ...rows.flatMap(g => [g.madeOf, ...(g.abilities || [])])].filter((id): id is string => !!id);
+  for (const id of [...(data.second?.abilities || []), ...rows.flatMap(g => [g.madeOf, ...(g.abilities || [])])].filter((id): id is string => !!id)) {
+    if (!find(id)) problems.push(`${where}: ${id} is no entry of the library`);
+  }
+  const partChoices = partIds.flatMap(id => find(id)?.choices || []);
+  const ownGrade = rows.length ? ['grade'] : [];
+  for (const picks of [data.picks, ...rows.map(g => g.picks)]) {
+    if (!picks) continue;
+    for (const [id, value] of Object.entries(picks)) {
+      const choices = partChoices.filter(c => c.id === id);
+      if (!choices.length) { problems.push(`${where}: its pick ${id} is no choice of its parts (${[...new Set(partChoices.map(c => c.id))].join(', ') || 'none'})`); continue; }
+      if (ownGrade.includes(id)) problems.push(`${where}: its pick ${id} is named as its own grade is`);
+      // (a text pick is the page's word, beyond the part's own list: a demon bane, "a family line"; a graded ability's
+      // grade is held by its price, abilityCost)
+      if (choices.every(c => c.kind !== 'text' && choiceProblems([c], {[id]: value}).length)) problems.push(`${where}: its pick ${choiceProblems([choices[0]], {[id]: value}).join('; ')}`);
+    }
+  }
+  if (data.second && !base?.data.weapon?.double) problems.push(`${where}: its base ${data.base} is no double weapon: it has no other end (data.second)`);
+  if (data.rating !== undefined && base?.data.weapon?.bow !== 'composite') problems.push(`${where}: its base ${data.base} is no composite bow: it has no rating (data.rating)`);
+  const kind = base?.data.shield ? 'shield' : 'armor';
+  for (const id of data.extras || []) {
+    const extra = find(id);
+    if (!extra?.data.addOn?.to.includes(kind)) problems.push(`${where}: ${id} is no add-on of ${kind === 'shield' ? 'a shield' : 'armor'}`);
+  }
+  const partNamed = JSON.stringify(partIds.map(id => find(id)?.choices?.map(c => c.id)));
+  for (const choice of entry.choices || []) {
+    if ((choice.options || []).length === 1 && partNamed.includes(`"${choice.id}"`) && !(choice.id === 'grade' && rows.length)) {
+      problems.push(`${where}: its choice ${choice.id} has one option, a pick its page fixes: data.picks {"${choice.id}": "${choice.options![0]}"}`);
+    }
+  }
   return problems;
 };
 
@@ -525,7 +576,9 @@ const itemFactProblems = (entry: ItemEntry): string[] => {
     // names, or none to compare)
     const written = ((f['damage'] ?? '').trim().replace(/^[—–-]$/, '').match(/^[\d/d]*\d/)?.[0]) ?? '';
     const said = /^[—–-]?$|^\d/.test((f['damage'] ?? '').trim());
-    if (f['damage'] !== undefined && said && written !== damage && (d.weapon.double || written.split('/')[0] !== damage)) problems.push(`${entry.id}: its page's damage is ${f['damage']}, its data ${d.weapon.damage}`);
+    // (and a double weapon whose ends deal alike may give it once: a meteor hammer's 1d8)
+    const alike = !!d.weapon.double && d.weapon.double.damage === d.weapon.damage && written === d.weapon.damage;
+    if (f['damage'] !== undefined && said && written !== damage && !alike && (d.weapon.double || written.split('/')[0] !== damage)) problems.push(`${entry.id}: its page's damage is ${f['damage']}, its data ${d.weapon.damage}`);
     // (a range its page leaves out, "—", that its text gives: a lasso's as a net's)
     if (!/^[—–-]+$/.test((f['range'] ?? '').trim()) || !d.weapon.range) same('range', factNumber(f['range']), d.weapon.range ?? 0);
   }

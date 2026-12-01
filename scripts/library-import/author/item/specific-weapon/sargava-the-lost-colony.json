@@ -8,7 +8,7 @@
      "name": "Machete of Clearing",
      "description": "This broad, heavy knife is used to chop through thick undergrowth in the jungle. Once per day on command, this +1 short sword can cast defoliate (see above) to clear vegetation either in a line 60 feet long or in a 10-foot radius spread. Explorers used to fighting the jungle’s dangerous inhabitants sometimes commission machetes of clearing with either the animal bane or plant bane special abilities. Moderate conjuration; CL 8th.",
      "adjustments": {},
-     "descriptionOnly": "no path: its +1 is its enhancement; a line 60 feet long or a 10-foot spread; the animal or plant bane of its other grade at CL 8th",
+     "descriptionOnly": "no path: its +1 is its enhancement; a line 60 feet long or a 10-foot spread; its animal or plant bane is its grade's, at CL 8th",
      "sla": {
       "spells": [
        {
@@ -19,13 +19,55 @@
       "casterLevel": 3
      }
     }
-   ]
+   ],
+   "grades": {
+    "normal": {
+     "price": 5550
+    },
+    "animal bane": {
+     "price": 11550,
+     "abilities": [
+      "item/weapon-ability/bane"
+     ],
+     "picks": {
+      "foe": "animals"
+     }
+    },
+    "plant bane": {
+     "price": 11550,
+     "abilities": [
+      "item/weapon-ability/bane"
+     ],
+     "picks": {
+      "foe": "plants"
+     }
+    }
+   }
   },
   "examples": [
    {
-    "choices": {},
-    "name": "Machete of Clearing",
-    "expect": {}
+    "expect": {},
+    "choices": {
+     "grade": "normal"
+    },
+    "name": "Machete of Clearing (normal)",
+    "price": 5550
+   },
+   {
+    "expect": {},
+    "choices": {
+     "grade": "animal bane"
+    },
+    "name": "Machete of Clearing (animal bane)",
+    "price": 11550
+   },
+   {
+    "expect": {},
+    "choices": {
+     "grade": "plant bane"
+    },
+    "name": "Machete of Clearing (plant bane)",
+    "price": 11550
    }
   ]
  }

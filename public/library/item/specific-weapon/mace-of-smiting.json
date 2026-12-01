@@ -20,8 +20,20 @@
  },
  "examples": [
   {
-   "name": "Mace of Smiting",
-   "expect": {}
+   "expect": {},
+   "choices": {
+    "grade": "lesser"
+   },
+   "name": "Mace of Smiting (lesser)",
+   "price": 16012
+  },
+  {
+   "expect": {},
+   "choices": {
+    "grade": "normal"
+   },
+   "name": "Mace of Smiting (normal)",
+   "price": 75312
   }
  ],
  "data": {
@@ -32,10 +44,12 @@
   "aura": "moderate transmutation",
   "grades": {
    "lesser": {
-    "price": 16012
+    "price": 16012,
+    "enhancement": 1
    },
    "normal": {
-    "price": 75312
+    "price": 75312,
+    "enhancement": 3
    }
   },
   "base": "item/weapon/heavy-mace",
@@ -46,7 +60,7 @@
     "name": "Mace of Smiting",
     "description": "A lesser mace of smiting is a +1 adamantine heavy mace with a +3 enhancement bonus against constructs. When it deals a successful critical hit to a construct, it deals ×4 damage rather than ×2. A critical hit dealt to an outsider deals ×3 damage rather than ×2. A mace of smiting is a +3 adamantine heavy mace has a +5 enhancement bonus against constructs. When it deals a successful critical hit to a construct, it completely destroys the construct (no saving throw). A critical hit dealt to an outsider deals ×4 damage rather than ×2.",
     "adjustments": {},
-    "descriptionOnly": "no path: its +1 (+3 a mace of smiting) is its enhancement, its +3 or +5 against constructs and its ×4 or ×3 critical multipliers against constructs and outsiders are its own attacks' in a situation no path holds"
+    "descriptionOnly": "no path: its +1 (+3 a mace of smiting) is its grade's; its +3 or +5 against constructs and its ×4 or ×3 critical multipliers against constructs and outsiders are its own attacks' in a situation no path holds"
    }
   ]
  }

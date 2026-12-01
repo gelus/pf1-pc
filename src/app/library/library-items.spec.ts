@@ -115,5 +115,39 @@ describe('library items', () => {
     expect(made.casts!.spells[0].spell.name).toBe('Fireball');
     expect(made.casts!.spells[0].casterLevel).toBe(8);
   });
+
+  it('takes what a specific item\'s page fixes of its parts: their picks, its other end, its rating, its add-ons, its grade\'s parts', async () => {
+    const at = async (id: string) => (await defaultLibrary.get(id)) as ItemEntry | undefined;
+    const library = new Map<string, ItemEntry | undefined>();
+    const ids = ['item/specific-weapon/dragoncatch-guisarme', 'item/weapon/guisarme', 'item/weapon-ability/bane', 'item/specific-weapon/quarterstaff-of-vaulting',
+      'item/weapon/quarterstaff', 'item/material/darkwood', 'item/specific-weapon/oathbow', 'item/weapon/composite-longbow', 'item/specific-weapon/mace-of-smiting',
+      'item/weapon/heavy-mace', 'item/material/adamantine', 'item/specific-armor/backbreaker-mail', 'item/armor/splint-mail', 'item/weapon/spiked-armor'];
+    for (const id of ids) library.set(id, await at(id));
+    const find = (id: string) => library.get(id);
+    const attacks = (made: ReturnType<typeof composeItem>) => made.item!.features[0].adjustments['melee'] as unknown as {enhancement: number, compositeRating?: number, end?: number}[];
+    // a dragon bane asks nothing: its foe is the page's
+    const guisarme = composeItem({base: 'item/specific-weapon/dragoncatch-guisarme'}, find);
+    expect(guisarme.problems).toEqual([]);
+    expect(JSON.stringify(guisarme.item!.features)).toContain('dragons');
+    // a +1/+1 quarterstaff is +1 at both ends
+    const staff = composeItem({base: 'item/specific-weapon/quarterstaff-of-vaulting'}, find);
+    expect(attacks(staff).map(a => a.enhancement)).toEqual([1, 1]);
+    expect(staff.price).toBe(19100);
+    // an oathbow is strung at +2, and one strung stronger costs the difference
+    const bow = composeItem({base: 'item/specific-weapon/oathbow'}, find);
+    expect((bow.item!.features[0].adjustments['ranged'] as unknown as {compositeRating: number}[])[0].compositeRating).toBe(2);
+    expect(composeItem({base: 'item/specific-weapon/oathbow', rating: 4}, find).price).toBe(25600 + 2 * 100);
+    // a lesser mace of smiting is +1, a mace of smiting +3, each at its own price and named for its grade
+    expect(composeItem({base: 'item/specific-weapon/mace-of-smiting'}, find).problems.join(' ')).toContain('pick its grade');
+    const lesser = composeItem({base: 'item/specific-weapon/mace-of-smiting', grade: 'lesser'}, find);
+    const normal = composeItem({base: 'item/specific-weapon/mace-of-smiting', grade: 'normal'}, find);
+    expect([lesser.price, normal.price]).toEqual([16012, 75312]);
+    expect([attacks(lesser)[0].enhancement, attacks(normal)[0].enhancement]).toEqual([1, 3]);
+    expect(normal.item!.name).toBe('Mace of Smiting (normal)');
+    // spiked splint mail has its spikes' attack
+    const mail = composeItem({base: 'item/specific-armor/backbreaker-mail'}, find);
+    expect(mail.price).toBe(17650);
+    expect(mail.item!.features.some(f => (f.adjustments['melee'] as unknown[] | undefined)?.length)).toBeTrue();
+  });
 });
 

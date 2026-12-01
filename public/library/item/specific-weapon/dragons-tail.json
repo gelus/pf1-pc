@@ -18,21 +18,8 @@
   "requirements": "Craft Magic Arms and Armor, resonating word, summon monster I",
   "cost": "16,155 gp"
  },
- "choices": [
-  {
-   "id": "foe",
-   "kind": "text",
-   "label": "its designated foe",
-   "options": [
-    "dragons"
-   ]
-  }
- ],
  "examples": [
   {
-   "choices": {
-    "foe": "dragons"
-   },
    "name": "Dragon's Tail",
    "expect": {}
   }
@@ -54,8 +41,11 @@
     "name": "Dragon's Tail",
     "description": "This +2 dragonbane guisarme seems to vibrate with a low hum. On a successful hit, the target must succeed at a DC 20 Fortitude save or become staggered for 1 round. If the target is of the dragon type and the dragon fails its save, the creature is stunned for 1 round and staggered for 2 rounds thereafter. It is staggered for 1 round even on a successful save.",
     "adjustments": {},
-    "descriptionOnly": "no path: its +2 dragonbane is its parts; the DC 20 Fortitude save and the rounds staggered or stunned are the target's; its bane's foe is {choice:foe}"
+    "descriptionOnly": "no path: its +2 dragonbane is its parts; the DC 20 Fortitude save and the rounds staggered or stunned are the target's"
    }
-  ]
+  ],
+  "picks": {
+   "foe": "dragons"
+  }
  }
 }

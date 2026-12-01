@@ -153,6 +153,12 @@ export interface ItemGrade {
   price: number;
   weight?: number;
   casterLevel?: number;
+  // a specific weapon's or armor's grade may change its parts (a lesser mace of smiting is +1, a mace of smiting +3):
+  // each given takes the place of the item's own
+  enhancement?: number;
+  abilities?: string[];
+  madeOf?: string;
+  picks?: {[choice: string]: string};
 }
 
 export interface ItemData {
@@ -174,6 +180,12 @@ export interface ItemData {
   masterwork?: boolean;
   enhancement?: number;
   abilities?: string[];
+  // and what else its page fixes of its parts: their picks (a dragon bane's foe, moderate fortification's grade), its
+  // other end (a +1/+1 quarterstaff), a composite bow's Strength rating, its add-ons (spiked splint mail's spikes)
+  picks?: {[choice: string]: string};
+  second?: {enhancement?: number; abilities?: string[]};
+  rating?: number;
+  extras?: string[];
   // what it gives while worn or held (a magic item's, a specific weapon's beyond its parts)
   features?: LibraryFeature[];
   casterLevel?: number;
@@ -543,29 +555,45 @@ const armorItem = (entry: ItemEntry, order: ItemOrder, lookup: Lookup, size: num
   return {item: problems.length ? undefined : item, price: round2(price), problems};
 };
 
+// a graded item's name: a bonus as "+2" (Cloak of Resistance +2), any other grade in parentheses (Backpack (common))
+const gradedName = (name: string, grade: string): string => /^\+?\d+$/.test(grade) ? `${name} +${grade.replace(/^\+/, '')}` : `${name} (${grade})`;
+
 // a specific magic weapon or armor (Frost Brand, celestial armor): its base made of its own parts, with its features
-// and at its page's price
+// and at its page's price. its grade (a lesser mace of smiting) may change its parts and its price
 const specificItem = (entry: ItemEntry, order: ItemOrder, lookup: Lookup, size: number): ComposedItem => {
   const data = entry.data;
   if (!data.base) return {price: 0, problems: [`${entry.name}: its base weapon or armor (data.base)`]};
+  const grades = Object.keys(data.grades || {});
+  const grade = order.grade ?? order.picks?.['grade'];
+  if (grades.length && !grades.includes(String(grade ?? ''))) return {price: 0, problems: [`${entry.name}: pick its grade, one of ${grades.join(', ')}`]};
+  const row = grade !== undefined ? data.grades?.[grade] : undefined;
+  // (the page's picks win over the order's: a dragon bane weapon is a dragon's bane)
+  const picks: {[choice: string]: string} = {...(order.picks || {}), ...(data.picks || {}), ...(row?.picks || {}), ...(row ? {grade: String(grade)} : {})};
+  const rating = Math.max(Number(order.rating) || 0, data.rating ?? 0);
   const built = composeItem({
-    base: data.base, material: data.madeOf, masterwork: data.masterwork, enhancement: data.enhancement, abilities: data.abilities,
-    picks: order.picks, quantity: order.quantity, ...(order.sizedFor ? {sizedFor: order.sizedFor} : {}),
+    base: data.base, material: row?.madeOf ?? data.madeOf, masterwork: data.masterwork, enhancement: row?.enhancement ?? data.enhancement,
+    abilities: row?.abilities ?? data.abilities, picks, quantity: order.quantity, ...(data.second ? {second: data.second} : {}),
+    ...(rating ? {rating} : {}), ...(data.extras?.length ? {extras: data.extras} : {}), ...(order.sizedFor ? {sizedFor: order.sizedFor} : {}),
   }, lookup, size);
   if (!built.item) return built;
   const item = built.item;
+  const base = lookup(data.base);
   const factors = sizeFactors(size);
-  const price = round2((data.price ?? built.price) + ((lookup(data.base)?.data.price ?? 0) * (factors.cost - 1)));
-  Object.assign(item, {name: entry.name, description: entry.text, libraryId: entry.id, parts: partsOf(order), cost: gpToPurse(price)});
-  if (data.weight !== undefined) item.weight = round2(data.weight * factors.weight);
-  if (item.features[0]) item.features[0].name = entry.name;
-  for (const list of ['melee', 'ranged']) for (const attack of ([] as MeleeAttack[]).concat((item.features[0]?.adjustments as {[k: string]: unknown})?.[list] as MeleeAttack[] ?? [])) attack.name = entry.name;
-  item.features.push(...withChoices(data.features || [], order.picks).map(featureFrom));
+  // (a bow strung stronger than its page's costs the difference, as a composite bow's rating does)
+  const restrung = (rating - (data.rating ?? 0)) * (base?.data.weapon?.compositePrice ?? 0);
+  const price = round2((row?.price ?? data.price ?? built.price) + restrung + ((base?.data.price ?? 0) * (factors.cost - 1)));
+  const name = row ? gradedName(entry.name, String(grade)) : entry.name;
+  Object.assign(item, {name, description: entry.text, libraryId: entry.id, parts: partsOf(order), cost: gpToPurse(price)});
+  const weight = row?.weight ?? data.weight;
+  if (weight !== undefined) item.weight = round2(weight * factors.weight);
+  if (item.features[0]) item.features[0].name = name;
+  for (const list of ['melee', 'ranged']) for (const attack of ([] as MeleeAttack[]).concat((item.features[0]?.adjustments as {[k: string]: unknown})?.[list] as MeleeAttack[] ?? [])) {
+    // (a double weapon's ends keep saying which end they are)
+    attack.name = attack.end === 2 ? `${name} (other end)` : attack.end === 1 ? `${name} (one end)` : name;
+  }
+  item.features.push(...withChoices(data.features || [], picks).map(featureFrom));
   return {item, price, problems: []};
 };
-
-// a graded item's name: a bonus as "+2" (Cloak of Resistance +2), any other grade in parentheses (Backpack (common))
-const gradedName = (name: string, grade: string): string => /^\+?\d+$/.test(grade) ? `${name} +${grade.replace(/^\+/, '')}` : `${name} (${grade})`;
 
 // gear, a wondrous item, a ring, a rod or a staff: as it is, at its price (its grade's)
 const otherItem = (entry: ItemEntry, order: ItemOrder, lookup: Lookup): ComposedItem => {

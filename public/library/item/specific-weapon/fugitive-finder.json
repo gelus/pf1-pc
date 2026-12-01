@@ -18,21 +18,8 @@
   "requirements": "Craft Magic Arms and Armor, longstrider, summon monster I",
   "cost": "6,495 gp"
  },
- "choices": [
-  {
-   "id": "foe",
-   "kind": "text",
-   "label": "its designated foe",
-   "options": [
-    "humanoids (human)"
-   ]
-  }
- ],
  "examples": [
   {
-   "choices": {
-    "foe": "humanoids (human)"
-   },
    "name": "Fugitive Finder",
    "expect": {}
   }
@@ -59,8 +46,11 @@
       "type": "enhancement"
      }
     },
-    "descriptionOnly": "its +1 human-bane is its parts; its bane's foe is {choice:foe}"
+    "descriptionOnly": "its +1 human-bane is its parts"
    }
-  ]
+  ],
+  "picks": {
+   "foe": "humanoids (human)"
+  }
  }
 }

@@ -639,13 +639,64 @@
   },
   "examples": [
    {
-    "name": "Giant-Hide Armor",
+    "expect": {
+     "ac": 17
+    },
     "choices": {
      "grade": "ogre"
     },
+    "name": "Giant-Hide Armor (ogre)",
+    "price": 39165
+   },
+   {
     "expect": {
      "ac": 17
-    }
+    },
+    "choices": {
+     "grade": "hill giant"
+    },
+    "name": "Giant-Hide Armor (hill giant)",
+    "price": 46665
+   },
+   {
+    "expect": {
+     "ac": 17
+    },
+    "choices": {
+     "grade": "stone, fire, or frost giant"
+    },
+    "name": "Giant-Hide Armor (stone, fire, or frost giant)",
+    "price": 54165
+   },
+   {
+    "expect": {
+     "ac": 17
+    },
+    "choices": {
+     "grade": "troll"
+    },
+    "name": "Giant-Hide Armor (troll)",
+    "price": 59165
+   },
+   {
+    "expect": {
+     "ac": 17
+    },
+    "choices": {
+     "grade": "cloud giant"
+    },
+    "name": "Giant-Hide Armor (cloud giant)",
+    "price": 69165
+   },
+   {
+    "expect": {
+     "ac": 17
+    },
+    "choices": {
+     "grade": "storm giant"
+    },
+    "name": "Giant-Hide Armor (storm giant)",
+    "price": 79665
    }
   ],
   "choices": [
@@ -686,8 +737,11 @@
        ]
       }
      },
-     "descriptionOnly": "no path: its barbs (1d8+6, 2d8+6 with fiend totem); fire resistance 20 with greater fiend totem; its spikes (a specific armor takes no add-on); its +2 is its enhancement bonus"
+     "descriptionOnly": "no path: its barbs (1d8+6, 2d8+6 with fiend totem); fire resistance 20 with greater fiend totem; its +2 is its enhancement bonus"
     }
+   ],
+   "extras": [
+    "item/weapon/spiked-armor"
    ]
   },
   "examples": [
@@ -745,31 +799,21 @@
        }
       ]
      },
-     "descriptionOnly": "its +2 is its enhancement bonus; its quality's grade as its page fixes it: {choice:grade}"
+     "descriptionOnly": "its +2 is its enhancement bonus"
     }
-   ]
+   ],
+   "picks": {
+    "grade": "moderate"
+   }
   },
   "examples": [
    {
     "name": "Invincible Armor",
     "price": 137650,
-    "choices": {
-     "grade": "moderate"
-    },
     "expect": {
      "ac": 21,
      "energyResistance.fire": 5
     }
-   }
-  ],
-  "choices": [
-   {
-    "id": "grade",
-    "kind": "text",
-    "label": "its grade, as its page fixes it",
-    "options": [
-     "moderate"
-    ]
    }
   ]
  },
@@ -1188,30 +1232,20 @@
        "type": "resistance"
       }
      },
-     "descriptionOnly": "no damage on a successful save once a day; its +2 is its enhancement bonus; its quality's grade as its page fixes it: {choice:grade}"
+     "descriptionOnly": "no damage on a successful save once a day; its +2 is its enhancement bonus"
     }
-   ]
+   ],
+   "picks": {
+    "grade": "13"
+   }
   },
   "examples": [
    {
     "name": "Spell Ward Tower Shield",
     "price": 25180,
-    "choices": {
-     "grade": "13"
-    },
     "expect": {
      "ac": 16
     }
-   }
-  ],
-  "choices": [
-   {
-    "id": "grade",
-    "kind": "text",
-    "label": "its grade, as its page fixes it",
-    "options": [
-     "13"
-    ]
    }
   ]
  },

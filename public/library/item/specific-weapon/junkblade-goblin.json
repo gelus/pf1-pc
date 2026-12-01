@@ -18,21 +18,8 @@
   "requirements": "Craft Magic Arms and Armor, shrink item, summon monster I, creator must be a goblin",
   "cost": "5,118 gp"
  },
- "choices": [
-  {
-   "id": "foe",
-   "kind": "text",
-   "label": "its designated foe",
-   "options": [
-    "animals"
-   ]
-  }
- ],
  "examples": [
   {
-   "choices": {
-    "foe": "animals"
-   },
    "name": "Junkblade (Goblin)",
    "expect": {}
   }
@@ -54,8 +41,11 @@
     "name": "Junkblade (Goblin)",
     "description": "The following weapon is generally available only to members of the indicated race or ethnicity. This foul-smelling +1 animal-bane dogslicer looks like it was crafted from an assortment of oddities chosen at random from a scrap heap. On command, the wielder can cause the blade to break apart into various pieces of junk that are not obviously a weapon. A second command word causes the junk to reform into a weapon.",
     "adjustments": {},
-    "descriptionOnly": "no path: its +1 animal-bane is its parts; its bane's foe is {choice:foe}"
+    "descriptionOnly": "no path: its +1 animal-bane is its parts"
    }
-  ]
+  ],
+  "picks": {
+   "foe": "animals"
+  }
  }
 }

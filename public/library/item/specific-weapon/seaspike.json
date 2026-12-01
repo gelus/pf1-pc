@@ -21,21 +21,8 @@
   "requirements": "Craft Weapon, fire shield, magic weapon, creator must have the Weapon Finesse feat, creator must have 5 ranks in Swim",
   "cost": "35,169 gp"
  },
- "choices": [
-  {
-   "id": "foe",
-   "kind": "text",
-   "label": "its designated foe",
-   "options": [
-    "aberrations"
-   ]
-  }
- ],
  "examples": [
   {
-   "choices": {
-    "foe": "aberrations"
-   },
    "name": "Seaspike",
    "expect": {}
   }
@@ -132,8 +119,11 @@
      },
      "spellLikeAbilities.seaspike.casterLevel": 7
     },
-    "descriptionOnly": "its +3 aberration bane is its parts; its other properties are told at the table; its bane's foe is {choice:foe}"
+    "descriptionOnly": "its +3 aberration bane is its parts; its other properties are told at the table"
    }
-  ]
+  ],
+  "picks": {
+   "foe": "aberrations"
+  }
  }
 }

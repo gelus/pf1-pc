@@ -21,23 +21,10 @@
   "requirements": "Craft Magic Arms and Armor, charm person, summon monster I",
   "cost": "2,570 gp"
  },
- "choices": [
-  {
-   "id": "foe",
-   "kind": "text",
-   "label": "its foe, as its page fixes it",
-   "options": [
-    "humanoids (human)"
-   ]
-  }
- ],
  "examples": [
   {
    "name": "Armor of the Unquenchable Fire",
    "price": 4840,
-   "choices": {
-    "foe": "humanoids (human)"
-   },
    "expect": {
     "ac": 17
    }
@@ -110,8 +97,11 @@
      },
      "spellLikeAbilities.armor of the unquenchable fire.casterLevel": 8
     },
-    "descriptionOnly": "its +1 is its enhancement bonus; its quality's foe as its page fixes it: {choice:foe}"
+    "descriptionOnly": "its +1 is its enhancement bonus"
    }
-  ]
+  ],
+  "picks": {
+   "foe": "humanoids (human)"
+  }
  }
 }

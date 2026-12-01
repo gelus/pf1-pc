@@ -23,9 +23,20 @@
  },
  "examples": [
   {
-   "choices": {},
-   "name": "Leng Flail",
-   "expect": {}
+   "expect": {},
+   "choices": {
+    "grade": "lesser"
+   },
+   "name": "Leng Flail (lesser)",
+   "price": 8315
+  },
+  {
+   "expect": {},
+   "choices": {
+    "grade": "greater"
+   },
+   "name": "Leng Flail (greater)",
+   "price": 50315
   }
  ],
  "data": {
@@ -36,10 +47,15 @@
   "aura": "moderate transmutation (lesser) or moderate transmutation and enchantment (greater)",
   "grades": {
    "lesser": {
-    "price": 8315
+    "price": 8315,
+    "enhancement": 1
    },
    "greater": {
-    "price": 50315
+    "price": 50315,
+    "enhancement": 2,
+    "abilities": [
+     "item/weapon-ability/throwing"
+    ]
    }
   },
   "base": "item/weapon/heavy-flail",
@@ -97,7 +113,7 @@
      },
      "spellLikeAbilities.leng flail.casterLevel": 6
     },
-    "descriptionOnly": "no path: its +1 (a greater one's +2 throwing) is its enhancement; spider climb at will; a greater one's 1d4 rounds of confusion (Will DC 19) on a critical hit"
+    "descriptionOnly": "no path: its +1 (a greater one's +2 throwing) is its grade's; spider climb at will; a greater one's 1d4 rounds of confusion (Will DC 19) on a critical hit"
    }
   ]
  }

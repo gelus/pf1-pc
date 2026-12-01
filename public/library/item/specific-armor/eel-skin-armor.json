@@ -18,23 +18,10 @@
   "requirements": "Craft Magic Arms and Armor, elemental aura (Pathfinder RPG Advanced Player’s Guide 218), grease, resist energy",
   "cost": "16,985 gp"
  },
- "choices": [
-  {
-   "id": "energy",
-   "kind": "energy",
-   "label": "its energy, as its page fixes it",
-   "options": [
-    "electricity"
-   ]
-  }
- ],
  "examples": [
   {
    "name": "Eel Skin Armor",
    "price": 33810,
-   "choices": {
-    "energy": "electricity"
-   },
    "expect": {
     "ac": 14
    }
@@ -78,8 +65,11 @@
       }
      }
     },
-    "descriptionOnly": "no path: its aura of electricity for 5 rounds, 2d6 to adjacent creatures (Reflex DC 14); its +2 is its enhancement bonus; its quality's energy as its page fixes it: {choice:energy}"
+    "descriptionOnly": "no path: its aura of electricity for 5 rounds, 2d6 to adjacent creatures (Reflex DC 14); its +2 is its enhancement bonus"
    }
-  ]
+  ],
+  "picks": {
+   "energy": "electricity"
+  }
  }
 }

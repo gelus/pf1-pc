@@ -42,25 +42,15 @@
      "name": "Dinosaur-Killer",
      "description": "This +1 animal-bane boar spear has a wide crossbar engraved with symbols depicting an open hand. The boar spear increases the shield bonus to AC against a charging opponent hit with the spear by 2. If the dinosaur-killer is set against a charging foe and hits that foe, the wielder can attempt a bull rush combat maneuver check against the charging opponent as an immediate action after the charge attack is resolved. This combat maneuver doesn’t provoke attacks of opportunity.",
      "adjustments": {},
-     "descriptionOnly": "no path: its +1 animal-bane is its parts; the shield bonus increased by 2 against a charger hit and its bull rush are played at the table; its bane's foe is {choice:foe}"
+     "descriptionOnly": "no path: its +1 animal-bane is its parts; the shield bonus increased by 2 against a charger hit and its bull rush are played at the table"
     }
-   ]
-  },
-  "choices": [
-   {
-    "id": "foe",
-    "kind": "text",
-    "label": "its designated foe",
-    "options": [
-     "animals"
-    ]
+   ],
+   "picks": {
+    "foe": "animals"
    }
-  ],
+  },
   "examples": [
    {
-    "choices": {
-     "foe": "animals"
-    },
     "name": "Dinosaur-Killer",
     "expect": {}
    }
@@ -150,7 +140,7 @@
      "name": "Hourglass Quarterstaff",
      "description": "This +1 disruption/+1 invigorating quarterstaff is a sturdy shaft of yew with heavy metal rings at each end. The quarterstaff is thinner in the center than at the ends, giving it the appearance of a very elongated hourglass. The wielder of the hourglass quarterstaff can use threefold aspect once each day, but this spell expires if the hourglass quarterstaff leaves the wielder’s hand for more than 1 minute. The wielder instantly knows the age step of any humanoid creature she views; for most creatures, this is young, adult, middle age, old, or venerable. This ability penetrates mundane disguises but not illusions or magical disguises. For example, the wielder would identify a middle-aged halfling masquerading as a human child as middle-aged, but would identify a doppelganger in the form of an old woman as old.",
      "adjustments": {},
-     "descriptionOnly": "no path: its +1 disruption is its parts and the other end's +1 invigorating a part the item does not keep yet; knowing a humanoid's age step",
+     "descriptionOnly": "no path: its +1 disruption is its parts, the other end's +1 invigorating too; knowing a humanoid's age step",
      "sla": {
       "spells": [
        {
@@ -161,7 +151,13 @@
       "casterLevel": 14
      }
     }
-   ]
+   ],
+   "second": {
+    "enhancement": 1,
+    "abilities": [
+     "item/weapon-ability/invigorating"
+    ]
+   }
   }
  },
  "Husk Dart": {
@@ -190,7 +186,7 @@
      "name": "Leng Flail",
      "description": "The immense and inscrutable Leng spiders are known to construct makeshift flails by linking nearby debris, such as rocks or skulls, with their own extruded web fibers. Although this organic webbing typically degrades over time, skillful alchemy can preserve one of these weapons indefinitely. A lesser Leng flail is a +1 heavy flail that allows its wielder to use spider climb at will. Much less common are greater Leng flails, which are +2 throwing heavy flails that have the same spider climb ability of the lesser flail. In addition, when the wielder of a greater Leng flail confirms a critical hit against a creature, the target suffers horrific hallucinations for 1d4 rounds, becoming confused (Will DC 19 negates). This is a mind-affecting effect.",
      "adjustments": {},
-     "descriptionOnly": "no path: its +1 (a greater one's +2 throwing) is its enhancement; spider climb at will; a greater one's 1d4 rounds of confusion (Will DC 19) on a critical hit",
+     "descriptionOnly": "no path: its +1 (a greater one's +2 throwing) is its grade's; spider climb at will; a greater one's 1d4 rounds of confusion (Will DC 19) on a critical hit",
      "sla": {
       "spells": [
        {
@@ -200,13 +196,37 @@
       "casterLevel": 6
      }
     }
-   ]
+   ],
+   "grades": {
+    "lesser": {
+     "price": 8315,
+     "enhancement": 1
+    },
+    "greater": {
+     "price": 50315,
+     "enhancement": 2,
+     "abilities": [
+      "item/weapon-ability/throwing"
+     ]
+    }
+   }
   },
   "examples": [
    {
-    "choices": {},
-    "name": "Leng Flail",
-    "expect": {}
+    "expect": {},
+    "choices": {
+     "grade": "lesser"
+    },
+    "name": "Leng Flail (lesser)",
+    "price": 8315
+   },
+   {
+    "expect": {},
+    "choices": {
+     "grade": "greater"
+    },
+    "name": "Leng Flail (greater)",
+    "price": 50315
    }
   ]
  },

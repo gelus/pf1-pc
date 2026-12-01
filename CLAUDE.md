@@ -533,7 +533,9 @@ the general path as before, which keeps being improved: an entry never stands in
   `composeItem` builds the `Item` with its features and prices it by the rules of magic items (masterwork, the square of
   the total bonus, a material's price rule, size), every problem at once. What is one thing on its page is one entry: gear
   (variants as `grades`), wondrous items, rings, rods, staves, specific weapons and armor (`base` plus their own parts and
-  price). A graded item (a cloak of resistance +1 to +5) names `{choice:grade}`. Potions, scrolls and wands have no
+  price). A specific item fixes whatever an order could pick of its parts: their picks (`picks`, a dragon bane's foe,
+  moderate fortification's grade, never a one-option choice), its other end (`second`), a bow's `rating` and its add-ons
+  (`extras`), and its grades may change its parts (a lesser mace of smiting +1, a mace of smiting +3). A graded item (a cloak of resistance +1 to +5) names `{choice:grade}`. Potions, scrolls and wands have no
   entries: `spellItem` makes them from a spell's entry at the level and caster level the Core Rulebook's tables price.
   A taken item keeps `libraryId` and its `parts`. The player and the AI take them by `takeItem` / `takeSpellItem`.
   Artifacts and cursed items are left out for now. An item's checks hold its stats to its page's facts and its examples'
