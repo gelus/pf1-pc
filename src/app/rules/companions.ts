@@ -24,6 +24,9 @@ export interface MasterCopy {
   baseSaves: {fort: number, ref: number, will: number};
   // its ranks in each skill (a familiar uses them)
   skillRanks: {[skill: string]: number};
+  // the levels its features add to its companions', by kind (Boon Companion: an animal companion or familiar as though
+  // its class were 4 levels higher), its featureLevels of a companion kind's name
+  featureLevels?: {[kind: string]: number};
 }
 
 export interface CompanionLink {
@@ -56,8 +59,12 @@ export const advancesWithMaster = (char: {master?: CompanionLink}): boolean => !
 
 // the companion's own level: its master class level with the offset the class feature gives (an animal companion's
 // effective druid level), 0 below 1st
-export const companionLevel = (link: CompanionLink | undefined): number =>
-  Math.max(0, masterClassLevel(link) + (Number(link?.levelOffset) || 0));
+// raised by what its master's features add to its kind's (featureLevels), to the master's character level at most
+export const companionLevel = (link: CompanionLink | undefined): number => {
+  const own = Math.max(0, masterClassLevel(link) + (Number(link?.levelOffset) || 0));
+  const more = Number(link?.kind && link.copy?.featureLevels?.[link.kind]) || 0;
+  return more > 0 && own > 0 ? Math.max(own, Math.min(own + more, Number(link!.copy!.level) || own)) : own;
+};
 
 // an animal companion's (and a mount's) ability score increases: at these effective druid levels
 export const INCREASE_LEVELS = [4, 9, 14, 19];
@@ -81,6 +88,10 @@ export const masterClassLevel = (link: CompanionLink | undefined): number => {
   return Object.entries(link.copy.classes).filter(([name]) => counted.has(name.toLowerCase())).reduce((sum, [, n]) => sum + n, 0);
 };
 
+// the levels the master's features add to a companion kind's
+const kindLevels = (applied: Character): {[kind: string]: number} =>
+  Object.fromEntries(COMPANION_KINDS.map(kind => [kind, Number(applied.featureLevels?.[kind]) || 0]).filter(([, n]) => n));
+
 // the copy of a master a companion keeps: worked out from the master's raw and applied character
 export const masterCopyOf = (raw: Character, applied: Character): MasterCopy => {
   const groups = classGroups(raw.classLevels || []);
@@ -102,6 +113,7 @@ export const masterCopyOf = (raw: Character, applied: Character): MasterCopy => 
     name: raw.name, level: characterLevel(raw),
     classes: Object.fromEntries(groups.map(g => [g.name, g.entries.length])),
     hp: Number(applied.hp) || 0, bab, baseSaves, skillRanks,
+    ...(Object.keys(kindLevels(applied)).length ? {featureLevels: kindLevels(applied)} : {}),
   };
 };
 

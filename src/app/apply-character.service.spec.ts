@@ -1,3 +1,5 @@
+import { statTotal } from './stat-display/stat-total';
+import { resolveStat } from './ai/character-reader';
 import { Item } from './utils/item.class';
 import { skillRankBudget } from './characterPipes/remaining-ranks.pipe';
 import { CLASS_PRESETS, classLevelFromPreset } from './rules/class-presets';
@@ -1613,6 +1615,47 @@ describe('ApplyCharacterService extra uses', () => {
     service.resetFeatureCharges(channel());
     expect(channel().charges).toEqual(jasmine.objectContaining({total: 5, current: 5}));
     expect(service.raw().specialAttack[0].charges).toEqual(jasmine.objectContaining({total: 3, current: 3}));
+  });
+});
+
+// a class feature that works as if its class level were higher (featureLevels): a robe's monk of 5 levels higher, smite
+// damage as if 4 higher. its own formulas and its attacks' dice by level read the raised level, at most 20
+describe('ApplyCharacterService feature levels', () => {
+  let service: ApplyCharacterService;
+  const monk = (levels: number, more: number, smite = 0) => {
+    const char = new Character();
+    char.abilityScores = {...char.abilityScores, wis: 10};
+    char.classLevels = Array.from({length: levels}, (_, i) => new ClassLevel({name: 'monk', level: i + 1, hitDice: 8, features: i ? [] : [
+      new Feature({name: 'AC Bonus', adjustments: {ac: 'floor({level.monk} / 4)'}}),
+      new Feature({name: 'Unarmed Strike', adjustments: {melee: [{name: 'Unarmed Strike', damage: '1d6', damageLevel: 'monk', sizedFor: 'Medium',
+        damageByLevel: {'1': '1d6', '4': '1d8', '8': '1d10', '12': '2d6', '16': '2d8', '20': '2d10'}}]} as any}),
+      new Feature({name: 'Smite Evil', adjustments: {specialAttack: {name: 'Smite Evil', description: '', active: true,
+        adjustments: {'melee.*.damageBonus': '{level.monk}'}}} as any}),
+    ]} as any));
+    char.inventory = [Object.assign(new Item(), {name: 'Robe', equipped: true, features: [new Feature({name: 'Robe', adjustments: {
+      ...(more ? {'featureLevels.ac bonus': more, 'featureLevels.unarmed strike': more} : {}), ...(smite ? {'featureLevels.smite evil': smite} : {})}})]})];
+    service.initializeCharacter(char);
+    return service.applied();
+  };
+  beforeEach(() => {
+    TestBed.configureTestingModule({});
+    service = TestBed.inject(ApplyCharacterService);
+  });
+
+  it('raises the class level its own formulas and dice read, at most 20', () => {
+    const ac = () => statTotal(service.applied(), resolveStat(service.applied(), 'ac')!.spec);
+    const plain = monk(3, 0);
+    const before = ac();
+    expect(plain.melee[0].result!.damage.expression).toContain('1d6');
+    const robed = monk(3, 5);
+    expect(ac() - before).toBe(2);
+    expect(robed.melee[0].result!.damage.expression).toContain('1d10');
+    expect(monk(18, 5).melee[0].result!.damage.expression).toContain('2d10');
+  });
+
+  it('raises an entry the feature gives once', () => {
+    const smite = monk(3, 0, 4).melee[0].result!.damage.expression;
+    expect(smite).withContext(smite).toMatch(/\+7\b/);
   });
 });
 

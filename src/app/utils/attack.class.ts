@@ -106,6 +106,8 @@ export class Attack {
   // an alignment's ("good"), magic. a material writes it on its weapon's attacks ("melee.@this.bypasses": ["silver"])
   bypasses: string[] = [];
   damageLevel: string = '';
+  // levels added to damageLevel's for its dice, as its feature works as if it were higher (featureLevels), at most 20
+  damageLevelBonus?: number;
   // a double weapon's end, 1 or 2: what an ability of one end gives goes on its attack alone (melee.@this:2)
   end?: number;
   // the inventory item giving the attack, filled in by the engine for the attacks of equipped items

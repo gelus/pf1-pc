@@ -372,7 +372,8 @@ const diceAtLevel = (attack: Attack, applied: Character): string | undefined => 
   const table = Object.entries(attack.damageByLevel || {}).map(([level, dice]) => [Number(level), String(dice)] as const)
     .filter(([level, dice]) => level > 0 && dice).sort((a, b) => a[0] - b[0]);
   if (!table.length) return undefined;
-  const level = levelReference(applied, attack.damageLevel ? `level.${attack.damageLevel.trim().toLowerCase()}` : 'level') ?? 0;
+  const own = levelReference(applied, attack.damageLevel ? `level.${attack.damageLevel.trim().toLowerCase()}` : 'level') ?? 0;
+  const level = own && attack.damageLevelBonus ? Math.min(20, own + attack.damageLevelBonus) : own;
   return table.filter(([at]) => at <= level).pop()?.[1];
 };
 

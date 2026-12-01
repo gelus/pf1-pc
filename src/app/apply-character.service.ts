@@ -234,6 +234,49 @@ const checkConditionals = (rawAdj: any, activeFeatureNames: Set<string>): boolea
   return true;
 };
 
+// the class levels features add to other features (featureLevels.<name>: a robe's monk AC bonus as if 5 levels higher),
+// collected from every feature in effect before any is applied, as a class feature is applied before the items that
+// raise it. plain numbers, added up
+const featureLevelsOf = (features: Feature[], active: Set<string>): Map<string, number> => {
+  const levels = new Map<string, number>();
+  const walk = (list: unknown[]) => {
+    for (const listed of list) {
+      const f = listed && typeof listed === 'object' ? inEffect(listed as Feature) : undefined;
+      if (!f?.adjustments || typeof f.adjustments !== 'object') continue;
+      for (const [key, rawAdj] of Object.entries(f.adjustments)) {
+        if (!checkConditionals(rawAdj, active)) continue;
+        const value = isAdjustmentWrapperObject(rawAdj) ? rawAdj.value : rawAdj;
+        const named = /^featureLevels\.(.+)$/.exec(key);
+        if (named && typeof value === 'number') {
+          const name = named[1].trim().toLowerCase();
+          levels.set(name, (levels.get(name) ?? 0) + value);
+        }
+        if (FEATURE_CONTAINER_KEYS.has(key.replace(/\[[^\]]*\]$/, '')) && value && typeof value === 'object') walk(Array.isArray(value) ? value : [value]);
+      }
+    }
+  };
+  walk(features);
+  return levels;
+};
+
+// a feature as it works with more class levels (featureLevels): the class levels its own formulas read raised by them,
+// at most 20, and its attacks' dice by level, the entries it gives (smite's) as well. a level already raised is left
+const withFeatureLevels = (feature: Feature, levels: Map<string, number>): Feature => {
+  const more = levels.get((feature.name || '').trim().toLowerCase());
+  if (!more) return feature;
+  const raise = (value: unknown): unknown => {
+    if (typeof value === 'string') return value.replace(/(?<!min\(20, )\{level\.([^}]+)\}/g, `min(20, {level.$1} + ${more})`);
+    if (Array.isArray(value)) return value.map(raise);
+    if (value && typeof value === 'object') {
+      const raised = Object.fromEntries(Object.entries(value).map(([k, v]) => [k, raise(v)]));
+      if ('damageByLevel' in raised && raised['damageLevelBonus'] === undefined) raised['damageLevelBonus'] = more;
+      return raised;
+    }
+    return value;
+  };
+  return new Feature({...feature, adjustments: raise(feature.adjustments) as Feature['adjustments']});
+};
+
 // the mode of an adjustment, adjustments that add (the default) have none
 const modeOf = (rawAdj: any): Exclude<AdjustmentMode, 'add'> | undefined => {
   if (!isAdjustmentWrapperObject(rawAdj)) return undefined;
@@ -373,6 +416,8 @@ export class ApplyCharacterService {
   private appliedRuleConditions: Feature[] = [];
   private suppressedRuleConditionIndices: Set<number> = new Set();
   private activeFeatureNames: Set<string> = new Set();
+  // the class levels features add to others, see featureLevelsOf
+  private featureLevels = new Map<string, number>();
   private entryOrder = new WeakMap<AdjustmentMapEntry, number>();
   private nextEntrySeq = 0;
   private rawOpenSubSkills: { [family: string]: SkillObj } = {};
@@ -983,6 +1028,12 @@ export class ApplyCharacterService {
       activeNames = nextNames;
     }
 
+    this.featureLevels = featureLevelsOf([
+      ...(char.classLevels || []).flatMap(cl => cl.features || []), ...(char.race?.features || []), ...(char.feats || []),
+      ...(char.specialAttack || []), ...(char.defensiveAbilities || []), ...(char.specialQuality || []), ...(char.traits || []),
+      ...(char.drawbacks || []), ...(char.inventory || []).filter(item => item.equipped).flatMap(item => item.features || []),
+      ...effectiveConditions,
+    ], activeNames);
     return { effectiveConditions, suppressedIndices, suppressedRuleIndices, activeNames };
   }
 
@@ -1944,7 +1995,8 @@ export class ApplyCharacterService {
     if (!Array.isArray(featureList)) return;
     for (const listed of featureList) {
       // (another feature's picks written in: Natural Pathseeker's bonus in each favored terrain, rules/picks.ts)
-      const feature = listed && inEffect(withOthersPicks(listed, char));
+      const inForce = listed && inEffect(withOthersPicks(listed, char));
+      const feature = inForce && withFeatureLevels(inForce, this.featureLevels);
       if (!feature || !reachedLevel(char, feature)) continue;
       try {
         if (feature.adjustments) {

@@ -76,4 +76,13 @@ describe('animal companion rule', () => {
     expect(owedCompanionIncreases(fang)).toBe(1);
     expect(companionWarnings(fang).join(' ')).toContain('ability score increase');
   });
+
+  it('works at the levels its master\'s features add (Boon Companion), to its master\'s character level at most', () => {
+    const ranger = master('Ranger', 6);
+    const applied = Object.assign(new Character(), ranger, {featureLevels: {'animal companion': 4}});
+    const link = {masterId: ranger.id, kind: 'animal companion' as const, classes: [ranger.classLevels[0].name], levelOffset: -3, copy: masterCopyOf(ranger, applied)};
+    expect(companionLevel({...link, copy: masterCopyOf(ranger, ranger)})).toBe(3);
+    // 3 + 4, the ranger's 6 levels at most
+    expect(companionLevel(link)).toBe(6);
+  });
 });

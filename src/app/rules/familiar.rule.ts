@@ -1,6 +1,6 @@
 import {Feature} from '../interfaces/character.interface';
 import {Character} from '../utils/character.class';
-import {masterClassLevel} from './companions';
+import {companionLevel} from './companions';
 import {RuleModule, ruleFeature} from './rule-module';
 
 // a familiar (Core Rulebook, chapter 3, arcane bond: familiars), for any class that grants one: what it takes from its
@@ -42,7 +42,8 @@ export const familiarFeatures = (raw: Character): Feature[] => {
   const link = raw.master;
   if (link?.kind !== 'familiar' || !link.copy) return [];
   const copy = link.copy;
-  const level = masterClassLevel(link);
+  // (its master class level, raised by its master's features: Boon Companion, to its master's character level)
+  const level = companionLevel(link);
   const step = Math.ceil(Math.max(1, level) / 2);
   const features: Feature[] = [
     // from its master

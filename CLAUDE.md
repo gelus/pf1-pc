@@ -149,6 +149,11 @@ is written by someone other than the code.
 - **A feature's amount** (`amounts.<feature>`): its number that is no bonus of its own, sneak attack's dice, channel
   energy's dice, lay on hands' dice. Its class table gives it by level (`grows`), other features add to it (a feat's
   +1d6 sneak attack is `"amounts.sneak attack": 1`), and `{feature:<name>}` reads it.
+- **A feature working as if its class level were higher** (`featureLevels.<feature>`: a monk's robe's AC bonus and
+  unarmed strike 5 levels higher, bracers' smite 4). Collected before any feature is applied (`featureLevelsOf`), as
+  items come after the class features they raise. The feature's own formulas read `min(20, {level.<class>} + N)` and
+  its attacks' dice by level go up as much (`damageLevelBonus`), the entries it gives too. A companion kind's name
+  (`featureLevels.animal companion`: Boon Companion) raises that companion's level, to its master's character level.
 - **Features picked for again** (`Feature.picks`, `rules/picks.ts`): weapon training's groups, favored enemy's and
   favored terrain's picks. The level that gives a pick keeps it (`ClassLevel.picks`, `{"Favored Enemy": {"pick":
   "undead", "raise": "..."}}`), as favored class choices are kept. The feature says the class levels it picks at, the

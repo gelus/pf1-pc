@@ -166,6 +166,7 @@ export const characterFields: {[path: string]: FieldDoc} = {
   spellSchoolDcBonus: {kind: 'group', description: 'added to the save DC of the spells of a school, spellSchoolDcBonus.<school>', example: '"spellSchoolDcBonus.evocation": 1 (spell focus)'},
   amounts: {kind: 'group', description: 'the number of a feature that is no bonus of its own, by its name in lower case: sneak attack\'s dice, channel energy\'s dice. read by {feature:<name>}', example: '"amounts.sneak attack": 1 (one more die of sneak attack)'},
   extraUses: {kind: 'group', description: 'uses added to the charges of a feature, by its name in lower case, extraUses.<feature>', example: '"extraUses.channel energy": 2 (extra channel)'},
+  featureLevels: {kind: 'group', description: 'class levels a feature works as if it had more of, by its name in lower case: its own formulas read its class level that much higher (at most 20), its attacks\' dice by level too. a plain number, never a formula', example: '"featureLevels.ac bonus": 5, "featureLevels.unarmed strike": 5 (a monk of 5 levels higher)'},
   classOptions: {kind: 'group', description: 'the class options the character picks, by their kind in lower case (rage power, rogue talent, hex), as its class table gives them; each taken is a feature with optionOf its kind', example: '"classOptions.rage power": 1 (with grows by level)'},
   denyDexBonus: {kind: 'group', description: 'the character loses its Dex bonus to ac or cmd: denyDexBonus.ac, denyDexBonus.cmd'},
   speedUnslowedByArmorAndLoad: {kind: 'boolean', description: 'medium and heavy armor and loads do not reduce the speed', example: '"speedUnslowedByArmorAndLoad": true (dwarf)'},
@@ -208,6 +209,7 @@ export const openGroups: {[path: string]: {keys: readonly string[] | string, kin
   spellSchoolDcBonus: {keys: spellSchools, kind: 'number'},
   amounts: {keys: 'the name of a feature, in lower case (sneak attack, channel energy)', kind: 'number'},
   extraUses: {keys: 'the name of a feature with charges, in lower case (channel energy, rage, lay on hands)', kind: 'number'},
+  featureLevels: {keys: 'the name of a class feature, in lower case (smite evil, ac bonus, unarmed strike)', kind: 'number'},
   classOptions: {keys: 'a kind of class option, in lower case and singular (rage power, rogue talent, hex, swords secret)', kind: 'number'},
   availableCombatOptions: {keys: Object.keys(combatOptionLabels), kind: 'boolean'},
 };
