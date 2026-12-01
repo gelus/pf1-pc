@@ -143,4 +143,27 @@ describe('the library in the AI\'s tools', () => {
     await run('set_race', {library_id: 'race/dwarf'});
     expect(service.raw().race.favoredClassOptions!.some(o => o.id === option.id)).toBeTrue();
   });
+
+  // items: taken as the library writes and prices them, never paid by taking them, put where they are said to go
+  it('takes a magic weapon of its parts by name, its price for the player to pay, and puts things where it is told', async () => {
+    const sword = await run('take_item', {library_id: 'item/weapon/longsword', enhancement: 1, abilities: 'flaming', material: 'cold iron', where: 'equipped'});
+    expect(sword.done).withContext(JSON.stringify(sword)).toContain('+1 flaming cold iron longsword');
+    expect(sword.pay.gp).toBeGreaterThan(8000);
+    expect(service.raw().wealth.gp).toBe(0);
+    expect(service.raw().inventory[0].equipped).toBeTrue();
+    // a kit's contents go in its own backpack
+    const kit = await run('take_item', {library_id: 'item/gear/barbarians-kit'});
+    expect(kit.done).withContext(JSON.stringify(kit)).toContain('in its Backpack');
+    const pack = service.raw().inventory.find(i => i.container && /backpack/i.test(i.name))!;
+    expect(service.raw().inventory.filter(i => i.in === pack.id).length).toBeGreaterThan(3);
+    // a place, and a potion taken to it
+    expect((await run('add_place', {name: 'The Rusty Dragon'})).done).toBeDefined();
+    const potion = await run('take_spell_item', {spell: 'cure light wounds', kind: 'potion', where: 'the rusty dragon'});
+    expect(potion.done).withContext(JSON.stringify(potion)).toContain('to The Rusty Dragon');
+    expect(potion.pay.gp).toBe(50);
+    // moved on the character, then into the backpack
+    expect((await run('move_item', {name: 'Potion of Cure Light Wounds', to: 'on you'})).done).toContain('on the character');
+    expect((await run('move_item', {name: 'Potion of Cure Light Wounds', to: pack.name})).done).toContain(`in ${pack.name}`);
+    expect((await run('move_item', {name: 'Potion of Cure Light Wounds', to: 'the moon'})).error).toContain('no container or place');
+  });
 });

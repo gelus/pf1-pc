@@ -10,6 +10,8 @@ export interface PickerFilter {
   label: string;
   facts?: {[fact: string]: string};
   tags?: string[];
+  // ids starting with one of these (an item category's: "item/weapon/")
+  prefixes?: string[];
 }
 
 // the book an entry is from, in words: core-rulebook is Core Rulebook
@@ -32,6 +34,8 @@ export class LibraryPickerComponent {
   readonly kind = input.required<LibraryKind>();
   // facts every row must hold ({"race": "Dwarf"})
   readonly facts = input<{[fact: string]: string} | undefined>(undefined);
+  // the ids it lists at all, by their start (the items taken whole, not a material or special ability alone)
+  readonly prefixes = input<string[] | undefined>(undefined);
   readonly filters = input<PickerFilter[]>([]);
   // ids shown as taken already (a feat the character has)
   readonly taken = input<string[]>([]);
@@ -55,6 +59,7 @@ export class LibraryPickerComponent {
     const chip = this.filter();
     const found = searchIndex(index, {
       text: this.text(), kind: this.kind(), facts: {...(this.facts() || {}), ...(chip?.facts || {})}, tags: chip?.tags,
+      prefixes: chip?.prefixes ?? this.prefixes(),
       limit: this.qualifiedOnly() ? 2000 : this.LIMIT,
     });
     const applied = this.character.applied();

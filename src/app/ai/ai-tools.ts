@@ -22,7 +22,7 @@ import {RuleKind, lookUpRule, ruleKinds} from './rules-lookup';
 import {LibraryService} from '../library/library.service';
 import {LIBRARY_KINDS} from '../library/library-index';
 import {Picks, takeFeature} from '../library/library-actions';
-import {classLevelFromLibrary, defaultLibrary, getLibraryEntry, libraryAnswer, raceFromLibrary, searchLibrary, spellsFromLibrary} from './library-tools';
+import {classLevelFromLibrary, defaultLibrary, itemFromLibrary, moveItemTo, placeAdded, spellItemFromLibrary, getLibraryEntry, libraryAnswer, raceFromLibrary, searchLibrary, spellsFromLibrary} from './library-tools';
 import {FeatureList} from './builders';
 import {addSpells, changeCasterChoices, prepareSpells, removeSpells, setClassSpellcasting} from './spells';
 import {characterSummary, explainAttack, explainStat, findFeature, findItem} from './character-reader';
@@ -422,8 +422,83 @@ export const aiTools: AiTool[] = [
     },
   },
   {
+    name: 'take_item',
+    description: 'Takes an item of the library (search_library kind item) into the inventory, as it is written and priced there: '
+      + 'gear, a kit (its contents in its own container), a wondrous item, ring, rod or staff, a specific magic weapon or armor, or a weapon, '
+      + 'armor or shield put together from its parts: material, masterwork, enhancement, special abilities. A graded item takes its grade '
+      + '(a cloak of resistance "2", a backpack "common"). Never pays: the price is told, and the player has a Pay button for it. '
+      + 'Use it before create_item whenever the library has the item.',
+    parameters: {
+      type: 'object',
+      properties: {
+        library_id: {type: 'string', description: 'the item\'s id in the library: item/weapon/longsword, item/wondrous/cloak-of-resistance, item/gear/backpack'},
+        material: {type: 'string', description: 'a weapon, armor or shield: its special material, by name or id (mithral, cold iron, item/material/adamantine)'},
+        masterwork: {type: 'boolean'},
+        enhancement: {type: 'integer', description: 'a weapon, armor or shield: its enhancement bonus, 1 to 5'},
+        abilities: {type: 'string', description: 'special abilities, comma separated by name or id (flaming, keen; light fortification is fortification with choices {"grade": "light"})'},
+        other_end_enhancement: {type: 'integer', description: 'a double weapon: its other end\'s enhancement'},
+        strength_rating: {type: 'integer', description: 'a composite bow: its Strength rating'},
+        add_ons: {type: 'string', description: 'armor or a shield: its add-ons, comma separated (armor spikes)'},
+        grade: {type: 'string', description: 'a graded item\'s grade, as get_library_entry lists them'},
+        choices: {type: 'string', description: 'a JSON object of the picks its parts leave, by their ids ({"foe": "undead"} for a bane)'},
+        quantity: {type: 'integer'},
+        sized_for: {type: 'string', description: 'a weapon or armor made for another size than the character\'s (Medium for a halfling with a Medium sword)'},
+        where: {type: 'string', description: '"equipped", a container\'s or place\'s name (Backpack, The Inn), or left out for on the character'},
+      },
+      required: ['library_id'],
+    },
+    changes: true,
+    label: args => `taking ${text(args['library_id']).split('/').pop()} from the library`,
+    run: (args, {character, library}) => itemFromLibrary(character, library ?? defaultLibrary, args),
+  },
+  {
+    name: 'take_spell_item',
+    description: 'Takes a potion, scroll or wand of a spell of the library into the inventory, priced by the Core Rulebook\'s tables '
+      + '(the least level and caster level that casts it, unless caster_level is given; a potion holds 3rd level at most, a wand 4th). '
+      + 'Never pays: the price is told, and the player has a Pay button for it.',
+    parameters: {
+      type: 'object',
+      properties: {
+        spell: {type: 'string', description: 'the spell, by name or library id'},
+        kind: {type: 'string', enum: ['potion', 'scroll', 'wand']},
+        caster_level: {type: 'integer'},
+        quantity: {type: 'integer'},
+        where: {type: 'string', description: 'a container\'s or place\'s name, or left out for on the character'},
+      },
+      required: ['spell', 'kind'],
+    },
+    changes: true,
+    label: args => `taking a ${text(args['kind'])} of ${text(args['spell'])}`,
+    run: (args, {character, library}) => spellItemFromLibrary(character, library ?? defaultLibrary, args),
+  },
+  {
+    name: 'move_item',
+    description: 'Moves an item of the inventory: on the character, into a container (a backpack, a bag of holding, a wagon: an item that '
+      + 'is a container), or to a place the character keeps things (never carried). What is carried, and so the load, follows from where '
+      + 'things are. An item put away is unequipped. Capacity is warned of, never refused.',
+    parameters: {
+      type: 'object',
+      properties: {
+        name: {type: 'string', description: 'the item\'s name'},
+        to: {type: 'string', description: 'a container\'s or place\'s name, or "on you"'},
+      },
+      required: ['name', 'to'],
+    },
+    changes: true,
+    label: args => `moving ${text(args['name'])} to ${text(args['to'])}`,
+    run: (args, {character}) => moveItemTo(character, args),
+  },
+  {
+    name: 'add_place',
+    description: 'Adds a place the character keeps things, named (the inn, home, a guild vault): what is there is never carried.',
+    parameters: {type: 'object', properties: {name: {type: 'string'}}, required: ['name']},
+    changes: true,
+    label: args => `adding the place ${text(args['name'])}`,
+    run: (args, {character}) => placeAdded(character, args),
+  },
+  {
     name: 'create_item',
-    description: 'Builds an item and adds it to the inventory: gear, weapon, armor, shield or magic item. What it does '
+    description: 'Builds an item and adds it to the inventory, for one the library lacks (take_item takes those it has): gear, weapon, armor, shield or magic item. What it does '
       + 'goes in its features, applied while equipped: a weapon\'s attack is made from damage, critical and attack_kind '
       + '(features "[]" then; ammunition is type other), armor {"ac": {"value": 4, "type": "armor"}, "maxDexBonus": {"value": 3, "mode": "min"}, '
       + '"armorCheckPenalty": -4, "arcaneSpellFailureChance": 25}. Checked like create_feature.',

@@ -70,10 +70,10 @@ export class CreationBarComponent {
   readonly dialog = signal<LibraryPanelKind | undefined>(undefined);
   readonly panelTitle: Record<LibraryPanelKind, string> = {
     race: 'Pick a race from the library', class: 'Add a class level from the library',
-    feat: 'Pick feats from the library', trait: 'Pick traits and drawbacks from the library',
+    feat: 'Pick feats from the library', trait: 'Pick traits and drawbacks from the library', item: 'Take gear from the library',
   };
   panelOf = (step: string): LibraryPanelKind | undefined =>
-    ({race: 'race', class: 'class', levels: 'class', feats: 'feat', traits: 'trait'} as {[step: string]: LibraryPanelKind})[step];
+    ({race: 'race', class: 'class', levels: 'class', feats: 'feat', traits: 'trait', equipment: 'item'} as {[step: string]: LibraryPanelKind})[step];
 
   async pick(sub: CreationSubstep, value: string | undefined): Promise<void> {
     const picked = String(value ?? '').trim();

@@ -1,3 +1,4 @@
+import {TakeResult, takeItem, takeSpellItem} from '../library/library-actions';
 import {ApplyCharacterService} from '../apply-character.service';
 import {spellPickProblems, withLibraryChoices, withLibrarySpells} from '../library/library-choices';
 import {FavoredClassOption} from '../interfaces/character.interface';
@@ -284,4 +285,115 @@ export const spellsFromLibrary = async (
     spells.push({...spell, level, ...(one['domain'] ? {domain: text(one['domain'])} : {})});
   }
   return {spells, problems};
+};
+
+// ---- items (library/library-items.ts, library-actions.ts takeItem): the AI takes an item of the library as the
+// player does in the inventory's panel, its parts by id or name, where it goes by a container's or place's name.
+// taking never pays: the AI offers the price, and the player's Pay (pay_gold) spends it
+
+// an item part by its id or name (a material, a special ability), of the kinds it may be
+const partId = async (library: LibraryService, named: string, prefixes: string[]): Promise<string | undefined> => {
+  if (prefixes.some(prefix => named.startsWith(prefix))) return named;
+  const rows = await library.search({text: named, kind: 'item', prefixes, limit: 5});
+  return rows.find(row => nameKey(row.name) === nameKey(named))?.id ?? rows[0]?.id;
+};
+
+// where an item goes: equipped, on the character (nothing said), or a container or place by its name or id
+export const destinationOf = (service: ApplyCharacterService, where: string): {into?: string, equip?: boolean, error?: string} => {
+  const said = nameKey(where);
+  if (!said || ['on you', 'on the character', 'carried', 'inventory'].includes(said)) return {};
+  if (['equipped', 'equip', 'worn', 'wielded', 'held'].includes(said)) return {equip: true};
+  const raw = service.raw();
+  const container = (raw.inventory || []).find(i => i.container && (i.id === where || nameKey(i.name) === said));
+  const place = (raw.places || []).find(p => p.id === where || nameKey(p.name) === said);
+  if (container) return {into: container.id};
+  if (place) return {into: place.id};
+  const names = [...(raw.inventory || []).filter(i => i.container).map(i => i.name), ...(raw.places || []).map(p => p.name)];
+  return {error: `there is no container or place "${where}": ${names.length ? `the character has ${names.join(', ')}` : 'it has none'} (add_place makes a place)`};
+};
+
+export const itemFromLibrary = async (service: ApplyCharacterService, library: LibraryService, args: {[name: string]: unknown}): Promise<object> => {
+  const id = text(args['library_id']);
+  const base = id ? await library.get(id) : undefined;
+  if (!base || base.kind !== 'item') return {error: `no item ${id} in the library: search_library kind item finds one by its name`};
+  const where = destinationOf(service, text(args['where']));
+  if (where.error) return {error: where.error};
+  const {picks, error} = picksOf(args['choices']);
+  if (error) return {error};
+  const problems: string[] = [];
+  const material = text(args['material']) ? await partId(library, text(args['material']), ['item/material/']) : undefined;
+  if (text(args['material']) && !material) problems.push(`no material "${text(args['material'])}" in the library`);
+  const abilities: string[] = [];
+  for (const named of list(args['abilities'])) {
+    const found = await partId(library, named, ['item/weapon-ability/', 'item/armor-ability/']);
+    if (found) abilities.push(found); else problems.push(`no special ability "${named}" in the library`);
+  }
+  const extras: string[] = [];
+  for (const named of list(args['add_ons'])) {
+    const found = await partId(library, named, ['item/weapon/']);
+    if (found) extras.push(found); else problems.push(`no add-on "${named}" in the library`);
+  }
+  if (problems.length) return {error: 'nothing was taken', problems};
+  const number = (name: string) => (args[name] === undefined || args[name] === '' ? undefined : Number(args[name]));
+  const taken = await takeItem(service, library, {
+    base: base.id,
+    ...(material ? {material} : {}),
+    ...(args['masterwork'] === true || args['masterwork'] === 'true' ? {masterwork: true} : {}),
+    ...(number('enhancement') ? {enhancement: number('enhancement')} : {}),
+    ...(abilities.length ? {abilities} : {}),
+    ...(number('other_end_enhancement') ? {second: {enhancement: number('other_end_enhancement')}} : {}),
+    ...(number('strength_rating') ? {rating: number('strength_rating')} : {}),
+    ...(text(args['grade']) ? {grade: text(args['grade'])} : {}),
+    ...(Object.keys(picks).length ? {picks} : {}),
+    ...(extras.length ? {extras} : {}),
+    ...(number('quantity') ? {quantity: number('quantity')} : {}),
+    ...(text(args['sized_for']) ? {sizedFor: text(args['sized_for']) as never} : {}),
+    ...(where.equip !== undefined ? {equip: where.equip} : {}),
+    ...(where.into ? {into: where.into} : {}),
+  });
+  return paidLater(service, taken);
+};
+
+export const spellItemFromLibrary = async (service: ApplyCharacterService, library: LibraryService, args: {[name: string]: unknown}): Promise<object> => {
+  const named = text(args['spell']);
+  const spell = named.startsWith('spell/') ? await library.get(named) : await library.find(named, 'spell');
+  if (!spell || spell.kind !== 'spell') return {error: `no spell "${named}" in the library: search_library kind spell finds one`};
+  const kind = text(args['kind']);
+  if (!['potion', 'scroll', 'wand'].includes(kind)) return {error: 'kind is potion, scroll or wand'};
+  const where = destinationOf(service, text(args['where']));
+  if (where.error) return {error: where.error};
+  const level = Number(args['caster_level']) || undefined;
+  const taken = await takeSpellItem(service, library, {spell: spell.id, kind: kind as 'potion', ...(level ? {casterLevel: level} : {}),
+    ...(Number(args['quantity']) > 1 ? {quantity: Number(args['quantity'])} : {}), ...(where.into ? {into: where.into} : {})});
+  return paidLater(service, taken);
+};
+
+// what was taken, with its price told and left to the player: the chat offers a Pay button under the answer (its pay,
+// as a retraining's), taking it never pays
+// (while a character is created its starting gold is what its items cost, so nothing is paid from the purse)
+const paidLater = (service: ApplyCharacterService, taken: TakeResult): object => {
+  const {item, ...told} = taken;
+  if (!taken.error && taken.price && service.raw().creation) return {...told, price: `${taken.price} gp, off the starting gold`};
+  return taken.error || !taken.price ? told : {...told, price: `${taken.price} gp, not paid: the player has a Pay button for it`,
+    pay: {gp: taken.price, what: `buying ${item?.name ?? 'gear'}`}};
+};
+
+// an item moved: on the character, into a container, to a place (by names)
+export const moveItemTo = (service: ApplyCharacterService, args: {[name: string]: unknown}): object => {
+  const said = nameKey(text(args['name']));
+  const items = (service.raw().inventory || []).filter(i => nameKey(i.name) === said || i.id === text(args['name']));
+  if (!items.length) return {error: `the character has no item "${text(args['name'])}"`, items: (service.raw().inventory || []).map(i => i.name)};
+  if (items.length > 1) return {error: `"${text(args['name'])}" is ${items.length} items: rename one, or move them one at a time by id`, ids: items.map(i => i.id)};
+  const where = destinationOf(service, text(args['to']));
+  if (where.error) return {error: where.error};
+  if (where.equip) return {error: 'equip it with edit_item equipped true, or the sheet: move_item puts it on the character, in a container or at a place'};
+  const warnings = service.moveItem(items[0].id, where.into);
+  return {done: `${items[0].name} is ${where.into ? `in ${text(args['to'])}` : 'on the character'}`, ...(warnings.length ? {warnings} : {})};
+};
+
+export const placeAdded = (service: ApplyCharacterService, args: {[name: string]: unknown}): object => {
+  const named = text(args['name']);
+  if ((service.raw().places || []).some(p => nameKey(p.name) === nameKey(named))) return {error: `the character has a place "${named}" already`};
+  const place = service.addPlace(named);
+  return place ? {done: `${place.name} is a place the character keeps things, never carried`} : {error: 'name the place'};
 };

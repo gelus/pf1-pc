@@ -1,0 +1,147 @@
+<!-- items of the library: an item by its category, or a potion, scroll or wand of a spell -->
+<div class="item-modes" role="tablist">
+  <button type="button" role="tab" class="pf-btn pf-btn--sm mode-item" [class.pf-btn--secondary]="mode() === 'item'" [class.pf-btn--quiet]="mode() !== 'item'" [attr.aria-selected]="mode() === 'item'" (click)="mode.set('item'); result.set(undefined)">Items</button>
+  <button type="button" role="tab" class="pf-btn pf-btn--sm mode-spell" [class.pf-btn--secondary]="mode() === 'spell'" [class.pf-btn--quiet]="mode() !== 'spell'" [attr.aria-selected]="mode() === 'spell'" (click)="mode.set('spell'); result.set(undefined)">Potion, scroll or wand</button>
+</div>
+
+@if (mode() === 'item') {
+<div class="panel">
+  <app-library-picker kind="item" [prefixes]="whole" [filters]="categories" [selected]="row()" (selectedChange)="row.set($event)"></app-library-picker>
+  <div class="panel__detail">
+    @if (entry(); as entry) {
+      <app-entry-text [entry]="entry"></app-entry-text>
+
+      @if (arms(); as arms) {
+        <!-- a weapon, armor or shield put together of its parts -->
+        <section class="panel__group item-builder">
+          <h4 class="pf-label">Make it</h4>
+          <div class="builder-row">
+            <label class="pf-small"><input type="checkbox" class="build-masterwork" [ngModel]="order().masterwork" (ngModelChange)="set({masterwork: $event})"/> masterwork</label>
+            <label class="pf-field pf-small"><span class="pf-label">Enhancement</span>
+              <select class="build-enhancement pf-input" [ngModel]="order().enhancement" (ngModelChange)="set({enhancement: +$event})">
+                @for (n of [0, 1, 2, 3, 4, 5]; track n) { <option [ngValue]="n">{{n ? '+' + n : 'none'}}</option> }
+              </select></label>
+            <label class="pf-field pf-small"><span class="pf-label">Material</span>
+              <select class="build-material pf-input" [ngModel]="order().material" (ngModelChange)="set({material: $event})">
+                <option value="">ordinary</option>
+                @for (m of materials(); track m.id) { <option [value]="m.id">{{m.name}}</option> }
+              </select></label>
+            @if (composite()) {
+              <label class="pf-field pf-small"><span class="pf-label">Strength rating</span>
+                <input type="number" min="0" max="10" class="build-rating pf-input pf-input--num" [ngModel]="order().rating" (ngModelChange)="set({rating: +$event})"/></label>
+            }
+            @if (double()) {
+              <label class="pf-field pf-small"><span class="pf-label">Other end</span>
+                <select class="build-second pf-input" [ngModel]="order().secondEnhancement" (ngModelChange)="set({secondEnhancement: +$event})">
+                  @for (n of [0, 1, 2, 3, 4, 5]; track n) { <option [ngValue]="n">{{n ? '+' + n : 'none'}}</option> }
+                </select></label>
+            }
+          </div>
+          <div class="builder-row">
+            <label class="pf-field pf-small"><span class="pf-label">Special abilities</span>
+              <select class="build-ability pf-input" (change)="addAbility($any($event.target).value); $any($event.target).value = ''">
+                <option value="">add one…</option>
+                @for (a of abilityRows(); track a.id) { <option [value]="a.id" [disabled]="order().abilities.includes(a.id)">{{a.name}}</option> }
+              </select></label>
+            @for (id of order().abilities; track id) {
+              <span class="ability-chip pf-small">{{abilityName(id)}} <button type="button" class="pf-inline-btn" (click)="removeAbility(id)" [attr.aria-label]="'Remove ' + abilityName(id)">×</button></span>
+            }
+          </div>
+        </section>
+      }
+
+      @if (grades().length) {
+        <label class="pf-field pf-small item-grade"><span class="pf-label">Grade</span>
+          <select class="pf-input" [ngModel]="order().grade" (ngModelChange)="set({grade: $event})">
+            @for (g of grades(); track g) { <option [value]="g">{{g}}</option> }
+          </select></label>
+      }
+
+      @for (choice of choices(); track choice.id) {
+        <section class="panel__group">
+          <h4 class="pf-label">{{choice.label}}</h4>
+          <app-choice-pick [label]="choice.label" [options]="choice.options || []" [kind]="choice.kind" [list]="choice.list" [level]="choice.level" [count]="choice.count" [value]="order().picks[choice.id]"
+                           (picked)="pick(choice.id, $event)"></app-choice-pick>
+        </section>
+      }
+
+      <div class="builder-row">
+        <label class="pf-field pf-small"><span class="pf-label">How many</span>
+          <input type="number" min="1" class="item-quantity pf-input pf-input--num" [ngModel]="order().quantity" (ngModelChange)="set({quantity: +$event})"/></label>
+        @if (arms()) {
+          <label class="pf-field pf-small"><span class="pf-label">Made for</span>
+            <select class="item-size pf-input" [ngModel]="order().sizedFor" (ngModelChange)="set({sizedFor: $event})">
+              <option value="">its wielder's size</option>
+              @for (s of sizes; track s) { <option [value]="s">{{s}}</option> }
+            </select></label>
+        }
+        <label class="pf-field pf-small"><span class="pf-label">Put it</span>
+          <select class="item-where pf-input" [ngModel]="order().where" (ngModelChange)="set({where: $event})">
+            @for (d of destinations(); track d.id) { <option [value]="d.id">{{d.name}}</option> }
+          </select></label>
+      </div>
+
+      @if (preview(); as p) {
+        <p class="item-preview pf-small">
+          @if (p.item) { <b>{{p.item.name}}</b> · }
+          <b class="item-price">{{p.price * (order().quantity || 1)}} gp</b>@if (p.item) { · {{p.item.weight}} lbs. each }
+        </p>
+        @for (problem of p.problems; track problem) { <p class="warn item-problem">{{problem}}</p> }
+        @for (note of p.notes || []; track note) { <p class="pf-small pf-muted">{{note}}</p> }
+      }
+
+      @if (result(); as r) {
+        <p [class]="r.kind + ' item-result'" role="status">{{r.text}}</p>
+        @for (problem of r.problems || []; track problem) { <p class="warn">{{problem}}</p> }
+      }
+      <div class="panel__actions">
+        <button type="button" class="take-item pf-btn pf-btn--primary pf-btn--sm" [disabled]="!!preview()?.problems?.length" (click)="take()">Take {{entry.name}}</button>
+        @if (result()?.price && result()?.kind !== 'error') {
+          @if (!paid()) { <button type="button" class="pay-item pf-btn pf-btn--secondary pf-btn--sm" (click)="pay()">Pay {{result()!.price}} gp</button> }
+          @else { <span class="pf-small pf-muted">paid</span> }
+        }
+      </div>
+    } @else {
+      <p class="pf-muted">Pick an item to read it.</p>
+    }
+  </div>
+</div>
+} @else {
+<div class="panel__detail spell-item">
+  <label class="pf-field"><span class="pf-label">Spell</span>
+    <input class="spell-search pf-input" [ngModel]="spellText()" (ngModelChange)="searchSpells($event)" placeholder="cure light wounds, fireball…"/></label>
+  @if (spellRows().length) {
+    <ul class="spell-rows">
+      @for (row of spellRows(); track row.id) { <li><a (click)="pickSpell(row)">{{row.name}}</a></li> }
+    </ul>
+  }
+  @if (spellEntry(); as entry) {
+    <div class="builder-row">
+      <label class="pf-field pf-small"><span class="pf-label">Kind</span>
+        <select class="spell-kind pf-input" [ngModel]="spellOrder().kind" (ngModelChange)="setSpell({kind: $event})">
+          <option value="potion">potion</option><option value="scroll">scroll</option><option value="wand">wand</option>
+        </select></label>
+      <label class="pf-field pf-small"><span class="pf-label">Caster level</span>
+        <input type="number" min="0" class="spell-cl pf-input pf-input--num" [ngModel]="spellOrder().casterLevel" (ngModelChange)="setSpell({casterLevel: +$event})" placeholder="the least"/></label>
+      <label class="pf-field pf-small"><span class="pf-label">How many</span>
+        <input type="number" min="1" class="pf-input pf-input--num" [ngModel]="spellOrder().quantity" (ngModelChange)="setSpell({quantity: +$event})"/></label>
+      <label class="pf-field pf-small"><span class="pf-label">Put it</span>
+        <select class="pf-input" [ngModel]="spellOrder().where" (ngModelChange)="setSpell({where: $event})">
+          @for (d of destinations(); track d.id) { @if (d.id !== 'equip') { <option [value]="d.id">{{d.name}}</option> } }
+        </select></label>
+    </div>
+    @if (spellPreview(); as p) {
+      <p class="item-preview pf-small">@if (p.item) { <b>{{p.item.name}}</b> · } <b class="item-price">{{p.price * (spellOrder().quantity || 1)}} gp</b></p>
+      @for (problem of p.problems; track problem) { <p class="warn item-problem">{{problem}}</p> }
+    }
+    @if (result(); as r) { <p [class]="r.kind + ' item-result'" role="status">{{r.text}}</p> }
+    <div class="panel__actions">
+      <button type="button" class="take-spell-item pf-btn pf-btn--primary pf-btn--sm" [disabled]="!!spellPreview()?.problems?.length" (click)="takeSpell()">Take it</button>
+      @if (result()?.price && result()?.kind !== 'error') {
+        @if (!paid()) { <button type="button" class="pay-item pf-btn pf-btn--secondary pf-btn--sm" (click)="pay()">Pay {{result()!.price}} gp</button> }
+        @else { <span class="pf-small pf-muted">paid</span> }
+      }
+    </div>
+  }
+</div>
+}

@@ -123,6 +123,8 @@
   <p class="equip-notice" role="status">{{equipNotice}} <a (click)="equipNotice = ''">dismiss</a></p>
 }
 <button type="button" class="add-item pf-btn pf-btn--secondary pf-btn--sm" (click)="itemModal.openModal()">Add Item</button>
+<button type="button" class="from-library pf-btn pf-btn--secondary pf-btn--sm" (click)="libraryOpen = true">From the library</button>
+@if (libraryOpen) { <app-library-dialog kind="item" (closed)="libraryOpen = false"></app-library-dialog> }
 <span class="add-place">
   <input class="new-place pf-input" [(ngModel)]="newPlace" placeholder="A place: the inn, home…" (keydown.enter)="addPlace()" aria-label="A new place's name"/>
   <button type="button" class="add-place-btn pf-btn pf-btn--quiet pf-btn--sm" (click)="addPlace()" [disabled]="!newPlace.trim()">Add place</button>

@@ -24,6 +24,9 @@ export interface TakeResult {
   problems?: string[];
   warnings?: string[];
   notes?: string[];
+  // an item taken: it, and what all of it costs in gp, for the player's Pay (never paid by taking it)
+  item?: Item;
+  price?: number;
 }
 
 export interface TakeRace {
@@ -107,7 +110,9 @@ export const takeFeature = async (
 // an item from the library: what is taken (library-items.ts ItemOrder: its base entry, material, enhancement, special
 // abilities, grade, size, picks), whether to equip it. a kit is each item in it. the price is the rules', the item
 // keeps it as its cost; what it costs the character is paid as the rest of its gear is (the creation's gold)
-export type TakeItem = ItemOrder & {equip?: boolean};
+// what is taken, equipped or not, and where it goes: a container's or a place's id (utils/containers.util.ts), left out
+// for on the character. taking never pays: the player's Pay does (payGold)
+export type TakeItem = ItemOrder & {equip?: boolean, into?: string};
 
 // every entry an order needs, read before it is put together: its base, parts, a specific item's base and parts
 const entriesFor = async (library: LibraryService, ids: string[]): Promise<Map<string, ItemEntry>> => {
@@ -133,8 +138,12 @@ const entriesFor = async (library: LibraryService, ids: string[]): Promise<Map<s
 
 // puts an item on the character as one named undo step: equipped when asked (or while creating, what is worn or
 // wielded), unless that would take something else off
-const addItem = (service: ApplyCharacterService, item: Item, equip: boolean | undefined, label: string): TakeResult => {
+const addItem = (service: ApplyCharacterService, item: Item, equip: boolean | undefined, label: string, into?: string): TakeResult => {
   const raw = service.raw();
+  // (somewhere else than on the character: in a container or at a place, and then not equipped)
+  const where = into ? (raw.inventory || []).find(i => i.id === into && i.container) ?? (raw.places || []).find(p => p.id === into) : undefined;
+  if (into && !where) return {error: `there is no container or place ${into}`};
+  if (where) { item.in = into; equip = false; }
   const wearable = ['weapon', 'armor', 'shield'].includes(item.type) || (!!item.slot && item.slot !== 'slotless');
   const notes: string[] = [];
   if (equip === true || (equip === undefined && !!raw.creation && wearable)) {
@@ -146,7 +155,7 @@ const addItem = (service: ApplyCharacterService, item: Item, equip: boolean | un
   }
   return service.labelled(label, () => {
     service.update({inventory: [...(service.raw().inventory || []), item]});
-    return {done: `added ${item.quantity > 1 ? `${item.quantity} ` : ''}${item.name}${item.equipped ? ' (equipped)' : ''} from the library`, ...(notes.length ? {notes} : {})};
+    return {done: `added ${item.quantity > 1 ? `${item.quantity} ` : ''}${item.name}${item.equipped ? ' (equipped)' : ''}${where ? ` to ${where.name}` : ''} from the library`, item, ...(notes.length ? {notes} : {})};
   });
 };
 
@@ -164,21 +173,26 @@ export const takeItem = async (service: ApplyCharacterService, library: LibraryS
       : spellItem({spell: c.spell, kind: c.kind, casterLevel: c.casterLevel, quantity: c.quantity}, spells.get(c.spell) as Parameters<typeof spellItem>[1]));
     const problems = made.flatMap(m => m.problems);
     if (problems.length) return {error: `nothing was added: ${base.name} could not be put together`, problems};
+    // (what it holds goes in its own container, an adventurer's kit's backpack: the container where it was asked)
+    const holder = made.find(m => m.item?.container)?.item;
     return service.labelled(`add ${base.name}`, () => {
-      const results = made.map(m => addItem(service, m.item!, take.equip, `add ${m.item!.name}`));
-      return {done: `added ${base.name} from the library: ${made.map(m => m.item!.name).join(', ')}`, notes: results.flatMap(r => r.notes || [])};
+      const results = made.map(m => addItem(service, m.item!, take.equip, `add ${m.item!.name}`, holder && m.item !== holder ? holder.id : take.into));
+      return {done: `added ${base.name} from the library: ${made.map(m => m.item!.name).join(', ')}${holder ? `, in its ${holder.name}` : ''}`, notes: results.flatMap(r => r.notes || []),
+        ...(base.data.price !== undefined ? {price: base.data.price * Math.max(1, Math.floor(take.quantity ?? 1))} : {})};
     });
   }
   const built = composeItem(take, id => entries.get(id), Number(service.applied().size ?? 4));
   if (!built.item) return {error: `nothing was added: fix every one of these`, problems: built.problems};
-  const added = addItem(service, built.item, take.equip, `add ${built.item.name}`);
-  return built.notes?.length ? {...added, notes: [...(added.notes || []), ...built.notes]} : added;
+  const added = addItem(service, built.item, take.equip, `add ${built.item.name}`, take.into);
+  const priced = added.error ? added : {...added, price: built.price * Math.max(1, Math.floor(take.quantity ?? 1))};
+  return built.notes?.length ? {...priced, notes: [...(priced.notes || []), ...built.notes]} : priced;
 };
 
 // a potion, scroll or wand of a spell of the library (library-items.ts spellItem)
-export const takeSpellItem = async (service: ApplyCharacterService, library: LibraryService, take: SpellItemOrder & {equip?: boolean}): Promise<TakeResult> => {
+export const takeSpellItem = async (service: ApplyCharacterService, library: LibraryService, take: SpellItemOrder & {equip?: boolean, into?: string}): Promise<TakeResult> => {
   const entry = await library.get(take.spell);
   const built = spellItem(take, entry?.kind === 'spell' ? entry as Parameters<typeof spellItem>[1] : undefined);
   if (!built.item) return {error: `nothing was added: fix every one of these`, problems: built.problems};
-  return addItem(service, built.item, take.equip ?? false, `add ${built.item.name}`);
+  const added = addItem(service, built.item, take.equip ?? false, `add ${built.item.name}`, take.into);
+  return added.error ? added : {...added, price: built.price * Math.max(1, Math.floor(take.quantity ?? 1))};
 };

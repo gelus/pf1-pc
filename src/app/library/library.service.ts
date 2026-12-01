@@ -9,6 +9,8 @@ export interface LibrarySearch {
   kind?: LibraryKind | LibraryKind[];
   tags?: string[];
   facts?: {[fact: string]: string};
+  // ids starting with one of these (an item's category: "item/weapon/", "item/wondrous/")
+  prefixes?: string[];
   limit?: number;
 }
 
@@ -37,6 +39,7 @@ export const searchIndex = (index: LibraryIndex, search: LibrarySearch): Library
   const words = nameKey(search.text || '');
   return index.entries
     .filter(row => !kinds || kinds.includes(row.kind))
+    .filter(row => !search.prefixes?.length || search.prefixes.some(prefix => row.id.startsWith(prefix)))
     .filter(row => tags.every(tag => row.tags.some(has => has.toLowerCase() === tag)))
     .filter(row => Object.entries(search.facts || {}).every(([fact, wanted]) =>
       factText(row.facts?.[fact]).includes(nameKey(wanted))))

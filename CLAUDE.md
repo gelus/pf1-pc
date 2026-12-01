@@ -620,6 +620,10 @@ the general path as before, which keeps being improved: an entry never stands in
     archetypes the class has and those taken now (`library_archetypes`). Beside it, `features` holds only what the
     library leaves to a 1st-level choice (a cleric's domain powers); one the library gives already is refused.
   - `create_feature library_id` takes a feat, trait or class option.
+  - `take_item` takes an item (gear, a kit, a magic item, or a weapon, armor or shield of its parts by name), and
+    `take_spell_item` a potion, scroll or wand; `where` puts it equipped, in a container or at a place (`move_item`,
+    `add_place` too). Taking never pays: the result carries `pay`, which the chat offers as a Pay button (during a
+    creation the cost comes off the starting gold instead).
 
   Every copy keeps the entry's id (`libraryId` on a feature, the race, a class level, an archetype) and all it needs.
   The picks asked for are those still named in what was built: a choice an alternate trait replaced isn't asked. An
@@ -635,7 +639,11 @@ the general path as before, which keeps being improved: an entry never stands in
   (alternate racial traits, two replacing one trait never together, its picks), the class panel (a new class or the
   next level of one, archetypes that trade the same feature never together, every favored class bonus, the hit die
   past 1st, an ability increase on a 4th), the feature panel (feats, or traits and drawbacks, taken one after another).
-  `app-choice-pick` is the one pick widget, the creation bar's too. The Ability scores step's pop-out holds
+  `app-choice-pick` is the one pick widget, the creation bar's too. The item panel (`item-panel`, the inventory's From
+  the library and the creation's Equipment step) lists what is taken whole by category, builds a weapon, armor or shield
+  of its parts with its price, weight and problems told as they change, takes a graded item's grade and its parts'
+  picks, makes a potion, scroll or wand of a spell, and puts it where the player says; Pay is pressed after, never
+  done by taking it. The Ability scores step's pop-out holds
   `app-ability-scores-panel` (`ability-scores/`): a point buy (the chat's widget, at the concept's points or 20) or the
   scores entered as rolled or given, set by `setAbilityScores` as the AI's are. `app-library-dialog` holds a panel (its head and the panel's
   Take button stay in view); a From the library button opens it, the same in the creation bar's step pop-outs and on the

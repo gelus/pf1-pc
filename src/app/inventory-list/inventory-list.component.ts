@@ -4,6 +4,7 @@ import {gpToPurse} from '../utils/wealth.util';
 import {rechargeStaff, useSpellItem} from '../spell-items';
 import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
 import {NgTemplateOutlet} from '@angular/common';
+import {LibraryDialogComponent} from '../library-picker/library-dialog.component';
 import {containerLoad, containerOf, placeOf, contentsOf, contentsWeight, destinationsFor, isContainer, itemCarried, itemWeight, withoutItem} from '../utils/containers.util';
 import {ConditionsService} from '../conditions.service';
 import {Character} from '../utils/character.class';
@@ -20,7 +21,7 @@ const signed = (n: number): string => (n > 0 ? '+' : '') + n;
 
 @Component({
   selector: 'app-inventory-list',
-  imports: [FormsModule, ItemModalComponent, RemainingStartingWealthPipe, PurseToStringPipe, NgTemplateOutlet],
+  imports: [FormsModule, ItemModalComponent, RemainingStartingWealthPipe, PurseToStringPipe, NgTemplateOutlet, LibraryDialogComponent],
   templateUrl: './inventory-list.component.html',
   styleUrl: './inventory-list.component.sass'
 })
@@ -198,6 +199,9 @@ export class InventoryListComponent {
     const warnings = this.character.moveItem(item.id, to || undefined);
     this.equipNotice = warnings.join('. ');
   }
+
+  // the library's items, taken in a dialog of their own (library-picker/item-panel)
+  libraryOpen = false;
 
   newPlace = '';
   addPlace(): void {

@@ -307,16 +307,18 @@ export const CREATION_STEPS: CreationStep[] = [
     ],
     guide: 'get_creation_status says the gold left: a character made above 1st level has the wealth of its level '
       + 'instead of its class\'s gold, and spends no more than half of it on one item (magic items too: a cloak of '
-      + 'resistance, a weapon\'s enhancement). Suggest a kit from what you know, without looking anything up, '
-      + 'priced with one price_gear call (never add prices up yourself). Once the player agrees, look up only its '
-      + 'weapons and armor, in one look_up_rules call with names, then buy the whole kit in one create_items call, '
-      + 'each with its cost (it comes off the starting gold), equipping what the character uses. The '
+      + 'resistance, a weapon\'s enhancement). Suggest a kit from what you know, priced with one price_gear call (never '
+      + 'add prices up yourself). Once the player agrees, take each item the library has with take_item (search_library '
+      + 'kind item finds it: its price and weight are the library\'s, its cost comes off the starting gold), where "equipped" '
+      + 'for what the character wears and wields, and the rest in its pack (a kit\'s contents go in its own backpack). Only '
+      + 'what the library lacks is looked up (one look_up_rules call with names) and bought in one create_items call, each '
+      + 'with its cost. The '
       + 'starting outfit is free (cost_gp 0, slot body). cost_gp is the price of one piece: an item its page '
       + 'sells by the bundle (ammunition) is the bundle\'s price over its count. Armor needs its armor_category from its '
       + 'page. A weight is one piece\'s, from its page. When what the character carries is more than a light load, '
       + 'create_items says so: tell the player what it does and offer what to leave behind (a character may be made '
       + 'under any load). When the gear is bought, complete the step.',
-    tools: ['create_item', 'create_items'],
+    tools: ['take_item', 'take_spell_item', 'move_item', 'search_library', 'create_item', 'create_items'],
     onSheet: service => service.raw().inventory?.length ? named(service.raw().inventory) : undefined,
   },
   {
