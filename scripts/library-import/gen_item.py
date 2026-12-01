@@ -135,7 +135,11 @@ written = skipped = 0
 os.makedirs(os.path.join(out, 'item', category), exist_ok=True)
 for item in items:
     a = author[item['_key']]
-    if a.get('skip'): skipped += 1; continue
+    if a.get('skip'):
+        # an item left out after it was written leaves no entry behind (its own file: its slug, of this book)
+        stale = os.path.join(out, 'item', category, item['_slug'] + '.json')
+        if os.path.exists(stale) and json.load(open(stale)).get('source', {}).get('book') == book: os.remove(stale)
+        skipped += 1; continue
     src = book_of(item)
     data = merge(read_data(item), a.get('data', {}))
     default_feature(item, data)
