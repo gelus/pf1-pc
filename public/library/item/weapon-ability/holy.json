@@ -41,12 +41,22 @@
     {
      "name": "Holy",
      "description": "A holy weapon is imbued with holy power. This power makes the weapon good-aligned and thus bypasses the corresponding damage reduction. It deals an extra 2d6 points of damage against all creatures of evil alignment.",
-     "descriptionOnly": "no path: the permanent negative level it bestows on an evil creature wielding it is the wielder's own, judged at the table",
+     "descriptionOnly": "no path: the negative level is permanent while it is held, gone when it is put down",
      "adjustments": {
       "melee.@this.bypasses": [
        "good"
       ],
-      "melee.@this.damageDice[evil]": "2d6"
+      "melee.@this.damageDice[evil]": "2d6",
+      "conditions": {
+       "value": [
+        {
+         "name": "Energy Drained",
+         "description": "a negative level while it is held or worn",
+         "adjustments": {}
+        }
+       ],
+       "if": "alignment:evil"
+      }
      }
     }
    ],

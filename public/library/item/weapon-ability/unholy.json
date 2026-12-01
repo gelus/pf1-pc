@@ -41,12 +41,22 @@
     {
      "name": "Unholy",
      "description": "An unholy weapon is imbued with unholy power. This power makes the weapon evil-aligned and thus bypasses the corresponding damage reduction. It deals an extra 2d6 points of damage against all creatures of good alignment.",
-     "descriptionOnly": "no path: the permanent negative level it bestows on a good creature wielding it is the wielder's own, judged at the table",
+     "descriptionOnly": "no path: the negative level is permanent while it is held, gone when it is put down",
      "adjustments": {
       "melee.@this.bypasses": [
        "evil"
       ],
-      "melee.@this.damageDice[good]": "2d6"
+      "melee.@this.damageDice[good]": "2d6",
+      "conditions": {
+       "value": [
+        {
+         "name": "Energy Drained",
+         "description": "a negative level while it is held or worn",
+         "adjustments": {}
+        }
+       ],
+       "if": "alignment:good"
+      }
      }
     }
    ],

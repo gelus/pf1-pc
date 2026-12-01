@@ -220,7 +220,7 @@ export const adjustmentObjectFields: {[field: string]: string} = {
   type: 'the bonus type, see the bonus types',
   mode: 'add (the default), set, min, max, raise or lower (a defense that does not stack, after the best: energy resistance, DR, SR), see the modes',
   if: 'the name (or names) of features that must be active for it to apply. a combat option\'s name (Fighting Defensively, Total Defense, Combat Expertise, Power Attack, Deadly Aim, Two-Weapon Fighting) means the option in use',
-  ifAny: 'names of which at least one must be active: {"ifAny": ["Fighting Defensively", "Total Defense"]}',
+  ifAny: 'names of which at least one must be active: {"ifAny": ["Fighting Defensively", "Total Defense"]}. a name may be a fact of the character: race:<race>, type:<creature type>, subtype:<subtype>, alignment:<lawful|neutral|chaotic|good|evil|its two letters>, deity:<deity> ({"if": "alignment:evil"}, {"ifAny": ["race:elf", "race:half-elf"]})',
   unless: 'the name (or names) of features that keep it from applying while active',
   always: 'true: it applies even while its feature is switched off (a style feat\'s bonus that needs no stance)',
 };
@@ -457,6 +457,10 @@ const resolveCasterPath = (top: string, rest: string[]): Resolved => {
 };
 
 // the problems of one formula: whether it parses, what it references, and whether it divides without rounding
+// the facts of a character an if or unless names (ApplyCharacterService characterFacts)
+const FACTS = ['race', 'type', 'subtype', 'alignment', 'deity'] as const;
+const ALIGNMENT_FACTS = ['lawful', 'neutral', 'chaotic', 'good', 'evil', 'lg', 'ng', 'cg', 'ln', 'n', 'cn', 'le', 'ne', 'ce'];
+
 const formulaProblems = (formula: string, path: string, reference: Character): AdjustmentProblem[] => {
   const parsed = parseFormula(formula);
   if (typeof parsed === 'string') return [{severity: 'error', path, message: `the formula "${formula}" can not be worked out: ${parsed}`}];
@@ -600,6 +604,15 @@ const valueProblems = (
       const list = Array.isArray(names) ? names : [names];
       if (!list.length || list.some(name => typeof name !== 'string' || !name.trim())) {
         problems.push({severity: 'error', path: at, message: `${field} takes the name of a feature or a list of names`});
+      }
+      // (what the character is, by a fact's name: race:elf, type:outsider, subtype:orc, alignment:evil, deity:iomedae)
+      for (const name of list.filter((n): n is string => typeof n === 'string' && n.includes(':'))) {
+        const [fact, ...rest] = name.split(':');
+        const what = rest.join(':').trim().toLowerCase();
+        if (!FACTS.includes(fact.trim().toLowerCase() as typeof FACTS[number]) || !what
+          || (fact.trim().toLowerCase() === 'alignment' && !ALIGNMENT_FACTS.includes(what))) {
+          problems.push({severity: 'error', path: at, message: `${field}: "${name}" names no fact of the character: ${FACTS.map(f => `${f}:<${f === 'alignment' ? ALIGNMENT_FACTS.join('|') : 'its ' + f}>`).join(', ')}`});
+        }
       }
     }
   } else if (isPlainObject(rawValue) && kind === 'number') {

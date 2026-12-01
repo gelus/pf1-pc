@@ -191,5 +191,30 @@ describe('library items', () => {
     const fear = (service.adjustmentsMap['savingThrowBonus'] || []).find(a => a.variant === 'fear');
     expect(Number(fear?.value)).withContext(JSON.stringify(fear)).toBe(2);
   });
+
+  it('gates what an item gives by its wielder\'s alignment and deity', async () => {
+    const wielder = (alignment: string, deity = '') => {
+      const char = new Character();
+      char.alignment = alignment as any;
+      char.deity = deity;
+      service.initializeCharacter(char);
+    };
+    const drained = () => (service.applied().conditions || []).filter(c => c.name === 'Energy Drained').length;
+    for (const [alignment, levels] of [['CE', 1], ['LG', 0]] as const) {
+      wielder(alignment);
+      await takeItem(service, defaultLibrary, {base: 'item/weapon/longsword', enhancement: 1, abilities: ['item/weapon-ability/holy'], equip: true});
+      expect(drained()).withContext(alignment).toBe(levels);
+    }
+    // its template's penalties come with it
+    wielder('CE');
+    const hp = service.applied().hp;
+    await takeItem(service, defaultLibrary, {base: 'item/weapon/longsword', enhancement: 1, abilities: ['item/weapon-ability/holy'], equip: true});
+    expect(service.applied().hp).toBe(hp - 5);
+    for (const [deity, shown] of [['Shelyn', true], ['Gorum', false]] as const) {
+      wielder('NG', deity);
+      await takeItem(service, defaultLibrary, {base: 'item/wondrous/boots-of-the-eternal-rose', equip: true});
+      expect(service.applied().specialQuality.some(f => f.name === 'Daze Monster')).withContext(deity).toBe(shown);
+    }
+  });
 });
 

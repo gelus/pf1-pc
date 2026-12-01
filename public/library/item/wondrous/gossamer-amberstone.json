@@ -40,6 +40,22 @@
     "name": "Gossamer Amberstone",
     "description": "This coin-sized piece of cracked amber is glued to a leather strap and contains a large, perfectly preserved bloodsucking insect. Once per day, the wearer can use cure light wounds.\n\nIf Ghlaunder is the wearer’s patron, the wearer can use summon swarm once per day. The swarm can be an advanced spider swarm or a young mosquito swarm.",
     "adjustments": {
+     "specialQuality": {
+      "value": [
+       {
+        "name": "Summon Swarm",
+        "description": "Summon swarm",
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "per day"
+        }
+       }
+      ],
+      "if": "deity:ghlaunder"
+     },
      "spellLikeAbilities.gossamer amberstone": {
       "name": "Gossamer Amberstone",
       "ability": "cha",
@@ -86,8 +102,7 @@
       ]
      },
      "spellLikeAbilities.gossamer amberstone.casterLevel": 3
-    },
-    "descriptionOnly": "no path: summon swarm once a day for a worshipper of Ghlaunder"
+    }
    }
   ]
  }

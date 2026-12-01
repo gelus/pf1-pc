@@ -40,6 +40,27 @@
     "name": "Veil of Veils",
     "description": "This fine silken veil can change color or alter its appearance to a highwayman’s mask or similar cloth face covering. Once per day, the wearer can use disguise self, though the veil remains visible as some kind of garment on the wearer’s head or face.\n\nIf Sivanah is the wearer’s patron, once per day the wearer can use blur. In addition, the wearer gains a +2 competence bonus on Bluff checks.",
     "adjustments": {
+     "specialQuality": {
+      "value": [
+       {
+        "name": "Blur",
+        "description": "Blur",
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "per day"
+        }
+       }
+      ],
+      "if": "deity:sivanah"
+     },
+     "skills.bluff.value": {
+      "value": 2,
+      "if": "deity:sivanah",
+      "type": "competence"
+     },
      "spellLikeAbilities.veil of veils": {
       "name": "Veil of Veils",
       "ability": "cha",
@@ -86,8 +107,7 @@
       ]
      },
      "spellLikeAbilities.veil of veils.casterLevel": 3
-    },
-    "descriptionOnly": "no path: blur once a day and +2 competence on Bluff, for a worshipper of Sivanah"
+    }
    }
   ]
  }

@@ -40,6 +40,22 @@
     "name": "Deathlurker's Cloak",
     "description": "This drab gray cloak billows about as if blown by an invisible wind. Once per day, the wearer can use doom, which causes a deathlike shadow to fleetingly cross the wearer’s face.\n\nIf Groetus is the wearer’s patron, once per day the wearer can use false life. If the wearer successfully delivers a coup de grace against a dying foe while false life is active, the wearer’s temporary hit points from the false life effect increase by 1 (to a maximum of 20 temporary hit points). The dying creature must have at least as many Hit Dice as the wearer for this effect to occur.",
     "adjustments": {
+     "specialQuality": {
+      "value": [
+       {
+        "name": "False Life",
+        "description": "False life, +1 temporary hit point a coup de grace (20 at most)",
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "per day"
+        }
+       }
+      ],
+      "if": "deity:groetus"
+     },
      "spellLikeAbilities.deathlurker's cloak": {
       "name": "Deathlurker's Cloak",
       "ability": "cha",
@@ -91,8 +107,7 @@
       ]
      },
      "spellLikeAbilities.deathlurker's cloak.casterLevel": 3
-    },
-    "descriptionOnly": "no path: false life once a day for a worshipper of Groetus, +1 temporary hit point a coup de grace (20 at most)"
+    }
    }
   ]
  }

@@ -36,8 +36,25 @@
    {
     "name": "Broken Chain of the Beast",
     "description": "This 8-foot length of corroded, broken chain is threaded with a leather strap to hold it together; it is worn like a belt and must be tied in place, as it lacks a buckle. Once per day, the wearer can call upon its power to summon an evil creature from the summon monster I list; the creature attacks the wearer’s enemies if any are present, but it is not under the wearer’s control and attacks the wearer or the wearer’s allies if there are no more enemies to kill.\n\nIf Rovagug is the wearer’s patron, the wearer can gain the benefits of a rage spell once per day by speaking the god’s name. If the wearer is ever bound, shackled, or otherwise rendered helpless while still conscious, this rage ability automatically activates if the wearer hasn’t already used it that day.",
-    "adjustments": {},
-    "descriptionOnly": "no path: summon monster I (an uncontrolled evil creature) once a day; rage once a day for a worshipper of Rovagug"
+    "adjustments": {
+     "specialQuality": {
+      "value": [
+       {
+        "name": "Rage",
+        "description": "Rage, as the spell",
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "per day"
+        }
+       }
+      ],
+      "if": "deity:rovagug"
+     }
+    },
+    "descriptionOnly": "no path: summon monster I (an uncontrolled evil creature) once a day"
    }
   ]
  }

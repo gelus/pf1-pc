@@ -31,8 +31,13 @@
      {
       "name": "Unaligned",
       "description": "The wielder counts her Hit Dice as 4 lower than her actual total HD when someone attempts to detect her alignment. If the wielder is an outsider targeted by a spell with an alignment descriptor, she adds a bonus equal to the unaligned weapon's enhancement bonus on saving throws she attempts against that spell or effect.",
-      "adjustments": {},
-      "descriptionOnly": "no path: the Hit Dice counted 4 lower for detection and the outsider's save bonus equal to the weapon's enhancement bonus (the weapon's own enhancement bonus, which no formula reads)"
+      "adjustments": {
+       "savingThrowBonus[spells with an alignment descriptor]": {
+        "value": "{enhancement}",
+        "if": "type:outsider"
+       }
+      },
+      "descriptionOnly": "no path: the Hit Dice counted 4 lower for detection"
      }
     ]
    }

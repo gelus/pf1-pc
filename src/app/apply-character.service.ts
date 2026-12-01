@@ -234,6 +234,28 @@ const checkConditionals = (rawAdj: any, activeFeatureNames: Set<string>): boolea
   return true;
 };
 
+// what a character is, as names an if or unless tests beside its active features (rules gated by who has them: an item
+// that works for an evil wearer, a worshiper of Iomedae, an elf, an outsider): race:<its race>, type:<its creature
+// type> and subtype:<each subtype> (from "Humanoid (human, orc)"), alignment:<lawful|neutral|chaotic|good|evil> and
+// its two letters (alignment:le), deity:<its deity>. lower case, and no feature's name has a colon
+const ALIGNMENT_WORDS: {[letter: string]: string} = {L: 'lawful', C: 'chaotic', G: 'good', E: 'evil', N: 'neutral'};
+export const characterFacts = (char: Character): string[] => {
+  const facts: string[] = [];
+  const race = (char.race?.name || '').trim().toLowerCase();
+  if (race) facts.push(`race:${race}`);
+  const typed = /^\s*([^(]+?)\s*(?:\(([^)]*)\))?\s*$/.exec(char.race?.subtype || '');
+  if (typed?.[1]) facts.push(`type:${typed[1].toLowerCase()}`);
+  for (const sub of (typed?.[2] || '').split(',').map(t => t.trim().toLowerCase()).filter(Boolean)) facts.push(`subtype:${sub}`);
+  const alignment = String(char.alignment || '').toUpperCase();
+  if (/^[LNC]?[GNE]?$/.test(alignment) && alignment) {
+    facts.push(`alignment:${alignment.toLowerCase()}`);
+    for (const letter of new Set(alignment === 'N' ? ['N'] : alignment.split(''))) facts.push(`alignment:${ALIGNMENT_WORDS[letter]}`);
+  }
+  const deity = (char.deity || '').trim().toLowerCase();
+  if (deity) facts.push(`deity:${deity}`);
+  return facts;
+};
+
 // the class levels features add to other features (featureLevels.<name>: a robe's monk AC bonus as if 5 levels higher),
 // collected from every feature in effect before any is applied, as a class feature is applied before the items that
 // raise it. plain numbers, added up
@@ -943,7 +965,7 @@ export class ApplyCharacterService {
     let suppressedRuleIndices = new Set<number>();
     // the conditions the rules put the character under, a condition given by name only takes its template, its
     // description and adjustments, the description the rule gave is the reason it gave the condition
-    const ruleConditions = [...this.runRuleHook('conditions', char), ...finalConditions].map(condition => {
+    const fromTemplate = (condition: Feature): Feature => {
       const template = condition.adjustments && Object.keys(condition.adjustments).length
         ? undefined
         : this.findConditionTemplate((condition.name || '').trim().toLowerCase());
@@ -956,7 +978,8 @@ export class ApplyCharacterService {
             adjustments: clone(template.adjustments),
           })
         : new Feature({...condition, reason: condition.reason ?? condition.description});
-    });
+    };
+    const ruleConditions = [...this.runRuleHook('conditions', char), ...finalConditions].map(fromTemplate);
     this.appliedRuleConditions = ruleConditions;
 
     const collectNestedFeatures = (
@@ -981,7 +1004,9 @@ export class ApplyCharacterService {
               (item): item is Feature => !!item && typeof item === 'object'
             );
             if (strippedKey === 'conditions' && !isConditionList) {
-              outGrantedConditions.push(...grantedList);
+              // (a condition a feature gives by name alone takes its template, as a rule's does: a holy weapon's
+              // negative level on an evil wielder is Energy Drained)
+              outGrantedConditions.push(...grantedList.map(condition => condition.adjustments && Object.keys(condition.adjustments).length ? condition : fromTemplate(condition)));
             } else {
               collectNestedFeatures(grantedList, currentActiveNames, outNames, outGrantedConditions, false);
             }
@@ -1003,7 +1028,7 @@ export class ApplyCharacterService {
         ...(char.inventory || []).filter(item => item.equipped).flatMap(item => item.features || []),
       ];
 
-      const nextNames = new Set<string>();
+      const nextNames = new Set<string>(characterFacts(char));
       const grantedConditions: Feature[] = [...ruleConditions];
       collectNestedFeatures(nonConditionRoots, activeNames, nextNames, grantedConditions, false);
 

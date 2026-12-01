@@ -41,6 +41,22 @@
     "description": "A vurra is a carving of a giant’s head, usually a god but sometimes a hero, loved one, or historical figure. This hand-sized gray stone is carved to resemble a bearded, wise-looking man with a squarish skull. It has a leather strap threaded through a hole in the top, and is strangely heavy for its size. The wearer gains a +2 bonus on Craft (sculpting) checks. Once per day, the wearer can use magic stone, and this ability can affect even the small boulders favored by giants. The carved face grows stern and angry when worn by a creature with a chaotic alignment, only returning to its normal expression when removed or in the hands of a nonchaotic creature.\n\nIf the giant god Minderhal is the wearer’s patron, once per day the wearer may use owl’s wisdom.",
     "adjustments": {
      "skills.craft.subSkills.sculpting.value": 2,
+     "specialQuality": {
+      "value": [
+       {
+        "name": "Owl's Wisdom",
+        "description": "Owl's wisdom",
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "per day"
+        }
+       }
+      ],
+      "if": "deity:minderhal"
+     },
      "spellLikeAbilities.vurra of the maker": {
       "name": "Vurra of the Maker",
       "ability": "cha",
@@ -87,8 +103,7 @@
       ]
      },
      "spellLikeAbilities.vurra of the maker.casterLevel": 3
-    },
-    "descriptionOnly": "no path: owl's wisdom once a day for a worshipper of Minderhal"
+    }
    }
   ]
  }

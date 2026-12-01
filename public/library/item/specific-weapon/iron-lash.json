@@ -43,6 +43,16 @@
     "name": "Iron Lash",
     "description": "This +2 cold iron bastard sword becomes a +2 unholy cold iron bastard sword in the hands of an antipaladin sworn to the demon lord Nocticula. In the hands of a good creature, Iron Lash bestows one permanent negative level as though it were unholy while granting none of the associated benefits of the unholy special ability. Once per day, the wielder of this sword can cast finger of death with a range of 60 feet, dealing 150 points of damage on a successful hit. If the target succeeds at a DC 20 Fortitude saving throw, the attack instead deals 3d6+15 points of damage. This is a death effect.",
     "adjustments": {
+     "conditions": {
+      "value": [
+       {
+        "name": "Energy Drained",
+        "description": "a negative level while it is held or worn",
+        "adjustments": {}
+       }
+      ],
+      "if": "alignment:good"
+     },
      "spellLikeAbilities.iron lash": {
       "name": "Iron Lash",
       "ability": "cha",
@@ -134,7 +144,7 @@
      },
      "spellLikeAbilities.iron lash.casterLevel": 15
     },
-    "descriptionOnly": "no path: its +2 cold iron is its parts; unholy for an antipaladin of Nocticula and a negative level for a good wielder; finger of death within 60 feet, 150 damage, DC 20 Fortitude for 3d6+15"
+    "descriptionOnly": "no path: its +2 cold iron is its parts; unholy for an antipaladin of Nocticula; finger of death within 60 feet, 150 damage, DC 20 Fortitude for 3d6+15"
    }
   ]
  }

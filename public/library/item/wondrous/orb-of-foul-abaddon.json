@@ -37,7 +37,17 @@
     "name": "Orb of Foul Abaddon",
     "description": "This grapefruit-sized sphere of glossy black stone glows with\nfaint whorls of orange fire deep within its inky substance.\nWhen held in hand, it can be commanded to unleash a\ndread bolt once per day. When used as an additional focus\nfor casting a spell with the evil descriptor, the bearer gains\na +1 bonus to her caster level for these spells. It bestows\none permanent negative level on any good creature holding\nor carrying it. The negative level remains as long as the\ncreature has the orb and disappears immediately when the\norb is no longer held or carried. This negative level cannot be\novercome in any way (including by restoration spells) while\nthe bearer has the orb.",
     "adjustments": {
-     "spells.*.casterLevel[evil spells]": 1
+     "spells.*.casterLevel[evil spells]": 1,
+     "conditions": {
+      "value": [
+       {
+        "name": "Energy Drained",
+        "description": "a negative level while it is held or worn",
+        "adjustments": {}
+       }
+      ],
+      "if": "alignment:good"
+     }
     },
     "descriptionOnly": "a dread bolt once a day held in hand; a negative level to good bearers, told here"
    }

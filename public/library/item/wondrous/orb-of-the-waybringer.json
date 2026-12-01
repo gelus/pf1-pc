@@ -40,6 +40,22 @@
     "name": "Orb of the Waybringer",
     "description": "This giant pearl is carved with entwined flying dragons and strung on a fine silver chain; the pearl changes size according to the size of the wearer so that its diameter is no greater than the wearer’s thumb. Once per day, the wearer can breathe a cone of searing flame that functions as burning hands, except it deals electricity damage instead of fire.\n\nIf the dragon god Apsu is the wearer’s patron, once per day the wearer can use eagle’s splendor. On command, the orb glows with a light spell or darkens again.",
     "adjustments": {
+     "specialQuality": {
+      "value": [
+       {
+        "name": "Eagle's Splendor",
+        "description": "Eagle's splendor",
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "per day"
+        }
+       }
+      ],
+      "if": "deity:apsu"
+     },
      "spellLikeAbilities.orb of the waybringer": {
       "name": "Orb of the Waybringer",
       "ability": "cha",
@@ -89,7 +105,7 @@
      },
      "spellLikeAbilities.orb of the waybringer.casterLevel": 3
     },
-    "descriptionOnly": "its burning hands deals electricity; no path: eagle's splendor once a day for a worshipper of Apsu, and light"
+    "descriptionOnly": "its burning hands deals electricity; no path: light, for a worshipper of Apsu"
    }
   ]
  }

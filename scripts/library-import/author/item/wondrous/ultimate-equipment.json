@@ -1149,8 +1149,19 @@
     {
      "name": "Chaos Emerald",
      "description": "This lustrous green gemstone is uncut and about the size\nof a human fist. The gem grants its bearer the use of the\nfollowing abilities.\n\n- entropic shield (1 charge)\n\n- lesser confusion (1 charge)\n\n- magic circle against law (1 charge)\n\n- chaos hammer (2 charges)\nA newly created chaos emerald has 1d6+2 charges. It can\nhold a maximum of 10 charges and automatically regains 1d3–1\ncharges each day.\n\nA non-chaotic creature who holds or carries a chaos\nemerald gains one negative level. This negative level\npersists as long as the creature holds or carries the gem and\ndisappears when the gem is dropped. This negative level\ncannot be overcome in any way (including restoration spells)\nwhile held or carried.",
-     "adjustments": {},
-     "descriptionOnly": "no path: entropic shield, lesser confusion, magic circle against law (1 charge each) and chaos hammer (2 charges), 1d6+2 charges of 10, 1d3–1 regained a day; a negative level to a non-chaotic bearer"
+     "adjustments": {
+      "conditions": {
+       "value": [
+        {
+         "name": "Energy Drained",
+         "description": "a negative level while it is held or worn",
+         "adjustments": {}
+        }
+       ],
+       "unless": "alignment:chaotic"
+      }
+     },
+     "descriptionOnly": "no path: entropic shield, lesser confusion, magic circle against law (1 charge each) and chaos hammer (2 charges), 1d6+2 charges of 10, 1d3–1 regained a day"
     }
    ]
   }
@@ -4112,7 +4123,17 @@
      "name": "Orb of Foul Abaddon",
      "description": "This grapefruit-sized sphere of glossy black stone glows with\nfaint whorls of orange fire deep within its inky substance.\nWhen held in hand, it can be commanded to unleash a\ndread bolt once per day. When used as an additional focus\nfor casting a spell with the evil descriptor, the bearer gains\na +1 bonus to her caster level for these spells. It bestows\none permanent negative level on any good creature holding\nor carrying it. The negative level remains as long as the\ncreature has the orb and disappears immediately when the\norb is no longer held or carried. This negative level cannot be\novercome in any way (including by restoration spells) while\nthe bearer has the orb.",
      "adjustments": {
-      "spells.*.casterLevel[evil spells]": 1
+      "spells.*.casterLevel[evil spells]": 1,
+      "conditions": {
+       "value": [
+        {
+         "name": "Energy Drained",
+         "description": "a negative level while it is held or worn",
+         "adjustments": {}
+        }
+       ],
+       "if": "alignment:good"
+      }
      },
      "descriptionOnly": "a dread bolt once a day held in hand; a negative level to good bearers, told here"
     }
@@ -4142,6 +4163,16 @@
       "savingThrowBonus[confusion]": {
        "value": 4,
        "type": "resistance"
+      },
+      "conditions": {
+       "value": [
+        {
+         "name": "Energy Drained",
+         "description": "a negative level while it is held or worn",
+         "adjustments": {}
+        }
+       ],
+       "if": "alignment:chaotic"
       }
      },
      "descriptionOnly": "detect chaos and law at will, dispel chaos and arrow of law once a day for a lawful bearer; a negative level to a chaotic one, told here"

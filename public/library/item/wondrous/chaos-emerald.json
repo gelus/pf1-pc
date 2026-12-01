@@ -36,8 +36,19 @@
    {
     "name": "Chaos Emerald",
     "description": "This lustrous green gemstone is uncut and about the size\nof a human fist. The gem grants its bearer the use of the\nfollowing abilities.\n\n- entropic shield (1 charge)\n\n- lesser confusion (1 charge)\n\n- magic circle against law (1 charge)\n\n- chaos hammer (2 charges)\nA newly created chaos emerald has 1d6+2 charges. It can\nhold a maximum of 10 charges and automatically regains 1d3–1\ncharges each day.\n\nA non-chaotic creature who holds or carries a chaos\nemerald gains one negative level. This negative level\npersists as long as the creature holds or carries the gem and\ndisappears when the gem is dropped. This negative level\ncannot be overcome in any way (including restoration spells)\nwhile held or carried.",
-    "adjustments": {},
-    "descriptionOnly": "no path: entropic shield, lesser confusion, magic circle against law (1 charge each) and chaos hammer (2 charges), 1d6+2 charges of 10, 1d3–1 regained a day; a negative level to a non-chaotic bearer"
+    "adjustments": {
+     "conditions": {
+      "value": [
+       {
+        "name": "Energy Drained",
+        "description": "a negative level while it is held or worn",
+        "adjustments": {}
+       }
+      ],
+      "unless": "alignment:chaotic"
+     }
+    },
+    "descriptionOnly": "no path: entropic shield, lesser confusion, magic circle against law (1 charge each) and chaos hammer (2 charges), 1d6+2 charges of 10, 1d3–1 regained a day"
    }
   ]
  }

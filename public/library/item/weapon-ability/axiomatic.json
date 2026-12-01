@@ -41,12 +41,22 @@
     {
      "name": "Axiomatic",
      "description": "An axiomatic weapon is infused with lawful power. It makes the weapon law-aligned and thus bypasses the corresponding damage reduction. It deals an extra 2d6 points of damage against chaotic creatures.",
-     "descriptionOnly": "no path: the permanent negative level it bestows on a chaotic creature wielding it is the wielder's own, judged at the table",
+     "descriptionOnly": "no path: the negative level is permanent while it is held, gone when it is put down",
      "adjustments": {
       "melee.@this.bypasses": [
        "lawful"
       ],
-      "melee.@this.damageDice[chaotic]": "2d6"
+      "melee.@this.damageDice[chaotic]": "2d6",
+      "conditions": {
+       "value": [
+        {
+         "name": "Energy Drained",
+         "description": "a negative level while it is held or worn",
+         "adjustments": {}
+        }
+       ],
+       "if": "alignment:chaotic"
+      }
      }
     }
    ],

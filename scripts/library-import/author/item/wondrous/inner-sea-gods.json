@@ -36,9 +36,24 @@
       "skills.intimidate.value": {
        "value": 2,
        "type": "competence"
+      },
+      "specialQuality": {
+       "value": [
+        {
+         "name": "Beast Shape II",
+         "description": "Beast shape II for 7 minutes",
+         "adjustments": {},
+         "charges": {
+          "total": 1,
+          "current": 1,
+          "per": "day",
+          "label": "per day"
+         }
+        }
+       ],
+       "if": "deity:urazra"
       }
      },
-     "descriptionOnly": "no path: beast shape II once a day for 7 minutes, for a worshipper of Urazra",
      "sla": {
       "spells": [
        {
@@ -142,9 +157,24 @@
       "ac": {
        "value": 1,
        "type": "natural armor increase"
+      },
+      "specialQuality": {
+       "value": [
+        {
+         "name": "Magic Fang",
+         "description": "Magic fang",
+         "adjustments": {},
+         "charges": {
+          "total": 1,
+          "current": 1,
+          "per": "day",
+          "label": "per day"
+         }
+        }
+       ],
+       "if": "deity:ydersius"
       }
-     },
-     "descriptionOnly": "no path: magic fang once a day, for a worshipper of Ydersius"
+     }
     }
    ]
   }
@@ -184,9 +214,24 @@
       "skills.swim.value": {
        "value": 2,
        "type": "competence"
+      },
+      "specialQuality": {
+       "value": [
+        {
+         "name": "Tricorne Boat",
+         "description": "Becomes a 20-foot boat for 12 passengers for 8 hours",
+         "adjustments": {},
+         "charges": {
+          "total": 1,
+          "current": 1,
+          "per": "day",
+          "label": "per day"
+         }
+        }
+       ],
+       "if": "deity:besmara"
       }
-     },
-     "descriptionOnly": "no path: becomes a 20-foot boat for 12 passengers once a day for 8 hours, for a worshipper of Besmara"
+     }
     }
    ]
   }
@@ -240,9 +285,25 @@
       "skills.stealth.value": {
        "value": 2,
        "type": "competence"
+      },
+      "specialQuality": {
+       "value": [
+        {
+         "name": "Daze Monster",
+         "description": "Daze monster",
+         "adjustments": {},
+         "charges": {
+          "total": 1,
+          "current": 1,
+          "per": "day",
+          "label": "per day"
+         }
+        }
+       ],
+       "if": "deity:shelyn"
       }
      },
-     "descriptionOnly": "no path: daze monster once a day for a worshipper of Shelyn; moving through flowers at normal speed"
+     "descriptionOnly": "no path: moving through flowers at normal speed"
     }
    ]
   }
@@ -253,8 +314,25 @@
     {
      "name": "Broken Chain of the Beast",
      "description": "This 8-foot length of corroded, broken chain is threaded with a leather strap to hold it together; it is worn like a belt and must be tied in place, as it lacks a buckle. Once per day, the wearer can call upon its power to summon an evil creature from the summon monster I list; the creature attacks the wearer’s enemies if any are present, but it is not under the wearer’s control and attacks the wearer or the wearer’s allies if there are no more enemies to kill.\n\nIf Rovagug is the wearer’s patron, the wearer can gain the benefits of a rage spell once per day by speaking the god’s name. If the wearer is ever bound, shackled, or otherwise rendered helpless while still conscious, this rage ability automatically activates if the wearer hasn’t already used it that day.",
-     "adjustments": {},
-     "descriptionOnly": "no path: summon monster I (an uncontrolled evil creature) once a day; rage once a day for a worshipper of Rovagug"
+     "adjustments": {
+      "specialQuality": {
+       "value": [
+        {
+         "name": "Rage",
+         "description": "Rage, as the spell",
+         "adjustments": {},
+         "charges": {
+          "total": 1,
+          "current": 1,
+          "per": "day",
+          "label": "per day"
+         }
+        }
+       ],
+       "if": "deity:rovagug"
+      }
+     },
+     "descriptionOnly": "no path: summon monster I (an uncontrolled evil creature) once a day"
     }
    ]
   }
@@ -269,9 +347,36 @@
       "saves.fort": {
        "value": 1,
        "type": "resistance"
+      },
+      "specialQuality": {
+       "value": [
+        {
+         "name": "True Strike",
+         "description": "True strike",
+         "adjustments": {},
+         "charges": {
+          "total": 1,
+          "current": 1,
+          "per": "day",
+          "label": "per day"
+         }
+        },
+        {
+         "name": "Returning",
+         "description": "Returning on a thrown weapon or ammunition for 1 minute",
+         "adjustments": {},
+         "charges": {
+          "total": 1,
+          "current": 1,
+          "per": "day",
+          "label": "per day"
+         }
+        }
+       ],
+       "if": "deity:erastil"
       }
      },
-     "descriptionOnly": "no path: food and water for one creature; true strike and returning on a thrown weapon or ammunition for 1 minute, each once a day, for a worshipper of Erastil"
+     "descriptionOnly": "no path: food and water for one creature"
     }
    ]
   }
@@ -282,8 +387,36 @@
     {
      "name": "Cloak of the Night Sky",
      "description": "This dark hooded cloak is decorated with embroidered comets, moons, and stars along its edge. If the wearer sleeps while wearing the cloak, it protects him from hot and cold environments, as endure elements, and the wearer can sleep in medium armor without becoming fatigued. The wearer can use know direction once per day.\n\nIf Desna is the wearer’s patron, as a standard action the wearer can cause additional celestial bodies to appear on the cloak so that they match the current configuration in the sky above the wearer. The wearer can use longstrider once per day. Once per day, the wearer can throw a tiny, white-burning meteor that acts as a flare effect. Some priests of Desna claim to have cloaks of this type that also allow them to travel from shadow to shadow when under a starry night sky.",
-     "adjustments": {},
-     "descriptionOnly": "no path: endure elements and sleeping in medium armor; longstrider and a flare once a day each, for a worshipper of Desna",
+     "adjustments": {
+      "specialQuality": {
+       "value": [
+        {
+         "name": "Longstrider",
+         "description": "Longstrider",
+         "adjustments": {},
+         "charges": {
+          "total": 1,
+          "current": 1,
+          "per": "day",
+          "label": "per day"
+         }
+        },
+        {
+         "name": "Flare",
+         "description": "Flare",
+         "adjustments": {},
+         "charges": {
+          "total": 1,
+          "current": 1,
+          "per": "day",
+          "label": "per day"
+         }
+        }
+       ],
+       "if": "deity:desna"
+      }
+     },
+     "descriptionOnly": "no path: endure elements and sleeping in medium armor",
      "sla": {
       "spells": [
        {
@@ -326,8 +459,25 @@
     {
      "name": "Dawnflower Sash",
      "description": "This long strip of red Qadiran fabric is wrapped around the wearer’s waist or head several times and held in place by an ankh-shaped clasp of red gold. The wearer is protected as if by endure elements, but only in warm environments. If the wearer unwraps the sash to its full length and holds the clasp in her hand, she can use feather fall once per day, briefly leaving behind a trail of pleasant red-gold light as bright as a torch that lasts for 1 round.\n\nIf Sarenrae is the wearer’s patron, the wearer can use the sash to cast cure light wounds once per day on command. The wearer can trigger this ability as an immediate action if reduced to –1 hit points or fewer, though thereafter the sash must be recharged by placing it in strong sunlight for 8 continuous hours. As a swift action, the wearer can cause the clasp to shine as brightly as a torch or cease this illumination; the light is warm, feels like sunlight, and is bright enough to make sun-fearing creatures slightly uncomfortable but not so bright as to cause them harm.",
-     "adjustments": {},
-     "descriptionOnly": "no path: endure elements in warm environments; cure light wounds once a day (as an immediate action at –1 hit points or fewer), for a worshipper of Sarenrae",
+     "adjustments": {
+      "specialQuality": {
+       "value": [
+        {
+         "name": "Cure Light Wounds",
+         "description": "Cure light wounds, an immediate action at –1 hit points or fewer",
+         "adjustments": {},
+         "charges": {
+          "total": 1,
+          "current": 1,
+          "per": "day",
+          "label": "per day"
+         }
+        }
+       ],
+       "if": "deity:sarenrae"
+      }
+     },
+     "descriptionOnly": "no path: endure elements in warm environments",
      "sla": {
       "spells": [
        {
@@ -348,8 +498,24 @@
     {
      "name": "Deathlurker's Cloak",
      "description": "This drab gray cloak billows about as if blown by an invisible wind. Once per day, the wearer can use doom, which causes a deathlike shadow to fleetingly cross the wearer’s face.\n\nIf Groetus is the wearer’s patron, once per day the wearer can use false life. If the wearer successfully delivers a coup de grace against a dying foe while false life is active, the wearer’s temporary hit points from the false life effect increase by 1 (to a maximum of 20 temporary hit points). The dying creature must have at least as many Hit Dice as the wearer for this effect to occur.",
-     "adjustments": {},
-     "descriptionOnly": "no path: false life once a day for a worshipper of Groetus, +1 temporary hit point a coup de grace (20 at most)",
+     "adjustments": {
+      "specialQuality": {
+       "value": [
+        {
+         "name": "False Life",
+         "description": "False life, +1 temporary hit point a coup de grace (20 at most)",
+         "adjustments": {},
+         "charges": {
+          "total": 1,
+          "current": 1,
+          "per": "day",
+          "label": "per day"
+         }
+        }
+       ],
+       "if": "deity:groetus"
+      }
+     },
      "sla": {
       "spells": [
        {
@@ -378,9 +544,25 @@
       "skills.heal.value": {
        "value": 2,
        "type": "competence"
+      },
+      "specialQuality": {
+       "value": [
+        {
+         "name": "Summon Monster II",
+         "description": "Summon monster II (a fiendish hyena)",
+         "adjustments": {},
+         "charges": {
+          "total": 1,
+          "current": 1,
+          "per": "day",
+          "label": "per day"
+         }
+        }
+       ],
+       "if": "deity:lamashtu"
       }
      },
-     "descriptionOnly": "no path: summon monster II (a fiendish hyena) once a day, an unholy symbol, for a worshipper of Lamashtu"
+     "descriptionOnly": "no path: an unholy symbol of Lamashtu"
     }
    ]
   }
@@ -485,9 +667,25 @@
       "skills.craft.subSkills.weapons.value[the forgehammer]": {
        "value": 2,
        "type": "competence"
+      },
+      "specialQuality": {
+       "value": [
+        {
+         "name": "Shield Other",
+         "description": "Shield other",
+         "adjustments": {},
+         "charges": {
+          "total": 1,
+          "current": 1,
+          "per": "day",
+          "label": "per day"
+         }
+        }
+       ],
+       "if": "deity:torag"
       }
      },
-     "descriptionOnly": "its +2 on smithing Craft checks with it; no path: shield other once a day and magic arms crafted in 25% less time, for a worshipper of Torag",
+     "descriptionOnly": "its +2 on smithing Craft checks with it; no path: magic arms crafted in 25% less time, for a worshipper of Torag",
      "sla": {
       "spells": [
        {
@@ -602,8 +800,24 @@
     {
      "name": "Gossamer Amberstone",
      "description": "This coin-sized piece of cracked amber is glued to a leather strap and contains a large, perfectly preserved bloodsucking insect. Once per day, the wearer can use cure light wounds.\n\nIf Ghlaunder is the wearer’s patron, the wearer can use summon swarm once per day. The swarm can be an advanced spider swarm or a young mosquito swarm.",
-     "adjustments": {},
-     "descriptionOnly": "no path: summon swarm once a day for a worshipper of Ghlaunder",
+     "adjustments": {
+      "specialQuality": {
+       "value": [
+        {
+         "name": "Summon Swarm",
+         "description": "Summon swarm",
+         "adjustments": {},
+         "charges": {
+          "total": 1,
+          "current": 1,
+          "per": "day",
+          "label": "per day"
+         }
+        }
+       ],
+       "if": "deity:ghlaunder"
+      }
+     },
      "sla": {
       "spells": [
        {
@@ -680,9 +894,24 @@
       "skills.intimidate.value": {
        "value": 2,
        "type": "competence"
+      },
+      "specialQuality": {
+       "value": [
+        {
+         "name": "Detect Thoughts",
+         "description": "Detect thoughts",
+         "adjustments": {},
+         "charges": {
+          "total": 1,
+          "current": 1,
+          "per": "day",
+          "label": "per day"
+         }
+        }
+       ],
+       "if": "deity:gyronna"
       }
-     },
-     "descriptionOnly": "no path: detect thoughts once a day for a worshipper of Gyronna"
+     }
     }
    ]
   }
@@ -710,8 +939,24 @@
     {
      "name": "Icon of the Midwife",
      "description": "This gray stone carving of a gaunt older woman is usually painted with black hair and black clothing with red trim. Once per day, the bearer can use it to cast stabilize, resistance, and virtue—this is usually enough to ensure that a mother and newborn both live through a difficult birth.\n\nIf Pharasma is the bearer’s patron, the bearer can use the icon to cast augury once per day. As a standard action, the bearer can touch a pregnant woman and know whether she is carrying a boy or girl and whether it will be a single birth or multiple. Once per day, the bearer can consecrate a corpse so if it is buried within 24 hours it cannot be reanimated as an undead.",
-     "adjustments": {},
-     "descriptionOnly": "no path: augury once a day for a worshipper of Pharasma",
+     "adjustments": {
+      "specialQuality": {
+       "value": [
+        {
+         "name": "Augury",
+         "description": "Augury",
+         "adjustments": {},
+         "charges": {
+          "total": 1,
+          "current": 1,
+          "per": "day",
+          "label": "per day"
+         }
+        }
+       ],
+       "if": "deity:pharasma"
+      }
+     },
      "sla": {
       "spells": [
        {
@@ -770,8 +1015,30 @@
         "label": "uses"
        }
       }
+     }
+    },
+    {
+     "name": "Inheritor's Gauntlet (deity:iomedae)",
+     "description": "This metal gauntlet is the sort appropriate for wearing with chainmail, though versions suited for leather or full plate exist. Affixed to the wrist is a white cloth with a longsword embroidered in gold thread. Once per day, the wearer can speak a command word to give a weapon the wearer holds in that hand (or the gauntlet itself) a +1 enhancement bonus on attack and damage rolls for 1 minute. An Inheritor’s gauntlet uses up the wearer’s entire hands slot; the wearer can not use another item (even another Inheritor’s gauntlet) that also uses the hands slot, though a matching nonmagical gauntlet is often worn on the other hand.\n\nIf Iomedae is the wearer’s patron, the gauntlet lets the wearer use any sword he holds in that hand as a holy symbol. Once per day, the wearer can speak a command word and give any sword he holds the powers of an evil outsider-bane weapon for 1 minute; this effect ends if the wearer drops the sword or removes the gauntlet. If the wearer uses a finger to draw Iomedae’s symbol on any solid surface, the symbol glows as brightly as a candle for 1 hour or until the wearer draws the symbol elsewhere (whichever comes first).",
+     "adjustments": {
+      "specialQuality": {
+       "value": [
+        {
+         "name": "Evil Outsider-Bane Sword",
+         "description": "An evil outsider-bane sword for 1 minute",
+         "adjustments": {},
+         "charges": {
+          "total": 1,
+          "current": 1,
+          "per": "day",
+          "label": "per day"
+         }
+        }
+       ],
+       "if": "deity:iomedae"
+      }
      },
-     "descriptionOnly": "no path: an evil outsider-bane sword for 1 minute once a day, for a worshipper of Iomedae"
+     "descriptionOnly": "no path: the bane sword's bonuses are the sword's, once a day for a worshipper of Iomedae"
     }
    ]
   }
@@ -796,9 +1063,25 @@
      "name": "Key of the Second Vault",
      "description": "This elaborate key on a fine gold chain always glints, even in the dimmest light. The bearer can use it to lock (but not unlock) any nonmagical lock as if it were the proper key. Once per day, the bearer can turn the key clockwise once to activate a shield of faith upon herself (though if the wearer is chaotic it provides only a +1 deflection bonus).\n\nIf Abadar is the bearer’s patron, the key counts as a holy symbol. Once per day, the bearer can speak a command word and summon a two-headed eagle as if using summon monster II (the eagle’s extra head does not grant it an extra attack). This eagle obeys the bearer’s commands as if they shared a common language. While the key is worn as a pendant or held in hand, the bearer gains a +2 bonus on Appraise checks to assess an object’s value.",
      "adjustments": {
-      "skills.appraise.value[assess an object's value]": 2
+      "skills.appraise.value[assess an object's value]": 2,
+      "specialQuality": {
+       "value": [
+        {
+         "name": "Summon Monster II",
+         "description": "Summon monster II (a two-headed eagle)",
+         "adjustments": {},
+         "charges": {
+          "total": 1,
+          "current": 1,
+          "per": "day",
+          "label": "per day"
+         }
+        }
+       ],
+       "if": "deity:abadar"
+      }
      },
-     "descriptionOnly": "no path: a chaotic bearer's shield of faith gives +1 deflection; summon monster II (a two-headed eagle) once a day for a worshipper of Abadar",
+     "descriptionOnly": "no path: a chaotic bearer's shield of faith gives +1 deflection",
      "sla": {
       "spells": [
        {
@@ -835,6 +1118,22 @@
       "saves.fort": {
        "value": 2,
        "type": "resistance"
+      },
+      "specialQuality": {
+       "value": [
+        {
+         "name": "Blade of Force",
+         "description": "A blade of force within 100 feet deals 2d4+2",
+         "adjustments": {},
+         "charges": {
+          "total": 1,
+          "current": 1,
+          "per": "day",
+          "label": "per day"
+         }
+        }
+       ],
+       "if": "deity:zon-kuthon"
       }
      }
     },
@@ -875,9 +1174,25 @@
       "saves.will[fear]": {
        "value": 1,
        "type": "resistance"
+      },
+      "specialQuality": {
+       "value": [
+        {
+         "name": "Shatter",
+         "description": "Shatter",
+         "adjustments": {},
+         "charges": {
+          "total": 1,
+          "current": 1,
+          "per": "day",
+          "label": "per day"
+         }
+        }
+       ],
+       "if": "deity:dahak"
       }
      },
-     "descriptionOnly": "no path: shatter once a day for a worshipper of Dahak; it glows after 10 fire damage in a round"
+     "descriptionOnly": "no path: it glows after 10 fire damage in a round"
     }
    ]
   }
@@ -888,8 +1203,25 @@
     {
      "name": "Orb of the Waybringer",
      "description": "This giant pearl is carved with entwined flying dragons and strung on a fine silver chain; the pearl changes size according to the size of the wearer so that its diameter is no greater than the wearer’s thumb. Once per day, the wearer can breathe a cone of searing flame that functions as burning hands, except it deals electricity damage instead of fire.\n\nIf the dragon god Apsu is the wearer’s patron, once per day the wearer can use eagle’s splendor. On command, the orb glows with a light spell or darkens again.",
-     "adjustments": {},
-     "descriptionOnly": "its burning hands deals electricity; no path: eagle's splendor once a day for a worshipper of Apsu, and light",
+     "adjustments": {
+      "specialQuality": {
+       "value": [
+        {
+         "name": "Eagle's Splendor",
+         "description": "Eagle's splendor",
+         "adjustments": {},
+         "charges": {
+          "total": 1,
+          "current": 1,
+          "per": "day",
+          "label": "per day"
+         }
+        }
+       ],
+       "if": "deity:apsu"
+      }
+     },
+     "descriptionOnly": "its burning hands deals electricity; no path: light, for a worshipper of Apsu",
      "sla": {
       "spells": [
        {
@@ -910,8 +1242,25 @@
     {
      "name": "Pallid Crystal",
      "description": "This finger-length crystal is a pale, opaque pink color when worn by a living creature, but slowly changes to a deep, translucent violet when carried by an undead. The wearer can consume spoiled food or drink as if it were fresh and wholesome, tasting as good as it did before it spoiled. Any person with the Profession (cook) skill can use the crystal to season a meal with the flavor of salt, sugar, cinnamon, ginger, or pepper (or the equivalent spices for the undead palate—fear’s breath, nightfog, bloodroot, thileu bark, or hatefinger).\n\nIf Urgathoa is the wearer’s patron, the wearer can use death knell once per day. Both cure and inflict spells heal the wearer, whether the wearer is living or undead; the crystal flares with black or white energy when it converts these spells into a form that does not harm the wearer. The crystal does not affect any other uses of positive or negative energy, just cure and inflict spells (and effects that duplicate those spells).",
-     "adjustments": {},
-     "descriptionOnly": "no path: death knell once a day, and cure and inflict spells both heal, for a worshipper of Urgathoa"
+     "adjustments": {
+      "specialQuality": {
+       "value": [
+        {
+         "name": "Death Knell",
+         "description": "Death knell",
+         "adjustments": {},
+         "charges": {
+          "total": 1,
+          "current": 1,
+          "per": "day",
+          "label": "per day"
+         }
+        }
+       ],
+       "if": "deity:urgathoa"
+      }
+     },
+     "descriptionOnly": "no path: cure and inflict spells both heal a worshipper of Urgathoa"
     }
    ]
   }
@@ -999,9 +1348,13 @@
       "skills.appraise.value[gems and crystals]": {
        "value": 5,
        "type": "competence"
+      },
+      "saves.ref": {
+       "value": 1,
+       "if": "deity:nivi rhombodazzle",
+       "type": "luck"
       }
-     },
-     "descriptionOnly": "no path: +1 luck on Reflex saves for a worshipper of Nivi Rhombodazzle"
+     }
     }
    ]
   }
@@ -1016,9 +1369,35 @@
       "skills.perform.subSkills.dance.value": {
        "value": 2,
        "type": "competence"
+      },
+      "specialQuality": {
+       "value": [
+        {
+         "name": "Haste",
+         "description": "Haste for 1 round",
+         "adjustments": {},
+         "charges": {
+          "total": 1,
+          "current": 1,
+          "per": "day",
+          "label": "per day"
+         }
+        },
+        {
+         "name": "Healing Dance",
+         "description": "7 allies within 30 feet heal 1 hit point, 5 minutes",
+         "adjustments": {},
+         "charges": {
+          "total": 1,
+          "current": 1,
+          "per": "day",
+          "label": "per day"
+         }
+        }
+       ],
+       "if": "deity:irori"
       }
-     },
-     "descriptionOnly": "no path: haste for 1 round and a healing dance (7 allies within 30 feet heal 1 hit point, 5 minutes), each once a day, for a worshipper of Irori"
+     }
     }
    ]
   }
@@ -1029,8 +1408,24 @@
     {
      "name": "Sacrificial Dagger of the Blood Mother",
      "description": "This dagger is usually made of chiseled stone, though some varieties are made of sharpened mammoth bone. Its hilt is especially long, as if created for a Large creature, and the blade is carved with a symbol of a woman holding meat in one hand and a stone tablet in the other. The dagger is symbolic, and cannot be used as an actual weapon. Once per day, the wielder can use detect animals or plants.\n\nIf the giant goddess Fandarra is the wielder’s patron, once per day the wielder can use death knell if he offers the target’s blood to the goddess.",
-     "adjustments": {},
-     "descriptionOnly": "no path: death knell once a day for a worshipper of Fandarra",
+     "adjustments": {
+      "specialQuality": {
+       "value": [
+        {
+         "name": "Death Knell",
+         "description": "Death knell",
+         "adjustments": {},
+         "charges": {
+          "total": 1,
+          "current": 1,
+          "per": "day",
+          "label": "per day"
+         }
+        }
+       ],
+       "if": "deity:fandarra"
+      }
+     },
      "sla": {
       "spells": [
        {
@@ -1091,9 +1486,25 @@
       "saves.will": {
        "value": 1,
        "type": "resistance"
+      },
+      "specialQuality": {
+       "value": [
+        {
+         "name": "Chill Metal",
+         "description": "Chill metal",
+         "adjustments": {},
+         "charges": {
+          "total": 1,
+          "current": 1,
+          "per": "day",
+          "label": "per day"
+         }
+        }
+       ],
+       "if": "deity:gorum"
       }
      },
-     "descriptionOnly": "no path: chill metal once a day and mending at will, for a worshipper of Gorum"
+     "descriptionOnly": "no path: mending at will, for a worshipper of Gorum"
     }
    ]
   }
@@ -1225,6 +1636,33 @@
       "skills.perception.value": {
        "value": 3,
        "type": "competence"
+      },
+      "specialQuality": {
+       "value": [
+        {
+         "name": "Fox's Cunning",
+         "description": "Fox's cunning",
+         "adjustments": {},
+         "charges": {
+          "total": 1,
+          "current": 1,
+          "per": "day",
+          "label": "per day"
+         }
+        },
+        {
+         "name": "Vengeance Oath",
+         "description": "+1 on the next attack roll against its creature within 1 minute",
+         "adjustments": {},
+         "charges": {
+          "total": 1,
+          "current": 1,
+          "per": "day",
+          "label": "per day"
+         }
+        }
+       ],
+       "if": "deity:calistria"
       }
      },
      "sla": {
@@ -1261,9 +1699,25 @@
       "saves.will": {
        "value": 1,
        "type": "resistance"
+      },
+      "specialQuality": {
+       "value": [
+        {
+         "name": "Heroism",
+         "description": "Heroism",
+         "adjustments": {},
+         "charges": {
+          "total": 1,
+          "current": 1,
+          "per": "day",
+          "label": "per day"
+         }
+        }
+       ],
+       "if": "deity:cayden cailean"
       }
      },
-     "descriptionOnly": "no path: heroism once a day and bindings of DC 25 or lower undone, for a worshipper of Cayden Cailean",
+     "descriptionOnly": "no path: bindings of DC 25 or lower undone, for a worshipper of Cayden Cailean",
      "sla": {
       "spells": [
        {
@@ -1284,8 +1738,29 @@
     {
      "name": "Veil of Veils",
      "description": "This fine silken veil can change color or alter its appearance to a highwayman’s mask or similar cloth face covering. Once per day, the wearer can use disguise self, though the veil remains visible as some kind of garment on the wearer’s head or face.\n\nIf Sivanah is the wearer’s patron, once per day the wearer can use blur. In addition, the wearer gains a +2 competence bonus on Bluff checks.",
-     "adjustments": {},
-     "descriptionOnly": "no path: blur once a day and +2 competence on Bluff, for a worshipper of Sivanah",
+     "adjustments": {
+      "specialQuality": {
+       "value": [
+        {
+         "name": "Blur",
+         "description": "Blur",
+         "adjustments": {},
+         "charges": {
+          "total": 1,
+          "current": 1,
+          "per": "day",
+          "label": "per day"
+         }
+        }
+       ],
+       "if": "deity:sivanah"
+      },
+      "skills.bluff.value": {
+       "value": 2,
+       "if": "deity:sivanah",
+       "type": "competence"
+      }
+     },
      "sla": {
       "spells": [
        {
@@ -1307,9 +1782,24 @@
      "name": "Vurra of the Maker",
      "description": "A vurra is a carving of a giant’s head, usually a god but sometimes a hero, loved one, or historical figure. This hand-sized gray stone is carved to resemble a bearded, wise-looking man with a squarish skull. It has a leather strap threaded through a hole in the top, and is strangely heavy for its size. The wearer gains a +2 bonus on Craft (sculpting) checks. Once per day, the wearer can use magic stone, and this ability can affect even the small boulders favored by giants. The carved face grows stern and angry when worn by a creature with a chaotic alignment, only returning to its normal expression when removed or in the hands of a nonchaotic creature.\n\nIf the giant god Minderhal is the wearer’s patron, once per day the wearer may use owl’s wisdom.",
      "adjustments": {
-      "skills.craft.subSkills.sculpting.value": 2
+      "skills.craft.subSkills.sculpting.value": 2,
+      "specialQuality": {
+       "value": [
+        {
+         "name": "Owl's Wisdom",
+         "description": "Owl's wisdom",
+         "adjustments": {},
+         "charges": {
+          "total": 1,
+          "current": 1,
+          "per": "day",
+          "label": "per day"
+         }
+        }
+       ],
+       "if": "deity:minderhal"
+      }
      },
-     "descriptionOnly": "no path: owl's wisdom once a day for a worshipper of Minderhal",
      "sla": {
       "spells": [
        {
@@ -1351,9 +1841,25 @@
       "skills.swim.value": {
        "value": 3,
        "type": "competence"
+      },
+      "specialQuality": {
+       "value": [
+        {
+         "name": "Gaseous Form",
+         "description": "Gaseous form (swim 10 feet in water)",
+         "adjustments": {},
+         "charges": {
+          "total": 1,
+          "current": 1,
+          "per": "day",
+          "label": "per day"
+         }
+        }
+       ],
+       "if": "deity:gozreh"
       }
      },
-     "descriptionOnly": "no path: gaseous form (swim 10 feet in water) once a day for a worshipper of Gozreh; it floats a creature of 100 pounds"
+     "descriptionOnly": "no path: it floats a creature of 100 pounds"
     }
    ]
   }

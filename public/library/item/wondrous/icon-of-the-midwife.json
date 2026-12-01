@@ -40,6 +40,22 @@
     "name": "Icon of the Midwife",
     "description": "This gray stone carving of a gaunt older woman is usually painted with black hair and black clothing with red trim. Once per day, the bearer can use it to cast stabilize, resistance, and virtue—this is usually enough to ensure that a mother and newborn both live through a difficult birth.\n\nIf Pharasma is the bearer’s patron, the bearer can use the icon to cast augury once per day. As a standard action, the bearer can touch a pregnant woman and know whether she is carrying a boy or girl and whether it will be a single birth or multiple. Once per day, the bearer can consecrate a corpse so if it is buried within 24 hours it cannot be reanimated as an undead.",
     "adjustments": {
+     "specialQuality": {
+      "value": [
+       {
+        "name": "Augury",
+        "description": "Augury",
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "per day"
+        }
+       }
+      ],
+      "if": "deity:pharasma"
+     },
      "spellLikeAbilities.icon of the midwife": {
       "name": "Icon of the Midwife",
       "ability": "cha",
@@ -123,8 +139,7 @@
       ]
      },
      "spellLikeAbilities.icon of the midwife.casterLevel": 3
-    },
-    "descriptionOnly": "no path: augury once a day for a worshipper of Pharasma"
+    }
    }
   ]
  }

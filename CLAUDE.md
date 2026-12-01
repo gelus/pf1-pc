@@ -227,7 +227,10 @@ is written by someone other than the code.
     character, including caster numbers and per-attack fields. They don't reach what the sheet adds at display time
     (ability modifiers, ranks, the base 10).
   - `if` / `unless`: one or more feature names (case-insensitive). The adjustment applies only while those
-    features are (or aren't) active.
+    features are (or aren't) active. A name may be a fact of the character (`characterFacts`): `race:<race>`,
+    `type:<creature type>`, `subtype:<subtype>` (from "Humanoid (human, orc)"), `alignment:<lawful|neutral|chaotic|good|evil>`
+    or its two letters, `deity:<deity>`: a holy weapon's negative level `"if": "alignment:evil"`, a worshiper's use
+    `"if": "deity:shelyn"`. A condition a feature gives by name alone takes its template (Energy Drained's penalties).
   - A **combat option's** name in `if`/`ifAny`/`unless` (Fighting Defensively, Total Defense, Combat Expertise,
     Power Attack, Deadly Aim, Two-Weapon Fighting) means the option in use, never the feat of that name
     (`withCombatOptions`). A bonus "while fighting defensively" is gated by it, not a variant, so the option's toggle

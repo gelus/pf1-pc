@@ -1,3 +1,4 @@
+import { formatProblems, validateFeature } from './rules/adjustment-schema';
 import { statTotal } from './stat-display/stat-total';
 import { resolveStat } from './ai/character-reader';
 import { Item } from './utils/item.class';
@@ -1615,6 +1616,39 @@ describe('ApplyCharacterService extra uses', () => {
     service.resetFeatureCharges(channel());
     expect(channel().charges).toEqual(jasmine.objectContaining({total: 5, current: 5}));
     expect(service.raw().specialAttack[0].charges).toEqual(jasmine.objectContaining({total: 3, current: 3}));
+  });
+});
+
+// what the character is, as names if and unless test: its race, creature type and subtypes, alignment and deity (an item
+// that works for an evil wearer, a worshiper of Iomedae, an elf)
+describe('ApplyCharacterService facts of the character', () => {
+  let service: ApplyCharacterService;
+  beforeEach(() => {
+    TestBed.configureTestingModule({});
+    service = TestBed.inject(ApplyCharacterService);
+  });
+
+  it('gates an adjustment by race, type, subtype, alignment and deity', () => {
+    const char = new Character();
+    char.race = {...char.race, name: 'Half-Orc', subtype: 'Humanoid (human, orc)'};
+    char.alignment = 'LE';
+    char.deity = 'Iomedae';
+    char.feats = [new Feature({name: 'Gated', adjustments: {
+      'skills.bluff.value': {value: 1, if: 'alignment:evil'}, 'skills.climb.value': {value: 1, if: 'alignment:good'},
+      'skills.diplomacy.value': {value: 1, if: 'deity:iomedae'}, 'skills.swim.value': {value: 1, if: 'subtype:orc'},
+      'skills.stealth.value': {value: 1, ifAny: ['race:elf', 'race:half-elf']}, 'skills.survival.value': {value: 1, unless: 'type:outsider'},
+      'skills.heal.value': {value: 1, if: ['race:half-orc', 'alignment:le']},
+    } as any})];
+    service.initializeCharacter(char);
+    service.applied();
+    const given = (skill: string) => (service.adjustmentsMap[`skills.${skill}.value`] || []).length;
+    expect(['bluff', 'climb', 'diplomacy', 'swim', 'stealth', 'survival', 'heal'].map(given)).toEqual([1, 0, 1, 1, 0, 1, 1]);
+  });
+
+  it('refuses a fact the character has no name for', () => {
+    expect(formatProblems(validateFeature({name: 'X', adjustments: {ac: {value: 1, if: 'alignmnet:evil'}}} as any))).toContain('names no fact');
+    expect(formatProblems(validateFeature({name: 'X', adjustments: {ac: {value: 1, if: 'alignment:wicked'}}} as any))).toContain('names no fact');
+    expect(formatProblems(validateFeature({name: 'X', adjustments: {ac: {value: 1, if: 'deity:Iomedae'}}} as any))).not.toContain('names no fact');
   });
 });
 
