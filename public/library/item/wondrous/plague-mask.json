@@ -1,0 +1,111 @@
+{
+ "id": "item/wondrous/plague-mask",
+ "kind": "item",
+ "name": "Plague Mask",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "247",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Plague%20Mask"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Plague Mask**\n\n**Source** Ultimate Equipment pg. 247\n**Aura** faint necromancy; **CL** 5th\n**Slot** head; **Price** 7,500 gp; **Weight** 2 lbs.\n**Description**\nThis stylized bird mask consists\nof a pair of goggles attached to\na ceramic beak that covers the\nnose and mouth. The goggles\nare not magic and can be\nreplaced with other goggles or eye slot items. It grants the\nwearer a +4 resistance bonus on saving throws against disease.\nOnce per day on command, the user can remove disease (as\nthe spell) on a single creature touched.\n\n**Construction**\n**Requirements** Craft Wondrous Item, remove disease; **Cost** 3,750 gp\n",
+ "facts": {
+  "price": "7,500 gp",
+  "weight": "2 lbs.",
+  "aura": "faint necromancy",
+  "cl": "5th",
+  "slot": "head",
+  "requirements": "Craft Wondrous Item, remove disease",
+  "cost": "3,750 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Plague Mask",
+   "price": 7500.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 7500,
+  "weight": 2,
+  "slot": "head",
+  "casterLevel": 5,
+  "aura": "faint necromancy",
+  "features": [
+   {
+    "name": "Plague Mask",
+    "description": "This stylized bird mask consists\nof a pair of goggles attached to\na ceramic beak that covers the\nnose and mouth. The goggles\nare not magic and can be\nreplaced with other goggles or eye slot items. It grants the\nwearer a +4 resistance bonus on saving throws against disease.\nOnce per day on command, the user can remove disease (as\nthe spell) on a single creature touched.",
+    "adjustments": {
+     "savingThrowBonus[disease]": {
+      "value": 4,
+      "type": "resistance"
+     },
+     "spellLikeAbilities.plague mask": {
+      "name": "Plague Mask",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Remove Disease",
+          "school": "conjuration",
+          "subSchool": "healing",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S"
+          ],
+          "range": "touch",
+          "target": "creature touched",
+          "duration": "instantaneous",
+          "savingThrow": "Fortitude negates (harmless)",
+          "spellResistance": true,
+          "description": "Remove disease can cure all diseases from which the subject is suffering. You must make a caster level check (1d20 + caster level) against the DC of each disease affecting the target. Success means that the disease is cured. The spell also kills some hazards and parasites, including green slime and others.\n\nSince the spell's duration is instantaneous, it does not prevent reinfection after a new exposure to the same disease at a later date.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.plague mask.casterLevel": 5
+    }
+   }
+  ]
+ }
+}

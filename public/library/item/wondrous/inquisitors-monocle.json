@@ -1,0 +1,108 @@
+{
+ "id": "item/wondrous/inquisitors-monocle",
+ "kind": "item",
+ "name": "Inquisitor's Monocle",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "226",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Inquisitor's%20Monocle"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Inquisitor's Monocle**\n\n**Source** Ultimate Equipment pg. 226\n**Aura** faint enchantment; **CL** 3rd\n**Slot** eyes; **Price** 6,800 gp; **Weight** —\n**Description**\nThe thick glass lens of this golden-framed monocle is\nattached to the wearer by a weighty chain. This monocle\nhelps draw out the truth of things, and was originally created\nto aid in the investigation of crimes and the questioning of\nwitnesses. Twice per day on command, it can create a zone\nof truth, as per the spell. In addition, this monocle grants\nits wearer a +5 competence bonus on Sense Motive checks.\nThough it fits over only one of the wearer’s eyes, the item\ntakes up the entire eyes slot.\n\n**Construction**\n**Requirements** Craft Wondrous Item, zone of truth; **Cost** 3,400 gp\n",
+ "facts": {
+  "price": "6,800 gp",
+  "weight": "—",
+  "aura": "faint enchantment",
+  "cl": "3rd",
+  "slot": "eyes",
+  "requirements": "Craft Wondrous Item, zone of truth",
+  "cost": "3,400 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Inquisitor's Monocle",
+   "price": 6800.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 6800,
+  "weight": 0,
+  "slot": "eyes",
+  "casterLevel": 3,
+  "aura": "faint enchantment",
+  "features": [
+   {
+    "name": "Inquisitor's Monocle",
+    "description": "The thick glass lens of this golden-framed monocle is\nattached to the wearer by a weighty chain. This monocle\nhelps draw out the truth of things, and was originally created\nto aid in the investigation of crimes and the questioning of\nwitnesses. Twice per day on command, it can create a zone\nof truth, as per the spell. In addition, this monocle grants\nits wearer a +5 competence bonus on Sense Motive checks.\nThough it fits over only one of the wearer’s eyes, the item\ntakes up the entire eyes slot.",
+    "adjustments": {
+     "skills.sense motive.value": {
+      "value": 5,
+      "type": "competence"
+     },
+     "spellLikeAbilities.inquisitor's monocle": {
+      "name": "Inquisitor's Monocle",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Zone of Truth",
+          "school": "enchantment",
+          "subSchool": "compulsion",
+          "descriptors": [
+           "mind-affecting"
+          ],
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "DF"
+          ],
+          "range": "close (25 ft. + 5 ft./2 levels)",
+          "target": "20-ft.-radius emanation",
+          "duration": "1 min./level",
+          "savingThrow": "Will negates",
+          "spellResistance": true,
+          "description": "Creatures within the emanation area (or those who enter it) can't speak any deliberate and intentional lies. Each potentially affected creature is allowed a save to avoid the effects when the spell is cast or when the creature first enters the emanation area. Affected creatures are aware of this enchantment. Therefore, they may avoid answering questions to which they would normally respond with a lie, or they may be evasive as long as they remain within the boundaries of the truth. Creatures who leave the area are free to speak as they choose.",
+          "uses": {
+           "total": 2,
+           "current": 2,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.inquisitor's monocle.casterLevel": 3
+    }
+   }
+  ]
+ }
+}

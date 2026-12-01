@@ -1,0 +1,60 @@
+{
+ "id": "item/wondrous/shadowform-belt",
+ "kind": "item",
+ "name": "Shadowform Belt",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "213",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Shadowform%20Belt"
+ },
+ "schemaVersion": 1,
+ "text": "**Shadowform Belt**\n\n**Source** Ultimate Equipment pg. 213\n**Aura** strong transmutation; **CL** 17th\n**Slot** belt; **Price** 110,000 gp; **Weight** —\n**Description**\nWhen wrapped around a wearer’s waist, this belt grants a +6\nenhancement bonus to Dexterity. Treat this as a temporary\nability bonus for the first 24 hours the belt is worn. Furthermore,\nas a swift action, its wearer can become incorporeal. While\nincorporeal, he does not gain a deflection bonus to AC based\non his Charisma, but his natural armor bonus is converted to\ndeflection bonus. The wearer can remain incorporeal for up to 10\nrounds per day. The rounds need not be consecutive.\n\n**Construction**\n**Requirements** Craft Wondrous Item, cat’s grace, etherealness; **Cost** 55,000 gp\n",
+ "facts": {
+  "price": "110,000 gp",
+  "weight": "—",
+  "aura": "strong transmutation",
+  "cl": "17th",
+  "slot": "belt",
+  "requirements": "Craft Wondrous Item, cat’s grace, etherealness",
+  "cost": "55,000 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Shadowform Belt",
+   "price": 110000.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 110000,
+  "weight": 0,
+  "slot": "belt",
+  "casterLevel": 17,
+  "aura": "strong transmutation",
+  "features": [
+   {
+    "name": "Shadowform Belt",
+    "description": "When wrapped around a wearer’s waist, this belt grants a +6\nenhancement bonus to Dexterity. Treat this as a temporary\nability bonus for the first 24 hours the belt is worn. Furthermore,\nas a swift action, its wearer can become incorporeal. While\nincorporeal, he does not gain a deflection bonus to AC based\non his Charisma, but his natural armor bonus is converted to\ndeflection bonus. The wearer can remain incorporeal for up to 10\nrounds per day. The rounds need not be consecutive.",
+    "adjustments": {
+     "abilityScores.dex": {
+      "value": 6,
+      "type": "enhancement"
+     },
+     "defensiveAbilities": {
+      "name": "Incorporeal",
+      "description": "incorporeal, its natural armor as deflection, 10 rounds a day",
+      "active": false,
+      "adjustments": {},
+      "charges": {
+       "total": 10,
+       "current": 10,
+       "per": "day",
+       "label": "rounds"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "id": "item/wondrous/boots-of-the-mastodon",
+ "kind": "item",
+ "name": "Boots of the Mastodon",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "229",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Boots%20of%20the%20Mastodon"
+ },
+ "schemaVersion": 1,
+ "text": "**Boots of the Mastodon**\n\n**Source** Ultimate Equipment pg. 229\n**Aura** moderate transmutation; **CL** 8th\n**Slot** feet; **Price** 10,500 gp; **Weight** 2 lbs.\n**Description**\nThese massive boots are made from\nmastodon hide. The boots are so large\nand cumbersome that their wearer takes\na –2 penalty on Stealth checks, but gains\na +2 enhancement bonus on overrun\nattempts and a +2 dodge bonus to AC\nwhile attempting an overrun combat maneuver. In addition,\nonce per day the wearer can make a trample attack (Bestiary\n305). Regardless of his actual size, the creature wearing the boots\ncan trample creatures of size Large or smaller in his path. The\ntrample attack deals 2d8+18 points of damage (Reflex DC 29\nhalves).\n\n**Construction**\n**Requirements** Craft Wondrous Item, beast shape III; **Cost** 5,250 gp\n",
+ "facts": {
+  "price": "10,500 gp",
+  "weight": "2 lbs.",
+  "aura": "moderate transmutation",
+  "cl": "8th",
+  "slot": "feet",
+  "requirements": "Craft Wondrous Item, beast shape III",
+  "cost": "5,250 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Boots of the Mastodon",
+   "price": 10500.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 10500,
+  "weight": 2,
+  "slot": "feet",
+  "casterLevel": 8,
+  "aura": "moderate transmutation",
+  "features": [
+   {
+    "name": "Boots of the Mastodon",
+    "description": "These massive boots are made from\nmastodon hide. The boots are so large\nand cumbersome that their wearer takes\na –2 penalty on Stealth checks, but gains\na +2 enhancement bonus on overrun\nattempts and a +2 dodge bonus to AC\nwhile attempting an overrun combat maneuver. In addition,\nonce per day the wearer can make a trample attack (Bestiary\n305). Regardless of his actual size, the creature wearing the boots\ncan trample creatures of size Large or smaller in his path. The\ntrample attack deals 2d8+18 points of damage (Reflex DC 29\nhalves).",
+    "adjustments": {
+     "skills.stealth.value": -2,
+     "cmb[overrun]": {
+      "value": 2,
+      "type": "enhancement"
+     },
+     "ac[overrun]": {
+      "value": 2,
+      "type": "dodge"
+     },
+     "specialAttack": {
+      "name": "Boots of the Mastodon (trample)",
+      "description": "trample creatures Large or smaller, 2d8+18 damage (Reflex DC 29 halves), once a day",
+      "active": false,
+      "adjustments": {},
+      "charges": {
+       "total": 1,
+       "current": 1,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    },
+    "descriptionOnly": "its trample's 2d8+18 and DC 29 are its attack's"
+   }
+  ]
+ }
+}

@@ -1,0 +1,129 @@
+{
+ "id": "item/wondrous/maw-of-the-wyrm",
+ "kind": "item",
+ "name": "Maw of the Wyrm",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "246",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Maw%20of%20the%20Wyrm"
+ },
+ "cites": [
+  "advanced-players-guide"
+ ],
+ "schemaVersion": 1,
+ "text": "**Maw of the Wyrm**\n\n**Source** Ultimate Equipment pg. 246\n**Aura** moderate evocation; **CL** 7th\n**Slot** head; **Price** 18,000 gp; **Weight** 3 lbs.\n**Description**\nThis fearsome helm, wrought into the shape of a roaring\ndragon’s maw, has dozens of glittering dragon scales across\nits surface. The helm’s wearer gains a +4 competence bonus\non Intimidate checks and a +4 insight bonus on saves to resist\na dragon’s frightful presence aura.\n\nEach helm is modeled after a particular type of chromatic\nor metallic dragon. Once per day on command, the wearer\ncan breathe out a blast of energy, as the dragon’s breath spell\n(Advanced Player’s Guide) to mimic the breath weapon of\nthe dragon the helm is modeled after (7d6 points of damage,\nReflex DC 16 half).\n\n**Construction**\n**Requirements** Craft Wondrous Item, dragon’s breath; **Cost** 9,000 gp\n",
+ "facts": {
+  "price": "18,000 gp",
+  "weight": "3 lbs.",
+  "aura": "moderate evocation",
+  "cl": "7th",
+  "slot": "head",
+  "requirements": "Craft Wondrous Item, dragon’s breath",
+  "cost": "9,000 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Maw of the Wyrm",
+   "price": 18000.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 18000,
+  "weight": 3,
+  "slot": "head",
+  "casterLevel": 7,
+  "aura": "moderate evocation",
+  "features": [
+   {
+    "name": "Maw of the Wyrm",
+    "description": "This fearsome helm, wrought into the shape of a roaring\ndragon’s maw, has dozens of glittering dragon scales across\nits surface. The helm’s wearer gains a +4 competence bonus\non Intimidate checks and a +4 insight bonus on saves to resist\na dragon’s frightful presence aura.\n\nEach helm is modeled after a particular type of chromatic\nor metallic dragon. Once per day on command, the wearer\ncan breathe out a blast of energy, as the dragon’s breath spell\n(Advanced Player’s Guide) to mimic the breath weapon of\nthe dragon the helm is modeled after (7d6 points of damage,\nReflex DC 16 half).",
+    "adjustments": {
+     "skills.intimidate.value": {
+      "value": 4,
+      "type": "competence"
+     },
+     "savingThrowBonus[frightful presence]": {
+      "value": 4,
+      "type": "insight"
+     },
+     "spellLikeAbilities.maw of the wyrm": {
+      "name": "Maw of the Wyrm",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Dragon's Breath",
+          "school": "evocation",
+          "descriptors": [
+           "acid",
+           "cold",
+           "electricity",
+           "or fire"
+          ],
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "M"
+          ],
+          "range": "30 ft. or 60 ft.",
+          "target": "cone-shaped burst or line",
+          "duration": "instantaneous",
+          "savingThrow": "Reflex half",
+          "spellResistance": true,
+          "description": "You breathe out a blast of energy. Creatures in the affected area take 1d6 points of energy damage per caster level (maximum of 12d6). A successful Reflex save results in half damage. The spell’s effect and energy type depend on the type of dragon scale used:\n\nBlack dragon: 60-foot line of acid.\n Blue or bronze dragon: 60-foot line of electricity.\n Green dragon: 30-foot cone of acid.\n Gold or red dragon: 30-foot cone of fire.\n Silver or white dragon: 30-foot cone of cold.\n Brass dragon: 60-foot line of fire.\n Copper dragon: 60-foot line of acid.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.maw of the wyrm.casterLevel": 7
+    },
+    "descriptionOnly": "its breath's 7d6 and DC 16 are its targets'"
+   }
+  ]
+ }
+}

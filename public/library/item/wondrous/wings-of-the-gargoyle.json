@@ -1,0 +1,63 @@
+{
+ "id": "item/wondrous/wings-of-the-gargoyle",
+ "kind": "item",
+ "name": "Wings of the Gargoyle",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "269",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Wings%20of%20the%20Gargoyle"
+ },
+ "schemaVersion": 1,
+ "text": "**Wings of the Gargoyle**\n\n**Source** Ultimate Equipment pg. 269\n**Aura** moderate transmutation; **CL** 7th\n**Slot** shoulders; **Price** 72,000 gp; **Weight** 3 lbs.\n**Description**\nThese cloth shoulder straps have\nmany pebbles stitched into them. The\nwearer of the straps can command\nthem to unfurl a pair of wings made\nfrom a hard gray stone. These wings\ngrant her a fly speed of 60 feet and\naverage maneuverability. When these\nwings are present her skin also takes\non a noticeable stone-like appearance and she gains DR 10/\nadamantine. The wearer can furl and unfurl these wings as a\nswift action. The wings can be used for up to 5 minutes each\nday. The duration need not be continuous, but it must be used\nin 1-minute increments.\n\n**Construction**\n**Requirements** Craft Wondrous Item, fly, stoneskin; **Cost** 36,000 gp\n",
+ "facts": {
+  "price": "72,000 gp",
+  "weight": "3 lbs.",
+  "aura": "moderate transmutation",
+  "cl": "7th",
+  "slot": "shoulders",
+  "requirements": "Craft Wondrous Item, fly, stoneskin",
+  "cost": "36,000 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Wings of the Gargoyle",
+   "price": 72000.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 72000,
+  "weight": 3,
+  "slot": "shoulders",
+  "casterLevel": 7,
+  "aura": "moderate transmutation",
+  "features": [
+   {
+    "name": "Wings of the Gargoyle",
+    "description": "These cloth shoulder straps have\nmany pebbles stitched into them. The\nwearer of the straps can command\nthem to unfurl a pair of wings made\nfrom a hard gray stone. These wings\ngrant her a fly speed of 60 feet and\naverage maneuverability. When these\nwings are present her skin also takes\non a noticeable stone-like appearance and she gains DR 10/\nadamantine. The wearer can furl and unfurl these wings as a\nswift action. The wings can be used for up to 5 minutes each\nday. The duration need not be continuous, but it must be used\nin 1-minute increments.",
+    "adjustments": {
+     "specialQuality": {
+      "name": "Wings of the Gargoyle",
+      "description": "stone wings: fly 60 feet (average), DR 10/adamantine, 5 minutes a day",
+      "active": false,
+      "adjustments": {
+       "speed.fly": {
+        "value": 60,
+        "mode": "set"
+       },
+       "flyManeuverability": "average",
+       "damageReduction.adamantine": 10
+      },
+      "charges": {
+       "total": 5,
+       "current": 5,
+       "per": "day",
+       "label": "minutes"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

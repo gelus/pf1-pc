@@ -1,0 +1,70 @@
+{
+ "id": "item/wondrous/merform-belt",
+ "kind": "item",
+ "name": "Merform Belt",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "212",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Merform%20Belt"
+ },
+ "schemaVersion": 1,
+ "text": "**Merform Belt**\n\n**Source** Ultimate Equipment pg. 212\n**Aura** faint transmutation; **CL** 3rd\n**Slot** belt; **Price** 32,000 gp; **Weight** 2 lbs.\n**Description**\nOnce per day, the wearer of this belt can\ncommand it to transform her into the form\nof a merfolk. While in this form, the wearer\ncan breathe water and transform her lower\nbody into a merfolk fishtail. Her new form\nprovides a +2 natural armor bonus and a swim speed of 30\nfeet, though while the wearer is in this form her land speed\nis reduced to 5 feet. The wearer can take this form for up to 12\nhours, and can end the effect at any time with a command.\n\n**Construction**\n**Requirements** Craft Wondrous Item, alter self, water breathing; **Cost** 16,000 gp\n",
+ "facts": {
+  "price": "32,000 gp",
+  "weight": "2 lbs.",
+  "aura": "faint transmutation",
+  "cl": "3rd",
+  "slot": "belt",
+  "requirements": "Craft Wondrous Item, alter self, water breathing",
+  "cost": "16,000 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Merform Belt",
+   "price": 32000.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 32000,
+  "weight": 2,
+  "slot": "belt",
+  "casterLevel": 3,
+  "aura": "faint transmutation",
+  "features": [
+   {
+    "name": "Merform Belt",
+    "description": "Once per day, the wearer of this belt can\ncommand it to transform her into the form\nof a merfolk. While in this form, the wearer\ncan breathe water and transform her lower\nbody into a merfolk fishtail. Her new form\nprovides a +2 natural armor bonus and a swim speed of 30\nfeet, though while the wearer is in this form her land speed\nis reduced to 5 feet. The wearer can take this form for up to 12\nhours, and can end the effect at any time with a command.",
+    "adjustments": {
+     "specialQuality": {
+      "name": "Merform",
+      "description": "a merfolk form for up to 12 hours once a day: breathes water, +2 natural armor, swim 30 feet, land speed 5 feet",
+      "active": false,
+      "adjustments": {
+       "ac": {
+        "value": 2,
+        "type": "natural armor"
+       },
+       "speed.swim": {
+        "value": 30,
+        "mode": "set"
+       },
+       "speed.land": {
+        "value": 5,
+        "mode": "set"
+       }
+      },
+      "charges": {
+       "total": 1,
+       "current": 1,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    },
+    "descriptionOnly": "no path: its swim is a speed, no bonus on Swim; it breathes water"
+   }
+  ]
+ }
+}

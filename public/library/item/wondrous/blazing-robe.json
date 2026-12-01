@@ -1,0 +1,59 @@
+{
+ "id": "item/wondrous/blazing-robe",
+ "kind": "item",
+ "name": "Blazing Robe",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "214",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Blazing%20Robe"
+ },
+ "schemaVersion": 1,
+ "text": "**Blazing Robe**\n\n**Source** Ultimate Equipment pg. 214\n**Aura** moderate evocation; **CL** 8th\n**Slot** body; **Price** 11,000 gp; **Weight** 1 lb.\n**Description**\nThis red and orange silk robe gives viewers the impression\nof a flame roiling just below the fabric’s slick surface. The\nrobe grants the wearer fire resistance 5 and increases the\nwearer’s caster level for all spells with the fire descriptor\nby +1. Once per day on command, the wearer of the robe\ncan emit a 20-foot-radius burst of fire. Creatures other than\nthe wearer within the area take 2d6 points of fire damage\n(Reflex DC 16 half).\n\n**Construction**\n**Requirements** Craft Wondrous Item, Heighten Spell, resist energy, fireball; **Cost** 5,500 gp\n",
+ "facts": {
+  "price": "11,000 gp",
+  "weight": "1 lb.",
+  "aura": "moderate evocation",
+  "cl": "8th",
+  "slot": "body",
+  "requirements": "Craft Wondrous Item, Heighten Spell, resist energy, fireball",
+  "cost": "5,500 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Blazing Robe",
+   "price": 11000.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 11000,
+  "weight": 1,
+  "slot": "body",
+  "casterLevel": 8,
+  "aura": "moderate evocation",
+  "features": [
+   {
+    "name": "Blazing Robe",
+    "description": "This red and orange silk robe gives viewers the impression\nof a flame roiling just below the fabric’s slick surface. The\nrobe grants the wearer fire resistance 5 and increases the\nwearer’s caster level for all spells with the fire descriptor\nby +1. Once per day on command, the wearer of the robe\ncan emit a 20-foot-radius burst of fire. Creatures other than\nthe wearer within the area take 2d6 points of fire damage\n(Reflex DC 16 half).",
+    "adjustments": {
+     "energyResistance.fire": 5,
+     "spells.*.casterLevel[fire spells]": 1,
+     "specialAttack": {
+      "name": "Blazing Robe (burst)",
+      "description": "20-foot-radius burst of fire, 2d6 fire damage (Reflex DC 16 half), once a day",
+      "active": false,
+      "adjustments": {},
+      "charges": {
+       "total": 1,
+       "current": 1,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    },
+    "descriptionOnly": "its burst's 2d6 and DC 16 are others'; 20 feet its radius"
+   }
+  ]
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "id": "item/wondrous/spectral-shroud",
+ "kind": "item",
+ "name": "Spectral Shroud",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "222",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Spectral%20Shroud"
+ },
+ "schemaVersion": 1,
+ "text": "**Spectral Shroud**\n\n**Source** Ultimate Equipment pg. 222\n**Aura** moderate necromancy; **CL** 5th\n**Slot** chest; **Price** 26,000 gp; **Weight** —\n**Description**\nThis thin, bleached cloth covers the wearer’s entire torso.\nSome also cover the wearer’s face, but don’t interfere with\nthe wearer’s vision. The morbid burial shroud grants the\nwearer some affinity with the spectral dead. The wearer can\ndiscern invisible or ethereal creatures as though using see\ninvisibility. Once per day, the wearer can become incorporeal\nfor 10 rounds and gain a fly speed equal to half his base speed\nwith perfect maneuverability. The wearer can’t attack while\nincorporeal, but can dismiss the effect as a move action.\n\n**Construction**\n**Requirements** Craft Wondrous Item, hide from undead, see invisibility; **Cost** 13,000 gp\n",
+ "facts": {
+  "price": "26,000 gp",
+  "weight": "—",
+  "aura": "moderate necromancy",
+  "cl": "5th",
+  "slot": "chest",
+  "requirements": "Craft Wondrous Item, hide from undead, see invisibility",
+  "cost": "13,000 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Spectral Shroud",
+   "price": 26000.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 26000,
+  "weight": 0,
+  "slot": "chest",
+  "casterLevel": 5,
+  "aura": "moderate necromancy",
+  "features": [
+   {
+    "name": "Spectral Shroud",
+    "description": "This thin, bleached cloth covers the wearer’s entire torso.\nSome also cover the wearer’s face, but don’t interfere with\nthe wearer’s vision. The morbid burial shroud grants the\nwearer some affinity with the spectral dead. The wearer can\ndiscern invisible or ethereal creatures as though using see\ninvisibility. Once per day, the wearer can become incorporeal\nfor 10 rounds and gain a fly speed equal to half his base speed\nwith perfect maneuverability. The wearer can’t attack while\nincorporeal, but can dismiss the effect as a move action.",
+    "adjustments": {
+     "defensiveAbilities": {
+      "name": "Incorporeal",
+      "description": "incorporeal for 10 rounds once a day, fly at half its base speed (perfect), no attacks",
+      "active": false,
+      "adjustments": {
+       "speed.fly": {
+        "value": "floor({stat:speed.land} / 2)",
+        "mode": "set"
+       },
+       "flyManeuverability": "perfect"
+      },
+      "charges": {
+       "total": 1,
+       "current": 1,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    },
+    "descriptionOnly": "see invisibility"
+   }
+  ]
+ }
+}

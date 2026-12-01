@@ -1,0 +1,95 @@
+{
+ "id": "item/wondrous/wind-caller-compass",
+ "kind": "item",
+ "name": "Wind-Caller Compass",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "325",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Wind-Caller%20Compass"
+ },
+ "cites": [
+  "advanced-players-guide"
+ ],
+ "schemaVersion": 1,
+ "text": "**Wind-Caller Compass**\n\n**Source** Ultimate Equipment pg. 325\n**Aura** faint transmutation; **CL** 3rd\n**Slot** none; **Price** 4,400 gp; **Weight** —\n**Description**\nThis light gray compass made of fine metal, and is engraved\nwith various depictions of the sun, moon, and clouds. It allows\na creature to increase or decrease the intensity of the wind four\ntimes per day as if using alter winds.\n\n**Construction**\n**Requirements** Craft Wondrous Item, alter winds (Advanced Player’s Guide); **Cost** 2,200 gp\n",
+ "facts": {
+  "price": "4,400 gp",
+  "weight": "—",
+  "aura": "faint transmutation",
+  "cl": "3rd",
+  "slot": "none",
+  "requirements": "Craft Wondrous Item, alter winds (Advanced Player’s Guide)",
+  "cost": "2,200 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Wind-Caller Compass",
+   "price": 4400.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 4400,
+  "weight": 0,
+  "slot": "slotless",
+  "casterLevel": 3,
+  "aura": "faint transmutation",
+  "features": [
+   {
+    "name": "Wind-Caller Compass",
+    "description": "This light gray compass made of fine metal, and is engraved\nwith various depictions of the sun, moon, and clouds. It allows\na creature to increase or decrease the intensity of the wind four\ntimes per day as if using alter winds.",
+    "adjustments": {
+     "spellLikeAbilities.wind-caller compass": {
+      "name": "Wind-Caller Compass",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Alter Winds",
+          "school": "transmutation",
+          "descriptors": [
+           "air"
+          ],
+          "castingTime": "1 minute",
+          "components": [
+           "V",
+           "S"
+          ],
+          "range": "touch",
+          "target": "immobile 10-ft.-radius emanation",
+          "duration": "1 hour/level",
+          "savingThrow": "Will negates",
+          "spellResistance": true,
+          "description": "You subtly enhance or diminish the effects of natural winds within the spell’s area, which is an immobile emanation around a point touched by you as the spell is cast. Within the area, natural (but not magical) wind effects are either increased or decreased by one step in intensity (Core Rulebook 439). The maximum wind force you can affect with this spell is based on your caster level, as shown on the table below. Alter winds has no effect on magical wind effects.\n\n | **Caster Level** | **Wind Force** \n | 1st–3rd | Light \n | 4th–9th | Moderate \n | 10th–15th | Strong \n | 16th or higher | Severe",
+          "uses": {
+           "total": 4,
+           "current": 4,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.wind-caller compass.casterLevel": 3
+    }
+   }
+  ]
+ }
+}

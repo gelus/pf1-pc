@@ -1,0 +1,57 @@
+{
+ "id": "item/wondrous/veiled-eye",
+ "kind": "item",
+ "name": "Veiled Eye",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "253",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Veiled%20Eye"
+ },
+ "schemaVersion": 1,
+ "text": "**Veiled Eye**\n\n**Source** Ultimate Equipment pg. 253\n**Aura** faint conjuration; **CL** 5th\n**Slot** headband; **Price** 12,000 gp; **Weight** —\n**Description**\nThis banded agate attaches itself\nto its wearer’s forehead and then,\nblinking and focusing, begins to act\nas an additional eye. When worn, the\nveiled eye has the same vision as\nthe wearer (such as low-light vision,\ndarkvision 60 ft., or the oracle’s clouded vision curse). It\ngrants the wearer no particular advantages so long as\nhis original eyes continue to function normally. However,\nshould his original eyes stop working, whether because\nof the wearer becoming blinded or even his own decision\nto close them, he can see through the veiled eye instead.\nWhen the wearer is using the veiled eye as his only vision\nsource, he takes a –2 penalty on ranged attack rolls but\ngains a +2 insight bonus on saves against gaze attacks.\n\n**Construction**\n**Requirements** Craft Wondrous Item, remove blindness/deafness; **Cost** 6,000 gp\n",
+ "facts": {
+  "price": "12,000 gp",
+  "weight": "—",
+  "aura": "faint conjuration",
+  "cl": "5th",
+  "slot": "headband",
+  "requirements": "Craft Wondrous Item, remove blindness/deafness",
+  "cost": "6,000 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Veiled Eye",
+   "price": 12000.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 12000,
+  "weight": 0,
+  "slot": "headband",
+  "casterLevel": 5,
+  "aura": "faint conjuration",
+  "features": [
+   {
+    "name": "Veiled Eye",
+    "description": "This banded agate attaches itself\nto its wearer’s forehead and then,\nblinking and focusing, begins to act\nas an additional eye. When worn, the\nveiled eye has the same vision as\nthe wearer (such as low-light vision,\ndarkvision 60 ft., or the oracle’s clouded vision curse). It\ngrants the wearer no particular advantages so long as\nhis original eyes continue to function normally. However,\nshould his original eyes stop working, whether because\nof the wearer becoming blinded or even his own decision\nto close them, he can see through the veiled eye instead.\nWhen the wearer is using the veiled eye as his only vision\nsource, he takes a –2 penalty on ranged attack rolls but\ngains a +2 insight bonus on saves against gaze attacks.",
+    "adjustments": {
+     "specialQuality": {
+      "name": "Veiled Eye (sole sight)",
+      "description": "seeing through the veiled eye alone: –2 on ranged attacks, +2 insight on saves against gaze attacks",
+      "active": false,
+      "adjustments": {
+       "rangedAttackRollBonus": -2,
+       "savingThrowBonus[gaze attacks]": {
+        "value": 2,
+        "type": "insight"
+       }
+      }
+     }
+    },
+    "descriptionOnly": "it sees as the wearer does (its darkvision, low-light vision)"
+   }
+  ]
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "id": "item/wondrous/longarm-bracers",
+ "kind": "item",
+ "name": "Longarm Bracers",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "274",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Longarm%20Bracers"
+ },
+ "schemaVersion": 1,
+ "text": "**Longarm Bracers**\n\n**Source** Ultimate Equipment pg. 274\n**Aura** faint transmutation; **CL** 3rd\n**Slot** wrist; **Price** 7,200 gp; **Weight** 1 lb.\n**Description**\nThese bracers are constructed from\nwoven strands of bamboo. Three times\nper day, as a swift action, the wearer\ncan stretch her arms beyond their limits,\nincreasing her reach by 5 feet until the\nstart of her next turn. Her weapon attack\nrolls take a –4 penalty, while unarmed\nstrikes and natural weapons using the arms take no penalty.\n\n**Construction**\n**Requirements** Craft Wondrous Item, alter self; **Cost** 3,600 gp\n",
+ "facts": {
+  "price": "7,200 gp",
+  "weight": "1 lb.",
+  "aura": "faint transmutation",
+  "cl": "3rd",
+  "slot": "wrist",
+  "requirements": "Craft Wondrous Item, alter self",
+  "cost": "3,600 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Longarm Bracers",
+   "price": 7200.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 7200,
+  "weight": 1,
+  "slot": "wrists",
+  "casterLevel": 3,
+  "aura": "faint transmutation",
+  "features": [
+   {
+    "name": "Longarm Bracers",
+    "description": "These bracers are constructed from\nwoven strands of bamboo. Three times\nper day, as a swift action, the wearer\ncan stretch her arms beyond their limits,\nincreasing her reach by 5 feet until the\nstart of her next turn. Her weapon attack\nrolls take a –4 penalty, while unarmed\nstrikes and natural weapons using the arms take no penalty.",
+    "adjustments": {
+     "specialAttack": {
+      "name": "Longarm Bracers",
+      "description": "5 feet more reach until its next turn, –4 on weapon attacks, three times a day",
+      "active": false,
+      "adjustments": {
+       "melee.*.toHitBonus": -4
+      },
+      "charges": {
+       "total": 3,
+       "current": 3,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    },
+    "descriptionOnly": "the 5 feet of reach is its own, at the table; its unarmed strikes and natural weapons take no –4"
+   }
+  ]
+ }
+}

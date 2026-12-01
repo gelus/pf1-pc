@@ -1,0 +1,56 @@
+{
+ "id": "item/wondrous/mask-of-a-thousand-tomes",
+ "kind": "item",
+ "name": "Mask Of A Thousand Tomes",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "245",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Mask%20Of%20A%20Thousand%20Tomes"
+ },
+ "schemaVersion": 1,
+ "text": "**Mask Of A Thousand Tomes**\n\n**Source** Ultimate Equipment pg. 245\n**Aura** faint divination; **CL** 5th\n**Slot** head; **Price** 10,000 gp; **Weight** 1 lb.\n**Description**\nThe random snippets of script that\nwrite across the surface of this\nparchment-colored eyeless mask hint\nat the knowledge of the many tomes\nstored within. The mask grants its\nwearer a +10 competence bonus on all\nKnowledge skill checks, but the wearer\nis blinded while wearing the mask. The mask must be worn for\n10 minutes before the wearer gains its bonus.\n\n**Construction**\n**Requirements** Craft Wondrous Item, clairaudience/clairvoyance; **Cost** 5,000 gp\n",
+ "facts": {
+  "price": "10,000 gp",
+  "weight": "1 lb.",
+  "aura": "faint divination",
+  "cl": "5th",
+  "slot": "head",
+  "requirements": "Craft Wondrous Item, clairaudience/clairvoyance",
+  "cost": "5,000 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Mask Of A Thousand Tomes",
+   "price": 10000.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 10000,
+  "weight": 1,
+  "slot": "head",
+  "casterLevel": 5,
+  "aura": "faint divination",
+  "features": [
+   {
+    "name": "Mask Of A Thousand Tomes",
+    "description": "The random snippets of script that\nwrite across the surface of this\nparchment-colored eyeless mask hint\nat the knowledge of the many tomes\nstored within. The mask grants its\nwearer a +10 competence bonus on all\nKnowledge skill checks, but the wearer\nis blinded while wearing the mask. The mask must be worn for\n10 minutes before the wearer gains its bonus.",
+    "adjustments": {
+     "skills.knowledge.subSkills.*.value": {
+      "value": 10,
+      "type": "competence"
+     },
+     "conditions": [
+      {
+       "name": "Blinded",
+       "description": "blinded while it wears the mask",
+       "adjustments": {}
+      }
+     ]
+    },
+    "descriptionOnly": "after it is worn 10 minutes"
+   }
+  ]
+ }
+}
