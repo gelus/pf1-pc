@@ -18,21 +18,94 @@
      "name": "Rod of Metamagic, Apocalyptic",
      "description": "The wielder of this metamagic rod can cast up to three spells per day that blast terrain as though using the Apocalyptic Spell feat.",
      "adjustments": {
-      "specialAttack": {
-       "name": "Rod of Metamagic, Apocalyptic",
-       "description": "Apocalyptic Spell on a spell, without raising its level or casting time; up to three spells per day",
-       "charges": {
-        "total": 3,
-        "current": 3,
-        "per": "day",
-        "label": "uses"
+      "{choice:grade}": {
+       "lesser": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Apocalyptic (lesser)",
+         "description": "Apocalyptic Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 3
+          }
+         }
+        }
+       },
+       "normal": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Apocalyptic (normal)",
+         "description": "Apocalyptic Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 6
+          }
+         }
+        }
+       },
+       "greater": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Apocalyptic (greater)",
+         "description": "Apocalyptic Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 9
+          }
+         }
+        }
        }
       }
      },
-     "descriptionOnly": "no path: the metamagic (Apocalyptic Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+     "descriptionOnly": "no path: what Apocalyptic Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its grade",
+    "options": [
+     "lesser",
+     "normal",
+     "greater"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "expect": {
+     "specialAttack.0.metamagic.free.upTo": 3
+    },
+    "item": {
+     "grade": "lesser"
+    },
+    "name": "Rod of Metamagic, Apocalyptic (lesser)",
+    "price": 3000,
+    "choices": {
+     "grade": "lesser"
+    }
+   }
+  ]
  },
  "Rod of Metamagic, Authoritative": {
   "data": {
@@ -41,21 +114,94 @@
      "name": "Rod of Metamagic, Authoritative",
      "description": "The wielder of this metamagic rod can cast up to three spells per day that constrain the targets as though using the Authoritative Spell feat",
      "adjustments": {
-      "specialAttack": {
-       "name": "Rod of Metamagic, Authoritative",
-       "description": "Authoritative Spell on a spell, without raising its level or casting time; up to three spells per day",
-       "charges": {
-        "total": 3,
-        "current": 3,
-        "per": "day",
-        "label": "uses"
+      "{choice:grade}": {
+       "lesser": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Authoritative (lesser)",
+         "description": "Authoritative Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 2,
+          "free": {
+           "upTo": 3
+          }
+         }
+        }
+       },
+       "normal": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Authoritative (normal)",
+         "description": "Authoritative Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 2,
+          "free": {
+           "upTo": 6
+          }
+         }
+        }
+       },
+       "greater": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Authoritative (greater)",
+         "description": "Authoritative Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 2,
+          "free": {
+           "upTo": 9
+          }
+         }
+        }
        }
       }
      },
-     "descriptionOnly": "no path: the metamagic (Authoritative Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+     "descriptionOnly": "no path: what Authoritative Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its grade",
+    "options": [
+     "lesser",
+     "normal",
+     "greater"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "expect": {
+     "specialAttack.0.metamagic.free.upTo": 3
+    },
+    "item": {
+     "grade": "lesser"
+    },
+    "name": "Rod of Metamagic, Authoritative (lesser)",
+    "price": 3000,
+    "choices": {
+     "grade": "lesser"
+    }
+   }
+  ]
  },
  "Rod of Metamagic, Blissful": {
   "data": {
@@ -64,21 +210,94 @@
      "name": "Rod of Metamagic, Blissful",
      "description": "The wielder of this metamagic rod can cast up to three spells per day that enliven or pacify targets as though using the Blissful Spell feat.",
      "adjustments": {
-      "specialAttack": {
-       "name": "Rod of Metamagic, Blissful",
-       "description": "Blissful Spell on a spell, without raising its level or casting time; up to three spells per day",
-       "charges": {
-        "total": 3,
-        "current": 3,
-        "per": "day",
-        "label": "uses"
+      "{choice:grade}": {
+       "lesser": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Blissful (lesser)",
+         "description": "Blissful Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 3
+          }
+         }
+        }
+       },
+       "normal": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Blissful (normal)",
+         "description": "Blissful Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 6
+          }
+         }
+        }
+       },
+       "greater": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Blissful (greater)",
+         "description": "Blissful Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 9
+          }
+         }
+        }
        }
       }
      },
-     "descriptionOnly": "no path: the metamagic (Blissful Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+     "descriptionOnly": "no path: what Blissful Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its grade",
+    "options": [
+     "lesser",
+     "normal",
+     "greater"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "expect": {
+     "specialAttack.0.metamagic.free.upTo": 3
+    },
+    "item": {
+     "grade": "lesser"
+    },
+    "name": "Rod of Metamagic, Blissful (lesser)",
+    "price": 3000,
+    "choices": {
+     "grade": "lesser"
+    }
+   }
+  ]
  },
  "Rod of Metamagic, Crypt": {
   "data": {
@@ -87,21 +306,94 @@
      "name": "Rod of Metamagic, Crypt",
      "description": "The wielder of this metamagic rod can cast up to three spells per day that condemn the targets as though using the Crypt Spell feat.",
      "adjustments": {
-      "specialAttack": {
-       "name": "Rod of Metamagic, Crypt",
-       "description": "Crypt Spell on a spell, without raising its level or casting time; up to three spells per day",
-       "charges": {
-        "total": 3,
-        "current": 3,
-        "per": "day",
-        "label": "uses"
+      "{choice:grade}": {
+       "lesser": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Crypt (lesser)",
+         "description": "Crypt Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 3
+          }
+         }
+        }
+       },
+       "normal": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Crypt (normal)",
+         "description": "Crypt Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 6
+          }
+         }
+        }
+       },
+       "greater": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Crypt (greater)",
+         "description": "Crypt Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 9
+          }
+         }
+        }
        }
       }
      },
-     "descriptionOnly": "no path: the metamagic (Crypt Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+     "descriptionOnly": "no path: what Crypt Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its grade",
+    "options": [
+     "lesser",
+     "normal",
+     "greater"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "expect": {
+     "specialAttack.0.metamagic.free.upTo": 3
+    },
+    "item": {
+     "grade": "lesser"
+    },
+    "name": "Rod of Metamagic, Crypt (lesser)",
+    "price": 3000,
+    "choices": {
+     "grade": "lesser"
+    }
+   }
+  ]
  },
  "Rod of Metamagic, Stygian": {
   "data": {
@@ -110,21 +402,94 @@
      "name": "Rod of Metamagic, Stygian",
      "description": "The wielder of this metamagic rod can cast up to three spells per day that suppress memories as though using the Stygian Spell feat.",
      "adjustments": {
-      "specialAttack": {
-       "name": "Rod of Metamagic, Stygian",
-       "description": "Stygian Spell on a spell, without raising its level or casting time; up to three spells per day",
-       "charges": {
-        "total": 3,
-        "current": 3,
-        "per": "day",
-        "label": "uses"
+      "{choice:grade}": {
+       "lesser": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Stygian (lesser)",
+         "description": "Stygian Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 2,
+          "free": {
+           "upTo": 3
+          }
+         }
+        }
+       },
+       "normal": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Stygian (normal)",
+         "description": "Stygian Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 2,
+          "free": {
+           "upTo": 6
+          }
+         }
+        }
+       },
+       "greater": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Stygian (greater)",
+         "description": "Stygian Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 2,
+          "free": {
+           "upTo": 9
+          }
+         }
+        }
        }
       }
      },
-     "descriptionOnly": "no path: the metamagic (Stygian Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+     "descriptionOnly": "no path: what Stygian Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its grade",
+    "options": [
+     "lesser",
+     "normal",
+     "greater"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "expect": {
+     "specialAttack.0.metamagic.free.upTo": 3
+    },
+    "item": {
+     "grade": "lesser"
+    },
+    "name": "Rod of Metamagic, Stygian (lesser)",
+    "price": 9000,
+    "choices": {
+     "grade": "lesser"
+    }
+   }
+  ]
  },
  "Rod of Metamagic, Tumultuous": {
   "data": {
@@ -133,21 +498,94 @@
      "name": "Rod of Metamagic, Tumultuous",
      "description": "The wielder of this metamagic rod can cast up to three spells per day that scatter the targets as though using the Tumultuous Spell feat.",
      "adjustments": {
-      "specialAttack": {
-       "name": "Rod of Metamagic, Tumultuous",
-       "description": "Tumultuous Spell on a spell, without raising its level or casting time; up to three spells per day",
-       "charges": {
-        "total": 3,
-        "current": 3,
-        "per": "day",
-        "label": "uses"
+      "{choice:grade}": {
+       "lesser": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Tumultuous (lesser)",
+         "description": "Tumultuous Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 3
+          }
+         }
+        }
+       },
+       "normal": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Tumultuous (normal)",
+         "description": "Tumultuous Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 6
+          }
+         }
+        }
+       },
+       "greater": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Tumultuous (greater)",
+         "description": "Tumultuous Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 9
+          }
+         }
+        }
        }
       }
      },
-     "descriptionOnly": "no path: the metamagic (Tumultuous Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+     "descriptionOnly": "no path: what Tumultuous Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its grade",
+    "options": [
+     "lesser",
+     "normal",
+     "greater"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "expect": {
+     "specialAttack.0.metamagic.free.upTo": 3
+    },
+    "item": {
+     "grade": "lesser"
+    },
+    "name": "Rod of Metamagic, Tumultuous (lesser)",
+    "price": 3000,
+    "choices": {
+     "grade": "lesser"
+    }
+   }
+  ]
  },
  "Rod of Vicious Ghosts": {}
 }

@@ -263,21 +263,94 @@
      "name": "Rod of Metamagic, Bouncing",
      "description": "The wielder can cast up to three spells per day that bounce as though using the Bouncing Spell feat ( Advanced Player’s Guide).",
      "adjustments": {
-      "specialAttack": {
-       "name": "Rod of Metamagic, Bouncing",
-       "description": "Bouncing Spell on a spell, without raising its level or casting time; up to three spells per day",
-       "charges": {
-        "total": 3,
-        "current": 3,
-        "per": "day",
-        "label": "uses"
+      "{choice:grade}": {
+       "lesser": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Bouncing (lesser)",
+         "description": "Bouncing Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 3
+          }
+         }
+        }
+       },
+       "normal": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Bouncing (normal)",
+         "description": "Bouncing Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 6
+          }
+         }
+        }
+       },
+       "greater": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Bouncing (greater)",
+         "description": "Bouncing Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 9
+          }
+         }
+        }
        }
       }
      },
-     "descriptionOnly": "no path: the metamagic (Bouncing Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+     "descriptionOnly": "no path: what Bouncing Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its grade",
+    "options": [
+     "lesser",
+     "normal",
+     "greater"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "expect": {
+     "specialAttack.0.metamagic.free.upTo": 3
+    },
+    "item": {
+     "grade": "lesser"
+    },
+    "name": "Rod of Metamagic, Bouncing (lesser)",
+    "price": 3000,
+    "choices": {
+     "grade": "lesser"
+    }
+   }
+  ]
  },
  "Rod of Metamagic, Burning": {
   "data": {
@@ -286,21 +359,94 @@
      "name": "Rod of Metamagic, Burning",
      "description": "The wielder can cast up to three spells per day that deal extra acid or fire damage as though using the Burning Spell feat (Ultimate Magic).",
      "adjustments": {
-      "specialAttack": {
-       "name": "Rod of Metamagic, Burning",
-       "description": "Burning Spell on a spell, without raising its level or casting time; up to three spells per day",
-       "charges": {
-        "total": 3,
-        "current": 3,
-        "per": "day",
-        "label": "uses"
+      "{choice:grade}": {
+       "lesser": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Burning (lesser)",
+         "description": "Burning Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 2,
+          "free": {
+           "upTo": 3
+          }
+         }
+        }
+       },
+       "normal": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Burning (normal)",
+         "description": "Burning Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 2,
+          "free": {
+           "upTo": 6
+          }
+         }
+        }
+       },
+       "greater": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Burning (greater)",
+         "description": "Burning Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 2,
+          "free": {
+           "upTo": 9
+          }
+         }
+        }
        }
       }
      },
-     "descriptionOnly": "no path: the metamagic (Burning Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+     "descriptionOnly": "no path: what Burning Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its grade",
+    "options": [
+     "lesser",
+     "normal",
+     "greater"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "expect": {
+     "specialAttack.0.metamagic.free.upTo": 3
+    },
+    "item": {
+     "grade": "lesser"
+    },
+    "name": "Rod of Metamagic, Burning (lesser)",
+    "price": 9000,
+    "choices": {
+     "grade": "lesser"
+    }
+   }
+  ]
  },
  "Rod of Metamagic, Concussive": {
   "data": {
@@ -309,21 +455,94 @@
      "name": "Rod of Metamagic, Concussive",
      "description": "Up to three times per day the wielder can cast a spell with the sonic descriptor that causes those who take damage from that spell to take a –2 penalty on attack rolls, saving throws, skill checks, and ability checks for a number of rounds equal to the actual spell level of the spell cast as though using the Concussive Spell feat (Ultimate Magic).",
      "adjustments": {
-      "specialAttack": {
-       "name": "Rod of Metamagic, Concussive",
-       "description": "Concussive Spell on a spell, without raising its level or casting time; up to three spells per day",
-       "charges": {
-        "total": 3,
-        "current": 3,
-        "per": "day",
-        "label": "uses"
+      "{choice:grade}": {
+       "lesser": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Concussive (lesser)",
+         "description": "Concussive Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 2,
+          "free": {
+           "upTo": 3
+          }
+         }
+        }
+       },
+       "normal": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Concussive (normal)",
+         "description": "Concussive Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 2,
+          "free": {
+           "upTo": 6
+          }
+         }
+        }
+       },
+       "greater": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Concussive (greater)",
+         "description": "Concussive Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 2,
+          "free": {
+           "upTo": 9
+          }
+         }
+        }
        }
       }
      },
-     "descriptionOnly": "no path: the metamagic (Concussive Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th); the –2 penalty it gives is the damaged creatures'"
+     "descriptionOnly": "no path: what Concussive Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its grade",
+    "options": [
+     "lesser",
+     "normal",
+     "greater"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "expect": {
+     "specialAttack.0.metamagic.free.upTo": 3
+    },
+    "item": {
+     "grade": "lesser"
+    },
+    "name": "Rod of Metamagic, Concussive (lesser)",
+    "price": 9000,
+    "choices": {
+     "grade": "lesser"
+    }
+   }
+  ]
  },
  "Rod of Metamagic, Dazing": {
   "data": {
@@ -332,21 +551,94 @@
      "name": "Rod of Metamagic, Dazing",
      "description": "The wielder can cast up to three spells per day that daze affected creatures as though using the Dazing Spell feat (Advanced Player’s Guide).",
      "adjustments": {
-      "specialAttack": {
-       "name": "Rod of Metamagic, Dazing",
-       "description": "Dazing Spell on a spell, without raising its level or casting time; up to three spells per day",
-       "charges": {
-        "total": 3,
-        "current": 3,
-        "per": "day",
-        "label": "uses"
+      "{choice:grade}": {
+       "lesser": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Dazing (lesser)",
+         "description": "Dazing Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 3,
+          "free": {
+           "upTo": 3
+          }
+         }
+        }
+       },
+       "normal": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Dazing (normal)",
+         "description": "Dazing Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 3,
+          "free": {
+           "upTo": 6
+          }
+         }
+        }
+       },
+       "greater": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Dazing (greater)",
+         "description": "Dazing Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 3,
+          "free": {
+           "upTo": 9
+          }
+         }
+        }
        }
       }
      },
-     "descriptionOnly": "no path: the metamagic (Dazing Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+     "descriptionOnly": "no path: what Dazing Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its grade",
+    "options": [
+     "lesser",
+     "normal",
+     "greater"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "expect": {
+     "specialAttack.0.metamagic.free.upTo": 3
+    },
+    "item": {
+     "grade": "lesser"
+    },
+    "name": "Rod of Metamagic, Dazing (lesser)",
+    "price": 14000,
+    "choices": {
+     "grade": "lesser"
+    }
+   }
+  ]
  },
  "Rod of Metamagic, Disruptive": {
   "data": {
@@ -355,21 +647,94 @@
      "name": "Rod of Metamagic, Disruptive",
      "description": "The wielder can cast up to three spells per day that are disruptive as though using the Disruptive Spell feat (Advanced Player’s Guide).",
      "adjustments": {
-      "specialAttack": {
-       "name": "Rod of Metamagic, Disruptive",
-       "description": "Disruptive Spell on a spell, without raising its level or casting time; up to three spells per day",
-       "charges": {
-        "total": 3,
-        "current": 3,
-        "per": "day",
-        "label": "uses"
+      "{choice:grade}": {
+       "lesser": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Disruptive (lesser)",
+         "description": "Disruptive Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 3
+          }
+         }
+        }
+       },
+       "normal": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Disruptive (normal)",
+         "description": "Disruptive Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 6
+          }
+         }
+        }
+       },
+       "greater": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Disruptive (greater)",
+         "description": "Disruptive Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 9
+          }
+         }
+        }
        }
       }
      },
-     "descriptionOnly": "no path: the metamagic (Disruptive Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+     "descriptionOnly": "no path: what Disruptive Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its grade",
+    "options": [
+     "lesser",
+     "normal",
+     "greater"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "expect": {
+     "specialAttack.0.metamagic.free.upTo": 3
+    },
+    "item": {
+     "grade": "lesser"
+    },
+    "name": "Rod of Metamagic, Disruptive (lesser)",
+    "price": 3000,
+    "choices": {
+     "grade": "lesser"
+    }
+   }
+  ]
  },
  "Rod of Metamagic, Echoing": {
   "data": {
@@ -378,21 +743,94 @@
      "name": "Rod of Metamagic, Echoing",
      "description": "The wielder can cast up to three spells per day that can be cast an additional time that day as if using the Echoing Spell feat (Ultimate Magic).",
      "adjustments": {
-      "specialAttack": {
-       "name": "Rod of Metamagic, Echoing",
-       "description": "Echoing Spell on a spell, without raising its level or casting time; up to three spells per day",
-       "charges": {
-        "total": 3,
-        "current": 3,
-        "per": "day",
-        "label": "uses"
+      "{choice:grade}": {
+       "lesser": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Echoing (lesser)",
+         "description": "Echoing Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 3,
+          "free": {
+           "upTo": 3
+          }
+         }
+        }
+       },
+       "normal": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Echoing (normal)",
+         "description": "Echoing Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 3,
+          "free": {
+           "upTo": 6
+          }
+         }
+        }
+       },
+       "greater": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Echoing (greater)",
+         "description": "Echoing Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 3,
+          "free": {
+           "upTo": 9
+          }
+         }
+        }
        }
       }
      },
-     "descriptionOnly": "no path: the metamagic (Echoing Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+     "descriptionOnly": "no path: what Echoing Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its grade",
+    "options": [
+     "lesser",
+     "normal",
+     "greater"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "expect": {
+     "specialAttack.0.metamagic.free.upTo": 3
+    },
+    "item": {
+     "grade": "lesser"
+    },
+    "name": "Rod of Metamagic, Echoing (lesser)",
+    "price": 14000,
+    "choices": {
+     "grade": "lesser"
+    }
+   }
+  ]
  },
  "Rod of Metamagic, Ectoplasmic": {
   "data": {
@@ -401,21 +839,94 @@
      "name": "Rod of Metamagic, Ectoplasmic",
      "description": "The wielder can cast up to three spells per day that have full effect against incorporeal creatures, as though she were using the Ectoplasmic Spell feat (Advanced Player’s Guide 158).",
      "adjustments": {
-      "specialAttack": {
-       "name": "Rod of Metamagic, Ectoplasmic",
-       "description": "Ectoplasmic Spell on a spell, without raising its level or casting time; up to three spells per day",
-       "charges": {
-        "total": 3,
-        "current": 3,
-        "per": "day",
-        "label": "uses"
+      "{choice:grade}": {
+       "lesser": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Ectoplasmic (lesser)",
+         "description": "Ectoplasmic Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 3
+          }
+         }
+        }
+       },
+       "normal": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Ectoplasmic (normal)",
+         "description": "Ectoplasmic Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 6
+          }
+         }
+        }
+       },
+       "greater": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Ectoplasmic (greater)",
+         "description": "Ectoplasmic Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 9
+          }
+         }
+        }
        }
       }
      },
-     "descriptionOnly": "no path: the metamagic (Ectoplasmic Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+     "descriptionOnly": "no path: what Ectoplasmic Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its grade",
+    "options": [
+     "lesser",
+     "normal",
+     "greater"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "expect": {
+     "specialAttack.0.metamagic.free.upTo": 3
+    },
+    "item": {
+     "grade": "lesser"
+    },
+    "name": "Rod of Metamagic, Ectoplasmic (lesser)",
+    "price": 3000,
+    "choices": {
+     "grade": "lesser"
+    }
+   }
+  ]
  },
  "Rod of Metamagic, Elemental": {
   "data": {
@@ -424,21 +935,94 @@
      "name": "Rod of Metamagic, Elemental",
      "description": "Each elemental metamagic rod is built with the power to control and transform a specific energy type (acid, cold, electricity, or fire). The wielder can cast up to three spells per day that deal damage of the rod’s energy type instead of the spell’s normal damage type, as though using the Elemental Spell feat (Advanced Player’s Guide). For example, an elemental metamagic rod (cold) always makes spells deal cold damage.",
      "adjustments": {
-      "specialAttack": {
-       "name": "Rod of Metamagic, Elemental",
-       "description": "Elemental Spell on a spell, without raising its level or casting time; up to three spells per day",
-       "charges": {
-        "total": 3,
-        "current": 3,
-        "per": "day",
-        "label": "uses"
+      "{choice:grade}": {
+       "lesser": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Elemental (lesser)",
+         "description": "Elemental Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 3
+          }
+         }
+        }
+       },
+       "normal": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Elemental (normal)",
+         "description": "Elemental Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 6
+          }
+         }
+        }
+       },
+       "greater": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Elemental (greater)",
+         "description": "Elemental Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 9
+          }
+         }
+        }
        }
       }
      },
-     "descriptionOnly": "no path: the metamagic (Elemental Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+     "descriptionOnly": "no path: what Elemental Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its grade",
+    "options": [
+     "lesser",
+     "normal",
+     "greater"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "expect": {
+     "specialAttack.0.metamagic.free.upTo": 3
+    },
+    "item": {
+     "grade": "lesser"
+    },
+    "name": "Rod of Metamagic, Elemental (lesser)",
+    "price": 3000,
+    "choices": {
+     "grade": "lesser"
+    }
+   }
+  ]
  },
  "Rod of Metamagic, Flaring": {
   "data": {
@@ -447,21 +1031,94 @@
      "name": "Rod of Metamagic, Flaring",
      "description": "The wielder can cast up to three spells per day with the electricity, fire, or light descriptor that dazzle creatures that take damage from that spell for a number of rounds equal to the actual level of that spell as though using the Flaring Spell feat (Ultimate Magic).",
      "adjustments": {
-      "specialAttack": {
-       "name": "Rod of Metamagic, Flaring",
-       "description": "Flaring Spell on a spell, without raising its level or casting time; up to three spells per day",
-       "charges": {
-        "total": 3,
-        "current": 3,
-        "per": "day",
-        "label": "uses"
+      "{choice:grade}": {
+       "lesser": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Flaring (lesser)",
+         "description": "Flaring Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 3
+          }
+         }
+        }
+       },
+       "normal": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Flaring (normal)",
+         "description": "Flaring Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 6
+          }
+         }
+        }
+       },
+       "greater": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Flaring (greater)",
+         "description": "Flaring Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 9
+          }
+         }
+        }
        }
       }
      },
-     "descriptionOnly": "no path: the metamagic (Flaring Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+     "descriptionOnly": "no path: what Flaring Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its grade",
+    "options": [
+     "lesser",
+     "normal",
+     "greater"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "expect": {
+     "specialAttack.0.metamagic.free.upTo": 3
+    },
+    "item": {
+     "grade": "lesser"
+    },
+    "name": "Rod of Metamagic, Flaring (lesser)",
+    "price": 3000,
+    "choices": {
+     "grade": "lesser"
+    }
+   }
+  ]
  },
  "Rod of Metamagic, Focused": {
   "data": {
@@ -470,21 +1127,94 @@
      "name": "Rod of Metamagic, Focused",
      "description": "The wielder can cast up to three spells per day that are focused as though using the Focused Spell feat (Advanced Player’s Guide 160).",
      "adjustments": {
-      "specialAttack": {
-       "name": "Rod of Metamagic, Focused",
-       "description": "Focused Spell on a spell, without raising its level or casting time; up to three spells per day",
-       "charges": {
-        "total": 3,
-        "current": 3,
-        "per": "day",
-        "label": "uses"
+      "{choice:grade}": {
+       "lesser": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Focused (lesser)",
+         "description": "Focused Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 3
+          }
+         }
+        }
+       },
+       "normal": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Focused (normal)",
+         "description": "Focused Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 6
+          }
+         }
+        }
+       },
+       "greater": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Focused (greater)",
+         "description": "Focused Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 9
+          }
+         }
+        }
        }
       }
      },
-     "descriptionOnly": "no path: the metamagic (Focused Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+     "descriptionOnly": "no path: what Focused Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its grade",
+    "options": [
+     "lesser",
+     "normal",
+     "greater"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "expect": {
+     "specialAttack.0.metamagic.free.upTo": 3
+    },
+    "item": {
+     "grade": "lesser"
+    },
+    "name": "Rod of Metamagic, Focused (lesser)",
+    "price": 3000,
+    "choices": {
+     "grade": "lesser"
+    }
+   }
+  ]
  },
  "Rod of Metamagic, Intensified": {
   "data": {
@@ -493,21 +1223,94 @@
      "name": "Rod of Metamagic, Intensified",
      "description": "The wielder can cast up to three spells per day that are intensified as though using the Intensified Spell feat (Advanced Player’s Guide).",
      "adjustments": {
-      "specialAttack": {
-       "name": "Rod of Metamagic, Intensified",
-       "description": "Intensified Spell on a spell, without raising its level or casting time; up to three spells per day",
-       "charges": {
-        "total": 3,
-        "current": 3,
-        "per": "day",
-        "label": "uses"
+      "{choice:grade}": {
+       "lesser": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Intensified (lesser)",
+         "description": "Intensified Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 3
+          }
+         }
+        }
+       },
+       "normal": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Intensified (normal)",
+         "description": "Intensified Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 6
+          }
+         }
+        }
+       },
+       "greater": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Intensified (greater)",
+         "description": "Intensified Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 9
+          }
+         }
+        }
        }
       }
      },
-     "descriptionOnly": "no path: the metamagic (Intensified Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+     "descriptionOnly": "no path: what Intensified Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its grade",
+    "options": [
+     "lesser",
+     "normal",
+     "greater"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "expect": {
+     "specialAttack.0.metamagic.free.upTo": 3
+    },
+    "item": {
+     "grade": "lesser"
+    },
+    "name": "Rod of Metamagic, Intensified (lesser)",
+    "price": 3000,
+    "choices": {
+     "grade": "lesser"
+    }
+   }
+  ]
  },
  "Rod of Metamagic, Lingering": {
   "data": {
@@ -516,21 +1319,94 @@
      "name": "Rod of Metamagic, Lingering",
      "description": "The wielder can cast up to three spells per day that linger for 1 round as though using the Lingering Spell feat (Advanced Player’s Guide).",
      "adjustments": {
-      "specialAttack": {
-       "name": "Rod of Metamagic, Lingering",
-       "description": "Lingering Spell on a spell, without raising its level or casting time; up to three spells per day",
-       "charges": {
-        "total": 3,
-        "current": 3,
-        "per": "day",
-        "label": "uses"
+      "{choice:grade}": {
+       "lesser": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Lingering (lesser)",
+         "description": "Lingering Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 3
+          }
+         }
+        }
+       },
+       "normal": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Lingering (normal)",
+         "description": "Lingering Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 6
+          }
+         }
+        }
+       },
+       "greater": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Lingering (greater)",
+         "description": "Lingering Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 9
+          }
+         }
+        }
        }
       }
      },
-     "descriptionOnly": "no path: the metamagic (Lingering Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+     "descriptionOnly": "no path: what Lingering Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its grade",
+    "options": [
+     "lesser",
+     "normal",
+     "greater"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "expect": {
+     "specialAttack.0.metamagic.free.upTo": 3
+    },
+    "item": {
+     "grade": "lesser"
+    },
+    "name": "Rod of Metamagic, Lingering (lesser)",
+    "price": 3000,
+    "choices": {
+     "grade": "lesser"
+    }
+   }
+  ]
  },
  "Rod of Metamagic, Merciful": {
   "data": {
@@ -539,21 +1415,94 @@
      "name": "Rod of Metamagic, Merciful",
      "description": "The wielder can cast up to three spells per day that deal nonlethal damage as though using the Merciful Spell feat (Advanced Player’s Guide).",
      "adjustments": {
-      "specialAttack": {
-       "name": "Rod of Metamagic, Merciful",
-       "description": "Merciful Spell on a spell, without raising its level or casting time; up to three spells per day",
-       "charges": {
-        "total": 3,
-        "current": 3,
-        "per": "day",
-        "label": "uses"
+      "{choice:grade}": {
+       "lesser": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Merciful (lesser)",
+         "description": "Merciful Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 0,
+          "free": {
+           "upTo": 3
+          }
+         }
+        }
+       },
+       "normal": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Merciful (normal)",
+         "description": "Merciful Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 0,
+          "free": {
+           "upTo": 6
+          }
+         }
+        }
+       },
+       "greater": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Merciful (greater)",
+         "description": "Merciful Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 0,
+          "free": {
+           "upTo": 9
+          }
+         }
+        }
        }
       }
      },
-     "descriptionOnly": "no path: the metamagic (Merciful Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+     "descriptionOnly": "no path: what Merciful Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its grade",
+    "options": [
+     "lesser",
+     "normal",
+     "greater"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "expect": {
+     "specialAttack.0.metamagic.free.upTo": 3
+    },
+    "item": {
+     "grade": "lesser"
+    },
+    "name": "Rod of Metamagic, Merciful (lesser)",
+    "price": 1500,
+    "choices": {
+     "grade": "lesser"
+    }
+   }
+  ]
  },
  "Rod of Metamagic, Persistent": {
   "data": {
@@ -562,21 +1511,94 @@
      "name": "Rod of Metamagic, Persistent",
      "description": "The wielder can cast up to three spells per day as though using the Persistent Spell feat (Advanced Player’s Guide).",
      "adjustments": {
-      "specialAttack": {
-       "name": "Rod of Metamagic, Persistent",
-       "description": "Persistent Spell on a spell, without raising its level or casting time; up to three spells per day",
-       "charges": {
-        "total": 3,
-        "current": 3,
-        "per": "day",
-        "label": "uses"
+      "{choice:grade}": {
+       "lesser": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Persistent (lesser)",
+         "description": "Persistent Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 2,
+          "free": {
+           "upTo": 3
+          }
+         }
+        }
+       },
+       "normal": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Persistent (normal)",
+         "description": "Persistent Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 2,
+          "free": {
+           "upTo": 6
+          }
+         }
+        }
+       },
+       "greater": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Persistent (greater)",
+         "description": "Persistent Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 2,
+          "free": {
+           "upTo": 9
+          }
+         }
+        }
        }
       }
      },
-     "descriptionOnly": "no path: the metamagic (Persistent Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+     "descriptionOnly": "no path: what Persistent Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its grade",
+    "options": [
+     "lesser",
+     "normal",
+     "greater"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "expect": {
+     "specialAttack.0.metamagic.free.upTo": 3
+    },
+    "item": {
+     "grade": "lesser"
+    },
+    "name": "Rod of Metamagic, Persistent (lesser)",
+    "price": 9000,
+    "choices": {
+     "grade": "lesser"
+    }
+   }
+  ]
  },
  "Rod of Metamagic, Piercing": {
   "data": {
@@ -585,21 +1607,94 @@
      "name": "Rod of Metamagic, Piercing",
      "description": "The wielder can cast up to three spells per day that overcome the spell resistance of a target as though use the Piercing Spell feat (Ultimate Magic).",
      "adjustments": {
-      "specialAttack": {
-       "name": "Rod of Metamagic, Piercing",
-       "description": "Piercing Spell on a spell, without raising its level or casting time; up to three spells per day",
-       "charges": {
-        "total": 3,
-        "current": 3,
-        "per": "day",
-        "label": "uses"
+      "{choice:grade}": {
+       "lesser": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Piercing (lesser)",
+         "description": "Piercing Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 3
+          }
+         }
+        }
+       },
+       "normal": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Piercing (normal)",
+         "description": "Piercing Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 6
+          }
+         }
+        }
+       },
+       "greater": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Piercing (greater)",
+         "description": "Piercing Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 9
+          }
+         }
+        }
        }
       }
      },
-     "descriptionOnly": "no path: the metamagic (Piercing Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+     "descriptionOnly": "no path: what Piercing Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its grade",
+    "options": [
+     "lesser",
+     "normal",
+     "greater"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "expect": {
+     "specialAttack.0.metamagic.free.upTo": 3
+    },
+    "item": {
+     "grade": "lesser"
+    },
+    "name": "Rod of Metamagic, Piercing (lesser)",
+    "price": 3000,
+    "choices": {
+     "grade": "lesser"
+    }
+   }
+  ]
  },
  "Rod of Metamagic, Reach": {
   "data": {
@@ -608,21 +1703,94 @@
      "name": "Rod of Metamagic, Reach",
      "description": "The wielder can cast up to three spells per day with a onestep increase in their range category (such as from close to medium, or medium to long) as though using the Reach Spell feat (Advanced Player’s Guide).",
      "adjustments": {
-      "specialAttack": {
-       "name": "Rod of Metamagic, Reach",
-       "description": "Reach Spell on a spell, without raising its level or casting time; up to three spells per day",
-       "charges": {
-        "total": 3,
-        "current": 3,
-        "per": "day",
-        "label": "uses"
+      "{choice:grade}": {
+       "lesser": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Reach (lesser)",
+         "description": "Reach Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 3
+          }
+         }
+        }
+       },
+       "normal": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Reach (normal)",
+         "description": "Reach Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 6
+          }
+         }
+        }
+       },
+       "greater": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Reach (greater)",
+         "description": "Reach Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 9
+          }
+         }
+        }
        }
       }
      },
-     "descriptionOnly": "no path: the metamagic (Reach Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+     "descriptionOnly": "no path: what Reach Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its grade",
+    "options": [
+     "lesser",
+     "normal",
+     "greater"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "expect": {
+     "specialAttack.0.metamagic.free.upTo": 3
+    },
+    "item": {
+     "grade": "lesser"
+    },
+    "name": "Rod of Metamagic, Reach (lesser)",
+    "price": 3000,
+    "choices": {
+     "grade": "lesser"
+    }
+   }
+  ]
  },
  "Rod of Metamagic, Rime": {
   "data": {
@@ -631,21 +1799,94 @@
      "name": "Rod of Metamagic, Rime",
      "description": "The wielder can cast up to three spells with the cold descriptor per day that entangle creatures that take cold damage from that spell for a number of rounds equal to the spell’s actual level as though using the Rime Spell feat (Ultimate Magic).",
      "adjustments": {
-      "specialAttack": {
-       "name": "Rod of Metamagic, Rime",
-       "description": "Rime Spell on a spell, without raising its level or casting time; up to three spells per day",
-       "charges": {
-        "total": 3,
-        "current": 3,
-        "per": "day",
-        "label": "uses"
+      "{choice:grade}": {
+       "lesser": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Rime (lesser)",
+         "description": "Rime Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 3
+          }
+         }
+        }
+       },
+       "normal": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Rime (normal)",
+         "description": "Rime Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 6
+          }
+         }
+        }
+       },
+       "greater": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Rime (greater)",
+         "description": "Rime Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 9
+          }
+         }
+        }
        }
       }
      },
-     "descriptionOnly": "no path: the metamagic (Rime Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+     "descriptionOnly": "no path: what Rime Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its grade",
+    "options": [
+     "lesser",
+     "normal",
+     "greater"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "expect": {
+     "specialAttack.0.metamagic.free.upTo": 3
+    },
+    "item": {
+     "grade": "lesser"
+    },
+    "name": "Rod of Metamagic, Rime (lesser)",
+    "price": 3000,
+    "choices": {
+     "grade": "lesser"
+    }
+   }
+  ]
  },
  "Rod of Metamagic, Selective": {
   "data": {
@@ -654,21 +1895,94 @@
      "name": "Rod of Metamagic, Selective",
      "description": "The wielder can cast up to three spells per day as though using the Selective Spell feat (Advanced Player’s Guide). For each spell, he can select up to four creatures of his choice within the area that are unaffected.",
      "adjustments": {
-      "specialAttack": {
-       "name": "Rod of Metamagic, Selective",
-       "description": "Selective Spell on a spell, without raising its level or casting time; up to three spells per day",
-       "charges": {
-        "total": 3,
-        "current": 3,
-        "per": "day",
-        "label": "uses"
+      "{choice:grade}": {
+       "lesser": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Selective (lesser)",
+         "description": "Selective Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 3
+          }
+         }
+        }
+       },
+       "normal": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Selective (normal)",
+         "description": "Selective Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 6
+          }
+         }
+        }
+       },
+       "greater": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Selective (greater)",
+         "description": "Selective Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 9
+          }
+         }
+        }
        }
       }
      },
-     "descriptionOnly": "no path: the metamagic (Selective Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+     "descriptionOnly": "no path: what Selective Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its grade",
+    "options": [
+     "lesser",
+     "normal",
+     "greater"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "expect": {
+     "specialAttack.0.metamagic.free.upTo": 3
+    },
+    "item": {
+     "grade": "lesser"
+    },
+    "name": "Rod of Metamagic, Selective (lesser)",
+    "price": 3000,
+    "choices": {
+     "grade": "lesser"
+    }
+   }
+  ]
  },
  "Rod of Metamagic, Sickening": {
   "data": {
@@ -677,21 +1991,94 @@
      "name": "Rod of Metamagic, Sickening",
      "description": "The wielder can cast up to three spells per day that sicken affected creatures as though using the Sickening Spell feat (Advanced Player’s Guide).",
      "adjustments": {
-      "specialAttack": {
-       "name": "Rod of Metamagic, Sickening",
-       "description": "Sickening Spell on a spell, without raising its level or casting time; up to three spells per day",
-       "charges": {
-        "total": 3,
-        "current": 3,
-        "per": "day",
-        "label": "uses"
+      "{choice:grade}": {
+       "lesser": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Sickening (lesser)",
+         "description": "Sickening Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 2,
+          "free": {
+           "upTo": 3
+          }
+         }
+        }
+       },
+       "normal": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Sickening (normal)",
+         "description": "Sickening Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 2,
+          "free": {
+           "upTo": 6
+          }
+         }
+        }
+       },
+       "greater": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Sickening (greater)",
+         "description": "Sickening Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 2,
+          "free": {
+           "upTo": 9
+          }
+         }
+        }
        }
       }
      },
-     "descriptionOnly": "no path: the metamagic (Sickening Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+     "descriptionOnly": "no path: what Sickening Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its grade",
+    "options": [
+     "lesser",
+     "normal",
+     "greater"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "expect": {
+     "specialAttack.0.metamagic.free.upTo": 3
+    },
+    "item": {
+     "grade": "lesser"
+    },
+    "name": "Rod of Metamagic, Sickening (lesser)",
+    "price": 9000,
+    "choices": {
+     "grade": "lesser"
+    }
+   }
+  ]
  },
  "Rod of Metamagic, Thanatopic": {
   "data": {
@@ -700,21 +2087,94 @@
      "name": "Rod of Metamagic, Thanatopic",
      "description": "The wielder can cast up to three spells per day that are affected as though using the Thanatopic Spell feat (Ultimate Magic).",
      "adjustments": {
-      "specialAttack": {
-       "name": "Rod of Metamagic, Thanatopic",
-       "description": "Thanatopic Spell on a spell, without raising its level or casting time; up to three spells per day",
-       "charges": {
-        "total": 3,
-        "current": 3,
-        "per": "day",
-        "label": "uses"
+      "{choice:grade}": {
+       "lesser": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Thanatopic (lesser)",
+         "description": "Thanatopic Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 2,
+          "free": {
+           "upTo": 3
+          }
+         }
+        }
+       },
+       "normal": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Thanatopic (normal)",
+         "description": "Thanatopic Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 2,
+          "free": {
+           "upTo": 6
+          }
+         }
+        }
+       },
+       "greater": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Thanatopic (greater)",
+         "description": "Thanatopic Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 2,
+          "free": {
+           "upTo": 9
+          }
+         }
+        }
        }
       }
      },
-     "descriptionOnly": "no path: the metamagic (Thanatopic Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+     "descriptionOnly": "no path: what Thanatopic Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its grade",
+    "options": [
+     "lesser",
+     "normal",
+     "greater"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "expect": {
+     "specialAttack.0.metamagic.free.upTo": 3
+    },
+    "item": {
+     "grade": "lesser"
+    },
+    "name": "Rod of Metamagic, Thanatopic (lesser)",
+    "price": 9000,
+    "choices": {
+     "grade": "lesser"
+    }
+   }
+  ]
  },
  "Rod of Metamagic, Threnodic": {
   "data": {
@@ -723,21 +2183,94 @@
      "name": "Rod of Metamagic, Threnodic",
      "description": "The wielder can cast up to three spells per day that are affected as though by the Threnodic Spell feat (Ultimate Magic).",
      "adjustments": {
-      "specialAttack": {
-       "name": "Rod of Metamagic, Threnodic",
-       "description": "Threnodic Spell on a spell, without raising its level or casting time; up to three spells per day",
-       "charges": {
-        "total": 3,
-        "current": 3,
-        "per": "day",
-        "label": "uses"
+      "{choice:grade}": {
+       "lesser": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Threnodic (lesser)",
+         "description": "Threnodic Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 2,
+          "free": {
+           "upTo": 3
+          }
+         }
+        }
+       },
+       "normal": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Threnodic (normal)",
+         "description": "Threnodic Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 2,
+          "free": {
+           "upTo": 6
+          }
+         }
+        }
+       },
+       "greater": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Threnodic (greater)",
+         "description": "Threnodic Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 2,
+          "free": {
+           "upTo": 9
+          }
+         }
+        }
        }
       }
      },
-     "descriptionOnly": "no path: the metamagic (Threnodic Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+     "descriptionOnly": "no path: what Threnodic Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its grade",
+    "options": [
+     "lesser",
+     "normal",
+     "greater"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "expect": {
+     "specialAttack.0.metamagic.free.upTo": 3
+    },
+    "item": {
+     "grade": "lesser"
+    },
+    "name": "Rod of Metamagic, Threnodic (lesser)",
+    "price": 9000,
+    "choices": {
+     "grade": "lesser"
+    }
+   }
+  ]
  },
  "Rod of Metamagic, Thundering": {
   "data": {
@@ -746,21 +2279,94 @@
      "name": "Rod of Metamagic, Thundering",
      "description": "The wielder can cast up to three spells per day that deafen affected creatures as though using the Thundering Spell feat (Advanced Player’s Guide).",
      "adjustments": {
-      "specialAttack": {
-       "name": "Rod of Metamagic, Thundering",
-       "description": "Thundering Spell on a spell, without raising its level or casting time; up to three spells per day",
-       "charges": {
-        "total": 3,
-        "current": 3,
-        "per": "day",
-        "label": "uses"
+      "{choice:grade}": {
+       "lesser": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Thundering (lesser)",
+         "description": "Thundering Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 2,
+          "free": {
+           "upTo": 3
+          }
+         }
+        }
+       },
+       "normal": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Thundering (normal)",
+         "description": "Thundering Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 2,
+          "free": {
+           "upTo": 6
+          }
+         }
+        }
+       },
+       "greater": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Thundering (greater)",
+         "description": "Thundering Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 2,
+          "free": {
+           "upTo": 9
+          }
+         }
+        }
        }
       }
      },
-     "descriptionOnly": "no path: the metamagic (Thundering Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+     "descriptionOnly": "no path: what Thundering Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its grade",
+    "options": [
+     "lesser",
+     "normal",
+     "greater"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "expect": {
+     "specialAttack.0.metamagic.free.upTo": 3
+    },
+    "item": {
+     "grade": "lesser"
+    },
+    "name": "Rod of Metamagic, Thundering (lesser)",
+    "price": 9000,
+    "choices": {
+     "grade": "lesser"
+    }
+   }
+  ]
  },
  "Rod of Metamagic, Toppling": {
   "data": {
@@ -769,21 +2375,94 @@
      "name": "Rod of Metamagic, Toppling",
      "description": "The wielder can cast up to three spells with the force descriptor per day that are affected as though the spells were augmented with the Toppling Spell feat (Ultimate Magic).",
      "adjustments": {
-      "specialAttack": {
-       "name": "Rod of Metamagic, Toppling",
-       "description": "Toppling Spell on a spell, without raising its level or casting time; up to three spells per day",
-       "charges": {
-        "total": 3,
-        "current": 3,
-        "per": "day",
-        "label": "uses"
+      "{choice:grade}": {
+       "lesser": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Toppling (lesser)",
+         "description": "Toppling Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 3
+          }
+         }
+        }
+       },
+       "normal": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Toppling (normal)",
+         "description": "Toppling Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 6
+          }
+         }
+        }
+       },
+       "greater": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Toppling (greater)",
+         "description": "Toppling Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 1,
+          "free": {
+           "upTo": 9
+          }
+         }
+        }
        }
       }
      },
-     "descriptionOnly": "no path: the metamagic (Toppling Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+     "descriptionOnly": "no path: what Toppling Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its grade",
+    "options": [
+     "lesser",
+     "normal",
+     "greater"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "expect": {
+     "specialAttack.0.metamagic.free.upTo": 3
+    },
+    "item": {
+     "grade": "lesser"
+    },
+    "name": "Rod of Metamagic, Toppling (lesser)",
+    "price": 3000,
+    "choices": {
+     "grade": "lesser"
+    }
+   }
+  ]
  },
  "Rod of Metamagic, Widen": {
   "data": {
@@ -792,21 +2471,94 @@
      "name": "Rod of Metamagic, Widen",
      "description": "The wielder can cast up to three spells per day that are widened as though using the Widen Spell feat.",
      "adjustments": {
-      "specialAttack": {
-       "name": "Rod of Metamagic, Widen",
-       "description": "Widen Spell on a spell, without raising its level or casting time; up to three spells per day",
-       "charges": {
-        "total": 3,
-        "current": 3,
-        "per": "day",
-        "label": "uses"
+      "{choice:grade}": {
+       "lesser": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Widen (lesser)",
+         "description": "Widen Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 3,
+          "free": {
+           "upTo": 3
+          }
+         }
+        }
+       },
+       "normal": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Widen (normal)",
+         "description": "Widen Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 3,
+          "free": {
+           "upTo": 6
+          }
+         }
+        }
+       },
+       "greater": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Widen (greater)",
+         "description": "Widen Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 3,
+          "free": {
+           "upTo": 9
+          }
+         }
+        }
        }
       }
      },
-     "descriptionOnly": "no path: the metamagic (Widen Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+     "descriptionOnly": "no path: what Widen Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its grade",
+    "options": [
+     "lesser",
+     "normal",
+     "greater"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "expect": {
+     "specialAttack.0.metamagic.free.upTo": 3
+    },
+    "item": {
+     "grade": "lesser"
+    },
+    "name": "Rod of Metamagic, Widen (lesser)",
+    "price": 14000,
+    "choices": {
+     "grade": "lesser"
+    }
+   }
+  ]
  },
  "Rod of Mind Mastery": {},
  "Rod of Nettles": {

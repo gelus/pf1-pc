@@ -383,6 +383,14 @@ export const entryProblems = (entry: LibraryEntry, service: ApplyCharacterServic
   if (entry.kind === 'racial-trait' && !race) return [`${entry.id}: its race (facts.race) is no race of the library`];
   if (!race && !SINGLE_FEATURE.includes(entry.kind)) return [`${entry.id}: the checks of a ${entry.kind} entry are not written yet`];
   if (entry.kind === 'spell') problems.push(...spellProblems(entry));
+  // a metamagic feat keeps the levels its slot takes (Feature.metamagic), or its note says why it is no metamagic of a
+  // spell's own (Spell Perfection changes other metamagic): Burning Spell's "a slot two levels higher" went unread
+  if (entry.kind === 'feat' && (entry.tags || []).includes('Metamagic')) {
+    const feature = (entry.data as {feature?: Feature}).feature;
+    if (feature && !feature.metamagic && !/\bno metamagic:/i.test(String((feature as {descriptionOnly?: unknown}).descriptionOnly ?? ''))) {
+      problems.push(`${entry.id}: a metamagic feat keeps the levels it raises a spell's slot by (metamagic: {"levels": n}, 0 for none), or says "no metamagic:" and why`);
+    }
+  }
   const favored = entry.kind === 'race' ? favoredProblems(entry, (entry.data as RaceData).favoredClassOptions || []) : {options: [], problems: []};
   problems.push(...favored.problems);
   if (!entry.examples?.length) problems.push(`${entry.id}: an example, what the engine gives once it is applied`);

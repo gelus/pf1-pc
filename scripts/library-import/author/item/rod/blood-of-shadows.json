@@ -18,21 +18,94 @@
      "name": "Rod of Metamagic, Eclipsed",
      "description": "The wielder can cast up to three spells per day that alter how the spell raises or lowers the illumination level in their affected areas as though using the Eclipsed Spell feat (see page 25).",
      "adjustments": {
-      "specialAttack": {
-       "name": "Rod of Metamagic, Eclipsed",
-       "description": "Eclipsed Spell on a spell, without raising its level or casting time; up to three spells per day",
-       "charges": {
-        "total": 3,
-        "current": 3,
-        "per": "day",
-        "label": "uses"
+      "{choice:grade}": {
+       "lesser": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Eclipsed (lesser)",
+         "description": "Eclipsed Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 0,
+          "free": {
+           "upTo": 3
+          }
+         }
+        }
+       },
+       "normal": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Eclipsed (normal)",
+         "description": "Eclipsed Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 0,
+          "free": {
+           "upTo": 6
+          }
+         }
+        }
+       },
+       "greater": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Eclipsed (greater)",
+         "description": "Eclipsed Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 0,
+          "free": {
+           "upTo": 9
+          }
+         }
+        }
        }
       }
      },
-     "descriptionOnly": "no path: the metamagic (Eclipsed Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+     "descriptionOnly": "no path: what Eclipsed Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its grade",
+    "options": [
+     "lesser",
+     "normal",
+     "greater"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "expect": {
+     "specialAttack.0.metamagic.free.upTo": 3
+    },
+    "item": {
+     "grade": "lesser"
+    },
+    "name": "Rod of Metamagic, Eclipsed (lesser)",
+    "price": 1500,
+    "choices": {
+     "grade": "lesser"
+    }
+   }
+  ]
  },
  "Rod of Metamagic, Snuffing": {
   "data": {
@@ -41,20 +114,93 @@
      "name": "Rod of Metamagic, Snuffing",
      "description": "The wielder can cast up to three spells per day that extinguish magical and nonmagical sources of light active on the target as though using the Snuffing Spell feat (see page 25).",
      "adjustments": {
-      "specialAttack": {
-       "name": "Rod of Metamagic, Snuffing",
-       "description": "Snuffing Spell on a spell, without raising its level or casting time; up to three spells per day",
-       "charges": {
-        "total": 3,
-        "current": 3,
-        "per": "day",
-        "label": "uses"
+      "{choice:grade}": {
+       "lesser": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Snuffing (lesser)",
+         "description": "Snuffing Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 2,
+          "free": {
+           "upTo": 3
+          }
+         }
+        }
+       },
+       "normal": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Snuffing (normal)",
+         "description": "Snuffing Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 2,
+          "free": {
+           "upTo": 6
+          }
+         }
+        }
+       },
+       "greater": {
+        "specialAttack": {
+         "name": "Rod of Metamagic, Snuffing (greater)",
+         "description": "Snuffing Spell on a spell, without raising its level or casting time; up to three spells per day",
+         "charges": {
+          "total": 3,
+          "current": 3,
+          "per": "day",
+          "label": "uses"
+         },
+         "metamagic": {
+          "levels": 2,
+          "free": {
+           "upTo": 9
+          }
+         }
+        }
        }
       }
      },
-     "descriptionOnly": "no path: the metamagic (Snuffing Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+     "descriptionOnly": "no path: what Snuffing Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its grade",
+    "options": [
+     "lesser",
+     "normal",
+     "greater"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "expect": {
+     "specialAttack.0.metamagic.free.upTo": 3
+    },
+    "item": {
+     "grade": "lesser"
+    },
+    "name": "Rod of Metamagic, Snuffing (lesser)",
+    "price": 9000,
+    "choices": {
+     "grade": "lesser"
+    }
+   }
+  ]
  }
 }

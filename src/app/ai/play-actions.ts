@@ -1,6 +1,7 @@
 import {ApplyCharacterService} from '../apply-character.service';
 import {CombatOption, Feature, Spell, TIME_PASSED, alwaysAvailableCombatOptions, combatOptionLabels} from '../interfaces/character.interface';
 import {SpellCastingType} from '../rules/spell-sources';
+import {freeMetamagic, metamagicNamesIn} from '../rules/metamagic';
 import {currentHpChange} from '../rules/damage-taken';
 import {excludedCombatOptions} from '../rules/defensive-combat';
 import {RestKind, restSummaryText} from '../rules/rest';
@@ -206,22 +207,26 @@ export const castSpell = (
   const onSelf = options.onSelf === true || options.onSelf === 'true';
   // metamagic (rules/metamagic.ts): a prepared caster casts the copy it prepared with it, in its higher slot; a
   // spontaneous one spends a slot the metamagic raises the spell to
-  const metamagic = (Array.isArray(options.metamagic) ? options.metamagic.map(String) : String(options.metamagic ?? '').split(','))
+  const metamagic = (Array.isArray(options.metamagic) ? options.metamagic.map(String) : metamagicNamesIn(service.applied(), String(options.metamagic ?? '')))
     .map(m => m.trim()).filter(Boolean);
   const caster = service.applied()[type][origin];
   let castLevel = level;
   let preparedIndex: number | undefined;
-  if (metamagic.length && caster?.casting === 'prepared') {
-    const same = (a: string[] = []) => a.length === metamagic.length && a.every(m => metamagic.some(n => lower(n) === lower(m)));
+  // (a metamagic rod's is applied as a prepared caster casts, not prepared: the copy prepared has the feats alone)
+  const free = freeMetamagic(service.applied(), metamagic).map(f => lower(f.name));
+  const prepared = metamagic.filter(m => !free.includes(lower(m)));
+  if (caster?.casting === 'prepared' && (prepared.length || free.length)) {
+    const same = (a: string[] = []) => a.length === prepared.length && a.every(m => prepared.some(n => lower(n) === lower(m)));
     const found = (caster.spells || []).flatMap((l, i) => (l?.prepared || []).map((p, j) => ({p, i, j})))
       .find(({p}) => lower(p.name) === lower(spell.name) && same(p.metamagic) && !p.cast);
-    if (!found) return {error: `${spell.name} is not prepared with ${metamagic.join(', ')}: prepare_spells with metamagic first`};
+    if (!found) return {error: prepared.length ? `${spell.name} is not prepared with ${prepared.join(', ')}: prepare_spells with metamagic first` : `${spell.name} is not prepared`};
     castLevel = found.i;
     preparedIndex = found.j;
   }
   return act(service, `cast ${spell.name}`, () => {
     const result = service.cast(type, origin, castLevel, spell, {onSelf, preparedIndex,
-      ...(metamagic.length && caster?.casting !== 'prepared' ? {metamagic, heightenedTo: amountOf(options.heightenedTo) || undefined} : {})});
+      ...(metamagic.length && caster?.casting !== 'prepared' ? {metamagic, heightenedTo: amountOf(options.heightenedTo) || undefined} : {}),
+      ...(free.length && caster?.casting === 'prepared' ? {metamagic: metamagic.filter(m => free.includes(lower(m)))} : {})});
     const slots = service.applied()[type][origin]?.spells?.[result.level]?.perDay;
     return {
       ...(result.spent ? {done: `cast ${spell.name}${result.success ? '' : ' (it failed)'}`} : {error: `${spell.name} was not cast: ${result.reason || 'no slot left'}`}),

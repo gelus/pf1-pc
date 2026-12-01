@@ -60,8 +60,8 @@
 
   <app-spell-form [(spell)]="spell"></app-spell-form>
 
-  <!-- metamagic: the feats to prepare or cast it with, and the slot they take (rules/metamagic.ts) -->
-  @if (original && !openedPrepared() && type === 'spells' && metamagicFeats().length) {
+  <!-- metamagic: the feats to prepare or cast it with, the rods to cast it with, and the slot they take (rules/metamagic.ts) -->
+  @if (original && type === 'spells' && metamagicFeats().length) {
     <div class="metamagic">
       <b>Metamagic</b>
       @for (feat of metamagicFeats(); track feat.id) {

@@ -18,14 +18,31 @@
   "requirements": "Craft Rod, Flaring Spell",
   "cost": "1,500 gp (lesser), 5,500 gp (normal), 12,250 gp (greater)"
  },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "its grade",
+   "options": [
+    "lesser",
+    "normal",
+    "greater"
+   ]
+  }
+ ],
  "examples": [
   {
-   "expect": {},
+   "expect": {
+    "specialAttack.0.metamagic.free.upTo": 3
+   },
    "item": {
     "grade": "lesser"
    },
    "name": "Rod of Metamagic, Flaring (lesser)",
-   "price": 3000
+   "price": 3000,
+   "choices": {
+    "grade": "lesser"
+   }
   }
  ],
  "data": {
@@ -53,18 +70,64 @@
     "name": "Rod of Metamagic, Flaring",
     "description": "The wielder can cast up to three spells per day with the electricity, fire, or light descriptor that dazzle creatures that take damage from that spell for a number of rounds equal to the actual level of that spell as though using the Flaring Spell feat (Ultimate Magic).",
     "adjustments": {
-     "specialAttack": {
-      "name": "Rod of Metamagic, Flaring",
-      "description": "Flaring Spell on a spell, without raising its level or casting time; up to three spells per day",
-      "charges": {
-       "total": 3,
-       "current": 3,
-       "per": "day",
-       "label": "uses"
+     "{choice:grade}": {
+      "lesser": {
+       "specialAttack": {
+        "name": "Rod of Metamagic, Flaring (lesser)",
+        "description": "Flaring Spell on a spell, without raising its level or casting time; up to three spells per day",
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "uses"
+        },
+        "metamagic": {
+         "levels": 1,
+         "free": {
+          "upTo": 3
+         }
+        }
+       }
+      },
+      "normal": {
+       "specialAttack": {
+        "name": "Rod of Metamagic, Flaring (normal)",
+        "description": "Flaring Spell on a spell, without raising its level or casting time; up to three spells per day",
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "uses"
+        },
+        "metamagic": {
+         "levels": 1,
+         "free": {
+          "upTo": 6
+         }
+        }
+       }
+      },
+      "greater": {
+       "specialAttack": {
+        "name": "Rod of Metamagic, Flaring (greater)",
+        "description": "Flaring Spell on a spell, without raising its level or casting time; up to three spells per day",
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "uses"
+        },
+        "metamagic": {
+         "levels": 1,
+         "free": {
+          "upTo": 9
+         }
+        }
+       }
       }
      }
     },
-    "descriptionOnly": "no path: the metamagic (Flaring Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+    "descriptionOnly": "no path: what Flaring Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
    }
   ]
  }

@@ -18,14 +18,31 @@
   "requirements": "Craft Rod, Stable Spell",
   "cost": "1,500 gp (lesser), 5,500 gp (normal), 12,250 gp (greater)"
  },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "its grade",
+   "options": [
+    "lesser",
+    "normal",
+    "greater"
+   ]
+  }
+ ],
  "examples": [
   {
-   "expect": {},
+   "expect": {
+    "specialAttack.0.metamagic.free.upTo": 3
+   },
    "item": {
     "grade": "lesser"
    },
    "name": "Rod of Metamagic, Stable (lesser)",
-   "price": 3000
+   "price": 3000,
+   "choices": {
+    "grade": "lesser"
+   }
   }
  ],
  "data": {
@@ -53,18 +70,61 @@
     "name": "Rod of Metamagic, Stable",
     "description": "Three times per day, the wielder can lower the chance of a spell he casts triggering a primal magic event, as though using the Stable Spell feat.",
     "adjustments": {
-     "specialAttack": {
-      "name": "Rod of Metamagic, Stable",
-      "description": "Stable Spell on a spell, without raising its level or casting time; up to three spells per day",
-      "charges": {
-       "total": 3,
-       "current": 3,
-       "per": "day",
-       "label": "uses"
+     "{choice:grade}": {
+      "lesser": {
+       "specialAttack": {
+        "name": "Rod of Metamagic, Stable (lesser)",
+        "description": "Stable Spell on a spell, without raising its level or casting time; up to three spells per day",
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "uses"
+        },
+        "metamagic": {
+         "free": {
+          "upTo": 3
+         }
+        }
+       }
+      },
+      "normal": {
+       "specialAttack": {
+        "name": "Rod of Metamagic, Stable (normal)",
+        "description": "Stable Spell on a spell, without raising its level or casting time; up to three spells per day",
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "uses"
+        },
+        "metamagic": {
+         "free": {
+          "upTo": 6
+         }
+        }
+       }
+      },
+      "greater": {
+       "specialAttack": {
+        "name": "Rod of Metamagic, Stable (greater)",
+        "description": "Stable Spell on a spell, without raising its level or casting time; up to three spells per day",
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "uses"
+        },
+        "metamagic": {
+         "free": {
+          "upTo": 9
+         }
+        }
+       }
       }
      }
     },
-    "descriptionOnly": "no path: the metamagic (Stable Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+    "descriptionOnly": "no path: what Stable Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
    }
   ]
  }

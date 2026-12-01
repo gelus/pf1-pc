@@ -1,4 +1,4 @@
-import {metamagicName, metamagicSlot} from './rules/metamagic';
+import {freeMetamagic, metamagicName, metamagicSlot} from './rules/metamagic';
 import {parseSenses, sensesOf} from './rules/senses';
 import {characterLevel} from './utils/classlevel.class';
 import {advancesWithMaster, companionLevel} from './rules/companions';
@@ -338,6 +338,17 @@ export const derivedConcentration = (entry: AdjustmentMapEntry): AdjustmentMapEn
   entry.variant === undefined && /^(spells|spellLikeAbilities)\.[^.]+\.casterLevel$/.test(entry.adjusting)
     ? [{...entry, adjusting: entry.adjusting.replace(/casterLevel$/, 'concentration')}]
     : [];
+
+// the entries a feature gives in a list the sheet shows (a special attack, a condition, a feat), each with an id: its
+// own, or one made of its place, "<feature id>::<path>::<index>" ("-" for a single entry), so the sheet can spend its
+// uses or turn it on (rawFeature finds it by its place). the entry is copied for it: the raw character is never changed
+const GIVEN_LISTS = new Set(['feats', 'specialAttack', 'defensiveAbilities', 'specialQuality', 'conditions', 'traits', 'drawbacks']);
+const givenWithIds = (value: unknown, featureId: string | undefined, path: string): unknown => {
+  if (!featureId || !GIVEN_LISTS.has(path)) return value;
+  const withId = (entry: unknown, at: string) => entry && typeof entry === 'object' && !Array.isArray(entry) && !(entry as {id?: unknown}).id
+    ? {...entry as object, id: `${featureId}::${path}::${at}`} : entry;
+  return Array.isArray(value) ? value.map((entry, i) => withId(entry, String(i))) : withId(value, '-');
+};
 
 @Injectable({
   providedIn: 'root'
@@ -1942,7 +1953,7 @@ export class ApplyCharacterService {
             if (!checkConditionals(rawAdj, this.activeFeatureNames)) continue;
 
             const isWrapper = isAdjustmentWrapperObject(rawAdj);
-            const value = isWrapper ? rawAdj.value : rawAdj;
+            const value = givenWithIds(isWrapper ? rawAdj.value : rawAdj, feature.id, rawKey);
             const type = isWrapper ? (rawAdj.type || '') : '';
             const mode = modeOf(rawAdj);
 
@@ -2026,7 +2037,19 @@ export class ApplyCharacterService {
       }
       return undefined;
     };
-    return find(this.raw()) || feature;
+    const found = find(this.raw());
+    if (found) return found;
+    // an entry another feature gives with no id of its own (an item's Sworn Enemy, a rod's metamagic): the one at its
+    // place in its feature's adjustments, see givenWithIds
+    const at = /^(.*)::([^:]+)::(\d+|-)$/.exec(feature.id);
+    if (at) {
+      const parent = this.rawFeature({id: at[1]} as {id?: string, adjustments?: {[path: string]: unknown}});
+      const given = parent?.adjustments?.[at[2]];
+      const value = isAdjustmentWrapperObject(given) ? (given as {value?: unknown}).value : given;
+      const entry = at[3] === '-' ? value : Array.isArray(value) ? value[Number(at[3])] : undefined;
+      if (entry && typeof entry === 'object' && parent !== feature as unknown) return entry as T;
+    }
+    return feature;
   }
 
   // turns a feature on or off, spends a use of it or gives its uses back, on the raw character (see rawFeature)
@@ -2243,6 +2266,8 @@ export class ApplyCharacterService {
     const spell = own >= 0 ? caster?.spells[own]?.spells.find(named) : undefined;
     if (!caster || !level || !spell) return 'not on the list of the caster';
     if (metamagic.length) {
+      const free = freeMetamagic(this.applied(), metamagic);
+      if (free.length) return `${free.map(f => f.name).join(', ')} is applied as the spell is cast, not as it is prepared`;
       const raised = metamagicSlot(this.applied(), own, metamagic, levelIndex);
       if (raised.error) return raised.error;
       if (raised.level !== levelIndex) return `${metamagicName(spell.name, metamagic)} takes a level ${raised.level} slot`;
@@ -2307,8 +2332,11 @@ export class ApplyCharacterService {
     const result: CastResult = {spell: spell.name, origin, level: levelIndex, spent: false, success: false};
     const finish = (): CastResult => { this.lastCast.set(result); return result; };
     const caster = this.applied()[type][origin];
-    // a spontaneous caster's metamagic: the slot it raises the spell to, its casting time a full-round action
+    // a spontaneous caster's metamagic: the slot it raises the spell to, its casting time a full-round action. a
+    // prepared caster's was chosen as it prepared, but for a free one (a metamagic rod's), applied as it casts, held
+    // to the spell's own level
     const metamagic = options.metamagic || [];
+    const free = type === 'spells' ? freeMetamagic(this.applied(), metamagic) : [];
     if (metamagic.length && type === 'spells' && caster?.casting !== 'prepared') {
       const raised = metamagicSlot(this.applied(), levelIndex, metamagic, options.heightenedTo);
       if (raised.error) {
@@ -2319,6 +2347,20 @@ export class ApplyCharacterService {
       result.level = levelIndex;
       result.spell = metamagicName(spell.name, metamagic);
       result.note = 'cast as a full-round action (a standard action spell), unless a metamagic says otherwise (Quicken Spell)';
+    } else if (metamagic.length && type === 'spells') {
+      if (free.length < metamagic.length) {
+        result.reason = `a prepared spell's metamagic feats are those it was prepared with: only a metamagic rod is applied as it is cast (${metamagic.filter(n => !free.some(f => f.name === n)).join(', ')})`;
+        return finish();
+      }
+      const prepared = this.raw().spells[origin]?.spells?.[levelIndex]?.prepared || [];
+      const own = (options.preparedIndex !== undefined ? prepared[options.preparedIndex]
+        : prepared.find(p => p.name.toLowerCase() === spell.name.toLowerCase() && !p.cast))?.level ?? levelIndex;
+      const checked = metamagicSlot(this.applied(), own, metamagic);
+      if (checked.error) {
+        result.reason = checked.error;
+        return finish();
+      }
+      result.spell = metamagicName(spell.name, metamagic);
     }
     // a form with no hands or voice for spells (rules/forms.ts): told, not held back, the table decides
     const inForm = this.applied().setAside;
@@ -2363,6 +2405,11 @@ export class ApplyCharacterService {
       return finish();
     }
     result.spent = true;
+    // a use of each free metamagic (a rod's three a day)
+    for (const source of free) {
+      const own = this.rawFeature(source);
+      if (own.charges) own.charges.current = Math.max(0, (Number(own.charges.current) || 0) - 1);
+    }
 
     const chance = type === 'spells' && caster
       ? spellFailureChanceFor(this.applied(), caster, spell, this.verbalSpellFailure())

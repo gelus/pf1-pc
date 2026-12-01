@@ -235,7 +235,9 @@ An adjustment can give whole features: `feats`, `specialAttack`, `defensiveAbili
 Rage, an item giving Uncanny Dodge and a condition granting another condition all work this way. Features that the
 player switches on and off keep their toggle (`active: false` until switched on) and their bonuses **on the entry
 they give**. That entry is where the sheet shows the checkbox, and the class feature itself has no checkbox.
-`charges` (`{total, current, per: 'day'|'encounter'|'week'|'month'|'year'|'none', label}`) live on the entry too. A
+`charges` (`{total, current, per: 'day'|'encounter'|'week'|'month'|'year'|'none', label}`) live on the entry too. An
+entry written with no id (as the library writes them) is given one made of its place (`<feature id>::<path>::<index>`,
+`givenWithIds`) on a copy, and `rawFeature` follows it back, so its uses are spent and its toggle kept in the raw. A
 rest refills `day` and `encounter` charges, and the longer ones when the player says that long has passed (the rest's
 `passed`: a year also refills a month's and a week's). A text giving uses a week, month or year is held to charges of
 that period, or a note saying "no uses:" and why (a limit, a downtime rule).
@@ -404,7 +406,10 @@ A companion (`rules/companions.ts`: cohort, familiar, animal companion, mount, e
   spells per day, spells known and caster level only (`classCasters`).
 - **Metamagic** (`rules/metamagic.ts`): a metamagic feat carries `metamagic: {levels, heightens?}` from its page. A
   prepared caster prepares the spell in the raised slot (`PreparedSpell.metamagic` and `level`, the spell's own). A
-  spontaneous caster's cast spends a slot of the raised level, noted as a full-round action.
+  spontaneous caster's cast spends a slot of the raised level, noted as a full-round action. Any entry may carry
+  metamagic (`metamagicSources`): a metamagic rod's entry has `free: {upTo}`, applied as any caster casts, without
+  raising the slot, to spells of that level or lower, one a spell, a use of its charges each. A Metamagic-typed feat in
+  the library keeps its levels (0 for "no higher slot") or says "no metamagic:".
 - **Items that cast** (`rules/spell-items.ts`, `spell-items.ts`): `Item.casts` is a wand, scroll, staff or potion with
   its spells (level, caster level, a staff spell's charge cost) and charges.
   - **Using one** spends charges or uses it up. The DC is 10 + level + the least ability modifier for that level; a staff

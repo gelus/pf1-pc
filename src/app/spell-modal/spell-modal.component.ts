@@ -1,4 +1,4 @@
-import {metamagicFeats, metamagicSlot} from '../rules/metamagic';
+import {metamagicSources, metamagicSlot} from '../rules/metamagic';
 import { CommonModule } from '@angular/common';
 import { Component, HostBinding } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -73,7 +73,9 @@ export class SpellModalComponent {
   // metamagic to prepare or cast it with (rules/metamagic.ts): the feats picked, and a heightened spell's level
   metamagic: string[] = [];
   heightenedTo = 0;
-  metamagicFeats = () => metamagicFeats(this.character.applied());
+  // the feats and rods that can apply it: a prepared spell already has its feats, and takes a rod's alone as it is cast
+  metamagicFeats = () => metamagicSources(this.character.applied()).filter(f => !this.openedPrepared() || f.metamagic?.free);
+  private isFree = (name: string) => !!metamagicSources(this.character.applied()).find(f => f.name === name)?.metamagic?.free;
   toggleMetamagic(name: string, on: boolean): void {
     this.metamagic = on ? [...this.metamagic, name] : this.metamagic.filter(n => n !== name);
   }
@@ -82,7 +84,8 @@ export class SpellModalComponent {
     this.heightens() ? Math.max(this.levelIndex, Number(this.heightenedTo) || this.levelIndex) : undefined);
   metamagicSlotText(): string {
     const raised = this.raisedSlot();
-    return raised.error ?? `takes a level ${raised.level} slot`;
+    if (raised.error) return raised.error;
+    return this.metamagic.every(this.isFree) ? 'applied as it is cast, a use of the rod' : `takes a level ${raised.level} slot`;
   }
 
   prepare(slot: 'regular' | 'extra' = 'regular'): void {
@@ -184,8 +187,9 @@ export class SpellModalComponent {
     // the sheet shows what came of it (its spell failure roll), see ApplyCharacterService.lastCast
     // opened from a prepared instance, that instance is cast, otherwise any uncast one of the spell
     const preparedIndex = this.openedPrepared() ? this.preparedIndex : undefined;
-    // a prepared spell's metamagic was chosen as it was prepared; a spontaneous caster chooses it as it casts
-    const metamagic = preparedIndex === undefined && !this.isPrepared() ? this.metamagic : [];
+    // a prepared spell's metamagic feats were chosen as it was prepared, a rod's is applied as it is cast; a
+    // spontaneous caster chooses all of it as it casts
+    const metamagic = preparedIndex === undefined && !this.isPrepared() ? this.metamagic : this.metamagic.filter(this.isFree);
     this.character.cast(this.type, this.origin, this.levelIndex, this.spell, {onSelf, preparedIndex,
       ...(metamagic.length ? {metamagic, heightenedTo: this.heightens() ? Number(this.heightenedTo) || this.levelIndex : undefined} : {})});
     this.closeModal();

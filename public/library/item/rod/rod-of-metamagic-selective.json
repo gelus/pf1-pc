@@ -18,14 +18,31 @@
   "requirements": "Craft Rod, Selective Spell",
   "cost": "1,500 gp (lesser), 5,500 gp (normal), 12,250 gp (greater)"
  },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "its grade",
+   "options": [
+    "lesser",
+    "normal",
+    "greater"
+   ]
+  }
+ ],
  "examples": [
   {
-   "expect": {},
+   "expect": {
+    "specialAttack.0.metamagic.free.upTo": 3
+   },
    "item": {
     "grade": "lesser"
    },
    "name": "Rod of Metamagic, Selective (lesser)",
-   "price": 3000
+   "price": 3000,
+   "choices": {
+    "grade": "lesser"
+   }
   }
  ],
  "data": {
@@ -53,18 +70,64 @@
     "name": "Rod of Metamagic, Selective",
     "description": "The wielder can cast up to three spells per day as though using the Selective Spell feat (Advanced Player’s Guide). For each spell, he can select up to four creatures of his choice within the area that are unaffected.",
     "adjustments": {
-     "specialAttack": {
-      "name": "Rod of Metamagic, Selective",
-      "description": "Selective Spell on a spell, without raising its level or casting time; up to three spells per day",
-      "charges": {
-       "total": 3,
-       "current": 3,
-       "per": "day",
-       "label": "uses"
+     "{choice:grade}": {
+      "lesser": {
+       "specialAttack": {
+        "name": "Rod of Metamagic, Selective (lesser)",
+        "description": "Selective Spell on a spell, without raising its level or casting time; up to three spells per day",
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "uses"
+        },
+        "metamagic": {
+         "levels": 1,
+         "free": {
+          "upTo": 3
+         }
+        }
+       }
+      },
+      "normal": {
+       "specialAttack": {
+        "name": "Rod of Metamagic, Selective (normal)",
+        "description": "Selective Spell on a spell, without raising its level or casting time; up to three spells per day",
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "uses"
+        },
+        "metamagic": {
+         "levels": 1,
+         "free": {
+          "upTo": 6
+         }
+        }
+       }
+      },
+      "greater": {
+       "specialAttack": {
+        "name": "Rod of Metamagic, Selective (greater)",
+        "description": "Selective Spell on a spell, without raising its level or casting time; up to three spells per day",
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "uses"
+        },
+        "metamagic": {
+         "levels": 1,
+         "free": {
+          "upTo": 9
+         }
+        }
+       }
       }
      }
     },
-    "descriptionOnly": "no path: the metamagic (Selective Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+    "descriptionOnly": "no path: what Selective Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
    }
   ]
  }

@@ -1,3 +1,4 @@
+import { Item } from './utils/item.class';
 import { skillRankBudget } from './characterPipes/remaining-ranks.pipe';
 import { CLASS_PRESETS, classLevelFromPreset } from './rules/class-presets';
 import { ClassLevel } from './utils/classlevel.class';
@@ -1612,6 +1613,32 @@ describe('ApplyCharacterService extra uses', () => {
     service.resetFeatureCharges(channel());
     expect(channel().charges).toEqual(jasmine.objectContaining({total: 5, current: 5}));
     expect(service.raw().specialAttack[0].charges).toEqual(jasmine.objectContaining({total: 3, current: 3}));
+  });
+});
+
+// an entry another feature gives with no id of its own (an item's daily power, as the library writes them) is found
+// by its place, so the sheet spends its uses and switches it on in the raw character
+describe('ApplyCharacterService entries given without an id', () => {
+  let service: ApplyCharacterService;
+  beforeEach(() => {
+    TestBed.configureTestingModule({});
+    service = TestBed.inject(ApplyCharacterService);
+    const char = new Character();
+    char.inventory = [Object.assign(new Item(), {name: 'Oathbow', equipped: true, features: [new Feature({name: 'Oathbow', adjustments: {
+      specialAttack: [{name: 'Sworn Enemy', description: '', adjustments: {}, charges: {total: 1, current: 1, per: 'day', label: 'uses'}},
+        {name: 'Bow Stance', description: '', adjustments: {}, active: false}]} as any})]})];
+    service.initializeCharacter(char);
+  });
+
+  it('spends its uses and switches it on in the raw character', () => {
+    const entry = (name: string) => service.applied().specialAttack.find(f => f.name === name)!;
+    service.useFeatureCharges(entry('Sworn Enemy'));
+    expect(entry('Sworn Enemy').charges!.current).toBe(0);
+    service.setFeatureActive(entry('Bow Stance'), true);
+    expect(entry('Bow Stance').active).toBeTrue();
+    const raw = (service.raw().inventory[0].features[0].adjustments as any).specialAttack;
+    expect(raw[0].charges.current).toBe(0);
+    expect(raw[0].id).toBeUndefined();
   });
 });
 

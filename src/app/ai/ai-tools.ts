@@ -254,7 +254,7 @@ export const aiTools: AiTool[] = [
         caster: {type: 'string', description: 'the caster it is cast as (cleric, sorcerer), when it is known by more than one'},
         level: {type: 'integer', description: 'the spell level, when it is known at more than one'},
         on_self: {type: 'boolean', description: 'true when the character is a target and the spell changes its numbers (Bless, Shield, Bull\'s Strength)'},
-        metamagic: {type: 'string', description: 'metamagic feats it is cast with, comma separated: a spontaneous caster\'s raise the slot it spends (a full-round action); a prepared caster\'s must be those it was prepared with'},
+        metamagic: {type: 'string', description: 'metamagic it is cast with, comma separated: a spontaneous caster\'s feats raise the slot it spends (a full-round action); a prepared caster\'s feats must be those it was prepared with. A metamagic rod (by its entry\'s name) is applied as any caster casts, without raising the slot, one a spell, a use of it spent'},
         heightened_to: {type: 'integer', description: 'with Heighten Spell: the spell level it is heightened to'},
       },
       required: ['name'],

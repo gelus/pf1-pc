@@ -18,14 +18,31 @@
   "requirements": "Craft Rod, Traumatic Spell",
   "cost": "4,500 gp (lesser), 16,250 gp (normal), 36,500 gp (greater)"
  },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "its grade",
+   "options": [
+    "lesser",
+    "normal",
+    "greater"
+   ]
+  }
+ ],
  "examples": [
   {
-   "expect": {},
+   "expect": {
+    "specialAttack.0.metamagic.free.upTo": 3
+   },
    "item": {
     "grade": "lesser"
    },
    "name": "Rod of Metamagic, Traumatic (lesser)",
-   "price": 9000
+   "price": 9000,
+   "choices": {
+    "grade": "lesser"
+   }
   }
  ],
  "data": {
@@ -53,18 +70,64 @@
     "name": "Rod of Metamagic, Traumatic",
     "description": "The wielder of this rod can cast up to three spells per day that cause nightmares as though using the Traumatic Spell feat.",
     "adjustments": {
-     "specialAttack": {
-      "name": "Rod of Metamagic, Traumatic",
-      "description": "Traumatic Spell on a spell, without raising its level or casting time; up to three spells per day",
-      "charges": {
-       "total": 3,
-       "current": 3,
-       "per": "day",
-       "label": "uses"
+     "{choice:grade}": {
+      "lesser": {
+       "specialAttack": {
+        "name": "Rod of Metamagic, Traumatic (lesser)",
+        "description": "Traumatic Spell on a spell, without raising its level or casting time; up to three spells per day",
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "uses"
+        },
+        "metamagic": {
+         "levels": 2,
+         "free": {
+          "upTo": 3
+         }
+        }
+       }
+      },
+      "normal": {
+       "specialAttack": {
+        "name": "Rod of Metamagic, Traumatic (normal)",
+        "description": "Traumatic Spell on a spell, without raising its level or casting time; up to three spells per day",
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "uses"
+        },
+        "metamagic": {
+         "levels": 2,
+         "free": {
+          "upTo": 6
+         }
+        }
+       }
+      },
+      "greater": {
+       "specialAttack": {
+        "name": "Rod of Metamagic, Traumatic (greater)",
+        "description": "Traumatic Spell on a spell, without raising its level or casting time; up to three spells per day",
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "uses"
+        },
+        "metamagic": {
+         "levels": 2,
+         "free": {
+          "upTo": 9
+         }
+        }
+       }
       }
      }
     },
-    "descriptionOnly": "no path: the metamagic (Traumatic Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+    "descriptionOnly": "no path: what Traumatic Spell does to a spell is its feat's, judged at the table; the spells it works on are its grade's (a lesser rod's 3rd level or lower, a normal one's 6th, a greater one's 9th)"
    }
   ]
  }

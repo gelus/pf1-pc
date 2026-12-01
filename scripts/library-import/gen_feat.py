@@ -32,10 +32,13 @@ for feat in feats:
     f = {'name': a.get('as', feat['name']), 'description': description, 'adjustments': extras(a, feat['name'], cites)}
     if feat['prerequisites'] and not re.match(r'^none$', feat['prerequisites'], re.I): f['prerequisites'] = feat['prerequisites']
     # a metamagic feat's slot, as its benefit says it ("uses up a spell slot one level higher"), unless authored
-    mm = re.search(r'spell slot (\w+) levels? higher', feat['benefit'])
+    # (in words or digits: "one level higher", "a slot 3 levels higher"; and none higher: "does not use up a
+    # higher-level spell slot", "a slot the same spell level as the spell's actual level")
+    mm = re.search(r'(?:spell )?slot (\w+) levels? higher', feat['benefit'])
+    same = re.search(r'does not use up a higher-level (?:spell )?slot|slot (?:of )?the same (?:spell )?level as the spell', feat['benefit'])
     if 'metamagic' in a: f['metamagic'] = a['metamagic']
-    # (in words or digits: "one level higher", "1 level higher")
     elif 'Metamagic' in feat['types'] and mm and (mm.group(1).lower() in WORDS or mm.group(1).isdigit()): f['metamagic'] = {'levels': WORDS.get(mm.group(1).lower()) or int(mm.group(1))}
+    elif 'Metamagic' in feat['types'] and same: f['metamagic'] = {'levels': 0}
     for k in ('shownIn', 'charges', 'descriptionOnly', 'active', 'stacks'):
         if k in a: f[k] = a[k]
     # a style feat (its types say Style, or the authoring does for a page that leaves it out) starts a stance: a
