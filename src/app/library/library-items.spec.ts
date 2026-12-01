@@ -149,5 +149,31 @@ describe('library items', () => {
     expect(mail.price).toBe(17650);
     expect(mail.item!.features.some(f => (f.adjustments['melee'] as unknown[] | undefined)?.length)).toBeTrue();
   });
+
+  it('gives a material\'s features by what it is made into: armor or a weapon, armor\'s category, a weapon\'s damage type', async () => {
+    const library = new Map<string, ItemEntry | undefined>();
+    for (const id of ['item/material/adamantine', 'item/material/alchemical-silver', 'item/material/fire-forged-steel', 'item/material/gold', 'item/material/heatstone-plating',
+      'item/armor/chain-shirt', 'item/armor/full-plate', 'item/weapon/longsword', 'item/weapon/heavy-mace', 'item/armor/leather']) library.set(id, (await defaultLibrary.get(id)) as ItemEntry);
+    const find = (id: string) => library.get(id);
+    const adjusted = (order: Parameters<typeof composeItem>[0]) => {
+      const made = composeItem(order, find);
+      expect(made.problems).withContext(JSON.stringify(order)).toEqual([]);
+      return made.item!.features.map(f => f.adjustments).reduce((all, a) => ({...all, ...a}), {} as {[path: string]: unknown});
+    };
+    expect(adjusted({base: 'item/armor/chain-shirt', material: 'item/material/adamantine'})['damageReduction.-']).toBe(1);
+    expect(adjusted({base: 'item/armor/full-plate', material: 'item/material/adamantine'})['damageReduction.-']).toBe(3);
+    expect(adjusted({base: 'item/weapon/longsword', material: 'item/material/adamantine'})['damageReduction.-']).toBeUndefined();
+    expect(adjusted({base: 'item/armor/chain-shirt', material: 'item/material/adamantine'})['melee.@this.bypasses']).toBeUndefined();
+    expect(adjusted({base: 'item/armor/chain-shirt', material: 'item/material/fire-forged-steel'})['energyResistance.fire']).toBe(2);
+    expect(adjusted({base: 'item/weapon/longsword', material: 'item/material/fire-forged-steel'})['energyResistance.fire']).toBeUndefined();
+    // a silvered slashing sword takes -1 on damage, a silvered mace doesn't
+    expect(adjusted({base: 'item/weapon/longsword', material: 'item/material/alchemical-silver'})['melee.@this.damageBonus']).toBe(-1);
+    expect(adjusted({base: 'item/weapon/heavy-mace', material: 'item/material/alchemical-silver'})['melee.@this.damageBonus']).toBeUndefined();
+    // gold armor's armor bonus is 2 less
+    expect((adjusted({base: 'item/armor/chain-shirt', material: 'item/material/gold'})['ac'] as {value: number}).value).toBe(2);
+    // heatstone plating isn't sewn into heavy armor
+    expect(composeItem({base: 'item/armor/leather', material: 'item/material/heatstone-plating'}, find).problems).toEqual([]);
+    expect(composeItem({base: 'item/armor/full-plate', material: 'item/material/heatstone-plating'}, find).problems.join(' ')).toContain('made only into light or medium armor');
+  });
 });
 

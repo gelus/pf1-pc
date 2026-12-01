@@ -23,7 +23,8 @@
    "expect": {
     "melee.0.result.bypasses": [
      "silver"
-    ]
+    ],
+    "melee.0.result.damage.expression": "1d8-1"
    }
   }
  ],
@@ -48,7 +49,23 @@
        "silver"
       ]
      },
-     "descriptionOnly": "no path: the –1 on damage of alchemical silver (slashing or piercing weapons); immune to rust; armor or a shield in bright light dazzles adjacent creatures (Fortitude DC 12, 1 round); 10 hit points per inch, hardness 8"
+     "descriptionOnly": "no path: immune to rust; armor or a shield in bright light dazzles adjacent creatures (Fortitude DC 12, 1 round); 10 hit points per inch, hardness 8"
+    },
+    {
+     "name": "Sunsilver (piercing or slashing weapon)",
+     "description": "Slashing or piercing weapons made of it take a –1 penalty on damage rolls (minimum 1 point of damage).",
+     "adjustments": {
+      "melee.@this.damageBonus": -1
+     },
+     "on": {
+      "kinds": [
+       "weapon"
+      ],
+      "damageTypes": [
+       "P",
+       "S"
+      ]
+     }
     }
    ]
   }

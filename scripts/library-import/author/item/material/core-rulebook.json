@@ -32,7 +32,58 @@
         "adamantine"
        ]
       },
-      "descriptionOnly": "no path: armor's damage reduction 1/— light, 2/— medium, 3/— heavy (a material's feature can't tell the armor's category, nor armor from a weapon); ignoring hardness less than 20, its hit points and hardness 20"
+      "descriptionOnly": "no path: ignoring hardness less than 20, its hit points and hardness 20",
+      "on": {
+       "kinds": [
+        "weapon",
+        "ammunition"
+       ]
+      }
+     },
+     {
+      "name": "Adamantine (light armor)",
+      "description": "Armor made from adamantine grants its wearer damage reduction of 1/— if it's light armor, 2/— if it's medium armor, and 3/— if it's heavy armor.",
+      "adjustments": {
+       "damageReduction.-": 1
+      },
+      "on": {
+       "kinds": [
+        "armor"
+       ],
+       "armorCategories": [
+        "light"
+       ]
+      }
+     },
+     {
+      "name": "Adamantine (medium armor)",
+      "description": "Armor made from adamantine grants its wearer damage reduction of 1/— if it's light armor, 2/— if it's medium armor, and 3/— if it's heavy armor.",
+      "adjustments": {
+       "damageReduction.-": 2
+      },
+      "on": {
+       "kinds": [
+        "armor"
+       ],
+       "armorCategories": [
+        "medium"
+       ]
+      }
+     },
+     {
+      "name": "Adamantine (heavy armor)",
+      "description": "Armor made from adamantine grants its wearer damage reduction of 1/— if it's light armor, 2/— if it's medium armor, and 3/— if it's heavy armor.",
+      "adjustments": {
+       "damageReduction.-": 3
+      },
+      "on": {
+       "kinds": [
+        "armor"
+       ],
+       "armorCategories": [
+        "heavy"
+       ]
+      }
      }
     ]
    }
@@ -59,7 +110,8 @@
     "price": 16500,
     "weight": 50,
     "expect": {
-     "armorCheckPenalty": -5
+     "armorCheckPenalty": -5,
+     "damageReduction.-": 3
     }
    },
    {
@@ -96,7 +148,23 @@
         "silver"
        ]
       },
-      "descriptionOnly": "no path: the –1 penalty on damage rolls with a silvered slashing or piercing weapon (a material's feature can't tell the damage type: minimum 1 damage); 10 hit points per inch and hardness 8"
+      "descriptionOnly": "no path: the minimum of 1 damage of a slashing or piercing weapon's –1; 10 hit points per inch and hardness 8"
+     },
+     {
+      "name": "Alchemical Silver (piercing or slashing weapon)",
+      "description": "Slashing or piercing weapons made of it take a –1 penalty on damage rolls (minimum 1 point of damage).",
+      "adjustments": {
+       "melee.@this.damageBonus": -1
+      },
+      "on": {
+       "kinds": [
+        "weapon"
+       ],
+       "damageTypes": [
+        "P",
+        "S"
+       ]
+      }
      }
     ]
    }
@@ -111,7 +179,8 @@
     "expect": {
      "melee.0.result.bypasses": [
       "silver"
-     ]
+     ],
+     "melee.0.result.damage.expression": "1d8-1"
     }
    },
    {

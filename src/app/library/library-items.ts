@@ -110,7 +110,9 @@ export interface MaterialData {
   };
   // times its weight (mithral 1/2)
   weight?: number;
-  // added to its armor check penalty (toward 0), max Dex bonus and arcane spell failure chance
+  // added to its armor or shield bonus (bone -1, gold -2), its armor check penalty (toward 0), max Dex bonus and arcane
+  // spell failure chance
+  armorBonus?: number;
   acp?: number;
   maxDex?: number;
   asf?: number;
@@ -120,9 +122,37 @@ export interface MaterialData {
   // ('added': darkwood's +10 gp a pound is on top of the masterwork price)
   masterwork?: true | 'added';
   // what it gives its wielder or wearer (adamantine armor's DR), as a feature's adjustments; a weapon's on its own
-  // attacks (melee.@this.<field>)
-  features?: LibraryFeature[];
+  // attacks (melee.@this.<field>). a feature given only by some of what is made of it says so (MaterialFeature.on)
+  features?: MaterialFeature[];
+  // what it can be made into beyond appliesTo, as its page says ("only light and one-handed piercing or slashing
+  // weapons", "not in heavy armor"), each limit of the kind it is of
+  only?: SpecialAbilityData['only'];
 }
+
+// a material's feature, and what it is given by when not by all that is made of it: armor and not a weapon
+// (fire-forged steel's fire resistance), armor of a category (adamantine's DR 1/— light, 2/— medium, 3/— heavy), a
+// weapon of a damage type (alchemical silver's -1 on a slashing or piercing weapon's damage)
+export type MaterialFeature = LibraryFeature & {on?: MaterialOn};
+export interface MaterialOn {
+  kinds?: ('weapon' | 'ammunition' | 'armor' | 'shield')[];
+  armorCategories?: ArmorCategory[];
+  damageTypes?: string[];
+}
+
+// what a material is made into, for its features' on
+interface MaterialHost {
+  kind: 'weapon' | 'ammunition' | 'armor' | 'shield';
+  armorCategory?: ArmorCategory;
+  damageType?: string;
+}
+export const materialFeatureOn = (on: MaterialOn | undefined, host: MaterialHost): boolean => {
+  if (!on) return true;
+  if (on.kinds?.length && !on.kinds.includes(host.kind)) return false;
+  if (on.armorCategories?.length && !(host.armorCategory && on.armorCategories.includes(host.armorCategory))) return false;
+  const types: string[] = (host.damageType || '').toUpperCase().match(/\b[BPS]\b/g) || [];
+  if (on.damageTypes?.length && !on.damageTypes.some(t => types.includes(t.toUpperCase()))) return false;
+  return true;
+};
 
 // a weapon or armor special ability: its price as a bonus equivalent (+1 flaming) or in gp (+2,000 gp), what it can
 // be put on, and what it gives: a weapon's on its own attacks (melee.@this.damageDice), armor's on its wearer
@@ -279,15 +309,20 @@ interface AbilityHost {
   shieldCategory?: ShieldCategory;
 }
 const limitProblem = (ability: ItemEntry, host: AbilityHost, abilities: ItemEntry[]): string | undefined => {
-  const only = ability.data.ability?.only;
+  const only = ability.data.ability?.only ?? ability.data.material?.only;
   if (!only) return undefined;
   const say = (what: string) => `${ability.name} goes only on ${what}${only.note ? ` (${only.note})` : ''}`;
   const types: string[] = (host.damageType || '').toUpperCase().match(/\b[BPS]\b/g) || [];
-  if (only.damageTypes?.length && !only.damageTypes.some(t => types.includes(t.toUpperCase()))) return say(`${only.damageTypes.join(' or ')} weapons`);
-  if (only.weapons?.length && !only.weapons.some(w => (host.weapon || []).includes(lower(w)))) return say(only.weapons.join(' or '));
-  if (only.uses?.length && !(host.use && only.uses.includes(host.use))) return say(`${only.uses.join(' or ')} weapons`);
-  if (only.armorCategories?.length && !(host.armorCategory && only.armorCategories.includes(host.armorCategory))) return say(`${only.armorCategories.join(' or ')} armor`);
-  if (only.shieldCategories?.length && !(host.shieldCategory && only.shieldCategories.includes(host.shieldCategory))) return say(`${only.shieldCategories.join(' or ')} shields`);
+  // (each limit binds the kind it is of: a material made into weapons and armor limits its weapons by damage type, and
+  // not its armor)
+  const weapon = !!host.use;
+  const armor = !host.use && !host.shieldCategory;
+  const shield = !!host.shieldCategory;
+  if (weapon && only.damageTypes?.length && !only.damageTypes.some(t => types.includes(t.toUpperCase()))) return say(`${only.damageTypes.join(' or ')} weapons`);
+  if (weapon && only.weapons?.length && !only.weapons.some(w => (host.weapon || []).includes(lower(w)))) return say(only.weapons.join(' or '));
+  if (weapon && only.uses?.length && !(host.use && only.uses.includes(host.use))) return say(`${only.uses.join(' or ')} weapons`);
+  if (armor && only.armorCategories?.length && !(host.armorCategory && only.armorCategories.includes(host.armorCategory))) return say(`${only.armorCategories.join(' or ')} armor`);
+  if (shield && only.shieldCategories?.length && !(host.shieldCategory && only.shieldCategories.includes(host.shieldCategory))) return say(`${only.shieldCategories.join(' or ')} shields`);
   const missing = (only.requires || []).filter(id => !abilities.some(a => a.id === id));
   if (missing.length) return `${ability.name} needs ${missing.join(' and ')} on it first`;
   return undefined;
@@ -320,9 +355,13 @@ const enchantment = (
 };
 
 // what is wrong with taking a material on an item of this kind
-const materialProblems = (material: ItemEntry | undefined, kind: 'weapon' | 'ammunition' | 'armor' | 'shield'): string[] =>
-  !material ? [] : !material.data.material ? [`${material.name} is no material`]
-    : !material.data.material.appliesTo.includes(kind) ? [`${material.name} is made into ${material.data.material.appliesTo.join(' or ')}, not ${kind}`] : [];
+const materialProblems = (material: ItemEntry | undefined, kind: 'weapon' | 'ammunition' | 'armor' | 'shield', host: AbilityHost = {}): string[] => {
+  if (!material) return [];
+  if (!material.data.material) return [`${material.name} is no material`];
+  if (!material.data.material.appliesTo.includes(kind)) return [`${material.name} is made into ${material.data.material.appliesTo.join(' or ')}, not ${kind}`];
+  const limit = limitProblem(material, host, []);
+  return limit ? [limit.replace(' goes only on ', ' is made only into ')] : [];
+};
 
 // the name of an item made of parts: "+1 flaming cold iron longsword", "masterwork chain shirt", "mithral chain shirt"
 const composedName = (base: string, o: {enhancement?: number, masterwork?: boolean, abilities?: ItemEntry[], material?: ItemEntry}): string => {
@@ -373,8 +412,9 @@ const lookUpAll = (ids: string[] = [], lookup: Lookup, problems: string[]): Item
 });
 
 // the features of special abilities and materials, their picks filled in
-const partFeatures = (parts: ItemEntry[], picks: {[id: string]: string} = {}): Feature[] => parts.flatMap(part =>
-  (withChoices(part.data.ability?.features || part.data.material?.features || [], picks)).map(featureFrom));
+const partFeatures = (parts: ItemEntry[], picks: {[id: string]: string} = {}, host?: MaterialHost): Feature[] => parts.flatMap(part =>
+  (withChoices(part.data.ability?.features || (part.data.material?.features || [])
+    .filter(f => !host || materialFeatureOn(f.on, host)).map(({on: _, ...f}) => f), picks)).map(featureFrom));
 
 const unpicked = (parts: ItemEntry[], picks: {[id: string]: string} = {}): string[] => parts.flatMap(part =>
   (part.choices || []).filter(choice => !String(picks[choice.id] ?? '').trim()
@@ -388,20 +428,22 @@ const onEnd = (features: Feature[], end: number): Feature[] => features.map(f =>
   Object.entries(f.adjustments || {}).map(([path, value]) => [path.replace(/^(melee|ranged)\.@this\./, `$1.@this:${end}.`), value]),
 ) as Feature['adjustments']}));
 
+const weaponHost = (entry: ItemEntry, stats: WeaponStats): AbilityHost => ({
+  damageType: stats.damageType, use: stats.use,
+  weapon: [entry.name, ...stats.groups, ...stats.special, stats.use, ...(stats.thrown ? ['thrown'] : []), ...(stats.bow ? ['bows'] : [])].map(lower),
+});
+
 const weaponItem = (entry: ItemEntry, order: ItemOrder, lookup: Lookup, size: number): ComposedItem => {
   const stats = entry.data.weapon!;
   const problems: string[] = [];
   const picks = order.picks || {};
   const ammunition = stats.use === 'ammunition';
   const material = order.material ? lookUpAll([order.material], lookup, problems)[0] : undefined;
-  problems.push(...materialProblems(material, ammunition ? 'ammunition' : 'weapon'));
+  problems.push(...materialProblems(material, ammunition ? 'ammunition' : 'weapon', weaponHost(entry, stats)));
   const abilities = lookUpAll(order.abilities, lookup, problems);
   const enhancement = Number(order.enhancement) || 0;
   const on = ammunition ? ['ammunition'] : stats.use === 'ranged' ? ['ranged'] : stats.thrown ? ['melee', 'ranged'] : ['melee'];
-  const host: AbilityHost = {
-    damageType: stats.damageType, use: stats.use,
-    weapon: [entry.name, ...stats.groups, ...stats.special, stats.use, ...(stats.thrown ? ['thrown'] : []), ...(stats.bow ? ['bows'] : [])].map(lower),
-  };
+  const host = weaponHost(entry, stats);
   const magic = enchantment('weapon', enhancement, abilities, on, ammunition, picks, host);
   problems.push(...magic.problems);
   const second = stats.double && order.second ? lookUpAll(order.second.abilities, lookup, problems) : [];
@@ -443,7 +485,7 @@ const weaponItem = (entry: ItemEntry, order: ItemOrder, lookup: Lookup, size: nu
       const ends = (attacks['melee'] as MeleeAttack[]) || [];
       if (ends[1]) ends[1].enhancement = Number(order.second.enhancement) || 0;
     }
-    const materialFeatures = partFeatures(material ? [material] : [], picks);
+    const materialFeatures = partFeatures(material ? [material] : [], picks, {kind: 'weapon', damageType: stats.damageType});
     const abilityFeatures = partFeatures(abilities, picks);
     item.features = [new Feature({name, description: '', adjustments: attacks as Feature['adjustments']}), ...materialFeatures,
       ...(stats.double ? [...onEnd(abilityFeatures, 1), ...onEnd(partFeatures(second, picks), 2)] : abilityFeatures)];
@@ -491,10 +533,10 @@ const armorItem = (entry: ItemEntry, order: ItemOrder, lookup: Lookup, size: num
   const stats = (entry.data.shield ?? entry.data.armor)!;
   const problems: string[] = [];
   const material = order.material ? lookUpAll([order.material], lookup, problems)[0] : undefined;
-  problems.push(...materialProblems(material, kind));
+  const host: AbilityHost = shield ? {shieldCategory: (stats as ShieldStats).category} : {armorCategory: (stats as ArmorStats).category};
+  problems.push(...materialProblems(material, kind, host));
   const abilities = lookUpAll(order.abilities, lookup, problems);
   const enhancement = Number(order.enhancement) || 0;
-  const host: AbilityHost = shield ? {shieldCategory: (stats as ShieldStats).category} : {armorCategory: (stats as ArmorStats).category};
   const magic = enchantment(kind, enhancement, abilities, [kind], false, order.picks, host);
   problems.push(...magic.problems, ...unpicked([...abilities, ...(material ? [material] : [])], order.picks));
   if (order.second || order.rating) problems.push(`${entry.name} has no other end and no strength rating`);
@@ -525,7 +567,7 @@ const armorItem = (entry: ItemEntry, order: ItemOrder, lookup: Lookup, size: num
   const asf = Math.max(0, stats.asf + (mat?.asf ?? 0));
   const name = composedName(lower(entry.name), {enhancement, masterwork, abilities, material});
   const adjustments: {[path: string]: unknown} = {
-    ac: {value: stats.bonus, type: kind},
+    ac: {value: Math.max(0, stats.bonus + (mat?.armorBonus ?? 0)), type: kind},
     ...(maxDex !== undefined ? {maxDexBonus: {value: maxDex, mode: 'min'}} : {}),
     armorCheckPenalty: acp,
     arcaneSpellFailureChance: asf,
@@ -543,7 +585,8 @@ const armorItem = (entry: ItemEntry, order: ItemOrder, lookup: Lookup, size: num
     const attackName = `${name} (${lower(e.name)})`;
     return new Feature({name: attackName, description: '', adjustments: attacksOf(e, e.data.weapon!, attackName, masterwork, 0, 0) as Feature['adjustments']});
   });
-  item.features = [new Feature({name, description: '', adjustments: adjustments as Feature['adjustments']}), ...attackFeatures, ...partFeatures([...(material ? [material] : []), ...abilities], order.picks)];
+  item.features = [new Feature({name, description: '', adjustments: adjustments as Feature['adjustments']}), ...attackFeatures, ...partFeatures(material ? [material] : [], order.picks,
+    {kind, ...(shield ? {} : {armorCategory: (stats as ArmorStats).category})}), ...partFeatures(abilities, order.picks)];
   if (order.extras?.length) item.parts = {...item.parts, extras: order.extras};
   if (shield) (item as Shield).shieldCategory = (stats as ShieldStats).category;
   else {

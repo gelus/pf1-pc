@@ -89,9 +89,15 @@
       "adjustments": {
        "melee.@this.damageBonus": -2
       },
-      "descriptionOnly": "no path: bone armor's armor or shield bonus reduced by 1 (and studded leather's armor check penalty by 1), the fragile quality, half hardness (bone armor hardness 5), and what may be made of it; the –2 on damage has a minimum of 1"
+      "descriptionOnly": "no path: studded leather's armor check penalty reduced by 1, the fragile quality, half hardness (bone armor hardness 5), and what may be made of it; the –2 on damage has a minimum of 1",
+      "on": {
+       "kinds": [
+        "weapon"
+       ]
+      }
      }
-    ]
+    ],
+    "armorBonus": -1
    }
   },
   "examples": [
@@ -111,7 +117,9 @@
     },
     "name": "Bone studded leather",
     "price": 12.5,
-    "expect": {}
+    "expect": {
+     "ac": 12
+    }
    }
   ]
  },
@@ -260,7 +268,61 @@
        "melee.@this.damageBonus[magical beasts]": 1,
        "melee.@this.damageBonus[monstrous humanoids]": 1
       },
-      "descriptionOnly": "no path: the +1 on attack rolls against a kind of creature it has damaged (24 hours), and armor's damage reduction 1/— light, 2/— medium, 3/— heavy against magical beasts and monstrous humanoids (a material's feature can't tell the armor's category, nor armor from a weapon)"
+      "descriptionOnly": "no path: the +1 on attack rolls against a kind of creature it has damaged (24 hours)",
+      "on": {
+       "kinds": [
+        "weapon",
+        "ammunition"
+       ]
+      }
+     },
+     {
+      "name": "Elysian Bronze (light armor)",
+      "description": "Armor made of Elysian bronze also protects its wearer against the natural weapons or unarmed strikes of magical beasts and monstrous humanoids, providing damage reduction as if it were adamantine (1/— for light armor, 2/— for medium armor, or 3/— for heavy armor).",
+      "adjustments": {
+       "damageReduction.-[magical beasts]": 1,
+       "damageReduction.-[monstrous humanoids]": 1
+      },
+      "on": {
+       "kinds": [
+        "armor"
+       ],
+       "armorCategories": [
+        "light"
+       ]
+      }
+     },
+     {
+      "name": "Elysian Bronze (medium armor)",
+      "description": "Armor made of Elysian bronze also protects its wearer against the natural weapons or unarmed strikes of magical beasts and monstrous humanoids, providing damage reduction as if it were adamantine (1/— for light armor, 2/— for medium armor, or 3/— for heavy armor).",
+      "adjustments": {
+       "damageReduction.-[magical beasts]": 2,
+       "damageReduction.-[monstrous humanoids]": 2
+      },
+      "on": {
+       "kinds": [
+        "armor"
+       ],
+       "armorCategories": [
+        "medium"
+       ]
+      }
+     },
+     {
+      "name": "Elysian Bronze (heavy armor)",
+      "description": "Armor made of Elysian bronze also protects its wearer against the natural weapons or unarmed strikes of magical beasts and monstrous humanoids, providing damage reduction as if it were adamantine (1/— for light armor, 2/— for medium armor, or 3/— for heavy armor).",
+      "adjustments": {
+       "damageReduction.-[magical beasts]": 3,
+       "damageReduction.-[monstrous humanoids]": 3
+      },
+      "on": {
+       "kinds": [
+        "armor"
+       ],
+       "armorCategories": [
+        "heavy"
+       ]
+      }
      }
     ]
    }
@@ -305,7 +367,25 @@
       "name": "Fire-Forged Steel",
       "description": "Dwarves stumbled across the secret of crafting fire-forged steel in an effort to make forge-friendly tools. It didn’t take them long to adapt its unique properties to arms and armor. Fire-forged steel channels heat in one direction to protect its wearer or wielder. When it is crafted into armor, heat is channeled away from the wearer, offering some limited protection. Armor crafted from fire-forged steel grants the wearer fire resistance 2.\n\nWeapons crafted from fire-forged steel similarly channel heat away from the wearer; this does not grant the wielder energy resistance. Instead, the blade absorbs and channels heat to the parts of the weapon that contact enemies. If the weapon is exposed to 10 points or more of fire damage (such as from an opponent’s fireball or by holding it in a campfire for 1 full round), the weapon adds +1d4 points of fire damage to its attacks for the next 2 rounds. If the wielder is wearing fire-forged armor and using a fire-forged weapon, this bonus damage increases to 1d6 points of fire damage and lasts for 4 rounds. This bonus damage does not stack with fire damage from weapon enhancements such as flaming.\n\nArmor or weapons made from fire-forged steel are always considered masterwork, and the masterwork costs are included in the listed prices.\n\nFire-forged steel has the same hit points and hardness as steel.\n\n| **Type of Fire-Forged Steel Item** | **Item Price Modifier**\n| Ammunition | +15 gp per item\n| Light armor | +1,000 gp\n| Medium armor | +2,500 gp\n| Heavy armor | +3,000 gp\n| Weapon | +600 gp",
       "adjustments": {},
-      "descriptionOnly": "no path: armor's fire resistance 2 (a material's feature can't tell armor from a weapon, whose wielder gets none); a weapon's +1d4 fire (1d6 with fire-forged armor) for 2 rounds (4) after 10 points of fire"
+      "descriptionOnly": "no path: a weapon's +1d4 fire (1d6 with fire-forged armor) for 2 rounds (4) after 10 points of fire",
+      "on": {
+       "kinds": [
+        "weapon",
+        "ammunition"
+       ]
+      }
+     },
+     {
+      "name": "Fire-Forged Steel (armor)",
+      "description": "Armor crafted from fire-forged steel grants the wearer fire resistance 2.",
+      "adjustments": {
+       "energyResistance.fire": 2
+      },
+      "on": {
+       "kinds": [
+        "armor"
+       ]
+      }
      }
     ]
    }
@@ -325,7 +405,9 @@
     },
     "name": "Fire-forged steel chain shirt",
     "price": 1100,
-    "expect": {}
+    "expect": {
+     "energyResistance.fire": 2
+    }
    }
   ]
  },
@@ -358,7 +440,26 @@
       "name": "Frost-Forged Steel",
       "description": "This material is the same substance as fire-forged steel with a subtle difference in the alignment of the metal during crafting. Instead of channeling heat away from the wearer, it channels heat toward the wearer. Frost-forged steel works similarly to fire-forged steel, except its effects apply to cold damage rather than fire damage. This means frost-forged steel weapons are less useful than their fire-forged counterparts, as there are few nonmagical sources of cold that can quickly imbue it with enough cold energy to deal bonus damage.\n\nArmor and weapons made from frost-forged steel are always considered masterwork, and the masterwork costs are included in the listed prices.\n\nFrost-forged steel has the same hit points and hardness as steel. Frost-forged steel costs the same as fire-forged steel.",
       "adjustments": {},
-      "descriptionOnly": "no path: as fire-forged steel with cold: armor's cold resistance and a weapon's cold damage after cold exposure"
+      "descriptionOnly": "no path: as fire-forged steel with cold: a weapon's cold damage after cold exposure",
+      "on": {
+       "kinds": [
+        "weapon",
+        "ammunition"
+       ]
+      }
+     },
+     {
+      "name": "Frost-Forged Steel (armor)",
+      "description": "Frost-forged steel works similarly to fire-forged steel, except its effects apply to cold damage rather than fire damage.",
+      "adjustments": {
+       "energyResistance.cold": 2
+      },
+      "on": {
+       "kinds": [
+        "armor"
+       ]
+      },
+      "descriptionOnly": "its cold resistance 2 is fire-forged steel armor's fire resistance 2, with cold"
      }
     ]
    }
@@ -370,7 +471,9 @@
     },
     "name": "Frost-forged steel chain shirt",
     "price": 1100,
-    "expect": {}
+    "expect": {
+     "energyResistance.cold": 2
+    }
    }
   ]
  },
@@ -393,9 +496,15 @@
       "adjustments": {
        "melee.@this.damageBonus": -2
       },
-      "descriptionOnly": "no path: gold armor's armor bonus decreased by 2; gold-plated items triple the base price instead (priced here as made purely of gold, 10 times); half hardness, the fragile quality, armor hardness 5; the –2 on damage has a minimum of 1"
+      "descriptionOnly": "no path: gold-plated items triple the base price instead (priced here as made purely of gold, 10 times); half hardness, the fragile quality, armor hardness 5; the –2 on damage has a minimum of 1",
+      "on": {
+       "kinds": [
+        "weapon"
+       ]
+      }
      }
-    ]
+    ],
+    "armorBonus": -2
    }
   },
   "examples": [
@@ -416,7 +525,8 @@
     "price": 1000,
     "weight": 37.5,
     "expect": {
-     "armorCheckPenalty": -4
+     "armorCheckPenalty": -4,
+     "ac": 12
     }
    }
   ]

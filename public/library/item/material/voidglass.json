@@ -19,7 +19,9 @@
    },
    "name": "Voidglass longsword",
    "price": 1015,
-   "expect": {}
+   "expect": {
+    "melee.0.result.damage.expression": "1d8+1"
+   }
   }
  ],
  "data": {
@@ -50,7 +52,97 @@
      "name": "Voidglass",
      "description": "Voidglass originates on an unknown world beyond Golarion. It is brought to Golarion in small quantities by grioths (Pathfinder RPG Bestiary 5 137), a race of psychic extraterrestrials. Voidglass resonates with a creature’s mind, bolstering thought and mental defenses. Any suit of armor normally made from metal can be made of voidglass. A suit of light voidglass armor or a voidglass shield grants a +1 resistance bonus on all saving throws against mind-affecting magic. This bonus increases to +2 for medium voidglass armor, and to +3 for heavy voidglass armor. A voidglass piercing or slashing weapon deals 1 additional point of damage on a hit; bludgeoning weapons gain no benefit.\n\nVoidglass has 30 hit points per inch of thickness and hardness 10. A pound of raw, unworked voidglass is worth 100 gp. Light armor made from voidglass costs an additional 1,000 gp, medium armor costs an additional 2,000 gp, heavy armor costs an additional 4,500 gp, and shields cost an additional 3,000 gp. Weapons made from voidglass cost an additional 1,000 gp.",
      "adjustments": {},
-     "descriptionOnly": "no path: the +1 resistance bonus on saves against mind-affecting magic of light armor or a shield, +2 medium, +3 heavy (a material's feature can't tell the armor's category, nor armor from a weapon); a piercing or slashing weapon's 1 additional point of damage; raw 100 gp a pound; 30 hit points per inch, hardness 10"
+     "descriptionOnly": "no path: raw 100 gp a pound; 30 hit points per inch, hardness 10",
+     "on": {
+      "kinds": [
+       "weapon"
+      ]
+     }
+    },
+    {
+     "name": "Voidglass shield",
+     "description": "A voidglass shield grants a +1 resistance bonus on all saving throws against mind-affecting magic.",
+     "adjustments": {
+      "savingThrowBonus[mind-affecting]": {
+       "value": 1,
+       "type": "resistance"
+      }
+     },
+     "on": {
+      "kinds": [
+       "shield"
+      ]
+     }
+    },
+    {
+     "name": "Voidglass (light armor)",
+     "description": "A suit of light voidglass armor grants a +1 resistance bonus on all saving throws against mind-affecting magic.",
+     "adjustments": {
+      "savingThrowBonus[mind-affecting]": {
+       "value": 1,
+       "type": "resistance"
+      }
+     },
+     "on": {
+      "kinds": [
+       "armor"
+      ],
+      "armorCategories": [
+       "light"
+      ]
+     }
+    },
+    {
+     "name": "Voidglass (medium armor)",
+     "description": "This bonus increases to +2 for medium voidglass armor.",
+     "adjustments": {
+      "savingThrowBonus[mind-affecting]": {
+       "value": 2,
+       "type": "resistance"
+      }
+     },
+     "on": {
+      "kinds": [
+       "armor"
+      ],
+      "armorCategories": [
+       "medium"
+      ]
+     }
+    },
+    {
+     "name": "Voidglass (heavy armor)",
+     "description": "This bonus increases to +3 for heavy voidglass armor.",
+     "adjustments": {
+      "savingThrowBonus[mind-affecting]": {
+       "value": 3,
+       "type": "resistance"
+      }
+     },
+     "on": {
+      "kinds": [
+       "armor"
+      ],
+      "armorCategories": [
+       "heavy"
+      ]
+     }
+    },
+    {
+     "name": "Voidglass piercing or slashing weapon",
+     "description": "A voidglass piercing or slashing weapon deals 1 additional point of damage on a hit; bludgeoning weapons gain no benefit.",
+     "adjustments": {
+      "melee.@this.damageBonus": 1
+     },
+     "on": {
+      "kinds": [
+       "weapon"
+      ],
+      "damageTypes": [
+       "P",
+       "S"
+      ]
+     }
     }
    ]
   }

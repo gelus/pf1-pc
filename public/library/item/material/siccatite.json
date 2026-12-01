@@ -64,7 +64,31 @@
      "adjustments": {
       "melee.@this.damageDice": "1 {choice:energy}"
      },
-     "descriptionOnly": "no path: armor's resistance 5 (fire for cold siccatite, cold for hot: a material's feature can't tell armor from a weapon) and the 1 point of energy damage a round to its wearer or wielder, and to one it grapples"
+     "descriptionOnly": "no path: the 1 point of energy damage a round to its wearer or wielder, and to one it grapples",
+     "on": {
+      "kinds": [
+       "weapon"
+      ]
+     }
+    },
+    {
+     "name": "Siccatite armor",
+     "description": "Cold siccatite armor grants fire resistance 5, while hot siccatite armor grants cold resistance 5.",
+     "adjustments": {
+      "{choice:energy}": {
+       "cold": {
+        "energyResistance.fire": 5
+       },
+       "fire": {
+        "energyResistance.cold": 5
+       }
+      }
+     },
+     "on": {
+      "kinds": [
+       "armor"
+      ]
+     }
     }
    ]
   }

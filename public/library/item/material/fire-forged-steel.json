@@ -27,7 +27,9 @@
    },
    "name": "Fire-forged steel chain shirt",
    "price": 1100,
-   "expect": {}
+   "expect": {
+    "energyResistance.fire": 2
+   }
   }
  ],
  "data": {
@@ -59,7 +61,25 @@
      "name": "Fire-Forged Steel",
      "description": "Dwarves stumbled across the secret of crafting fire-forged steel in an effort to make forge-friendly tools. It didn’t take them long to adapt its unique properties to arms and armor. Fire-forged steel channels heat in one direction to protect its wearer or wielder. When it is crafted into armor, heat is channeled away from the wearer, offering some limited protection. Armor crafted from fire-forged steel grants the wearer fire resistance 2.\n\nWeapons crafted from fire-forged steel similarly channel heat away from the wearer; this does not grant the wielder energy resistance. Instead, the blade absorbs and channels heat to the parts of the weapon that contact enemies. If the weapon is exposed to 10 points or more of fire damage (such as from an opponent’s fireball or by holding it in a campfire for 1 full round), the weapon adds +1d4 points of fire damage to its attacks for the next 2 rounds. If the wielder is wearing fire-forged armor and using a fire-forged weapon, this bonus damage increases to 1d6 points of fire damage and lasts for 4 rounds. This bonus damage does not stack with fire damage from weapon enhancements such as flaming.\n\nArmor or weapons made from fire-forged steel are always considered masterwork, and the masterwork costs are included in the listed prices.\n\nFire-forged steel has the same hit points and hardness as steel.\n\n| **Type of Fire-Forged Steel Item** | **Item Price Modifier**\n| Ammunition | +15 gp per item\n| Light armor | +1,000 gp\n| Medium armor | +2,500 gp\n| Heavy armor | +3,000 gp\n| Weapon | +600 gp",
      "adjustments": {},
-     "descriptionOnly": "no path: armor's fire resistance 2 (a material's feature can't tell armor from a weapon, whose wielder gets none); a weapon's +1d4 fire (1d6 with fire-forged armor) for 2 rounds (4) after 10 points of fire"
+     "descriptionOnly": "no path: a weapon's +1d4 fire (1d6 with fire-forged armor) for 2 rounds (4) after 10 points of fire",
+     "on": {
+      "kinds": [
+       "weapon",
+       "ammunition"
+      ]
+     }
+    },
+    {
+     "name": "Fire-Forged Steel (armor)",
+     "description": "Armor crafted from fire-forged steel grants the wearer fire resistance 2.",
+     "adjustments": {
+      "energyResistance.fire": 2
+     },
+     "on": {
+      "kinds": [
+       "armor"
+      ]
+     }
     }
    ]
   }

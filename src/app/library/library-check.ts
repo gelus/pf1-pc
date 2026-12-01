@@ -472,6 +472,13 @@ const itemShapeProblems = (entry: ItemEntry, library: LibraryEntry[]): string[] 
     if (!part) continue;
     if (!Array.isArray(part.appliesTo) || !part.appliesTo.length || part.appliesTo.some(a => !(applies as string[]).includes(a))) problems.push(`${where}: appliesTo lists what it goes on, of ${applies.join(', ')}`);
   }
+  for (const feature of data.material?.features || []) {
+    const on = feature.on;
+    if (!on) continue;
+    if (on.kinds?.some(k => !data.material!.appliesTo.includes(k))) problems.push(`${where}: ${feature.name}'s on.kinds are of what it is made into (${data.material!.appliesTo.join(', ')})`);
+    if (on.armorCategories?.some(c => !(ARMOR_CATEGORIES as readonly string[]).includes(c))) problems.push(`${where}: ${feature.name}'s on.armorCategories are of ${ARMOR_CATEGORIES.join(', ')}`);
+    if (on.damageTypes?.some(t => !/^[BPS]$/i.test(t))) problems.push(`${where}: ${feature.name}'s on.damageTypes are B, P or S`);
+  }
   if (data.ability && data.ability.bonus === undefined && data.ability.price === undefined && !data.ability.grades) problems.push(`${where}: a special ability's price, as a bonus equivalent (ability.bonus) or in gp (ability.price), or its grades'`);
   if (data.ability?.grades) {
     const choice = (entry.choices || []).find(c => c.id === (data.ability!.gradeChoice ?? 'grade'));
