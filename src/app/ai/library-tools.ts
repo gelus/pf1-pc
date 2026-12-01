@@ -1,3 +1,4 @@
+import {AddOnOrder} from '../library/library-items';
 import {TakeResult, takeItem, takeSpellItem} from '../library/library-actions';
 import {ApplyCharacterService} from '../apply-character.service';
 import {spellPickProblems, withLibraryChoices, withLibrarySpells} from '../library/library-choices';
@@ -328,10 +329,23 @@ export const itemFromLibrary = async (service: ApplyCharacterService, library: L
     const found = await partId(library, named, ['item/weapon-ability/', 'item/armor-ability/']);
     if (found) abilities.push(found); else problems.push(`no special ability "${named}" in the library`);
   }
-  const extras: string[] = [];
-  for (const named of list(args['add_ons'])) {
-    const found = await partId(library, named, ['item/weapon/']);
-    if (found) extras.push(found); else problems.push(`no add-on "${named}" in the library`);
+  // (its add-ons by name, or each with an enhancement and special abilities of its own: [{"name": "armor spikes",
+  // "enhancement": 1, "abilities": "bane"}])
+  const extras: AddOnOrder[] = [];
+  const addOnsGiven = typeof args['add_ons'] === 'string' && args['add_ons'].trim().startsWith('[') ? parseJsonArg(args['add_ons'], 'add_ons') : {value: undefined};
+  if (addOnsGiven.error) return {error: addOnsGiven.error};
+  const addOns: {name: string, enhancement?: number, abilities?: unknown}[] = Array.isArray(addOnsGiven.value)
+    ? (addOnsGiven.value as {name?: unknown, enhancement?: unknown, abilities?: unknown}[]).map(a => ({name: String(a.name ?? ''), enhancement: Number(a.enhancement) || 0, abilities: a.abilities}))
+    : list(args['add_ons']).map(name => ({name}));
+  for (const addOn of addOns) {
+    const found = await partId(library, addOn.name, ['item/weapon/']);
+    if (!found) { problems.push(`no add-on "${addOn.name}" in the library`); continue; }
+    const own: string[] = [];
+    for (const named of list(addOn.abilities)) {
+      const ability = await partId(library, named, ['item/weapon-ability/']);
+      if (ability) own.push(ability); else problems.push(`no special ability "${named}" in the library`);
+    }
+    extras.push(addOn.enhancement || own.length ? {id: found, ...(addOn.enhancement ? {enhancement: addOn.enhancement} : {}), ...(own.length ? {abilities: own} : {})} : found);
   }
   if (problems.length) return {error: 'nothing was taken', problems};
   const number = (name: string) => (args[name] === undefined || args[name] === '' ? undefined : Number(args[name]));

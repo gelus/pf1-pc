@@ -225,5 +225,28 @@ describe('library items', () => {
     const pack = composeItem({base: backpack.id, grade: Object.keys(backpack.data.grades!)[0]}, id => (id === backpack.id ? backpack : lookup(id)));
     expect(pack.item!.container).toEqual({});
   });
+
+  it('enchants an add-on as a weapon of its own: +1 human bane armor spikes on a chain shirt', async () => {
+    const ids = ['item/armor/chain-shirt', 'item/weapon/spiked-armor', 'item/weapon-ability/bane'];
+    const library = new Map<string, ItemEntry>();
+    for (const id of ids) library.set(id, (await defaultLibrary.get(id)) as ItemEntry);
+    const find = (id: string) => library.get(id);
+    const plain = composeItem({base: 'item/armor/chain-shirt', extras: ['item/weapon/spiked-armor']}, find);
+    const made = composeItem({base: 'item/armor/chain-shirt', extras: [{id: 'item/weapon/spiked-armor', enhancement: 1, abilities: ['item/weapon-ability/bane']}],
+      picks: {foe: 'humanoids (human)'}}, find);
+    expect(made.problems).toEqual([]);
+    // the spikes masterwork (300) and +2 in all (+1 and bane's +1): 2,000 x 4
+    expect(made.price - plain.price).toBe(300 + 8000);
+    const spikes = made.item!.features.find(f => /spiked armor/.test(f.name || ''))!;
+    expect((spikes.adjustments['melee'] as any)[0]).toEqual(jasmine.objectContaining({enhancement: 1, end: 1}));
+    // the bane's on the spikes' end alone
+    expect(made.item!.features.some(f => Object.keys(f.adjustments || {}).some(path => path.startsWith('melee.@this:1.')))).toBeTrue();
+    // and it takes on a character: the spikes' attack is +1
+    service.initializeCharacter(Object.assign(new Character(), {inventory: [Object.assign(made.item!, {equipped: true})]}));
+    const attack = service.applied().melee.find(a => /spiked armor/.test(a.name))!;
+    expect(attack.enhancement).toBe(1);
+    // (its bane's situation named as picked, its dice on the spikes alone)
+    expect(attack.result?.notes ?? []).toContain('+2d6 humanoids (human) (Bane)');
+  });
 });
 

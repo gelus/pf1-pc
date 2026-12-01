@@ -528,7 +528,8 @@ the general path as before, which keeps being improved: an entry never stands in
   page, url), `schemaVersion`, its **full rules text in markdown**, curated `tags`, `facts` (what the page-fact checks
   read: a race's racial traits, prerequisites), `choices`, `examples` and `data`. A race's data is its standard traits
   (the racial stats first) and its favored class options. Alternate racial traits are entries of their own.
-- **Choices** are the player's picks, named as `{choice:<id>}` in a path (`"abilityScores.{choice:ability}": 2`) or
+- **Choices** are the player's picks (inside a variant's `[situation]` a pick stays as written: a bane's
+  `[humanoids (human)]`), named as `{choice:<id>}` in a path (`"abilityScores.{choice:ability}": 2`) or
   in a value (a weapon proficiency, Skill Focus's name and formula). `withChoices` fills them, `choiceProblems` holds a
   pick to its kind or options. A skill of a family is picked as the rules write it, "knowledge (nature)", and is its
   path in a path (`skills.knowledge.subSkills.nature`). An alternate racial trait's examples take the race example's
@@ -567,7 +568,9 @@ the general path as before, which keeps being improved: an entry never stands in
   (variants as `grades`), wondrous items, rings, rods, staves, specific weapons and armor (`base` plus their own parts and
   price). A specific item fixes whatever an order could pick of its parts: their picks (`picks`, a dragon bane's foe,
   moderate fortification's grade, never a one-option choice), its other end (`second`), a bow's `rating` and its add-ons
-  (`extras`), and its grades may change its parts (a lesser mace of smiting +1, a mace of smiting +3). A material's
+  (`extras`), and its grades may change its parts (a lesser mace of smiting +1, a mace of smiting +3). An add-on (armor
+  spikes) may carry an enhancement and special abilities of its own (`{id, enhancement, abilities}`), enchanted and
+  priced as a weapon apart from the armor, its attack its own end (`melee.@this:<end>`, as a double weapon's). A material's
   feature says what it is given by (`on`: armor or a weapon, armor's category, a weapon's damage type: adamantine's DR
   1/2/3/— by category, alchemical silver's −1 on a slashing or piercing weapon), its `armorBonus` changes the armor's
   own (gold −2), and its `only` limits what it is made into, each limit binding its own kind. A graded item (a cloak of resistance +1 to +5) names `{choice:grade}`. Potions, scrolls and wands have no

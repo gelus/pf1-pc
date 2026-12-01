@@ -47,6 +47,33 @@
               <span class="ability-chip pf-small">{{abilityName(id)}} <button type="button" class="pf-inline-btn" (click)="removeAbility(id)" [attr.aria-label]="'Remove ' + abilityName(id)">×</button></span>
             }
           </div>
+          @if (addOnRows().length) {
+            <!-- its add-ons, each enchanted as a weapon of its own (+1 human bane armor spikes) -->
+            <div class="builder-row">
+              <label class="pf-field pf-small"><span class="pf-label">Add-ons</span>
+                <select class="build-add-on pf-input" (change)="addAddOn($any($event.target).value); $any($event.target).value = ''">
+                  <option value="">add one…</option>
+                  @for (a of addOnRows(); track a.id) { <option [value]="a.id" [disabled]="hasAddOn(a.id)">{{a.name}}</option> }
+                </select></label>
+            </div>
+            @for (addOn of order().addOns; track addOn.id) {
+              <div class="builder-row add-on-row">
+                <span class="ability-chip pf-small">{{addOnName(addOn.id)}} <button type="button" class="pf-inline-btn" (click)="removeAddOn(addOn.id)" [attr.aria-label]="'Remove ' + addOnName(addOn.id)">×</button></span>
+                <label class="pf-field pf-small"><span class="pf-label">Its enhancement</span>
+                  <select class="add-on-enhancement pf-input" [ngModel]="addOn.enhancement" (ngModelChange)="setAddOn(addOn.id, {enhancement: +$event})">
+                    @for (n of [0, 1, 2, 3, 4, 5]; track n) { <option [ngValue]="n">{{n ? '+' + n : 'none'}}</option> }
+                  </select></label>
+                <label class="pf-field pf-small"><span class="pf-label">Its special abilities</span>
+                  <select class="add-on-ability pf-input" (change)="addAddOnAbility(addOn.id, $any($event.target).value); $any($event.target).value = ''">
+                    <option value="">add one…</option>
+                    @for (a of weaponAbilities(); track a.id) { <option [value]="a.id" [disabled]="addOn.abilities.includes(a.id)">{{a.name}}</option> }
+                  </select></label>
+                @for (id of addOn.abilities; track id) {
+                  <span class="ability-chip pf-small">{{abilityName(id)}} <button type="button" class="pf-inline-btn" (click)="removeAddOnAbility(addOn.id, id)" [attr.aria-label]="'Remove ' + abilityName(id)">×</button></span>
+                }
+              </div>
+            }
+          }
         </section>
       }
 

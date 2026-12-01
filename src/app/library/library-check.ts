@@ -16,7 +16,7 @@ import {choiceShapeProblems, optionNamed} from '../rules/feature-choices';
 import {ArchetypeData, ClassData, LibraryEntry, LibraryFavoredOption, RaceData, SpellData, choiceProblems, classLevelsOf, entryFeatures, raceFeaturesWith} from './library-entry';
 import {LibraryExample, adjustedPaths, entryShapeProblems} from './library-index';
 import {nameKey} from './library.service';
-import {ITEM_CATEGORIES, ItemEntry, ItemOrder, TAKEN_WHOLE, composeItem} from './library-items';
+import {ITEM_CATEGORIES, ItemEntry, ItemOrder, TAKEN_WHOLE, addOnId, composeItem} from './library-items';
 import {sizes} from '../interfaces/character.interface';
 import {ARMOR_CATEGORIES, SHIELD_CATEGORIES} from '../utils/item.class';
 import {priceInGp} from '../utils/wealth.util';
@@ -535,9 +535,11 @@ const specificPartProblems = (entry: ItemEntry, library: LibraryEntry[]): string
   const find = (id: string | undefined) => (id ? library.find(e => e.id === id) as ItemEntry | undefined : undefined);
   const base = find(data.base);
   const rows = Object.values(data.grades || {});
-  const partIds = [data.madeOf, ...(data.abilities || []), ...(data.second?.abilities || []),
+  // (an add-on's own special abilities are parts too: Backbreaker Mail's human bane spikes)
+  const addOnAbilities = (data.extras || []).flatMap(addOn => typeof addOn === 'string' ? [] : addOn.abilities || []);
+  const partIds = [data.madeOf, ...(data.abilities || []), ...(data.second?.abilities || []), ...addOnAbilities,
     ...rows.flatMap(g => [g.madeOf, ...(g.abilities || [])])].filter((id): id is string => !!id);
-  for (const id of [...(data.second?.abilities || []), ...rows.flatMap(g => [g.madeOf, ...(g.abilities || [])])].filter((id): id is string => !!id)) {
+  for (const id of [...(data.second?.abilities || []), ...addOnAbilities, ...rows.flatMap(g => [g.madeOf, ...(g.abilities || [])])].filter((id): id is string => !!id)) {
     if (!find(id)) problems.push(`${where}: ${id} is no entry of the library`);
   }
   const partChoices = partIds.flatMap(id => find(id)?.choices || []);
@@ -556,7 +558,7 @@ const specificPartProblems = (entry: ItemEntry, library: LibraryEntry[]): string
   if (data.second && !base?.data.weapon?.double) problems.push(`${where}: its base ${data.base} is no double weapon: it has no other end (data.second)`);
   if (data.rating !== undefined && base?.data.weapon?.bow !== 'composite') problems.push(`${where}: its base ${data.base} is no composite bow: it has no rating (data.rating)`);
   const kind = base?.data.shield ? 'shield' : 'armor';
-  for (const id of data.extras || []) {
+  for (const id of (data.extras || []).map(addOnId)) {
     const extra = find(id);
     if (!extra?.data.addOn?.to.includes(kind)) problems.push(`${where}: ${id} is no add-on of ${kind === 'shield' ? 'a shield' : 'armor'}`);
   }

@@ -50,7 +50,8 @@ export class ItemPanelComponent {
   // the entries an order is made of, by id (its base, a specific item's base and parts, the parts picked)
   private readonly parts = signal<Map<string, ItemEntry>>(new Map());
   readonly order = signal<{masterwork: boolean, enhancement: number, material: string, abilities: string[], secondEnhancement: number,
-    rating: number, grade: string, picks: {[choice: string]: string}, quantity: number, sizedFor: string, where: string}>(this.blankOrder());
+    rating: number, grade: string, picks: {[choice: string]: string}, quantity: number, sizedFor: string, where: string,
+    addOns: {id: string, enhancement: number, abilities: string[]}[]}>(this.blankOrder());
   readonly result = signal<{kind: 'done' | 'error' | 'warn', text: string, problems?: string[], price?: number} | undefined>(undefined);
   readonly paid = signal(false);
 
@@ -58,6 +59,9 @@ export class ItemPanelComponent {
   readonly materials = signal<LibraryIndexRow[]>([]);
   readonly weaponAbilities = signal<LibraryIndexRow[]>([]);
   readonly armorAbilities = signal<LibraryIndexRow[]>([]);
+  // the add-ons of armor and of shields (armor spikes, shield spikes), by the tag the index gives them
+  readonly armorAddOns = signal<LibraryIndexRow[]>([]);
+  readonly shieldAddOns = signal<LibraryIndexRow[]>([]);
 
   constructor() {
     this.library.loadIndex().then(index => {
@@ -65,6 +69,9 @@ export class ItemPanelComponent {
       this.materials.set(sorted('item/material/'));
       this.weaponAbilities.set(sorted('item/weapon-ability/'));
       this.armorAbilities.set(sorted('item/armor-ability/'));
+      const tagged = (tag: string) => index.entries.filter(r => r.tags.includes(tag)).sort((a, b) => a.name.localeCompare(b.name));
+      this.armorAddOns.set(tagged('Armor add-on'));
+      this.shieldAddOns.set(tagged('Shield add-on'));
     });
     effect(async () => {
       const row = this.row();
@@ -80,12 +87,13 @@ export class ItemPanelComponent {
   }
 
   private blankOrder() {
-    return {masterwork: false, enhancement: 0, material: '', abilities: [] as string[], secondEnhancement: 0, rating: 0, grade: '', picks: {}, quantity: 1, sizedFor: '', where: ''};
+    return {masterwork: false, enhancement: 0, material: '', abilities: [] as string[], secondEnhancement: 0, rating: 0, grade: '', picks: {}, quantity: 1, sizedFor: '', where: '',
+      addOns: [] as {id: string, enhancement: number, abilities: string[]}[]};
   }
   set(change: Partial<ReturnType<ItemPanelComponent['blankOrder']>>): void {
     this.order.set({...this.order(), ...change});
     this.result.set(undefined);
-    this.load([this.order().material, ...this.order().abilities].filter(Boolean));
+    this.load([this.order().material, ...this.order().abilities, ...this.order().addOns.flatMap(a => [a.id, ...a.abilities])].filter(Boolean));
   }
 
   // the entries named, and what they are made of, read once each
@@ -132,6 +140,8 @@ export class ItemPanelComponent {
       ...(arms && o.abilities.length ? {abilities: o.abilities} : {}),
       ...(arms && this.double() && o.secondEnhancement ? {second: {enhancement: o.secondEnhancement}} : {}),
       ...(this.composite() && o.rating ? {rating: o.rating} : {}),
+      ...(arms && o.addOns.length ? {extras: o.addOns.map(a => a.enhancement || a.abilities.length
+        ? {id: a.id, ...(a.enhancement ? {enhancement: a.enhancement} : {}), ...(a.abilities.length ? {abilities: a.abilities} : {})} : a.id)} : {}),
       ...(o.grade ? {grade: o.grade} : {}),
       ...(Object.keys(o.picks).length ? {picks: o.picks} : {}),
       quantity: Math.max(1, Math.floor(o.quantity || 1)),
@@ -152,7 +162,7 @@ export class ItemPanelComponent {
   readonly choices = computed((): LibraryChoice[] => {
     const parts = this.parts();
     const o = this.order();
-    const ids = [this.entry()?.id, o.material, ...o.abilities].filter((id): id is string => !!id);
+    const ids = [this.entry()?.id, o.material, ...o.abilities, ...o.addOns.flatMap(a => a.abilities)].filter((id): id is string => !!id);
     const all = ids.flatMap(id => (parts.get(id) as LibraryEntry | undefined)?.choices || []);
     // (a grade is asked by its own select)
     return all.filter((c, i) => all.findIndex(d => d.id === c.id) === i && !(c.id === 'grade' && this.grades().length));
@@ -166,7 +176,30 @@ export class ItemPanelComponent {
   removeAbility(id: string): void {
     this.set({abilities: this.order().abilities.filter(a => a !== id)});
   }
-  abilityName = (id: string): string => this.abilityRows().find(r => r.id === id)?.name ?? id;
+  abilityName = (id: string): string => [...this.abilityRows(), ...this.weaponAbilities()].find(r => r.id === id)?.name ?? id;
+
+  // armor's or a shield's add-ons (armor spikes), each with an enhancement and special abilities of its own, enchanted
+  // as a weapon apart from the armor
+  readonly addOnRows = computed(() => this.arms() === 'shield' ? this.shieldAddOns() : this.arms() === 'armor' ? this.armorAddOns() : []);
+  addOnName = (id: string): string => this.addOnRows().find(r => r.id === id)?.name ?? id;
+  addAddOn(id: string): void {
+    if (id && !this.order().addOns.some(a => a.id === id)) this.set({addOns: [...this.order().addOns, {id, enhancement: 0, abilities: []}]});
+  }
+  addAddOnAbility(addOnId: string, ability: string): void {
+    const addOn = this.order().addOns.find(a => a.id === addOnId);
+    if (addOn && ability && !addOn.abilities.includes(ability)) this.setAddOn(addOnId, {abilities: [...addOn.abilities, ability]});
+  }
+  removeAddOnAbility(addOnId: string, ability: string): void {
+    const addOn = this.order().addOns.find(a => a.id === addOnId);
+    if (addOn) this.setAddOn(addOnId, {abilities: addOn.abilities.filter(a => a !== ability)});
+  }
+  hasAddOn = (id: string): boolean => this.order().addOns.some(a => a.id === id);
+  removeAddOn(id: string): void {
+    this.set({addOns: this.order().addOns.filter(a => a.id !== id)});
+  }
+  setAddOn(id: string, change: Partial<{enhancement: number, abilities: string[]}>): void {
+    this.set({addOns: this.order().addOns.map(a => a.id === id ? {...a, ...change} : a)});
+  }
 
   // where it may go: equipped (what is worn or held), on the character, a container, a place
   readonly destinations = computed(() => {

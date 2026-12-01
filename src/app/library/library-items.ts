@@ -82,6 +82,11 @@ export interface ShieldStats {
   bash?: string;
 }
 
+// an add-on taken with armor or a shield: its entry's id, or with an enhancement and special abilities of its own,
+// enchanted as a weapon apart from the armor ("+1 human bane armor spikes": Core Rulebook, magic armor spikes)
+export type AddOnOrder = string | {id: string; enhancement?: number; abilities?: string[]};
+export const addOnId = (addOn: AddOnOrder): string => (typeof addOn === 'string' ? addOn : addOn.id);
+
 // an item priced and worn as part of armor or a shield (armor spikes, shield spikes): taken with it (ItemOrder.extras),
 // its price and weight added, its attack given (a weapon's table row) in place of a shield's plain bash
 export interface AddOnData {
@@ -216,7 +221,7 @@ export interface ItemData {
   picks?: {[choice: string]: string};
   second?: {enhancement?: number; abilities?: string[]};
   rating?: number;
-  extras?: string[];
+  extras?: AddOnOrder[];
   // what it gives while worn or held (a magic item's, a specific weapon's beyond its parts)
   features?: LibraryFeature[];
   casterLevel?: number;
@@ -255,7 +260,7 @@ export interface ItemOrder {
   sizedFor?: Size;
   quantity?: number;
   // add-ons of armor or a shield (armor spikes), by their entries' ids
-  extras?: string[];
+  extras?: AddOnOrder[];
 }
 
 export interface ComposedItem {
@@ -545,8 +550,21 @@ const armorItem = (entry: ItemEntry, order: ItemOrder, lookup: Lookup, size: num
   problems.push(...magic.problems, ...unpicked([...abilities, ...(material ? [material] : [])], order.picks));
   if (order.second || order.rating) problems.push(`${entry.name} has no other end and no strength rating`);
   // its add-ons (armor spikes, shield spikes): each part of it, its price and weight added, its attack given
-  const extras = lookUpAll(order.extras, lookup, problems);
+  // (each its entry, and its own enhancement and special abilities, enchanted as a weapon apart from the armor)
+  const ordered = (order.extras || []).map(addOn => typeof addOn === 'string' ? {id: addOn} : addOn);
+  const extras = lookUpAll(ordered.map(o => o.id), lookup, problems);
   for (const extra of extras) if (!extra.data.addOn?.to.includes(kind)) problems.push(`${extra.name} is no add-on of ${kind === 'shield' ? 'a shield' : 'armor'}`);
+  const addOnMagic = extras.map((extra, i) => {
+    const own = ordered.find(o => o.id === extra.id) ?? ordered[i];
+    const abilities = lookUpAll(own.abilities, lookup, problems);
+    const enhancement = Number(own.enhancement) || 0;
+    if (!enhancement && !abilities.length) return {extra, enhancement, abilities, price: 0};
+    if (!extra.data.weapon) { problems.push(`${extra.name} makes no attack: it takes no enhancement or special ability`); return {extra, enhancement, abilities, price: 0}; }
+    const stats = extra.data.weapon;
+    const magic = enchantment('weapon', enhancement, abilities, ['melee'], false, order.picks, weaponHost(extra, stats));
+    problems.push(...magic.problems.map(p => `its ${lower(extra.name)}: ${p}`), ...unpicked(abilities, order.picks));
+    return {extra, enhancement, abilities, price: MASTERWORK_PRICE.weapon + magic.price};
+  });
   const mat = material?.data.material;
   const masterwork = !!(order.masterwork || enhancement || mat?.masterwork);
 
@@ -555,7 +573,7 @@ const armorItem = (entry: ItemEntry, order: ItemOrder, lookup: Lookup, size: num
   const category: string = shield ? 'shield' : (stats as ArmorStats).category;
   let price = (entry.data.price ?? 0) * factors.cost * (mat?.price.multiplier ?? 1);
   if (masterwork && mat?.masterwork !== true) price += MASTERWORK_PRICE[kind];
-  price += extras.reduce((sum, extra) => sum + (extra.data.addOn?.price ?? 0), 0);
+  price += extras.reduce((sum, extra) => sum + (extra.data.addOn?.price ?? 0), 0) + addOnMagic.reduce((sum, m) => sum + m.price, 0);
   if (mat) {
     // by the armor's category where the material prices armor so (mithral), else by the pound (darkwood)
     const byArmor = mat.price.byArmor?.[category as 'light'];
@@ -585,9 +603,15 @@ const armorItem = (entry: ItemEntry, order: ItemOrder, lookup: Lookup, size: num
   if (order.sizedFor) item.sizedFor = order.sizedFor;
   // the attacks it makes: its add-ons' (spikes), else a shield's plain bash
   const bash = shield && !extras.some(e => e.data.weapon) && (stats as ShieldStats).bash ? lookUpAll([(stats as ShieldStats).bash!], lookup, problems) : [];
-  const attackFeatures = [...extras, ...bash].filter(e => e.data.weapon).map(e => {
+  // (an enchanted add-on's attack is its own end, its abilities on it alone: melee.@this:<end>, as a double weapon's)
+  const attackFeatures = [...extras, ...bash].filter(e => e.data.weapon).flatMap((e, i) => {
     const attackName = `${name} (${lower(e.name)})`;
-    return new Feature({name: attackName, description: '', adjustments: attacksOf(e, e.data.weapon!, attackName, masterwork, 0, 0) as Feature['adjustments']});
+    const own = addOnMagic.find(m => m.extra === e);
+    const enchanted = !!own && (own.enhancement > 0 || own.abilities.length > 0);
+    const attacks = attacksOf(e, e.data.weapon!, attackName, masterwork || enchanted, own?.enhancement ?? 0, 0);
+    if (enchanted) for (const list of ['melee', 'ranged']) for (const attack of (attacks[list] as MeleeAttack[] | undefined) || []) attack.end = i + 1;
+    return [new Feature({name: attackName, description: '', adjustments: attacks as Feature['adjustments']}),
+      ...(enchanted ? onEnd(partFeatures(own!.abilities, order.picks), i + 1) : [])];
   });
   item.features = [new Feature({name, description: '', adjustments: adjustments as Feature['adjustments']}), ...attackFeatures, ...partFeatures(material ? [material] : [], order.picks,
     {kind, ...(shield ? {} : {armorCategory: (stats as ArmorStats).category})}), ...partFeatures(abilities, order.picks)];

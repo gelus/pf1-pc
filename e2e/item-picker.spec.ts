@@ -78,3 +78,30 @@ test('takes a wand of a spell to a place', async ({ page }) => {
   expect(wand.casts.charges.total).toBe(50);
   expect(saved.wealth.gp).toBe(10000);
 });
+
+// armor with an add-on enchanted as a weapon of its own: a chain shirt's +1 armor spikes
+test('puts +1 spikes on a chain shirt, priced as a weapon apart from the armor', async ({ page }) => {
+  await page.setViewportSize({width: 1400, height: 1400});
+  await page.goto('/');
+  await page.evaluate(char => {
+    localStorage.setItem('characters', JSON.stringify([char.id]));
+    localStorage.setItem('character-' + char.id, JSON.stringify(char));
+  }, character);
+  await page.goto('/item-picker-e2e');
+  await page.locator('.sheet-tabs .tab-equipment').click();
+  await page.locator('.from-library').click();
+  await page.getByRole('button', {name: 'Armor', exact: true}).click();
+  await page.locator('.picker__search').fill('chain shirt');
+  await page.locator('.picker__row', {hasText: /^\s*Chain shirt/}).first().click();
+  // 100 gp, the spikes 50
+  await page.locator('.build-add-on').selectOption({label: 'Spiked armor'});
+  await expect(page.locator('.item-price')).toHaveText('150 gp');
+  // +1 spikes: masterwork 300 and 2,000
+  await page.locator('.add-on-enhancement').selectOption({label: '+1'});
+  await expect(page.locator('.item-price')).toHaveText('2450 gp');
+  await page.locator('.take-item').click();
+  await expect(page.locator('.item-result')).toContainText('added');
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('character-item-picker-e2e')!));
+  const shirt = saved.inventory.find((i: any) => /chain shirt/i.test(i.name));
+  expect(shirt.parts.extras).toEqual([{id: 'item/weapon/spiked-armor', enhancement: 1}]);
+});

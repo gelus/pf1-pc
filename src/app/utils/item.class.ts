@@ -70,7 +70,7 @@ export interface ItemParts {
   // a composite bow's strength rating
   rating?: number;
   // the add-ons of armor or a shield (armor spikes)
-  extras?: string[];
+  extras?: (string | {id: string; enhancement?: number; abilities?: string[]})[];
   // the picks of its parts' choices (a bane's creature type)
   picks?: {[choice: string]: string};
 }

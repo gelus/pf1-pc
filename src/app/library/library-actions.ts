@@ -6,7 +6,7 @@ import {unmetPrerequisitesOf} from '../rules/prerequisites';
 import {Character} from '../utils/character.class';
 import {LibraryEntry} from './library-entry';
 import {LibraryService} from './library.service';
-import {ItemEntry, ItemOrder, SpellItemOrder, composeItem, spellItem} from './library-items';
+import {ItemEntry, ItemOrder, SpellItemOrder, composeItem, spellItem, AddOnOrder} from './library-items';
 import {Item} from '../utils/item.class';
 import {itemsToUnequip} from '../utils/equipment.util';
 
@@ -114,6 +114,10 @@ export const takeFeature = async (
 // for on the character. taking never pays: the player's Pay does (payGold)
 export type TakeItem = ItemOrder & {equip?: boolean, into?: string};
 
+// the entries an order's add-ons are: each one's, and its own special abilities'
+const addOnIds = (extras: AddOnOrder[] | undefined): string[] =>
+  (extras || []).flatMap(addOn => typeof addOn === 'string' ? [addOn] : [addOn.id, ...(addOn.abilities || [])]);
+
 // every entry an order needs, read before it is put together: its base, parts, a specific item's base and parts
 const entriesFor = async (library: LibraryService, ids: string[]): Promise<Map<string, ItemEntry>> => {
   const found = new Map<string, ItemEntry>();
@@ -125,7 +129,10 @@ const entriesFor = async (library: LibraryService, ids: string[]): Promise<Map<s
     if (entry?.kind !== 'item') continue;
     const item = entry as ItemEntry;
     found.set(id, item);
-    queue.push(...[item.data.base, item.data.madeOf, ...(item.data.abilities || []), ...(item.data.shield?.bash ? [item.data.shield.bash] : [])]
+    // (a specific item's own parts too: its other end's abilities, its add-ons and theirs, a grade's parts)
+    queue.push(...[item.data.base, item.data.madeOf, ...(item.data.abilities || []), ...(item.data.shield?.bash ? [item.data.shield.bash] : []),
+      ...(item.data.second?.abilities || []), ...addOnIds(item.data.extras),
+      ...Object.values(item.data.grades || {}).flatMap(g => [g.madeOf, ...(g.abilities || [])])]
       .filter((more): more is string => !!more));
     // a staff's spells are entries it is made from too (spellOf in library-items.ts)
     for (const cast of item.data.casts?.spells || []) {
@@ -160,7 +167,7 @@ const addItem = (service: ApplyCharacterService, item: Item, equip: boolean | un
 };
 
 export const takeItem = async (service: ApplyCharacterService, library: LibraryService, take: TakeItem): Promise<TakeResult> => {
-  const entries = await entriesFor(library, [take.base, ...(take.material ? [take.material] : []), ...(take.abilities || []), ...(take.second?.abilities || []), ...(take.extras || [])]);
+  const entries = await entriesFor(library, [take.base, ...(take.material ? [take.material] : []), ...(take.abilities || []), ...(take.second?.abilities || []), ...addOnIds(take.extras)]);
   const base = entries.get(take.base);
   if (!base) return {error: `${take.base} is no item of the library`};
   // a kit: each of its items, as one undo step (a potion, scroll or wand of it made from its spell)

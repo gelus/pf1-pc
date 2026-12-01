@@ -9,8 +9,13 @@ const inPath = (pick: string): string => {
   return family ? `${family[1]}.subSkills.${family[2].trim()}` : lower;
 };
 export const withChoices = <T>(data: T, picks: {[choice: string]: string} = {}): T => {
-  const fill = (text: string, lower: boolean): string => text.replace(/\{choice:([^}]+)\}/g, (whole, id) =>
-    picks[id] === undefined ? whole : lower ? inPath(String(picks[id])) : String(picks[id]).trim());
+  // (in a path a pick is a part of it, a skill of a family its subSkills, but inside a variant's [situation] it is the
+  // pick as written: a bane's "[humanoids (human)]" was "[humanoids.subSkills.human]")
+  const fill = (text: string, lower: boolean): string => text.replace(/\{choice:([^}]+)\}/g, (whole, id, at: number) => {
+    if (picks[id] === undefined) return whole;
+    const inSituation = text.slice(0, at).lastIndexOf('[') > text.slice(0, at).lastIndexOf(']');
+    return lower ? (inSituation ? String(picks[id]).trim().toLowerCase() : inPath(String(picks[id]))) : String(picks[id]).trim();
+  });
   const copy = (value: unknown, path = false): unknown => {
     // a value that is a pick alone, picked as a number, is that number (a cloak of resistance's grade: +2 on saves)
     const alone = typeof value === 'string' ? /^\{choice:([^}]+)\}$/.exec(value) : null;

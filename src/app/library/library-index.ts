@@ -157,6 +157,8 @@ export const adjustedPaths = (data: unknown): string[] => {
 
 export const derivedTags = (data: unknown): string[] => {
   const tags = new Set<string>();
+  // (an item taken as part of armor or a shield, armor spikes: what it goes on, for the item panel to offer it there)
+  for (const on of ((data as {addOn?: {to?: unknown}} | undefined)?.addOn?.to as string[] | undefined) || []) tags.add(on === 'shield' ? 'Shield add-on' : 'Armor add-on');
   for (const written of adjustedPaths(data)) {
     const path = written.replace(/\[.*\]$/, '');
     if (written !== path) tags.add('Situational');

@@ -438,7 +438,7 @@ export const aiTools: AiTool[] = [
         abilities: {type: 'string', description: 'special abilities, comma separated by name or id (flaming, keen; light fortification is fortification with choices {"grade": "light"})'},
         other_end_enhancement: {type: 'integer', description: 'a double weapon: its other end\'s enhancement'},
         strength_rating: {type: 'integer', description: 'a composite bow: its Strength rating'},
-        add_ons: {type: 'string', description: 'armor or a shield: its add-ons, comma separated (armor spikes)'},
+        add_ons: {type: 'string', description: 'armor or a shield: its add-ons, comma separated (armor spikes); one enchanted as a weapon of its own is a JSON list, [{"name": "armor spikes", "enhancement": 1, "abilities": "bane"}] (a bane\'s foe in choices)'},
         grade: {type: 'string', description: 'a graded item\'s grade, as get_library_entry lists them'},
         choices: {type: 'string', description: 'a JSON object of the picks its parts leave, by their ids ({"foe": "undead"} for a bane)'},
         quantity: {type: 'integer'},
