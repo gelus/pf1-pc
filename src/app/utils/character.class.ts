@@ -1,3 +1,4 @@
+import type {Place} from './containers.util';
 import type {Senses} from '../rules/senses';
 import type {SetAside} from '../rules/forms';
 import type {CompanionLink} from '../rules/companions';
@@ -109,6 +110,9 @@ export class Character {
   languagesAllowed: number = 0;
   specialQuality: Feature[] = [];
   inventory:Item[] = [];
+  // the places its things may be kept, never carried (the inn, home, a guild's vault): named, each item at one says so
+  // (Item.in, utils/containers.util.ts)
+  places: Place[] = [];
   wealth = new Purse();
   // the highest dex bonus to ac the character can have, undefined when nothing caps it
   maxDexBonus?: number = undefined;

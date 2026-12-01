@@ -450,6 +450,14 @@ A companion (`rules/companions.ts`: cohort, familiar, animal companion, mount, e
 - **Gear weighs what it weighs for the character.** A weight is per piece. Ammunition weighed by the bundle is divided
   by its count, and a Small or Large character's weapons and armor are sized from the page's Medium weight. A
   character can be made under any load, and the AI is told to say what the load does.
+- **Where things are** (`utils/containers.util.ts`). An item is on the character, in a container (an item with
+  `container: {capacity?, weightless?}`: a backpack, a wagon, a bag of holding) or at a place (`Character.places`, named:
+  the inn, home), said by `Item.in`. What is carried is worked out, never kept: on the character, or in containers it
+  carries; a container on it may be left (`carried` false: a wagon with the party); a place is never carried. A carried
+  container weighs itself and its contents, unless they weigh nothing. Capacity and a bag of holding in another are
+  warned of, never refused. Removing a container leaves its contents where it was. The library's containers carry
+  `container` (by grade when the page says: a Type III bag's 1,000 lbs.). Older saves' items marked not carried are at
+  a place, Left behind. The sheet lists the inventory by where things are, each row's Move to puts it elsewhere.
 - **Alternate favored class bonuses are race data.** A race keeps the options its page lists
   (`race.favoredClassOptions`: class, text, and what one pick adjusts, fractions included). A favored class level
   picks `'other'` plus an option id, and `rules/favored-class.rule.ts` adds up the picks and rounds down. The class step offers the race's

@@ -216,5 +216,14 @@ describe('library items', () => {
       expect(service.applied().specialQuality.some(f => f.name === 'Daze Monster')).withContext(deity).toBe(shown);
     }
   });
+
+  it('takes a container with what it holds, its grade\'s when its grade says', async () => {
+    const bag = (await defaultLibrary.get('item/wondrous/bag-of-holding')) as ItemEntry;
+    const made = composeItem({base: bag.id, grade: 'Type III'}, id => (id === bag.id ? bag : lookup(id)));
+    expect(made.item!.container).toEqual({capacity: 1000, weightless: true});
+    const backpack = (await defaultLibrary.get('item/gear/backpack')) as ItemEntry;
+    const pack = composeItem({base: backpack.id, grade: Object.keys(backpack.data.grades!)[0]}, id => (id === backpack.id ? backpack : lookup(id)));
+    expect(pack.item!.container).toEqual({});
+  });
 });
 

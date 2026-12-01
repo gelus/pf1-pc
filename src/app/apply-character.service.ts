@@ -1,3 +1,4 @@
+import {Place, carriedItemsWeight, containerWarnings, destinationsFor, isContainer} from './utils/containers.util';
 import {freeMetamagic, metamagicName, metamagicSlot} from './rules/metamagic';
 import {parseSenses, sensesOf} from './rules/senses';
 import {characterLevel} from './utils/classlevel.class';
@@ -232,6 +233,22 @@ const checkConditionals = (rawAdj: any, activeFeatureNames: Set<string>): boolea
     }
   }
   return true;
+};
+
+// an older save's items marked not carried and kept nowhere: moved to a place, Left behind, with nothing else changed
+// (a container keeps its carried: a wagon left goes with the party). its places start as none
+export const LEFT_BEHIND = 'Left behind';
+const migrateLeftItems = (character: Character): void => {
+  if (!Array.isArray(character.places)) character.places = [];
+  const left = (character.inventory || []).filter(item => item && item.carried === false && !item.in && !isContainer(item));
+  if (!left.length) return;
+  let place = character.places.find(p => p.name === LEFT_BEHIND);
+  if (!place) character.places.push(place = {id: v4(), name: LEFT_BEHIND});
+  for (const item of left) {
+    item.in = place.id;
+    item.carried = true;
+    item.equipped = false;
+  }
 };
 
 // the feature whose charges an entry's uses are (Feature.usesFrom), by its name, among the character's lists
@@ -1096,6 +1113,9 @@ export class ApplyCharacterService {
     // is made for is sizedFor now, left out for its wielder's own (rules/item-size.ts), so a halfling's old longsword
     // is not taken for a Medium one
     for (const item of character.inventory || []) if (item && 'size' in item) delete (item as {size?: unknown}).size;
+    // and any item marked not carried, left behind somewhere it did not say: carried is worked out from where an item is
+    // now (utils/containers.util.ts), so a left item is at a place, Left behind. a container keeps its own carried
+    migrateLeftItems(character);
     this.saveOnUpdate = saveOnUpdate;
     this.lastRest.set(undefined);
     this.raw.set(character);
@@ -1697,9 +1717,9 @@ export class ApplyCharacterService {
   // works out what the character carries and the load that makes up, and applies the condition of that load
   // everything carried counts, equipped or not, as do the coins in its purse
   private applyEncumbrance(char: Character): void {
-    const itemsWeight = (char.inventory || [])
-      .filter(item => item.carried !== false)
-      .reduce((total, item) => total + (Number(item.weight) || 0) * (Number(item.quantity ?? 1) || 0), 0);
+    // (what is carried is worked out from where each item is: on the character, in containers it carries, never at a
+    // place, and nothing in a bag of holding, utils/containers.util.ts)
+    const itemsWeight = carriedItemsWeight(char);
     // weights are entered in lbs. with a fraction at most, keep floating point noise out of the total
     char.carriedWeight = Math.round((itemsWeight + purseWeight(char.wealth)) * 100) / 100;
     char.carryingCapacity = carryingCapacity(
@@ -2198,6 +2218,58 @@ export class ApplyCharacterService {
       if (!n && pool) raw.specialAttack = raw.specialAttack.filter(f => f !== pool);
       this.update();
     });
+  }
+
+  // where the character's things are (utils/containers.util.ts): an item moved on the character (to undefined), into a
+  // container or to a place, one undo step. an item put away is not equipped. gives what the rules warn of
+  moveItem(itemId: string, to: string | undefined): string[] {
+    const raw = this.raw();
+    const item = (raw.inventory || []).find(i => i.id === itemId);
+    if (!item) return [];
+    const where = to === undefined ? undefined : (raw.inventory || []).find(i => i.id === to && isContainer(i)) ?? (raw.places || []).find(p => p.id === to);
+    if (to !== undefined && !where) return [`there is no container or place ${to}`];
+    if (!destinationsFor(raw, item).some(d => d.id === to)) return [`${item.name} can not go inside itself`];
+    const before = new Set(containerWarnings(raw));
+    this.labelled(`move ${item.name} ${where ? `to ${where.name}` : 'on the character'}`, () => {
+      item.in = to;
+      if (to !== undefined) item.equipped = false;
+      this.update();
+    });
+    return containerWarnings(this.raw()).filter(w => !before.has(w));
+  }
+
+  // a container goes with the character or is left (a wagon: with the party, its load not the character's)
+  setContainerCarried(itemId: string, carried: boolean): void {
+    const item = (this.raw().inventory || []).find(i => i.id === itemId);
+    if (!item || !isContainer(item)) return;
+    this.labelled(`${carried ? 'carry' : 'leave'} ${item.name}`, () => {
+      item.carried = carried;
+      if (!carried) item.equipped = false;
+      this.update();
+    });
+  }
+
+  // the places the character keeps things (the inn, home): added by name, renamed, removed when nothing is there
+  addPlace(name: string): Place | undefined {
+    const named = name.trim();
+    if (!named) return undefined;
+    const place: Place = {id: v4(), name: named};
+    this.labelled(`a place: ${named}`, () => this.update({places: [...(this.raw().places || []), place]}));
+    return place;
+  }
+
+  renamePlace(id: string, name: string): void {
+    const named = name.trim();
+    if (!named) return;
+    this.labelled(`rename a place to ${named}`, () => this.update({places: (this.raw().places || []).map(p => p.id === id ? {...p, name: named} : p)}));
+  }
+
+  removePlace(id: string): string | undefined {
+    const place = (this.raw().places || []).find(p => p.id === id);
+    if (!place) return undefined;
+    if ((this.raw().inventory || []).some(i => i.in === id)) return `${place.name} still has things in it: move them first`;
+    this.labelled(`remove ${place.name}`, () => this.update({places: (this.raw().places || []).filter(p => p !== place)}));
+    return undefined;
   }
 
   resetFeatureCharges(feature: Feature): void {

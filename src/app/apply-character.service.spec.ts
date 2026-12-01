@@ -1411,6 +1411,9 @@ describe('ApplyCharacterService', () => {
         char.wealth = {pp: 0, gp: 100, sp: 0, cp: 0};
       });
       expect(applied.carriedWeight).toBe(15);
+      // (an older save's item marked not carried is at a place, Left behind)
+      const tent = service.raw().inventory.find(i => i.name === 'Tent')!;
+      expect(service.raw().places.find(p => p.id === tent.in)?.name).toBe('Left behind');
     });
 
     it('works out the carrying capacity from the strength, carrying capacity bonuses and size', () => {

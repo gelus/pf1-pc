@@ -3,6 +3,8 @@ import {payGold} from '../retraining';
 import {gpToPurse} from '../utils/wealth.util';
 import {rechargeStaff, useSpellItem} from '../spell-items';
 import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
+import {NgTemplateOutlet} from '@angular/common';
+import {containerLoad, containerOf, placeOf, contentsOf, contentsWeight, destinationsFor, isContainer, itemCarried, itemWeight, withoutItem} from '../utils/containers.util';
 import {ConditionsService} from '../conditions.service';
 import {Character} from '../utils/character.class';
 import {ItemModalComponent} from '../item-modal/item-modal.component';
@@ -18,7 +20,7 @@ const signed = (n: number): string => (n > 0 ? '+' : '') + n;
 
 @Component({
   selector: 'app-inventory-list',
-  imports: [FormsModule, ItemModalComponent, RemainingStartingWealthPipe, PurseToStringPipe],
+  imports: [FormsModule, ItemModalComponent, RemainingStartingWealthPipe, PurseToStringPipe, NgTemplateOutlet],
   templateUrl: './inventory-list.component.html',
   styleUrl: './inventory-list.component.sass'
 })
@@ -102,8 +104,8 @@ export class InventoryListComponent {
   equipItem(item: Item) { // item will come in with the new equipped state
     this.equipNotice = '';
     if (item.equipped) {
-      // an equipped item is carried
-      item.carried = true;
+      // an equipped item is on the character
+      item.in = undefined;
       const freed = itemsToUnequip(item, this.character.raw().inventory);
       for (const other of freed) other.equipped = false;
       if (freed.length) {
@@ -162,21 +164,53 @@ export class InventoryListComponent {
   }
 
   // the weight of all of an item there is
-  itemWeight(item: Item): number {
-    return Math.round((Number(item.weight) || 0) * (Number(item.quantity ?? 1) || 0) * 100) / 100;
+  itemWeight = itemWeight;
+  isContainer = isContainer;
+
+  // the inventory by where things are: equipped, loose on the character, in each container, at each place. a container
+  // is a row where it is, and a section of its own for what is in it
+  sections() {
+    const raw = this.character.raw();
+    const items = raw.inventory || [];
+    return [
+      {key: 'equipped', kind: 'equipped', name: 'Equipped', always: true, items: items.filter(i => i.equipped)},
+      {key: 'on-you', kind: 'on-you', name: 'On you', always: true, items: items.filter(i => !i.equipped && !containerOf(raw, i) && !placeOf(raw, i))},
+      ...items.filter(isContainer).map(c => ({key: c.id, kind: 'container', name: c.name, container: c,
+        items: contentsOf(raw, c).filter(i => !i.equipped)})),
+      ...(raw.places || []).map(p => ({key: p.id, kind: 'place', name: p.name, place: p, items: contentsOf(raw, p).filter(i => !i.equipped)})),
+    ] as {key: string, kind: string, name: string, always?: boolean, container?: Item, place?: {id: string, name: string}, items: Item[]}[];
+  }
+  collapsed = new Set<string>();
+  toggleSection(key: string): void {
+    if (this.collapsed.has(key)) this.collapsed.delete(key); else this.collapsed.add(key);
+  }
+  anyShown(items: Item[]): boolean {
+    return items.some(item => this.itemShown(item));
+  }
+  carried = (item: Item) => itemCarried(this.character.raw(), item);
+  contents = (container: Item) => contentsWeight(this.character.raw(), container);
+  load = (container: Item) => containerLoad(this.character.raw(), container);
+  overCapacity = (container: Item) => !!container.container?.capacity && this.contents(container) > container.container.capacity;
+  destinations = (item: Item) => destinationsFor(this.character.raw(), item);
+
+  // an item put elsewhere: on the character, in a container, at a place. what the rules warn of is told under the list
+  move(item: Item, to: string): void {
+    const warnings = this.character.moveItem(item.id, to || undefined);
+    this.equipNotice = warnings.join('. ');
   }
 
-  // an item left behind weighs nothing, and can not be equipped either
-  carryItem(item: Item, carried: boolean) {
-    item.carried = carried;
-    if (!carried) item.equipped = false;
-    this.inventoryChange.emit({inventory: this.character.raw().inventory});
+  newPlace = '';
+  addPlace(): void {
+    if (this.character.addPlace(this.newPlace)) this.newPlace = '';
+  }
+  removePlace(id: string): void {
+    this.equipNotice = this.character.removePlace(id) || '';
   }
 
   removeItem(item: Item) {
-    const ind = this.character.raw().inventory.indexOf(item);
-    if (ind > -1) {
-      this.character.raw().inventory.splice(ind, 1);
+    // (what was in it goes where it was)
+    if (this.character.raw().inventory.includes(item)) {
+      this.character.raw().inventory = withoutItem(this.character.raw().inventory, item);
       this.inventoryChange.emit({inventory: this.character.raw().inventory});
     }
   }

@@ -99,6 +99,7 @@ export const characterFields: {[path: string]: FieldDoc} = {
   companions: {kind: 'state', description: 'a master: the ids of its companions'},
   startingLevel: {kind: 'state', description: 'the character level it was made at, which sets its starting wealth'},
   inventory: {kind: 'state', description: 'the items of the character, an equipped item applies its features'},
+  places: {kind: 'state', description: 'the places the character keeps things, never carried (the inn, home): {id, name}, an item there names it (in)'},
   wealth: {kind: 'state', description: 'the coins of the character (pp, gp, sp, cp)'},
   combatOptions: {kind: 'state', description: 'the combat options the player turned on, a feature makes one available with availableCombatOptions'},
   damageTaken: {kind: 'state', description: 'the lethal damage taken, healing takes it off'},

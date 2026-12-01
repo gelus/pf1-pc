@@ -41,22 +41,60 @@
   </div>
 }
 </div>
+<!-- the character's things by where they are (utils/containers.util.ts): what it has equipped, what is loose on it,
+     each container's contents, each place's. a row's Move to puts it elsewhere -->
 <div class="pf-rows">
 <div class="inventoryList pf-row pf-row--head">
   <h3 class="name">Name</h3>
   <p>Qty</p>
   <p>Weight</p>
-  <p>Carried</p>
+  <p>Where</p>
   <p>Slot</p>
   <p>Equip</p>
   @if(newCharacterMode){ <p>Cost</p> }
 </div>
-@for(item of character.raw().inventory; track item.id) {
-@if(itemShown(item)) {
-<div class="inventoryList pf-row" [class.melded]="melded(item)">
+@for(section of sections(); track section.key) {
+  @if(section.always || section.items.length || section.container || section.place) {
+  @if(!filter.trim() || anyShown(section.items)) {
+  <div class="inventory-section pf-row" [class]="'inventory-section pf-row section-' + section.kind" [class.left]="section.container && !carried(section.container)">
+    <button type="button" class="section-toggle pf-inline-btn" (click)="toggleSection(section.key)" [attr.aria-expanded]="!collapsed.has(section.key)">{{collapsed.has(section.key) ? '▸' : '▾'}}</button>
+    @if(section.place; as place) {
+      <input class="place-name pf-input" [ngModel]="place.name" (change)="character.renamePlace(place.id, $any($event.target).value)" [attr.aria-label]="'Name of ' + place.name"/>
+      @if(!section.items.length) { <button type="button" class="remove-place pf-inline-btn" (click)="removePlace(place.id)" [attr.aria-label]="'Remove ' + place.name">×</button> }
+      <span class="section-note pf-small pf-muted">not carried</span>
+    } @else {
+      <b class="section-name">{{section.name}}</b>
+    }
+    @if(section.container; as container) {
+      <span class="section-note pf-small" [class.over]="overCapacity(container)">
+        {{contents(container)}}{{container.container?.capacity ? ' / ' + container.container?.capacity : ''}} lbs. inside{{container.container?.weightless ? ', weighing nothing' : ''}}
+      </span>
+      @if(!container.in) {
+        <label class="container-carried pf-small"><input type="checkbox" [ngModel]="container.carried !== false" (ngModelChange)="character.setContainerCarried(container.id, $event)"/> with you</label>
+      }
+      <span class="section-load pf-small pf-muted">{{carried(container) ? 'adds ' + load(container) + ' lbs.' : 'not carried'}}</span>
+    }
+  </div>
+  @if(!collapsed.has(section.key)) {
+    @for(item of section.items; track item.id) {
+      @if(itemShown(item)) { <ng-container *ngTemplateOutlet="row; context: {$implicit: item}"></ng-container> }
+    }
+    @if(!section.items.length) { <div class="pf-row section-empty pf-small pf-muted">Nothing here.</div> }
+  }
+  }
+  }
+}
+@if(filter.trim() && !anyItemShown()) {
+  <div class="pf-row items-empty">No items match “{{filter.trim()}}”.</div>
+}
+</div>
+
+<ng-template #row let-item>
+<div class="inventoryList pf-row" [class.melded]="melded(item)" [class.container-row]="isContainer(item)">
   <p class="name">
     <a (click)="removeItem(item)">X</a>
     <span (click)=itemModal.openModal(item)> {{item.name}}</span>
+    @if (isContainer(item)) { <span class="container-tag pf-small pf-muted">container{{carried(item) ? '' : ', left'}}</span> }
     @if (melded(item)) { <span class="melded-tag pf-small">melded into {{character.applied().setAside?.form}}</span> }
     @if (item.casts; as casts) {
       <span class="item-casts pf-small">
@@ -70,17 +108,14 @@
   </p>
   <p>{{item.quantity}}</p>
   <p class="item-weight">{{itemWeight(item)}}</p>
-  <p><input type="checkbox" class="item-carried" [ngModel]="item.carried !== false" (ngModelChange)="carryItem(item, $event)" /></p>
+  <p><select class="item-where pf-input" [ngModel]="item.in ?? ''" (ngModelChange)="move(item, $event)" [attr.aria-label]="'Where ' + item.name + ' is'">
+    @for (d of destinations(item); track d.id ?? '') { <option [value]="d.id ?? ''">{{d.name}}</option> }
+  </select></p>
   <p>{{item.slot}}</p>
   <p>@if(item.slot !== 'slotless'){<input type="checkbox" [(ngModel)]=item.equipped (ngModelChange)="equipItem(item)" />}</p>
   @if(newCharacterMode){ <p>{{item.cost | purseToString}}</p> }
 </div>
-}
-}
-@if(filter.trim() && !anyItemShown()) {
-  <div class="pf-row items-empty">No items match “{{filter.trim()}}”.</div>
-}
-</div>
+</ng-template>
 @if(itemUse) {
   <p class="item-use-notice" role="status">{{itemUse}} <a (click)="itemUse = ''">dismiss</a></p>
 }
@@ -88,6 +123,10 @@
   <p class="equip-notice" role="status">{{equipNotice}} <a (click)="equipNotice = ''">dismiss</a></p>
 }
 <button type="button" class="add-item pf-btn pf-btn--secondary pf-btn--sm" (click)="itemModal.openModal()">Add Item</button>
+<span class="add-place">
+  <input class="new-place pf-input" [(ngModel)]="newPlace" placeholder="A place: the inn, home…" (keydown.enter)="addPlace()" aria-label="A new place's name"/>
+  <button type="button" class="add-place-btn pf-btn pf-btn--quiet pf-btn--sm" (click)="addPlace()" [disabled]="!newPlace.trim()">Add place</button>
+</span>
 <button type="button" class="craft-item pf-btn pf-btn--quiet pf-btn--sm" (click)="craftOpen = true">Craft Item…</button>
 
 <!-- making a magic item (rules/crafting.ts): what it takes, told as it is filled in; added to the inventory, its gold

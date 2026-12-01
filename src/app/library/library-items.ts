@@ -7,6 +7,7 @@ import type {ItemSpell} from '../rules/spell-items';
 import {withChoices} from '../utils/choices';
 import {clampSize} from '../utils/size.util';
 import type {LibraryFeature} from './library-entry';
+import type {ContainerData} from '../utils/containers.util';
 import type {LibraryEntryBase} from './library-index';
 
 // items in the library. an item is put together from its parts, never listed whole: a +2 flaming cold iron longsword is
@@ -229,6 +230,9 @@ export interface ItemData {
   consumable?: boolean;
   // part of armor or a shield, taken with it (armor spikes)
   addOn?: AddOnData;
+  // a container (a backpack, a wagon, a bag of holding): what it holds in pounds when its page says, by grade when
+  // that changes it (a bag of holding's Type I 250, Type IV 1,500), and whether its contents weigh nothing
+  container?: ContainerData & {byGrade?: {[grade: string]: number}};
 }
 
 export type KitItem = {id: string; grade?: string; quantity?: number} | {spell: string; kind: 'potion' | 'scroll' | 'wand'; casterLevel?: number; quantity?: number};
@@ -661,6 +665,11 @@ const otherItem = (entry: ItemEntry, order: ItemOrder, lookup: Lookup): Composed
     features: withChoices(data.features || [], picks).map(featureFrom),
   });
   if (data.consumable) item.consumable = true;
+  // (a container, holding its grade's when that is said)
+  if (data.container) {
+    const capacity = (grade !== undefined ? data.container.byGrade?.[String(grade)] : undefined) ?? data.container.capacity;
+    item.container = {...(capacity ? {capacity} : {}), ...(data.container.weightless ? {weightless: true} : {})};
+  }
   // a staff's spells, from the library's (Core Rulebook, staves: 10 charges, its own caster level)
   if (data.casts) {
     const spells: ItemSpell[] = [];

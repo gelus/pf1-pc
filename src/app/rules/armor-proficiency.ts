@@ -27,7 +27,7 @@ export const armorProficiencyRule: RuleModule = {
   final: (_raw, applied) => {
     const features: Feature[] = [];
     for (const item of applied.inventory || []) {
-      if (!item?.equipped || item.carried === false) continue;
+      if (!item?.equipped) continue;
       const proficiency = armorProficiencyFor(item);
       if (!proficiency) continue;
       const name = item.name || (isShield(item) ? 'Shield' : 'Armor');

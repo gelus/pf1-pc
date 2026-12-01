@@ -58,23 +58,48 @@ describe('InventoryListComponent', () => {
     expect(text('.load')).toBe('(Overloaded)');
   });
 
-  it('stops weighing an item that is left behind, and takes it off', () => {
+  it('stops weighing an item put at a place, and takes it off', () => {
     show(char => char.inventory.push(item('Shield', 15, {equipped: true, slot: 'held'}), item('Pack', 30)));
     const shield = service.raw().inventory[0];
-    component.carryItem(shield, false);
+    const camp = service.addPlace('Camp')!;
+    component.move(shield, camp.id);
     fixture.detectChanges();
-    expect(shield.equipped).toBeFalse();
+    expect(service.raw().inventory[0].equipped).toBeFalse();
     expect(service.applied().carriedWeight).toBe(30);
     expect(text('.encumbrance')).toBe('Carrying 30 / 100 lbs. (Light load)');
+    expect(text('.section-place')).toContain('not carried');
   });
 
-  it('carries an item that gets equipped', () => {
-    show(char => char.inventory.push(item('Shield', 15, {carried: false, slot: 'held'})));
+  it('puts an item that gets equipped on the character', () => {
+    show(char => {
+      char.places = [{id: 'camp', name: 'Camp'}];
+      char.inventory.push(item('Shield', 15, {in: 'camp', slot: 'held'}));
+    });
     const shield = service.raw().inventory[0];
     shield.equipped = true;
     component.equipItem(shield);
-    expect(shield.carried).toBeTrue();
+    expect(shield.in).toBeUndefined();
     expect(service.applied().carriedWeight).toBe(15);
+  });
+
+  it('weighs a container with what is in it, nothing of a bag of holding\'s, nothing of a container left', () => {
+    show(char => char.inventory.push(
+      item('Backpack', 2, {container: {capacity: 10}}), item('Rope', 10, {in: 'Backpack'}), item('Pouch', 0.5, {container: {}, in: 'Backpack'}), item('Gem', 1, {in: 'Pouch'}),
+      item('Bag of Holding', 15, {container: {capacity: 250, weightless: true}}), item('Anvil', 100, {in: 'Bag of Holding'}),
+      item('Wagon', 400, {container: {}, carried: false}), item('Barrel', 50, {in: 'Wagon'})));
+    // 2 + 10 + 0.5 + 1, the bag's own 15, nothing of the wagon
+    expect(service.applied().carriedWeight).toBe(28.5);
+    expect(component.contents(service.raw().inventory[0])).toBe(11.5);
+    expect(component.overCapacity(service.raw().inventory[0])).toBeTrue();
+    expect(text('.section-container')).toContain('11.5 / 10 lbs. inside');
+    // nothing goes inside itself or what is in it
+    expect(component.destinations(service.raw().inventory[0]).map(d => d.name)).toEqual(['On you', 'Bag of Holding', 'Wagon']);
+  });
+
+  it('puts what was in a container where it was when the container goes', () => {
+    show(char => char.inventory.push(item('Backpack', 2, {container: {}, in: 'Wagon'}), item('Rope', 10, {in: 'Backpack'}), item('Wagon', 400, {container: {}})));
+    component.removeItem(service.raw().inventory[0]);
+    expect(service.raw().inventory.find(i => i.name === 'Rope')!.in).toBe('Wagon');
   });
 
   describe('slots and hands', () => {

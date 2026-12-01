@@ -64,6 +64,22 @@
       />
     </label>
 
+    <!-- a container: what it holds, and whether its contents weigh nothing (utils/containers.util.ts) -->
+    <label class="inline-field">
+      <b>Container</b>
+      <input type="checkbox" name="itemContainer" class="item-container-input" [ngModel]="!!item.container" (ngModelChange)="setContainer($event)"/>
+    </label>
+    @if (item.container) {
+      <label class="inline-field">
+        <b>Holds (lbs)</b>
+        <input type="number" min="0" name="itemCapacity" class="item-capacity-input" [(ngModel)]="item.container.capacity" (ngModelChange)="emitChange()" placeholder="no limit given"/>
+      </label>
+      <label class="inline-field">
+        <b>Contents weigh nothing</b>
+        <input type="checkbox" name="itemWeightless" class="item-weightless-input" [(ngModel)]="item.container.weightless" (ngModelChange)="emitChange()"/>
+      </label>
+    }
+
     @if (item.slot === 'held') {
       <label class="inline-field">
         <b>Hands</b>

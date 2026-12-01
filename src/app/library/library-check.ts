@@ -512,6 +512,10 @@ const itemShapeProblems = (entry: ItemEntry, library: LibraryEntry[]): string[] 
   }
   for (const spell of data.casts?.spells || []) if (!library.some(e => e.id === spell.spell)) problems.push(`${where}: its spell ${spell.spell} is no entry of the library`);
   problems.push(...specificPartProblems(entry, library));
+  for (const grade of Object.keys(data.container?.byGrade || {})) {
+    if (!(grade in (data.grades || {}))) problems.push(`${where}: its container's capacity by grade names ${grade}, no grade of it (${Object.keys(data.grades || {}).join(', ') || 'none'})`);
+  }
+  if (data.container && !TAKEN_WHOLE.includes(data.category)) problems.push(`${where}: only an item taken whole is a container`);
   return problems;
 };
 

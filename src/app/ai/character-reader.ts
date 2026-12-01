@@ -1,3 +1,4 @@
+import {containerOf, itemCarried, placeOf} from '../utils/containers.util';
 import {sensesText} from '../rules/senses';
 import {companionLevel, companionLine} from '../rules/companions';
 import {evolutionPool, evolutionsOf, maxAttacks} from '../rules/eidolon.rule';
@@ -11,12 +12,25 @@ import {
   isSkillStat, isStrOrDexSkillStat, skillAdditional, skillOfStatPath, statAbilityModifier, statTotal, StatSpec,
 } from '../stat-display/stat-total';
 import {Character} from '../utils/character.class';
+import {Item} from '../utils/item.class';
 import {characterLevel} from '../utils/classlevel.class';
 import {evaluateVal} from '../utils/object.util';
 import {isSkillFamily} from '../utils/skilllist.class';
 
 // what the AI reads of the character: a summary of the sheet, and where each number comes from. every number is the
 // one the sheet shows (see stat-total.ts), and every line of an explanation one of its tooltip
+
+// where an item is, in words: in a container or at a place, and when it is not carried
+const whereIs = (raw: Character, item: Item): string => {
+  const container = containerOf(raw, item);
+  const place = placeOf(raw, item);
+  return container ? `in ${container.name}` : place ? `at ${place.name}` : 'on the character';
+};
+const itemWhere = (raw: Character, item: Item): string => {
+  const where = whereIs(raw, item);
+  const carried = itemCarried(raw, item);
+  return where === 'on the character' ? (carried ? '' : ' (left, not carried)') : ` (${where}${carried ? '' : ', not carried'})`;
+};
 
 export const abilityNames = ['str', 'dex', 'con', 'int', 'wis', 'cha'] as const;
 
@@ -261,7 +275,9 @@ export const characterSummary = (service: ApplyCharacterService): object => {
     otherSkills: 'every other skill at its ability modifier (ask explain_stat for one)',
     conditions: activeConditions(service),
     features: featureSources(raw, {off: true}).map(({where, feature}) => `${feature.name} (${where}${feature.active === false ? ', switched off' : ''})`),
-    inventory: (raw.inventory || []).map(item => `${item.quantity > 1 ? `${item.quantity} ` : ''}${item.name}${item.equipped ? ' (equipped)' : ''}${item.carried === false ? ' (left behind)' : ''}`),
+    // (each with where it is: a container's or place's name, and whether it is carried, utils/containers.util.ts)
+    inventory: (raw.inventory || []).map(item => `${item.quantity > 1 ? `${item.quantity} ` : ''}${item.name}${item.container ? ' (a container)' : ''}${item.equipped ? ' (equipped)' : ''}${itemWhere(raw, item)}`),
+    ...((raw.places || []).length ? {places: raw.places.map(p => p.name)} : {}),
     load: char.load, maxDexBonus: char.maxDexBonus ?? 'none', armorCheckPenalty: char.armorCheckPenalty,
     defenses: {
       damageReduction: char.damageReduction, energyResistance: char.energyResistance,
@@ -297,13 +313,15 @@ export const explainAttack = (service: ApplyCharacterService, name: string): obj
 // a feature of the character by name: what it does and where it comes from
 // an item of the inventory, as the player keeps it: what it is and the features it gives while equipped
 export const findItem = (service: ApplyCharacterService, name: string): object => {
-  const items = service.raw().inventory || [];
+  const raw = service.raw();
+  const items = raw.inventory || [];
   const lower = name.trim().toLowerCase();
   const exact = items.filter(i => (i.name || '').toLowerCase() === lower);
   const match = exact.length ? exact : items.filter(i => lower && (i.name || '').toLowerCase().includes(lower));
   if (!match.length) return {error: `the character has no item "${name}"`, items: items.map(i => i.name)};
   return match.map(item => ({
-    name: item.name, type: item.type, slot: item.slot, equipped: item.equipped, carried: item.carried !== false,
+    name: item.name, type: item.type, slot: item.slot, equipped: item.equipped, carried: itemCarried(raw, item),
+    where: whereIs(raw, item), ...(item.container ? {container: item.container} : {}),
     quantity: item.quantity, weight: item.weight, cost: item.cost, description: item.description,
     features: (item.features || []).map(f => ({name: f.name, adjustments: f.adjustments, ...(f.charges ? {charges: f.charges} : {})})),
   }));

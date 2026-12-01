@@ -1,3 +1,4 @@
+import {withoutItem} from '../utils/containers.util';
 import {formFrom} from '../rules/forms';
 import {parseJsonArg} from './json-arg';
 import {normalizedFeature} from './mechanics';
@@ -240,7 +241,8 @@ export const removeItem = (service: ApplyCharacterService, args: {[name: string]
   const {found: item, error} = findItem(service, args['name']);
   if (!item) return error!;
   return service.labelled(`remove ${item.name}`, () => {
-    service.update({inventory: (service.raw().inventory || []).filter(i => i !== item)});
+    // (what was in it goes where it was)
+    service.update({inventory: withoutItem(service.raw().inventory || [], item)});
     return {done: `removed ${item.name} from the inventory`};
   });
 };

@@ -188,6 +188,13 @@ export class ItemFormComponent implements OnInit, OnChanges {
     this.emitChange();
   }
 
+  // made a container (a backpack, a wagon) or no longer one: what was in it stays where it is in the inventory
+  setContainer(on: boolean): void {
+    if (on) this.item.container = this.item.container ?? {};
+    else delete this.item.container;
+    this.emitChange();
+  }
+
   emitChange(): void {
     this.itemChange.emit(this.item);
   }

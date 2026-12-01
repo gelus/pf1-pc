@@ -44,13 +44,16 @@ test('a medium load slows the character down and caps its dex bonus until it dro
   // 25 + 20 + 1 lb. of coins = 46 lbs., a medium load for Str 10
   await expect(page.locator('.encumbrance')).toHaveText(/Carrying\s+46 \/ 100 lbs\.\s*\(Medium load\)/);
 
-  // leave the tent behind
-  await page.locator('.inventoryList', {hasText: 'Tent'}).locator('.item-carried').uncheck();
+  // leave the tent at camp, a place it keeps things
+  await page.locator('.new-place').fill('Camp');
+  await page.locator('.add-place-btn').click();
+  await page.locator('.inventoryList', {hasText: 'Tent'}).locator('.item-where').selectOption({label: 'Camp'});
   await expect(page.locator('.encumbrance')).toHaveText(/Carrying\s+26 \/ 100 lbs\.\s*\(Light load\)/);
   await page.locator('.sheet-tabs .tab-sheet').click();
   await expect(page.locator('.offense')).toContainText(/Speed 30\s*ft\./);
   await expect(page.locator('.defense div').first()).toHaveText('AC: 18 Touch: 14 Flat-Footed: 14');
 
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('character-encumbrance-e2e')!));
-  expect(saved.inventory.find((i: any) => i.id === 'tent').carried).toBe(false);
+  const camp = saved.places.find((p: any) => p.name === 'Camp');
+  expect(saved.inventory.find((i: any) => i.id === 'tent').in).toBe(camp.id);
 });

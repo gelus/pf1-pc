@@ -2,6 +2,7 @@ import type {SpellItem} from '../rules/spell-items';
 import {v4} from 'uuid';
 import {Feature, Size} from '../interfaces/character.interface';
 import {MeleeAttack} from './attack.class';
+import type {ContainerData} from './containers.util';
 
 export type itemType = 'weapon' | 'armor' | 'shield' | 'other';
 export type damageType = 'B'|'P'|'S';
@@ -26,8 +27,15 @@ export class Item {
   weight: number = 0;
   quantity: number = 1;
   equipped: boolean = false;
-  // whether the character carries the item, items left behind (at camp, on the mule, ...) weigh nothing
+  // a container's: whether it goes with the character (false: a wagon, a pack horse's load, the bag left at camp).
+  // what else is carried is worked out from where it is (utils/containers.util.ts). older saves kept it on any item:
+  // one not carried is moved to a place, Left behind (ApplyCharacterService.initializeCharacter)
   carried: boolean = true;
+  // where it is: the id of the container (an item with container) or the place (Character.places) it is in, left out
+  // for one on the character
+  in?: string;
+  // what makes it a container: what it holds, and whether what is in it weighs nothing (a bag of holding)
+  container?: ContainerData;
   slot: Slot = 'slotless';
   // how many hands the item takes while it is equipped in the held slot, a character has two (see handsFor in
   // utils/equipment.util.ts). left out, a held item takes one hand, a buckler none

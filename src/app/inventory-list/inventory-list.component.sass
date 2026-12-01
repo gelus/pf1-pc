@@ -25,27 +25,35 @@ header
     color: inherit
   .name
     flex: 1 1 auto
+    min-width: 8em
   a
     margin-right: var(--space-2)
   // numbers right, boxes centred, words left; each header lines up with its column
   & > :nth-child(2), & > :nth-child(3), & > :nth-child(7)
     text-align: right
-  & > :nth-child(4), & > :nth-child(6)
+  & > :nth-child(6)
     text-align: center
+  // where it is: a select wide enough for a container's or place's name
+  & > :nth-child(4)
+    flex-basis: 8em
+    select
+      width: 100%
   & > :nth-child(5)
     padding-left: var(--space-4)
   input[type="checkbox"]
     margin: 0
 
 // a phone: the slot drops out (the item's form has it), the other columns narrow so the name has room
-@container (max-width: 559px)
+@container (max-width: 639px)
   .inventoryList
     & > :nth-child(2)
       flex-basis: 2em
     & > :nth-child(3)
       flex-basis: 3em
-    & > :nth-child(4), & > :nth-child(6)
+    & > :nth-child(6)
       flex-basis: 3.75em
+    & > :nth-child(4)
+      flex-basis: 7em
     & > :nth-child(5)
       display: none
     .name
@@ -179,3 +187,32 @@ header
   gap: var(--space-1)
   font-size: 13px
   align-items: flex-start
+
+// a section of the inventory by where things are: equipped, on you, a container, a place
+.inventory-section
+  display: flex
+  align-items: baseline
+  flex-wrap: wrap
+  gap: var(--space-3)
+  margin-top: var(--space-4)
+  background: var(--surface-2, transparent)
+  border-bottom: 1px solid var(--rule)
+  .section-name
+    font-weight: 600
+  .place-name
+    font-weight: 600
+    width: 12em
+  .section-note.over
+    color: var(--danger, #b3261e)
+  &.left .section-name
+    opacity: .7
+.section-empty
+  padding-left: var(--space-6)
+.container-tag
+  margin-left: var(--space-2)
+.add-place
+  display: inline-flex
+  gap: var(--space-2)
+  margin-left: var(--space-4)
+  .new-place
+    width: 14em
