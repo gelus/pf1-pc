@@ -1,0 +1,64 @@
+{
+ "id": "item/armor-ability/singing",
+ "kind": "item",
+ "name": "Singing",
+ "source": {
+  "book": "melee-tactics-toolbox",
+  "page": "26",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Singing"
+ },
+ "schemaVersion": 1,
+ "text": "**Singing**\n\n**Source** Melee Tactics Toolbox pg. 26\n**Aura** moderate evocation **CL** 10th\n**Slot** none; **Price** +1 bonus; **Weight** —\n**Description**\nThis special ability can be placed only on a shield. Once per day, a singing shield’s bearer can command the shield to sing for 10 rounds to counter magical effects that depend on sound (as the bard’s countersong ability). Once per round during this time, the shield’s bearer can roll 1d20+10, treating that as the result of the shield’s Perform check for countersong.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, soundburst; **Price** +1 bonus\n",
+ "facts": {
+  "aura": "moderate evocation",
+  "cl": "10th",
+  "slot": "none",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, soundburst",
+  "cost": "+1 bonus"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/shield/heavy-steel",
+    "enhancement": 1
+   },
+   "name": "+1 singing heavy steel",
+   "price": 4170,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "shield"
+   ],
+   "features": [
+    {
+     "name": "Singing",
+     "description": "Once per day, a singing shield's bearer can command the shield to sing for 10 rounds to counter magical effects that depend on sound (as the bard's countersong ability). Once per round during this time, the bearer can roll 1d20+10 as the result of the shield's Perform check for countersong.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Singing",
+       "description": "countersong for 10 rounds, its Perform 1d20+10",
+       "active": true,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the shield's own Perform roll"
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 10,
+   "aura": "moderate evocation"
+  }
+ }
+}

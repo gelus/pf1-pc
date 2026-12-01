@@ -1,0 +1,809 @@
+{
+ "Animated": {
+  "data": {
+   "ability": {
+    "only": {
+     "shieldCategories": [
+      "buckler",
+      "light",
+      "heavy"
+     ]
+    },
+    "features": [
+     {
+      "name": "Animated",
+      "description": "As a move action, an animated shield can be loosed to defend its wielder on its own. For the following 4 rounds, the shield grants its bonus to the one who loosed it and then drops. Once a shield has been retrieved, it cannot be animated again for at least 4 rounds.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the shield defending on its own for 4 rounds, the wielder's hand left free, is played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/shield/heavy-steel",
+     "enhancement": 1
+    },
+    "name": "+1 animated heavy steel",
+    "price": 9170,
+    "expect": {}
+   }
+  ]
+ },
+ "Arrow Catching": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Arrow Catching",
+      "description": "A shield with this ability attracts ranged weapon attacks to it. It has a deflection bonus of +1 against ranged weapons because projectiles and thrown weapons veer toward it. The wielder can activate or deactivate this ability with a command word.",
+      "adjustments": {
+       "defensiveAbilities": {
+        "name": "Arrow Catching",
+        "description": "+1 deflection bonus to AC against ranged weapons; projectiles and thrown weapons aimed at a target within 5 feet divert to the wearer",
+        "active": false,
+        "adjustments": {
+         "ac[ranged weapons]": {
+          "value": 1,
+          "type": "deflection"
+         }
+        }
+       }
+      },
+      "descriptionOnly": "no path: the projectiles diverted from targets within 5 feet of the wearer are the attackers'"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/shield/heavy-steel",
+     "enhancement": 1
+    },
+    "name": "+1 arrow catching heavy steel",
+    "price": 4170,
+    "expect": {}
+   }
+  ]
+ },
+ "Arrow Deflection": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Arrow Deflection",
+      "description": "This shield protects the wielder as if he had the Deflect Arrows feat. Once per round when he would normally be struck by a ranged weapon, he can make a DC 20 Reflex save. If the ranged weapon (or piece of ammunition) has an enhancement bonus, the DC increases by that amount. If he succeeds, the shield deflects the weapon.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the DC 20 Reflex save to deflect a ranged weapon once per round is made at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/shield/heavy-steel",
+     "enhancement": 1
+    },
+    "name": "+1 arrow deflection heavy steel",
+    "price": 9170,
+    "expect": {}
+   }
+  ]
+ },
+ "Bashing": {
+  "data": {
+   "ability": {
+    "only": {
+     "shieldCategories": [
+      "light",
+      "heavy"
+     ]
+    },
+    "features": [
+     {
+      "name": "Bashing",
+      "description": "A bashing shield deals damage as if it were a weapon of two size categories larger (a Medium light shield thus deals 1d6 points of damage and a Medium heavy shield deals 1d8 points of damage). The shield acts as a +1 weapon when used to bash.",
+      "adjustments": {
+       "melee.@this.enhancement": {
+        "value": 1,
+        "mode": "max"
+       }
+      },
+      "descriptionOnly": "no path: its bash's dice as a weapon two size categories larger (no adjustment changes the size an attack's dice are for)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/shield/heavy-steel",
+     "enhancement": 1
+    },
+    "name": "+1 bashing heavy steel",
+    "price": 4170,
+    "expect": {}
+   }
+  ]
+ },
+ "Blinding": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Blinding",
+      "description": "A shield with this ability flashes with a brilliant light up to twice per day upon command of the wielder. Except for the wielder, anyone within 20 feet must make a successful DC 14 Reflex save or be blinded for 1d4 rounds.",
+      "adjustments": {
+       "specialAttack": {
+        "name": "Blinding",
+        "description": "flash of light: anyone within 20 feet but the wielder, DC 14 Reflex or blinded for 1d4 rounds",
+        "adjustments": {},
+        "charges": {
+         "total": 2,
+         "current": 2,
+         "per": "day",
+         "label": "flashes"
+        }
+       }
+      },
+      "descriptionOnly": "no path: the DC 14 Reflex save against blindness for 1d4 rounds is the others'"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/shield/heavy-steel",
+     "enhancement": 1
+    },
+    "name": "+1 blinding heavy steel",
+    "price": 4170,
+    "expect": {}
+   }
+  ]
+ },
+ "Energy Resistance": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Energy Resistance",
+      "description": "A suit of armor or a shield with this special ability protects against one type of energy (acid, cold, electricity, fire, or sonic). The armor absorbs the first 10 points of energy damage per attack that the wearer would normally take (similar to the resist energy spell).",
+      "adjustments": {
+       "energyResistance.{choice:energy}": 10
+      }
+     }
+    ]
+   }
+  },
+  "choices": [
+   {
+    "id": "energy",
+    "kind": "energy",
+    "label": "the energy it protects against",
+    "options": [
+     "acid",
+     "cold",
+     "electricity",
+     "fire",
+     "sonic"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 energy resistance chain shirt",
+    "price": 19250,
+    "expect": {
+     "energyResistance.fire": 10
+    },
+    "choices": {
+     "energy": "fire"
+    }
+   }
+  ]
+ },
+ "Energy Resistance, Improved": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Energy Resistance, Improved",
+      "description": "As energy resistance, except it absorbs the first 20 points of energy damage per attack.",
+      "adjustments": {
+       "energyResistance.{choice:energy}": 20
+      }
+     }
+    ]
+   }
+  },
+  "choices": [
+   {
+    "id": "energy",
+    "kind": "energy",
+    "label": "the energy it protects against",
+    "options": [
+     "acid",
+     "cold",
+     "electricity",
+     "fire",
+     "sonic"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 energy resistance, improved chain shirt",
+    "price": 43250,
+    "expect": {
+     "energyResistance.fire": 20
+    },
+    "choices": {
+     "energy": "fire"
+    }
+   }
+  ]
+ },
+ "Energy Resistance, Greater": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Energy Resistance, Greater",
+      "description": "As energy resistance, except it absorbs the first 30 points of energy damage per attack.",
+      "adjustments": {
+       "energyResistance.{choice:energy}": 30
+      }
+     }
+    ]
+   }
+  },
+  "choices": [
+   {
+    "id": "energy",
+    "kind": "energy",
+    "label": "the energy it protects against",
+    "options": [
+     "acid",
+     "cold",
+     "electricity",
+     "fire",
+     "sonic"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 energy resistance, greater chain shirt",
+    "price": 67250,
+    "expect": {
+     "energyResistance.fire": 30
+    },
+    "choices": {
+     "energy": "fire"
+    }
+   }
+  ]
+ },
+ "Etherealness": {
+  "data": {
+   "ability": {
+    "appliesTo": [
+     "armor"
+    ],
+    "features": [
+     {
+      "name": "Etherealness",
+      "description": "On command, this ability allows the wearer of the armor to become ethereal (as the ethereal jaunt spell) once per day. The character can remain ethereal for as long as desired, but once he returns to normal, he cannot become ethereal again that day.",
+      "adjustments": {
+       "specialQuality": {
+        "name": "Etherealness",
+        "description": "become ethereal (as ethereal jaunt) for as long as desired, once per day",
+        "active": false,
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      },
+      "descriptionOnly": "no path: being ethereal (as the ethereal jaunt spell) is played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 etherealness chain shirt",
+    "price": 50250,
+    "expect": {}
+   }
+  ]
+ },
+ "Fortification": {
+  "data": {
+   "grades": null,
+   "ability": {
+    "grades": {
+     "light": {
+      "bonus": 1
+     },
+     "moderate": {
+      "bonus": 3
+     },
+     "heavy": {
+      "bonus": 5
+     }
+    },
+    "gradeChoice": "grade",
+    "features": [
+     {
+      "name": "Fortification ({choice:grade})",
+      "description": "This suit of armor or shield produces a magical force that protects vital areas of the wearer more effectively. When a critical hit or sneak attack is scored on the wearer, there is a chance that the critical hit or sneak attack is negated and damage is instead rolled normally. The chance is 25% for light fortification, 50% for moderate fortification, and 75% for heavy fortification. This one is {choice:grade} fortification.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the chance to negate a critical hit or sneak attack (25%, 50%, 75% by its grade) has no stat"
+     }
+    ]
+   }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its grade",
+    "options": [
+     "light",
+     "moderate",
+     "heavy"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 fortification chain shirt",
+    "price": 16250,
+    "expect": {},
+    "choices": {
+     "grade": "moderate"
+    }
+   }
+  ]
+ },
+ "Ghost Touch": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Ghost Touch",
+      "description": "This armor or shield seems almost translucent. Both its enhancement bonus and its armor bonus count against the attacks of corporeal and incorporeal creatures. It can be picked up, moved, and worn by corporeal and incorporeal creatures alike.",
+      "adjustments": {},
+      "descriptionOnly": "no path: its bonuses counting against incorporeal attacks are judged at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 ghost touch chain shirt",
+    "price": 16250,
+    "expect": {}
+   }
+  ]
+ },
+ "Glamered": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Glamered",
+      "description": "Upon command, a suit of glamered armor changes shape and appearance to assume the form of a normal set of clothing. The armor retains all its properties (including weight) when it is so disguised. Only a true seeing spell or similar magic reveals the true nature of the armor when it is disguised.",
+      "adjustments": {},
+      "descriptionOnly": "no path: its appearance as clothing is played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 glamered chain shirt",
+    "price": 3950,
+    "expect": {}
+   }
+  ]
+ },
+ "Invulnerability": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Invulnerability",
+      "description": "This suit of armor grants the wearer damage reduction 5/magic.",
+      "adjustments": {
+       "damageReduction.magic": 5
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 invulnerability chain shirt",
+    "price": 16250,
+    "expect": {
+     "damageReduction.magic": 5
+    }
+   }
+  ]
+ },
+ "Reflecting": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Reflecting",
+      "description": "This shield is as highly polished as a mirror, and its surface is completely reflective. Once per day, it can be called on to reflect a spell back at its caster exactly like the spell turning spell.",
+      "adjustments": {
+       "defensiveAbilities": {
+        "name": "Reflecting",
+        "description": "reflect a spell back at its caster, as spell turning, once per day",
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      },
+      "descriptionOnly": "no path: the spell reflected (as spell turning) is played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/shield/heavy-steel",
+     "enhancement": 1
+    },
+    "name": "+1 reflecting heavy steel",
+    "price": 36170,
+    "expect": {}
+   }
+  ]
+ },
+ "Shadow": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Shadow",
+      "description": "This armor blurs the wearer and dampens the sound around her, granting a +5 competence bonus on Stealth checks.",
+      "adjustments": {
+       "skills.stealth.value": {
+        "value": 5,
+        "type": "competence"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 shadow chain shirt",
+    "price": 5000,
+    "expect": {
+     "skills.stealth.value": 5
+    }
+   }
+  ]
+ },
+ "Shadow, Improved": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Shadow, Improved",
+      "description": "As shadow, except it grants a +10 competence bonus on Stealth checks.",
+      "adjustments": {
+       "skills.stealth.value": {
+        "value": 10,
+        "type": "competence"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 shadow, improved chain shirt",
+    "price": 16250,
+    "expect": {
+     "skills.stealth.value": 10
+    }
+   }
+  ]
+ },
+ "Shadow, Greater": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Shadow, Greater",
+      "description": "As shadow, except it grants a +15 competence bonus on Stealth checks.",
+      "adjustments": {
+       "skills.stealth.value": {
+        "value": 15,
+        "type": "competence"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 shadow, greater chain shirt",
+    "price": 35000,
+    "expect": {
+     "skills.stealth.value": 15
+    }
+   }
+  ]
+ },
+ "Slick": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Slick",
+      "description": "Slick armor seems coated at all times with a slightly greasy oil. It provides a +5 competence bonus on its wearer's Escape Artist checks.",
+      "adjustments": {
+       "skills.escape artist.value": {
+        "value": 5,
+        "type": "competence"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 slick chain shirt",
+    "price": 5000,
+    "expect": {
+     "skills.escape artist.value": 5
+    }
+   }
+  ]
+ },
+ "Slick, Improved": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Slick, Improved",
+      "description": "As slick, except it grants a +10 competence bonus on Escape Artist checks.",
+      "adjustments": {
+       "skills.escape artist.value": {
+        "value": 10,
+        "type": "competence"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 slick, improved chain shirt",
+    "price": 16250,
+    "expect": {
+     "skills.escape artist.value": 10
+    }
+   }
+  ]
+ },
+ "Slick, Greater": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Slick, Greater",
+      "description": "As slick, except it grants a +15 competence bonus on Escape Artist checks.",
+      "adjustments": {
+       "skills.escape artist.value": {
+        "value": 15,
+        "type": "competence"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 slick, greater chain shirt",
+    "price": 35000,
+    "expect": {
+     "skills.escape artist.value": 15
+    }
+   }
+  ]
+ },
+ "Spell Resistance": {
+  "data": {
+   "grades": null,
+   "ability": {
+    "grades": {
+     "13": {
+      "bonus": 2
+     },
+     "15": {
+      "bonus": 3
+     },
+     "17": {
+      "bonus": 4
+     },
+     "19": {
+      "bonus": 5
+     }
+    },
+    "gradeChoice": "grade",
+    "features": [
+     {
+      "name": "Spell Resistance",
+      "description": "This special ability grants the armor or shield's wearer spell resistance while the armor or shield is worn. Spell resistance 13, 15, 17 or 19.",
+      "adjustments": {
+       "spellResistance": "{choice:grade}"
+      }
+     }
+    ]
+   }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its spell resistance",
+    "options": [
+     "13",
+     "15",
+     "17",
+     "19"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 spell resistance chain shirt",
+    "price": 16250,
+    "expect": {
+     "spellResistance": 15
+    },
+    "choices": {
+     "grade": "15"
+    }
+   }
+  ]
+ },
+ "Undead Controlling": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Undead Controlling",
+      "description": "They let the user control up to 26 Hit Dice of undead per day, as the control undead spell. At dawn each day, the wearer loses control of any undead still under his sway.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the 26 Hit Dice of undead controlled a day (as control undead) are the undead's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 undead controlling chain shirt",
+    "price": 50250,
+    "expect": {}
+   }
+  ]
+ },
+ "Wild": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Wild",
+      "description": "The wearer of a suit of armor or a shield with this ability preserves his armor bonus (and any enhancement bonus) while in a wild shape. While the wearer is in a wild shape, the armor cannot be seen.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the armor's bonus kept in a wild shape (a form that melds gear sets every item's armor bonus aside)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 wild chain shirt",
+    "price": 16250,
+    "expect": {}
+   }
+  ]
+ }
+}

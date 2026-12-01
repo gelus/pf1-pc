@@ -1,0 +1,61 @@
+{
+ "id": "item/weapon-ability/redeemed",
+ "kind": "item",
+ "name": "Redeemed",
+ "source": {
+  "book": "champions-of-purity",
+  "page": "30",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Redeemed"
+ },
+ "schemaVersion": 1,
+ "text": "**Redeemed**\n\n**Source** Champions of Purity pg. 30\n**Aura** strong abjuration and evocation [good] **CL** 12th\n**Slot** weapon quality; **Price** +3 bonus; **Weight** —\n**Description**\nA redeemed weapon was once a corrupt unholy weapon. The\ntaint of evil has been purged from it, however, and the weapon\nis now in all ways a holy weapon, dealing an additional 2d6\npoints of damage against all creatures of evil alignment. In\naddition, the wielder gains a sacred bonus on saving throws\nequal to the weapon’s enhancement bonus against the spells\nand abilities of evil outsiders and a +5 competence bonus on\nKnowledge (planes) checks to identify evil outsiders and their\nspecial powers or vulnerabilities. When the redeemed weapon\nspecial ability is added to an unholy weapon, the weapon loses\nthe unholy property and gains the redeemed property, and the\ncrafter must pay the price of adding a +1 enhancement bonus\nto the weapon.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, consecrate, holy smite, creator must be good; **Price** —\n",
+ "facts": {
+  "aura": "strong abjuration and evocation [good]",
+  "cl": "12th",
+  "slot": "weapon quality",
+  "price": "+3 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, consecrate, holy smite, creator must be good",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/longsword",
+    "enhancement": 1
+   },
+   "name": "+1 redeemed longsword",
+   "price": 32315,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee",
+    "ranged"
+   ],
+   "features": [
+    {
+     "name": "Redeemed",
+     "description": "The weapon is now in all ways a holy weapon, dealing an additional 2d6 points of damage against all creatures of evil alignment. In addition, the wielder gains a sacred bonus on saving throws equal to the weapon's enhancement bonus against the spells and abilities of evil outsiders and a +5 competence bonus on Knowledge (planes) checks to identify evil outsiders and their special powers or vulnerabilities.",
+     "adjustments": {
+      "melee.@this.bypasses": [
+       "good"
+      ],
+      "melee.@this.damageDice[evil]": "2d6",
+      "skills.knowledge.subSkills.planes.value[identify evil outsiders]": {
+       "value": 5,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "no path: the sacred bonus on saves against evil outsiders equal to the weapon's enhancement bonus (the weapon's own enhancement bonus, which no formula reads)"
+    }
+   ],
+   "bonus": 3,
+   "casterLevel": 12,
+   "aura": "strong abjuration and evocation [good]"
+  }
+ }
+}

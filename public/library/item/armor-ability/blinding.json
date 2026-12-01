@@ -1,0 +1,63 @@
+{
+ "id": "item/armor-ability/blinding",
+ "kind": "item",
+ "name": "Blinding",
+ "source": {
+  "book": "core-rulebook",
+  "page": "463",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Blinding"
+ },
+ "schemaVersion": 1,
+ "text": "**Blinding**\n\n**Source** Ultimate Equipment pg. 116, PRPG Core Rulebook pg. 463\n**Aura** moderate evocation **CL** 7th\n**Slot** shield quality; **Price** +1 bonus; **Weight** —\n**Description**\nA shield with this ability flashes with a brilliant light up to twice per day upon command of the wielder. Except for the wielder, anyone within 20 feet must make a successful DC 14 Reflex save or be blinded for 1d4 rounds.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, searing light; **Price** +1 bonus\n",
+ "facts": {
+  "aura": "moderate evocation",
+  "cl": "7th",
+  "slot": "shield quality",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, searing light",
+  "cost": "+1 bonus"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/shield/heavy-steel",
+    "enhancement": 1
+   },
+   "name": "+1 blinding heavy steel",
+   "price": 4170,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "shield"
+   ],
+   "features": [
+    {
+     "name": "Blinding",
+     "description": "A shield with this ability flashes with a brilliant light up to twice per day upon command of the wielder. Except for the wielder, anyone within 20 feet must make a successful DC 14 Reflex save or be blinded for 1d4 rounds.",
+     "adjustments": {
+      "specialAttack": {
+       "name": "Blinding",
+       "description": "flash of light: anyone within 20 feet but the wielder, DC 14 Reflex or blinded for 1d4 rounds",
+       "adjustments": {},
+       "charges": {
+        "total": 2,
+        "current": 2,
+        "per": "day",
+        "label": "flashes"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the DC 14 Reflex save against blindness for 1d4 rounds is the others'"
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 7,
+   "aura": "moderate evocation"
+  }
+ }
+}

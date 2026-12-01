@@ -1,0 +1,99 @@
+{
+ "Burning": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Burning",
+      "description": "A burning weapon causes an unattended flammable object to ignite when struck (Fortitude DC 13 negates for magic items), dealing 1d6+1 points of fire damage to the object each round. Up to three times per day, the bearer can cause a single object ignited by the weapon to burn even brighter, the fire expanding in a burst that deals 1d6+1 points of fire damage to each creature in that area.",
+      "adjustments": {
+       "specialAttack": {
+        "name": "Burning",
+        "description": "an object it ignited burns brighter: a 5-foot burst of 1d6+1 fire",
+        "active": true,
+        "adjustments": {},
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      },
+      "descriptionOnly": "no path: the fire damage is the objects' and creatures'"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 burning longsword",
+    "price": 18315,
+    "expect": {}
+   }
+  ]
+ },
+ "Catalytic": {
+  "data": {
+   "ability": {
+    "only": {
+     "requires": [
+      "item/weapon-ability/corrosive"
+     ],
+     "note": "or corrosive burst"
+    },
+    "features": [
+     {
+      "name": "Catalytic",
+      "description": "When the wielder of a catalytic weapon hits a creature, the creature struck must succeed at a DC 15 Fortitude save, or take 1d6 points of acid damage at the start of its turn for 1d4 rounds.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the acid (DC 15 Fortitude) is the target's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1,
+     "abilities": [
+      "item/weapon-ability/corrosive"
+     ]
+    },
+    "name": "+1 corrosive catalytic longsword",
+    "price": 18315,
+    "expect": {}
+   }
+  ]
+ },
+ "Virulent": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Virulent",
+      "description": "The saving throw DC of any poison applied to either a virulent weapon or any ammunition fired from it increases by a number equal to the weapon's enhancement bonus. The duration of the poison increases by a number of rounds equal to the virulent weapon's enhancement bonus.",
+      "adjustments": {},
+      "descriptionOnly": "no number: the poison's DC and duration are the poison's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 virulent longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ }
+}

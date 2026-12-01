@@ -1,0 +1,63 @@
+{
+ "id": "item/material/cold-iron",
+ "kind": "item",
+ "name": "Cold Iron",
+ "source": {
+  "book": "core-rulebook",
+  "page": "154",
+  "url": "https://aonprd.com/SpecialMaterials.aspx"
+ },
+ "schemaVersion": 1,
+ "text": "**Cold Iron**\n\n**Source** Ultimate Equipment pg. 49, PRPG Core Rulebook pg. 154\n\nThis iron, mined deep underground and known for its effectiveness against demons and fey creatures, is forged at a lower temperature to preserve its delicate properties. Weapons made of cold iron cost twice as much to make as their normal counterparts. Also, adding any magical enhancements to a cold iron weapon increases its price by 2,000 gp. This increase is applied the first time the item is enhanced, not once per ability added.\n\nItems without metal parts cannot be made from cold iron. An arrow could be made of cold iron, but a quarterstaff could not. A double weapon with one cold iron half costs 50% more than normal.\n\nCold iron has 30 hit points per inch of thickness and hardness 10.\n",
+ "facts": {
+  "price": "Weapons made of cold iron cost twice as much to make as their normal counterparts. Also, adding any magical enhancements to a cold iron weapon increases its price by 2,000 gp. A double weapon with one cold iron half costs 50% more than normal."
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/longsword"
+   },
+   "name": "Cold iron longsword",
+   "price": 30,
+   "expect": {
+    "melee.0.result.bypasses": [
+     "cold iron"
+    ]
+   }
+  },
+  {
+   "item": {
+    "base": "item/weapon/longsword",
+    "enhancement": 1
+   },
+   "name": "+1 cold iron longsword",
+   "price": 4330,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "material",
+  "material": {
+   "appliesTo": [
+    "weapon",
+    "ammunition"
+   ],
+   "price": {
+    "multiplier": 2,
+    "enchanted": 2000
+   },
+   "features": [
+    {
+     "name": "Cold Iron",
+     "description": "This iron, mined deep underground and known for its effectiveness against demons and fey creatures, is forged at a lower temperature to preserve its delicate properties. Weapons made of cold iron cost twice as much to make as their normal counterparts. Also, adding any magical enhancements to a cold iron weapon increases its price by 2,000 gp. This increase is applied the first time the item is enhanced, not once per ability added.\n\nItems without metal parts cannot be made from cold iron. An arrow could be made of cold iron, but a quarterstaff could not. A double weapon with one cold iron half costs 50% more than normal.\n\nCold iron has 30 hit points per inch of thickness and hardness 10.",
+     "adjustments": {
+      "melee.@this.bypasses": [
+       "cold iron"
+      ]
+     },
+     "descriptionOnly": "no path: a double weapon with one cold iron half costs 50% more; 30 hit points per inch, hardness 10"
+    }
+   ]
+  }
+ }
+}

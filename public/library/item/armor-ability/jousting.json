@@ -1,0 +1,57 @@
+{
+ "id": "item/armor-ability/jousting",
+ "kind": "item",
+ "name": "Jousting",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "120",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Jousting"
+ },
+ "schemaVersion": 1,
+ "text": "**Jousting**\n\n**Source** Ultimate Equipment pg. 120, Advanced Player's Guide pg. 283\n**Aura** faint transmutation **CL** 5th\n**Slot** armor quality; **Price** +3,750 gp; **Weight** —\n**Description**\nThis suit of armor helps its wearer remain mounted and in control of his mount. The wearer gains a +5 competence bonus on Ride skill checks.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, creator must have 5 ranks in Ride; **Price** +1,875 gp\n",
+ "facts": {
+  "aura": "faint transmutation",
+  "cl": "5th",
+  "slot": "armor quality",
+  "price": "+3,750 gp",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, creator must have 5 ranks in Ride",
+  "cost": "+1,875 gp"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "name": "+1 jousting chain shirt",
+   "price": 5000,
+   "expect": {
+    "skills.ride.value": 5
+   }
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Jousting",
+     "description": "The wearer gains a +5 competence bonus on Ride skill checks.",
+     "adjustments": {
+      "skills.ride.value": {
+       "value": 5,
+       "type": "competence"
+      }
+     }
+    }
+   ],
+   "price": 3750,
+   "casterLevel": 5,
+   "aura": "faint transmutation"
+  }
+ }
+}

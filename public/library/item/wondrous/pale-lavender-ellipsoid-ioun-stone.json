@@ -1,0 +1,84 @@
+{
+ "id": "item/wondrous/pale-lavender-ellipsoid-ioun-stone",
+ "kind": "item",
+ "name": "Pale Lavender Ellipsoid Ioun Stone",
+ "source": {
+  "book": "core-rulebook",
+  "page": "521",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Ioun%20Stone%20Pale%20Lavender%20Ellipsoid"
+ },
+ "schemaVersion": 1,
+ "text": "**Pale Lavender Ellipsoid (Normal) Ioun Stone**\n\n**Source** Adventurer's Guide pg. 149, PRPG Core Rulebook pg. 521, Ultimate Equipment pg. 305\n**Aura** strong varied; **CL** 12th\n**Slot** none; **Price** 20,000 gp; **Weight** —\n**Description**\nAbsorbs spells of 4th level or lower. After absorbing 20 spell levels, the stone burns out and turns to dull gray, forever useless.\n**Resonance**\nIf the bearer is holding the wayfinder, he can use the stone’s absorption ability as an immediate action instead of a readied action.\n**Construction**\n**Requirements** Craft Wondrous Item, creator must be 12th level; **Cost** 10,000 gp\n\n**Pale Lavender Ellipsoid (Flawed) Ioun Stone**\n\n**Source** Seekers of Secrets pg. 48\n**Aura** strong varied; **CL** 12th\n**Slot** none; **Price** 18,000 gp; **Weight** —\n**Description**\nThis stone absorbs spells of 3rd level or lower, which deals 2 hit points of damage to the user for each spell level absorbed. After absorbing 20 spell levels, the stone burns out and turns dull gray.\n**Resonance**\nIf the bearer is holding the wayfinder, he can use the stone’s absorption ability as an immediate action instead of a readied action.\n**Construction**\n**Requirements** Craft Wondrous Item, creator must be 12th level; **Cost** 9,000 gp\n\n**Pale Lavender Ellipsoid (Cracked) Ioun Stone**\n\n**Source** Seekers of Secrets pg. 47\n**Aura** strong varied; **CL** 12th\n**Slot** none; **Price** 2,500 gp; **Weight** —\n**Description**\nThis stone absorbs spells of 1st level or lower. After absorbing 5 spell levels, the stone burns out and turns dull gray.\n**Resonance**\nIf the bearer is holding the wayfinder, he can use the stone’s absorption ability as an immediate action instead of a readied action.\n**Construction**\n**Requirements** Craft Wondrous Item, creator must be 12th level; **Cost** 1,250 gp\n",
+ "facts": {
+  "price": "20,000 gp",
+  "weight": "—",
+  "aura": "strong varied",
+  "cl": "12th",
+  "slot": "none",
+  "requirements": "Craft Wondrous Item, creator must be 12th level",
+  "cost": "10,000 gp"
+ },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "its grade",
+   "options": [
+    "normal",
+    "flawed",
+    "cracked"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "choices": {
+    "grade": "normal"
+   },
+   "name": "Pale Lavender Ellipsoid Ioun Stone (normal)",
+   "price": 20000,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "weight": 0,
+  "slot": "slotless",
+  "casterLevel": 12,
+  "aura": "strong varied",
+  "grades": {
+   "normal": {
+    "price": 20000,
+    "weight": 0
+   },
+   "flawed": {
+    "price": 18000,
+    "weight": 0
+   },
+   "cracked": {
+    "price": 2500,
+    "weight": 0
+   }
+  },
+  "features": [
+   {
+    "name": "Pale Lavender Ellipsoid ({choice:grade})",
+    "description": "Absorbs spells of 4th level or lower. After absorbing 20 spell levels, the stone burns out and turns to dull gray, forever useless.\n**Resonance**\nIf the bearer is holding the wayfinder, he can use the stone’s absorption ability as an immediate action instead of a readied action.",
+    "adjustments": {
+     "{choice:grade}": {
+      "normal": {},
+      "flawed": {},
+      "cracked": {}
+     },
+     "specialQuality": {
+      "name": "Resonance",
+      "description": "Holding the wayfinder, absorb as an immediate action instead of a readied action.",
+      "active": false,
+      "adjustments": {}
+     }
+    },
+    "descriptionOnly": "no path: it absorbs spells (4th level or lower, 20 levels; flawed 3rd, 2 hit points of damage a level absorbed; cracked 1st, 5 levels), counted at the table"
+   }
+  ]
+ }
+}

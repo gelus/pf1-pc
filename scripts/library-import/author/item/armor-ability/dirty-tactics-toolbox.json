@@ -1,0 +1,137 @@
+{
+ "Adamant": {
+  "data": {
+   "ability": {
+    "only": {
+     "armorCategories": [
+      "heavy"
+     ]
+    },
+    "features": [
+     {
+      "name": "Adamant",
+      "description": "Once per day as a swift action, the wearer can harden armor possessing this special ability to the strength of adamantine, giving it DR 3/— for 9 rounds.",
+      "adjustments": {
+       "defensiveAbilities": {
+        "name": "Adamant",
+        "description": "DR 3/— for 9 rounds",
+        "active": false,
+        "adjustments": {
+         "damageReduction.-": 3
+        },
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/full-plate",
+     "enhancement": 1
+    },
+    "name": "+1 adamant full plate",
+    "price": 10650,
+    "expect": {}
+   }
+  ]
+ },
+ "Ghost Spike": {
+  "data": {
+   "ability": {
+    "only": {
+     "note": "not on spiked armor or a shield"
+    },
+    "features": [
+     {
+      "name": "Ghost Spike",
+      "description": "Once per day as a standard action, the wearer of ghost spike armor can command armor spikes made of shimmering force to erupt from the armor for up to 10 rounds. Treat these spikes as +1 ghost touch armor spikes. While the spikes are active, the wearer can attempt to grapple incorporeal creatures with a –4 penalty on his combat maneuver checks to grapple.",
+      "adjustments": {
+       "specialAttack": {
+        "name": "Ghost Spike",
+        "description": "+1 ghost touch armor spikes for 10 rounds",
+        "active": false,
+        "adjustments": {
+         "melee": {
+          "name": "Ghost spikes",
+          "damage": "1d6",
+          "damageType": [
+           "P"
+          ],
+          "toHitAbility": "str",
+          "damageAbility": "str",
+          "enhancement": 1,
+          "light": true
+         },
+         "cmb[grapple incorporeal creatures]": -4
+        },
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 ghost spike chain shirt",
+    "price": 9250,
+    "expect": {}
+   }
+  ]
+ },
+ "Spellsink": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Spellsink",
+      "description": "Once per day as an immediate action, the bearer can command the armor or shield to absorb a spell that specifically targets only her. The attacker must succeed at a DC 14 Will saving throw or the shield or armor absorbs and neutralizes the effect.",
+      "adjustments": {
+       "defensiveAbilities": {
+        "name": "Spellsink",
+        "description": "absorb a spell targeting only the wearer (DC 14 Will)",
+        "active": true,
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      },
+      "descriptionOnly": "no path: the DC 14 Will save is the attacker's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 spellsink chain shirt",
+    "price": 4250,
+    "expect": {}
+   }
+  ]
+ }
+}

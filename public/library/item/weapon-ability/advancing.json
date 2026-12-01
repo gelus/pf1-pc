@@ -1,0 +1,60 @@
+{
+ "id": "item/weapon-ability/advancing",
+ "kind": "item",
+ "name": "Advancing",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "134",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Advancing"
+ },
+ "schemaVersion": 1,
+ "text": "**Advancing**\n\n**Source** Ultimate Equipment pg. 134\n**Aura** faint transmutation **CL** 5th\n**Slot** weapon quality; **Price** +2 bonus; **Weight** —\n**Description**\nThis ability can only be placed on melee weapons. Once per round, when the wielder damages a creature in melee with an advancing weapon, she can take a 5-foot step as a swift action after the attack but before the end of her turn. This movement does not count against her ability to move or take a 5-foot step earlier or later in the round, though using this ability imposes a –2 penalty on all attack rolls until the start of her next turn. This ability may not be used in conjunction with any other ability or effect that allows moving as part of an attack.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, feather step (Advanced Player’s Guide); **Price** —\n",
+ "facts": {
+  "aura": "faint transmutation",
+  "cl": "5th",
+  "slot": "weapon quality",
+  "price": "+2 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, feather step (Advanced Player’s Guide)",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/longsword",
+    "enhancement": 1
+   },
+   "name": "+1 advancing longsword",
+   "price": 18315,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee"
+   ],
+   "features": [
+    {
+     "name": "Advancing",
+     "description": "Once per round, when the wielder damages a creature in melee with an advancing weapon, she can take a 5-foot step as a swift action after the attack but before the end of her turn. Using this ability imposes a –2 penalty on all attack rolls until the start of her next turn.",
+     "adjustments": {
+      "specialAttack": {
+       "name": "Advancing",
+       "description": "after damaging a creature in melee, a 5-foot step as a swift action; –2 on all attack rolls until the start of her next turn",
+       "active": false,
+       "adjustments": {
+        "attackRollBonus": -2
+       }
+      }
+     },
+     "descriptionOnly": "no path: the 5-foot step after the attack is played at the table"
+    }
+   ],
+   "bonus": 2,
+   "casterLevel": 5,
+   "aura": "faint transmutation"
+  }
+ }
+}

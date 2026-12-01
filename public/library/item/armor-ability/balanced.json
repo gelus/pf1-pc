@@ -1,0 +1,81 @@
+{
+ "id": "item/armor-ability/balanced",
+ "kind": "item",
+ "name": "Balanced",
+ "source": {
+  "book": "armor-masters-handbook",
+  "page": "26",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Balanced"
+ },
+ "schemaVersion": 1,
+ "text": "**Balanced**\n\n**Source** Armor Master's Handbook pg. 26, Ultimate Equipment pg. 115\n**Aura** faint evocation **CL** 3rd\n**Slot** armor quality; **Price** +1 bonus; **Weight** —\n**Description**\nAs an immediate action, the wearer of a suit of balanced armor can reduce the enhancement bonus of the armor to gain an equal enhancement bonus on one type of saving throw (Fortitude, Reflex, or Will) designated when the armor is created. This effect lasts until the beginning of the wearer’s next turn. This ability can be applied only to medium armor.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, resistance; **Price** +1 bonus\n",
+ "facts": {
+  "aura": "faint evocation",
+  "cl": "3rd",
+  "slot": "armor quality",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, resistance",
+  "cost": "+1 bonus"
+ },
+ "choices": [
+  {
+   "id": "save",
+   "kind": "text",
+   "label": "the saving throw it is designated for",
+   "options": [
+    "fort",
+    "ref",
+    "will"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/breastplate",
+    "enhancement": 1
+   },
+   "name": "+1 balanced breastplate",
+   "price": 4350,
+   "expect": {},
+   "choices": {
+    "save": "will"
+   }
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Balanced",
+     "description": "As an immediate action, the wearer of a suit of balanced armor can reduce the enhancement bonus of the armor to gain an equal enhancement bonus on one type of saving throw (Fortitude, Reflex, or Will) designated when the armor is created.",
+     "adjustments": {
+      "saves.{choice:save}": {
+       "value": "{stacks}",
+       "type": "enhancement"
+      },
+      "armorEnhancement": "-{stacks}"
+     },
+     "stacks": {
+      "current": 0,
+      "max": 5,
+      "label": "enhancement moved to the save"
+     }
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 3,
+   "aura": "faint evocation",
+   "only": {
+    "armorCategories": [
+     "medium"
+    ]
+   }
+  }
+ }
+}

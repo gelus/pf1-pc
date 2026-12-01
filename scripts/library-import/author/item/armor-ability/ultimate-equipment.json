@@ -1,0 +1,1237 @@
+{
+ "Adhesive": {
+  "data": {
+   "ability": {
+    "only": {
+     "note": "not on armor with any version of slick"
+    },
+    "features": [
+     {
+      "name": "Adhesive",
+      "description": "On command, the hands and feet of this armor's wearer become incredibly sticky, granting her a climb speed of 20 feet. The stickiness grants the wearer a +2 enhancement bonus on combat maneuver checks made to disarm, grapple, reposition, steal, or trip when the wearer is using a natural weapon or unarmed strike to attempt the maneuver. The wearer can gain these benefits for 10 rounds per day.",
+      "adjustments": {
+       "specialQuality": {
+        "name": "Adhesive",
+        "description": "sticky hands and feet: climb speed 20 feet, +2 enhancement on disarm, grapple, reposition, steal and trip with a natural weapon or unarmed strike",
+        "active": false,
+        "adjustments": {
+         "speed.climb": {
+          "value": 20,
+          "mode": "max"
+         },
+         "cmb[natural weapon]": {
+          "value": 2,
+          "type": "enhancement"
+         },
+         "cmb[unarmed strike]": {
+          "value": 2,
+          "type": "enhancement"
+         }
+        },
+        "charges": {
+         "total": 10,
+         "current": 10,
+         "per": "day",
+         "label": "rounds"
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 adhesive chain shirt",
+    "price": 8250,
+    "expect": {}
+   }
+  ]
+ },
+ "Benevolent": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Benevolent",
+      "description": "When the wearer of a suit of benevolent armor uses the aid another action to give an ally a bonus to AC against an opponent's next attack, he also adds the benevolent armor's enhancement bonus to the ally's AC.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the ally's AC is the ally's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 benevolent chain shirt",
+    "price": 4250,
+    "expect": {}
+   }
+  ]
+ },
+ "Bitter": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Bitter",
+      "description": "Any creature that grapples the wearer with a bite attack must succeed at a DC 14 Fortitude save to avoid immediately ending the grapple. If the wearer is swallowed whole, the swallowing creature must succeed at a DC 14 Fortitude save at the start of each turn or become nauseated for 1 round.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the DC 14 Fortitude saves are the biting creature's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 bitter chain shirt",
+    "price": 4250,
+    "expect": {}
+   }
+  ]
+ },
+ "Bolstering": {
+  "data": {
+   "ability": {
+    "appliesTo": [
+     "armor",
+     "shield"
+    ],
+    "only": {
+     "note": "medium or heavy armor, light, heavy or tower shields; not light armor or bucklers"
+    },
+    "features": [
+     {
+      "name": "Bolstering",
+      "description": "Anytime the wearer of bolstering armor damages a creature with a melee or ranged attack, he gains a +2 competence bonus on saving throws against that creature's abilities until the start of his next turn.",
+      "adjustments": {
+       "savingThrowBonus[creature damaged this turn]": {
+        "value": 2,
+        "type": "competence"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/breastplate",
+     "enhancement": 1
+    },
+    "name": "+1 bolstering breastplate",
+    "price": 4350,
+    "expect": {}
+   }
+  ]
+ },
+ "Brawling": {
+  "data": {
+   "ability": {
+    "only": {
+     "armorCategories": [
+      "light"
+     ]
+    },
+    "features": [
+     {
+      "name": "Brawling",
+      "description": "The wearer of brawling armor gains a +2 bonus on unarmed attack and damage rolls, including combat maneuver checks made to grapple. Her unarmed strikes count as magic weapons for the purpose of bypassing damage reduction.",
+      "adjustments": {
+       "melee.@unarmed strike.toHitBonus": 2,
+       "melee.@unarmed strike.damageBonus": 2,
+       "cmb[grapple]": 2,
+       "melee.@unarmed strike.bypasses": [
+        "magic"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 brawling chain shirt",
+    "price": 16250,
+    "expect": {}
+   }
+  ]
+ },
+ "Champion": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Champion",
+      "description": "A wearer with the challenge ability or the smite evil ability gains a +2 sacred bonus to AC against attacks from the chosen opponent.",
+      "adjustments": {
+       "ac[challenged opponent]": {
+        "value": 2,
+        "type": "sacred"
+       },
+       "ac[smitten opponent]": {
+        "value": 2,
+        "type": "sacred"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 champion chain shirt",
+    "price": 4250,
+    "expect": {}
+   }
+  ]
+ },
+ "Clangorous": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Clangorous",
+      "description": "As an immediate action when the wearer is hit by an attack, the wearer can activate the shield to create a deafening bang equivalent to a thunderstone. If the attack is a critical hit, the wearer can instead create a sound burst (Fortitude DC 13 partial).",
+      "adjustments": {},
+      "descriptionOnly": "no path: the thunderstone's bang and the sound burst (Fortitude DC 13) are the others'"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/shield/heavy-steel",
+     "enhancement": 1
+    },
+    "name": "+1 clangorous heavy steel",
+    "price": 4170,
+    "expect": {}
+   }
+  ]
+ },
+ "Creeping": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Creeping",
+      "description": "The armor's armor check penalty does not apply to the wearer's Stealth checks. Once per day, the wearer can speak a command word to grant himself a bonus on Stealth checks equal to the armor's enhancement bonus for 1 minute.",
+      "adjustments": {
+       "specialQuality": {
+        "name": "Creeping",
+        "description": "+ the armor's enhancement bonus on Stealth checks for 1 minute",
+        "active": false,
+        "adjustments": {
+         "skills.stealth.value": "{stat:armorEnhancement}"
+        },
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      },
+      "descriptionOnly": "no path: the armor check penalty left off Stealth (no path takes a penalty off one skill)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 creeping chain shirt",
+    "price": 6250,
+    "expect": {}
+   }
+  ]
+ },
+ "Dastard": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Dastard",
+      "description": "A wearer with the challenge ability or the smite good ability gains a +2 profane bonus to AC against attacks from the chosen opponent.",
+      "adjustments": {
+       "ac[challenged opponent]": {
+        "value": 2,
+        "type": "profane"
+       },
+       "ac[smitten opponent]": {
+        "value": 2,
+        "type": "profane"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 dastard chain shirt",
+    "price": 4250,
+    "expect": {}
+   }
+  ]
+ },
+ "Deathless": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Deathless",
+      "description": "The armor absorbs the first 10 points of positive or negative energy damage per attack that the wearer would normally take. The wearer has a 25% chance to ignore negative levels from any attack.",
+      "adjustments": {
+       "energyResistance.positive": 10,
+       "energyResistance.negative": 10
+      },
+      "descriptionOnly": "no path: the 25% chance to ignore negative levels"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 deathless chain shirt",
+    "price": 4250,
+    "expect": {}
+   }
+  ]
+ },
+ "Defiant": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Defiant",
+      "description": "Against the designated foe, the item's enhancement bonus to AC is +2 better than its actual bonus and provides DR 2/— against attacks from that foe.",
+      "adjustments": {
+       "ac[{choice:foe}]": 2,
+       "damageReduction.-[{choice:foe}]": 2
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 defiant chain shirt",
+    "price": 4250,
+    "expect": {},
+    "choices": {
+     "foe": "undead"
+    }
+   }
+  ],
+  "choices": [
+   {
+    "id": "foe",
+    "kind": "text",
+    "label": "its designated foe, from the bane weapon's table",
+    "options": [
+     "aberrations",
+     "animals",
+     "constructs",
+     "dragons",
+     "fey",
+     "humanoids (dwarf)",
+     "humanoids (elf)",
+     "humanoids (giant)",
+     "humanoids (gnome)",
+     "humanoids (goblinoid)",
+     "humanoids (halfling)",
+     "humanoids (human)",
+     "humanoids (orc)",
+     "humanoids (reptilian)",
+     "magical beasts",
+     "monstrous humanoids",
+     "oozes",
+     "outsiders (air)",
+     "outsiders (chaotic)",
+     "outsiders (earth)",
+     "outsiders (evil)",
+     "outsiders (fire)",
+     "outsiders (good)",
+     "outsiders (lawful)",
+     "outsiders (native)",
+     "outsiders (water)",
+     "plants",
+     "undead",
+     "vermin"
+    ]
+   }
+  ]
+ },
+ "Delving": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Delving",
+      "description": "Armor with this special ability grants the wearer a burrow speed of 10 feet. The wearer gains a +4 bonus on all saving throws against landslides, avalanches, tunnel collapses, and similar effects.",
+      "adjustments": {
+       "speed.burrow": {
+        "value": 10,
+        "mode": "max"
+       },
+       "savingThrowBonus[landslides]": 4,
+       "savingThrowBonus[avalanches]": 4,
+       "savingThrowBonus[tunnel collapses]": 4
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 delving chain shirt",
+    "price": 11250,
+    "expect": {}
+   }
+  ]
+ },
+ "Determination": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Determination",
+      "description": "Once per day, when the owner reaches 0 or fewer hit points, the item automatically provides a breath of life spell.",
+      "adjustments": {
+       "defensiveAbilities": {
+        "name": "Determination",
+        "description": "breath of life when reduced to 0 or fewer hit points, once per day",
+        "active": true,
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      },
+      "descriptionOnly": "no path: the breath of life it casts is played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 determination chain shirt",
+    "price": 31250,
+    "expect": {}
+   }
+  ]
+ },
+ "Expeditious": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Expeditious",
+      "description": "Three times per day as a swift action, the wearer of expeditious armor can summon a burst of speed and gain a +10-foot enhancement bonus on all modes of movement for 1 round.",
+      "adjustments": {
+       "specialQuality": {
+        "name": "Expeditious",
+        "description": "+10 ft. enhancement bonus on all modes of movement for 1 round",
+        "active": false,
+        "adjustments": {
+         "speed.land": {
+          "value": 10,
+          "type": "enhancement"
+         }
+        },
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      },
+      "descriptionOnly": "no path: its +10 feet on modes of movement other than land (a toggle can't give it only to the speeds the wearer has)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 expeditious chain shirt",
+    "price": 5250,
+    "expect": {}
+   }
+  ]
+ },
+ "Grinding": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Grinding",
+      "description": "Any creature succeeding at a grapple combat maneuver check against the wearer takes damage equal to the armor or shield's enhancement bonus. This special ability counts as armor spikes for the purpose of making attacks on the wearer's turn.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the damage dealt to a grappler is the grappler's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 grinding chain shirt",
+    "price": 4250,
+    "expect": {}
+   }
+  ]
+ },
+ "Harmonizing": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Harmonizing",
+      "description": "Its wearer gains a +5 competence bonus on Perform checks, but takes a –5 penalty on Stealth checks. The armor also amplifies harmful sounds, and the wearer gains vulnerability to sonic energy damage (sonic energy attacks deal an additional 50% damage to the wearer).",
+      "adjustments": {
+       "skills.perform.subSkills.*.value": {
+        "value": 5,
+        "type": "competence"
+       },
+       "skills.stealth.value": -5
+      },
+      "descriptionOnly": "no path: the vulnerability to sonic (+50% damage) has no path; the bardic performance lingering 1 round is played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 harmonizing chain shirt",
+    "price": 16250,
+    "expect": {}
+   }
+  ]
+ },
+ "Hosteling": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Hosteling",
+      "description": "The wearer can speak a command word to magically store an animal to which he is bonded, such as an animal companion, a familiar, or mount. A hosteling armor or shield automatically releases a stored animal 24 hours after it was stored inside.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the animal stored is played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 hosteling chain shirt",
+    "price": 8750,
+    "expect": {}
+   }
+  ]
+ },
+ "Impervious": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Impervious",
+      "description": "It gains double its enhancement bonus to hardness and hit points, its break DC increases by double its enhancement bonus, and it gains a bonus on saving throws against direct attacks equal to its enhancement bonus.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the item's own hardness, hit points and saves"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 impervious chain shirt",
+    "price": 4250,
+    "expect": {}
+   }
+  ]
+ },
+ "Jousting": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Jousting",
+      "description": "The wearer gains a +5 competence bonus on Ride skill checks.",
+      "adjustments": {
+       "skills.ride.value": {
+        "value": 5,
+        "type": "competence"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 jousting chain shirt",
+    "price": 5000,
+    "expect": {
+     "skills.ride.value": 5
+    }
+   }
+  ]
+ },
+ "Martyring": {
+  "data": {
+   "ability": {
+    "only": {
+     "note": "not with fortification or another ability that negates critical hits"
+    },
+    "features": [
+     {
+      "name": "Martyring",
+      "description": "Once per day as an immediate action, when an enemy confirms a critical hit against someone wearing martyring armor, the wearer can heal up to nine allies within 30 feet as if using the mass cure light wounds spell (1d8+9 hit points each).",
+      "adjustments": {
+       "specialAttack": {
+        "name": "Martyring",
+        "description": "mass cure light wounds on up to nine allies within 30 feet when a critical hit is confirmed against the wearer",
+        "active": true,
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      },
+      "descriptionOnly": "no path: the healing of the allies (1d8+9 each) is theirs"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 martyring chain shirt",
+    "price": 19250,
+    "expect": {}
+   }
+  ]
+ },
+ "Merging": {
+  "data": {
+   "ability": {
+    "only": {
+     "shieldCategories": [
+      "light",
+      "heavy"
+     ]
+    },
+    "features": [
+     {
+      "name": "Merging",
+      "description": "A merging shield can meld with a held one-handed or light weapon. Attack rolls with the weapon take a –2 penalty while merged with a light shield or a –4 penalty while merged with a heavy shield. If the wearer attacks with the merged weapon, she loses the shield's bonus to AC until the start of her next turn.",
+      "adjustments": {
+       "specialQuality": {
+        "name": "Merging",
+        "description": "melded with a weapon: –2 on its attack rolls (light shield), –4 (heavy shield)",
+        "active": false,
+        "adjustments": {
+         "attackRollBonus": -4
+        }
+       }
+      },
+      "descriptionOnly": "no path: the –2 of a light shield in place of a heavy one's –4 (the toggle gives a heavy shield's); the shield's AC lost after attacking is played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/shield/heavy-steel",
+     "enhancement": 1
+    },
+    "name": "+1 merging heavy steel",
+    "price": 9170,
+    "expect": {}
+   }
+  ]
+ },
+ "Mirrored": {
+  "data": {
+   "ability": {
+    "only": {
+     "note": "metallic armor or shields"
+    },
+    "features": [
+     {
+      "name": "Mirrored",
+      "description": "If the wearer averts his eyes from a gaze attack, he can roll the miss chance twice, selecting the better result. The mirrored armor or shield also adds its enhancement bonus to the wearer's touch AC against rays.",
+      "adjustments": {},
+      "descriptionOnly": "no path: its enhancement bonus to touch AC against rays (the item's enhancement bonus: armorEnhancement or shieldEnhancement, whichever it is on, which one formula can't tell)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 mirrored chain shirt",
+    "price": 4250,
+    "expect": {}
+   }
+  ]
+ },
+ "Poison-Resistant": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Poison-Resistant",
+      "description": "A suit of armor or shield with this special ability grants the wearer a +3 resistance bonus on saving throws against poison.",
+      "adjustments": {
+       "savingThrowBonus[poison]": {
+        "value": 3,
+        "type": "resistance"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 poison-resistant chain shirt",
+    "price": 3500,
+    "expect": {}
+   }
+  ]
+ },
+ "Putrid": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Putrid",
+      "description": "Each living creatures within 10 feet of the wearer must succeed at a DC 14 Fortitude save or be sickened for 5 rounds. The stench can be suppressed or resumed on command.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the DC 14 Fortitude save against sickness is the others'"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 putrid chain shirt",
+    "price": 11250,
+    "expect": {}
+   }
+  ]
+ },
+ "Radiant": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Radiant",
+      "description": "Armor and shields with the radiant special ability shine as brightly as a torch when worn. Once per day, the wearer can command the armor or shield to brighten to the strength of a daylight spell for 1 hour or until commanded to dim.",
+      "adjustments": {
+       "specialQuality": {
+        "name": "Radiant",
+        "description": "brighten as daylight for 1 hour, once per day",
+        "active": false,
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      },
+      "descriptionOnly": "no path: its light is played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 radiant chain shirt",
+    "price": 8750,
+    "expect": {}
+   }
+  ]
+ },
+ "Rallying": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Rallying",
+      "description": "Allies within 30 feet of the wearer gain a +4 morale bonus on saving throws against fear effects. If the wearer has an ability that grants a morale bonus on saving throws against fear, the morale bonus increases to +6.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the +4 (+6) morale bonus is the allies'"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 rallying chain shirt",
+    "price": 6250,
+    "expect": {}
+   }
+  ]
+ },
+ "Ramming": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Ramming",
+      "description": "When the wielder of a ramming shield makes a shield bash attack as part of a charge, the shield's enhancement bonus to Armor Class applies to the attack and damage rolls. If the attack hits, the wielder can attempt a bull rush, adding the +2 bonus for charging and the shield's enhancement bonus.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the bash's bonus on a charge equal to the shield's enhancement and the +2 bull rush on a charge are played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/shield/heavy-steel",
+     "enhancement": 1
+    },
+    "name": "+1 ramming heavy steel",
+    "price": 4170,
+    "expect": {}
+   }
+  ]
+ },
+ "Righteous": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Righteous",
+      "description": "Once per day on command, the wearer can invoke an effect, as per the spell righteous might, lasting for 10 rounds. It bestows one permanent negative level on any evil creature attempting to wear it.",
+      "adjustments": {
+       "specialQuality": {
+        "name": "Righteous",
+        "description": "righteous might for 10 rounds, once per day",
+        "active": false,
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      },
+      "descriptionOnly": "no path: righteous might's size and bonuses (the spell's, played with it); the negative level on a evil wearer"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 righteous chain shirt",
+    "price": 28250,
+    "expect": {}
+   }
+  ]
+ },
+ "Unbound": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Unbound",
+      "description": "Once per day on command, the wearer can invoke an effect, as per the spell righteous might, lasting for 10 rounds. It bestows one permanent negative level on any lawful creature attempting to wear it.",
+      "adjustments": {
+       "specialQuality": {
+        "name": "Unbound",
+        "description": "righteous might for 10 rounds, once per day",
+        "active": false,
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      },
+      "descriptionOnly": "no path: righteous might's size and bonuses (the spell's, played with it); the negative level on a lawful wearer"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 unbound chain shirt",
+    "price": 28250,
+    "expect": {}
+   }
+  ]
+ },
+ "Unrighteous": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Unrighteous",
+      "description": "Once per day on command, the wearer can invoke an effect, as per the spell righteous might, lasting for 10 rounds. It bestows one permanent negative level on any good creature attempting to wear it.",
+      "adjustments": {
+       "specialQuality": {
+        "name": "Unrighteous",
+        "description": "righteous might for 10 rounds, once per day",
+        "active": false,
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      },
+      "descriptionOnly": "no path: righteous might's size and bonuses (the spell's, played with it); the negative level on a good wearer"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 unrighteous chain shirt",
+    "price": 28250,
+    "expect": {}
+   }
+  ]
+ },
+ "Vigilant": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Vigilant",
+      "description": "Once per day on command, the wearer can invoke an effect, as per the spell righteous might, lasting for 10 rounds. It bestows one permanent negative level on any chaotic creature attempting to wear it.",
+      "adjustments": {
+       "specialQuality": {
+        "name": "Vigilant",
+        "description": "righteous might for 10 rounds, once per day",
+        "active": false,
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      },
+      "descriptionOnly": "no path: righteous might's size and bonuses (the spell's, played with it); the negative level on a chaotic wearer"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 vigilant chain shirt",
+    "price": 28250,
+    "expect": {}
+   }
+  ]
+ },
+ "Spell Storing": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Spell Storing",
+      "description": "This armor allows a spellcaster to store a single touch spell of up to 3rd level in it. Anytime a creature hits the wearer with a melee attack or melee touch attack, the armor can cast the spell on that creature as an immediate action if the wearer desires.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the spell stored is played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 spell storing chain shirt",
+    "price": 4250,
+    "expect": {}
+   }
+  ]
+ },
+ "Stanching": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Stanching",
+      "description": "Stanching armor reduces hit point damage, ability damage, or ability drain by an amount equal to its enhancement bonus if the damage or drain was from a bleed effect. The wearer also adds the armor's enhancement bonus to Constitution checks to become stable.",
+      "adjustments": {},
+      "descriptionOnly": "no path: bleed damage lessened by the armor's enhancement bonus, and its bonus on checks to stabilize (no path for either)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 stanching chain shirt",
+    "price": 4250,
+    "expect": {}
+   }
+  ]
+ },
+ "Titanic": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Titanic",
+      "description": "A creature wearing titanic armor is considered one size category larger for the purpose of special attacks that depend on size. Once per day on command, the wearer can increase her size as if using enlarge person for 1 minute. The armor check penalty of titanic armor is increased by an amount equal to its enhancement bonus.",
+      "adjustments": {
+       "armorCheckPenalty": "-{stat:armorEnhancement}",
+       "specialQuality": {
+        "name": "Titanic",
+        "description": "enlarge person for 1 minute, once per day",
+        "active": false,
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      },
+      "descriptionOnly": "no path: size for special attacks and enlarge person's effects are played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 titanic chain shirt",
+    "price": 16250,
+    "expect": {}
+   }
+  ]
+ },
+ "Warding": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Warding",
+      "description": "Once per day as an immediate action, the wearer of warding armor can activate it to end all active challenge, judgment, and smite abilities affecting her.",
+      "adjustments": {
+       "defensiveAbilities": {
+        "name": "Warding",
+        "description": "end all challenge, judgment and smite abilities affecting the wearer, once per day",
+        "active": true,
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      },
+      "descriptionOnly": "no path: the abilities ended are the others'"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 warding chain shirt",
+    "price": 4250,
+    "expect": {}
+   }
+  ]
+ },
+ "Wyrmsbreath": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Wyrmsbreath",
+      "description": "The shield gains 1 charge for every 5 points of damage from the keyed energy type the wearer takes. On command, the bearer can expend 1 to 5 charges from the shield to have it create a breath weapon in a 15 foot cone dealing 1d4 points of energy damage per charge expended (Reflex DC 11 half). A shield can store up to 5 charges at a time.",
+      "adjustments": {
+       "specialAttack": {
+        "name": "Wyrmsbreath ({choice:energy})",
+        "description": "15-foot cone, 1d4 {choice:energy} damage per charge spent (Reflex DC 11 half); 1 charge for every 5 points of {choice:energy} damage taken",
+        "adjustments": {},
+        "charges": {
+         "total": 5,
+         "current": 0,
+         "per": "none",
+         "label": "charges"
+        }
+       }
+      },
+      "descriptionOnly": "no path: the breath weapon's damage is the others'"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/shield/heavy-steel",
+     "enhancement": 1
+    },
+    "name": "+1 wyrmsbreath heavy steel",
+    "price": 6170,
+    "expect": {},
+    "choices": {
+     "energy": "fire"
+    }
+   }
+  ],
+  "choices": [
+   {
+    "id": "energy",
+    "kind": "energy",
+    "label": "its keyed energy",
+    "options": [
+     "acid",
+     "cold",
+     "electricity",
+     "fire"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "id": "item/armor-ability/etherealness",
+ "kind": "item",
+ "name": "Etherealness",
+ "source": {
+  "book": "core-rulebook",
+  "page": "463",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Etherealness"
+ },
+ "schemaVersion": 1,
+ "text": "**Etherealness**\n\n**Source** Ultimate Equipment pg. 118, PRPG Core Rulebook pg. 463\n**Aura** strong transmutation **CL** 13th\n**Slot** armor quality; **Price** +49,000 gp; **Weight** —\n**Description**\nOn command, this ability allows the wearer of the armor to become ethereal (as the ethereal jaunt spell) once per day. The character can remain ethereal for as long as desired, but once he returns to normal, he cannot become ethereal again that day.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, ethereal jaunt; **Price** +24,500 gp\n",
+ "facts": {
+  "aura": "strong transmutation",
+  "cl": "13th",
+  "slot": "armor quality",
+  "price": "+49,000 gp",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, ethereal jaunt",
+  "cost": "+24,500 gp"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "name": "+1 etherealness chain shirt",
+   "price": 50250,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Etherealness",
+     "description": "On command, this ability allows the wearer of the armor to become ethereal (as the ethereal jaunt spell) once per day. The character can remain ethereal for as long as desired, but once he returns to normal, he cannot become ethereal again that day.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Etherealness",
+       "description": "become ethereal (as ethereal jaunt) for as long as desired, once per day",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: being ethereal (as the ethereal jaunt spell) is played at the table"
+    }
+   ],
+   "price": 49000,
+   "casterLevel": 13,
+   "aura": "strong transmutation"
+  }
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "id": "item/armor-ability/wyrmsbreath",
+ "kind": "item",
+ "name": "Wyrmsbreath",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "123",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Wyrmsbreath"
+ },
+ "schemaVersion": 1,
+ "text": "**Wyrmsbreath**\n\n**Source** Ultimate Equipment pg. 123\n**Aura** faint evocation **CL** 5th\n**Slot** shield quality; **Price** +5,000 gp; **Weight** —\n**Description**\nA shield with this special ability is usually crafted with an open dragon’s mouth on the front. A shield with the wyrmsbreath special ability is keyed to one type of energy (acid, cold, electricity, or fire). The shield gains 1 charge for every 5 points of damage from the keyed energy type the wearer takes. On command, the bearer can expend 1 to 5 charges from the shield to have it create a breath weapon in a 15 foot cone dealing 1d4 points of energy damage per charge expended (Reflex DC 11 half). This damage is the same type as the shield’s keyed energy type. A shield can store up to 5 charges at a time, and stored charges expire harmlessly after 24 hours. A shield cannot have more than one wyrmsbreath ability.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, burning hands; **Price** +2,500 gp\n",
+ "facts": {
+  "aura": "faint evocation",
+  "cl": "5th",
+  "slot": "shield quality",
+  "price": "+5,000 gp",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, burning hands",
+  "cost": "+2,500 gp"
+ },
+ "choices": [
+  {
+   "id": "energy",
+   "kind": "energy",
+   "label": "its keyed energy",
+   "options": [
+    "acid",
+    "cold",
+    "electricity",
+    "fire"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "item": {
+    "base": "item/shield/heavy-steel",
+    "enhancement": 1
+   },
+   "name": "+1 wyrmsbreath heavy steel",
+   "price": 6170,
+   "expect": {},
+   "choices": {
+    "energy": "fire"
+   }
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "shield"
+   ],
+   "features": [
+    {
+     "name": "Wyrmsbreath",
+     "description": "The shield gains 1 charge for every 5 points of damage from the keyed energy type the wearer takes. On command, the bearer can expend 1 to 5 charges from the shield to have it create a breath weapon in a 15 foot cone dealing 1d4 points of energy damage per charge expended (Reflex DC 11 half). A shield can store up to 5 charges at a time.",
+     "adjustments": {
+      "specialAttack": {
+       "name": "Wyrmsbreath ({choice:energy})",
+       "description": "15-foot cone, 1d4 {choice:energy} damage per charge spent (Reflex DC 11 half); 1 charge for every 5 points of {choice:energy} damage taken",
+       "adjustments": {},
+       "charges": {
+        "total": 5,
+        "current": 0,
+        "per": "none",
+        "label": "charges"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the breath weapon's damage is the others'"
+    }
+   ],
+   "price": 5000,
+   "casterLevel": 5,
+   "aura": "faint evocation"
+  }
+ }
+}

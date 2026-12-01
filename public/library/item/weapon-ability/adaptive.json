@@ -1,0 +1,62 @@
+{
+ "id": "item/weapon-ability/adaptive",
+ "kind": "item",
+ "name": "Adaptive",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "134",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Adaptive"
+ },
+ "schemaVersion": 1,
+ "text": "**Adaptive**\n\n**Source** Ultimate Equipment pg. 134\n**Aura** faint transmutation **CL** 1st\n**Slot** weapon quality; **Price** +1,000 gp; **Weight** —\n**Description**\nThis ability can only be placed on composite bows. An adaptive bow responds to the strength of its wielder, acting as a bow with a strength rating equal to its wielder’s Strength bonus. The wielder can fire it with a lesser Strength bonus (and cause less damage) if desired.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, warp wood; **Price** +500 gp\n",
+ "facts": {
+  "aura": "faint transmutation",
+  "cl": "1st",
+  "slot": "weapon quality",
+  "price": "+1,000 gp",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, warp wood",
+  "cost": "+500 gp"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/composite-longbow",
+    "enhancement": 1
+   },
+   "name": "+1 adaptive composite longbow",
+   "price": 3400,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "ranged"
+   ],
+   "features": [
+    {
+     "name": "Adaptive",
+     "description": "An adaptive bow responds to the strength of its wielder, acting as a bow with a strength rating equal to its wielder's Strength bonus.",
+     "adjustments": {
+      "melee.@this.compositeRating": {
+       "value": "max(0, {mod:abilityScores.str})",
+       "mode": "set"
+      }
+     }
+    }
+   ],
+   "price": 1000,
+   "casterLevel": 1,
+   "aura": "faint transmutation",
+   "only": {
+    "weapons": [
+     "composite longbow",
+     "composite shortbow"
+    ],
+    "note": "composite bows"
+   }
+  }
+ }
+}

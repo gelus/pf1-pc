@@ -1,0 +1,66 @@
+{
+ "id": "item/weapon-ability/patriotic",
+ "kind": "item",
+ "name": "Patriotic",
+ "source": {
+  "book": "quests-campaigns",
+  "page": "30",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Patriotic"
+ },
+ "schemaVersion": 1,
+ "text": "**Patriotic**\n\n**Source** Quests & Campaigns pg. 30\n**Aura** moderate conjuration **CL** 10th\n**Slot** none; **Price** +1 bonus; **Weight** —\n**Description**\nA patriotic weapon radiates with the collective power and\nstrength of a particular nation of people. If the wielder is a\nmember of that nationality, he gains several benefits. First,\nthe wielder gains a +4 insight bonus on Bluff, Disguise, and\nSleight of Hand checks to conceal the weapon from members\nof other nationalities. On a successful hit against a flat-footed\ntarget of a different nationality, the target must succeed at DC\n13 Will save or be shaken for 1 minute. Finally, the wielder\nreceives a +2 bonus to confirm critical hits against members of\nother nationalities.\n\nThe nationality affected must be determined at the patriotic\nweapon’s creation and cannot be altered. At the GM’s discretion,\nthe nationality named may be a specified human ethnicity, such\nas Chelaxian or Shoanti.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, summon monster I; **Price** —\n",
+ "facts": {
+  "aura": "moderate conjuration",
+  "cl": "10th",
+  "slot": "none",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, summon monster I",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/longsword",
+    "enhancement": 1
+   },
+   "name": "+1 patriotic longsword",
+   "price": 8315,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee",
+    "ranged"
+   ],
+   "features": [
+    {
+     "name": "Patriotic",
+     "description": "If the wielder is a member of that nationality, the wielder gains a +4 insight bonus on Bluff, Disguise, and Sleight of Hand checks to conceal the weapon from members of other nationalities. On a successful hit against a flat-footed target of a different nationality, the target must succeed at DC 13 Will save or be shaken for 1 minute. Finally, the wielder receives a +2 bonus to confirm critical hits against members of other nationalities.",
+     "adjustments": {
+      "skills.bluff.value[conceal the weapon]": {
+       "value": 4,
+       "type": "insight"
+      },
+      "skills.disguise.value[conceal the weapon]": {
+       "value": 4,
+       "type": "insight"
+      },
+      "skills.sleight of hand.value[conceal the weapon]": {
+       "value": 4,
+       "type": "insight"
+      },
+      "melee.@this.toHitBonus[confirm critical hits against other nationalities]": 2
+     },
+     "descriptionOnly": "no path: the DC 13 Will save against being shaken is the target's"
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 10,
+   "aura": "moderate conjuration"
+  }
+ }
+}

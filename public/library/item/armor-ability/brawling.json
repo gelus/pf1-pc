@@ -1,0 +1,62 @@
+{
+ "id": "item/armor-ability/brawling",
+ "kind": "item",
+ "name": "Brawling",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "116",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Brawling"
+ },
+ "schemaVersion": 1,
+ "text": "**Brawling**\n\n**Source** Ultimate Equipment pg. 116\n**Aura** faint transmutation **CL** 5th\n**Slot** armor quality; **Price** +3 bonus; **Weight** —\n**Description**\nThe wearer of brawling armor gains a +2 bonus on unarmed attack and damage rolls, including combat maneuver checks made to grapple. Her unarmed strikes count as magic weapons for the purpose of bypassing damage reduction. These bonuses do not apply to natural weapons. This special ability does not prevent the wearer’s unarmed strikes from provoking attacks of opportunity or make the wearer’s unarmed strikes count as armed attacks. The brawling ability can be applied only to light armor.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, bull’s strength; **Price** +3 bonus\n",
+ "facts": {
+  "aura": "faint transmutation",
+  "cl": "5th",
+  "slot": "armor quality",
+  "price": "+3 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, bull’s strength",
+  "cost": "+3 bonus"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "name": "+1 brawling chain shirt",
+   "price": 16250,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Brawling",
+     "description": "The wearer of brawling armor gains a +2 bonus on unarmed attack and damage rolls, including combat maneuver checks made to grapple. Her unarmed strikes count as magic weapons for the purpose of bypassing damage reduction.",
+     "adjustments": {
+      "melee.@unarmed strike.toHitBonus": 2,
+      "melee.@unarmed strike.damageBonus": 2,
+      "cmb[grapple]": 2,
+      "melee.@unarmed strike.bypasses": [
+       "magic"
+      ]
+     }
+    }
+   ],
+   "bonus": 3,
+   "casterLevel": 5,
+   "aura": "faint transmutation",
+   "only": {
+    "armorCategories": [
+     "light"
+    ]
+   }
+  }
+ }
+}

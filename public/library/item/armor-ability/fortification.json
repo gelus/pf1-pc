@@ -1,0 +1,79 @@
+{
+ "id": "item/armor-ability/fortification",
+ "kind": "item",
+ "name": "Fortification",
+ "source": {
+  "book": "core-rulebook",
+  "page": "463",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Fortification%20(light)"
+ },
+ "schemaVersion": 1,
+ "text": "**Fortification**\n\n**Source** Ultimate Equipment pg. 118, PRPG Core Rulebook pg. 463\n**Aura** strong abjuration **CL** 13th\n**Slot** armor/shield quality; **Price** light (+1 bonus), moderate (+3 bonus), heavy (+5 bonus); **Weight** —\n**Description**\nThis suit of armor or shield produces a magical force that protects vital areas of the wearer more effectively. When a critical hit or sneak attack is scored on the wearer, there is a chance that the critical hit or sneak attack is negated and damage is instead rolled normally. The chance is 25% for light fortification, 50% for moderate fortification, and 75% for heavy fortification.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, limited wish or miracle; **Price** varies\n",
+ "facts": {
+  "aura": "strong abjuration",
+  "cl": "13th",
+  "slot": "armor/shield quality",
+  "price": "light (+1 bonus), moderate (+3 bonus), heavy (+5 bonus)",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, limited wish or miracle",
+  "cost": "varies"
+ },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "its grade",
+   "options": [
+    "light",
+    "moderate",
+    "heavy"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "name": "+1 fortification chain shirt",
+   "price": 16250,
+   "expect": {},
+   "choices": {
+    "grade": "moderate"
+   }
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor",
+    "shield"
+   ],
+   "features": [
+    {
+     "name": "Fortification ({choice:grade})",
+     "description": "This suit of armor or shield produces a magical force that protects vital areas of the wearer more effectively. When a critical hit or sneak attack is scored on the wearer, there is a chance that the critical hit or sneak attack is negated and damage is instead rolled normally. The chance is 25% for light fortification, 50% for moderate fortification, and 75% for heavy fortification. This one is {choice:grade} fortification.",
+     "adjustments": {},
+     "descriptionOnly": "no path: the chance to negate a critical hit or sneak attack (25%, 50%, 75% by its grade) has no stat"
+    }
+   ],
+   "casterLevel": 13,
+   "aura": "strong abjuration",
+   "grades": {
+    "light": {
+     "bonus": 1
+    },
+    "moderate": {
+     "bonus": 3
+    },
+    "heavy": {
+     "bonus": 5
+    }
+   },
+   "gradeChoice": "grade"
+  },
+  "grades": null
+ }
+}

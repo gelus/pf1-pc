@@ -1,0 +1,61 @@
+{
+ "Compassionate": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Compassionate",
+      "description": "When a successful hit from a compassionate weapon would bring a creature to –1 or fewer hit points, that creature is automatically stabilized.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the creature stabilized at –1 hit points is the target's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 compassionate longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Redeemed": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Redeemed",
+      "description": "The weapon is now in all ways a holy weapon, dealing an additional 2d6 points of damage against all creatures of evil alignment. In addition, the wielder gains a sacred bonus on saving throws equal to the weapon's enhancement bonus against the spells and abilities of evil outsiders and a +5 competence bonus on Knowledge (planes) checks to identify evil outsiders and their special powers or vulnerabilities.",
+      "adjustments": {
+       "melee.@this.bypasses": [
+        "good"
+       ],
+       "melee.@this.damageDice[evil]": "2d6",
+       "skills.knowledge.subSkills.planes.value[identify evil outsiders]": {
+        "value": 5,
+        "type": "competence"
+       }
+      },
+      "descriptionOnly": "no path: the sacred bonus on saves against evil outsiders equal to the weapon's enhancement bonus (the weapon's own enhancement bonus, which no formula reads)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 redeemed longsword",
+    "price": 32315,
+    "expect": {}
+   }
+  ]
+ }
+}

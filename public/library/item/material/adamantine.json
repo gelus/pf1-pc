@@ -1,0 +1,87 @@
+{
+ "id": "item/material/adamantine",
+ "kind": "item",
+ "name": "Adamantine",
+ "source": {
+  "book": "core-rulebook",
+  "page": "154",
+  "url": "https://aonprd.com/SpecialMaterials.aspx"
+ },
+ "schemaVersion": 1,
+ "text": "**Adamantine**\n\n**Source** Ultimate Equipment pg. 48, PRPG Core Rulebook pg. 154\n\nMined from rocks that fell from the heavens, this ultrahard metal adds to the quality of a weapon or suit of armor. Weapons fashioned from adamantine have a natural ability to bypass hardness when sundering weapons or attacking objects, ignoring hardness less than 20. Armor made from adamantine grants its wearer damage reduction of 1/— if it’s light armor, 2/— if it’s medium armor, and 3/— if it’s heavy armor. Adamantine is so costly that weapons and armor made from it are always of masterwork quality; the masterwork cost is included in the prices given below. Thus, adamantine weapons and ammunition have a +1 enhancement bonus on attack rolls, and the armor check penalty of adamantine armor is lessened by 1 compared to ordinary armor of its type. Items without metal parts cannot be made from adamantine. An arrow could be made of adamantine, but a quarterstaff could not.\n\nWeapons and armor normally made of steel that are made of adamantine have one-third more hit points than normal. Adamantine has 40 hit points per inch of thickness and hardness 20.\n\n| **Type of Adamantine Item** | **Item Price Modifier**\n| Ammunition | +60 gp per item\n| Light armor | +5,000 gp\n| Medium armor | +10,000 gp\n| Heavy armor | +15,000 gp\n| Weapon | +3,000 gp\n",
+ "facts": {
+  "price": "Ammunition +60 gp per item; Light armor +5,000 gp; Medium armor +10,000 gp; Heavy armor +15,000 gp; Weapon +3,000 gp"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/longsword"
+   },
+   "name": "Adamantine longsword",
+   "price": 3015,
+   "expect": {
+    "melee.0.result.bypasses": [
+     "adamantine"
+    ],
+    "melee.0.masterwork": true
+   }
+  },
+  {
+   "item": {
+    "base": "item/armor/full-plate"
+   },
+   "name": "Adamantine full plate",
+   "price": 16500,
+   "weight": 50,
+   "expect": {
+    "armorCheckPenalty": -5
+   }
+  },
+  {
+   "item": {
+    "base": "item/weapon/arrows-20"
+   },
+   "name": "Adamantine arrows (20)",
+   "price": 60.05,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "material",
+  "material": {
+   "appliesTo": [
+    "weapon",
+    "ammunition",
+    "armor"
+   ],
+   "price": {
+    "byArmor": {
+     "light": 5000,
+     "medium": 10000,
+     "heavy": 15000
+    },
+    "byUse": {
+     "unarmed": 3000,
+     "light": 3000,
+     "one-handed": 3000,
+     "two-handed": 3000,
+     "ranged": 3000
+    },
+    "ammunition": 60
+   },
+   "masterwork": true,
+   "features": [
+    {
+     "name": "Adamantine",
+     "description": "Mined from rocks that fell from the heavens, this ultrahard metal adds to the quality of a weapon or suit of armor. Weapons fashioned from adamantine have a natural ability to bypass hardness when sundering weapons or attacking objects, ignoring hardness less than 20. Armor made from adamantine grants its wearer damage reduction of 1/— if it’s light armor, 2/— if it’s medium armor, and 3/— if it’s heavy armor. Adamantine is so costly that weapons and armor made from it are always of masterwork quality; the masterwork cost is included in the prices given below. Thus, adamantine weapons and ammunition have a +1 enhancement bonus on attack rolls, and the armor check penalty of adamantine armor is lessened by 1 compared to ordinary armor of its type. Items without metal parts cannot be made from adamantine. An arrow could be made of adamantine, but a quarterstaff could not.\n\nWeapons and armor normally made of steel that are made of adamantine have one-third more hit points than normal. Adamantine has 40 hit points per inch of thickness and hardness 20.\n\n| **Type of Adamantine Item** | **Item Price Modifier**\n| Ammunition | +60 gp per item\n| Light armor | +5,000 gp\n| Medium armor | +10,000 gp\n| Heavy armor | +15,000 gp\n| Weapon | +3,000 gp",
+     "adjustments": {
+      "melee.@this.bypasses": [
+       "adamantine"
+      ]
+     },
+     "descriptionOnly": "no path: armor's damage reduction 1/— light, 2/— medium, 3/— heavy (a material's feature can't tell the armor's category, nor armor from a weapon); ignoring hardness less than 20, its hit points and hardness 20"
+    }
+   ]
+  }
+ }
+}

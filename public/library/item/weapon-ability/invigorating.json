@@ -1,0 +1,67 @@
+{
+ "id": "item/weapon-ability/invigorating",
+ "kind": "item",
+ "name": "Invigorating",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "144",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Invigorating"
+ },
+ "schemaVersion": 1,
+ "text": "**Invigorating**\n\n**Source** Ultimate Equipment pg. 144\n**Aura** faint enchantment **CL** 5th\n**Slot** weapon quality; **Price** +2 bonus; **Weight** —\n**Description**\nThis special ability can only be placed on melee weapons. After an attack with this weapon drops a living foe (kills it or drops it to negative hit points), the weapon infuses its wielder with vigor. If its wielder is fatigued, the weapon removes the fatigue. If exhausted, the wielder becomes fatigued instead. If neither exhausted nor fatigued, the wielder gains a +2 morale bonus on attack rolls and a +10 foot enhancement bonus to all modes of movement possessed until the end of the wielder’s next turn.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, good hope; **Price** —\n",
+ "facts": {
+  "aura": "faint enchantment",
+  "cl": "5th",
+  "slot": "weapon quality",
+  "price": "+2 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, good hope",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/longsword",
+    "enhancement": 1
+   },
+   "name": "+1 invigorating longsword",
+   "price": 18315,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee"
+   ],
+   "features": [
+    {
+     "name": "Invigorating",
+     "description": "After an attack with this weapon drops a living foe, if neither exhausted nor fatigued, the wielder gains a +2 morale bonus on attack rolls and a +10 foot enhancement bonus to all modes of movement possessed until the end of the wielder's next turn.",
+     "adjustments": {
+      "specialAttack": {
+       "name": "Invigorating",
+       "description": "after dropping a living foe: +2 morale on attack rolls, +10 ft. to all modes of movement",
+       "active": false,
+       "adjustments": {
+        "attackRollBonus": {
+         "value": 2,
+         "type": "morale"
+        },
+        "speed.land": {
+         "value": 10,
+         "type": "enhancement"
+        }
+       }
+      }
+     },
+     "descriptionOnly": "no path: its +10 feet on modes of movement other than land, which a toggle can't give only to the speeds the wielder has; fatigue removed is played at the table"
+    }
+   ],
+   "bonus": 2,
+   "casterLevel": 5,
+   "aura": "faint enchantment"
+  }
+ }
+}

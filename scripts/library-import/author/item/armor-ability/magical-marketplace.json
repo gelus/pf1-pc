@@ -1,0 +1,147 @@
+{
+ "Buoyant": {
+  "data": {
+   "grades": null,
+   "ability": {
+    "grades": {
+     "light armor": {
+      "price": 1000
+     },
+     "shield": {
+      "price": 1000
+     },
+     "medium/heavy armor": {
+      "price": 2000
+     }
+    },
+    "gradeChoice": "grade",
+    "features": [
+     {
+      "name": "Buoyant",
+      "description": "Buoyant armor and shields bestow no armor check penalty on Swim checks attempted by the wearer. ({choice:grade})",
+      "adjustments": {},
+      "descriptionOnly": "no path: the armor check penalty left off Swim (no path takes a penalty off one skill)"
+     }
+    ]
+   }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "what it is on",
+    "options": [
+     "light armor",
+     "shield",
+     "medium/heavy armor"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "choices": {
+     "grade": "light armor"
+    },
+    "name": "+1 buoyant chain shirt",
+    "price": 2250,
+    "expect": {}
+   }
+  ]
+ },
+ "Mind Buttressing": {
+  "data": {
+   "ability": {
+    "only": {
+     "armorCategories": [
+      "medium",
+      "heavy"
+     ]
+    },
+    "features": [
+     {
+      "name": "Mind Buttressing",
+      "description": "Mind buttressing armor grants the wearer a +2 resistance bonus on Will saves and renders her immune to possession and mental control (including charm and compulsion effects).",
+      "adjustments": {
+       "saves.will": {
+        "value": 2,
+        "type": "resistance"
+       },
+       "immunities": [
+        "possession",
+        "charm",
+        "compulsion"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/breastplate",
+     "enhancement": 1
+    },
+    "name": "+1 mind buttressing breastplate",
+    "price": 9350,
+    "expect": {}
+   }
+  ]
+ },
+ "Poisoning": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Poisoning",
+      "description": "The user must slip a vial of 1 dose of the injury or ingested poison into a hidden slot. Any creature that grapples with the wearer or that hits the wearer with a bite attack is exposed to the poison.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the poison is the others'"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 poisoning chain shirt",
+    "price": 4250,
+    "expect": {}
+   }
+  ]
+ },
+ "Rebounding": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Rebounding",
+      "description": "A rebounding shield provides an additional +2 enhancement bonus to AC against thrown weapons, and it adds its total enhancement bonus to the wielder's touch AC against splash weapons.",
+      "adjustments": {
+       "ac[thrown weapons]": 2,
+       "touchAc[splash weapons]": "{stat:shieldEnhancement}"
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/shield/heavy-steel",
+     "enhancement": 1
+    },
+    "name": "+1 rebounding heavy steel",
+    "price": 4170,
+    "expect": {}
+   }
+  ]
+ }
+}

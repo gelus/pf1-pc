@@ -1,0 +1,63 @@
+{
+ "id": "item/armor-ability/reflecting",
+ "kind": "item",
+ "name": "Reflecting",
+ "source": {
+  "book": "core-rulebook",
+  "page": "463",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Reflecting"
+ },
+ "schemaVersion": 1,
+ "text": "**Reflecting**\n\n**Source** Ultimate Equipment pg. 121, PRPG Core Rulebook pg. 463\n**Aura** strong abjuration **CL** 14th\n**Slot** shield quality; **Price** +5 bonus; **Weight** —\n**Description**\nThis shield is as highly polished as a mirror, and its surface is completely reflective. Once per day, it can be called on to reflect a spell back at its caster exactly like the spell turning spell.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, spell turning; **Price** +5 bonus\n",
+ "facts": {
+  "aura": "strong abjuration",
+  "cl": "14th",
+  "slot": "shield quality",
+  "price": "+5 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, spell turning",
+  "cost": "+5 bonus"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/shield/heavy-steel",
+    "enhancement": 1
+   },
+   "name": "+1 reflecting heavy steel",
+   "price": 36170,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "shield"
+   ],
+   "features": [
+    {
+     "name": "Reflecting",
+     "description": "This shield is as highly polished as a mirror, and its surface is completely reflective. Once per day, it can be called on to reflect a spell back at its caster exactly like the spell turning spell.",
+     "adjustments": {
+      "defensiveAbilities": {
+       "name": "Reflecting",
+       "description": "reflect a spell back at its caster, as spell turning, once per day",
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the spell reflected (as spell turning) is played at the table"
+    }
+   ],
+   "bonus": 5,
+   "casterLevel": 14,
+   "aura": "strong abjuration"
+  }
+ }
+}

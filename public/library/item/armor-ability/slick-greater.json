@@ -1,0 +1,57 @@
+{
+ "id": "item/armor-ability/slick-greater",
+ "kind": "item",
+ "name": "Slick, Greater",
+ "source": {
+  "book": "core-rulebook",
+  "page": "463",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Slick,%20Greater"
+ },
+ "schemaVersion": 1,
+ "text": "**Slick, Greater**\n\n**Source** Ultimate Equipment pg. 122, PRPG Core Rulebook pg. 463\n**Aura** strong conjuration **CL** 15th\n**Slot** armor quality; **Price** +33,750 gp; **Weight** —\n**Description**\nAs slick, except it grants a +15 competence bonus on Escape Artist checks.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, grease; **Price** +16,875 gp\n",
+ "facts": {
+  "aura": "strong conjuration",
+  "cl": "15th",
+  "slot": "armor quality",
+  "price": "+33,750 gp",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, grease",
+  "cost": "+16,875 gp"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "name": "+1 slick, greater chain shirt",
+   "price": 35000,
+   "expect": {
+    "skills.escape artist.value": 15
+   }
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Slick, Greater",
+     "description": "As slick, except it grants a +15 competence bonus on Escape Artist checks.",
+     "adjustments": {
+      "skills.escape artist.value": {
+       "value": 15,
+       "type": "competence"
+      }
+     }
+    }
+   ],
+   "price": 33750,
+   "casterLevel": 15,
+   "aura": "strong conjuration"
+  }
+ }
+}

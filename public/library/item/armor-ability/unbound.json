@@ -1,0 +1,64 @@
+{
+ "id": "item/armor-ability/unbound",
+ "kind": "item",
+ "name": "Unbound",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "123",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Unbound"
+ },
+ "schemaVersion": 1,
+ "text": "**Unbound**\n\n**Source** Ultimate Equipment pg. 123\n**Aura** moderate transmutation **CL** 10th\n**Slot** armor quality; **Price** +27,000 gp; **Weight** —\n**Description**\nArmor with this special ability is often engraved or enameled with chaotic religious symbols. Once per day on command, the wearer can invoke an effect as per the spell righteous might, except the wearer gains DR 5/lawful instead of DR/ evil or DR/good. This effect lasts for 10 rounds. Unbound armor bestows one permanent negative level on any lawful creature attempting to wear it. The negative level remains as long as the armor is worn and disappears when it is removed. This negative level cannot be overcome in any way (including by restoration spells) while the armor is worn.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, righteous might, creator must be chaotic; **Price** +13,500 gp\n",
+ "facts": {
+  "aura": "moderate transmutation",
+  "cl": "10th",
+  "slot": "armor quality",
+  "price": "+27,000 gp",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, righteous might, creator must be chaotic",
+  "cost": "+13,500 gp"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "name": "+1 unbound chain shirt",
+   "price": 28250,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Unbound",
+     "description": "Once per day on command, the wearer can invoke an effect, as per the spell righteous might, lasting for 10 rounds. It bestows one permanent negative level on any lawful creature attempting to wear it.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Unbound",
+       "description": "righteous might for 10 rounds, once per day",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: righteous might's size and bonuses (the spell's, played with it); the negative level on a lawful wearer"
+    }
+   ],
+   "price": 27000,
+   "casterLevel": 10,
+   "aura": "moderate transmutation"
+  }
+ }
+}

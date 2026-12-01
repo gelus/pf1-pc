@@ -1,0 +1,134 @@
+{
+ "Bloodthirsty": {
+  "data": {
+   "ability": {
+    "only": {
+     "armorCategories": [
+      "light",
+      "medium"
+     ]
+    },
+    "features": [
+     {
+      "name": "Bloodthirsty",
+      "description": "Its enhancement bonus to AC increases by 1 for 1 round after its wearer deals damage with a natural attack or melee weapon. If the wearer of a suit of bloodthirsty armor is raging, the armor's enhancement bonus increases by 3 instead.",
+      "adjustments": {
+       "specialQuality": {
+        "name": "Bloodthirsty",
+        "description": "after dealing damage: +1 to the armor's enhancement for 1 round (+3 raging)",
+        "active": false,
+        "adjustments": {
+         "ac": 1
+        }
+       }
+      },
+      "descriptionOnly": "no path: the +3 while raging in place of +1"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 bloodthirsty chain shirt",
+    "price": 9250,
+    "expect": {}
+   }
+  ]
+ },
+ "Deceiving": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Deceiving",
+      "description": "The wearer always radiates an alternate alignment aura while wearing a suit of deceiving armor. With a successful DC 20 Sense Motive check, an attacker realizes something is amiss.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the DC 20 Sense Motive is the attacker's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 deceiving chain shirt",
+    "price": 6250,
+    "expect": {}
+   }
+  ]
+ },
+ "Malevolent": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Malevolent",
+      "description": "The wearer applies a +2 competence bonus to all Bluff and Intimidate checks attempted during violent conflict. The wearer can also apply the enhancement bonus of the armor to attack rolls made against flat-footed or prone enemies.",
+      "adjustments": {
+       "skills.bluff.value[violent conflict]": {
+        "value": 2,
+        "type": "competence"
+       },
+       "skills.intimidate.value[violent conflict]": {
+        "value": 2,
+        "type": "competence"
+       },
+       "attackRollBonus[flat-footed enemies]": "{stat:armorEnhancement}",
+       "attackRollBonus[prone enemies]": "{stat:armorEnhancement}"
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 malevolent chain shirt",
+    "price": 6250,
+    "expect": {}
+   }
+  ]
+ },
+ "Weeping": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Weeping",
+      "description": "As a move action, a wielder can cause a weeping shield to emit continual sobbing and wailing. While this effect is active, each good-aligned creature within 10 feet of the wielder takes a –1 penalty on attack rolls, saving throws, ability checks, skill checks, and weapon damage rolls.",
+      "adjustments": {
+       "specialQuality": {
+        "name": "Weeping",
+        "description": "wailing: good creatures within 10 feet take –1 on attacks, saves, checks and damage",
+        "active": false,
+        "adjustments": {}
+       }
+      },
+      "descriptionOnly": "no path: the –1 is the others'"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/shield/heavy-steel",
+     "enhancement": 1
+    },
+    "name": "+1 weeping heavy steel",
+    "price": 9170,
+    "expect": {}
+   }
+  ]
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "id": "item/armor-ability/rebounding",
+ "kind": "item",
+ "name": "Rebounding",
+ "source": {
+  "book": "magical-marketplace",
+  "page": "21",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Rebounding"
+ },
+ "schemaVersion": 1,
+ "text": "**Rebounding**\n\n**Source** Magical Marketplace pg. 21\n**Aura** faint abjuration **CL** 5th\n**Slot** shield; **Price** +1 bonus; **Weight** —\n**Description**\nA rebounding shield provides an additional +2 enhancement bonus to AC against thrown weapons, and it adds its total enhancement bonus to the wielder’s touch AC against splash weapons. If an opponent targets the wielder of a rebounding shield with a splash weapon and misses, the wielder may choose the misdirection of the splash weapon.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, shield; **Price** +1 bonus\n",
+ "facts": {
+  "aura": "faint abjuration",
+  "cl": "5th",
+  "slot": "shield",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, shield",
+  "cost": "+1 bonus"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/shield/heavy-steel",
+    "enhancement": 1
+   },
+   "name": "+1 rebounding heavy steel",
+   "price": 4170,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "shield"
+   ],
+   "features": [
+    {
+     "name": "Rebounding",
+     "description": "A rebounding shield provides an additional +2 enhancement bonus to AC against thrown weapons, and it adds its total enhancement bonus to the wielder's touch AC against splash weapons.",
+     "adjustments": {
+      "ac[thrown weapons]": 2,
+      "touchAc[splash weapons]": "{stat:shieldEnhancement}"
+     }
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 5,
+   "aura": "faint abjuration"
+  }
+ }
+}

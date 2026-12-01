@@ -1,0 +1,162 @@
+{
+ "id": "item/wondrous/headband-of-mental-prowess",
+ "kind": "item",
+ "name": "Headband of Mental Prowess",
+ "source": {
+  "book": "core-rulebook",
+  "page": "517",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Headband%20of%20Mental%20Prowess2"
+ },
+ "schemaVersion": 1,
+ "text": "**Headband of Mental Prowess**\n\n**Source** Ultimate Equipment pg. 250, PRPG Core Rulebook pg. 517\n**Aura** strong transmutation; **CL** 12th\n**Slot** headband; **Price** 10,000 gp ( +2), 40,000 gp ( +4), 90,000 gp ( +6); **Weight** 1 lb.\n**Description**\nThis simple copper headband\nhas a small yellow gem set so\nthat when it rests upon the\nforehead of the wearer, the\nyellow gem sits perched on the wearer’s brow as if it\nwere a third eye in the middle of her forehead. Often, the\nheadband contains additional designs to further accentuate\nthe appearance of a third, crystal eye.\n\nThe headband grants the wearer an enhancement bonus\nto two mental ability scores (Intelligence, Wisdom, or\nCharisma) of +2, +4, or +6. Treat this as a temporary ability\nbonus for the first 24 hours the headband is worn.\n\nThese bonuses are chosen when the headband is created\nand cannot be changed. If the headband grants a bonus to\nIntelligence, it also grants skill ranks as a headband of vast\nintelligence.\n**Construction**\n**Requirements** Craft Wondrous Item, eagle's splendor, fox's cunning, owl's wisdom (any two); **Cost** 5,000 gp (+2), 20,000 gp (+4), 45,000 gp (+6)\n",
+ "facts": {
+  "price": "10,000 gp ( +2), 40,000 gp ( +4), 90,000 gp ( +6)",
+  "weight": "1 lb.",
+  "aura": "strong transmutation",
+  "cl": "12th",
+  "slot": "headband",
+  "requirements": "Craft Wondrous Item, eagle's splendor, fox's cunning, owl's wisdom (any two)",
+  "cost": "5,000 gp (+2), 20,000 gp (+4), 45,000 gp (+6)"
+ },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "its bonus",
+   "options": [
+    "2",
+    "4",
+    "6"
+   ]
+  },
+  {
+   "id": "abilities",
+   "kind": "text",
+   "label": "the two mental ability scores",
+   "options": [
+    "int and wis",
+    "int and cha",
+    "wis and cha"
+   ]
+  },
+  {
+   "id": "skill1",
+   "kind": "skill",
+   "label": "the skill it grants ranks in"
+  },
+  {
+   "id": "skill2",
+   "kind": "skill",
+   "label": "the second skill (a +4 or +6 headband)"
+  },
+  {
+   "id": "skill3",
+   "kind": "skill",
+   "label": "the third skill (a +6 headband)"
+  }
+ ],
+ "examples": [
+  {
+   "choices": {
+    "grade": "2",
+    "abilities": "int and wis",
+    "skill1": "knowledge (arcana)",
+    "skill2": "spellcraft",
+    "skill3": "linguistics"
+   },
+   "name": "Headband of Mental Prowess +2",
+   "price": 10000,
+   "expect": {
+    "abilityScores.int": 12,
+    "abilityScores.wis": 12,
+    "abilityScores.cha": 10
+   }
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "weight": 1,
+  "slot": "headband",
+  "casterLevel": 12,
+  "aura": "strong transmutation",
+  "grades": {
+   "2": {
+    "price": 10000,
+    "weight": 1
+   },
+   "4": {
+    "price": 40000,
+    "weight": 1
+   },
+   "6": {
+    "price": 90000,
+    "weight": 1
+   }
+  },
+  "features": [
+   {
+    "name": "Headband of Mental Prowess",
+    "description": "This simple copper headband\nhas a small yellow gem set so\nthat when it rests upon the\nforehead of the wearer, the\nyellow gem sits perched on the wearer’s brow as if it\nwere a third eye in the middle of her forehead. Often, the\nheadband contains additional designs to further accentuate\nthe appearance of a third, crystal eye.\n\nThe headband grants the wearer an enhancement bonus\nto two mental ability scores (Intelligence, Wisdom, or\nCharisma) of +2, +4, or +6. Treat this as a temporary ability\nbonus for the first 24 hours the headband is worn.\n\nThese bonuses are chosen when the headband is created\nand cannot be changed. If the headband grants a bonus to\nIntelligence, it also grants skill ranks as a headband of vast\nintelligence.",
+    "adjustments": {
+     "{choice:abilities}": {
+      "int and wis": {
+       "abilityScores.int": {
+        "value": "{choice:grade}",
+        "type": "enhancement"
+       },
+       "abilityScores.wis": {
+        "value": "{choice:grade}",
+        "type": "enhancement"
+       },
+       "skills.{choice:skill1}.ranks": {
+        "value": "{level}",
+        "mode": "max"
+       },
+       "skills.{choice:skill2}.ranks": {
+        "value": "{level} * min(1, floor({choice:grade} / 4))",
+        "mode": "max"
+       },
+       "skills.{choice:skill3}.ranks": {
+        "value": "{level} * floor({choice:grade} / 6)",
+        "mode": "max"
+       }
+      },
+      "int and cha": {
+       "abilityScores.int": {
+        "value": "{choice:grade}",
+        "type": "enhancement"
+       },
+       "abilityScores.cha": {
+        "value": "{choice:grade}",
+        "type": "enhancement"
+       },
+       "skills.{choice:skill1}.ranks": {
+        "value": "{level}",
+        "mode": "max"
+       },
+       "skills.{choice:skill2}.ranks": {
+        "value": "{level} * min(1, floor({choice:grade} / 4))",
+        "mode": "max"
+       },
+       "skills.{choice:skill3}.ranks": {
+        "value": "{level} * floor({choice:grade} / 6)",
+        "mode": "max"
+       }
+      },
+      "wis and cha": {
+       "abilityScores.wis": {
+        "value": "{choice:grade}",
+        "type": "enhancement"
+       },
+       "abilityScores.cha": {
+        "value": "{choice:grade}",
+        "type": "enhancement"
+       }
+      }
+     }
+    },
+    "descriptionOnly": "it counts as a temporary ability bonus for the first 24 hours it is worn (no skill ranks or hit points from it until then), which is judged at the table"
+   }
+  ]
+ }
+}

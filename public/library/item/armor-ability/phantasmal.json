@@ -1,0 +1,69 @@
+{
+ "id": "item/armor-ability/phantasmal",
+ "kind": "item",
+ "name": "Phantasmal",
+ "source": {
+  "book": "armor-masters-handbook",
+  "page": "24",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Phantasmal"
+ },
+ "schemaVersion": 1,
+ "text": "**Phantasmal**\n\n**Source** Armor Master's Handbook pg. 24\n**Aura** moderate illusion **CL** 7th\n**Slot** armor quality; **Price** +2 bonus; **Weight** —\n**Description**\nThree times per day, the wearer of a suit of phantasmal armor can leave an illusory afterimage of herself in a square she occupied as part of a move action. This double is created through illusion magic from the shadow subschool and is partly real. The illusory double cannot move from its designated square but otherwise reacts and maneuvers as directed by the wearer of a suit of phantasmal armor. The double cannot attack, but it can menace opponents and distract them, and thus counts as an ally for the purpose of determining flanking. The illusory double has an AC equal to 12 + the enhancement bonus of the phantasmal armor. A successful melee or ranged attack against the illusory double (or any damage from an area effect attack) dismisses the effect. The phantasmal special ability can be applied only to light armor.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, shadow projection; **Price** +2 bonus\n",
+ "facts": {
+  "aura": "moderate illusion",
+  "cl": "7th",
+  "slot": "armor quality",
+  "price": "+2 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, shadow projection",
+  "cost": "+2 bonus"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "name": "+1 phantasmal chain shirt",
+   "price": 9250,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Phantasmal",
+     "description": "Three times per day, the wearer of a suit of phantasmal armor can leave an illusory afterimage of herself in a square she occupied as part of a move action. The illusory double has an AC equal to 12 + the enhancement bonus of the phantasmal armor.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Phantasmal",
+       "description": "an illusory double left behind: it flanks, AC 12 + the armor's enhancement",
+       "active": true,
+       "adjustments": {},
+       "charges": {
+        "total": 3,
+        "current": 3,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the double's AC is its own"
+    }
+   ],
+   "bonus": 2,
+   "casterLevel": 7,
+   "aura": "moderate illusion",
+   "only": {
+    "armorCategories": [
+     "light"
+    ]
+   }
+  }
+ }
+}

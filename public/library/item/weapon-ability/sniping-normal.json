@@ -1,0 +1,58 @@
+{
+ "id": "item/weapon-ability/sniping-normal",
+ "kind": "item",
+ "name": "Sniping (normal)",
+ "source": {
+  "book": "ranged-tactics-toolbox",
+  "page": "26",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Sniping%20(normal)"
+ },
+ "schemaVersion": 1,
+ "text": "**Sniping (normal)**\n\n**Source** Ranged Tactics Toolbox pg. 26\n**Aura** faint illusion **CL** 5th\n**Slot** none; **Price** +1,875 gp; **Weight** —\n**Description**\nThis special ability can be placed only on projectile weapons. Most sniping weapons are dull-colored and marked with symbols of death. The wielder of a sniping weapon gains a +5 competence bonus on Stealth checks to remain hidden after sniping with it.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, invisibility, silence; **Price** 937 gp\n",
+ "facts": {
+  "aura": "faint illusion",
+  "cl": "5th",
+  "slot": "none",
+  "price": "+1,875 gp",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, invisibility, silence",
+  "cost": "937 gp"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/composite-longbow",
+    "enhancement": 1
+   },
+   "name": "+1 sniping (normal) composite longbow",
+   "price": 4275,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "ranged"
+   ],
+   "features": [
+    {
+     "name": "Sniping (normal)",
+     "description": "The wielder of a sniping weapon gains a +5 competence bonus on Stealth checks to remain hidden after sniping with it.",
+     "adjustments": {
+      "skills.stealth.value[sniping]": {
+       "value": 5,
+       "type": "competence"
+      }
+     }
+    }
+   ],
+   "price": 1875,
+   "casterLevel": 5,
+   "aura": "faint illusion",
+   "only": {
+    "note": "projectile weapons"
+   }
+  }
+ }
+}

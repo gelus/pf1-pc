@@ -1,0 +1,90 @@
+{
+ "id": "item/wondrous/clear-spindle-ioun-stone",
+ "kind": "item",
+ "name": "Clear Spindle Ioun Stone",
+ "source": {
+  "book": "core-rulebook",
+  "page": "521",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Ioun%20Stone%20Clear%20Spindle"
+ },
+ "schemaVersion": 1,
+ "text": "**Clear Spindle (Normal) Ioun Stone**\n\n**Source** Adventurer's Guide pg. 149, PRPG Core Rulebook pg. 521, Ultimate Equipment pg. 305\n**Aura** strong varied; **CL** 12th\n**Slot** none; **Price** 4,000 gp; **Weight** —\n**Description**\nSustains creature without food or water.\n**Resonance**\nThe wearer can cast protection from chaos/evil/good/law on himself once per day (CL 12th). He can activate this ability as an immediate action, but doing so drains the ioun stone of its magic, turning it into a dull gray ioun stone.\n**Construction**\n**Requirements** Craft Wondrous Item, creator must be 12th level; **Cost** 2,000 gp\n\n**Clear Spindle (Flawed) Ioun Stone**\n\n**Source** Seekers of Secrets pg. 47\n**Aura** strong varied; **CL** 12th\n**Slot** none; **Price** 2,000 gp; **Weight** —\n**Description**\nThis stone sustains the wearer without food but he must consume twice the normal amount of water.\n**Resonance**\nThe wearer can cast protection from chaos/evil/good/law on himself once per day (CL 12th). He can activate this ability as an immediate action, but doing so drains the ioun stone of its magic, turning it into a dull gray ioun stone.\n**Construction**\n**Requirements** Craft Wondrous Item, creator must be 12th level; **Cost** 1,000 gp\n\n**Clear Spindle (Cracked) Ioun Stone**\n\n**Source** Seekers of Secrets pg. 46\n**Aura** strong varied; **CL** 12th\n**Slot** none; **Price** 1,000 gp; **Weight** —\n**Description**\nThis stone sustains the wearer on half the normal amount of food.\n**Resonance**\nThe wearer can cast protection from chaos/evil/good/law on himself once per day (CL 12th). He can activate this ability as an immediate action, but doing so drains the ioun stone of its magic, turning it into a dull gray ioun stone.\n**Construction**\n**Requirements** Craft Wondrous Item, creator must be 12th level; **Cost** 500 gp\n",
+ "facts": {
+  "price": "4,000 gp",
+  "weight": "—",
+  "aura": "strong varied",
+  "cl": "12th",
+  "slot": "none",
+  "requirements": "Craft Wondrous Item, creator must be 12th level",
+  "cost": "2,000 gp"
+ },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "its grade",
+   "options": [
+    "normal",
+    "flawed",
+    "cracked"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "choices": {
+    "grade": "normal"
+   },
+   "name": "Clear Spindle Ioun Stone (normal)",
+   "price": 4000,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "weight": 0,
+  "slot": "slotless",
+  "casterLevel": 12,
+  "aura": "strong varied",
+  "grades": {
+   "normal": {
+    "price": 4000,
+    "weight": 0
+   },
+   "flawed": {
+    "price": 2000,
+    "weight": 0
+   },
+   "cracked": {
+    "price": 1000,
+    "weight": 0
+   }
+  },
+  "features": [
+   {
+    "name": "Clear Spindle ({choice:grade})",
+    "description": "Sustains creature without food or water.\n**Resonance**\nThe wearer can cast protection from chaos/evil/good/law on himself once per day (CL 12th). He can activate this ability as an immediate action, but doing so drains the ioun stone of its magic, turning it into a dull gray ioun stone.",
+    "adjustments": {
+     "{choice:grade}": {
+      "normal": {},
+      "flawed": {},
+      "cracked": {}
+     },
+     "specialQuality": {
+      "name": "Resonance",
+      "description": "Once per day (CL 12th), as an immediate action, protection from chaos/evil/good/law on himself, which drains the stone.",
+      "active": false,
+      "adjustments": {},
+      "charges": {
+       "total": 1,
+       "current": 1,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    },
+    "descriptionOnly": "no path: it sustains its wearer without food or water (flawed: no food, twice the water; cracked: half the food), and its resonance's protection spell is cast at the table"
+   }
+  ]
+ }
+}

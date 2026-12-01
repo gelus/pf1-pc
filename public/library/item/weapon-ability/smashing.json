@@ -1,0 +1,57 @@
+{
+ "id": "item/weapon-ability/smashing",
+ "kind": "item",
+ "name": "Smashing",
+ "source": {
+  "book": "melee-tactics-toolbox",
+  "page": "27",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Smashing"
+ },
+ "schemaVersion": 1,
+ "text": "**Smashing**\n\n**Source** Melee Tactics Toolbox pg. 27\n**Aura** moderate conjuration **CL** 10th\n**Slot** none; **Price** +1 bonus; **Weight** —\n**Description**\nThis special ability can be placed only on melee bludgeoning weapons. A smashing weapon deals an additional 2d6 points of damage to inanimate objects, including when it is used to sunder armor and weapons.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, bull's strength; **Price** —\n",
+ "facts": {
+  "aura": "moderate conjuration",
+  "cl": "10th",
+  "slot": "none",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, bull's strength",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/warhammer",
+    "enhancement": 1
+   },
+   "name": "+1 smashing warhammer",
+   "price": 8312,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee"
+   ],
+   "features": [
+    {
+     "name": "Smashing",
+     "description": "A smashing weapon deals an additional 2d6 points of damage to inanimate objects, including when it is used to sunder armor and weapons.",
+     "adjustments": {
+      "melee.@this.damageDice[objects]": "2d6"
+     }
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 10,
+   "aura": "moderate conjuration",
+   "only": {
+    "damageTypes": [
+     "B"
+    ]
+   }
+  }
+ }
+}

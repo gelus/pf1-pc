@@ -1,0 +1,100 @@
+{
+ "id": "item/armor-ability/aquadynamic",
+ "kind": "item",
+ "name": "Aquadynamic",
+ "source": {
+  "book": "aquatic-adventures",
+  "page": "62",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Aquadynamic"
+ },
+ "schemaVersion": 1,
+ "text": "**Aquadynamic**\n\n**Source** Aquatic Adventures pg. 62\n**Aura** varies **CL** 5th\n**Slot** none; **Price** (+3,750 gp), Improved (+15,000 gp), Greater (+33,750 gp); **Weight** —\n**Description**\nThis sleek and mobile armor is magically streamlined to assist in swimming rather than making swimming more difficult, granting the wearer a +5 competence bonus on Swim checks for aquadynamic armor, a +10 competence bonus on Swim checks for improved aquadynamic armor, and a +15 competence bonus on Swim checks for greater aquadynamic armor.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, freedom of movement; **Price** 1,875 gp (aquadynamic), 7,500 gp (improved aquadynamic), 16,875 gp (greater aquadynamic)\n",
+ "facts": {
+  "aura": "varies",
+  "cl": "5th",
+  "slot": "none",
+  "price": "(+3,750 gp), Improved (+15,000 gp), Greater (+33,750 gp)",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, freedom of movement",
+  "cost": "1,875 gp (aquadynamic), 7,500 gp (improved aquadynamic), 16,875 gp (greater aquadynamic)"
+ },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "its grade",
+   "options": [
+    "aquadynamic",
+    "improved",
+    "greater"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "choices": {
+    "grade": "improved"
+   },
+   "name": "+1 aquadynamic chain shirt",
+   "price": 16250,
+   "expect": {
+    "skills.swim.value": 10
+   }
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Aquadynamic ({choice:grade})",
+     "description": "This sleek and mobile armor grants the wearer a +5 competence bonus on Swim checks for aquadynamic armor, a +10 competence bonus on Swim checks for improved aquadynamic armor, and a +15 competence bonus on Swim checks for greater aquadynamic armor.",
+     "adjustments": {
+      "{choice:grade}": {
+       "aquadynamic": {
+        "skills.swim.value": {
+         "value": 5,
+         "type": "competence"
+        }
+       },
+       "improved": {
+        "skills.swim.value": {
+         "value": 10,
+         "type": "competence"
+        }
+       },
+       "greater": {
+        "skills.swim.value": {
+         "value": 15,
+         "type": "competence"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "casterLevel": 5,
+   "aura": "varies",
+   "grades": {
+    "aquadynamic": {
+     "price": 3750
+    },
+    "improved": {
+     "price": 15000
+    },
+    "greater": {
+     "price": 33750
+    }
+   },
+   "gradeChoice": "grade"
+  },
+  "grades": null
+ }
+}

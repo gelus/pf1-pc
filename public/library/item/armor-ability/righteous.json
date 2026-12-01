@@ -1,0 +1,64 @@
+{
+ "id": "item/armor-ability/righteous",
+ "kind": "item",
+ "name": "Righteous",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "121",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Righteous"
+ },
+ "schemaVersion": 1,
+ "text": "**Righteous**\n\n**Source** Ultimate Equipment pg. 121, Advanced Player's Guide pg. 283\n**Aura** moderate transmutation **CL** 10th\n**Slot** armor quality; **Price** +27,000 gp; **Weight** —\n**Description**\nArmor with this special ability is often engraved or enameled with religious symbols. Once per day on command, the wearer can invoke an effect, as per the spell righteous might, lasting for 10 rounds. Righteous armor is always aligned toward good (positive energy), for the effects of righteous might. Righteous armor bestows one permanent negative level on any evil creature attempting to wear it. The negative level remains as long as the armor is worn and disappears when it is removed. This negative level cannot be overcome in any way (including by restoration spells) while the armor is worn.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, righteous might; **Price** +13,500 gp\n",
+ "facts": {
+  "aura": "moderate transmutation",
+  "cl": "10th",
+  "slot": "armor quality",
+  "price": "+27,000 gp",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, righteous might",
+  "cost": "+13,500 gp"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "name": "+1 righteous chain shirt",
+   "price": 28250,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Righteous",
+     "description": "Once per day on command, the wearer can invoke an effect, as per the spell righteous might, lasting for 10 rounds. It bestows one permanent negative level on any evil creature attempting to wear it.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Righteous",
+       "description": "righteous might for 10 rounds, once per day",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: righteous might's size and bonuses (the spell's, played with it); the negative level on a evil wearer"
+    }
+   ],
+   "price": 27000,
+   "casterLevel": 10,
+   "aura": "moderate transmutation"
+  }
+ }
+}

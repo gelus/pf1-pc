@@ -1,0 +1,35 @@
+{
+ "Fury-Born": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Fury-Born",
+      "description": "Each time the wielder damages an opponent with the weapon, its enhancement bonus increases by +1 when making attacks against that opponent (maximum total enhancement bonus of +5).",
+      "adjustments": {
+       "melee.@this.toHitBonus": "{stacks}",
+       "melee.@this.damageBonus": "{stacks}"
+      },
+      "stacks": {
+       "current": 0,
+       "max": 4,
+       "label": "hits on this opponent"
+      },
+      "descriptionOnly": "no path: the cap at a total enhancement of +5 is set by the stacks' max (4 over a +1 weapon)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 fury-born longsword",
+    "price": 18315,
+    "expect": {}
+   }
+  ]
+ }
+}

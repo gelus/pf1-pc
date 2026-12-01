@@ -1,0 +1,56 @@
+{
+ "id": "item/weapon-ability/sapping",
+ "kind": "item",
+ "name": "Sapping",
+ "source": {
+  "book": "dirty-tactics-toolbox",
+  "page": "24",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Sapping"
+ },
+ "schemaVersion": 1,
+ "text": "**Sapping**\n\n**Source** Dirty Tactics Toolbox pg. 24\n**Aura** faint enchantment **CL** 5th\n**Price** +1 bonus; **Weight** —\n**Description**\nThis special ability can be placed on only weapons that deal nonlethal damage. A sapping weapon deals an additional 2d6 points of nonlethal damage. When the wielder confirms a critical hit with the weapon, the target becomes fatigued for 5 rounds.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, pain strike, touch of fatigue; **Price** —\n",
+ "facts": {
+  "aura": "faint enchantment",
+  "cl": "5th",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, pain strike, touch of fatigue",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/sap",
+    "enhancement": 1
+   },
+   "name": "+1 sapping sap",
+   "price": 8301,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee",
+    "ranged"
+   ],
+   "features": [
+    {
+     "name": "Sapping",
+     "description": "A sapping weapon deals an additional 2d6 points of nonlethal damage. When the wielder confirms a critical hit with the weapon, the target becomes fatigued for 5 rounds.",
+     "adjustments": {
+      "melee.@this.damageDice": "2d6 nonlethal"
+     },
+     "descriptionOnly": "no path: the fatigue (5 rounds) is the target's"
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 5,
+   "aura": "faint enchantment",
+   "only": {
+    "note": "weapons that deal nonlethal damage"
+   }
+  }
+ }
+}

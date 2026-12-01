@@ -1,0 +1,64 @@
+{
+ "id": "item/weapon-ability/growing",
+ "kind": "item",
+ "name": "Growing",
+ "source": {
+  "book": "melee-tactics-toolbox",
+  "page": "26",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Growing"
+ },
+ "schemaVersion": 1,
+ "text": "**Growing**\n\n**Source** Melee Tactics Toolbox pg. 26\n**Aura** moderate transmutation **CL** 6th\n**Slot** none; **Price** +1 bonus; **Weight** —\n**Description**\nThis special ability can be placed only on melee weapons. Once per day, a growing weapon is able to grow by one size category, dealing damage as appropriate for its new size and allowing its wielder to affect creatures one size larger than normal with combat maneuvers limited by size. The wielder is able to use the weapon normally without penalty despite its increased size. The weapon remains at its increased size for 10 minutes.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, enlarge person; **Price** —\n",
+ "facts": {
+  "aura": "moderate transmutation",
+  "cl": "6th",
+  "slot": "none",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, enlarge person",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/longsword",
+    "enhancement": 1
+   },
+   "name": "+1 growing longsword",
+   "price": 8315,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee"
+   ],
+   "features": [
+    {
+     "name": "Growing",
+     "description": "Once per day, a growing weapon is able to grow by one size category, dealing damage as appropriate for its new size. The weapon remains at its increased size for 10 minutes.",
+     "adjustments": {
+      "specialAttack": {
+       "name": "Growing",
+       "description": "the weapon one size larger for 10 minutes",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: its dice one size larger (no adjustment changes the size an attack's dice are for)"
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 6,
+   "aura": "moderate transmutation"
+  }
+ }
+}

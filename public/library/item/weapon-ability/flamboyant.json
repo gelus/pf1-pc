@@ -1,0 +1,72 @@
+{
+ "id": "item/weapon-ability/flamboyant",
+ "kind": "item",
+ "name": "Flamboyant",
+ "source": {
+  "book": "advanced-class-guide",
+  "page": "214",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Flamboyant"
+ },
+ "schemaVersion": 1,
+ "text": "**Flamboyant**\n\n**Source** Advanced Class Guide pg. 214\n**Aura** moderate transmutation **CL** 8th\n**Slot** none; **Price** +1 bonus; **Weight** —\n**Description**\nThis special ability can be placed only on one-handed or light piercing melee weapons. A flamboyant weapon has its own magical reservoir of panache that its wielder can spend to use her deeds. Usually this panache is stored within a jewel or other adornment. This reservoir holds 1 panache point, which is refreshed at the start of each day.\n\nWhether or not the wielder of a flamboyant weapon has any deeds, she can always spend 1 panache point from the flamboyant weapon to reroll an attack made with it that missed due to rolling a natural 1. When the wielder does so, she must take the second result, even if it also misses.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, heroism, creator must be a panache user; **Price** —\n",
+ "facts": {
+  "aura": "moderate transmutation",
+  "cl": "8th",
+  "slot": "none",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, heroism, creator must be a panache user",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/dagger",
+    "enhancement": 1
+   },
+   "name": "+1 flamboyant dagger",
+   "price": 8302,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee"
+   ],
+   "features": [
+    {
+     "name": "Flamboyant",
+     "description": "A flamboyant weapon has its own magical reservoir of panache that its wielder can spend to use her deeds. This reservoir holds 1 panache point, which is refreshed at the start of each day.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Flamboyant",
+       "description": "1 panache point a day, for deeds or to reroll a natural 1 on an attack with it",
+       "active": true,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "panache"
+       }
+      }
+     }
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 8,
+   "aura": "moderate transmutation",
+   "only": {
+    "damageTypes": [
+     "P"
+    ],
+    "uses": [
+     "light",
+     "one-handed"
+    ]
+   }
+  }
+ }
+}

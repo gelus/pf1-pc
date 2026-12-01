@@ -1,0 +1,66 @@
+{
+ "id": "item/armor-ability/creeping",
+ "kind": "item",
+ "name": "Creeping",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "116",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Creeping"
+ },
+ "schemaVersion": 1,
+ "text": "**Creeping**\n\n**Source** Ultimate Equipment pg. 116\n**Aura** moderate illusion and transmutation **CL** 7th\n**Slot** armor quality; **Price** +5,000 gp; **Weight** —\n**Description**\nA suit of creeping armor is made to keep the wearer’s movement covert. The armor’s armor check penalty does not apply to the wearer’s Stealth checks. Once per day, the wearer can speak a command word to grant himself a bonus on Stealth checks equal to the armor’s enhancement bonus for 1 minute.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, cat’s grace, invisibility; **Price** +2,500 gp\n",
+ "facts": {
+  "aura": "moderate illusion and transmutation",
+  "cl": "7th",
+  "slot": "armor quality",
+  "price": "+5,000 gp",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, cat’s grace, invisibility",
+  "cost": "+2,500 gp"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "name": "+1 creeping chain shirt",
+   "price": 6250,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Creeping",
+     "description": "The armor's armor check penalty does not apply to the wearer's Stealth checks. Once per day, the wearer can speak a command word to grant himself a bonus on Stealth checks equal to the armor's enhancement bonus for 1 minute.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Creeping",
+       "description": "+ the armor's enhancement bonus on Stealth checks for 1 minute",
+       "active": false,
+       "adjustments": {
+        "skills.stealth.value": "{stat:armorEnhancement}"
+       },
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the armor check penalty left off Stealth (no path takes a penalty off one skill)"
+    }
+   ],
+   "price": 5000,
+   "casterLevel": 7,
+   "aura": "moderate illusion and transmutation"
+  }
+ }
+}

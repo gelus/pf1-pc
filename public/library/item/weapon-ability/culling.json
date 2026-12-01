@@ -1,0 +1,57 @@
+{
+ "id": "item/weapon-ability/culling",
+ "kind": "item",
+ "name": "Culling",
+ "source": {
+  "book": "melee-tactics-toolbox",
+  "page": "26",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Culling"
+ },
+ "schemaVersion": 1,
+ "text": "**Culling**\n\n**Source** Melee Tactics Toolbox pg. 26\n**Aura** moderate evocation **CL** 8th\n**Slot** none; **Price** +2 bonus; **Weight** —\n**Description**\nThis special ability can be placed only on melee slashing weapons. When a culling weapon is used to make an attack using the Cleave or Great Cleave feat, it deals an additional 2d6 points of damage on both the initial attack and any additional attacks granted by Cleave or Great Cleave. The weapon also applies the bonus 2d6 points of damage to successful attacks granted by use of the Cleaving Finish and Improved Cleaving Finish feats.\n**Construction**\n**Requirements** Cleave, Craft Magic Arms and Armor, divine favor; **Price** —\n",
+ "facts": {
+  "aura": "moderate evocation",
+  "cl": "8th",
+  "slot": "none",
+  "price": "+2 bonus",
+  "weight": "—",
+  "requirements": "Cleave, Craft Magic Arms and Armor, divine favor",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/longsword",
+    "enhancement": 1
+   },
+   "name": "+1 culling longsword",
+   "price": 18315,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee"
+   ],
+   "features": [
+    {
+     "name": "Culling",
+     "description": "When a culling weapon is used to make an attack using the Cleave or Great Cleave feat, it deals an additional 2d6 points of damage on both the initial attack and any additional attacks granted by Cleave or Great Cleave.",
+     "adjustments": {
+      "melee.@this.damageDice[cleave]": "2d6"
+     }
+    }
+   ],
+   "bonus": 2,
+   "casterLevel": 8,
+   "aura": "moderate evocation",
+   "only": {
+    "damageTypes": [
+     "S"
+    ]
+   }
+  }
+ }
+}

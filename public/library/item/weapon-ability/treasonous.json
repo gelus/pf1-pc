@@ -1,0 +1,69 @@
+{
+ "id": "item/weapon-ability/treasonous",
+ "kind": "item",
+ "name": "Treasonous",
+ "source": {
+  "book": "quests-campaigns",
+  "page": "30",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Treasonous"
+ },
+ "schemaVersion": 1,
+ "text": "**Treasonous**\n\n**Source** Quests & Campaigns pg. 30\n**Aura** strong conjuration **CL** 12th\n**Slot** none; **Price** +2 bonus; **Weight** —\n**Description**\nA treasonous weapon functions\nas a patriotic weapon, but\nwhen wielded against a\nmember of the nationality to\nwhich it is attuned, the weapon’s\nenhancement bonus is +2 better\nthan its actual bonus. It also\ndeals an extra 2d6 points of damage against members of the\ndesignated nationality. This extra damage is not multiplied on\na critical hit.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, summon monster I, weapon of\nawe, creator must be a member of the attuned nationality; **Price** —\n",
+ "facts": {
+  "aura": "strong conjuration",
+  "cl": "12th",
+  "slot": "none",
+  "price": "+2 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, summon monster I, weapon of",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/longsword",
+    "enhancement": 1
+   },
+   "name": "+1 treasonous longsword",
+   "price": 18315,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee",
+    "ranged"
+   ],
+   "features": [
+    {
+     "name": "Treasonous",
+     "description": "A treasonous weapon functions as a patriotic weapon, but when wielded against a member of the nationality to which it is attuned, the weapon's enhancement bonus is +2 better than its actual bonus. It also deals an extra 2d6 points of damage against members of the designated nationality.",
+     "adjustments": {
+      "melee.@this.toHitBonus[attuned nationality]": 2,
+      "melee.@this.damageBonus[attuned nationality]": 2,
+      "melee.@this.damageDice[attuned nationality]": "2d6",
+      "skills.bluff.value[conceal the weapon]": {
+       "value": 4,
+       "type": "insight"
+      },
+      "skills.disguise.value[conceal the weapon]": {
+       "value": 4,
+       "type": "insight"
+      },
+      "skills.sleight of hand.value[conceal the weapon]": {
+       "value": 4,
+       "type": "insight"
+      },
+      "melee.@this.toHitBonus[confirm critical hits against other nationalities]": 2
+     },
+     "descriptionOnly": "no path: the patriotic weapon's +4 insight on concealing it, +2 to confirm critical hits and DC 13 Will save are written as patriotic gives them"
+    }
+   ],
+   "bonus": 2,
+   "casterLevel": 12,
+   "aura": "strong conjuration"
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "id": "item/weapon-ability/sticky",
+ "kind": "item",
+ "name": "Sticky",
+ "source": {
+  "book": "melee-tactics-toolbox",
+  "page": "27",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Sticky"
+ },
+ "schemaVersion": 1,
+ "text": "**Sticky**\n\n**Source** Melee Tactics Toolbox pg. 27\n**Aura** moderate transmutation **CL** 8th\n**Slot** none; **Price** +1 bonus; **Weight** —\n**Description**\nThis special ability can be placed only on reach weapons, piercing melee weapons, and weapons from the flail fighter weapon training group. When a sticky weapon scores a critical hit against a target, instead of rolling to confirm the critical threat, the wielder can deal normal damage and attempt a steal combat maneuver check against the target of the attack. This combat maneuver doesn’t provoke an attack of opportunity, and the wielder gains a +2 bonus on the combat maneuver check.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, Improved Steal, spider climb; **Price** —\n",
+ "facts": {
+  "aura": "moderate transmutation",
+  "cl": "8th",
+  "slot": "none",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, Improved Steal, spider climb",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/spear",
+    "enhancement": 1
+   },
+   "name": "+1 sticky spear",
+   "price": 8302,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee"
+   ],
+   "features": [
+    {
+     "name": "Sticky",
+     "description": "When a sticky weapon scores a critical hit against a target, instead of rolling to confirm the critical threat, the wielder can deal normal damage and attempt a steal combat maneuver check against the target of the attack. The wielder gains a +2 bonus on the combat maneuver check.",
+     "adjustments": {
+      "cmb[steal]": 2
+     }
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 8,
+   "aura": "moderate transmutation",
+   "only": {
+    "note": "reach weapons, piercing melee weapons, and flails"
+   }
+  }
+ }
+}

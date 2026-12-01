@@ -1,0 +1,60 @@
+{
+ "Comfort": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Comfort",
+      "description": "A suit of armor with this enhancement can be slept in as though it were light armor, and does not cause a penalty to the wearer's saving throws to resist the effects of extreme heat. In addition, the armor's armor check penalty is reduced by 1 (to a minimum of 0).",
+      "adjustments": {
+       "armorCheckPenalty": {
+        "value": 1
+       }
+      },
+      "descriptionOnly": "no path: the minimum of 0 (armor check penalty is never above 0)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 comfort chain shirt",
+    "price": 6250,
+    "expect": {}
+   }
+  ]
+ },
+ "Trapwarding": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Trapwarding",
+      "description": "The wearer of a suit of trapwarding armor gains a luck bonus on all saving throws against traps equal to the armor's enhancement bonus.",
+      "adjustments": {
+       "savingThrowBonus[traps]": {
+        "value": "{stat:armorEnhancement}",
+        "type": "luck"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 trapwarding chain shirt",
+    "price": 4250,
+    "expect": {}
+   }
+  ]
+ }
+}

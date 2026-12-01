@@ -1,0 +1,102 @@
+{
+ "Singing Steel": {
+  "data": {
+   "material": {
+    "appliesTo": [
+     "weapon",
+     "armor",
+     "shield"
+    ],
+    "price": {
+     "byArmor": {
+      "light": 750,
+      "medium": 9000,
+      "heavy": 12000,
+      "shield": 7000
+     },
+     "byUse": {
+      "unarmed": 6000,
+      "light": 6000,
+      "one-handed": 6000,
+      "two-handed": 6000,
+      "ranged": 6000
+     }
+    },
+    "masterwork": true,
+    "lighter": 1,
+    "asf": -5,
+    "maxDex": 1,
+    "acp": 1,
+    "features": [
+     {
+      "name": "Singing Steel",
+      "description": "This lustrous golden metal emits beautiful bell-like tones when struck. An alloy of gold and mithral, singing steel was originally created by the elves of Jinin, although the secrets of working singing steel have spread to Hwanggot, Minkai, and Tianjing. Instruments made of this metal are especially popular among bards and other performers who worship the goddess Shelyn.\n\nA weapon made of singing steel counts as alchemical silver for all purposes, including the –1 penalty on damage rolls with singing steel weapons. Most armor made of singing steel is treated as one category lighter (heavy armors are treated as medium, and medium armors are treated as light, but light armors are still treated as light). The armor or shield’s arcane spell failure chance is reduced by 5%, its maximum Dexterity bonus is increased by 1, and its armor check penalty is reduced by 1 (to a minimum of 0).\n\nWhen wielding a singing steel weapon, shield, or item weighing at least 5 pounds, or wearing medium or heavy singing steel armor, the wielder or wearer can strike the singing steel as part of beginning a bardic performance. If the wielder can normally start a bardic performance as a standard action, he can do so as a move action instead. If the wielder can normally start a bardic performance as a move action, he can do so as a swift action instead. This ability does not function in the area of a silence spell or similar effect. After using the singing steel in this fashion, the steel must be carefully brushed to remove any lingering vibrations, a process that takes 10 minutes.\n\nSinging steel items are always masterwork; this cost is included in the price. Singing steel has 20 hp per inch of thickness and hardness 10. Although formed partially from mithral, singing steel items weigh as much as their normal counterparts.\n\n| **Type of Singing-Steel Item** | **Item Price Modifier**\n| Light armor | +750 gp\n| Medium armor | +9,000 gp\n| Heavy armor | +12,000 gp\n| Shield | +7,000 gp\n| Weapon | +6,000 gp\n| Other items | +600 gp/lb.",
+      "adjustments": {
+       "melee.@this.bypasses": [
+        "silver"
+       ]
+      },
+      "descriptionOnly": "no path: the –1 on damage of alchemical silver (slashing or piercing weapons); starting a bardic performance one action faster; other items +600 gp a pound; 20 hit points per inch, hardness 10"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt"
+    },
+    "name": "Singing steel chain shirt",
+    "price": 850,
+    "weight": 25,
+    "expect": {
+     "arcaneSpellFailureChance": 15,
+     "maxDexBonus": 5,
+     "armorCheckPenalty": -1
+    }
+   }
+  ]
+ },
+ "Sunsilver": {
+  "data": {
+   "material": {
+    "appliesTo": [
+     "weapon",
+     "armor",
+     "shield"
+    ],
+    "price": {
+     "perPound": 25
+    },
+    "masterwork": "added",
+    "features": [
+     {
+      "name": "Sunsilver",
+      "description": "An advanced form of alchemical silver, sunsilver is the pride of the Padishah Empire’s war smiths. A weapon made of sunsilver counts as alchemical silver for all purposes. Items not primarily made of metal are not meaningfully affected by being partially made of sunsilver. (For example, a scimitar or breastplate can be made of sunsilver, while a quarterstaff or hide armor cannot.) In addition, items made of sunsilver are immune to rust effects (such as rusting grasp). While in an area of bright light, a shield or suit of armor made of sunsilver shines brightly, allowing the wearer to reflect light at nearby foes as a move action. When she does so, creatures adjacent to the wearer must succeed at a DC 12 Fortitude save or be dazzled for 1 round.\n\nArmor and weapons made of sunsilver are always masterwork. To determine the price of a sunsilver item, add 25 gp per pound to the price of a masterwork version of that item. Sunsilver has 10 hit points per inch of thickness and hardness 8.",
+      "adjustments": {
+       "melee.@this.bypasses": [
+        "silver"
+       ]
+      },
+      "descriptionOnly": "no path: the –1 on damage of alchemical silver (slashing or piercing weapons); immune to rust; armor or a shield in bright light dazzles adjacent creatures (Fortitude DC 12, 1 round); 10 hit points per inch, hardness 8"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword"
+    },
+    "name": "Sunsilver longsword",
+    "price": 415,
+    "weight": 4,
+    "expect": {
+     "melee.0.result.bypasses": [
+      "silver"
+     ]
+    }
+   }
+  ]
+ }
+}

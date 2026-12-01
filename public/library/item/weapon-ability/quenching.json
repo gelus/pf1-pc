@@ -1,0 +1,56 @@
+{
+ "id": "item/weapon-ability/quenching",
+ "kind": "item",
+ "name": "Quenching",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "146",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Quenching"
+ },
+ "schemaVersion": 1,
+ "text": "**Quenching**\n\n**Source** Ultimate Equipment pg. 146\n**Aura** faint transmutation **CL** 5th\n**Slot** weapon quality; **Price** +1 bonus; **Weight** —\n**Description**\nThis special ability can only be placed on melee weapons. A quenching weapon thrust into a nonmagical fire of Medium size or smaller extinguishes it. When used against a creature of the fire subtype, it deals an extra 1d6 points of damage. The wielder of a quenching weapon receives a +2 competence bonus on saving throws against fire-based effects, and the weapon itself is immune to fire damage.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, chill metal; **Price** —\n",
+ "facts": {
+  "aura": "faint transmutation",
+  "cl": "5th",
+  "slot": "weapon quality",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, chill metal",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/longsword",
+    "enhancement": 1
+   },
+   "name": "+1 quenching longsword",
+   "price": 8315,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee"
+   ],
+   "features": [
+    {
+     "name": "Quenching",
+     "description": "When used against a creature of the fire subtype, it deals an extra 1d6 points of damage. The wielder of a quenching weapon receives a +2 competence bonus on saving throws against fire-based effects.",
+     "adjustments": {
+      "melee.@this.damageDice[fire subtype]": "1d6",
+      "savingThrowBonus[fire]": {
+       "value": 2,
+       "type": "competence"
+      }
+     }
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 5,
+   "aura": "faint transmutation"
+  }
+ }
+}

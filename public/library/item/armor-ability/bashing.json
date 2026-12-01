@@ -1,0 +1,62 @@
+{
+ "id": "item/armor-ability/bashing",
+ "kind": "item",
+ "name": "Bashing",
+ "source": {
+  "book": "core-rulebook",
+  "page": "463",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Bashing"
+ },
+ "schemaVersion": 1,
+ "text": "**Bashing**\n\n**Source** Ultimate Equipment pg. 115, PRPG Core Rulebook pg. 463\n**Aura** moderate transmutation **CL** 8th\n**Slot** shield quality; **Price** +1 bonus; **Weight** —\n**Description**\nA shield with this special ability is designed to perform a shield bash. A bashing shield deals damage as if it were a weapon of two size categories larger (a Medium light shield thus deals 1d6 points of damage and a Medium heavy shield deals 1d8 points of damage). The shield acts as a +1 weapon when used to bash. Only light and heavy shields can have this ability.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, bull’s strength; **Price** +1 bonus\n",
+ "facts": {
+  "aura": "moderate transmutation",
+  "cl": "8th",
+  "slot": "shield quality",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, bull’s strength",
+  "cost": "+1 bonus"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/shield/heavy-steel",
+    "enhancement": 1
+   },
+   "name": "+1 bashing heavy steel",
+   "price": 4170,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "shield"
+   ],
+   "features": [
+    {
+     "name": "Bashing",
+     "description": "A bashing shield deals damage as if it were a weapon of two size categories larger (a Medium light shield thus deals 1d6 points of damage and a Medium heavy shield deals 1d8 points of damage). The shield acts as a +1 weapon when used to bash.",
+     "adjustments": {
+      "melee.@this.enhancement": {
+       "value": 1,
+       "mode": "max"
+      }
+     },
+     "descriptionOnly": "no path: its bash's dice as a weapon two size categories larger (no adjustment changes the size an attack's dice are for)"
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 8,
+   "aura": "moderate transmutation",
+   "only": {
+    "shieldCategories": [
+     "light",
+     "heavy"
+    ]
+   }
+  }
+ }
+}

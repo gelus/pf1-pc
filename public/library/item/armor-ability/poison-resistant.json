@@ -1,0 +1,56 @@
+{
+ "id": "item/armor-ability/poison-resistant",
+ "kind": "item",
+ "name": "Poison-Resistant",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "121",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Poison-Resistant"
+ },
+ "schemaVersion": 1,
+ "text": "**Poison-Resistant**\n\n**Source** Ultimate Equipment pg. 121\n**Aura** moderate conjuration **CL** 7th\n**Slot** armor/shield quality; **Price** +2,250 gp; **Weight** —\n**Description**\nA suit of armor or shield with this special ability grants the wearer a +3 resistance bonus on saving throws against poison.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, neutralize poison; **Price** +1,125 gp\n",
+ "facts": {
+  "aura": "moderate conjuration",
+  "cl": "7th",
+  "slot": "armor/shield quality",
+  "price": "+2,250 gp",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, neutralize poison",
+  "cost": "+1,125 gp"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "name": "+1 poison-resistant chain shirt",
+   "price": 3500,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor",
+    "shield"
+   ],
+   "features": [
+    {
+     "name": "Poison-Resistant",
+     "description": "A suit of armor or shield with this special ability grants the wearer a +3 resistance bonus on saving throws against poison.",
+     "adjustments": {
+      "savingThrowBonus[poison]": {
+       "value": 3,
+       "type": "resistance"
+      }
+     }
+    }
+   ],
+   "price": 2250,
+   "casterLevel": 7,
+   "aura": "moderate conjuration"
+  }
+ }
+}

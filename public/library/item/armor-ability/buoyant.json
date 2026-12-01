@@ -1,0 +1,79 @@
+{
+ "id": "item/armor-ability/buoyant",
+ "kind": "item",
+ "name": "Buoyant",
+ "source": {
+  "book": "magical-marketplace",
+  "page": "9",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Buoyant%20(light%20armor)"
+ },
+ "schemaVersion": 1,
+ "text": "**Buoyant**\n\n**Source** Magical Marketplace pg. 9\n**Aura** faint transmutation **CL** 5th\n**Slot** armor; **Price** light armor (+1,000 gp), shield (+1,000 gp), medium/heavy armor (+2,000 gp); **Weight** —\n**Description**\nBuoyant armor and shields bestow no armor check penalty on Swim checks attempted by the wearer. All other armor check penalties apply as normal.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, water walk; **Price** 500 gp (light armor or shield), 1,000 gp (medium or heavy armor)\n",
+ "facts": {
+  "aura": "faint transmutation",
+  "cl": "5th",
+  "slot": "armor",
+  "price": "light armor (+1,000 gp), shield (+1,000 gp), medium/heavy armor (+2,000 gp)",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, water walk",
+  "cost": "500 gp (light armor or shield), 1,000 gp (medium or heavy armor)"
+ },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "what it is on",
+   "options": [
+    "light armor",
+    "shield",
+    "medium/heavy armor"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "choices": {
+    "grade": "light armor"
+   },
+   "name": "+1 buoyant chain shirt",
+   "price": 2250,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor",
+    "shield"
+   ],
+   "features": [
+    {
+     "name": "Buoyant",
+     "description": "Buoyant armor and shields bestow no armor check penalty on Swim checks attempted by the wearer. ({choice:grade})",
+     "adjustments": {},
+     "descriptionOnly": "no path: the armor check penalty left off Swim (no path takes a penalty off one skill)"
+    }
+   ],
+   "casterLevel": 5,
+   "aura": "faint transmutation",
+   "grades": {
+    "light armor": {
+     "price": 1000
+    },
+    "shield": {
+     "price": 1000
+    },
+    "medium/heavy armor": {
+     "price": 2000
+    }
+   },
+   "gradeChoice": "grade"
+  },
+  "grades": null
+ }
+}

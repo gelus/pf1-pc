@@ -1,0 +1,66 @@
+{
+ "id": "item/weapon-ability/furious",
+ "kind": "item",
+ "name": "Furious",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "142",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Furious"
+ },
+ "schemaVersion": 1,
+ "text": "**Furious**\n\n**Source** Ultimate Equipment pg. 142, Advanced Player's Guide pg. 288\n**Aura** moderate enchantment **CL** 8th\n**Slot** weapon quality; **Price** +1 bonus; **Weight** —\n**Description**\nThis special ability can only be placed on melee weapons. A furious weapon serves as a focus for its wielder’s anger. When the wielder is raging or under the effect of a rage spell, the weapon’s enhancement bonus is +2 better than normal. If the wielder has a rage power that gives a skill bonus while raging (such as raging climber, raging leaper, or raging swimmer), the wielder gains an enhancement bonus to that skill whenever the weapon is wielded or held in her hand, even when she is not raging. This bonus is equal to the enhancement bonus of the weapon (and also includes the +2 if the wielder is raging).\n**Construction**\n**Requirements** Craft Magic Arms and Armor, rage; **Price** —\n",
+ "facts": {
+  "aura": "moderate enchantment",
+  "cl": "8th",
+  "slot": "weapon quality",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, rage",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/longsword",
+    "enhancement": 1
+   },
+   "name": "+1 furious longsword",
+   "price": 8315,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee"
+   ],
+   "features": [
+    {
+     "name": "Furious",
+     "description": "When the wielder is raging or under the effect of a rage spell, the weapon's enhancement bonus is +2 better than normal. If the wielder has a rage power that gives a skill bonus while raging, the wielder gains an enhancement bonus to that skill whenever the weapon is wielded, equal to the enhancement bonus of the weapon.",
+     "adjustments": {
+      "melee.@this.toHitBonus": {
+       "value": 2,
+       "ifAny": [
+        "Rage",
+        "Raging"
+       ]
+      },
+      "melee.@this.damageBonus": {
+       "value": 2,
+       "ifAny": [
+        "Rage",
+        "Raging"
+       ]
+      }
+     },
+     "descriptionOnly": "no path: the skill bonus of a raging rage power, equal to the weapon's enhancement bonus (the weapon's own enhancement bonus, which no formula reads)"
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 8,
+   "aura": "moderate enchantment"
+  }
+ }
+}

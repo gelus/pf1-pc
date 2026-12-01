@@ -1,0 +1,95 @@
+{
+ "Runeforged": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Runeforged",
+      "description": "Each runeforged weapon opposes a school of magic. The wielder gains a +2 morale bonus on all saving throws against spells from the weapon's opposed magic. Anyone wielding a runeforged weapon takes a –2 penalty on all Diplomacy checks. A covetous weapon functions as a bane weapon against evokers and creatures with the fire subtype; as long as the weapon is wielded, the wielder gains fire resistance 5.",
+      "adjustments": {
+       "skills.diplomacy.value": -2,
+       "{choice:type}": {
+        "covetous": {
+         "savingThrowBonus[evocation spells]": {
+          "value": 2,
+          "type": "morale"
+         },
+         "energyResistance.fire": 5
+        },
+        "dominant": {
+         "savingThrowBonus[transmutation spells]": {
+          "value": 2,
+          "type": "morale"
+         }
+        },
+        "jealous": {
+         "savingThrowBonus[necromancy spells]": {
+          "value": 2,
+          "type": "morale"
+         }
+        },
+        "miserly": {
+         "savingThrowBonus[illusion spells]": {
+          "value": 2,
+          "type": "morale"
+         }
+        },
+        "parasitic": {
+         "savingThrowBonus[enchantment spells]": {
+          "value": 2,
+          "type": "morale"
+         }
+        },
+        "sadistic": {
+         "savingThrowBonus[abjuration spells]": {
+          "value": 2,
+          "type": "morale"
+         }
+        },
+        "tyrannical": {
+         "savingThrowBonus[conjuration spells]": {
+          "value": 2,
+          "type": "morale"
+         }
+        }
+       }
+      },
+      "descriptionOnly": "no path: its bane against the foes of its type, the absorbing and dispelling powers of each type, and the +2 initiative and +1 dodge of a wielder of the same sin or virtue are played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 runeforged longsword",
+    "price": 18315,
+    "expect": {
+     "energyResistance.fire": 5
+    },
+    "choices": {
+     "type": "covetous"
+    }
+   }
+  ],
+  "choices": [
+   {
+    "id": "type",
+    "kind": "text",
+    "label": "its type (the school it opposes)",
+    "options": [
+     "covetous",
+     "dominant",
+     "jealous",
+     "miserly",
+     "parasitic",
+     "sadistic",
+     "tyrannical"
+    ]
+   }
+  ]
+ }
+}

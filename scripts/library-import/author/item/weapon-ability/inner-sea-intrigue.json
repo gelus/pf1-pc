@@ -1,0 +1,104 @@
+{
+ "Obliviating": {
+  "data": {
+   "ability": {
+    "only": {
+     "damageTypes": [
+      "B"
+     ]
+    },
+    "features": [
+     {
+      "name": "Obliviating",
+      "description": "Whenever the wielder deals critical hit damage or sneak attack damage with an obliviating weapon, the victim loses all memory of the previous 1d6 minutes unless it succeeds at a DC 16 Fortitude saving throw.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the DC 16 Fortitude save is the victim's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/warhammer",
+     "enhancement": 1
+    },
+    "name": "+1 obliviating warhammer",
+    "price": 18312,
+    "expect": {}
+   }
+  ]
+ },
+ "Training": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Training",
+      "description": "A training weapon grants one combat feat to the wielder as long as the weapon is drawn and in hand. The feat is chosen when this special ability is placed on the weapon. That feat cannot be used as a prerequisite for any other feats and functions for the wielder only if she meets its prerequisites.",
+      "adjustments": {
+       "feats": [
+        {
+         "name": "{choice:feat}",
+         "description": "a combat feat granted by a training weapon",
+         "adjustments": {}
+        }
+       ]
+      },
+      "descriptionOnly": "no path: the feat's own rules are its entry's, taken by name"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 training longsword",
+    "price": 8315,
+    "expect": {},
+    "choices": {
+     "feat": "Power Attack"
+    }
+   }
+  ],
+  "choices": [
+   {
+    "id": "feat",
+    "kind": "text",
+    "label": "the combat feat it grants"
+   }
+  ]
+ },
+ "Transformative, Greater": {
+  "data": {
+   "ability": {
+    "appliesTo": [
+     "melee",
+     "ranged"
+    ],
+    "features": [
+     {
+      "name": "Transformative, Greater",
+      "description": "A greater transformative weapon becomes any other weapon the wielder desires when a command word is spoken. When unattended for 1 day, the weapon reverts to its true shape.",
+      "adjustments": {},
+      "descriptionOnly": "no path: its shape is played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 transformative, greater longsword",
+    "price": 17315,
+    "expect": {}
+   }
+  ]
+ }
+}

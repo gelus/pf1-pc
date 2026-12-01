@@ -1,0 +1,58 @@
+{
+ "id": "item/material/bone",
+ "kind": "item",
+ "name": "Bone",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "52",
+  "url": "https://aonprd.com/SpecialMaterials.aspx"
+ },
+ "schemaVersion": 1,
+ "text": "**Bone**\n\n**Source** Ultimate Equipment pg. 52\n\nBone can be used in place of wood and steel in weapons and armor. Other animal-based materials like horn, shell, and ivory also use the rules for bone weapon and armor. The cost of a bone weapon or bone armor is half the price of a normal weapon or armor of its type.\n\nLight and one-handed melee weapons, as well as twohanded weapons that deal bludgeoning damage only, can be crafted from bone. Hafted two-handed weapons such as spears can be crafted with bone tips, as can arrowheads. Other two-handed weapons cannot be constructed of bone.\n\nBone weapons have half the hardness of their base weapons and have the fragile weapon quality. Masterwork bone weapons also have the fragile quality, but magic bone weapons do not. Bone weapons take a –2 penalty on damage rolls (minimum 1 damage).\n\nStudded leather, scale mail, breastplates, and wooden shields can all be constructed using bone. Bone either replaces the metal components of the armor, or in the case of wooden shields, large pieces of bone or shell replace the wood.\n\nBone armor has hardness 5 and has the fragile armor quality. Masterwork bone armor also has the fragile quality, but magic bone armor does not. The armor/shield bonus of bone armor is reduced by 1, but in the case of studded leather, the armor check penalty is also reduced by 1 (to 0). Magically strengthened bone does not have the fragile quality or reduced armor/shield bonus.\n",
+ "facts": {
+  "price": "The cost of a bone weapon or bone armor is half the price of a normal weapon or armor of its type."
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/longsword"
+   },
+   "name": "Bone longsword",
+   "price": 7.5,
+   "expect": {
+    "melee.0.result.damage.expression": "1d8-2"
+   }
+  },
+  {
+   "item": {
+    "base": "item/armor/studded-leather"
+   },
+   "name": "Bone studded leather",
+   "price": 12.5,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "material",
+  "material": {
+   "appliesTo": [
+    "weapon",
+    "armor",
+    "shield"
+   ],
+   "price": {
+    "multiplier": 0.5
+   },
+   "features": [
+    {
+     "name": "Bone",
+     "description": "Bone can be used in place of wood and steel in weapons and armor. Other animal-based materials like horn, shell, and ivory also use the rules for bone weapon and armor. The cost of a bone weapon or bone armor is half the price of a normal weapon or armor of its type.\n\nLight and one-handed melee weapons, as well as twohanded weapons that deal bludgeoning damage only, can be crafted from bone. Hafted two-handed weapons such as spears can be crafted with bone tips, as can arrowheads. Other two-handed weapons cannot be constructed of bone.\n\nBone weapons have half the hardness of their base weapons and have the fragile weapon quality. Masterwork bone weapons also have the fragile quality, but magic bone weapons do not. Bone weapons take a –2 penalty on damage rolls (minimum 1 damage).\n\nStudded leather, scale mail, breastplates, and wooden shields can all be constructed using bone. Bone either replaces the metal components of the armor, or in the case of wooden shields, large pieces of bone or shell replace the wood.\n\nBone armor has hardness 5 and has the fragile armor quality. Masterwork bone armor also has the fragile quality, but magic bone armor does not. The armor/shield bonus of bone armor is reduced by 1, but in the case of studded leather, the armor check penalty is also reduced by 1 (to 0). Magically strengthened bone does not have the fragile quality or reduced armor/shield bonus.",
+     "adjustments": {
+      "melee.@this.damageBonus": -2
+     },
+     "descriptionOnly": "no path: bone armor's armor or shield bonus reduced by 1 (and studded leather's armor check penalty by 1), the fragile quality, half hardness (bone armor hardness 5), and what may be made of it; the –2 on damage has a minimum of 1"
+    }
+   ]
+  }
+ }
+}

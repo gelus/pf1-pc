@@ -1,0 +1,73 @@
+{
+ "id": "item/shield/heavy-steel",
+ "kind": "item",
+ "name": "Heavy steel",
+ "aliases": [
+  "Heavy Steel Shield",
+  "Heavy steel shield"
+ ],
+ "source": {
+  "book": "core-rulebook",
+  "page": "151",
+  "url": "https://aonprd.com/EquipmentArmorDisplay.aspx?ItemName=Heavy%20steel"
+ },
+ "schemaVersion": 1,
+ "text": "**Heavy steel**\n\n**Source** Ultimate Equipment pg. 9, PRPG Core Rulebook pg. 151\n**Statistics**\n**Cost** 20 gp **Weight** 15 lbs.\n**Armor Bonus** +2; **Max Dex Bonus** —; **Armor Check Penalty** -2\n**Arcane Spell Failure Chance** 15%; **Speed** —/—\n**Description**\nYou strap a heavy steel shield to your forearm and grip it with your hand. A heavy steel shield is so heavy that you can’t use your shield hand for anything else. Whether wooden or steel, a heavy shield offers the same basic protection and attack benefits, though the two versions respond differently to some spells and effects (such as rusting grasp). A druid can use a heavy wooden shield, but not a heavy steel shield.\n\nShield Bash Attacks: You can bash an opponent with a heavy shield. See “heavy shield” on Table 1–5: Martial Weapons for the damage dealt by a shield bash with a heavy shield. Used this way, a heavy shield is a martial bludgeoning weapon. For the purpose of penalties on attack rolls, treat a heavy shield as a one-handed weapon. If you use your shield as a weapon, you lose its AC bonus until your next turn. An enhancement bonus on a shield does not improve the effectiveness of a shield bash made with it, but the shield can be made into a magic weapon in its own right.\n",
+ "facts": {
+  "price": "20 gp",
+  "weight": "15 lbs.",
+  "armor bonus": "+2",
+  "max dex bonus": "—",
+  "armor check penalty": "-2",
+  "arcane spell failure chance": "15%",
+  "speed": "—/—"
+ },
+ "examples": [
+  {
+   "name": "Heavy steel",
+   "price": 20,
+   "weight": 15,
+   "expect": {
+    "ac": 12,
+    "melee.0.result.damage.dice": "1d4"
+   }
+  },
+  {
+   "item": {
+    "enhancement": 2
+   },
+   "name": "+2 heavy steel",
+   "price": 4170,
+   "expect": {
+    "ac": 14,
+    "touchAc": 10,
+    "armorCheckPenalty": -1
+   }
+  },
+  {
+   "item": {
+    "extras": [
+     "item/weapon/spiked-heavy-shield"
+    ]
+   },
+   "name": "Heavy steel",
+   "price": 30,
+   "expect": {
+    "melee.0.result.damage.dice": "1d6"
+   }
+  }
+ ],
+ "data": {
+  "category": "shield",
+  "price": 20,
+  "weight": 15,
+  "shield": {
+   "category": "heavy",
+   "bonus": 2,
+   "acp": -2,
+   "asf": 15,
+   "bash": "item/weapon/heavy-shield"
+  },
+  "slot": "held"
+ }
+}

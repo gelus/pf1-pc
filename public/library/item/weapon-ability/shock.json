@@ -1,0 +1,56 @@
+{
+ "id": "item/weapon-ability/shock",
+ "kind": "item",
+ "name": "Shock",
+ "source": {
+  "book": "core-rulebook",
+  "page": "469",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Shock"
+ },
+ "schemaVersion": 1,
+ "text": "**Shock**\n\n**Source** Ultimate Equipment pg. 147, PRPG Core Rulebook pg. 469\n**Aura** moderate evocation **CL** 8th\n**Slot** weapon quality; **Price** +1 bonus; **Weight** —\n**Description**\nUpon command, a shock weapon is sheathed in crackling electricity that deals an extra 1d6 points of electricity damage on a successful hit. The electricity does not harm the wielder. The effect remains until another command is given.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, call lightning or lightning bolt; **Price** —\n",
+ "facts": {
+  "aura": "moderate evocation",
+  "cl": "8th",
+  "slot": "weapon quality",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, call lightning or lightning bolt",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/longsword",
+    "enhancement": 1
+   },
+   "name": "+1 shock longsword",
+   "price": 8315,
+   "expect": {
+    "melee.0.result.damage.expression": "1d8+1 +1d6 electricity"
+   }
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee",
+    "ranged",
+    "ammunition"
+   ],
+   "features": [
+    {
+     "name": "Shock",
+     "description": "Upon command, a shock weapon is sheathed in crackling electricity that deals an extra 1d6 points of electricity damage on a successful hit.",
+     "adjustments": {
+      "melee.@this.damageDice": "1d6 electricity"
+     }
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 8,
+   "aura": "moderate evocation"
+  }
+ }
+}

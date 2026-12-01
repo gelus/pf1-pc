@@ -1,0 +1,96 @@
+{
+ "Injecting": {
+  "data": {
+   "ability": {
+    "only": {
+     "damageTypes": [
+      "P",
+      "S"
+     ],
+     "note": "bladed weapons"
+    },
+    "features": [
+     {
+      "name": "Injecting",
+      "description": "An injecting weapon can hold up to 3 doses of injury poison. As a swift action, the wielder of an injecting weapon can coat the weapon with 1 dose of one of the inserted poisons.",
+      "adjustments": {
+       "specialAttack": {
+        "name": "Injecting",
+        "description": "coat the weapon with a dose of the poison stored (3 doses at most)",
+        "active": true,
+        "adjustments": {},
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "none",
+         "label": "doses"
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 injecting longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Miserable": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Miserable",
+      "description": "Miserable weapons must be crafted with a designated creature type (just like bane weapons), and each time they deal damage to their designated foes, their magic halves the creatures' natural energy resistances for 1 round.",
+      "adjustments": {},
+      "descriptionOnly": "no number: the foe's energy resistance halved is the foe's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 miserable longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Toxic": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Toxic",
+      "description": "The save DC of a poison applied to the weapon and delivered via an attack increases by 2. In addition, each time such a weapon strikes a target, there is a 25% chance that the poison dose is not expended in the attack.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the +2 on the poison's DC and the 25% chance are the poison's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 toxic longsword",
+    "price": 18315,
+    "expect": {}
+   }
+  ]
+ }
+}

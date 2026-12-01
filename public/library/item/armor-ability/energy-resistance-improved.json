@@ -1,0 +1,72 @@
+{
+ "id": "item/armor-ability/energy-resistance-improved",
+ "kind": "item",
+ "name": "Energy Resistance, Improved",
+ "source": {
+  "book": "core-rulebook",
+  "page": "463",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Energy%20Resistance,%20Improved"
+ },
+ "schemaVersion": 1,
+ "text": "**Energy Resistance, Improved**\n\n**Source** Ultimate Equipment pg. 117, PRPG Core Rulebook pg. 463\n**Aura** moderate abjuration **CL** 7th\n**Slot** armor/shield quality; **Price** +42,000 gp; **Weight** —\n**Description**\nAs energy resistance, except it absorbs the first 20 points of energy damage per attack.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, resist energy; **Price** +21,000 gp\n",
+ "facts": {
+  "aura": "moderate abjuration",
+  "cl": "7th",
+  "slot": "armor/shield quality",
+  "price": "+42,000 gp",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, resist energy",
+  "cost": "+21,000 gp"
+ },
+ "choices": [
+  {
+   "id": "energy",
+   "kind": "energy",
+   "label": "the energy it protects against",
+   "options": [
+    "acid",
+    "cold",
+    "electricity",
+    "fire",
+    "sonic"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "name": "+1 energy resistance, improved chain shirt",
+   "price": 43250,
+   "expect": {
+    "energyResistance.fire": 20
+   },
+   "choices": {
+    "energy": "fire"
+   }
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor",
+    "shield"
+   ],
+   "features": [
+    {
+     "name": "Energy Resistance, Improved",
+     "description": "As energy resistance, except it absorbs the first 20 points of energy damage per attack.",
+     "adjustments": {
+      "energyResistance.{choice:energy}": 20
+     }
+    }
+   ],
+   "price": 42000,
+   "casterLevel": 7,
+   "aura": "moderate abjuration"
+  }
+ }
+}

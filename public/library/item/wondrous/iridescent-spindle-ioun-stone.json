@@ -1,0 +1,93 @@
+{
+ "id": "item/wondrous/iridescent-spindle-ioun-stone",
+ "kind": "item",
+ "name": "Iridescent Spindle Ioun Stone",
+ "source": {
+  "book": "core-rulebook",
+  "page": "521",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Ioun%20Stone%20Iridescent%20Spindle"
+ },
+ "schemaVersion": 1,
+ "text": "**Iridescent Spindle (Normal) Ioun Stone**\n\n**Source** Adventurer's Guide pg. 149, PRPG Core Rulebook pg. 521, Ultimate Equipment pg. 305\n**Aura** strong varied; **CL** 12th\n**Slot** none; **Price** 18,000 gp; **Weight** —\n**Description**\nSustains creature without air.\n**Resonance**\nThe wearer gains the constant effects of endure elements and takes only half damage from exposure to vacuum and underwater pressure.\n**Construction**\n**Requirements** Craft Wondrous Item, creator must be 12th level; **Cost** 9,000 gp\n\n**Iridescent Spindle (Flawed) Ioun Stone**\n\n**Source** Seekers of Secrets pg. 47\n**Aura** strong varied; **CL** 12th\n**Slot** none; **Price** 12,000 gp; **Weight** —\n**Description**\nThis stone sustains the wearer without air, but he is always staggered.\n**Resonance**\nThe wearer gains the constant effects of endure elements and takes only half damage from exposure to vacuum and underwater pressure.\n**Construction**\n**Requirements** Craft Wondrous Item, creator must be 12th level; **Cost** 6,000 gp\n\n**Iridescent Spindle (Cracked) Ioun Stone**\n\n**Source** Seekers of Secrets pg. 47\n**Aura** strong varied; **CL** 12th\n**Slot** none; **Price** 500 gp; **Weight** —\n**Description**\nThis stone grants a +4 competence bonus on Constitution checks to hold your breath.\n**Resonance**\nThe wearer gains the constant effects of endure elements and takes only half damage from exposure to vacuum and underwater pressure.\n**Construction**\n**Requirements** Craft Wondrous Item, creator must be 12th level; **Cost** 250 gp\n",
+ "facts": {
+  "price": "18,000 gp",
+  "weight": "—",
+  "aura": "strong varied",
+  "cl": "12th",
+  "slot": "none",
+  "requirements": "Craft Wondrous Item, creator must be 12th level",
+  "cost": "9,000 gp"
+ },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "its grade",
+   "options": [
+    "normal",
+    "flawed",
+    "cracked"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "choices": {
+    "grade": "normal"
+   },
+   "name": "Iridescent Spindle Ioun Stone (normal)",
+   "price": 18000,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "weight": 0,
+  "slot": "slotless",
+  "casterLevel": 12,
+  "aura": "strong varied",
+  "grades": {
+   "normal": {
+    "price": 18000,
+    "weight": 0
+   },
+   "flawed": {
+    "price": 12000,
+    "weight": 0
+   },
+   "cracked": {
+    "price": 500,
+    "weight": 0
+   }
+  },
+  "features": [
+   {
+    "name": "Iridescent Spindle ({choice:grade})",
+    "description": "Sustains creature without air.\n**Resonance**\nThe wearer gains the constant effects of endure elements and takes only half damage from exposure to vacuum and underwater pressure.",
+    "adjustments": {
+     "{choice:grade}": {
+      "normal": {},
+      "flawed": {
+       "conditions": {
+        "name": "Staggered"
+       }
+      },
+      "cracked": {
+       "abilityCheckBonus[hold breath]": {
+        "value": 4,
+        "type": "competence"
+       }
+      }
+     },
+     "specialQuality": {
+      "name": "Resonance",
+      "description": "The constant effects of endure elements; half damage from vacuum and underwater pressure.",
+      "active": false,
+      "adjustments": {}
+     }
+    },
+    "descriptionOnly": "its normal, flawed and cracked grades each give what their own paragraph says; its resonance holds while it is set in a wayfinder; it sustains its wearer without air (the normal and flawed), which the table judges"
+   }
+  ]
+ }
+}

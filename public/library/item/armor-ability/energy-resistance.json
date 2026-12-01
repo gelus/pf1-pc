@@ -1,0 +1,72 @@
+{
+ "id": "item/armor-ability/energy-resistance",
+ "kind": "item",
+ "name": "Energy Resistance",
+ "source": {
+  "book": "core-rulebook",
+  "page": "463",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Energy%20Resistance"
+ },
+ "schemaVersion": 1,
+ "text": "**Energy Resistance**\n\n**Source** Ultimate Equipment pg. 117, PRPG Core Rulebook pg. 463\n**Aura** faint abjuration **CL** 3rd\n**Slot** armor/shield quality; **Price** +18,000 gp; **Weight** —\n**Description**\nA suit of armor or a shield with this special ability protects against one type of energy (acid, cold, electricity, fire, or sonic) and is designed with patterns depicting the element it protects against. The armor absorbs the first 10 points of energy damage per attack that the wearer would normally take (similar to the resist energy spell).\n**Construction**\n**Requirements** Craft Magic Arms and Armor, resist energy; **Price** +9,000 gp\n",
+ "facts": {
+  "aura": "faint abjuration",
+  "cl": "3rd",
+  "slot": "armor/shield quality",
+  "price": "+18,000 gp",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, resist energy",
+  "cost": "+9,000 gp"
+ },
+ "choices": [
+  {
+   "id": "energy",
+   "kind": "energy",
+   "label": "the energy it protects against",
+   "options": [
+    "acid",
+    "cold",
+    "electricity",
+    "fire",
+    "sonic"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "name": "+1 energy resistance chain shirt",
+   "price": 19250,
+   "expect": {
+    "energyResistance.fire": 10
+   },
+   "choices": {
+    "energy": "fire"
+   }
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor",
+    "shield"
+   ],
+   "features": [
+    {
+     "name": "Energy Resistance",
+     "description": "A suit of armor or a shield with this special ability protects against one type of energy (acid, cold, electricity, fire, or sonic). The armor absorbs the first 10 points of energy damage per attack that the wearer would normally take (similar to the resist energy spell).",
+     "adjustments": {
+      "energyResistance.{choice:energy}": 10
+     }
+    }
+   ],
+   "price": 18000,
+   "casterLevel": 3,
+   "aura": "faint abjuration"
+  }
+ }
+}

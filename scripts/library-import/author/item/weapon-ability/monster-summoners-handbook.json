@@ -1,0 +1,30 @@
+{
+ "Summon Bane": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Summon Bane",
+      "description": "Against such summoned creatures, the weapon's enhancement bonus is +2 better than its normal bonus. It also deals an extra 2d6 points of damage against such foes.",
+      "adjustments": {
+       "melee.@this.toHitBonus[summoned creatures]": 2,
+       "melee.@this.damageBonus[summoned creatures]": 2,
+       "melee.@this.damageDice[summoned creatures]": "2d6"
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 summon bane longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ }
+}

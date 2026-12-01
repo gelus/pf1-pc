@@ -1,0 +1,69 @@
+{
+ "id": "item/armor-ability/volcanic",
+ "kind": "item",
+ "name": "Volcanic",
+ "source": {
+  "book": "melee-tactics-toolbox",
+  "page": "26",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Volcanic"
+ },
+ "schemaVersion": 1,
+ "text": "**Volcanic**\n\n**Source** Melee Tactics Toolbox pg. 26\n**Aura** strong evocation **CL** 14th\n**Slot** none; **Price** +2 bonus; **Weight** —\n**Description**\nThis special ability can be placed only on heavy armor. Volcanic armor is often stony in appearance and gives off a soft red glow. Once per day, the wearer can command the armor to erupt, causing a cloud of smoke and hot molten liquid to shoot forth from the armor in a 5-foot radius centered on the wearer. The smoke provides concealment, and the liquid deals 1d6 points of fire damage and ignites flammable substances. One round after the armor erupts, the smoke clears and the liquid cools and solidifies, creating difficult terrain. The wearer of this armor isn’t affected by the smoke, fire damage, or difficult terrain created by this armor.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, incendiary cloud; **Price** +2 bonus\n",
+ "facts": {
+  "aura": "strong evocation",
+  "cl": "14th",
+  "slot": "none",
+  "price": "+2 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, incendiary cloud",
+  "cost": "+2 bonus"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/full-plate",
+    "enhancement": 1
+   },
+   "name": "+1 volcanic full plate",
+   "price": 10650,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Volcanic",
+     "description": "Once per day, the wearer can command the armor to erupt in a 5-foot radius. The smoke provides concealment, and the liquid deals 1d6 points of fire damage.",
+     "adjustments": {
+      "specialAttack": {
+       "name": "Volcanic",
+       "description": "erupt: smoke and molten liquid in 5 feet, 1d6 fire",
+       "active": true,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the fire is the others'; the concealment is the situation's"
+    }
+   ],
+   "bonus": 2,
+   "casterLevel": 14,
+   "aura": "strong evocation",
+   "only": {
+    "armorCategories": [
+     "heavy"
+    ]
+   }
+  }
+ }
+}

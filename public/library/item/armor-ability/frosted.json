@@ -1,0 +1,54 @@
+{
+ "id": "item/armor-ability/frosted",
+ "kind": "item",
+ "name": "Frosted",
+ "source": {
+  "book": "melee-tactics-toolbox",
+  "page": "26",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Frosted"
+ },
+ "schemaVersion": 1,
+ "text": "**Frosted**\n\n**Source** Melee Tactics Toolbox pg. 26\n**Aura** faint transmutation **CL** 3rd\n**Slot** none; **Price** +2 bonus; **Weight** —\n**Description**\nArmor and shields with the frosted ability are coated in a thin layer of frost, making the armor or shield shimmer faintly and take on a bluish-white hue. The wearer gains a +4 bonus to CMD against grapple combat maneuvers. Additionally, the armor deals 1d8 points of cold damage every round to opponents that constrict or pin the wearer or swallow the wearer whole.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, chill metal; **Price** +2 bonus\n",
+ "facts": {
+  "aura": "faint transmutation",
+  "cl": "3rd",
+  "slot": "none",
+  "price": "+2 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, chill metal",
+  "cost": "+2 bonus"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "name": "+1 frosted chain shirt",
+   "price": 9250,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor",
+    "shield"
+   ],
+   "features": [
+    {
+     "name": "Frosted",
+     "description": "The wearer gains a +4 bonus to CMD against grapple combat maneuvers. Additionally, the armor deals 1d8 points of cold damage every round to opponents that constrict or pin the wearer or swallow the wearer whole.",
+     "adjustments": {
+      "cmd[grapple]": 4
+     },
+     "descriptionOnly": "no path: the cold damage is the opponents'"
+    }
+   ],
+   "bonus": 2,
+   "casterLevel": 3,
+   "aura": "faint transmutation"
+  }
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "id": "item/weapon-ability/huntsman",
+ "kind": "item",
+ "name": "Huntsman",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "143",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Huntsman"
+ },
+ "schemaVersion": 1,
+ "text": "**Huntsman**\n\n**Source** Ultimate Equipment pg. 143, Advanced Player's Guide pg. 288\n**Aura** moderate divination **CL** 7th\n**Slot** weapon quality; **Price** +1 bonus; **Weight** —\n**Description**\nA huntsman weapon helps its wielder locate and capture quarry. When the weapon is held in hand, the wielder gains the weapon's enhancement bonus on Survival checks made to track any creature the weapon has damaged in the past day. It also deals +1d6 points of damage to creatures the wielder has tracked with Survival in the past day.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, detect animals or plants; **Price** —\n",
+ "facts": {
+  "aura": "moderate divination",
+  "cl": "7th",
+  "slot": "weapon quality",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, detect animals or plants",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/longsword",
+    "enhancement": 1
+   },
+   "name": "+1 huntsman longsword",
+   "price": 8315,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee",
+    "ranged"
+   ],
+   "features": [
+    {
+     "name": "Huntsman",
+     "description": "When the weapon is held in hand, the wielder gains the weapon's enhancement bonus on Survival checks made to track any creature the weapon has damaged in the past day. It also deals +1d6 points of damage to creatures the wielder has tracked with Survival in the past day.",
+     "adjustments": {
+      "melee.@this.damageDice[tracked creatures]": "1d6"
+     },
+     "descriptionOnly": "no path: the Survival bonus to track equal to the weapon's enhancement bonus (the weapon's own enhancement bonus, which no formula reads)"
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 7,
+   "aura": "moderate divination"
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "id": "item/armor-ability/arrow-collecting",
+ "kind": "item",
+ "name": "Arrow-collecting",
+ "source": {
+  "book": "armor-masters-handbook",
+  "page": "26",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Arrow-collecting"
+ },
+ "schemaVersion": 1,
+ "text": "**Arrow-collecting**\n\n**Source** Armor Master's Handbook pg. 26\n**Aura** moderate abjuration and evocation **CL** 11th\n**Slot** armor quality; **Price** +3 bonus; **Weight** —\n**Description**\nArmor with the arrow-collecting special ability grants the wearer a 20% miss chance against ranged projectile attacks (but not thrown weapon attacks, ranged spell effects such as rays, or massive ranged projectiles such as those fired from siege weapons). When a projectile misses the wearer of arrow-collecting armor because of this miss chance, the projectile begins to orbit the wearer. Arrow-collecting armor can hold up to 5 pieces of ammunition in this fashion. Any projectiles that would be collected beyond that limit drop at the wearer’s feet. As a standard action, the wearer of arrow-collecting armor can shoot all collected projectiles currently floating around the armor at a single target within 30 feet. Make a separate attack roll for each projectile, using the wearer’s ranged attack modifier and any enhancement bonus the projectile might have. If the projectiles are not used in this way within 5 minutes, or if anyone tries to grab or move them, they break and become useless. The arrow-collecting special ability can be applied only to medium armor.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, entropic shield, telekinesis; **Price** +3 bonus\n",
+ "facts": {
+  "aura": "moderate abjuration and evocation",
+  "cl": "11th",
+  "slot": "armor quality",
+  "price": "+3 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, entropic shield, telekinesis",
+  "cost": "+3 bonus"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/breastplate",
+    "enhancement": 1
+   },
+   "name": "+1 arrow-collecting breastplate",
+   "price": 16350,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Arrow-collecting",
+     "description": "Armor with the arrow-collecting special ability grants the wearer a 20% miss chance against ranged projectile attacks. Arrow-collecting armor can hold up to 5 pieces of ammunition in this fashion. As a standard action, the wearer can shoot all collected projectiles at a single target within 30 feet.",
+     "adjustments": {
+      "concealment[ranged projectile attacks]": 20
+     },
+     "descriptionOnly": "no path: the projectiles collected (up to 5) and shot back (30 feet) are played at the table"
+    }
+   ],
+   "bonus": 3,
+   "casterLevel": 11,
+   "aura": "moderate abjuration and evocation",
+   "only": {
+    "armorCategories": [
+     "medium"
+    ]
+   }
+  }
+ }
+}

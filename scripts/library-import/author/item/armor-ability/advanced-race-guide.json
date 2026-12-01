@@ -1,0 +1,84 @@
+{
+ "Cloudburst": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Cloudburst",
+      "description": "If an attack strikes the wearer and deals at least 10 points of electricity damage, as a swift action on the wearer's next turn she may use shocking grasp as a spell-like ability, dealing 1d6 points of electricity damage for every 10 points of damage dealt to the wearer (maximum 5d6 for 50 or more points).",
+      "adjustments": {},
+      "descriptionOnly": "no path: the shocking grasp's damage is the target's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 cloudburst chain shirt",
+    "price": 6250,
+    "expect": {}
+   }
+  ]
+ },
+ "Guarding, Greater": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Guarding, Greater",
+      "description": "As the guarding property, except as a free action, the wearer selects any number of adjacent allies to receive the shield's bonus.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the bonus given is the allies'"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/shield/heavy-steel",
+     "enhancement": 1
+    },
+    "name": "+1 guarding, greater heavy steel",
+    "price": 9170,
+    "expect": {}
+   }
+  ]
+ },
+ "Guarding": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Guarding",
+      "description": "A guarding shield allows the wearer to transfer some or all of the shield's enhancement bonus to an adjacent creature's AC.",
+      "adjustments": {
+       "shieldEnhancement": "-{stacks}"
+      },
+      "stacks": {
+       "current": 0,
+       "max": 5,
+       "label": "enhancement given away"
+      },
+      "descriptionOnly": "no path: the bonus given is the ally's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/shield/heavy-steel",
+     "enhancement": 1
+    },
+    "name": "+1 guarding heavy steel",
+    "price": 4170,
+    "expect": {}
+   }
+  ]
+ }
+}

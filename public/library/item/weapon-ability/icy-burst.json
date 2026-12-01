@@ -1,0 +1,58 @@
+{
+ "id": "item/weapon-ability/icy-burst",
+ "kind": "item",
+ "name": "Icy Burst",
+ "source": {
+  "book": "core-rulebook",
+  "page": "469",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Icy%20Burst"
+ },
+ "schemaVersion": 1,
+ "text": "**Icy Burst**\n\n**Source** Ultimate Equipment pg. 143, PRPG Core Rulebook pg. 469\n**Aura** moderate evocation **CL** 10th\n**Slot** weapon quality; **Price** +2 bonus; **Weight** —\n**Description**\nAn icy burst weapon functions as a frost weapon that also explodes with frost upon striking a successful critical hit. The frost does not harm the wielder. In addition to the extra damage from the frost ability, an icy burst weapon deals an extra 1d10 points of cold damage on a successful critical hit. If the weapon’s critical multiplier is ×3, add an extra 2d10 points of cold damage instead, and if the multiplier is ×4, add an extra 3d10 points.\n\nEven if the frost ability is not active, the weapon still deals its extra cold damage on a successful critical hit.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, chill metal or ice storm; **Price** —\n",
+ "facts": {
+  "aura": "moderate evocation",
+  "cl": "10th",
+  "slot": "weapon quality",
+  "price": "+2 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, chill metal or ice storm",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/longsword",
+    "enhancement": 1
+   },
+   "name": "+1 icy burst longsword",
+   "price": 18315,
+   "expect": {
+    "melee.0.result.damage.expression": "1d8+1 +1d6 cold"
+   }
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee",
+    "ranged",
+    "ammunition"
+   ],
+   "features": [
+    {
+     "name": "Icy Burst",
+     "description": "An icy burst weapon functions as a frost weapon that also explodes with frost upon striking a successful critical hit. In addition to the extra damage from the frost ability, an icy burst weapon deals an extra 1d10 points of cold damage on a successful critical hit. If the weapon's critical multiplier is ×3, add an extra 2d10 points of cold damage instead, and if the multiplier is ×4, add an extra 3d10 points.",
+     "adjustments": {
+      "melee.@this.damageDice": "1d6 cold",
+      "melee.@this.damageDice[critical hit]": "1d10 cold"
+     },
+     "descriptionOnly": "no path: the 2d10 and 3d10 on a critical hit of a weapon with a multiplier of 3 or 4 (the dice on a critical hit are its variant, by a x2 weapon's)"
+    }
+   ],
+   "bonus": 2,
+   "casterLevel": 10,
+   "aura": "moderate evocation"
+  }
+ }
+}

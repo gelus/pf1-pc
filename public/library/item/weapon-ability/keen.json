@@ -1,0 +1,60 @@
+{
+ "id": "item/weapon-ability/keen",
+ "kind": "item",
+ "name": "Keen",
+ "source": {
+  "book": "core-rulebook",
+  "page": "469",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Keen"
+ },
+ "schemaVersion": 1,
+ "text": "**Keen**\n\n**Source** Ultimate Equipment pg. 144, PRPG Core Rulebook pg. 469\n**Aura** moderate transmutation **CL** 10th\n**Slot** weapon quality; **Price** +1 bonus; **Weight** —\n**Description**\nThis ability doubles the threat range of a weapon. Only piercing or slashing melee weapons can be keen. If you roll this special ability randomly for an inappropriate weapon, reroll. This benefit doesn’t stack with any other effects that expand the threat range of a weapon (such as the keen edge spell or the Improved Critical feat).\n**Construction**\n**Requirements** Craft Magic Arms and Armor, keen edge; **Price** —\n",
+ "facts": {
+  "aura": "moderate transmutation",
+  "cl": "10th",
+  "slot": "weapon quality",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, keen edge",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/longsword",
+    "enhancement": 1
+   },
+   "name": "+1 keen longsword",
+   "price": 8315,
+   "expect": {
+    "melee.0.result.critical": "17-20/x2"
+   }
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee"
+   ],
+   "features": [
+    {
+     "name": "Keen",
+     "description": "This ability doubles the threat range of a weapon. Only piercing or slashing melee weapons can be keen. This benefit doesn't stack with any other effects that expand the threat range of a weapon (such as the keen edge spell or the Improved Critical feat).",
+     "adjustments": {
+      "melee.@this.threatRangeDoubled": true
+     }
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 10,
+   "aura": "moderate transmutation",
+   "only": {
+    "damageTypes": [
+     "P",
+     "S"
+    ]
+   }
+  }
+ }
+}

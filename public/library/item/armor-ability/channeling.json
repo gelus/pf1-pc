@@ -1,0 +1,79 @@
+{
+ "id": "item/armor-ability/channeling",
+ "kind": "item",
+ "name": "Channeling",
+ "source": {
+  "book": "melee-tactics-toolbox",
+  "page": "26",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Channeling"
+ },
+ "schemaVersion": 1,
+ "text": "**Channeling**\n\n**Source** Melee Tactics Toolbox pg. 26\n**Aura** moderate conjuration **CL** 8th\n**Slot** none; **Price** +18,000 gp; **Weight** —\n**Description**\nA shield with this special ability is crafted to resemble an angel or other outsider holding a basin of some sort, and is engraved with holy symbols. The shield is keyed to either positive or negative energy when it is crafted. If the bearer can channel energy of the keyed type, three times per day he can increase the total number of dice of channeled energy by 1. The wearer also reduces any damage taken from energy of the type opposed to the keyed type by 10 points.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, cure/inflict moderate wounds, creator must be able to channel energy; **Price** +9,000 gp\n",
+ "facts": {
+  "aura": "moderate conjuration",
+  "cl": "8th",
+  "slot": "none",
+  "price": "+18,000 gp",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, cure/inflict moderate wounds, creator must be able to channel energy",
+  "cost": "+9,000 gp"
+ },
+ "choices": [
+  {
+   "id": "opposed",
+   "kind": "text",
+   "label": "the energy opposed to its keyed type (negative for a positive shield)",
+   "options": [
+    "negative",
+    "positive"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "item": {
+    "base": "item/shield/heavy-steel",
+    "enhancement": 1
+   },
+   "name": "+1 channeling heavy steel",
+   "price": 19170,
+   "expect": {},
+   "choices": {
+    "opposed": "negative"
+   }
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "shield"
+   ],
+   "features": [
+    {
+     "name": "Channeling",
+     "description": "If the bearer can channel energy of the keyed type, three times per day he can increase the total number of dice of channeled energy by 1. The wearer also reduces any damage taken from energy of the type opposed to the keyed type by 10 points.",
+     "adjustments": {
+      "energyResistance.{choice:opposed}": 10,
+      "specialAttack": {
+       "name": "Channeling",
+       "description": "+1 die of channeled energy",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 3,
+        "current": 3,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the extra die is added to the channel at the table"
+    }
+   ],
+   "price": 18000,
+   "casterLevel": 8,
+   "aura": "moderate conjuration"
+  }
+ }
+}

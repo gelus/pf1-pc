@@ -1,0 +1,55 @@
+{
+ "id": "item/weapon-ability/kinslayer",
+ "kind": "item",
+ "name": "Kinslayer",
+ "source": {
+  "book": "quests-campaigns",
+  "page": "30",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Kinslayer"
+ },
+ "schemaVersion": 1,
+ "text": "**Kinslayer**\n\n**Source** Quests & Campaigns pg. 30\n**Aura** moderate conjuration **CL** 8th\n**Slot** none; **Price** +1 bonus; **Weight** —\n**Description**\nA kinslayer weapon is enhanced with enmity against all those\nborn into the wielder’s familial line. Against creatures related to\nthe wielder, this weapon’s enhancement bonus is +2 better than\nits actual bonus. It also deals an extra 2d6 points of damage\nagainst such creatures. This extra damage is not multiplied on\na critical hit.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, detect relations; **Price** —\n",
+ "facts": {
+  "aura": "moderate conjuration",
+  "cl": "8th",
+  "slot": "none",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, detect relations",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/longsword",
+    "enhancement": 1
+   },
+   "name": "+1 kinslayer longsword",
+   "price": 8315,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee",
+    "ranged"
+   ],
+   "features": [
+    {
+     "name": "Kinslayer",
+     "description": "Against creatures related to the wielder, this weapon's enhancement bonus is +2 better than its actual bonus. It also deals an extra 2d6 points of damage against such creatures. This extra damage is not multiplied on a critical hit.",
+     "adjustments": {
+      "melee.@this.toHitBonus[relatives]": 2,
+      "melee.@this.damageBonus[relatives]": 2,
+      "melee.@this.damageDice[relatives]": "2d6"
+     }
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 8,
+   "aura": "moderate conjuration"
+  }
+ }
+}

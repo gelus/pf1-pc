@@ -1,0 +1,61 @@
+{
+ "id": "item/weapon-ability/catalytic",
+ "kind": "item",
+ "name": "Catalytic",
+ "source": {
+  "book": "monster-codex",
+  "page": "177",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Catalytic"
+ },
+ "schemaVersion": 1,
+ "text": "**Catalytic**\n\n**Source** Monster Codex pg. 177\n**Aura** strong evocation **CL** 12th\n**Slot** none; **Price** +1 bonus; **Weight** —\n**Description**\nThis ability can be placed only on a corrosive or corrosive burst weapon (Pathfinder RPG Ultimate Equipment 138). When the wielder of a catalytic weapon hits a creature, the weapon triggers a devastating chemical reaction that burns the struck creature. The creature struck must succeed at a DC 15 Fortitude save, or take 1d6 points of acid damage at the start of its turn for 1d4 rounds. Successive hits with the catalytic weapon increase the duration but don’t add to the damage. The creature can attempt to neutralize the reaction as a full-round action as if it were on fire (including bonuses for dropping and rolling on the ground or jumping into water). Anyone who hits a creature subject to this chemical reaction with a natural weapon or unarmed strike takes 1d6 points of acid damage.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, acid arrow; **Price** —\n",
+ "facts": {
+  "aura": "strong evocation",
+  "cl": "12th",
+  "slot": "none",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, acid arrow",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/longsword",
+    "enhancement": 1,
+    "abilities": [
+     "item/weapon-ability/corrosive"
+    ]
+   },
+   "name": "+1 corrosive catalytic longsword",
+   "price": 18315,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee",
+    "ranged"
+   ],
+   "features": [
+    {
+     "name": "Catalytic",
+     "description": "When the wielder of a catalytic weapon hits a creature, the creature struck must succeed at a DC 15 Fortitude save, or take 1d6 points of acid damage at the start of its turn for 1d4 rounds.",
+     "adjustments": {},
+     "descriptionOnly": "no path: the acid (DC 15 Fortitude) is the target's"
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 12,
+   "aura": "strong evocation",
+   "only": {
+    "requires": [
+     "item/weapon-ability/corrosive"
+    ],
+    "note": "or corrosive burst"
+   }
+  }
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "id": "item/armor-ability/champion",
+ "kind": "item",
+ "name": "Champion",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "116",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Champion"
+ },
+ "schemaVersion": 1,
+ "text": "**Champion**\n\n**Source** Ultimate Equipment pg. 116, Advanced Player's Guide pg. 283\n**Aura** faint abjuration **CL** 5th\n**Slot** armor quality; **Price** +1 bonus; **Weight** —\n**Description**\nThis armor special ability works only for good creatures with the challenge ability (such as cavaliers) or the smite evil ability (such as paladins, half-celestials, and creatures with the celestial creature template). A wearer with one of these abilities gains a +2 sacred bonus to AC against attacks from the chosen opponent.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, protection from evil; **Price** +1 bonus\n",
+ "facts": {
+  "aura": "faint abjuration",
+  "cl": "5th",
+  "slot": "armor quality",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, protection from evil",
+  "cost": "+1 bonus"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "name": "+1 champion chain shirt",
+   "price": 4250,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Champion",
+     "description": "A wearer with the challenge ability or the smite evil ability gains a +2 sacred bonus to AC against attacks from the chosen opponent.",
+     "adjustments": {
+      "ac[challenged opponent]": {
+       "value": 2,
+       "type": "sacred"
+      },
+      "ac[smitten opponent]": {
+       "value": 2,
+       "type": "sacred"
+      }
+     }
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 5,
+   "aura": "faint abjuration"
+  }
+ }
+}

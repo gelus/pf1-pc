@@ -1,0 +1,55 @@
+{
+ "id": "item/weapon-ability/repositioning",
+ "kind": "item",
+ "name": "Repositioning",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "147",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Repositioning"
+ },
+ "schemaVersion": 1,
+ "text": "**Repositioning**\n\n**Source** Ultimate Equipment pg. 147\n**Aura** moderate enchantment **CL** 10th\n**Slot** weapon quality; **Price** +3 bonus; **Weight** —\n**Description**\nThis special ability can only be placed on melee weapons. A repositioning weapon grants the wielder a +2 enhancement bonus on combat maneuver checks to reposition a foe (Advanced Player’s Guide 322). I f the wielder confirms a critical hit with the weapon, he can attempt to reposition his opponent as a free action. These reposition attempts still provoke attacks of opportunity as normal. A weapon cannot have both the anchoring and repositioning special abilities.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, telekinesis; **Price** —\n",
+ "facts": {
+  "aura": "moderate enchantment",
+  "cl": "10th",
+  "slot": "weapon quality",
+  "price": "+3 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, telekinesis",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/longsword",
+    "enhancement": 1
+   },
+   "name": "+1 repositioning longsword",
+   "price": 32315,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee"
+   ],
+   "features": [
+    {
+     "name": "Repositioning",
+     "description": "A repositioning weapon grants the wielder a +2 enhancement bonus on combat maneuver checks to reposition a foe. If the wielder confirms a critical hit with the weapon, he can attempt to reposition his opponent as a free action.",
+     "adjustments": {
+      "cmb[reposition]": {
+       "value": 2,
+       "type": "enhancement"
+      }
+     }
+    }
+   ],
+   "bonus": 3,
+   "casterLevel": 10,
+   "aura": "moderate enchantment"
+  }
+ }
+}

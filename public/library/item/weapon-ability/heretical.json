@@ -1,0 +1,69 @@
+{
+ "id": "item/weapon-ability/heretical",
+ "kind": "item",
+ "name": "Heretical",
+ "source": {
+  "book": "quests-campaigns",
+  "page": "30",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Heretical"
+ },
+ "schemaVersion": 1,
+ "text": "**Heretical**\n\n**Source** Quests & Campaigns pg. 30\n**Aura** moderate evocation **CL** 9th\n**Slot** none; **Price** +2 bonus; **Weight** —\n**Description**\nA heretical weapon functions as a\nfervent weapon, but when wielded\nagainst a member of the religion to\nwhich it is attuned, the weapon’s\nenhancement bonus is +2 better\nthan its actual bonus. It also deals an\nextra 2d6 points of damage against\nfollowers of the designated religion.\nThis extra damage is not multiplied on\na critical hit.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, align weapon, weapon of awe, creator must be a member of the attuned religion; **Price** —\n",
+ "facts": {
+  "aura": "moderate evocation",
+  "cl": "9th",
+  "slot": "none",
+  "price": "+2 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, align weapon, weapon of awe, creator must be a member of the attuned religion",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/longsword",
+    "enhancement": 1
+   },
+   "name": "+1 heretical longsword",
+   "price": 18315,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee",
+    "ranged"
+   ],
+   "features": [
+    {
+     "name": "Heretical",
+     "description": "A heretical weapon functions as a fervent weapon, but when wielded against a member of the religion to which it is attuned, the weapon's enhancement bonus is +2 better than its actual bonus. It also deals an extra 2d6 points of damage against followers of the designated religion.",
+     "adjustments": {
+      "melee.@this.toHitBonus[attuned religion]": 2,
+      "melee.@this.damageBonus[attuned religion]": 2,
+      "melee.@this.damageDice[attuned religion]": "2d6",
+      "skills.bluff.value[conceal the weapon]": {
+       "value": 4,
+       "type": "insight"
+      },
+      "skills.disguise.value[conceal the weapon]": {
+       "value": 4,
+       "type": "insight"
+      },
+      "skills.sleight of hand.value[conceal the weapon]": {
+       "value": 4,
+       "type": "insight"
+      },
+      "melee.@this.toHitBonus[confirm critical hits against other religions]": 2
+     },
+     "descriptionOnly": "no path: the fervent weapon's +4 insight on concealing it, +2 to confirm critical hits and DC 13 Will save are written as fervent gives them"
+    }
+   ],
+   "bonus": 2,
+   "casterLevel": 9,
+   "aura": "moderate evocation"
+  }
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "id": "item/armor-ability/mental-focus",
+ "kind": "item",
+ "name": "Mental Focus",
+ "source": {
+  "book": "armor-masters-handbook",
+  "page": "26",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Mental%20Focus"
+ },
+ "schemaVersion": 1,
+ "text": "**Mental Focus**\n\n**Source** Armor Master's Handbook pg. 26\n**Aura** evocation **CL** 5th\n**Slot** armor quality; **Price** +3,000 gp; **Weight** —\n**Description**\nArmor enhanced with the mental focus special ability grants its wearer a +2 enhancement bonus on concentration checks. If the wearer has the mental focus occultist class feature, once per day he can also spend 1 hour attuning himself to the armor to gain 1 additional point of mental focus. This point of mental focus is lost if the armor is removed. The mental focus special ability can be applied only to medium armor.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, talismanic implement; **Price** 1,500 gp\n",
+ "facts": {
+  "aura": "evocation",
+  "cl": "5th",
+  "slot": "armor quality",
+  "price": "+3,000 gp",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, talismanic implement",
+  "cost": "1,500 gp"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/breastplate",
+    "enhancement": 1
+   },
+   "name": "+1 mental focus breastplate",
+   "price": 4350,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Mental Focus",
+     "description": "Armor enhanced with the mental focus special ability grants its wearer a +2 enhancement bonus on concentration checks. If the wearer has the mental focus occultist class feature, once per day he can also spend 1 hour attuning himself to the armor to gain 1 additional point of mental focus.",
+     "adjustments": {
+      "spells.*.concentration": {
+       "value": 2,
+       "type": "enhancement"
+      }
+     },
+     "descriptionOnly": "no path: the point of mental focus is the occultist's"
+    }
+   ],
+   "price": 3000,
+   "casterLevel": 5,
+   "aura": "evocation",
+   "only": {
+    "armorCategories": [
+     "medium"
+    ]
+   }
+  }
+ }
+}

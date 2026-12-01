@@ -1,0 +1,78 @@
+{
+ "id": "item/weapon-ability/spirit-hunting",
+ "kind": "item",
+ "name": "Spirit-Hunting",
+ "source": {
+  "book": "advanced-class-guide",
+  "page": "215",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Spirit-Hunting"
+ },
+ "schemaVersion": 1,
+ "text": "**Spirit-Hunting**\n\n**Source** Advanced Class Guide pg. 215\n**Aura** moderate conjuration **CL** 8th\n**Slot** none; **Price** +1 bonus; **Weight** —\n**Description**\nA spirit-hunting weapon excels against enemies with either the mystery or spirit class feature (but has no effect against a shaman who has a temporary bond to the appropriate spirit by way of the wandering spirit class feature or similar effect). Against a designated foe, the weapon’s enhancement bonus is 2 better than its actual bonus. It also deals 2d6 additional points of damage against such foes. When combined with abilities like bane or blood-hunting, the enhancement bonus increases granted by these abilities do not stack, but an additional 1d6 points of damage are added to the additional damage for each special ability beyond the first. (For example, a bane spirit-hunting weapon would deal 3d6 additional points of damage, and a bane blood-hunting spirit-hunting weapon would deal 4d6 additional points of damage.) To randomly determine a weapon’s designated foe, roll on the following table. Other designated foes are possible, but most of these weapons are tuned against creatures with the following mysteries or spirits.\n\n| **d%** | **Designated Foe**\n| 01–10 | Battle\n| 11–20 | Bones\n| 21–30 | Flame\n| 31–40 | Heavens\n| 41–50 | Life\n| 51–60 | Lore\n| 61–70 | Nature\n| 71–80 | Stone\n| 81–90 | Waves\n| 91–00 | Wind\n\n**Construction**\n**Requirements** Craft Magic Arms and Armor, summon nature's ally I; **Price** —\n",
+ "facts": {
+  "aura": "moderate conjuration",
+  "cl": "8th",
+  "slot": "none",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, summon nature's ally I",
+  "cost": "—"
+ },
+ "choices": [
+  {
+   "id": "foe",
+   "kind": "text",
+   "label": "its designated foe's mystery or spirit",
+   "options": [
+    "battle",
+    "bones",
+    "flame",
+    "heavens",
+    "life",
+    "lore",
+    "nature",
+    "stone",
+    "waves",
+    "wind"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/longsword",
+    "enhancement": 1
+   },
+   "name": "+1 spirit-hunting longsword",
+   "price": 8315,
+   "expect": {},
+   "choices": {
+    "foe": "bones"
+   }
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee",
+    "ranged"
+   ],
+   "features": [
+    {
+     "name": "Spirit-Hunting",
+     "description": "Against a designated foe, the weapon's enhancement bonus is 2 better than its actual bonus. It also deals 2d6 additional points of damage against such foes. When combined with abilities like bane or blood-hunting, an additional 1d6 points of damage are added for each special ability beyond the first.",
+     "adjustments": {
+      "melee.@this.toHitBonus[{choice:foe}]": 2,
+      "melee.@this.damageBonus[{choice:foe}]": 2,
+      "melee.@this.damageDice[{choice:foe}]": "2d6"
+     },
+     "descriptionOnly": "no path: the extra 1d6 a further bane-like ability adds against the same foe is judged at the table"
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 8,
+   "aura": "moderate conjuration"
+  }
+ }
+}

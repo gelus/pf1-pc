@@ -1,0 +1,71 @@
+{
+ "id": "item/armor-ability/terrain-striding",
+ "kind": "item",
+ "name": "Terrain-striding",
+ "source": {
+  "book": "armor-masters-handbook",
+  "page": "27",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Terrain-striding"
+ },
+ "schemaVersion": 1,
+ "text": "**Terrain-striding**\n\n**Source** Armor Master's Handbook pg. 27\n**Aura** strong enchantment **CL** 13th\n**Slot** armor quality; **Price** +1 bonus; **Weight** —\n**Description**\nArmor with the terrain-striding special ability is attuned to a specific terrain when the armor is created, selected from rangers’ favored terrains. The wearer of armor gains a 10-foot enhancement bonus to her speed while in the associated terrain, and the armor’s armor check penalty does not apply to Acrobatics, Climb, and Stealth checks attempted in that terrain. The terrain-striding special ability can be applied only to medium armor.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, resistance; **Price** +1 bonus\n",
+ "facts": {
+  "aura": "strong enchantment",
+  "cl": "13th",
+  "slot": "armor quality",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, resistance",
+  "cost": "+1 bonus"
+ },
+ "choices": [
+  {
+   "id": "terrain",
+   "kind": "terrain",
+   "label": "its terrain"
+  }
+ ],
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/breastplate",
+    "enhancement": 1
+   },
+   "name": "+1 terrain-striding breastplate",
+   "price": 4350,
+   "expect": {},
+   "choices": {
+    "terrain": "forest"
+   }
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Terrain-striding",
+     "description": "The wearer of armor gains a 10-foot enhancement bonus to her speed while in the associated terrain, and the armor's armor check penalty does not apply to Acrobatics, Climb, and Stealth checks attempted in that terrain.",
+     "adjustments": {
+      "speed.land[{choice:terrain}]": {
+       "value": 10,
+       "type": "enhancement"
+      }
+     },
+     "descriptionOnly": "no path: the armor check penalty left off three skills in the terrain (no path takes a penalty off one skill)"
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 13,
+   "aura": "strong enchantment",
+   "only": {
+    "armorCategories": [
+     "medium"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "id": "item/armor-ability/merging",
+ "kind": "item",
+ "name": "Merging",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "120",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Merging"
+ },
+ "schemaVersion": 1,
+ "text": "**Merging**\n\n**Source** Ultimate Equipment pg. 120\n**Aura** moderate transmutation **CL** 10th\n**Slot** shield quality; **Price** +2 bonus; **Weight** —\n**Description**\nA merging shield can meld with a held one-handed or light weapon. The wearer chooses each round whether to attack with the weapon or defend with the shield. Melding or freeing the shield requires a command word. The shield must be worn to merge it with a weapon; reversing the melding means the shield is being worn again. While the shield is melded, the wearer can use that hand only to attack with the weapon or defend with the shield (and not to cast spells or manipulate objects, for example). Attack rolls with the weapon take a –2 penalty while merged with a light shield or a –4 penalty while merged with a heavy shield. If the wearer attacks with the merged weapon, she loses the shield’s bonus to AC until the start of her next turn. A merged shield can’t be used to shield bash. Only light and heavy shields can be merging shields.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, versatile weapon (Advanced Player’s Guide); **Price** +2 bonus\n",
+ "facts": {
+  "aura": "moderate transmutation",
+  "cl": "10th",
+  "slot": "shield quality",
+  "price": "+2 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, versatile weapon (Advanced Player’s Guide)",
+  "cost": "+2 bonus"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/shield/heavy-steel",
+    "enhancement": 1
+   },
+   "name": "+1 merging heavy steel",
+   "price": 9170,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "shield"
+   ],
+   "features": [
+    {
+     "name": "Merging",
+     "description": "A merging shield can meld with a held one-handed or light weapon. Attack rolls with the weapon take a –2 penalty while merged with a light shield or a –4 penalty while merged with a heavy shield. If the wearer attacks with the merged weapon, she loses the shield's bonus to AC until the start of her next turn.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Merging",
+       "description": "melded with a weapon: –2 on its attack rolls (light shield), –4 (heavy shield)",
+       "active": false,
+       "adjustments": {
+        "attackRollBonus": -4
+       }
+      }
+     },
+     "descriptionOnly": "no path: the –2 of a light shield in place of a heavy one's –4 (the toggle gives a heavy shield's); the shield's AC lost after attacking is played at the table"
+    }
+   ],
+   "bonus": 2,
+   "casterLevel": 10,
+   "aura": "moderate transmutation",
+   "only": {
+    "shieldCategories": [
+     "light",
+     "heavy"
+    ]
+   }
+  }
+ }
+}

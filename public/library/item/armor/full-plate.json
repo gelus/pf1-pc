@@ -1,61 +1,62 @@
 {
-  "id": "item/armor/full-plate",
-  "kind": "item",
-  "name": "Full Plate",
-  "source": {
-    "book": "core-rulebook",
-    "page": "151",
-    "url": "https://aonprd.com/EquipmentArmorDisplay.aspx?ItemName=Full%20plate"
+ "id": "item/armor/full-plate",
+ "kind": "item",
+ "name": "Full plate",
+ "source": {
+  "book": "core-rulebook",
+  "page": "151",
+  "url": "https://aonprd.com/EquipmentArmorDisplay.aspx?ItemName=Full%20plate"
+ },
+ "schemaVersion": 1,
+ "text": "**Full plate**\n\n**Source** Ultimate Equipment pg. 9, PRPG Core Rulebook pg. 151\n**Statistics**\n**Cost** 1,500 gp **Weight** 50 lbs.\n**Armor Bonus** +9; **Max Dex Bonus** +1; **Armor Check Penalty** -6\n**Arcane Spell Failure Chance** 35%; **Speed** 20 ft./15 ft.\n**Description**\nThis metal suit comprises multiple pieces of interconnected and overlaying metal plates, incorporating the benefits of numerous types of lesser armor. A complete suit of full plate (or platemail, as it is often called) includes gauntlets, heavy leather boots, a visored helmet, and a thick layer of padding that is worn underneath the armor. Each suit of full plate must be individually fitted to its owner by a master armorsmith, although a captured suit can be resized to fit a new owner at a cost of 200 to 800 (2d4 \u001f 100) gold pieces.\n",
+ "facts": {
+  "price": "1,500 gp",
+  "weight": "50 lbs.",
+  "armor bonus": "+9",
+  "max dex bonus": "+1",
+  "armor check penalty": "-6",
+  "arcane spell failure chance": "35%",
+  "speed": "20 ft./15 ft."
+ },
+ "examples": [
+  {
+   "name": "Full plate",
+   "price": 1500,
+   "weight": 50,
+   "expect": {
+    "ac": 19,
+    "armorCheckPenalty": -6,
+    "speed.land": 20
+   }
   },
-  "schemaVersion": 1,
-  "text": "**Full plate**\n\n**Source** Ultimate Equipment pg. 9, PRPG Core Rulebook pg. 151\n**Statistics**\n**Cost** 1,500 gp **Weight** 50 lbs.\n**Armor Bonus** +9; **Max Dex Bonus** +1; **Armor Check Penalty** -6\n**Arcane Spell Failure Chance** 35%; **Speed** 20 ft./15 ft.\n**Description**\nThis metal suit comprises multiple pieces of interconnected and overlaying metal plates, incorporating the benefits of numerous types of lesser armor. A complete suit of full plate (or platemail, as it is often called) includes gauntlets, heavy leather boots, a visored helmet, and a thick layer of padding that is worn underneath the armor. Each suit of full plate must be individually fitted to its owner by a master armorsmith, although a captured suit can be resized to fit a new owner at a cost of 200 to 800 (2d4 \u001f 100) gold pieces.\n",
-  "facts": {
-    "price": "1,500 gp",
-    "weight": "50 lbs.",
-    "armor bonus": "+9",
-    "max dex bonus": "+1",
-    "armor check penalty": "-6",
-    "arcane spell failure chance": "35%"
+  {
+   "wielder": "Small",
+   "item": {
+    "masterwork": true
+   },
+   "name": "Masterwork full plate",
+   "price": 1650,
+   "weight": 25,
+   "expect": {
+    "armorCheckPenalty": -5
+   }
+  }
+ ],
+ "data": {
+  "category": "armor",
+  "price": 1500,
+  "weight": 50,
+  "armor": {
+   "category": "heavy",
+   "bonus": 9,
+   "acp": -6,
+   "asf": 35,
+   "maxDex": 1,
+   "speed": [
+    20,
+    15
+   ]
   },
-  "data": {
-    "category": "armor",
-    "price": 1500,
-    "weight": 50,
-    "slot": "armor",
-    "armor": {
-      "category": "heavy",
-      "bonus": 9,
-      "maxDex": 1,
-      "acp": -6,
-      "asf": 35,
-      "speed": [
-        20,
-        15
-      ]
-    }
-  },
-  "examples": [
-    {
-      "name": "Full plate",
-      "price": 1500,
-      "weight": 50,
-      "expect": {
-        "ac": 19,
-        "armorCheckPenalty": -6,
-        "speed.land": 20
-      }
-    },
-    {
-      "wielder": "Small",
-      "item": {
-        "masterwork": true
-      },
-      "name": "Masterwork full plate",
-      "price": 1650,
-      "weight": 25,
-      "expect": {
-        "armorCheckPenalty": -5
-      }
-    }
-  ]
+  "slot": "armor"
+ }
 }

@@ -1,0 +1,57 @@
+{
+ "id": "item/armor-ability/shadow-improved",
+ "kind": "item",
+ "name": "Shadow, Improved",
+ "source": {
+  "book": "core-rulebook",
+  "page": "463",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Shadow,%20Improved"
+ },
+ "schemaVersion": 1,
+ "text": "**Shadow, Improved**\n\n**Source** Ultimate Equipment pg. 122, PRPG Core Rulebook pg. 463\n**Aura** moderate illusion **CL** 10th\n**Slot** armor quality; **Price** +15,000 gp; **Weight** —\n**Description**\nAs shadow, except it grants a +10 competence bonus on Stealth checks.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, invisibility, silence; **Price** +7,500 gp\n",
+ "facts": {
+  "aura": "moderate illusion",
+  "cl": "10th",
+  "slot": "armor quality",
+  "price": "+15,000 gp",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, invisibility, silence",
+  "cost": "+7,500 gp"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "name": "+1 shadow, improved chain shirt",
+   "price": 16250,
+   "expect": {
+    "skills.stealth.value": 10
+   }
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Shadow, Improved",
+     "description": "As shadow, except it grants a +10 competence bonus on Stealth checks.",
+     "adjustments": {
+      "skills.stealth.value": {
+       "value": 10,
+       "type": "competence"
+      }
+     }
+    }
+   ],
+   "price": 15000,
+   "casterLevel": 10,
+   "aura": "moderate illusion"
+  }
+ }
+}

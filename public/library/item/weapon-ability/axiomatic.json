@@ -1,0 +1,58 @@
+{
+ "id": "item/weapon-ability/axiomatic",
+ "kind": "item",
+ "name": "Axiomatic",
+ "source": {
+  "book": "core-rulebook",
+  "page": "469",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Axiomatic"
+ },
+ "schemaVersion": 1,
+ "text": "**Axiomatic**\n\n**Source** Ultimate Equipment pg. 136, PRPG Core Rulebook pg. 469\n**Aura** moderate evocation **CL** 7th\n**Slot** weapon quality; **Price** +2 bonus; **Weight** —\n**Description**\nAn axiomatic weapon is infused with lawful power. It makes the weapon law-aligned and thus bypasses the corresponding damage reduction. It deals an extra 2d6 points of damage against chaotic creatures. It bestows one permanent negative level (Core Rulebook 562) on any chaotic creature attempting to wield it. The negative level remains as long as the weapon is in hand and disappears when the weapon is no longer wielded. This negative level cannot be overcome in any way (including restoration spells) while the weapon is wielded.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, order’s wrath, creator must be lawful; **Price** —\n",
+ "facts": {
+  "aura": "moderate evocation",
+  "cl": "7th",
+  "slot": "weapon quality",
+  "price": "+2 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, order’s wrath, creator must be lawful",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/longsword",
+    "enhancement": 1
+   },
+   "name": "+1 axiomatic longsword",
+   "price": 18315,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee",
+    "ranged",
+    "ammunition"
+   ],
+   "features": [
+    {
+     "name": "Axiomatic",
+     "description": "An axiomatic weapon is infused with lawful power. It makes the weapon law-aligned and thus bypasses the corresponding damage reduction. It deals an extra 2d6 points of damage against chaotic creatures.",
+     "descriptionOnly": "no path: the permanent negative level it bestows on a chaotic creature wielding it is the wielder's own, judged at the table",
+     "adjustments": {
+      "melee.@this.bypasses": [
+       "lawful"
+      ],
+      "melee.@this.damageDice[chaotic]": "2d6"
+     }
+    }
+   ],
+   "bonus": 2,
+   "casterLevel": 7,
+   "aura": "moderate evocation"
+  }
+ }
+}

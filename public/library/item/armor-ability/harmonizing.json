@@ -1,0 +1,57 @@
+{
+ "id": "item/armor-ability/harmonizing",
+ "kind": "item",
+ "name": "Harmonizing",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "119",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Harmonizing"
+ },
+ "schemaVersion": 1,
+ "text": "**Harmonizing**\n\n**Source** Ultimate Equipment pg. 119\n**Aura** moderate illusion **CL** 7th\n**Slot** armor quality; **Price** +15,000 gp; **Weight** —\n**Description**\nEvery step taken in harmonizing armor produces a symphony of sounds. The armor harmonizes with music played, lyrics sung, and words spoken by its wearer, creating a pleasant counter-melody. Its wearer gains a +5 competence bonus on Perform checks, but takes a –5 penalty on Stealth checks. The wearer can be silent only if he takes no physical actions. The armor also amplifies harmful sounds, and the wearer gains vulnerability to sonic energy damage (sonic energy attacks deal an additional 50% damage to the wearer).\n\nIf the wearer has the bardic performance class feature, the harmonizing armor causes bonuses and penalties from performances that have an audible component to continue for 1 round after the wearer ceases performing. Beginning a new bardic performance ends the effects of the previous performance immediately. This ability does not stack with the Lingering Performance feat.\n\nThe harmonizing ability can be applied to any armor, but not shields.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, major image or bardic performance; **Price** +7,500 gp\n",
+ "facts": {
+  "aura": "moderate illusion",
+  "cl": "7th",
+  "slot": "armor quality",
+  "price": "+15,000 gp",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, major image or bardic performance",
+  "cost": "+7,500 gp"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "name": "+1 harmonizing chain shirt",
+   "price": 16250,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Harmonizing",
+     "description": "Its wearer gains a +5 competence bonus on Perform checks, but takes a –5 penalty on Stealth checks. The armor also amplifies harmful sounds, and the wearer gains vulnerability to sonic energy damage (sonic energy attacks deal an additional 50% damage to the wearer).",
+     "adjustments": {
+      "skills.perform.subSkills.*.value": {
+       "value": 5,
+       "type": "competence"
+      },
+      "skills.stealth.value": -5
+     },
+     "descriptionOnly": "no path: the vulnerability to sonic (+50% damage) has no path; the bardic performance lingering 1 round is played at the table"
+    }
+   ],
+   "price": 15000,
+   "casterLevel": 7,
+   "aura": "moderate illusion"
+  }
+ }
+}

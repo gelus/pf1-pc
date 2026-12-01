@@ -1,0 +1,56 @@
+{
+ "id": "item/armor-ability/corsair",
+ "kind": "item",
+ "name": "Corsair",
+ "source": {
+  "book": "advanced-class-origins",
+  "page": "28",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Corsair"
+ },
+ "schemaVersion": 1,
+ "text": "**Corsair**\n\n**Source** Advanced Class Origins pg. 28\n**Aura** faint transmutation **CL** 5th\n**Slot** none; **Price** +5,000 gp; **Weight** —\n**Description**\nArmor with this special ability is designed to enhance mobility in combat. The armor grants a +5 competence bonus on Acrobatics checks. Any time the wearer regains a grit or panache point, the armor’s bonus on Acrobatics checks doubles until the beginning of her next turn.\n**Construction**\n**Requirements** Craft Wondrous Item, cat's grace; **Price** 2,500 gp\n",
+ "facts": {
+  "aura": "faint transmutation",
+  "cl": "5th",
+  "slot": "none",
+  "price": "+5,000 gp",
+  "weight": "—",
+  "requirements": "Craft Wondrous Item, cat's grace",
+  "cost": "2,500 gp"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "name": "+1 corsair chain shirt",
+   "price": 6250,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Corsair",
+     "description": "The armor grants a +5 competence bonus on Acrobatics checks. Any time the wearer regains a grit or panache point, the armor's bonus on Acrobatics checks doubles until the beginning of her next turn.",
+     "adjustments": {
+      "skills.acrobatics.value": {
+       "value": 5,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "no path: the doubling after regaining grit or panache"
+    }
+   ],
+   "price": 5000,
+   "casterLevel": 5,
+   "aura": "faint transmutation"
+  }
+ }
+}

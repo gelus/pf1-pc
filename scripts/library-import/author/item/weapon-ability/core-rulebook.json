@@ -1,0 +1,955 @@
+{
+ "Anarchic": {
+  "data": {
+   "ability": {
+    "appliesTo": [
+     "melee",
+     "ranged",
+     "ammunition"
+    ],
+    "features": [
+     {
+      "name": "Anarchic",
+      "description": "An anarchic weapon is infused with the power of chaos. It makes the weapon chaotically aligned and thus bypasses the corresponding damage reduction. It deals an extra 2d6 points of damage against all creatures of lawful alignment.",
+      "descriptionOnly": "no path: the permanent negative level it bestows on a lawful creature wielding it is the wielder's own, judged at the table",
+      "adjustments": {
+       "melee.@this.bypasses": [
+        "chaotic"
+       ],
+       "melee.@this.damageDice[lawful]": "2d6"
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 anarchic longsword",
+    "price": 18315,
+    "expect": {}
+   }
+  ]
+ },
+ "Axiomatic": {
+  "data": {
+   "ability": {
+    "appliesTo": [
+     "melee",
+     "ranged",
+     "ammunition"
+    ],
+    "features": [
+     {
+      "name": "Axiomatic",
+      "description": "An axiomatic weapon is infused with lawful power. It makes the weapon law-aligned and thus bypasses the corresponding damage reduction. It deals an extra 2d6 points of damage against chaotic creatures.",
+      "descriptionOnly": "no path: the permanent negative level it bestows on a chaotic creature wielding it is the wielder's own, judged at the table",
+      "adjustments": {
+       "melee.@this.bypasses": [
+        "lawful"
+       ],
+       "melee.@this.damageDice[chaotic]": "2d6"
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 axiomatic longsword",
+    "price": 18315,
+    "expect": {}
+   }
+  ]
+ },
+ "Bane": {
+  "data": {
+   "ability": {
+    "appliesTo": [
+     "melee",
+     "ranged",
+     "ammunition"
+    ],
+    "features": [
+     {
+      "name": "Bane",
+      "description": "A bane weapon excels against certain foes. Against a designated foe, the weapon's enhancement bonus is +2 better than its actual bonus. It also deals an extra 2d6 points of damage against such foes.",
+      "adjustments": {
+       "melee.@this.toHitBonus[{choice:foe}]": 2,
+       "melee.@this.damageBonus[{choice:foe}]": 2,
+       "melee.@this.damageDice[{choice:foe}]": "2d6"
+      }
+     }
+    ]
+   }
+  },
+  "choices": [
+   {
+    "id": "foe",
+    "kind": "text",
+    "label": "its designated foe (a creature type, or a subtype of humanoids or outsiders)",
+    "options": [
+     "aberrations",
+     "animals",
+     "constructs",
+     "dragons",
+     "fey",
+     "humanoids (dwarf)",
+     "humanoids (elf)",
+     "humanoids (giant)",
+     "humanoids (gnome)",
+     "humanoids (goblinoid)",
+     "humanoids (halfling)",
+     "humanoids (human)",
+     "humanoids (orc)",
+     "humanoids (reptilian)",
+     "magical beasts",
+     "monstrous humanoids",
+     "oozes",
+     "outsiders (air)",
+     "outsiders (chaotic)",
+     "outsiders (earth)",
+     "outsiders (evil)",
+     "outsiders (fire)",
+     "outsiders (good)",
+     "outsiders (lawful)",
+     "outsiders (native)",
+     "outsiders (water)",
+     "plants",
+     "undead",
+     "vermin"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "choices": {
+     "foe": "undead"
+    },
+    "name": "+1 bane longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Brilliant Energy": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Brilliant Energy",
+      "description": "A brilliant energy weapon has its significant portion transformed into light. It always gives off light as a torch (20- foot radius). Armor and shield bonuses to AC (including any enhancement bonuses to that armor) do not count against it because the weapon passes through armor. A brilliant energy weapon cannot harm undead, constructs, or objects.",
+      "descriptionOnly": "no path: the light it sheds (a torch's, 20 feet) and the target's armor and shield bonuses it ignores are the table's",
+      "adjustments": {}
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 brilliant energy longsword",
+    "price": 50315,
+    "expect": {}
+   }
+  ]
+ },
+ "Dancing": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Dancing",
+      "description": "As a standard action, a dancing weapon can be loosed to attack on its own. It fights for 4 rounds using the base attack bonus of the one who loosed it and then drops. If the activating character has an unoccupied hand, she can grasp it while it is attacking on its own as a free action; when so retrieved, the weapon can't dance (attack on its own) again for 4 rounds.",
+      "descriptionOnly": "no path: the weapon attacking on its own for 4 rounds is played at the table",
+      "adjustments": {}
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 dancing longsword",
+    "price": 50315,
+    "expect": {}
+   }
+  ]
+ },
+ "Defending": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Defending",
+      "description": "A defending weapon allows the wielder to transfer some or all of the weapon's enhancement bonus to his AC as a bonus that stacks with all others. As a free action, the wielder chooses how to allocate the weapon's enhancement bonus at the start of his turn before using the weapon, and the bonus to AC lasts until his next turn.",
+      "stacks": {
+       "current": 0,
+       "max": 5,
+       "label": "enhancement moved to AC"
+      },
+      "adjustments": {
+       "ac": "{stacks}",
+       "melee.@this.toHitBonus": "-{stacks}",
+       "melee.@this.damageBonus": "-{stacks}"
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 defending longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Disruption": {
+  "data": {
+   "ability": {
+    "only": {
+     "damageTypes": [
+      "B"
+     ]
+    },
+    "features": [
+     {
+      "name": "Disruption",
+      "description": "A disruption weapon is the bane of all undead. Any undead creature struck in combat must succeed at a DC 14 Will save or be destroyed.",
+      "descriptionOnly": "no path: the undead struck save (DC 14 Will) or are destroyed",
+      "adjustments": {}
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/warhammer",
+     "enhancement": 1
+    },
+    "name": "+1 disruption warhammer",
+    "price": 18312,
+    "expect": {}
+   }
+  ]
+ },
+ "Distance": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Distance",
+      "description": "A distance weapon has double the range increment of other weapons of its kind.",
+      "descriptionOnly": "no path: its range increment doubled (no adjustment doubles a number)",
+      "adjustments": {}
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/composite-longbow",
+     "enhancement": 1
+    },
+    "name": "+1 distance composite longbow",
+    "price": 8400,
+    "expect": {}
+   }
+  ]
+ },
+ "Flaming": {
+  "data": {
+   "ability": {
+    "appliesTo": [
+     "melee",
+     "ranged",
+     "ammunition"
+    ],
+    "features": [
+     {
+      "name": "Flaming",
+      "description": "Upon command, a flaming weapon is sheathed in fire that deals an extra 1d6 points of fire damage on a successful hit.",
+      "adjustments": {
+       "melee.@this.damageDice": "1d6 fire"
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 flaming longsword",
+    "price": 8315,
+    "expect": {
+     "melee.0.result.damage.expression": "1d8+1 +1d6 fire"
+    }
+   }
+  ]
+ },
+ "Flaming Burst": {
+  "data": {
+   "ability": {
+    "appliesTo": [
+     "melee",
+     "ranged",
+     "ammunition"
+    ],
+    "features": [
+     {
+      "name": "Flaming Burst",
+      "description": "A flaming burst weapon functions as a flaming weapon that also explodes with flame upon striking a successful critical hit. In addition to the extra fire damage from the flaming ability, a flaming burst weapon deals an extra 1d10 points of fire damage on a successful critical hit. If the weapon's critical multiplier is 3, add an extra 2d10 points of fire damage instead, and if the multiplier is 4, add an extra 3d10 points of fire damage.",
+      "adjustments": {
+       "melee.@this.damageDice": "1d6 fire",
+       "melee.@this.damageDice[critical hit]": "1d10 fire"
+      },
+      "descriptionOnly": "no path: the 2d10 and 3d10 on a critical hit of a weapon with a multiplier of 3 or 4 (the dice on a critical hit are its variant, by a x2 weapon's)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 flaming burst longsword",
+    "price": 18315,
+    "expect": {
+     "melee.0.result.damage.expression": "1d8+1 +1d6 fire"
+    }
+   }
+  ]
+ },
+ "Frost": {
+  "data": {
+   "ability": {
+    "appliesTo": [
+     "melee",
+     "ranged",
+     "ammunition"
+    ],
+    "features": [
+     {
+      "name": "Frost",
+      "description": "Upon command, a frost weapon is sheathed in a terrible, icy cold that deals an extra 1d6 points of cold damage on a successful hit.",
+      "adjustments": {
+       "melee.@this.damageDice": "1d6 cold"
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 frost longsword",
+    "price": 8315,
+    "expect": {
+     "melee.0.result.damage.expression": "1d8+1 +1d6 cold"
+    }
+   }
+  ]
+ },
+ "Ghost Touch": {
+  "data": {
+   "ability": {
+    "appliesTo": [
+     "melee",
+     "ammunition"
+    ],
+    "features": [
+     {
+      "name": "Ghost Touch",
+      "description": "A ghost touch weapon deals damage normally against incorporeal creatures, regardless of its bonus. An incorporeal creature's 50% reduction in damage from corporeal sources does not apply to attacks made against it with ghost touch weapons.",
+      "descriptionOnly": "no path: the incorporeal creature's 50% reduction it ignores is the target's",
+      "adjustments": {}
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 ghost touch longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Holy": {
+  "data": {
+   "ability": {
+    "appliesTo": [
+     "melee",
+     "ranged",
+     "ammunition"
+    ],
+    "features": [
+     {
+      "name": "Holy",
+      "description": "A holy weapon is imbued with holy power. This power makes the weapon good-aligned and thus bypasses the corresponding damage reduction. It deals an extra 2d6 points of damage against all creatures of evil alignment.",
+      "descriptionOnly": "no path: the permanent negative level it bestows on an evil creature wielding it is the wielder's own, judged at the table",
+      "adjustments": {
+       "melee.@this.bypasses": [
+        "good"
+       ],
+       "melee.@this.damageDice[evil]": "2d6"
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 holy longsword",
+    "price": 18315,
+    "expect": {}
+   }
+  ]
+ },
+ "Icy Burst": {
+  "data": {
+   "ability": {
+    "appliesTo": [
+     "melee",
+     "ranged",
+     "ammunition"
+    ],
+    "features": [
+     {
+      "name": "Icy Burst",
+      "description": "An icy burst weapon functions as a frost weapon that also explodes with frost upon striking a successful critical hit. In addition to the extra damage from the frost ability, an icy burst weapon deals an extra 1d10 points of cold damage on a successful critical hit. If the weapon's critical multiplier is ×3, add an extra 2d10 points of cold damage instead, and if the multiplier is ×4, add an extra 3d10 points.",
+      "adjustments": {
+       "melee.@this.damageDice": "1d6 cold",
+       "melee.@this.damageDice[critical hit]": "1d10 cold"
+      },
+      "descriptionOnly": "no path: the 2d10 and 3d10 on a critical hit of a weapon with a multiplier of 3 or 4 (the dice on a critical hit are its variant, by a x2 weapon's)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 icy burst longsword",
+    "price": 18315,
+    "expect": {
+     "melee.0.result.damage.expression": "1d8+1 +1d6 cold"
+    }
+   }
+  ]
+ },
+ "Keen": {
+  "data": {
+   "ability": {
+    "only": {
+     "damageTypes": [
+      "P",
+      "S"
+     ]
+    },
+    "features": [
+     {
+      "name": "Keen",
+      "description": "This ability doubles the threat range of a weapon. Only piercing or slashing melee weapons can be keen. This benefit doesn't stack with any other effects that expand the threat range of a weapon (such as the keen edge spell or the Improved Critical feat).",
+      "adjustments": {
+       "melee.@this.threatRangeDoubled": true
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 keen longsword",
+    "price": 8315,
+    "expect": {
+     "melee.0.result.critical": "17-20/x2"
+    }
+   }
+  ]
+ },
+ "Ki Focus": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Ki Focus",
+      "description": "The magic weapon serves as a channel for the wielder's ki, allowing her to use her special ki attacks through the weapon as if they were unarmed attacks. These attacks include the monk's ki strike, quivering palm, and the Stunning Fist feat (including any condition that the monk can apply using this feat).",
+      "descriptionOnly": "no path: the ki attacks made through the weapon are played at the table",
+      "adjustments": {}
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/quarterstaff",
+     "enhancement": 1
+    },
+    "name": "+1 ki focus quarterstaff",
+    "price": 8600,
+    "expect": {}
+   }
+  ]
+ },
+ "Merciful": {
+  "data": {
+   "ability": {
+    "appliesTo": [
+     "melee",
+     "ranged",
+     "ammunition"
+    ],
+    "features": [
+     {
+      "name": "Merciful",
+      "description": "A merciful weapon deals an extra 1d6 points of damage, but all damage it deals is nonlethal damage. On command, the weapon suppresses this ability until told to resume it (allowing it to deal lethal damage, but without any bonus damage from this ability).",
+      "adjustments": {
+       "melee.@this.damageDice": "1d6 nonlethal"
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 merciful longsword",
+    "price": 8315,
+    "expect": {
+     "melee.0.result.damage.expression": "1d8+1 +1d6 nonlethal"
+    }
+   }
+  ]
+ },
+ "Mighty Cleaving": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Mighty Cleaving",
+      "description": "A mighty cleaving weapon allows a wielder using the Cleave feat to make one additional attack if the first attack hits, as long as the next foe is adjacent to the first and also within reach.",
+      "descriptionOnly": "no path: the additional attack of Cleave is played at the table",
+      "adjustments": {}
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 mighty cleaving longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Returning": {
+  "data": {
+   "ability": {
+    "only": {
+     "weapons": [
+      "thrown"
+     ]
+    },
+    "features": [
+     {
+      "name": "Returning",
+      "description": "A returning weapon flies through the air back to the creature that threw it. It returns to the thrower just before the creature's next turn (and is therefore ready to use again in that turn).",
+      "descriptionOnly": "no path: its return to the thrower is played at the table",
+      "adjustments": {}
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/dagger",
+     "enhancement": 1
+    },
+    "name": "+1 returning dagger",
+    "price": 8302,
+    "expect": {}
+   }
+  ]
+ },
+ "Seeking": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Seeking",
+      "description": "A seeking weapon veers toward its target, negating any miss chances that would otherwise apply, such as from concealment.",
+      "descriptionOnly": "no path: the miss chances it negates are the target's",
+      "adjustments": {}
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/composite-longbow",
+     "enhancement": 1
+    },
+    "name": "+1 seeking composite longbow",
+    "price": 8400,
+    "expect": {}
+   }
+  ]
+ },
+ "Shock": {
+  "data": {
+   "ability": {
+    "appliesTo": [
+     "melee",
+     "ranged",
+     "ammunition"
+    ],
+    "features": [
+     {
+      "name": "Shock",
+      "description": "Upon command, a shock weapon is sheathed in crackling electricity that deals an extra 1d6 points of electricity damage on a successful hit.",
+      "adjustments": {
+       "melee.@this.damageDice": "1d6 electricity"
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 shock longsword",
+    "price": 8315,
+    "expect": {
+     "melee.0.result.damage.expression": "1d8+1 +1d6 electricity"
+    }
+   }
+  ]
+ },
+ "Shocking Burst": {
+  "data": {
+   "ability": {
+    "appliesTo": [
+     "melee",
+     "ranged",
+     "ammunition"
+    ],
+    "features": [
+     {
+      "name": "Shocking Burst",
+      "description": "A shocking burst weapon functions as a shock weapon that explodes with electricity upon striking a successful critical hit. In addition to the extra electricity damage from the shock ability, a shocking burst weapon deals an extra 1d10 points of electricity damage on a successful critical hit. If the weapon's critical multiplier is ×3, add an extra 2d10 points of electricity damage instead, and if the multiplier is ×4, add an extra 3d10 points.",
+      "adjustments": {
+       "melee.@this.damageDice": "1d6 electricity",
+       "melee.@this.damageDice[critical hit]": "1d10 electricity"
+      },
+      "descriptionOnly": "no path: the 2d10 and 3d10 on a critical hit of a weapon with a multiplier of 3 or 4 (the dice on a critical hit are its variant, by a x2 weapon's)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 shocking burst longsword",
+    "price": 18315,
+    "expect": {
+     "melee.0.result.damage.expression": "1d8+1 +1d6 electricity"
+    }
+   }
+  ]
+ },
+ "Speed": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Speed",
+      "description": "When making a full-attack action, the wielder of a speed weapon may make one extra attack with it. The attack uses the wielder's full base attack bonus, plus any modifiers appropriate to the situation. (This benefit is not cumulative with similar effects, such as a haste spell.)",
+      "descriptionOnly": "no path: the extra attack at the full base attack bonus in a full attack (no path adds an attack to an attack's iteratives)",
+      "adjustments": {}
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 speed longsword",
+    "price": 32315,
+    "expect": {}
+   }
+  ]
+ },
+ "Spell Storing": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Spell Storing",
+      "description": "A spell storing weapon allows a spellcaster to store a single targeted spell of up to 3rd level in the weapon. Anytime the weapon strikes a creature and the creature takes damage from it, the weapon can immediately cast the spell on that creature as a free action if the wielder desires.",
+      "descriptionOnly": "no path: the spell stored in it is cast on the creature struck, played at the table",
+      "adjustments": {}
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 spell storing longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Throwing": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Throwing",
+      "description": "A melee weapon crafted with this ability gains a range increment of 10 feet and can be thrown by a wielder proficient in its normal use.",
+      "adjustments": {
+       "melee.@this.range": {
+        "value": 10,
+        "mode": "max"
+       },
+       "melee.@this.thrown": true
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 throwing longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Thundering": {
+  "data": {
+   "ability": {
+    "appliesTo": [
+     "melee",
+     "ranged",
+     "ammunition"
+    ],
+    "features": [
+     {
+      "name": "Thundering",
+      "description": "A thundering weapon deals an extra 1d8 points of sonic damage on a successful critical hit. If the weapon's critical multiplier is ×3, add an extra 2d8 points of sonic damage instead, and if the multiplier is ×4, add an extra 3d8 points of sonic damage. Subjects dealt critical hits by a thundering weapon must make a successful DC 14 Fortitude save or be deafened permanently.",
+      "adjustments": {
+       "melee.@this.damageDice[critical hit]": "1d8 sonic"
+      },
+      "descriptionOnly": "no path: the 2d8 and 3d8 on a critical hit of a weapon with a multiplier of 3 or 4 (the dice on a critical hit are its variant, by a x2 weapon's); the DC 14 Fortitude save against deafness is the target's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 thundering longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Unholy": {
+  "data": {
+   "ability": {
+    "appliesTo": [
+     "melee",
+     "ranged",
+     "ammunition"
+    ],
+    "features": [
+     {
+      "name": "Unholy",
+      "description": "An unholy weapon is imbued with unholy power. This power makes the weapon evil-aligned and thus bypasses the corresponding damage reduction. It deals an extra 2d6 points of damage against all creatures of good alignment.",
+      "descriptionOnly": "no path: the permanent negative level it bestows on a good creature wielding it is the wielder's own, judged at the table",
+      "adjustments": {
+       "melee.@this.bypasses": [
+        "evil"
+       ],
+       "melee.@this.damageDice[good]": "2d6"
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 unholy longsword",
+    "price": 18315,
+    "expect": {}
+   }
+  ]
+ },
+ "Vicious": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Vicious",
+      "description": "When a vicious weapon strikes an opponent, it creates a flash of disruptive energy that resonates between the opponent and the wielder. This energy deals an extra 2d6 points of damage to the opponent and 1d6 points of damage to the wielder.",
+      "descriptionOnly": "no path: the 1d6 damage it deals its wielder on each hit is taken at the table",
+      "adjustments": {
+       "melee.@this.damageDice": "2d6"
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 vicious longsword",
+    "price": 8315,
+    "expect": {
+     "melee.0.result.damage.expression": "1d8+1 +2d6"
+    }
+   }
+  ]
+ },
+ "Vorpal": {
+  "data": {
+   "ability": {
+    "only": {
+     "damageTypes": [
+      "S"
+     ]
+    },
+    "features": [
+     {
+      "name": "Vorpal",
+      "description": "Upon a roll of natural 20 (followed by a successful roll to confirm the critical hit), the weapon severs the opponent's head (if it has one) from its body.",
+      "descriptionOnly": "no path: the head severed on a confirmed natural 20 is the target's",
+      "adjustments": {}
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 vorpal longsword",
+    "price": 72315,
+    "expect": {}
+   }
+  ]
+ },
+ "Wounding": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Wounding",
+      "description": "A wounding weapon deals 1 point of bleed damage when it hits a creature. Multiple hits from a wounding weapon increase the bleed damage. Bleeding can be stopped by a successful DC 15 Heal check or through the application of any spell that cures hit point damage.",
+      "descriptionOnly": "no path: the bleed damage it deals is the target's",
+      "adjustments": {}
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 wounding longsword",
+    "price": 18315,
+    "expect": {}
+   }
+  ]
+ }
+}

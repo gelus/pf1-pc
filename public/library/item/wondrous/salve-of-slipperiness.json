@@ -1,0 +1,64 @@
+{
+ "id": "item/wondrous/salve-of-slipperiness",
+ "kind": "item",
+ "name": "Salve of Slipperiness",
+ "source": {
+  "book": "core-rulebook",
+  "page": "529",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Salve%20of%20Slipperiness"
+ },
+ "schemaVersion": 1,
+ "text": "**Salve of Slipperiness**\n\n**Source** Ultimate Equipment pg. 318, PRPG Core Rulebook pg. 529\n**Aura** moderate conjuration; **CL** 6th\n**Slot** none; **Price** 1,000 gp; **Weight** —\n**Description**\nThis substance provides a +20 competence\nbonus on all Escape Artist checks and\ncombat maneuver checks made to\nescape from a grapple. The salve also\ngrants a +10 competence bonus to the\nwearer’s CMD for the purpose of avoiding\ngrapple attempts. In addition, such obstructions as webs (magical\nor otherwise) do not affect an anointed individual. Magic ropes\nand the like do not avail against this salve. If it is smeared on\na floor or on steps, the area should be treated as a long-lasting\ngrease spell. The salve requires 8 hours to wear off normally, or it\ncan be wiped off with an alcohol solution (even wine).\n\nSalve of slipperiness is needed to coat the inside of a container\nmeant to hold sovereign glue.\n\n**Construction**\n**Requirements** Craft Wondrous Item, grease; **Cost** 500 gp\n",
+ "facts": {
+  "price": "1,000 gp",
+  "weight": "—",
+  "aura": "moderate conjuration",
+  "cl": "6th",
+  "slot": "none",
+  "requirements": "Craft Wondrous Item, grease",
+  "cost": "500 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Salve of Slipperiness",
+   "price": 1000.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 1000,
+  "weight": 0,
+  "slot": "slotless",
+  "casterLevel": 6,
+  "aura": "moderate conjuration",
+  "consumable": true,
+  "features": [
+   {
+    "name": "Salve of Slipperiness",
+    "description": "This substance provides a +20 competence\nbonus on all Escape Artist checks and\ncombat maneuver checks made to\nescape from a grapple. The salve also\ngrants a +10 competence bonus to the\nwearer’s CMD for the purpose of avoiding\ngrapple attempts. In addition, such obstructions as webs (magical\nor otherwise) do not affect an anointed individual. Magic ropes\nand the like do not avail against this salve. If it is smeared on\na floor or on steps, the area should be treated as a long-lasting\ngrease spell. The salve requires 8 hours to wear off normally, or it\ncan be wiped off with an alcohol solution (even wine).\n\nSalve of slipperiness is needed to coat the inside of a container\nmeant to hold sovereign glue.",
+    "adjustments": {
+     "specialQuality": {
+      "name": "Salve of Slipperiness",
+      "description": "Anointed (8 hours): +20 competence on Escape Artist checks and on combat maneuver checks to escape a grapple, +10 competence to CMD against grapple attempts; webs do not affect it.",
+      "active": false,
+      "adjustments": {
+       "skills.escape artist.value": {
+        "value": 20,
+        "type": "competence"
+       },
+       "cmb[escape a grapple]": {
+        "value": 20,
+        "type": "competence"
+       },
+       "cmd[grapple]": {
+        "value": 10,
+        "type": "competence"
+       }
+      }
+     }
+    }
+   }
+  ]
+ }
+}

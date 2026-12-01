@@ -1,0 +1,62 @@
+{
+ "id": "item/weapon-ability/grayflame",
+ "kind": "item",
+ "name": "Grayflame",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "142",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Grayflame"
+ },
+ "schemaVersion": 1,
+ "text": "**Grayflame**\n\n**Source** Ultimate Equipment pg. 142, Advanced Player's Guide pg. 288\n**Aura** moderate transmutation **CL** 6th\n**Slot** weapon quality; **Price** +1 bonus; **Weight** —\n**Description**\nThis weapon responds to channeled positive and negative energy. When the wielder spends a swift action to channel energy through the weapon, it ignites with a strange gray flame that sheds light as a torch, increases the weapon’s enhancement bonus by +1, and deals +1d6 damage (as the divine power from flame strike) to creatures struck by the weapon. This flame lasts for 1 round for every d6 of damage or healing the channeling normally provides. When charged with positive energy, the flame is a silvery gray, good creatures are immune to the weapon’s extra damage, and the weapon counts as a good and silver weapon for the purpose of bypassing damage reduction. When charged with negative energy, the flame is an ashen gray, evil creatures are immune to the weapon’s extra damage, and the weapon counts as an evil and cold iron weapon for the purpose of bypassing damage reduction. This special ability can only be placed on melee weapons.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, Channel Smite, align weapon; **Price** —\n",
+ "facts": {
+  "aura": "moderate transmutation",
+  "cl": "6th",
+  "slot": "weapon quality",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, Channel Smite, align weapon",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/longsword",
+    "enhancement": 1
+   },
+   "name": "+1 grayflame longsword",
+   "price": 8315,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee"
+   ],
+   "features": [
+    {
+     "name": "Grayflame",
+     "description": "When the wielder spends a swift action to channel energy through the weapon, it ignites with a strange gray flame that sheds light as a torch, increases the weapon's enhancement bonus by +1, and deals +1d6 damage to creatures struck by the weapon. When charged with positive energy the weapon counts as a good and silver weapon; with negative energy, as an evil and cold iron weapon.",
+     "adjustments": {
+      "specialAttack": {
+       "name": "Grayflame",
+       "description": "channel energy through the weapon: +1 enhancement, +1d6 damage",
+       "active": false,
+       "adjustments": {
+        "melee.@this.toHitBonus": 1,
+        "melee.@this.damageBonus": 1,
+        "melee.@this.damageDice": "1d6"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the bypasses of positive (good, silver) or negative (evil, cold iron) energy depend on the channel, judged at the table"
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 6,
+   "aura": "moderate transmutation"
+  }
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "id": "item/weapon-ability/drowscourge",
+ "kind": "item",
+ "name": "Drowscourge",
+ "source": {
+  "book": "faction-guide",
+  "page": "59",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Drowscourge"
+ },
+ "schemaVersion": 1,
+ "text": "**Drowscourge**\n\n**Source** Faction Guide pg. 59\n**Aura** moderate conjuration **CL** 8th\n**Slot** weapon quality; **Price** +1 bonus; **Weight** —\n**Description**\nInvented by the Lantern Bearers, this enhancement can be added to a magic weapon with at least a +1 bonus. Against driders and creatures with the drow subtype, the weapon’s enhancement bonus is +1 better. The bearer is able to detect drow once per day (similar to detect animals or plants) and gain darkvision (as the spell) once per day.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, darkvision, detect evil, summon monster I; **Price** —\n",
+ "facts": {
+  "aura": "moderate conjuration",
+  "cl": "8th",
+  "slot": "weapon quality",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, darkvision, detect evil, summon monster I",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/longsword",
+    "enhancement": 1
+   },
+   "name": "+1 drowscourge longsword",
+   "price": 8315,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee",
+    "ranged"
+   ],
+   "features": [
+    {
+     "name": "Drowscourge",
+     "description": "Against driders and creatures with the drow subtype, the weapon's enhancement bonus is +1 better. The bearer is able to detect drow once per day and gain darkvision (as the spell) once per day.",
+     "adjustments": {
+      "melee.@this.toHitBonus[drow]": 1,
+      "melee.@this.damageBonus[drow]": 1,
+      "melee.@this.toHitBonus[driders]": 1,
+      "melee.@this.damageBonus[driders]": 1,
+      "specialQuality": {
+       "name": "Drowscourge",
+       "description": "detect drow once per day; darkvision (as the spell) once per day",
+       "active": false,
+       "adjustments": {
+        "senses.darkvision": 60
+       },
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "darkvision"
+       }
+      }
+     },
+     "descriptionOnly": "no path: detecting drow once a day is played at the table; the darkvision spell's 60 feet is the spell's"
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 8,
+   "aura": "moderate conjuration"
+  }
+ }
+}

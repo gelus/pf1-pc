@@ -1,0 +1,65 @@
+{
+ "id": "item/armor-ability/radiant",
+ "kind": "item",
+ "name": "Radiant",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "121",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Radiant"
+ },
+ "schemaVersion": 1,
+ "text": "**Radiant**\n\n**Source** Ultimate Equipment pg. 121\n**Aura** moderate evocation **CL** 6th\n**Slot** armor/shield quality; **Price** +7,500 gp; **Weight** —\n**Description**\nArmor and shields with the radiant special ability shine as brightly as a torch when worn. This radiance can be suppressed or resumed on command. Designs usually feature bright colors and a brilliant sheen even when not illuminated. Once per day, the wearer can command the armor or shield to brighten to the strength of a daylight spell for 1 hour or until commanded to dim.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, daylight; **Price** +3,750 gp\n",
+ "facts": {
+  "aura": "moderate evocation",
+  "cl": "6th",
+  "slot": "armor/shield quality",
+  "price": "+7,500 gp",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, daylight",
+  "cost": "+3,750 gp"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "name": "+1 radiant chain shirt",
+   "price": 8750,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor",
+    "shield"
+   ],
+   "features": [
+    {
+     "name": "Radiant",
+     "description": "Armor and shields with the radiant special ability shine as brightly as a torch when worn. Once per day, the wearer can command the armor or shield to brighten to the strength of a daylight spell for 1 hour or until commanded to dim.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Radiant",
+       "description": "brighten as daylight for 1 hour, once per day",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: its light is played at the table"
+    }
+   ],
+   "price": 7500,
+   "casterLevel": 6,
+   "aura": "moderate evocation"
+  }
+ }
+}

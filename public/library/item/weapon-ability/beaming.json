@@ -1,0 +1,63 @@
+{
+ "id": "item/weapon-ability/beaming",
+ "kind": "item",
+ "name": "Beaming",
+ "source": {
+  "book": "blood-of-shadows",
+  "page": "21",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Beaming"
+ },
+ "schemaVersion": 1,
+ "text": "**Beaming**\n\n**Source** Blood of Shadows pg. 21\n**Aura** faint evocation **CL** 10th\n**Price** +1 bonus; **Weight** —\n**Description**\nOnly ranged weapons can have the beaming ability. Once per day, as a swift action, a beaming weapon creates a number of glowing orbs equal to the weapon’s enhancement bonus. The orbs float around the wielder’s head like a halo and fire rays of light at the wielder’s foes. Once per round when the wielder makes an attack or full-attack with the beaming weapon, the wielder can expend one orb as a free action to fire a beam of searing light at any target within range. The orbs remain until expended or until the wielder sleeps.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, searing light; **Price** —\n",
+ "facts": {
+  "aura": "faint evocation",
+  "cl": "10th",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, searing light",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/composite-longbow",
+    "enhancement": 1
+   },
+   "name": "+1 beaming composite longbow",
+   "price": 8400,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "ranged"
+   ],
+   "features": [
+    {
+     "name": "Beaming",
+     "description": "Once per day, as a swift action, a beaming weapon creates a number of glowing orbs equal to the weapon's enhancement bonus. Once per round when the wielder makes an attack or full-attack with the beaming weapon, the wielder can expend one orb as a free action to fire a beam of searing light at any target within range.",
+     "adjustments": {
+      "specialAttack": {
+       "name": "Beaming",
+       "description": "glowing orbs, one a round fired as searing light",
+       "active": true,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the orbs, as many as the weapon's enhancement bonus (the weapon's own enhancement bonus, which no formula reads)"
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 10,
+   "aura": "faint evocation"
+  }
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "id": "item/weapon-ability/merciful",
+ "kind": "item",
+ "name": "Merciful",
+ "source": {
+  "book": "core-rulebook",
+  "page": "469",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Merciful"
+ },
+ "schemaVersion": 1,
+ "text": "**Merciful**\n\n**Source** Ultimate Equipment pg. 145, PRPG Core Rulebook pg. 469\n**Aura** faint conjuration **CL** 5th\n**Slot** weapon quality; **Price** +1 bonus; **Weight** —\n**Description**\nA merciful weapon deals an extra 1d6 points of damage, but all damage it deals is nonlethal damage. On command, the weapon suppresses this ability until told to resume it (allowing it to deal lethal damage, but without any bonus damage from this ability).\n**Construction**\n**Requirements** Craft Magic Arms and Armor, cure light wounds; **Price** —\n",
+ "facts": {
+  "aura": "faint conjuration",
+  "cl": "5th",
+  "slot": "weapon quality",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, cure light wounds",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/longsword",
+    "enhancement": 1
+   },
+   "name": "+1 merciful longsword",
+   "price": 8315,
+   "expect": {
+    "melee.0.result.damage.expression": "1d8+1 +1d6 nonlethal"
+   }
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee",
+    "ranged",
+    "ammunition"
+   ],
+   "features": [
+    {
+     "name": "Merciful",
+     "description": "A merciful weapon deals an extra 1d6 points of damage, but all damage it deals is nonlethal damage. On command, the weapon suppresses this ability until told to resume it (allowing it to deal lethal damage, but without any bonus damage from this ability).",
+     "adjustments": {
+      "melee.@this.damageDice": "1d6 nonlethal"
+     }
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 5,
+   "aura": "faint conjuration"
+  }
+ }
+}

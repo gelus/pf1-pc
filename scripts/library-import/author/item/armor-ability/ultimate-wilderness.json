@@ -1,0 +1,35 @@
+{
+ "Jawbreaker": {
+  "data": {
+   "ability": {
+    "only": {
+     "shieldCategories": [
+      "light",
+      "heavy"
+     ]
+    },
+    "features": [
+     {
+      "name": "Jawbreaker",
+      "description": "Attacking the wielder with a bite attack provokes an attack of opportunity from the wielder, a shield bash. If the wielder confirms a critical hit with this shield bash attack, the attacker takes a –2 penalty on attack and damage rolls with its bite attack for 24 hours. The wielder adds the jawbreaker shield's total shield bonus to AC (including its enhancement bonus) to his CMD against combat maneuver checks to grapple him with a bite attack.",
+      "adjustments": {
+       "cmd[grapple with a bite]": "{bonus:ac:shield}"
+      },
+      "descriptionOnly": "no path: the –2 on the biter's attacks is the biter's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/shield/heavy-steel",
+     "enhancement": 1
+    },
+    "name": "+1 jawbreaker heavy steel",
+    "price": 9170,
+    "expect": {}
+   }
+  ]
+ }
+}

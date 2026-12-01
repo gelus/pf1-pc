@@ -1,0 +1,59 @@
+{
+ "id": "item/armor-ability/bolstering",
+ "kind": "item",
+ "name": "Bolstering",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "116",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Bolstering"
+ },
+ "schemaVersion": 1,
+ "text": "**Bolstering**\n\n**Source** Ultimate Equipment pg. 116\n**Aura** faint enchantment **CL** 5th\n**Slot** armor quality; **Price** +1 bonus; **Weight** —\n**Description**\nAnytime the wearer of bolstering armor damages a creature with a melee or ranged attack, he gains a +2 competence bonus on saving throws against that creature’s abilities until the start of his next turn. The bolstering ability can be applied to medium armor, heavy armor, light shields, heavy shields, and tower shields, but not light armor or bucklers.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, heroism; **Price** +1 bonus\n",
+ "facts": {
+  "aura": "faint enchantment",
+  "cl": "5th",
+  "slot": "armor quality",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, heroism",
+  "cost": "+1 bonus"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/breastplate",
+    "enhancement": 1
+   },
+   "name": "+1 bolstering breastplate",
+   "price": 4350,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor",
+    "shield"
+   ],
+   "features": [
+    {
+     "name": "Bolstering",
+     "description": "Anytime the wearer of bolstering armor damages a creature with a melee or ranged attack, he gains a +2 competence bonus on saving throws against that creature's abilities until the start of his next turn.",
+     "adjustments": {
+      "savingThrowBonus[creature damaged this turn]": {
+       "value": 2,
+       "type": "competence"
+      }
+     }
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 5,
+   "aura": "faint enchantment",
+   "only": {
+    "note": "medium or heavy armor, light, heavy or tower shields; not light armor or bucklers"
+   }
+  }
+ }
+}

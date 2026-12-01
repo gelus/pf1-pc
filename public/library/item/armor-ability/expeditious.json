@@ -1,0 +1,69 @@
+{
+ "id": "item/armor-ability/expeditious",
+ "kind": "item",
+ "name": "Expeditious",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "118",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Expeditious"
+ },
+ "schemaVersion": 1,
+ "text": "**Expeditious**\n\n**Source** Ultimate Equipment pg. 118\n**Aura** faint transmutation **CL** 5th\n**Slot** armor quality; **Price** +4,000 gp; **Weight** —\n**Description**\nThree times per day as a swift action, the wearer of expeditious armor can summon a burst of speed and gain a +10-foot enhancement bonus on all modes of movement for 1 round. This ability can be applied to any kind of armor, but not shields.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, expeditious retreat; **Price** +2,000 gp\n",
+ "facts": {
+  "aura": "faint transmutation",
+  "cl": "5th",
+  "slot": "armor quality",
+  "price": "+4,000 gp",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, expeditious retreat",
+  "cost": "+2,000 gp"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "name": "+1 expeditious chain shirt",
+   "price": 5250,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Expeditious",
+     "description": "Three times per day as a swift action, the wearer of expeditious armor can summon a burst of speed and gain a +10-foot enhancement bonus on all modes of movement for 1 round.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Expeditious",
+       "description": "+10 ft. enhancement bonus on all modes of movement for 1 round",
+       "active": false,
+       "adjustments": {
+        "speed.land": {
+         "value": 10,
+         "type": "enhancement"
+        }
+       },
+       "charges": {
+        "total": 3,
+        "current": 3,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: its +10 feet on modes of movement other than land (a toggle can't give it only to the speeds the wearer has)"
+    }
+   ],
+   "price": 4000,
+   "casterLevel": 5,
+   "aura": "faint transmutation"
+  }
+ }
+}

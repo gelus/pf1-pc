@@ -1,0 +1,58 @@
+{
+ "id": "item/weapon-ability/unholy",
+ "kind": "item",
+ "name": "Unholy",
+ "source": {
+  "book": "core-rulebook",
+  "page": "469",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Unholy"
+ },
+ "schemaVersion": 1,
+ "text": "**Unholy**\n\n**Source** Ultimate Equipment pg. 149, PRPG Core Rulebook pg. 469\n**Aura** moderate evocation **CL** 7th\n**Slot** weapon quality; **Price** +2 bonus; **Weight** —\n**Description**\nAn unholy weapon is imbued with unholy power. This power makes the weapon evil-aligned and thus bypasses the corresponding damage reduction. It deals an extra 2d6 points of damage against all creatures of good alignment. It bestows one permanent negative level on any good creature attempting to wield it. The negative level remains as long as the weapon is in hand and disappears when the weapon is no longer wielded. This negative level cannot be overcome in any way (including restoration spells) while the weapon is wielded.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, unholy blight, creator must be evil; **Price** —\n",
+ "facts": {
+  "aura": "moderate evocation",
+  "cl": "7th",
+  "slot": "weapon quality",
+  "price": "+2 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, unholy blight, creator must be evil",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/longsword",
+    "enhancement": 1
+   },
+   "name": "+1 unholy longsword",
+   "price": 18315,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee",
+    "ranged",
+    "ammunition"
+   ],
+   "features": [
+    {
+     "name": "Unholy",
+     "description": "An unholy weapon is imbued with unholy power. This power makes the weapon evil-aligned and thus bypasses the corresponding damage reduction. It deals an extra 2d6 points of damage against all creatures of good alignment.",
+     "descriptionOnly": "no path: the permanent negative level it bestows on a good creature wielding it is the wielder's own, judged at the table",
+     "adjustments": {
+      "melee.@this.bypasses": [
+       "evil"
+      ],
+      "melee.@this.damageDice[good]": "2d6"
+     }
+    }
+   ],
+   "bonus": 2,
+   "casterLevel": 7,
+   "aura": "moderate evocation"
+  }
+ }
+}

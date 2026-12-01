@@ -25,12 +25,18 @@ def book_of(item):
     return next((s for s in noticed if s['book'] == 'core-rulebook'), noticed[0] if noticed else None)
 
 
-items = [i for i in (json.load(open(p)) for p in sorted(glob.glob(os.path.join(HERE, 'parsed', 'item', category, '*.json'))))
+# each with its parsed file's own name as its slug: two items of one name (the Core Rulebook's tent and Ultimate
+# Equipment's) are two files, the second named for its book by the parser
+items = [dict(i, _slug=os.path.basename(p)[:-5]) for p, i in ((p, json.load(open(p))) for p in sorted(glob.glob(os.path.join(HERE, 'parsed', 'item', category, '*.json'))))
          if (book_of(i) or {}).get('book') == book]
+# the authoring keys an item by its name, or by its slug when the book has two of that name
+named = {}
+for i in items: named.setdefault(i['name'], []).append(i)
+for i in items: i['_key'] = i['_slug'] if len(named[i['name']]) > 1 else i['name']
 where = os.path.join(HERE, 'author', 'item', category, f'{book}.json')
 author = json.load(open(where)) if os.path.exists(where) else {}
-missing = [i['name'] for i in items if i['name'] not in author]
-extra = sorted(set(author) - {i['name'] for i in items})
+missing = [i['_key'] for i in items if i['_key'] not in author]
+extra = sorted(set(author) - {i['_key'] for i in items})
 if missing or extra:
     print('not written:', *(f'no authoring: {m}' for m in missing), *(f'authored but not of the book: {e}' for e in extra), sep='\n  ')
     sys.exit(1)
@@ -115,7 +121,7 @@ def default_example(item, data):
         g = grades[0]
         example['item'] = {'grade': g}
         example['name'] = f"{item['name']} +{g}" if re.fullmatch(r'\d+', g) else f"{item['name']} ({g})"
-        example['price'] = data['grades'][g]['price']
+        if data['grades'][g].get('price') is not None: example['price'] = data['grades'][g]['price']
     else:
         name = item['name']
         example['name'] = name[0].upper() + name[1:].lower() if category in ('weapon', 'armor', 'shield') else name
@@ -128,7 +134,7 @@ def default_example(item, data):
 written = skipped = 0
 os.makedirs(os.path.join(out, 'item', category), exist_ok=True)
 for item in items:
-    a = author[item['name']]
+    a = author[item['_key']]
     if a.get('skip'): skipped += 1; continue
     src = book_of(item)
     data = merge(read_data(item), a.get('data', {}))
@@ -144,7 +150,7 @@ for item in items:
                 f.pop('sla', None); f.pop('grantsFeat', None)
     cites.discard(src['book'])
     examples = a.get('examples') or [e for e in [default_example(item, data)] if e]
-    entry = {'id': f"item/{category}/{slug(item['name'])}", 'kind': 'item', 'name': item['name'],
+    entry = {'id': f"item/{category}/{item['_slug']}", 'kind': 'item', 'name': item['name'],
              **({'aliases': a['aliases']} if a.get('aliases') else {}),
              'source': {'book': src['book'], 'page': src['page'], 'url': item['url']},
              **({'cites': sorted(cites)} if cites else {}), 'schemaVersion': 1, 'text': item['text'],
@@ -152,7 +158,7 @@ for item in items:
              'facts': {k: v for k, v in (item.get('facts') or {}).items() if v is not None},
              **({'choices': a['choices']} if a.get('choices') else {}),
              'examples': examples, 'data': data}
-    with open(os.path.join(out, 'item', category, slug(item['name']) + '.json'), 'w') as fh:
+    with open(os.path.join(out, 'item', category, item['_slug'] + '.json'), 'w') as fh:
         fh.write(json.dumps(entry, indent=1, ensure_ascii=False) + '\n')
     written += 1
 print(f'{category} {book}: {written} items written' + (f', {skipped} left out' if skipped else ''))

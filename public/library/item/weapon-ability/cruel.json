@@ -1,0 +1,61 @@
+{
+ "id": "item/weapon-ability/cruel",
+ "kind": "item",
+ "name": "Cruel",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "138",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Cruel"
+ },
+ "schemaVersion": 1,
+ "text": "**Cruel**\n\n**Source** Ultimate Equipment pg. 138, Advanced Race Guide pg. 124\n**Aura** faint necromancy **CL** 5th\n**Slot** weapon quality; **Price** +1 bonus; **Weight** —\n**Description**\nWhen the wielder strikes a creature that is frightened, shaken, or panicked with a cruel weapon, that creature becomes sickened for 1 round. When the wielder uses the weapon to knock unconscious or kill a creature, he gains 5 temporary hit points that last for 10 minutes.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, cause fear, death knell; **Price** —\n",
+ "facts": {
+  "aura": "faint necromancy",
+  "cl": "5th",
+  "slot": "weapon quality",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, cause fear, death knell",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/longsword",
+    "enhancement": 1
+   },
+   "name": "+1 cruel longsword",
+   "price": 8315,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee",
+    "ranged"
+   ],
+   "features": [
+    {
+     "name": "Cruel",
+     "description": "When the wielder strikes a creature that is frightened, shaken, or panicked with a cruel weapon, that creature becomes sickened for 1 round. When the wielder uses the weapon to knock unconscious or kill a creature, he gains 5 temporary hit points that last for 10 minutes.",
+     "adjustments": {
+      "specialAttack": {
+       "name": "Cruel",
+       "description": "5 temporary hit points for 10 minutes after knocking unconscious or killing a creature with the weapon",
+       "active": false,
+       "adjustments": {
+        "tempHp": 5
+       }
+      }
+     },
+     "descriptionOnly": "no path: the sickened condition (1 round) of a frightened, shaken or panicked creature struck is the target's"
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 5,
+   "aura": "faint necromancy"
+  }
+ }
+}

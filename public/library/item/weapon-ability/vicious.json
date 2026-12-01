@@ -1,0 +1,55 @@
+{
+ "id": "item/weapon-ability/vicious",
+ "kind": "item",
+ "name": "Vicious",
+ "source": {
+  "book": "core-rulebook",
+  "page": "469",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Vicious"
+ },
+ "schemaVersion": 1,
+ "text": "**Vicious**\n\n**Source** Ultimate Equipment pg. 149, PRPG Core Rulebook pg. 469\n**Aura** moderate necromancy **CL** 9th\n**Slot** weapon quality; **Price** +1 bonus; **Weight** —\n**Description**\nThis special ability can only be placed on melee weapons. When a vicious weapon strikes an opponent, it creates a flash of disruptive energy that resonates between the opponent and the wielder. This energy deals an extra 2d6 points of damage to the opponent and 1d6 points of damage to the wielder.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, enervation; **Price** —\n",
+ "facts": {
+  "aura": "moderate necromancy",
+  "cl": "9th",
+  "slot": "weapon quality",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, enervation",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/longsword",
+    "enhancement": 1
+   },
+   "name": "+1 vicious longsword",
+   "price": 8315,
+   "expect": {
+    "melee.0.result.damage.expression": "1d8+1 +2d6"
+   }
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee"
+   ],
+   "features": [
+    {
+     "name": "Vicious",
+     "description": "When a vicious weapon strikes an opponent, it creates a flash of disruptive energy that resonates between the opponent and the wielder. This energy deals an extra 2d6 points of damage to the opponent and 1d6 points of damage to the wielder.",
+     "descriptionOnly": "no path: the 1d6 damage it deals its wielder on each hit is taken at the table",
+     "adjustments": {
+      "melee.@this.damageDice": "2d6"
+     }
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 9,
+   "aura": "moderate necromancy"
+  }
+ }
+}

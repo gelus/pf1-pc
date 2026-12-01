@@ -1,0 +1,343 @@
+{
+ "Cyclonic": {
+  "data": {
+   "ability": {
+    "appliesTo": [
+     "ranged",
+     "ammunition"
+    ],
+    "features": [
+     {
+      "name": "Cyclonic",
+      "description": "When the wielder makes a ranged attack with a cyclonic weapon, a sheath of whirling air surrounds the weapon or the ammunition fired and prevents the attack from being impaired by wind, water, and other liquid or gaseous environmental factors.",
+      "adjustments": {},
+      "descriptionOnly": "no number: the environment's penalties it ignores are the situation's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/composite-longbow",
+     "enhancement": 1
+    },
+    "name": "+1 cyclonic composite longbow",
+    "price": 18400,
+    "expect": {}
+   }
+  ]
+ },
+ "Dazzling": {
+  "data": {
+   "ability": {
+    "appliesTo": [
+     "ranged",
+     "ammunition"
+    ],
+    "only": {
+     "weapons": [
+      "firearms"
+     ],
+     "note": "firearms or firearm ammunition"
+    },
+    "features": [
+     {
+      "name": "Dazzling",
+      "description": "Whenever a dazzling weapon is fired, it emits an explosive flash that dazzles all foes adjacent to the bullet's path. This condition lasts a number of rounds equal to the weapon's enhancement bonus.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the foes dazzled are the others'"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/musket",
+     "enhancement": 1
+    },
+    "name": "+1 dazzling musket",
+    "price": 19800,
+    "expect": {}
+   }
+  ]
+ },
+ "Glitterwake": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Glitterwake",
+      "description": "Three times per day as a swift action, the wielder can activate a glitterwake weapon to cause her next ranged attack with the weapon to scatter a wake of glittering dust. All creatures affected by the dust take a –20 penalty on Stealth checks while the dust persists. Creatures in the area are dazzled unless they succeed at a DC 13 Will save.",
+      "adjustments": {
+       "specialAttack": {
+        "name": "Glitterwake",
+        "description": "the next ranged attack scatters glittering dust: –20 on Stealth of creatures within 10 feet of its path, DC 13 Will or dazzled",
+        "active": true,
+        "adjustments": {},
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      },
+      "descriptionOnly": "no path: the –20 on Stealth and the DC 13 Will save are the creatures'"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/composite-longbow",
+     "enhancement": 1
+    },
+    "name": "+1 glitterwake composite longbow",
+    "price": 18400,
+    "expect": {}
+   }
+  ]
+ },
+ "Interfering": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Interfering",
+      "description": "The wielder can make attacks of opportunity with an interfering weapon as if he threatened all spaces within the weapon's first range increment or 30 feet, whichever is closer.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the spaces threatened (30 feet) are played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/composite-longbow",
+     "enhancement": 1
+    },
+    "name": "+1 interfering composite longbow",
+    "price": 72400,
+    "expect": {}
+   }
+  ]
+ },
+ "Sniping (normal)": {
+  "data": {
+   "ability": {
+    "only": {
+     "note": "projectile weapons"
+    },
+    "features": [
+     {
+      "name": "Sniping (normal)",
+      "description": "The wielder of a sniping weapon gains a +5 competence bonus on Stealth checks to remain hidden after sniping with it.",
+      "adjustments": {
+       "skills.stealth.value[sniping]": {
+        "value": 5,
+        "type": "competence"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/composite-longbow",
+     "enhancement": 1
+    },
+    "name": "+1 sniping (normal) composite longbow",
+    "price": 4275,
+    "expect": {}
+   }
+  ]
+ },
+ "Sniping (improved)": {
+  "data": {
+   "ability": {
+    "only": {
+     "note": "projectile weapons"
+    },
+    "features": [
+     {
+      "name": "Sniping (improved)",
+      "description": "This special ability functions as sniping, except the wielder gains a +10 competence bonus on Stealth checks to remain hidden after sniping with the weapon.",
+      "adjustments": {
+       "skills.stealth.value[sniping]": {
+        "value": 10,
+        "type": "competence"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/composite-longbow",
+     "enhancement": 1
+    },
+    "name": "+1 sniping (improved) composite longbow",
+    "price": 9900,
+    "expect": {}
+   }
+  ]
+ },
+ "Sniping (greater)": {
+  "data": {
+   "ability": {
+    "only": {
+     "note": "projectile weapons"
+    },
+    "features": [
+     {
+      "name": "Sniping (greater)",
+      "description": "This special ability functions as sniping, except the wielder gains a +15 competence bonus on Stealth checks to remain hidden after sniping with the weapon.",
+      "adjustments": {
+       "skills.stealth.value[sniping]": {
+        "value": 15,
+        "type": "competence"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/composite-longbow",
+     "enhancement": 1
+    },
+    "name": "+1 sniping (greater) composite longbow",
+    "price": 19275,
+    "expect": {}
+   }
+  ]
+ },
+ "Sonic Boom": {
+  "data": {
+   "ability": {
+    "appliesTo": [
+     "ranged",
+     "ammunition"
+    ],
+    "only": {
+     "weapons": [
+      "firearms"
+     ],
+     "note": "firearms and firearm ammunition"
+    },
+    "features": [
+     {
+      "name": "Sonic Boom",
+      "description": "Attacks with a sonic boom weapon deal an additional 1d6 points of sonic damage to the target and 1d6 points of sonic damage to all creatures adjacent to the bullet's path. Creatures that take sonic damage from the boom must succeed at a DC 16 Fortitude save or be deafened for 1 minute.",
+      "adjustments": {
+       "melee.@this.damageDice": "1d6 sonic"
+      },
+      "descriptionOnly": "no path: the 1d6 sonic to creatures adjacent to the path and their DC 16 Fortitude save are theirs"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/musket",
+     "enhancement": 1
+    },
+    "name": "+1 sonic boom musket",
+    "price": 33800,
+    "expect": {}
+   }
+  ]
+ },
+ "Spell Hurling": {
+  "data": {
+   "ability": {
+    "only": {
+     "weapons": [
+      "thrown"
+     ],
+     "note": "melee weapons designed to be thrown"
+    },
+    "features": [
+     {
+      "name": "Spell Hurling",
+      "description": "If the wielder has the spellstrike class feature, he can throw a spell hurling weapon to deliver a touch spell. If the spell hurling weapon hits, the touch spell targets the creature or object struck.",
+      "adjustments": {},
+      "descriptionOnly": "no number: the touch spell delivered is played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/dagger",
+     "enhancement": 1
+    },
+    "name": "+1 spell hurling dagger",
+    "price": 8302,
+    "expect": {}
+   }
+  ]
+ },
+ "Tailwind": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Tailwind",
+      "description": "The tailwind negates range penalties to the weapon's attack until it reaches the end of the wind's range (60 feet); each whole range increment beyond 60 feet applies a penalty to the attack as normal.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the range penalties negated within 60 feet are the situation's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/composite-longbow",
+     "enhancement": 1
+    },
+    "name": "+1 tailwind composite longbow",
+    "price": 32400,
+    "expect": {}
+   }
+  ]
+ },
+ "Veering": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Veering",
+      "description": "Attacks with a veering weapon ignore a target's bonus to AC from partial cover and reduce the target's bonus to AC from cover and soft cover by 2.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the target's cover bonus lowered by 2 is the target's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/composite-longbow",
+     "enhancement": 1
+    },
+    "name": "+1 veering composite longbow",
+    "price": 8400,
+    "expect": {}
+   }
+  ]
+ }
+}

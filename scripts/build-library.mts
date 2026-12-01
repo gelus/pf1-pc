@@ -23,6 +23,9 @@ const filesUnder = (dir: string): string[] => {
   return found;
 };
 
+// --lenient: an entry with a problem is left out of the index, told, instead of the index not being written. for
+// authoring side by side only (npm run library -- --lenient); the checks and npm test hold the whole library
+const LENIENT = process.argv.includes('--lenient');
 const books = JSON.parse(readFileSync(join(root, 'books.json'), 'utf8')) as {[code: string]: unknown};
 const problems: string[] = [];
 const entries: LibraryEntryBase[] = [];
@@ -36,9 +39,10 @@ for (const kind of LIBRARY_KINDS) {
       problems.push(`${file}: not JSON (${(error as Error).message})`);
       continue;
     }
-    problems.push(...entryShapeProblems(entry, file));
-    for (const book of booksOf(entry)) if (!(book in books)) problems.push(`${file}: its book ${book} is not in books.json`);
-    entries.push(entry);
+    const own = [...entryShapeProblems(entry, file), ...booksOf(entry).filter(book => !(book in books)).map(book => `${file}: its book ${book} is not in books.json`)];
+    problems.push(...own);
+    // (--lenient, while several hands author at once: an entry out of shape is left out and told, not the whole index)
+    if (!own.length || !LENIENT) entries.push(entry);
   }
 }
 const ids = new Set<string>();
@@ -46,7 +50,9 @@ for (const entry of entries) {
   if (ids.has(entry.id)) problems.push(`${entry.id}: two entries have this id`);
   ids.add(entry.id);
 }
-if (problems.length) {
+if (problems.length && LENIENT) {
+  console.error(`library: ${problems.length} problem${problems.length > 1 ? 's' : ''}, those entries left out (--lenient)\n  ${problems.join('\n  ')}`);
+} else if (problems.length) {
   console.error(`library: ${problems.length} problem${problems.length > 1 ? 's' : ''}\n  ${problems.join('\n  ')}`);
   process.exit(1);
 }

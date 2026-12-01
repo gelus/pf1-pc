@@ -1,0 +1,729 @@
+{
+ "Angelskin": {
+  "data": {
+   "material": {
+    "appliesTo": [
+     "armor"
+    ],
+    "price": {
+     "byArmor": {
+      "light": 1000,
+      "medium": 2000
+     }
+    },
+    "masterwork": true,
+    "features": [
+     {
+      "name": "Angelskin",
+      "description": "The preserved skin of an angel retains a portion of celestial grace and can be crafted into leather, hide, or studded leather armor. Angelskin radiates a moderate good aura that masks malign auras. Any evil aura radiated by the wearer is reduced in strength by 10 Hit Dice. Auras reduced below 1 Hit Die can’t be detected by means such as detect evil; the creature doesn’t detect as evil, though this has no effect on other aspects of the creature’s alignment. For example, a weak chaotic creature wearing angelskin armor detects as chaotic, but not evil.\n\nSpells and supernatural abilities that have special effects when cast on or used against creatures with evil alignments (even beneficial effects) have a 20% chance of treating an evil wearer as neutral instead. Ongoing effects such as smite evil make this roll the first time they are used against the creature; if the effect treats the target as neutral, it does so for the remainder of the effect’s duration. If the ongoing effect applies to an area and the wearer leaves that area, the percentage chance should be rolled again. Permanent magic items such as holy weapons always treat the wearer as evil. Armor constructed from angelskin is always of masterwork quality; the masterwork cost is included in the prices given below.\n\nAngelskin has 5 hit points per inch of thickness and hardness 5.\n\n| **Type of Angelskin Item** | **Item Price Modifier**\n| Light armor | +1,000 gp\n| Medium armor | +2,000 gp",
+      "adjustments": {},
+      "descriptionOnly": "no path: an evil wearer's aura reduced by 10 Hit Dice, and a 20% chance of being treated as neutral, are judged at the table; 5 hit points per inch, hardness 5"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/leather"
+    },
+    "name": "Angelskin leather",
+    "price": 1010,
+    "expect": {}
+   }
+  ]
+ },
+ "Blood Crystal": {
+  "data": {
+   "material": {
+    "appliesTo": [
+     "weapon",
+     "ammunition"
+    ],
+    "price": {
+     "byUse": {
+      "unarmed": 1500,
+      "light": 1500,
+      "one-handed": 1500,
+      "two-handed": 1500,
+      "ranged": 1500
+     },
+     "ammunition": 30
+    },
+    "features": [
+     {
+      "name": "Blood Crystal",
+      "description": "Mysterious radiation deep below the surface of the earth warps once-ordinary quartz into bloodcraving stone. If an attack with a piercing or slashing blood crystal weapon hits a target suffering from a bleed effect, the creature takes 1 additional point of damage from the attack as the blood crystal drains blood from the wound. This applies even if the creature was taking bleed damage before the attack with the blood crystal weapon. This does not increase the amount of the bleed effect.\n\nUnfed blood crystal has a pale pink hue, darkening toward deep crimson as it becomes saturated with blood. Piercing or slashing weapons composed entirely or partially of metal can be made from blood crystal. Unworked blood crystal has a value of 500 gp per pound. Weapons made with blood crystal have one-half the normal hit points. Armor and shields cannot be made of blood crystal, as they would feed on the wearer’s own wounds.\n\nBlood crystal has 10 hit points per inch of thickness and hardness 10.\n\n| **Type of Blood Crystal Item** | **Item Price Modifier**\n| Ammunition | +30 gp per item\n| Weapon | +1,500 gp",
+      "adjustments": {},
+      "descriptionOnly": "no path: 1 additional point of damage against a bleeding target (piercing or slashing weapons only), half the hit points; unworked 500 gp a pound; 10 hit points per inch, hardness 10"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword"
+    },
+    "name": "Blood crystal longsword",
+    "price": 1515,
+    "expect": {}
+   }
+  ]
+ },
+ "Bone": {
+  "data": {
+   "material": {
+    "appliesTo": [
+     "weapon",
+     "armor",
+     "shield"
+    ],
+    "price": {
+     "multiplier": 0.5
+    },
+    "features": [
+     {
+      "name": "Bone",
+      "description": "Bone can be used in place of wood and steel in weapons and armor. Other animal-based materials like horn, shell, and ivory also use the rules for bone weapon and armor. The cost of a bone weapon or bone armor is half the price of a normal weapon or armor of its type.\n\nLight and one-handed melee weapons, as well as twohanded weapons that deal bludgeoning damage only, can be crafted from bone. Hafted two-handed weapons such as spears can be crafted with bone tips, as can arrowheads. Other two-handed weapons cannot be constructed of bone.\n\nBone weapons have half the hardness of their base weapons and have the fragile weapon quality. Masterwork bone weapons also have the fragile quality, but magic bone weapons do not. Bone weapons take a –2 penalty on damage rolls (minimum 1 damage).\n\nStudded leather, scale mail, breastplates, and wooden shields can all be constructed using bone. Bone either replaces the metal components of the armor, or in the case of wooden shields, large pieces of bone or shell replace the wood.\n\nBone armor has hardness 5 and has the fragile armor quality. Masterwork bone armor also has the fragile quality, but magic bone armor does not. The armor/shield bonus of bone armor is reduced by 1, but in the case of studded leather, the armor check penalty is also reduced by 1 (to 0). Magically strengthened bone does not have the fragile quality or reduced armor/shield bonus.",
+      "adjustments": {
+       "melee.@this.damageBonus": -2
+      },
+      "descriptionOnly": "no path: bone armor's armor or shield bonus reduced by 1 (and studded leather's armor check penalty by 1), the fragile quality, half hardness (bone armor hardness 5), and what may be made of it; the –2 on damage has a minimum of 1"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword"
+    },
+    "name": "Bone longsword",
+    "price": 7.5,
+    "expect": {
+     "melee.0.result.damage.expression": "1d8-2"
+    }
+   },
+   {
+    "item": {
+     "base": "item/armor/studded-leather"
+    },
+    "name": "Bone studded leather",
+    "price": 12.5,
+    "expect": {}
+   }
+  ]
+ },
+ "Bronze": {
+  "data": {
+   "material": {
+    "appliesTo": [
+     "weapon",
+     "armor"
+    ],
+    "price": {},
+    "features": [
+     {
+      "name": "Bronze",
+      "description": "Before the advent of iron and steel, bronze ruled the world. This easily worked metal can be used in place of steel for both weapons and armor. For simplicity’s sake, similar or component metals such as brass, copper, or even tin can use the following rules, even though in reality bronze is both harder and more reliable than those metals.\n\nLight and one-handed weapons can be crafted from bronze. Likewise, spear points, arrowheads, and axe heads can be crafted from bronze, even those that are parts of twohanded weapons. Bronze is too weak to be used for twohanded weapons made entirely out of metal, and cannot typically be used to craft polearms, with the exception of the rhomphaia (see page 35).\n\nBronze weapons have the hardness of their base weapons but also have the fragile quality. Bronze weapons deal the same damage as steel weapons of the same type, and have the same cost and weight.\n\nBronze can be used to create any medium or light armor that are made entirely of metal or that have metal components. Bronze armor protects a creature as well as steel armor does, but it has the fragile quality. Bronze armor has the same cost and weight as normal steel armor of its type. Bronze armor has hardness 9. Magically strengthened bronze does not have the fragile quality and can be made into heavy armor.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the fragile quality, and bronze armor's hardness 9; it costs and weighs what steel does"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword"
+    },
+    "name": "Bronze longsword",
+    "price": 15,
+    "weight": 4,
+    "expect": {}
+   }
+  ]
+ },
+ "Darkleaf Cloth": {
+  "data": {
+   "material": {
+    "appliesTo": [
+     "armor"
+    ],
+    "price": {
+     "byArmor": {
+      "light": 750,
+      "medium": 1500
+     },
+     "perPound": 375
+    },
+    "masterwork": true,
+    "weight": 0.5,
+    "asf": -10,
+    "maxDex": 2,
+    "acp": 3,
+    "features": [
+     {
+      "name": "Darkleaf Cloth",
+      "description": "Darkleaf cloth is a special form of flexible material made by weaving together leaves and thin strips of bark from darkwood trees, then treating the resulting fabric with special alchemical processes. The resulting material is tough as cured hide but much lighter, making it an excellent material from which to create armor. Spell failure chances for armors made from darkleaf cloth decrease by 10% (to a minimum of 5%), maximum Dexterity bonuses increase by 2, and armor check penalties decrease by 3 (to a minimum of 0).\n\nAn item made from darkleaf cloth weighs half as much as the same item made from leather, furs, or hides. Items not primarily constructed of leather, fur, or hide are not meaningfully affected by being partially made of darkleaf cloth. As such, padded armor, leather armor, studded leather armor, and hide armor can be made out of darkleaf cloth (although other types of armor made of leather or hide might be possible). Because darkleaf cloth remains flexible, it cannot be used to construct rigid items such as shields or metal armors. Armors fashioned from darkleaf cloth are always masterwork items; the masterwork cost is included in the listed prices.\n\nDarkleaf cloth has 20 hit points per inch of thickness and hardness 10.\n\n| **Type of Darkleaf Cloth Item** | **Item Price Modifier**\n| Clothing | +500 gp\n| Light armor | +750 gp\n| Medium armor | +1,500 gp\n| Other items | +375 gp/lb.",
+      "adjustments": {},
+      "descriptionOnly": "no path: clothing +500 gp; a spell failure chance of 5% at least; 20 hit points per inch, hardness 10"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/leather"
+    },
+    "name": "Darkleaf cloth leather",
+    "price": 760,
+    "weight": 7.5,
+    "expect": {
+     "arcaneSpellFailureChance": 0,
+     "maxDexBonus": 8
+    }
+   }
+  ]
+ },
+ "Eel Hide": {
+  "data": {
+   "material": {
+    "appliesTo": [
+     "armor"
+    ],
+    "price": {
+     "byArmor": {
+      "light": 1200,
+      "medium": 1800
+     }
+    },
+    "masterwork": true,
+    "acp": 1,
+    "maxDex": 1,
+    "features": [
+     {
+      "name": "Eel Hide",
+      "description": "This supple material offers as much protection as leather, but is more flexible and resistant to electricity. Leather, hide, or studded leather armor can be produced with eel hide. The armor check penalty of such armor is reduced by 1 (to a minimum of 0) and the maximum Dexterity bonus of the armor is increased by 1. Additionally, wearing eel hide grants the wearer electricity resistance 2. Armor crafted from eel hide is always considered masterwork, and the masterwork costs are included in the listed prices.\n\nEel hide has the same hit points and hardness as leather.",
+      "adjustments": {
+       "energyResistance.electricity": 2
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/leather"
+    },
+    "name": "Eel hide leather",
+    "price": 1210,
+    "weight": 15,
+    "expect": {
+     "energyResistance.electricity": 2,
+     "maxDexBonus": 7
+    }
+   }
+  ]
+ },
+ "Elysian Bronze": {
+  "data": {
+   "material": {
+    "appliesTo": [
+     "weapon",
+     "ammunition",
+     "armor"
+    ],
+    "price": {
+     "byArmor": {
+      "light": 1000,
+      "medium": 2000,
+      "heavy": 3000
+     },
+     "byUse": {
+      "unarmed": 1000,
+      "light": 1000,
+      "one-handed": 1000,
+      "two-handed": 1000,
+      "ranged": 1000
+     },
+     "ammunition": 20
+    },
+    "features": [
+     {
+      "name": "Elysian Bronze",
+      "description": "First crafted in the deeps of time by the titans and bestowed as gifts to monster-slaying heroes among the lesser races, Elysian bronze retains the brazen coloration of its namesake but is as hard as steel. A weapon made of Elysian bronze adds a +1 bonus on weapon damage rolls against magical beasts and monstrous humanoids; this damage is multiplied on a critical hit. After a creature uses an Elysian bronze weapon to deal damage to a magical beast or monstrous humanoid, the wielder gains a +1 bonus on attack rolls against that specific creature type (for example, against chimeras, not all magical beasts) for the next 24 hours, or until the weapon deals damage to a different kind of magical beast or monstrous humanoid.\n\nArmor made of Elysian bronze also protects its wearer against the natural weapons or unarmed strikes of magical beasts and monstrous humanoids, providing damage reduction as if it were adamantine (1/— for light armor, 2/— for medium armor, or 3/— for heavy armor). It does not provide this protection against creatures of other types.\n\nElysian bronze has the same hit points and hardness as steel.\n\n| **Type of Elysian Bronze Item** | **Item Price Modifier**\n| Ammunition | +20 gp per item\n| Light armor | +1,000 gp\n| Medium armor | +2,000 gp\n| Heavy armor | +3,000 gp\n| Weapon | +1,000 gp",
+      "adjustments": {
+       "melee.@this.damageBonus[magical beasts]": 1,
+       "melee.@this.damageBonus[monstrous humanoids]": 1
+      },
+      "descriptionOnly": "no path: the +1 on attack rolls against a kind of creature it has damaged (24 hours), and armor's damage reduction 1/— light, 2/— medium, 3/— heavy against magical beasts and monstrous humanoids (a material's feature can't tell the armor's category, nor armor from a weapon)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword"
+    },
+    "name": "Elysian bronze longsword",
+    "price": 1015,
+    "expect": {}
+   }
+  ]
+ },
+ "Fire-Forged Steel": {
+  "data": {
+   "material": {
+    "appliesTo": [
+     "weapon",
+     "ammunition",
+     "armor"
+    ],
+    "price": {
+     "byArmor": {
+      "light": 1000,
+      "medium": 2500,
+      "heavy": 3000
+     },
+     "byUse": {
+      "unarmed": 600,
+      "light": 600,
+      "one-handed": 600,
+      "two-handed": 600,
+      "ranged": 600
+     },
+     "ammunition": 15
+    },
+    "masterwork": true,
+    "features": [
+     {
+      "name": "Fire-Forged Steel",
+      "description": "Dwarves stumbled across the secret of crafting fire-forged steel in an effort to make forge-friendly tools. It didn’t take them long to adapt its unique properties to arms and armor. Fire-forged steel channels heat in one direction to protect its wearer or wielder. When it is crafted into armor, heat is channeled away from the wearer, offering some limited protection. Armor crafted from fire-forged steel grants the wearer fire resistance 2.\n\nWeapons crafted from fire-forged steel similarly channel heat away from the wearer; this does not grant the wielder energy resistance. Instead, the blade absorbs and channels heat to the parts of the weapon that contact enemies. If the weapon is exposed to 10 points or more of fire damage (such as from an opponent’s fireball or by holding it in a campfire for 1 full round), the weapon adds +1d4 points of fire damage to its attacks for the next 2 rounds. If the wielder is wearing fire-forged armor and using a fire-forged weapon, this bonus damage increases to 1d6 points of fire damage and lasts for 4 rounds. This bonus damage does not stack with fire damage from weapon enhancements such as flaming.\n\nArmor or weapons made from fire-forged steel are always considered masterwork, and the masterwork costs are included in the listed prices.\n\nFire-forged steel has the same hit points and hardness as steel.\n\n| **Type of Fire-Forged Steel Item** | **Item Price Modifier**\n| Ammunition | +15 gp per item\n| Light armor | +1,000 gp\n| Medium armor | +2,500 gp\n| Heavy armor | +3,000 gp\n| Weapon | +600 gp",
+      "adjustments": {},
+      "descriptionOnly": "no path: armor's fire resistance 2 (a material's feature can't tell armor from a weapon, whose wielder gets none); a weapon's +1d4 fire (1d6 with fire-forged armor) for 2 rounds (4) after 10 points of fire"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword"
+    },
+    "name": "Fire-forged steel longsword",
+    "price": 615,
+    "expect": {}
+   },
+   {
+    "item": {
+     "base": "item/armor/chain-shirt"
+    },
+    "name": "Fire-forged steel chain shirt",
+    "price": 1100,
+    "expect": {}
+   }
+  ]
+ },
+ "Frost-Forged Steel": {
+  "data": {
+   "material": {
+    "appliesTo": [
+     "weapon",
+     "ammunition",
+     "armor"
+    ],
+    "price": {
+     "byArmor": {
+      "light": 1000,
+      "medium": 2500,
+      "heavy": 3000
+     },
+     "byUse": {
+      "unarmed": 600,
+      "light": 600,
+      "one-handed": 600,
+      "two-handed": 600,
+      "ranged": 600
+     },
+     "ammunition": 15
+    },
+    "masterwork": true,
+    "features": [
+     {
+      "name": "Frost-Forged Steel",
+      "description": "This material is the same substance as fire-forged steel with a subtle difference in the alignment of the metal during crafting. Instead of channeling heat away from the wearer, it channels heat toward the wearer. Frost-forged steel works similarly to fire-forged steel, except its effects apply to cold damage rather than fire damage. This means frost-forged steel weapons are less useful than their fire-forged counterparts, as there are few nonmagical sources of cold that can quickly imbue it with enough cold energy to deal bonus damage.\n\nArmor and weapons made from frost-forged steel are always considered masterwork, and the masterwork costs are included in the listed prices.\n\nFrost-forged steel has the same hit points and hardness as steel. Frost-forged steel costs the same as fire-forged steel.",
+      "adjustments": {},
+      "descriptionOnly": "no path: as fire-forged steel with cold: armor's cold resistance and a weapon's cold damage after cold exposure"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt"
+    },
+    "name": "Frost-forged steel chain shirt",
+    "price": 1100,
+    "expect": {}
+   }
+  ]
+ },
+ "Gold": {
+  "data": {
+   "material": {
+    "appliesTo": [
+     "weapon",
+     "armor"
+    ],
+    "price": {
+     "multiplier": 10
+    },
+    "weight": 1.5,
+    "acp": -2,
+    "features": [
+     {
+      "name": "Gold",
+      "description": "Typically only used for ceremonial weapons and armor and for display, metal equipment made from gold is fragile, heavy, and expensive.\n\nOften golden armor is gold-plated rather than constructed entirely from gold. Gold-plated items triple the base price of weapons and armor and have the same properties as the item the gold is plating. Items constructed purely of gold cost 10 times the normal price for items of their type. G old items weigh 50% more than typical weapons or armor of their type.\n\nGold is often too soft to hold a decent edge, but light weapons that deal piercing or slashing damage can be constructed of gold or some nearly gold alloy. They take a –2 penalty on damage rolls (minimum 1 damage).\n\nGold weapons have half the hardness of their base weapons and also have the fragile quality.\n\nGold can be fashioned into light or medium metal armor. The softness and the weight of the metal decrease the armor/ shield bonus by 2, and increase the armor check penalty by 2. Gold armor has hardness 5 and the fragile quality. Magically strengthened gold is the equivalent of steel and can be made into any armor or weapon that can be made of steel.",
+      "adjustments": {
+       "melee.@this.damageBonus": -2
+      },
+      "descriptionOnly": "no path: gold armor's armor bonus decreased by 2; gold-plated items triple the base price instead (priced here as made purely of gold, 10 times); half hardness, the fragile quality, armor hardness 5; the –2 on damage has a minimum of 1"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/dagger"
+    },
+    "name": "Gold dagger",
+    "price": 20,
+    "weight": 1.5,
+    "expect": {}
+   },
+   {
+    "item": {
+     "base": "item/armor/chain-shirt"
+    },
+    "name": "Gold chain shirt",
+    "price": 1000,
+    "weight": 37.5,
+    "expect": {
+     "armorCheckPenalty": -4
+    }
+   }
+  ]
+ },
+ "Greenwood": {
+  "data": {
+   "material": {
+    "appliesTo": [
+     "weapon",
+     "shield"
+    ],
+    "price": {
+     "perPound": 50
+    },
+    "masterwork": "added",
+    "features": [
+     {
+      "name": "Greenwood",
+      "description": "The secret of greenwood lies in its harvesting. Each length is taken, with leaves still attached, from a tree animated by a treant and cut with care to avoid the death of the tree. A dryad then speaks to and shapes the wood, coaxing the living green of the leaves into the grain of the wood itself. The resulting wood remains alive as long as it is doused with at least one gallon of water (plus 1 gallon for every 10 pounds of the item’s weight) once per week and allowed to rest for an hour in contact with fertile soil. Any wooden or mostly wooden item (such as a bow or spear) made from greenwood is considered a masterwork item. Items not normally made of wood or only partially of wood (such as a battleaxe or a mace) either cannot be made from greenwood or do not gain any special benefit from being made of greenwood.\n\nWhen damp and in contact with fertile soil, living greenwood heals damage to itself at a rate of 1 hit point per hour, even repairing breaks and regrowing missing pieces. If the weapon has the broken condition, it is repaired during the first hour of contact with fertile soil. Greenwood items take only one-quarter damage from fire.\n\nGreenwood can be altered or enhanced with wood-shaping magic such as ironwood, shape wood, and warp wood. The duration of any such effect on a greenwood item is doubled. To determine the price of a greenwood item, use the original weight but add 50 gp per pound to the price of a masterwork version of that item. Items made from darkwood cannot be made into greenwood.\n\nGreenwood has the same hit points and hardness as wood.",
+      "adjustments": {},
+      "descriptionOnly": "no path: it heals 1 hit point an hour, takes one-quarter damage from fire, and doubles the duration of wood-shaping magic on it; its upkeep of water"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/quarterstaff"
+    },
+    "name": "Greenwood quarterstaff",
+    "price": 800,
+    "weight": 4,
+    "expect": {}
+   }
+  ]
+ },
+ "Griffon Mane": {
+  "data": {
+   "material": {
+    "appliesTo": [
+     "armor"
+    ],
+    "price": {
+     "byArmor": {
+      "light": 200
+     },
+     "perPound": 50
+    },
+    "features": [
+     {
+      "name": "Griffon Mane",
+      "description": "This rough-spun cloth, ranging in color from golden-brown to brown-black, is woven from the mane of leonine magical beasts, primarily griffons but also chimeras and manticores, and is exceptionally strong and light. Wearing a cloak, robe, clothing outfit, or padded or quilted armor made from griffon mane grants a +2 competence bonus on Fly checks. If an item made of griffon mane is magically given the ability to fly, the cost to add that specific magical property is reduced by 10%, though this does not reduce the cost of any other abilities the item has.\n\nGriffon mane has twice the number of hit points of normal cloth and hardness 1.\n\n| **Type of Griffon Mane Item** | **Item Price Modifier**\n| Light armor | +200 gp\n| Other items | +50 gp/lb.",
+      "adjustments": {
+       "skills.fly.value": {
+        "value": 2,
+        "type": "competence"
+       }
+      },
+      "descriptionOnly": "no path: 10% off adding flight to it; twice the hit points of cloth, hardness 1"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/padded"
+    },
+    "name": "Griffon mane padded",
+    "price": 205,
+    "weight": 10,
+    "expect": {
+     "skills.fly.value": 2
+    }
+   }
+  ]
+ },
+ "Living Steel": {
+  "data": {
+   "material": {
+    "appliesTo": [
+     "weapon",
+     "ammunition",
+     "armor",
+     "shield"
+    ],
+    "price": {
+     "byArmor": {
+      "light": 500,
+      "medium": 1000,
+      "heavy": 1500,
+      "shield": 100
+     },
+     "byUse": {
+      "unarmed": 500,
+      "light": 500,
+      "one-handed": 500,
+      "two-handed": 500,
+      "ranged": 500
+     },
+     "ammunition": 10
+    },
+    "features": [
+     {
+      "name": "Living Steel",
+      "description": "Some trees suck up potent minerals through their roots the same way others draw water from the ground. Though these trees blunt saws and axes used to hew them and shrug off fire, they eventually succumb to time or the elements. When properly harvested, these fallen trees produce nuggets of a metal called living steel. This glossy green metal slowly repairs itself. An item made from living steel repairs damage to itself at a rate of 2 hit points per day, or 1 hit point per day if it has the broken condition. Items not primarily of metal are not meaningfully affected by being partially made of living steel.\n\nArmor and shields made from living steel can damage metal weapons that strike them. Whenever the wielder of a metal weapon rolls a natural 1 on an attack roll against a creature wearing living steel armor or wielding a living steel shield, the item must make a DC 20 Fortitude save or gain the broken condition. If the weapon already has the broken condition, it is instead destroyed. Living steel cannot damage adamantine weapons in this way.\n\nLiving steel has 35 hit points per inch of thickness and hardness 15.\n\n| **Type of Living Steel Item** | **Item Price Modifier**\n| Ammunition | +10 gp per item\n| Light armor | +500 gp\n| Medium armor | +1,000 gp\n| Heavy armor | +1,500 gp\n| Weapon | +500 gp\n| Shield | +100 gp\n| Other items | +250 gp/lb.",
+      "adjustments": {},
+      "descriptionOnly": "no path: it repairs 2 hit points a day (1 broken); a metal weapon rolling a natural 1 against it saves (Fortitude DC 20) or is broken; other items +250 gp a pound; 35 hit points per inch, hardness 15"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword"
+    },
+    "name": "Living steel longsword",
+    "price": 515,
+    "expect": {}
+   },
+   {
+    "item": {
+     "base": "item/shield/heavy-steel"
+    },
+    "name": "Living steel heavy steel",
+    "price": 120,
+    "expect": {}
+   }
+  ]
+ },
+ "Obsidian": {
+  "data": {
+   "material": {
+    "appliesTo": [
+     "weapon",
+     "ammunition"
+    ],
+    "price": {
+     "multiplier": 0.5
+    },
+    "weight": 0.75,
+    "features": [
+     {
+      "name": "Obsidian",
+      "description": "This black volcanic glass is extremely sharp, and can be shaped into a variety of weapons that deal piercing and slashing damage. Bits of obsidian inserted into a length of tempered wood create effective swords called terbutjes (see page 38).\n\nObsidian weapons cost half as much as base items of their type, and weigh 75% of what base items of their type do.\n\nObsidian can be used to craft light and one-handed weapons that deal piercing or slashing damage, as well as spear tips and arrowheads.\n\nObsidian weapons have half the hardness of their base weapons and have the fragile quality.\n\nThe fragile glass nature of obsidian is perfect for creating sharp points and blades, but those same qualities make it unsuitable for creating armor. Armor cannot be constructed from obsidian. Magically strengthened obsidian does not have the fragile quality, and can be made into any armor or weapon that can be made of stone.",
+      "adjustments": {},
+      "descriptionOnly": "no path: half hardness and the fragile quality; only light and one-handed piercing or slashing weapons, spear tips and arrowheads"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/dagger"
+    },
+    "name": "Obsidian dagger",
+    "price": 1,
+    "weight": 0.75,
+    "expect": {}
+   }
+  ]
+ },
+ "Stone": {
+  "data": {
+   "material": {
+    "appliesTo": [
+     "weapon",
+     "ammunition"
+    ],
+    "price": {
+     "multiplier": 0.25
+    },
+    "weight": 0.75,
+    "features": [
+     {
+      "name": "Stone",
+      "description": "Stone Age weapons almost always utilize stone in some way. From rocks lashed to wooden hafts to create early maces and axes, to flint knives and stone arrowheads, these primitive weapons are still deadly.\n\nStone weapons cost a quarter as much as base items of their type, and weigh 75% of what base items of their type do.\n\nLight and one-handed bludgeoning weapons, spears, axes, daggers, and arrowheads can all be made of stone.\n\nWeapons made of stone have half the hardness of their base weapons, and have the fragile condition. With a few exceptions (such as stoneplate, see page 14), armor cannot usually be constructed from stone. Magically strengthened stone does not have the fragile quality.",
+      "adjustments": {},
+      "descriptionOnly": "no path: half hardness and the fragile quality; only light and one-handed bludgeoning weapons, spears, axes, daggers and arrowheads"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/light-mace"
+    },
+    "name": "Stone light mace",
+    "price": 1.25,
+    "weight": 3,
+    "expect": {}
+   }
+  ]
+ },
+ "Viridium": {
+  "data": {
+   "material": {
+    "appliesTo": [
+     "weapon",
+     "ammunition"
+    ],
+    "price": {
+     "byUse": {
+      "unarmed": 200,
+      "light": 200,
+      "one-handed": 200,
+      "two-handed": 200,
+      "ranged": 200
+     },
+     "ammunition": 20
+    },
+    "features": [
+     {
+      "name": "Viridium",
+      "description": "This deep green volcanic glass is similar to obsidian but is formed when molten rock is tainted with anomalous trace minerals from deep beneath the earth whose emanations are toxic to living things. It can be fragmented to razor sharpness, but even a tiny amount of viridium contacting the bloodstream can pass on a wasting sickness.\n\nAny successful hit with a viridium weapon causes the target to contract leprosy (Fortitude DC 12 negates). On a successful critical hit, a tiny fragment of viridium breaks off within the target, affecting it as though with greenblood oil (Fortitude DC 13 negates).\n\nA creature carrying a viridium weapon must save every 24 hours or contract leprosy unless the weapon is kept inside an extradimensional space (such as an efficient quiver) or a scabbard lined with lead.\n\nOozes, plants, and outsiders are immune to the deadly emanations of viridium.\n\nViridium weapons have half the hardness of their base weapon and have the fragile quality. Viridium can be magically strengthened at an additional cost of +1,000 gp for a weapon or +20 gp for ammunition. This removes the fragile quality from the item but does not otherwise affect its abilities.\n\n| **Type of Viridium Item** | **Item Price Modifier**\n| Ammunition | +20 gp per item\n| Weapon | +200 gp",
+      "adjustments": {},
+      "descriptionOnly": "no path: a hit gives leprosy (Fortitude DC 12), a critical greenblood oil (DC 13); half hardness and the fragile quality; magically strengthened +1,000 gp (+20 ammunition)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword"
+    },
+    "name": "Viridium longsword",
+    "price": 215,
+    "expect": {}
+   }
+  ]
+ },
+ "Whipwood": {
+  "data": {
+   "material": {
+    "appliesTo": [
+     "weapon"
+    ],
+    "price": {
+     "byUse": {
+      "unarmed": 500,
+      "light": 500,
+      "one-handed": 500,
+      "two-handed": 500,
+      "ranged": 500
+     }
+    },
+    "features": [
+     {
+      "name": "Whipwood",
+      "description": "Vanara woodworkers craft this extremely flexible material in a time-consuming process. Whipwood is actually a composite of several bendable wooden fibers woven and fused together to form a flexible but sturdy unit. Only wooden weapons or weapons with wooden hafts (such as axes and spears) can be made out of whipwood. A creature wielding a whipwood weapon gains a +2 bonus to its CMD when defending against sunder attempts against the weapon. A whipwood weapon’s hit points increase by +5. Whipwood loses its special qualities if under the effect of an ironwood spell. Whipwood weapons cost 500 gp more than normal weapons of their type.",
+      "adjustments": {
+       "cmd[sunder]": 2
+      },
+      "descriptionOnly": "no path: its hit points +5"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/quarterstaff"
+    },
+    "name": "Whipwood quarterstaff",
+    "price": 500,
+    "expect": {}
+   }
+  ]
+ },
+ "Wyroot": {
+  "data": {
+   "material": {
+    "appliesTo": [
+     "weapon"
+    ],
+    "price": {
+     "byUse": {
+      "unarmed": 1000,
+      "light": 1000,
+      "one-handed": 1000,
+      "two-handed": 1000
+     }
+    },
+    "features": [
+     {
+      "name": "Wyroot",
+      "description": "The root of the wyrwood tree has a peculiar quality. When a weapon constructed of wyroot confirms a critical hit, it absorbs some of the life force of the creature hit. The creature hit is unharmed and the wyroot weapon gains 1 life point. As a swift action, a wielder with a ki pool or an arcane pool can absorb 1 life point from the wyrwood weapon and convert it into either 1 ki point or 1 arcane pool point. A wyroot weapon can gain at most 1 life point per day and hold up to 1 life point at a time. More powerful wyroot weapons can gain up to 3 life points per day and hold up to 3 life points at a time. Any unspent life points dissipate at dusk. A creature can convert life points from only one wyroot weapon per day.\n\nWyroot can be used to construct any melee weapon made entirely of wood or with a wooden haft. Constructing a weapon that can hold 1 life point increases the cost by 1,000 gp; constructing one that can hold up to 2 life points increases the cost by 2,000 gp; and constructing one that can hold up to 3 life points increases the cost by 4,000 gp.",
+      "adjustments": {},
+      "descriptionOnly": "no path: life points gained on a confirmed critical, turned into ki or arcane pool points; priced for 1 life point (+2,000 gp to hold 2, +4,000 gp to hold 3)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/quarterstaff"
+    },
+    "name": "Wyroot quarterstaff",
+    "price": 1000,
+    "expect": {}
+   }
+  ]
+ }
+}

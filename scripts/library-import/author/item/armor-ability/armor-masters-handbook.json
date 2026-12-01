@@ -1,0 +1,851 @@
+{
+ "Advancing": {
+  "data": {
+   "ability": {
+    "only": {
+     "armorCategories": [
+      "heavy"
+     ]
+    },
+    "features": [
+     {
+      "name": "Advancing",
+      "description": "Once per round when the wearer of a suit of advancing armor reduces an opponent to 0 hit points or fewer with a melee attack, she can immediately move up to 10 feet as a free action.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the 10 feet moved is played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/full-plate",
+     "enhancement": 1
+    },
+    "name": "+1 advancing full plate",
+    "price": 5650,
+    "expect": {}
+   }
+  ]
+ },
+ "Arrow-collecting": {
+  "data": {
+   "ability": {
+    "only": {
+     "armorCategories": [
+      "medium"
+     ]
+    },
+    "features": [
+     {
+      "name": "Arrow-collecting",
+      "description": "Armor with the arrow-collecting special ability grants the wearer a 20% miss chance against ranged projectile attacks. Arrow-collecting armor can hold up to 5 pieces of ammunition in this fashion. As a standard action, the wearer can shoot all collected projectiles at a single target within 30 feet.",
+      "adjustments": {
+       "concealment[ranged projectile attacks]": 20
+      },
+      "descriptionOnly": "no path: the projectiles collected (up to 5) and shot back (30 feet) are played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/breastplate",
+     "enhancement": 1
+    },
+    "name": "+1 arrow-collecting breastplate",
+    "price": 16350,
+    "expect": {}
+   }
+  ]
+ },
+ "Assiduous": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Assiduous",
+      "description": "When the wielder of an assiduous shield fights defensively or uses the total defense action, the shield's mirrored surface provides protection against gaze attacks, rendering the wielder immune to their effects. If she succeeds at the save by 5 or more, she can reflect the gaze back on the attacker, though the attacker receives a +5 bonus if it is normally immune to its own gaze.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the immunity to gaze attacks while fighting defensively (an immunity no option can gate) and the reflected gaze's +5 are judged at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/shield/heavy-steel",
+     "enhancement": 1
+    },
+    "name": "+1 assiduous heavy steel",
+    "price": 4170,
+    "expect": {}
+   }
+  ]
+ },
+ "Balanced": {
+  "data": {
+   "ability": {
+    "only": {
+     "armorCategories": [
+      "medium"
+     ]
+    },
+    "features": [
+     {
+      "name": "Balanced",
+      "description": "As an immediate action, the wearer of a suit of balanced armor can reduce the enhancement bonus of the armor to gain an equal enhancement bonus on one type of saving throw (Fortitude, Reflex, or Will) designated when the armor is created.",
+      "adjustments": {
+       "saves.{choice:save}": {
+        "value": "{stacks}",
+        "type": "enhancement"
+       },
+       "armorEnhancement": "-{stacks}"
+      },
+      "stacks": {
+       "current": 0,
+       "max": 5,
+       "label": "enhancement moved to the save"
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/breastplate",
+     "enhancement": 1
+    },
+    "name": "+1 balanced breastplate",
+    "price": 4350,
+    "expect": {},
+    "choices": {
+     "save": "will"
+    }
+   }
+  ],
+  "choices": [
+   {
+    "id": "save",
+    "kind": "text",
+    "label": "the saving throw it is designated for",
+    "options": [
+     "fort",
+     "ref",
+     "will"
+    ]
+   }
+  ]
+ },
+ "Bastion": {
+  "data": {
+   "ability": {
+    "only": {
+     "shieldCategories": [
+      "heavy",
+      "tower"
+     ]
+    },
+    "features": [
+     {
+      "name": "Bastion",
+      "description": "Whenever the wielder of a bastion shield fails a Will saving throw against a mind-affecting effect, the shield suppresses this effect for a number of rounds equal to its enhancement bonus. During this time, the bastion shield loses its enhancement bonus.",
+      "adjustments": {},
+      "descriptionOnly": "no number: the effect suppressed is played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/shield/heavy-steel",
+     "enhancement": 1
+    },
+    "name": "+1 bastion heavy steel",
+    "price": 25170,
+    "expect": {}
+   }
+  ]
+ },
+ "Cushioned": {
+  "data": {
+   "ability": {
+    "only": {
+     "note": "armor made primarily from cloth and padding"
+    },
+    "features": [
+     {
+      "name": "Cushioned",
+      "description": "Armor with this special ability reduces the damage its wearer takes from falling as if the distance were 20 feet less.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the falling damage lessened (20 feet) is rolled at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/padded",
+     "enhancement": 1
+    },
+    "name": "+1 cushioned padded",
+    "price": 2155,
+    "expect": {}
+   }
+  ]
+ },
+ "Dread Wing": {
+  "data": {
+   "ability": {
+    "only": {
+     "weapons": [],
+     "note": "full-plate armor or Hellknight armor"
+    },
+    "features": [
+     {
+      "name": "Dread Wing",
+      "description": "As an immediate action, the wearer of a suit of dread wing armor can order it to reconfigure itself as a pair of immense dragon's wings. These wings grant the armor's wearer a fly speed of 60 feet (average maneuverability) and can be used as secondary natural weapons. These bladed wings each deal 1d6 points of damage for a Medium wearer. While the wings are unfurled, a suit of dread wing armor's total armor bonus decreases by half.",
+      "adjustments": {
+       "specialQuality": {
+        "name": "Dread Wing",
+        "description": "wings unfurled: fly 60 feet (average), two wing attacks (1d6), the armor's bonus halved",
+        "active": false,
+        "adjustments": {
+         "speed.fly": {
+          "value": 60,
+          "mode": "max"
+         },
+         "flyManeuverability": "average",
+         "melee": {
+          "name": "Wing",
+          "type": "natural",
+          "damage": "1d6",
+          "damageType": [
+           "S"
+          ],
+          "secondary": true,
+          "count": 2,
+          "toHitAbility": "str",
+          "damageAbility": "str"
+         }
+        }
+       }
+      },
+      "descriptionOnly": "no path: the armor bonus halved while unfurled (no adjustment halves AC)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/full-plate",
+     "enhancement": 1
+    },
+    "name": "+1 dread wing full plate",
+    "price": 37650,
+    "expect": {}
+   }
+  ]
+ },
+ "Folding": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Folding",
+      "description": "As a move action, the wearer of a folding shield can change the shield from its current form into a buckler, heavy shield, or tower shield.",
+      "adjustments": {},
+      "descriptionOnly": "no number: its form is played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/shield/heavy-steel",
+     "enhancement": 1
+    },
+    "name": "+1 folding heavy steel",
+    "price": 4170,
+    "expect": {}
+   }
+  ]
+ },
+ "Heraldic": {
+  "data": {
+   "ability": {
+    "only": {
+     "shieldCategories": [
+      "heavy",
+      "tower"
+     ]
+    },
+    "features": [
+     {
+      "name": "Heraldic",
+      "description": "A shield with the heraldic special ability counts as a banner for the purposes of a cavalier's banner class feature, and as a holy symbol for any creature that worships a deity.",
+      "adjustments": {},
+      "descriptionOnly": "no number: it counts as a banner and holy symbol"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/shield/heavy-steel",
+     "enhancement": 1
+    },
+    "name": "+1 heraldic heavy steel",
+    "price": 4170,
+    "expect": {}
+   }
+  ]
+ },
+ "Locksmith": {
+  "data": {
+   "ability": {
+    "only": {
+     "armorCategories": [
+      "light"
+     ]
+    },
+    "features": [
+     {
+      "name": "Locksmith",
+      "description": "A suit of locksmith armor does not apply its armor check penalty to its wearer's Disable Device checks. At will, the wearer can extend from her fingertips small wires that function as masterwork thieves' tools. Additionally, locksmith armor allows the wearer to transfer some or all of the armor's enhancement bonus to the wearer's Disable Device checks as an enhancement bonus.",
+      "adjustments": {
+       "skills.disable device.value": {
+        "value": "{stacks}",
+        "type": "enhancement"
+       },
+       "armorEnhancement": "-{stacks}"
+      },
+      "stacks": {
+       "current": 0,
+       "max": 5,
+       "label": "enhancement moved to Disable Device"
+      },
+      "descriptionOnly": "no path: the armor check penalty left off Disable Device (no path takes a penalty off one skill)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 locksmith chain shirt",
+    "price": 7750,
+    "expect": {}
+   }
+  ]
+ },
+ "Mastering": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Mastering",
+      "description": "A character with the weapon training class feature who wields a mastering shield applies his highest weapon training bonus on attack rolls and damage rolls for shield bashes made with the shield.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the weapon training bonus on its bash is the class feature's, judged at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/shield/heavy-steel",
+     "enhancement": 1
+    },
+    "name": "+1 mastering heavy steel",
+    "price": 9170,
+    "expect": {}
+   }
+  ]
+ },
+ "Mental Focus": {
+  "data": {
+   "ability": {
+    "only": {
+     "armorCategories": [
+      "medium"
+     ]
+    },
+    "features": [
+     {
+      "name": "Mental Focus",
+      "description": "Armor enhanced with the mental focus special ability grants its wearer a +2 enhancement bonus on concentration checks. If the wearer has the mental focus occultist class feature, once per day he can also spend 1 hour attuning himself to the armor to gain 1 additional point of mental focus.",
+      "adjustments": {
+       "spells.*.concentration": {
+        "value": 2,
+        "type": "enhancement"
+       }
+      },
+      "descriptionOnly": "no path: the point of mental focus is the occultist's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/breastplate",
+     "enhancement": 1
+    },
+    "name": "+1 mental focus breastplate",
+    "price": 4350,
+    "expect": {}
+   }
+  ]
+ },
+ "Phantasmal": {
+  "data": {
+   "ability": {
+    "only": {
+     "armorCategories": [
+      "light"
+     ]
+    },
+    "features": [
+     {
+      "name": "Phantasmal",
+      "description": "Three times per day, the wearer of a suit of phantasmal armor can leave an illusory afterimage of herself in a square she occupied as part of a move action. The illusory double has an AC equal to 12 + the enhancement bonus of the phantasmal armor.",
+      "adjustments": {
+       "specialQuality": {
+        "name": "Phantasmal",
+        "description": "an illusory double left behind: it flanks, AC 12 + the armor's enhancement",
+        "active": true,
+        "adjustments": {},
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      },
+      "descriptionOnly": "no path: the double's AC is its own"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 phantasmal chain shirt",
+    "price": 9250,
+    "expect": {}
+   }
+  ]
+ },
+ "Phase Lurching": {
+  "data": {
+   "ability": {
+    "only": {
+     "armorCategories": [
+      "light"
+     ]
+    },
+    "features": [
+     {
+      "name": "Phase Lurching",
+      "description": "The wearer of phase lurching armor has the ability to pass through walls or material obstacles once per day as a move action. The wall or obstacle can be up to 5 feet thick.",
+      "adjustments": {
+       "specialQuality": {
+        "name": "Phase Lurching",
+        "description": "pass through a wall up to 5 feet thick",
+        "active": true,
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      },
+      "descriptionOnly": "no path: the wall passed through is played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 phase lurching chain shirt",
+    "price": 10350,
+    "expect": {}
+   }
+  ]
+ },
+ "Radiant Flight": {
+  "data": {
+   "ability": {
+    "only": {
+     "armorCategories": [
+      "heavy"
+     ]
+    },
+    "features": [
+     {
+      "name": "Radiant Flight",
+      "description": "On command, the wearer of a suit of radiant flight armor can conjure a pair of batlike wings from her back that shed light like a torch. These wings grant a fly speed of 30 (poor maneuverability) for 10 minutes per day.",
+      "adjustments": {
+       "specialQuality": {
+        "name": "Radiant Flight",
+        "description": "batlike wings: fly 30 feet (poor)",
+        "active": false,
+        "adjustments": {
+         "speed.fly": {
+          "value": 30,
+          "mode": "max"
+         },
+         "flyManeuverability": "poor"
+        },
+        "charges": {
+         "total": 10,
+         "current": 10,
+         "per": "day",
+         "label": "minutes"
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/full-plate",
+     "enhancement": 1
+    },
+    "name": "+1 radiant flight full plate",
+    "price": 17650,
+    "expect": {}
+   }
+  ]
+ },
+ "Rampaging": {
+  "data": {
+   "ability": {
+    "only": {
+     "armorCategories": [
+      "heavy"
+     ]
+    },
+    "features": [
+     {
+      "name": "Rampaging",
+      "description": "When the wearer of a suit of rampaging armor charges or attempts a bull rush combat maneuver check, he can ignore difficult terrain. Once per day as a swift action, he can turn each square he moves through into difficult terrain.",
+      "adjustments": {
+       "specialAttack": {
+        "name": "Rampaging",
+        "description": "the squares moved through become difficult terrain for 1 minute",
+        "active": true,
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      },
+      "descriptionOnly": "no number: the terrain is played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/full-plate",
+     "enhancement": 1
+    },
+    "name": "+1 rampaging full plate",
+    "price": 10650,
+    "expect": {}
+   }
+  ]
+ },
+ "Spellrending": {
+  "data": {
+   "ability": {
+    "only": {
+     "requires": [
+      "item/armor-ability/spell-resistance"
+     ]
+    },
+    "features": [
+     {
+      "name": "Spellrending",
+      "description": "If a spellrending shield successfully protects its wearer from a spell effect, the shield stores the spell's energy. If the wearer successfully performs a shield bash during this time, the wearer gains a bonus on attack and damage rolls for the shield bash equal to the level of the absorbed spell effect.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the bash's bonus equal to the absorbed spell's level is played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/shield/heavy-steel",
+     "enhancement": 1,
+     "abilities": [
+      "item/armor-ability/spell-resistance"
+     ]
+    },
+    "choices": {
+     "grade": "13"
+    },
+    "name": "+1 spell resistance spellrending heavy steel",
+    "price": 16170,
+    "expect": {}
+   }
+  ]
+ },
+ "Spirit-bonded": {
+  "data": {
+   "ability": {
+    "only": {
+     "armorCategories": [
+      "medium"
+     ]
+    },
+    "features": [
+     {
+      "name": "Spirit-bonded",
+      "description": "The wearer of armor with the spirit-bonded special ability gains a +1 bonus on saving throws to resist psychic spells and effects originating from incorporeal creatures. Additionally, if the wearer of the armor has the spirit bonus medium class feature, his spirit bonus increases by 1.",
+      "adjustments": {
+       "savingThrowBonus[psychic effects of incorporeal creatures]": 1
+      },
+      "descriptionOnly": "no path: the medium's spirit bonus +1 is the class feature's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/breastplate",
+     "enhancement": 1
+    },
+    "name": "+1 spirit-bonded breastplate",
+    "price": 7350,
+    "expect": {}
+   }
+  ]
+ },
+ "Terrain-striding": {
+  "data": {
+   "ability": {
+    "only": {
+     "armorCategories": [
+      "medium"
+     ]
+    },
+    "features": [
+     {
+      "name": "Terrain-striding",
+      "description": "The wearer of armor gains a 10-foot enhancement bonus to her speed while in the associated terrain, and the armor's armor check penalty does not apply to Acrobatics, Climb, and Stealth checks attempted in that terrain.",
+      "adjustments": {
+       "speed.land[{choice:terrain}]": {
+        "value": 10,
+        "type": "enhancement"
+       }
+      },
+      "descriptionOnly": "no path: the armor check penalty left off three skills in the terrain (no path takes a penalty off one skill)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/breastplate",
+     "enhancement": 1
+    },
+    "name": "+1 terrain-striding breastplate",
+    "price": 4350,
+    "expect": {},
+    "choices": {
+     "terrain": "forest"
+    }
+   }
+  ],
+  "choices": [
+   {
+    "id": "terrain",
+    "kind": "terrain",
+    "label": "its terrain"
+   }
+  ]
+ },
+ "Unbowed": {
+  "data": {
+   "ability": {
+    "only": {
+     "armorCategories": [
+      "heavy"
+     ]
+    },
+    "features": [
+     {
+      "name": "Unbowed",
+      "description": "When the wearer of unbowed armor would be reduced to 0 hit points or fewer by an attack, the wearer can negate all of that attack's damage as an immediate action. Using this effect permanently destroys the unbowed armor, dealing 1d6 points of piercing damage per point of armor bonus to all creatures within 10 feet (DC 20 Reflex halves).",
+      "adjustments": {
+       "defensiveAbilities": {
+        "name": "Unbowed",
+        "description": "negate an attack that would drop the wearer to 0 hit points; destroys the armor",
+        "active": true,
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "none",
+         "label": "uses"
+        }
+       }
+      },
+      "descriptionOnly": "no path: the shrapnel (DC 20 Reflex) is the others'"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/full-plate",
+     "enhancement": 1
+    },
+    "name": "+1 unbowed full plate",
+    "price": 37650,
+    "expect": {}
+   }
+  ]
+ },
+ "Venom-eating": {
+  "data": {
+   "ability": {
+    "only": {
+     "note": "leather armor, such as leather, studded leather, and dragonhide"
+    },
+    "features": [
+     {
+      "name": "Venom-eating",
+      "description": "Whenever the wearer of venom-eating armor succeeds at a saving throw to resist a poison's initial exposure, the armor absorbs 1 dose of the poison. The wearer can envenom a held weapon with the stored poison as a standard action. Venom-eating armor can hold a maximum number of poison doses equal to the total enhancement bonus of the venom-eating armor.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the doses stored are counted at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/leather",
+     "enhancement": 1
+    },
+    "name": "+1 venom-eating leather",
+    "price": 16160,
+    "expect": {}
+   }
+  ]
+ },
+ "Withstanding": {
+  "data": {
+   "ability": {
+    "only": {
+     "armorCategories": [
+      "medium"
+     ]
+    },
+    "features": [
+     {
+      "name": "Withstanding",
+      "description": "The wearer of this armor gains a +2 enhancement bonus on Knowledge checks related to the chosen type of creature, and when the wearer is struck by a sneak attack or a confirmed critical hit by creatures of the chosen type, there is a 50% chance that the critical hit or sneak attack is negated.",
+      "adjustments": {
+       "skills.knowledge.subSkills.*.value[{choice:foe}]": {
+        "value": 2,
+        "type": "enhancement"
+       }
+      },
+      "descriptionOnly": "no path: the 50% chance to negate a critical hit or sneak attack (fortification has no stat)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/breastplate",
+     "enhancement": 1
+    },
+    "name": "+1 withstanding breastplate",
+    "price": 4350,
+    "expect": {},
+    "choices": {
+     "foe": "undead"
+    }
+   }
+  ],
+  "choices": [
+   {
+    "id": "foe",
+    "kind": "text",
+    "label": "its creature type, from the bane weapon's table",
+    "options": [
+     "aberrations",
+     "animals",
+     "constructs",
+     "dragons",
+     "fey",
+     "humanoids (dwarf)",
+     "humanoids (elf)",
+     "humanoids (giant)",
+     "humanoids (gnome)",
+     "humanoids (goblinoid)",
+     "humanoids (halfling)",
+     "humanoids (human)",
+     "humanoids (orc)",
+     "humanoids (reptilian)",
+     "magical beasts",
+     "monstrous humanoids",
+     "oozes",
+     "outsiders (air)",
+     "outsiders (chaotic)",
+     "outsiders (earth)",
+     "outsiders (evil)",
+     "outsiders (fire)",
+     "outsiders (good)",
+     "outsiders (lawful)",
+     "outsiders (native)",
+     "outsiders (water)",
+     "plants",
+     "undead",
+     "vermin"
+    ]
+   }
+  ]
+ }
+}

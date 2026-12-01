@@ -1,0 +1,72 @@
+{
+ "Corsair": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Corsair",
+      "description": "The armor grants a +5 competence bonus on Acrobatics checks. Any time the wearer regains a grit or panache point, the armor's bonus on Acrobatics checks doubles until the beginning of her next turn.",
+      "adjustments": {
+       "skills.acrobatics.value": {
+        "value": 5,
+        "type": "competence"
+       }
+      },
+      "descriptionOnly": "no path: the doubling after regaining grit or panache"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 corsair chain shirt",
+    "price": 6250,
+    "expect": {}
+   }
+  ]
+ },
+ "Crusading": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Crusading",
+      "description": "As a swift action, a paladin or good warpriest wearing this armor can expend one use of the lay on hands or fervor ability to activate the armor's protective aura for 1 minute. This protective aura grants the wearer a +2 sacred bonus to AC. This bonus increases to +3 against evil dragons, evil outsiders, and undead.",
+      "adjustments": {
+       "defensiveAbilities": {
+        "name": "Crusading",
+        "description": "protective aura: +2 sacred to AC (+3 against evil dragons, evil outsiders, undead)",
+        "active": false,
+        "adjustments": {
+         "ac": {
+          "value": 2,
+          "type": "sacred"
+         },
+         "ac[evil dragons]": 1,
+         "ac[evil outsiders]": 1,
+         "ac[undead]": 1
+        }
+       }
+      },
+      "descriptionOnly": "no path: the use of lay on hands or fervor is spent at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 crusading chain shirt",
+    "price": 4250,
+    "expect": {}
+   }
+  ]
+ }
+}

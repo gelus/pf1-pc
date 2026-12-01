@@ -1,0 +1,1833 @@
+{
+ "Adaptive": {
+  "data": {
+   "ability": {
+    "only": {
+     "weapons": [
+      "composite longbow",
+      "composite shortbow"
+     ],
+     "note": "composite bows"
+    },
+    "features": [
+     {
+      "name": "Adaptive",
+      "description": "An adaptive bow responds to the strength of its wielder, acting as a bow with a strength rating equal to its wielder's Strength bonus.",
+      "adjustments": {
+       "melee.@this.compositeRating": {
+        "value": "max(0, {mod:abilityScores.str})",
+        "mode": "set"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/composite-longbow",
+     "enhancement": 1
+    },
+    "name": "+1 adaptive composite longbow",
+    "price": 3400,
+    "expect": {}
+   }
+  ]
+ },
+ "Advancing": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Advancing",
+      "description": "Once per round, when the wielder damages a creature in melee with an advancing weapon, she can take a 5-foot step as a swift action after the attack but before the end of her turn. Using this ability imposes a –2 penalty on all attack rolls until the start of her next turn.",
+      "adjustments": {
+       "specialAttack": {
+        "name": "Advancing",
+        "description": "after damaging a creature in melee, a 5-foot step as a swift action; –2 on all attack rolls until the start of her next turn",
+        "active": false,
+        "adjustments": {
+         "attackRollBonus": -2
+        }
+       }
+      },
+      "descriptionOnly": "no path: the 5-foot step after the attack is played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 advancing longsword",
+    "price": 18315,
+    "expect": {}
+   }
+  ]
+ },
+ "Allying": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Allying",
+      "description": "An allying weapon allows the wielder to transfer some or all of the weapon's enhancement bonus to one weapon being used by an ally of the wielder.",
+      "adjustments": {
+       "melee.@this.toHitBonus": "-{stacks}",
+       "melee.@this.damageBonus": "-{stacks}"
+      },
+      "stacks": {
+       "current": 0,
+       "max": 5,
+       "label": "enhancement given to an ally"
+      },
+      "descriptionOnly": "no path: the bonus the ally's weapon gets is the ally's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 allying longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Anchoring": {
+  "data": {
+   "ability": {
+    "appliesTo": [
+     "melee"
+    ],
+    "features": [
+     {
+      "name": "Anchoring",
+      "description": "An anchoring weapon pins a target in place and prevents it from moving. As a swift action, the weapon can be fixed in place in a point in space, functioning as an immovable rod. The target cannot move from its location without first destroying the weapon or making a successful DC 30 Strength check as a full-round action to move with the weapon up to 10 feet.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the target anchored (DC 30 Strength check to move up to 10 feet) is the target's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 anchoring longsword",
+    "price": 18315,
+    "expect": {}
+   }
+  ]
+ },
+ "Benevolent": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Benevolent",
+      "description": "When the wielder of a benevolent weapon uses the aid another action to grant an ally a bonus on attack rolls, he increases the aid another bonus by the enhancement bonus of the weapon.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the ally's aid another bonus raised by the weapon's enhancement bonus is the ally's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 benevolent longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Called": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Called",
+      "description": "A called weapon can be teleported to the wielder's hand as a swift action that does not provoke attacks of opportunity. This ability has a maximum range of 100 feet. A called weapon must be in a creature's possession for at least 24 hours for this ability to function.",
+      "adjustments": {},
+      "descriptionOnly": "no path: calling the weapon (100 feet) is played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 called longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Conductive": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Conductive",
+      "description": "A conductive weapon is able to channel the energy of a spell-like or supernatural ability that relies on a melee or ranged touch attack to hit its target. When the wielder makes a successful attack of the appropriate type, he may choose to expend two uses of his magical ability to channel it through the weapon to the struck opponent.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the ability channeled through the weapon (two uses spent) is played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 conductive longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Conserving": {
+  "data": {
+   "ability": {
+    "only": {
+     "note": "projectile weapons, not firearms"
+    },
+    "features": [
+     {
+      "name": "Conserving",
+      "description": "When the wielder misses with a ranged attack, the fired ammunition teleports unharmed to its quiver, case, or pouch.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the ammunition returned on a miss is counted at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/composite-longbow",
+     "enhancement": 1
+    },
+    "name": "+1 conserving composite longbow",
+    "price": 8400,
+    "expect": {}
+   }
+  ]
+ },
+ "Corrosive": {
+  "data": {
+   "ability": {
+    "appliesTo": [
+     "melee",
+     "ranged",
+     "ammunition"
+    ],
+    "features": [
+     {
+      "name": "Corrosive",
+      "description": "Upon command, a corrosive weapon becomes slick with acid that deals an extra 1d6 points of acid damage on a successful hit.",
+      "adjustments": {
+       "melee.@this.damageDice": "1d6 acid"
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 corrosive longsword",
+    "price": 8315,
+    "expect": {
+     "melee.0.result.damage.expression": "1d8+1 +1d6 acid"
+    }
+   }
+  ]
+ },
+ "Corrosive Burst": {
+  "data": {
+   "ability": {
+    "appliesTo": [
+     "melee",
+     "ranged",
+     "ammunition"
+    ],
+    "features": [
+     {
+      "name": "Corrosive Burst",
+      "description": "A corrosive burst weapon functions as a corrosive weapon that explodes with searing acid upon striking a successful critical hit. In addition to the extra acid damage from the corrosive special ability, a corrosive burst weapon deals an extra 1d10 points of acid damage on a successful critical hit. If the weapon's critical modifier is 3, add an extra 2d10 points of acid damage instead, and if the modifier is 4, add an extra 3d10 points.",
+      "adjustments": {
+       "melee.@this.damageDice": "1d6 acid",
+       "melee.@this.damageDice[critical hit]": "1d10 acid"
+      },
+      "descriptionOnly": "no path: the 2d10 and 3d10 on a critical hit of a weapon with a multiplier of 3 or 4 (the dice on a critical hit are its variant, by a x2 weapon's)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 corrosive burst longsword",
+    "price": 18315,
+    "expect": {}
+   }
+  ]
+ },
+ "Countering": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Countering",
+      "description": "A countering weapon gives its wielder a +2 bonus to his combat maneuver defense against combat maneuvers made to disarm or sunder this weapon. If the attempt fails, the wielder can immediately attempt the same maneuver against the opponent without provoking attacks of opportunity.",
+      "adjustments": {
+       "cmd[disarm]": 2,
+       "cmd[sunder]": 2
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 countering longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Courageous": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Courageous",
+      "description": "The wielder gains a morale bonus on saving throws against fear equal to the weapon's enhancement bonus. In addition, any morale bonus on saving throws against fear the wielder gains from any other source is increased by half the weapon's enhancement bonus (minimum 1).",
+      "adjustments": {},
+      "descriptionOnly": "no path: the morale bonus against fear equal to the weapon's enhancement bonus (the weapon's own enhancement bonus, which no formula reads)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 courageous longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Cruel": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Cruel",
+      "description": "When the wielder strikes a creature that is frightened, shaken, or panicked with a cruel weapon, that creature becomes sickened for 1 round. When the wielder uses the weapon to knock unconscious or kill a creature, he gains 5 temporary hit points that last for 10 minutes.",
+      "adjustments": {
+       "specialAttack": {
+        "name": "Cruel",
+        "description": "5 temporary hit points for 10 minutes after knocking unconscious or killing a creature with the weapon",
+        "active": false,
+        "adjustments": {
+         "tempHp": 5
+        }
+       }
+      },
+      "descriptionOnly": "no path: the sickened condition (1 round) of a frightened, shaken or panicked creature struck is the target's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 cruel longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Cunning": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Cunning",
+      "description": "Whenever the weapon's attack is a critical threat, the wielder gains a +4 bonus on the confirmation roll if she has 5 or more ranks in a Knowledge skill that would be used to identify the target's creature type, or a +6 bonus instead if she has 15 or more ranks.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the +4 (+6 with 15 ranks) on the confirmation roll depends on the target's creature type and the wielder's Knowledge ranks (5 or 15), judged at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 cunning longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Deadly": {
+  "data": {
+   "ability": {
+    "only": {
+     "note": "melee weapons that normally deal nonlethal damage, such as whips and saps"
+    },
+    "features": [
+     {
+      "name": "Deadly",
+      "description": "All damage a deadly weapon deals is normal (lethal) damage. A whip (or similar weapon) with this special ability deals damage even to creatures with armor or natural armor. On command, the weapon suppresses this ability until the wielder commands it to resume.",
+      "adjustments": {},
+      "descriptionOnly": "no path: its damage dealt as lethal is the target's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/whip",
+     "enhancement": 1
+    },
+    "name": "+1 deadly whip",
+    "price": 8301,
+    "expect": {}
+   }
+  ]
+ },
+ "Defiant": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Defiant",
+      "description": "She adds the weapon's enhancement bonus as a bonus on checks to stabilize when dying and on saving throws to end ongoing conditions such as disease, poison, and hold person. If the wielder possesses Heroic Defiance, Heroic Recovery, Improved Great Fortitude, Improved Iron Will, or Improved Lightning Reflexes, she gains a number of additional daily uses equal to the weapon's enhancement bonus.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the bonus on checks to stabilize and on saves to end conditions, and the extra daily uses of those feats, equal to the weapon's enhancement bonus (the weapon's own enhancement bonus, which no formula reads)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 defiant longsword",
+    "price": 18315,
+    "expect": {}
+   }
+  ]
+ },
+ "Designating (greater)": {
+  "data": {
+   "ability": {
+    "appliesTo": [
+     "ranged",
+     "ammunition"
+    ],
+    "features": [
+     {
+      "name": "Designating (greater)",
+      "description": "Each time a ranged weapon or ammunition with this ability hits a creature, its magic designates the target. Allies gain a +4 morale bonus on melee attack rolls and a +6 morale bonus on melee damage rolls against the designated target for 1 round.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the +4 and +6 morale bonuses are the allies'"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/composite-longbow",
+     "enhancement": 1
+    },
+    "name": "+1 designating (greater) composite longbow",
+    "price": 50400,
+    "expect": {}
+   }
+  ]
+ },
+ "Designating (lesser)": {
+  "data": {
+   "ability": {
+    "appliesTo": [
+     "ranged",
+     "ammunition"
+    ],
+    "features": [
+     {
+      "name": "Designating (lesser)",
+      "description": "Each time a ranged weapon or ammunition with this ability hits a creature, its magic designates the target. Allies gain a +2 morale bonus on melee attack and melee damage rolls against the designated target for 1 round.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the +2 morale bonus is the allies'"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/composite-longbow",
+     "enhancement": 1
+    },
+    "name": "+1 designating (lesser) composite longbow",
+    "price": 18400,
+    "expect": {}
+   }
+  ]
+ },
+ "Dispelling": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Dispelling",
+      "description": "A dispelling weapon functions like a spell storing weapon, but it may only store dispel magic; however, the caster level check to dispel gains an additional bonus equal to the weapon's enhancement bonus.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the dispel magic stored in it and its check's bonus equal to the weapon's enhancement bonus (the weapon's own enhancement bonus, which no formula reads)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 dispelling longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Dispelling Burst": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Dispelling Burst",
+      "description": "A dispelling burst weapon functions like a dispelling weapon but may store dispel magic or greater dispel magic. These spells can be discharged as a free action when the wielder confirms a critical hit, the bonus to the check made to dispel increasing by the weapon's enhancement bonus or its critical multiplier (whichever is higher).",
+      "adjustments": {},
+      "descriptionOnly": "no path: the dispel stored in it, discharged on a critical hit, is played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 dispelling burst longsword",
+    "price": 18315,
+    "expect": {}
+   }
+  ]
+ },
+ "Dry Load": {
+  "data": {
+   "ability": {
+    "appliesTo": [
+     "ammunition"
+    ],
+    "only": {
+     "note": "alchemical or metal firearm cartridges; its price is for 50 cartridges"
+    },
+    "features": [
+     {
+      "name": "Dry Load",
+      "description": "Dry load cartridges can be used to load guns underwater or in other airless environments, such as a vacuum. After the cartridge is loaded, the bubble of air lasts for 3 minutes or until the firearm is fired. A firearm loaded with this ammunition still takes the –2 penalty on attack rolls when fired underwater for every 5 feet of water the bullet passes through.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the bubble of air (3 minutes) and the underwater penalty (–2 for every 5 feet) are the situation's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/metal-cartridge",
+     "enhancement": 1
+    },
+    "name": "+1 dry load metal cartridge",
+    "price": 91.0,
+    "expect": {}
+   }
+  ]
+ },
+ "Dueling": {
+  "data": {
+   "ability": {
+    "only": {
+     "note": "weapons usable with Weapon Finesse"
+    },
+    "features": [
+     {
+      "name": "Dueling",
+      "description": "A dueling weapon gives the wielder a +4 enhancement bonus on initiative checks, provided the weapon is drawn and in hand when the Initiative check is made. It provides a +2 bonus on disarm checks and feint checks, a +2 bonus to CMD to resist disarm attempts, and a +2 to the DC to perform a feint against the wielder.",
+      "adjustments": {
+       "init": {
+        "value": 4,
+        "type": "enhancement"
+       },
+       "cmb[disarm]": 2,
+       "skills.bluff.value[feint]": 2,
+       "cmd[disarm]": 2
+      },
+      "descriptionOnly": "no path: the +2 to the DC of a feint against the wielder is the others'"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/rapier",
+     "enhancement": 1
+    },
+    "name": "+1 dueling rapier",
+    "price": 16320,
+    "expect": {}
+   }
+  ]
+ },
+ "Endless Ammunition": {
+  "data": {
+   "ability": {
+    "only": {
+     "weapons": [
+      "bows",
+      "crossbows"
+     ]
+    },
+    "features": [
+     {
+      "name": "Endless Ammunition",
+      "description": "Each time an endless ammunition weapon is nocked, a single nonmagical arrow or bolt is spontaneously created by the magic, so the weapon's wielder never needs to load the weapon with ammunition.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the arrows or bolts it makes are counted at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/composite-longbow",
+     "enhancement": 1
+    },
+    "name": "+1 endless ammunition composite longbow",
+    "price": 18400,
+    "expect": {}
+   }
+  ]
+ },
+ "Furious": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Furious",
+      "description": "When the wielder is raging or under the effect of a rage spell, the weapon's enhancement bonus is +2 better than normal. If the wielder has a rage power that gives a skill bonus while raging, the wielder gains an enhancement bonus to that skill whenever the weapon is wielded, equal to the enhancement bonus of the weapon.",
+      "adjustments": {
+       "melee.@this.toHitBonus": {
+        "value": 2,
+        "ifAny": [
+         "Rage",
+         "Raging"
+        ]
+       },
+       "melee.@this.damageBonus": {
+        "value": 2,
+        "ifAny": [
+         "Rage",
+         "Raging"
+        ]
+       }
+      },
+      "descriptionOnly": "no path: the skill bonus of a raging rage power, equal to the weapon's enhancement bonus (the weapon's own enhancement bonus, which no formula reads)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 furious longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Furyborn": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Furyborn",
+      "description": "Each time the wielder damages an opponent with the weapon, its enhancement bonus increases by +1 when making attacks against that opponent (to a maximum total enhancement bonus of +5).",
+      "adjustments": {
+       "melee.@this.toHitBonus": "{stacks}",
+       "melee.@this.damageBonus": "{stacks}"
+      },
+      "stacks": {
+       "current": 0,
+       "max": 4,
+       "label": "hits on this opponent"
+      },
+      "descriptionOnly": "no path: the cap at a total enhancement of +5 is set by the stacks' max (4 over a +1 weapon)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 furyborn longsword",
+    "price": 18315,
+    "expect": {}
+   }
+  ]
+ },
+ "Glamered": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Glamered",
+      "description": "A glamered weapon can be commanded to change its shape and appearance to assume the form of another object of similar size. After a glamered weapon is used to attack, this special ability is suppressed for 1 minute.",
+      "adjustments": {},
+      "descriptionOnly": "no path: its disguise is played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 glamered longsword",
+    "price": 6315,
+    "expect": {}
+   }
+  ]
+ },
+ "Glorious": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Glorious",
+      "description": "A glorious weapon glows with a dazzling light equal to a daylight spell when drawn. Any creature the wielder attacks in melee is automatically dazzled until the beginning of the wielder's next turn. When a glorious weapon confirms a critical hit, the target is blinded until the beginning of the wielder's next turn (DC 14 Will negates).",
+      "adjustments": {},
+      "descriptionOnly": "no path: the dazzled and blinded conditions (DC 14 Will) are the targets'"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 glorious longsword",
+    "price": 18315,
+    "expect": {}
+   }
+  ]
+ },
+ "Grayflame": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Grayflame",
+      "description": "When the wielder spends a swift action to channel energy through the weapon, it ignites with a strange gray flame that sheds light as a torch, increases the weapon's enhancement bonus by +1, and deals +1d6 damage to creatures struck by the weapon. When charged with positive energy the weapon counts as a good and silver weapon; with negative energy, as an evil and cold iron weapon.",
+      "adjustments": {
+       "specialAttack": {
+        "name": "Grayflame",
+        "description": "channel energy through the weapon: +1 enhancement, +1d6 damage",
+        "active": false,
+        "adjustments": {
+         "melee.@this.toHitBonus": 1,
+         "melee.@this.damageBonus": 1,
+         "melee.@this.damageDice": "1d6"
+        }
+       }
+      },
+      "descriptionOnly": "no path: the bypasses of positive (good, silver) or negative (evil, cold iron) energy depend on the channel, judged at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 grayflame longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Grounding": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Grounding",
+      "description": "When used against a creature of the air subtype, it deals an extra 1d6 points of damage. The wielder of a grounding weapon receives a +2 competence bonus on saving throws against air- and electricity-based effects.",
+      "adjustments": {
+       "melee.@this.damageDice[air subtype]": "1d6",
+       "savingThrowBonus[air]": {
+        "value": 2,
+        "type": "competence"
+       },
+       "savingThrowBonus[electricity]": {
+        "value": 2,
+        "type": "competence"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 grounding longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Guardian": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Guardian",
+      "description": "A guardian weapon allows the wielder to transfer some or all of the weapon's enhancement bonus to his saving throws as a bonus that stacks with all others.",
+      "adjustments": {
+       "savingThrowBonus": "{stacks}",
+       "melee.@this.toHitBonus": "-{stacks}",
+       "melee.@this.damageBonus": "-{stacks}"
+      },
+      "stacks": {
+       "current": 0,
+       "max": 5,
+       "label": "enhancement moved to saves"
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 guardian longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Heartseeker": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Heartseeker",
+      "description": "A heartseeker weapon ignores the miss chance for concealment against most living targets, though the attack must still target the proper square.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the miss chance it ignores is the target's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 heartseeker longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Huntsman": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Huntsman",
+      "description": "When the weapon is held in hand, the wielder gains the weapon's enhancement bonus on Survival checks made to track any creature the weapon has damaged in the past day. It also deals +1d6 points of damage to creatures the wielder has tracked with Survival in the past day.",
+      "adjustments": {
+       "melee.@this.damageDice[tracked creatures]": "1d6"
+      },
+      "descriptionOnly": "no path: the Survival bonus to track equal to the weapon's enhancement bonus (the weapon's own enhancement bonus, which no formula reads)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 huntsman longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Igniting": {
+  "data": {
+   "ability": {
+    "appliesTo": [
+     "melee",
+     "ranged",
+     "ammunition"
+    ],
+    "features": [
+     {
+      "name": "Igniting",
+      "description": "An igniting weapon functions as a flaming weapon that also causes the target to catch fire upon striking it with a successful critical hit.",
+      "adjustments": {
+       "melee.@this.damageDice": "1d6 fire"
+      },
+      "descriptionOnly": "no path: the target catching fire on a critical hit is the target's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 igniting longsword",
+    "price": 18315,
+    "expect": {}
+   }
+  ]
+ },
+ "Impact": {
+  "data": {
+   "ability": {
+    "only": {
+     "uses": [
+      "one-handed",
+      "two-handed"
+     ]
+    },
+    "features": [
+     {
+      "name": "Impact",
+      "description": "An impact weapon delivers a potent kinetic jolt when it strikes, dealing damage as if the weapon were one size category larger. In addition, any bull rush combat maneuver the wielder attempts while wielding the weapon gains a bonus equal to the weapon's enhancement bonus.",
+      "adjustments": {},
+      "descriptionOnly": "no path: its dice one size larger (no adjustment changes the size an attack's dice are for) and the bull rush bonus equal to the weapon's enhancement bonus (the weapon's own enhancement bonus, which no formula reads)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 impact longsword",
+    "price": 18315,
+    "expect": {}
+   }
+  ]
+ },
+ "Impervious": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Impervious",
+      "description": "An impervious weapon is warded from damage and decay. An impervious weapon gains double the normal bonus to its hardness and hit points for each point of its enhancement bonus. The break DC and the wielder's CMD against sunder maneuvers against the weapon each gain a bonus equal to twice the weapon's enhancement bonus.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the weapon's hardness and hit points, and the CMD against sunder equal to twice its enhancement bonus (the weapon's own enhancement bonus, which no formula reads)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 impervious longsword",
+    "price": 5315,
+    "expect": {}
+   }
+  ]
+ },
+ "Invigorating": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Invigorating",
+      "description": "After an attack with this weapon drops a living foe, if neither exhausted nor fatigued, the wielder gains a +2 morale bonus on attack rolls and a +10 foot enhancement bonus to all modes of movement possessed until the end of the wielder's next turn.",
+      "adjustments": {
+       "specialAttack": {
+        "name": "Invigorating",
+        "description": "after dropping a living foe: +2 morale on attack rolls, +10 ft. to all modes of movement",
+        "active": false,
+        "adjustments": {
+         "attackRollBonus": {
+          "value": 2,
+          "type": "morale"
+         },
+         "speed.land": {
+          "value": 10,
+          "type": "enhancement"
+         }
+        }
+       }
+      },
+      "descriptionOnly": "no path: its +10 feet on modes of movement other than land, which a toggle can't give only to the speeds the wielder has; fatigue removed is played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 invigorating longsword",
+    "price": 18315,
+    "expect": {}
+   }
+  ]
+ },
+ "Jurist": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Jurist",
+      "description": "When an inquisitor wielder uses her judgment class ability while wielding a jurist weapon, it grants her an enhancement bonus on her Perception checks and to CMD. The bonus is +1 on the first round of her judgment, and increases by +1 each round, to a maximum of +3 on the third and following rounds.",
+      "adjustments": {
+       "specialQuality": {
+        "name": "Jurist",
+        "description": "while judging: +1 enhancement on Perception and to CMD a round of judgment, +3 at most",
+        "active": false,
+        "stacks": {
+         "current": 1,
+         "max": 3,
+         "label": "rounds of judgment"
+        },
+        "adjustments": {
+         "skills.perception.value": {
+          "value": "{stacks}",
+          "type": "enhancement"
+         },
+         "cmd": {
+          "value": "{stacks}",
+          "type": "enhancement"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 jurist longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Ki Intensifying": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Ki Intensifying",
+      "description": "The weapon channels and amplifies the wielder's ki, allowing her to use her special ki attacks through the weapon as though they were unarmed attacks. The save DC for ki abilities used through the weapon increases by half the enhancement bonus of the weapon (minimum 1). After a successful strike, the wielder can spend 1 ki point as a swift action to perform a combat maneuver.",
+      "adjustments": {},
+      "descriptionOnly": "no path: ki attacks through the weapon, their DC and the maneuver for 1 ki point are played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 ki intensifying longsword",
+    "price": 18315,
+    "expect": {}
+   }
+  ]
+ },
+ "Lifesurge": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Lifesurge",
+      "description": "The wielder gains a bonus on saving throws against necromantic effects equal to the weapon's enhancement bonus. In combat, the weapon's critical threat range is doubled against undead. Whenever a lifesurge weapon confirms a critical hit against an undead creature, it erupts with 1d8 points of positive energy (2d8 for weapons with a critical multiplier of ×3, 3d8 if it is ×4).",
+      "adjustments": {},
+      "descriptionOnly": "no path: the bonus against necromantic effects equal to the weapon's enhancement bonus (the weapon's own enhancement bonus, which no formula reads), the threat range doubled against undead alone (a flag has no variant) and the positive energy on a critical hit against undead"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 lifesurge longsword",
+    "price": 18315,
+    "expect": {}
+   }
+  ]
+ },
+ "Limning": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Limning",
+      "description": "On a successful strike against a creature affected by a means of magical concealment, the weapon outlines the creature in faerie fire (as the spell) for 1 round.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the faerie fire is the target's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 limning longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Lucky": {
+  "data": {
+   "ability": {
+    "only": {
+     "weapons": [
+      "firearms"
+     ],
+     "note": "one-handed or two-handed firearms"
+    },
+    "features": [
+     {
+      "name": "Lucky",
+      "description": "A lucky firearm has its own magical reservoir of grit. This reservoir holds 1 grit point, which is refreshed at the start of each day. The wielder can always spend 1 grit point from the lucky firearm to reroll an attack from it that would result in a misfire.",
+      "adjustments": {
+       "specialQuality": {
+        "name": "Lucky",
+        "description": "1 grit point a day to reroll a misfire",
+        "active": true,
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "grit"
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/musket",
+     "enhancement": 1
+    },
+    "name": "+1 lucky musket",
+    "price": 9800,
+    "expect": {}
+   }
+  ]
+ },
+ "Lucky, Greater": {
+  "data": {
+   "ability": {
+    "only": {
+     "weapons": [
+      "firearms"
+     ],
+     "note": "one-handed or two-handed firearms; not with lucky"
+    },
+    "features": [
+     {
+      "name": "Lucky, Greater",
+      "description": "A greater lucky firearm is nearly identical to a lucky firearm, but its reservoir holds 3 grit points instead of 1.",
+      "adjustments": {
+       "specialQuality": {
+        "name": "Lucky, Greater",
+        "description": "3 grit points a day to reroll a misfire",
+        "active": true,
+        "adjustments": {},
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "grit"
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/musket",
+     "enhancement": 1
+    },
+    "name": "+1 lucky, greater musket",
+    "price": 33800,
+    "expect": {}
+   }
+  ]
+ },
+ "Menacing": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Menacing",
+      "description": "When the wielder is adjacent to a creature that is being flanked by an ally, the flanking bonus on attack rolls for all flanking allies increases by +2.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the +2 on the flanking bonus is the flanking allies'"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 menacing longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Mimetic": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Mimetic",
+      "description": "Each time the wielder damages a creature using a mimetic weapon, he gains resistance 10 to one energy type that the creature is resistant or immune to for 1 round. This resistance stacks with itself, to a maximum of 30 points of resistance against a given energy type.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the resistance 10 (to 30) to the energy the creature damaged resists, picked as it is played"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 mimetic longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Negating": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Negating",
+      "description": "Whenever a negating weapon damages a foe with DR/chaotic, DR/evil, DR/good, DR/lawful, or DR/magic, it reduces the value of that damage reduction by 5 points for 1 round.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the foe's damage reduction lowered by 5 is the foe's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 negating longsword",
+    "price": 18315,
+    "expect": {}
+   }
+  ]
+ },
+ "Neutralizing": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Neutralizing",
+      "description": "When used against a creature of the earth subtype, it deals an extra 1d6 points of damage. The wielder of a neutralizing weapon receives a +2 competence bonus on saving throws against acid- and earth-based effects.",
+      "adjustments": {
+       "melee.@this.damageDice[earth subtype]": "1d6",
+       "savingThrowBonus[acid]": {
+        "value": 2,
+        "type": "competence"
+       },
+       "savingThrowBonus[earth]": {
+        "value": 2,
+        "type": "competence"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 neutralizing longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Nimble Shot": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Nimble Shot",
+      "description": "A nimble shot weapon doesn't provoke attacks of opportunity when fired.",
+      "adjustments": {},
+      "descriptionOnly": "no number: attacks of opportunity not provoked are played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/composite-longbow",
+     "enhancement": 1
+    },
+    "name": "+1 nimble shot composite longbow",
+    "price": 50400,
+    "expect": {}
+   }
+  ]
+ },
+ "Nullifying": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Nullifying",
+      "description": "Anytime the weapon strikes a creature with spell resistance and the creature takes damage from the weapon, the target's spell resistance is reduced by 1 for 1 minute. On a confirmed critical hit, its spell resistance is instead reduced by an amount equal to the weapon's critical multiplier.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the target's spell resistance lowered by 1 is the target's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 nullifying longsword",
+    "price": 32315,
+    "expect": {}
+   }
+  ]
+ },
+ "Ominous": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Ominous",
+      "description": "An ominous weapon adds its enhancement bonus on Intimidate checks made by the wielder. In addition, when an ominous weapon confirms a critical hit, the target is shaken for 1 minute (DC 13 Will negates).",
+      "adjustments": {},
+      "descriptionOnly": "no path: the Intimidate bonus equal to the weapon's enhancement bonus (the weapon's own enhancement bonus, which no formula reads); the target shaken (DC 13 Will) is the target's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 ominous longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Phase Locking": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Phase Locking",
+      "description": "A creature damaged by a phase locking weapon is affected as though by the dimensional anchor spell for 1 round.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the dimensional anchor is the target's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 phase locking longsword",
+    "price": 18315,
+    "expect": {}
+   }
+  ]
+ },
+ "Planar": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Planar",
+      "description": "When used to attack outsiders, a planar weapon ignores 5 points of their damage reduction.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the 5 points of the outsider's damage reduction ignored are the target's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 planar longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Quenching": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Quenching",
+      "description": "When used against a creature of the fire subtype, it deals an extra 1d6 points of damage. The wielder of a quenching weapon receives a +2 competence bonus on saving throws against fire-based effects.",
+      "adjustments": {
+       "melee.@this.damageDice[fire subtype]": "1d6",
+       "savingThrowBonus[fire]": {
+        "value": 2,
+        "type": "competence"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 quenching longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Reliable": {
+  "data": {
+   "ability": {
+    "only": {
+     "weapons": [
+      "firearms"
+     ]
+    },
+    "features": [
+     {
+      "name": "Reliable",
+      "description": "This enchantment reduces the misfire value of the affected firearm by 1 (minimum 0).",
+      "adjustments": {},
+      "descriptionOnly": "no path: its misfire value lowered by 1 (an attack keeps no misfire value)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/musket",
+     "enhancement": 1
+    },
+    "name": "+1 reliable musket",
+    "price": 9800,
+    "expect": {}
+   }
+  ]
+ },
+ "Reliable (greater)": {
+  "data": {
+   "ability": {
+    "only": {
+     "weapons": [
+      "firearms"
+     ]
+    },
+    "features": [
+     {
+      "name": "Reliable (greater)",
+      "description": "The greater reliable special ability reduces the misfire value of the affected firearm by 4 (minimum 0). A firearm with the greater reliable special ability cannot have the reliable special ability.",
+      "adjustments": {},
+      "descriptionOnly": "no path: its misfire value lowered by 4 (an attack keeps no misfire value)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/musket",
+     "enhancement": 1
+    },
+    "name": "+1 reliable (greater) musket",
+    "price": 33800,
+    "expect": {}
+   }
+  ]
+ },
+ "Repositioning": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Repositioning",
+      "description": "A repositioning weapon grants the wielder a +2 enhancement bonus on combat maneuver checks to reposition a foe. If the wielder confirms a critical hit with the weapon, he can attempt to reposition his opponent as a free action.",
+      "adjustments": {
+       "cmb[reposition]": {
+        "value": 2,
+        "type": "enhancement"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 repositioning longsword",
+    "price": 32315,
+    "expect": {}
+   }
+  ]
+ },
+ "Seaborne": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Seaborne",
+      "description": "With the weapon in hand, the wielder gains a bonus on Swim checks equal to twice the weapon's enhancement bonus. In addition, the wielder does not take the normal penalties to attack and damage rolls imposed by being underwater, as if he were subject to the spell freedom of movement.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the Swim bonus of twice the weapon's enhancement bonus (the weapon's own enhancement bonus, which no formula reads)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 seaborne longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Second Chance": {
+  "data": {
+   "ability": {
+    "only": {
+     "weapons": [
+      "bows"
+     ]
+    },
+    "features": [
+     {
+      "name": "Second Chance",
+      "description": "Once per round, when a shot made with this weapon misses its target, as a free action the weapon's wielder can cause that shot to swerve and try to hit the target again.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the second attack is rolled at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/composite-longbow",
+     "enhancement": 1
+    },
+    "name": "+1 second chance composite longbow",
+    "price": 50400,
+    "expect": {}
+   }
+  ]
+ },
+ "Spellstealing": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Spellstealing",
+      "description": "When the wielder rolls a critical threat against a target, she can forgo confirming the critical hit and instead learn which spells are active upon the target, then make a caster level check to steal one of those effects, against a DC of 11 + the caster level of the effect.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the effect stolen (DC 11 + its caster level) is played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 spellstealing longsword",
+    "price": 32315,
+    "expect": {}
+   }
+  ]
+ },
+ "Stalking": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Stalking",
+      "description": "As a standard action, a character wielding a stalking weapon can command it to study a creature within 60 feet. When the wielder attacks the studied creature, on a successful hit the stalking weapon deals +1d6 points of bonus damage per consecutive round spent studying a target, up to a number of bonus dice equal to the stalking weapon's enhancement bonus.",
+      "adjustments": {
+       "melee.@this.damageDice[studied creature]": "{stacks}d6"
+      },
+      "stacks": {
+       "current": 0,
+       "max": 5,
+       "label": "rounds studied"
+      },
+      "descriptionOnly": "no path: the dice capped at the weapon's enhancement bonus (the weapon's own enhancement bonus, which no formula reads)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 stalking longsword",
+    "price": 18315,
+    "expect": {}
+   }
+  ]
+ },
+ "Thawing": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Thawing",
+      "description": "When used against a creature with the cold subtype, it deals an extra 1d6 points of damage. The wielder of a thawing weapon receives a +2 competence bonus on saving throws against ice-based effects.",
+      "adjustments": {
+       "melee.@this.damageDice[cold subtype]": "1d6",
+       "savingThrowBonus[ice]": {
+        "value": 2,
+        "type": "competence"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 thawing longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Transformative": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Transformative",
+      "description": "A transformative weapon alters its shape at its wielder's command, becoming any other melee weapon of the same general shape and handedness.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the weapon it becomes is played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 transformative longsword",
+    "price": 12315,
+    "expect": {}
+   }
+  ]
+ },
+ "Valiant": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Valiant",
+      "description": "When a cavalier wielding a valiant weapon targets a foe with his challenge ability, the valiant weapon deals an additional 1d6 points of damage against that foe. The wielder receives a +2 bonus on combat maneuver checks made to disarm or sunder a challenged foe's weapon as well as a +4 bonus to his CMD against disarm and sunder attacks from that foe.",
+      "adjustments": {
+       "melee.@this.damageDice[challenged foe]": "1d6",
+       "cmb[challenged foe]": 2,
+       "cmd[challenged foe]": 4
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 valiant longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "Buckler": {
+  "aliases": [
+   "Buckler shield"
+  ]
+ },
+ "Heavy steel": {
+  "data": {
+   "shield": {
+    "bash": "item/weapon/heavy-shield"
+   }
+  },
+  "aliases": [
+   "Heavy Steel Shield",
+   "Heavy steel shield"
+  ],
+  "examples": [
+   {
+    "name": "Heavy steel",
+    "price": 20,
+    "weight": 15,
+    "expect": {
+     "ac": 12,
+     "melee.0.result.damage.dice": "1d4"
+    }
+   },
+   {
+    "item": {
+     "enhancement": 2
+    },
+    "name": "+2 heavy steel",
+    "price": 4170,
+    "expect": {
+     "ac": 14,
+     "touchAc": 10,
+     "armorCheckPenalty": -1
+    }
+   },
+   {
+    "item": {
+     "extras": [
+      "item/weapon/spiked-heavy-shield"
+     ]
+    },
+    "name": "Heavy steel",
+    "price": 30,
+    "expect": {
+     "melee.0.result.damage.dice": "1d6"
+    }
+   }
+  ]
+ },
+ "Heavy wooden": {
+  "data": {
+   "shield": {
+    "bash": "item/weapon/heavy-shield"
+   }
+  },
+  "aliases": [
+   "Heavy wooden shield"
+  ]
+ },
+ "Light steel": {
+  "data": {
+   "shield": {
+    "bash": "item/weapon/light-shield"
+   }
+  },
+  "aliases": [
+   "Light steel shield"
+  ]
+ },
+ "Light wooden": {
+  "data": {
+   "shield": {
+    "bash": "item/weapon/light-shield"
+   }
+  },
+  "aliases": [
+   "Light wooden shield"
+  ]
+ },
+ "Tower": {
+  "aliases": [
+   "Tower shield"
+  ]
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "id": "item/armor-ability/steaming",
+ "kind": "item",
+ "name": "Steaming",
+ "source": {
+  "book": "monster-codex",
+  "page": "57",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Steaming"
+ },
+ "schemaVersion": 1,
+ "text": "**Steaming**\n\n**Source** Monster Codex pg. 57\n**Aura** faint evocation **CL** 3rd\n**Slot** none; **Price** +2 bonus; **Weight** —\n**Description**\nA suit of steaming armor features numerous sliding plates and movable pieces to aid in ventilation. Three times per day, the wearer of steaming armor can speak a command word that causes the armor to emit a cloud of scorching steam. The steam lasts for 5 rounds or until the wearer dismisses it by speaking a second command word.\n\nWhen the wearer speaks the command word and at the start of the wearer’s turn during subsequent rounds, the steam deals 1d6 points of fire damage to any creature grappling the wearer or occupying the wearer’s square (though not to the wearer) and 1 point of damage to any creature within a 5-footradius burst of the wearer (except for those that have already taken damage because they are grappling the wearer). While the steaming ability is active, a creature that is within 5 feet of the wearer that makes a melee attack or attempts a combat maneuver against the wearer must succeed at a DC 14 Reflex saving throw or take 1d6 points of fire damage.\n\nThe steaming armor special ability can be applied only to medium and heavy armors.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, elemental aura; **Price** +2 bonus\n",
+ "facts": {
+  "aura": "faint evocation",
+  "cl": "3rd",
+  "slot": "none",
+  "price": "+2 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, elemental aura",
+  "cost": "+2 bonus"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/breastplate",
+    "enhancement": 1
+   },
+   "name": "+1 steaming breastplate",
+   "price": 9350,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Steaming",
+     "description": "Three times per day, the wearer of steaming armor can speak a command word that causes the armor to emit a cloud of scorching steam. The steam lasts for 5 rounds. The steam deals 1d6 points of fire damage to any creature grappling the wearer and 1 point of damage to any creature within a 5-foot-radius burst. A creature that makes a melee attack against the wearer must succeed at a DC 14 Reflex saving throw or take 1d6 points of fire damage.",
+     "adjustments": {
+      "specialAttack": {
+       "name": "Steaming",
+       "description": "scorching steam for 5 rounds",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 3,
+        "current": 3,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the steam's damage (DC 14 Reflex) is the others'"
+    }
+   ],
+   "bonus": 2,
+   "casterLevel": 3,
+   "aura": "faint evocation",
+   "only": {
+    "armorCategories": [
+     "medium",
+     "heavy"
+    ]
+   }
+  }
+ }
+}

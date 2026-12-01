@@ -1,0 +1,69 @@
+{
+ "id": "item/armor-ability/unbowed",
+ "kind": "item",
+ "name": "Unbowed",
+ "source": {
+  "book": "armor-masters-handbook",
+  "page": "28",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Unbowed"
+ },
+ "schemaVersion": 1,
+ "text": "**Unbowed**\n\n**Source** Armor Master's Handbook pg. 28\n**Aura** moderate conjuration and evocation **CL** 9th\n**Slot** armor quality; **Price** +5 bonus; **Weight** —\n**Description**\nWhen the wearer of unbowed armor would be reduced to 0 hit points or fewer by an attack that deals hit point damage, the wearer can negate all of that attack’s damage as an immediate action. Using this effect permanently destroys the unbowed armor and causes it to explode in a shower of metal shrapnel, dealing 1d6 points of piercing damage per point of armor bonus to AC granted by the armor. This damage affects all creatures within 10 feet of the wearer (but not the wearer herself). A successful DC 20 Reflex save halves this damage. The unbowed special ability can be applied only to heavy armor.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, breath of life, shatter; **Price** +5 bonus\n",
+ "facts": {
+  "aura": "moderate conjuration and evocation",
+  "cl": "9th",
+  "slot": "armor quality",
+  "price": "+5 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, breath of life, shatter",
+  "cost": "+5 bonus"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/full-plate",
+    "enhancement": 1
+   },
+   "name": "+1 unbowed full plate",
+   "price": 37650,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Unbowed",
+     "description": "When the wearer of unbowed armor would be reduced to 0 hit points or fewer by an attack, the wearer can negate all of that attack's damage as an immediate action. Using this effect permanently destroys the unbowed armor, dealing 1d6 points of piercing damage per point of armor bonus to all creatures within 10 feet (DC 20 Reflex halves).",
+     "adjustments": {
+      "defensiveAbilities": {
+       "name": "Unbowed",
+       "description": "negate an attack that would drop the wearer to 0 hit points; destroys the armor",
+       "active": true,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "none",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the shrapnel (DC 20 Reflex) is the others'"
+    }
+   ],
+   "bonus": 5,
+   "casterLevel": 9,
+   "aura": "moderate conjuration and evocation",
+   "only": {
+    "armorCategories": [
+     "heavy"
+    ]
+   }
+  }
+ }
+}

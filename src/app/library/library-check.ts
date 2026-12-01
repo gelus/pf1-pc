@@ -119,7 +119,7 @@ const favoredProblems = (entry: LibraryEntry, options: LibraryFavoredOption[]): 
 // the applied character's value at a path against what an example expects: null is nothing there (a trait an
 // alternate one replaced), a list holds every item expected (any case), anything else is equal
 const expectProblems = (applied: Character, example: LibraryExample, where: string): string[] =>
-  Object.entries(example.expect).flatMap(([path, wanted]) => {
+  Object.entries(example.expect || {}).flatMap(([path, wanted]) => {
     const value = getByPath(applied, path);
     const same = wanted === null ? value === undefined || value === null
       : Array.isArray(wanted)
@@ -457,7 +457,8 @@ const itemShapeProblems = (entry: ItemEntry, library: LibraryEntry[]): string[] 
     if (!['simple', 'martial', 'exotic'].includes(w.proficiency ?? '') && !(w.use === 'ammunition' && !w.proficiency)) problems.push(`${where}: weapon.proficiency is simple, martial or exotic (left out for ammunition)`);
     if (!USES.includes(w.use)) problems.push(`${where}: weapon.use is one of ${USES.join(', ')}`);
     if (!DICE.test(w.damage ?? '')) problems.push(`${where}: weapon.damage is a Medium weapon's dice ("1d8"), "" for none`);
-    if (w.damage && !CRITICAL.test((w.critical ?? '').replace(/[×–]/g, m => m === '×' ? 'x' : '-'))) problems.push(`${where}: weapon.critical as its table gives it ("19-20/x2", "x3")`);
+    // (a weapon dealing no hp damage of its own may have no critical: "—" on its page)
+    if (w.damage && w.critical && !CRITICAL.test(w.critical.replace(/[×–]/g, m => m === '×' ? 'x' : '-'))) problems.push(`${where}: weapon.critical as its table gives it ("19-20/x2", "x3")`);
     if (!Array.isArray(w.groups) || !Array.isArray(w.special)) problems.push(`${where}: weapon.groups and weapon.special are lists`);
     if ((w.use === 'ranged' || w.thrown) && !(Number(w.range) > 0)) problems.push(`${where}: a ranged or thrown weapon has its range increment (weapon.range)`);
     if (w.double && !DICE.test(w.double.damage)) problems.push(`${where}: weapon.double.damage is its other end's dice`);
@@ -495,10 +496,16 @@ const factNumber = (text: string | undefined): number | undefined => {
   if (text === undefined) return undefined;
   const t = text.trim();
   if (!t || /^[—–-]+$/.test(t)) return 0;
+  // a mixed number, "33-1/2 lbs." or "108 1/2 lbs.", and a fraction, "1/2 lb."
+  const mixed = /^(\d[\d,]*)[ -](\d+)\s*\/\s*(\d+)/.exec(t);
+  if (mixed) return Number(mixed[1].replace(/,/g, '')) + Number(mixed[2]) / Number(mixed[3]);
   const fraction = /^(\d+)\s*\/\s*(\d+)/.exec(t);
   if (fraction) return Number(fraction[1]) / Number(fraction[2]);
   const n = /[+-]?\d[\d,]*(\.\d+)?/.exec(t.replace(/–/g, '-'));
-  return n ? Number(n[0].replace(/,/g, '')) : undefined;
+  if (!n) return undefined;
+  const value = Number(n[0].replace(/,/g, ''));
+  // (a weight in ounces or tons, in lbs.)
+  return /\boz\.?/i.test(t) ? value / 16 : /\btons?\b/i.test(t) ? value * 2000 : value;
 };
 const itemFactProblems = (entry: ItemEntry): string[] => {
   const f = facts(entry);
@@ -511,10 +518,16 @@ const itemFactProblems = (entry: ItemEntry): string[] => {
   if (f['price'] !== undefined && !d.grades) same('price', /[a-z]/i.test(f['price']) && !/gp|sp|cp|pp/i.test(f['price']) ? undefined : (/^[—–-]+$/.test(f['price'].trim()) ? 0 : priceInGp(f['price'])), d.price);
   same('weight', factNumber(f['weight']), d.weight);
   if (d.weapon) {
-    // (a double weapon's page gives both ends, "1d8/1d6")
+    // (a double weapon's page gives both ends, "1d8/1d6"; another weapon's second part is damage of another kind,
+    // bottled lightning's "1d8/1" its sonic damage, held in its text)
     const damage = d.weapon.double ? `${d.weapon.damage}/${d.weapon.double.damage}` : d.weapon.damage ?? '';
-    if (f['damage'] !== undefined && f['damage'].trim().replace(/^[—–-]$/, '') !== damage) problems.push(`${entry.id}: its page's damage is ${f['damage']}, its data ${d.weapon.damage}`);
-    same('range', factNumber(f['range']), d.weapon.range ?? 0);
+    // (a page writing its damage in words, "see text", "special", or with its kind, "1d4 fire", gives the dice it
+    // names, or none to compare)
+    const written = ((f['damage'] ?? '').trim().replace(/^[—–-]$/, '').match(/^[\d/d]*\d/)?.[0]) ?? '';
+    const said = /^[—–-]?$|^\d/.test((f['damage'] ?? '').trim());
+    if (f['damage'] !== undefined && said && written !== damage && (d.weapon.double || written.split('/')[0] !== damage)) problems.push(`${entry.id}: its page's damage is ${f['damage']}, its data ${d.weapon.damage}`);
+    // (a range its page leaves out, "—", that its text gives: a lasso's as a net's)
+    if (!/^[—–-]+$/.test((f['range'] ?? '').trim()) || !d.weapon.range) same('range', factNumber(f['range']), d.weapon.range ?? 0);
   }
   const armor = d.armor ?? d.shield;
   if (armor) {

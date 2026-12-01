@@ -1,0 +1,88 @@
+{
+ "Cryptstone": {
+  "data": {
+   "material": {
+    "appliesTo": [
+     "weapon",
+     "ammunition"
+    ],
+    "price": {
+     "byUse": {
+      "unarmed": 500,
+      "light": 500,
+      "one-handed": 500,
+      "two-handed": 500,
+      "ranged": 500
+     },
+     "ammunition": 10
+    },
+    "masterwork": true,
+    "features": [
+     {
+      "name": "Cryptstone",
+      "description": "Cryptstone is a dense gray stone scavenged from the mausoleums of the Graveyard of Souls in the Boneyard. While cryptstone may appear ancient and pitted, the supernatural essence of the Boneyard has infused it with power over the eons. A weapon made of cryptstone grants a +1 bonus on weapon damage rolls against undead creatures; this damage is multiplied on a critical hit. Additionally, any nonmagical weapon made of cryptstone affects incorporeal undead as if it were a magic weapon, and weapons made of cryptstone that have the disruption special ability increase the DC of that ability by +1.\n\nCryptstone can be used to craft bludgeoning melee weapons and ammunition that deals bludgeoning damage. Weapons made of cryptstone are always considered masterwork, and the masterwork costs are included in the listed prices. Items not primarily made from stone are not meaningfully affected by being partially made from cryptstone.\n\nCryptstone has the same hit points and hardness as steel.\n\n| **Type of Cryptstone Item** | **Item Price Modifier**\n| Ammunition | +10 gp per item\n| Weapon | +500 gp",
+      "adjustments": {
+       "melee.@this.damageBonus[undead]": 1
+      },
+      "descriptionOnly": "no path: a nonmagical cryptstone weapon affects incorporeal undead as a magic one, and a disruption ability's DC is +1; only bludgeoning weapons and ammunition"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/light-mace"
+    },
+    "name": "Cryptstone light mace",
+    "price": 505,
+    "expect": {}
+   }
+  ]
+ },
+ "Spiresteel": {
+  "data": {
+   "material": {
+    "appliesTo": [
+     "weapon",
+     "ammunition",
+     "armor"
+    ],
+    "price": {
+     "byArmor": {
+      "light": 1000,
+      "medium": 2000,
+      "heavy": 3000
+     },
+     "byUse": {
+      "unarmed": 2000,
+      "light": 2000,
+      "one-handed": 2000,
+      "two-handed": 2000,
+      "ranged": 2000
+     },
+     "ammunition": 10
+    },
+    "masterwork": true,
+    "features": [
+     {
+      "name": "Spiresteel",
+      "description": "Philosophers speculate that the Spire upon which the Boneyard rests is composed of a condensed form of pure quintessence, but those brave enough to acquire some the substance report that ore mined from the Spire can be smelted and worked into weapons and armor. This substance, called spiresteel, exhibits an innate attraction for soul energy.\n\nArmor crafted from spiresteel protects the wearer’s essence, applying half of its armor bonus to AC against attacks made by incorporeal creatures. Weapons crafted from spiresteel appear hungry for the very substance of the foes they are wielded against. When the wielder confirms a critical hit with a spiresteel weapon, the target must succeed at a Will save (DC = 10 + double the weapon’s enhancement bonus), or be staggered for 1 round as a portion of its soul is carved away.\n\nSpiresteel can be used to craft any armor or weapon that is typically made of steel. Items made of spiresteel are always considered masterwork, and the masterwork costs are included in the listed prices.\n\nSpiresteel has the same hit points and hardness as steel.\n\n| **Type of Spiresteel Item** | **Item Price Modifier**\n| Ammunition | +10 gp per item\n| Light Armor | +1,000 gp\n| Medium Armor | +2,000 gp\n| Heavy Armor | +3,000 gp\n| Weapon | +2,000 gp",
+      "adjustments": {},
+      "descriptionOnly": "no path: armor applies half its armor bonus against incorporeal attacks; a confirmed critical staggers (Will DC 10 + double its enhancement bonus)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword"
+    },
+    "name": "Spiresteel longsword",
+    "price": 2015,
+    "expect": {}
+   }
+  ]
+ }
+}

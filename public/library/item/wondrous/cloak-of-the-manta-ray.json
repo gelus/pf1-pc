@@ -1,0 +1,71 @@
+{
+ "id": "item/wondrous/cloak-of-the-manta-ray",
+ "kind": "item",
+ "name": "Cloak of the Manta Ray",
+ "source": {
+  "book": "core-rulebook",
+  "page": "507",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Cloak%20of%20the%20Manta%20Ray"
+ },
+ "schemaVersion": 1,
+ "text": "**Cloak of the Manta Ray**\n\n**Source** Ultimate Equipment pg. 265, PRPG Core Rulebook pg. 507\n**Aura** moderate transmutation; **CL** 9th\n**Slot** shoulders; **Price** 7,200 gp; **Weight** 1 lb.\n**Description**\nThis cloak appears to be made of\nleather until the wearer enters salt\nwater. At that time, the cloak of the\nmanta ray adheres to the individual,\nand he appears nearly identical to\na manta ray (as the beast shape\nII spell, except that it allows only\nmanta ray form). He gains a +3\nnatural armor bonus, the ability to breathe underwater, and\na swim speed of 60 feet, like a real manta ray.\n\nThe cloak also allows the wearer to attack with a sting\nray’s tail spine, dealing 1d6 points of damage. This attack\ncan be used in addition to any other attack the character has,\nusing his highest melee attack bonus. The wearer can release\nhis arms from the cloak without sacrificing underwater\nmovement if so desired.\n\n**Construction**\n**Requirements** Craft Wondrous Item, beast shape II, water breathing; **Cost** 3,600 gp\n",
+ "facts": {
+  "price": "7,200 gp",
+  "weight": "1 lb.",
+  "aura": "moderate transmutation",
+  "cl": "9th",
+  "slot": "shoulders",
+  "requirements": "Craft Wondrous Item, beast shape II, water breathing",
+  "cost": "3,600 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Cloak of the Manta Ray",
+   "price": 7200.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 7200,
+  "weight": 1,
+  "slot": "shoulders",
+  "casterLevel": 9,
+  "aura": "moderate transmutation",
+  "features": [
+   {
+    "name": "Cloak of the Manta Ray",
+    "description": "This cloak appears to be made of\nleather until the wearer enters salt\nwater. At that time, the cloak of the\nmanta ray adheres to the individual,\nand he appears nearly identical to\na manta ray (as the beast shape\nII spell, except that it allows only\nmanta ray form). He gains a +3\nnatural armor bonus, the ability to breathe underwater, and\na swim speed of 60 feet, like a real manta ray.\n\nThe cloak also allows the wearer to attack with a sting\nray’s tail spine, dealing 1d6 points of damage. This attack\ncan be used in addition to any other attack the character has,\nusing his highest melee attack bonus. The wearer can release\nhis arms from the cloak without sacrificing underwater\nmovement if so desired.",
+    "adjustments": {
+     "specialQuality": {
+      "name": "Cloak of the Manta Ray",
+      "description": "In salt water: manta ray form (beast shape II), +3 natural armor, breathe underwater, swim speed 60 feet, a tail spine attack (1d6).",
+      "active": false,
+      "adjustments": {
+       "ac": {
+        "value": 3,
+        "type": "natural armor"
+       },
+       "speed.swim": {
+        "value": 60,
+        "mode": "set"
+       },
+       "skills.swim.value": {
+        "value": 8,
+        "type": "racial"
+       },
+       "melee": {
+        "name": "Tail spine",
+        "type": "natural",
+        "damage": "1d6",
+        "toHitAbility": "str",
+        "damageAbility": "str"
+       }
+      }
+     }
+    },
+    "descriptionOnly": "its swim speed's +8 racial bonus on Swim checks is the rules' for a swim speed (written here as well, not stacking)"
+   }
+  ]
+ }
+}

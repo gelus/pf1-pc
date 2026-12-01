@@ -1,0 +1,79 @@
+{
+ "id": "item/armor-ability/adhesive",
+ "kind": "item",
+ "name": "Adhesive",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "114",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Adhesive"
+ },
+ "schemaVersion": 1,
+ "text": "**Adhesive**\n\n**Source** Ultimate Equipment pg. 114\n**Aura** moderate transmutation **CL** 10th\n**Slot** armor quality; **Price** +7,000 gp; **Weight** —\n**Description**\nOn command, the hands and feet of this armor’s wearer become incredibly sticky, granting her a climb speed of 20 feet. The stickiness grants the wearer a +2 enhancement bonus on combat maneuver checks made to disarm, grapple, reposition, steal, or trip when the wearer is using a natural weapon or unarmed strike to attempt the maneuver. The wearer can gain these benefits for 10 rounds per day. These rounds need not be consecutive, but they must be spent in 1-round intervals. Ending the effect is a free action. Adhesive cannot be placed on armor with any version of the slick special ability.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, bull’s strength, spider climb; **Price** +3,500 gp\n",
+ "facts": {
+  "aura": "moderate transmutation",
+  "cl": "10th",
+  "slot": "armor quality",
+  "price": "+7,000 gp",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, bull’s strength, spider climb",
+  "cost": "+3,500 gp"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "name": "+1 adhesive chain shirt",
+   "price": 8250,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Adhesive",
+     "description": "On command, the hands and feet of this armor's wearer become incredibly sticky, granting her a climb speed of 20 feet. The stickiness grants the wearer a +2 enhancement bonus on combat maneuver checks made to disarm, grapple, reposition, steal, or trip when the wearer is using a natural weapon or unarmed strike to attempt the maneuver. The wearer can gain these benefits for 10 rounds per day.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Adhesive",
+       "description": "sticky hands and feet: climb speed 20 feet, +2 enhancement on disarm, grapple, reposition, steal and trip with a natural weapon or unarmed strike",
+       "active": false,
+       "adjustments": {
+        "speed.climb": {
+         "value": 20,
+         "mode": "max"
+        },
+        "cmb[natural weapon]": {
+         "value": 2,
+         "type": "enhancement"
+        },
+        "cmb[unarmed strike]": {
+         "value": 2,
+         "type": "enhancement"
+        }
+       },
+       "charges": {
+        "total": 10,
+        "current": 10,
+        "per": "day",
+        "label": "rounds"
+       }
+      }
+     }
+    }
+   ],
+   "price": 7000,
+   "casterLevel": 10,
+   "aura": "moderate transmutation",
+   "only": {
+    "note": "not on armor with any version of slick"
+   }
+  }
+ }
+}

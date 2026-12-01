@@ -1,0 +1,64 @@
+{
+ "id": "item/armor-ability/calming",
+ "kind": "item",
+ "name": "Calming",
+ "source": {
+  "book": "advanced-class-guide",
+  "page": "209",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Calming"
+ },
+ "schemaVersion": 1,
+ "text": "**Calming**\n\n**Source** Advanced Class Guide pg. 209\n**Aura** faint enchantment **CL** 5th\n**Slot** none; **Price** +1 bonus; **Weight** —\n**Description**\nCalming armor is dyed or stained a soothing color, usually blue. As a swift action, the wearer can create a 5-foot aura around her that quiets the emotions of any agitated opponent threatening her. A creature that is raging or under an emotion effect must succeed at a DC 15 Will saving throw or those effects are suppressed (but not dispelled) for as long as the aura persists. The aura can be used up to 10 rounds each day, though the rounds don’t need to be consecutive. Ending the aura is a swift action.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, calm emotion; **Price** +1 bonus\n",
+ "facts": {
+  "aura": "faint enchantment",
+  "cl": "5th",
+  "slot": "none",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, calm emotion",
+  "cost": "+1 bonus"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "name": "+1 calming chain shirt",
+   "price": 4250,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Calming",
+     "description": "As a swift action, the wearer can create a 5-foot aura that quiets the emotions of any agitated opponent threatening her. A creature that is raging or under an emotion effect must succeed at a DC 15 Will saving throw or those effects are suppressed. The aura can be used up to 10 rounds each day.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Calming",
+       "description": "a 5-foot aura: raging or emotion-affected foes, DC 15 Will or suppressed",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 10,
+        "current": 10,
+        "per": "day",
+        "label": "rounds"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the DC 15 Will save is the others'"
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 5,
+   "aura": "faint enchantment"
+  }
+ }
+}

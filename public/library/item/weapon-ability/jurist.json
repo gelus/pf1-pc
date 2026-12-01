@@ -1,0 +1,72 @@
+{
+ "id": "item/weapon-ability/jurist",
+ "kind": "item",
+ "name": "Jurist",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "144",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Jurist"
+ },
+ "schemaVersion": 1,
+ "text": "**Jurist**\n\n**Source** Ultimate Equipment pg. 144, Advanced Player's Guide pg. 288\n**Aura** faint transmutation **CL** 4th\n**Slot** weapon quality; **Price** +1 bonus; **Weight** —\n**Description**\nWhen an inquisitor wielder uses her judgment class ability while wielding a jurist weapon, it grants her an enhancement bonus on her Perception checks and to CMD. The bonus is +1 on the first round of her judgment, and increases by +1 each round, to a maximum of +3 on the third and following rounds.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, owl’s wisdom; **Price** —\n",
+ "facts": {
+  "aura": "faint transmutation",
+  "cl": "4th",
+  "slot": "weapon quality",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, owl’s wisdom",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/longsword",
+    "enhancement": 1
+   },
+   "name": "+1 jurist longsword",
+   "price": 8315,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee",
+    "ranged"
+   ],
+   "features": [
+    {
+     "name": "Jurist",
+     "description": "When an inquisitor wielder uses her judgment class ability while wielding a jurist weapon, it grants her an enhancement bonus on her Perception checks and to CMD. The bonus is +1 on the first round of her judgment, and increases by +1 each round, to a maximum of +3 on the third and following rounds.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Jurist",
+       "description": "while judging: +1 enhancement on Perception and to CMD a round of judgment, +3 at most",
+       "active": false,
+       "stacks": {
+        "current": 1,
+        "max": 3,
+        "label": "rounds of judgment"
+       },
+       "adjustments": {
+        "skills.perception.value": {
+         "value": "{stacks}",
+         "type": "enhancement"
+        },
+        "cmd": {
+         "value": "{stacks}",
+         "type": "enhancement"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 4,
+   "aura": "faint transmutation"
+  }
+ }
+}

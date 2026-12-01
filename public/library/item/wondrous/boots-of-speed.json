@@ -1,0 +1,71 @@
+{
+ "id": "item/wondrous/boots-of-speed",
+ "kind": "item",
+ "name": "Boots of Speed",
+ "source": {
+  "book": "core-rulebook",
+  "page": "503",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Boots%20of%20Speed"
+ },
+ "schemaVersion": 1,
+ "text": "**Boots of Speed**\n\n**Source** Ultimate Equipment pg. 228, PRPG Core Rulebook pg. 503\n**Aura** moderate transmutation; **CL** 10th\n**Slot** feet; **Price** 12,000 gp; **Weight** 1 lb.\n**Description**\nAs a free action, the wearer of boots\nof speed can click her heels together,\nletting her act as though affected by\na haste spell for up to 10 rounds each\nday. The haste effect’s duration need\nnot be consecutive rounds.\n\n**Construction**\n**Requirements** Craft Wondrous Item, haste; **Cost** 6,000 gp\n",
+ "facts": {
+  "price": "12,000 gp",
+  "weight": "1 lb.",
+  "aura": "moderate transmutation",
+  "cl": "10th",
+  "slot": "feet",
+  "requirements": "Craft Wondrous Item, haste",
+  "cost": "6,000 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Boots of Speed",
+   "price": 12000.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 12000,
+  "weight": 1,
+  "slot": "feet",
+  "casterLevel": 10,
+  "aura": "moderate transmutation",
+  "features": [
+   {
+    "name": "Boots of Speed",
+    "description": "As a free action, the wearer of boots\nof speed can click her heels together,\nletting her act as though affected by\na haste spell for up to 10 rounds each\nday. The haste effect’s duration need\nnot be consecutive rounds.",
+    "adjustments": {
+     "specialQuality": {
+      "name": "Boots of Speed",
+      "description": "Haste for up to 10 rounds a day (need not be consecutive): +1 on attack rolls, +1 dodge bonus to AC and on Reflex saves, +30 feet to its speeds (enhancement), one extra attack at its highest bonus in a full attack.",
+      "active": false,
+      "adjustments": {
+       "attackRollBonus": 1,
+       "ac": {
+        "value": 1,
+        "type": "dodge"
+       },
+       "saves.ref": {
+        "value": 1,
+        "type": "dodge"
+       },
+       "speed.land": {
+        "value": 30,
+        "type": "enhancement"
+       }
+      },
+      "charges": {
+       "total": 10,
+       "current": 10,
+       "per": "day",
+       "label": "rounds"
+      }
+     }
+    },
+    "descriptionOnly": "haste's +30 feet to its speeds (at most twice its speed) and its extra attack in a full attack, the extra attack told at the table"
+   }
+  ]
+ }
+}

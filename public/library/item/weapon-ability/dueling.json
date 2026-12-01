@@ -1,0 +1,62 @@
+{
+ "id": "item/weapon-ability/dueling",
+ "kind": "item",
+ "name": "Dueling",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "141",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Dueling"
+ },
+ "schemaVersion": 1,
+ "text": "**Dueling**\n\n**Source** Ultimate Equipment pg. 141, Advanced Player's Guide pg. 287\n**Aura** faint transmutation **CL** 5th\n**Slot** weapon quality; **Price** +14,000 gp; **Weight** —\n**Description**\nThis special ability can only be placed on melee weapons. A dueling weapon (which must be a weapon that can be used with the Weapon Finesse feat) gives the wielder a +4 enhancement bonus on initiative checks, provided the weapon is drawn and in hand when the Initiative check is made. It provides a +2 bonus on disarm checks and feint checks, a +2 bonus to CMD to resist disarm attempts, and a +2 to the DC to perform a feint against the wielder.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, cat’s grace; **Price** +7,000 gp\n",
+ "facts": {
+  "aura": "faint transmutation",
+  "cl": "5th",
+  "slot": "weapon quality",
+  "price": "+14,000 gp",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, cat’s grace",
+  "cost": "+7,000 gp"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/rapier",
+    "enhancement": 1
+   },
+   "name": "+1 dueling rapier",
+   "price": 16320,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee"
+   ],
+   "features": [
+    {
+     "name": "Dueling",
+     "description": "A dueling weapon gives the wielder a +4 enhancement bonus on initiative checks, provided the weapon is drawn and in hand when the Initiative check is made. It provides a +2 bonus on disarm checks and feint checks, a +2 bonus to CMD to resist disarm attempts, and a +2 to the DC to perform a feint against the wielder.",
+     "adjustments": {
+      "init": {
+       "value": 4,
+       "type": "enhancement"
+      },
+      "cmb[disarm]": 2,
+      "skills.bluff.value[feint]": 2,
+      "cmd[disarm]": 2
+     },
+     "descriptionOnly": "no path: the +2 to the DC of a feint against the wielder is the others'"
+    }
+   ],
+   "price": 14000,
+   "casterLevel": 5,
+   "aura": "faint transmutation",
+   "only": {
+    "note": "weapons usable with Weapon Finesse"
+   }
+  }
+ }
+}

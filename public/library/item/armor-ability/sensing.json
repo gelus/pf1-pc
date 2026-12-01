@@ -1,0 +1,60 @@
+{
+ "id": "item/armor-ability/sensing",
+ "kind": "item",
+ "name": "Sensing",
+ "source": {
+  "book": "advanced-class-guide",
+  "page": "210",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Sensing"
+ },
+ "schemaVersion": 1,
+ "text": "**Sensing**\n\n**Source** Advanced Class Guide pg. 210\n**Aura** strong divination **CL** 14th\n**Slot** none; **Price** +3 bonus; **Weight** —\n**Description**\nA set of sensing armor compensates when its wearer has been blinded, is in total darkness (as long as the wearer doesn’t have darkvision or the see in darkness ability), or is in magical darkness (as long as the wearer doesn’t have the see in darkness ability). When one of these conditions affects the wearer, sensing armor immediately grants its wearer blindsight with a 5-foot range and blindsense with a 60-foot range. As soon as the wearer can see, the additional senses end. The wearer can’t gain these abilities by closing her eyes.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, true seeing; **Price** +3 bonus\n",
+ "facts": {
+  "aura": "strong divination",
+  "cl": "14th",
+  "slot": "none",
+  "price": "+3 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, true seeing",
+  "cost": "+3 bonus"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "name": "+1 sensing chain shirt",
+   "price": 16250,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Sensing",
+     "description": "When the wearer has been blinded or is in total or magical darkness, sensing armor immediately grants its wearer blindsight with a 5-foot range and blindsense with a 60-foot range.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Sensing",
+       "description": "blinded or in darkness: blindsight 5 feet, blindsense 60 feet",
+       "active": false,
+       "adjustments": {
+        "senses.blindsight": 5,
+        "senses.blindsense": 60
+       }
+      }
+     }
+    }
+   ],
+   "bonus": 3,
+   "casterLevel": 14,
+   "aura": "strong divination"
+  }
+ }
+}

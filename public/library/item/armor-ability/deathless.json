@@ -1,0 +1,54 @@
+{
+ "id": "item/armor-ability/deathless",
+ "kind": "item",
+ "name": "Deathless",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "116",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Deathless"
+ },
+ "schemaVersion": 1,
+ "text": "**Deathless**\n\n**Source** Ultimate Equipment pg. 116\n**Aura** moderate abjuration **CL** 7th\n**Slot** armor quality; **Price** +1 bonus; **Weight** —\n**Description**\nThis armor protects its wearer from harmful negative and\npositive energy, including channeled energy. The armor\nabsorbs the first 10 points of positive or negative energy\ndamage per attack that the wearer would normally take. The\nwearer has a 25% chance to ignore negative levels from any\nattack. Deathless armor does not block healing of any kind\nand does not protect against positive or negative energy\neffects that do not deal damage or bestow negative levels.\nThe deathless ability can be applied to armor of any sort, but\nnot shields.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, death ward; **Price** +1 bonus\n",
+ "facts": {
+  "aura": "moderate abjuration",
+  "cl": "7th",
+  "slot": "armor quality",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, death ward",
+  "cost": "+1 bonus"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "name": "+1 deathless chain shirt",
+   "price": 4250,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Deathless",
+     "description": "The armor absorbs the first 10 points of positive or negative energy damage per attack that the wearer would normally take. The wearer has a 25% chance to ignore negative levels from any attack.",
+     "adjustments": {
+      "energyResistance.positive": 10,
+      "energyResistance.negative": 10
+     },
+     "descriptionOnly": "no path: the 25% chance to ignore negative levels"
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 7,
+   "aura": "moderate abjuration"
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "id": "item/armor-ability/delving",
+ "kind": "item",
+ "name": "Delving",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "117",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Delving"
+ },
+ "schemaVersion": 1,
+ "text": "**Delving**\n\n**Source** Ultimate Equipment pg. 117, Dungeon Denizens Revisited pg. 7\n**Aura** faint transmutation **CL** 5th\n**Slot** armor quality; **Price** +10,000 gp; **Weight** —\n**Description**\nArmor with this special ability grants the wearer a burrow speed of 10 feet. This speed allows the wearer to tunnel through any type of soil, including rocky soil, but not actual solid stone. This special ability does not give the wearer the ability to breathe underground, so he must hold his breath or use other magic that provides air or allows him to breathe. The wearer gains a +4 bonus on all saving throws against landslides, avalanches, tunnel collapses, and similar effects.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, soften earth and stone; **Price** +5,000 gp\n",
+ "facts": {
+  "aura": "faint transmutation",
+  "cl": "5th",
+  "slot": "armor quality",
+  "price": "+10,000 gp",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, soften earth and stone",
+  "cost": "+5,000 gp"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "name": "+1 delving chain shirt",
+   "price": 11250,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Delving",
+     "description": "Armor with this special ability grants the wearer a burrow speed of 10 feet. The wearer gains a +4 bonus on all saving throws against landslides, avalanches, tunnel collapses, and similar effects.",
+     "adjustments": {
+      "speed.burrow": {
+       "value": 10,
+       "mode": "max"
+      },
+      "savingThrowBonus[landslides]": 4,
+      "savingThrowBonus[avalanches]": 4,
+      "savingThrowBonus[tunnel collapses]": 4
+     }
+    }
+   ],
+   "price": 10000,
+   "casterLevel": 5,
+   "aura": "faint transmutation"
+  }
+ }
+}

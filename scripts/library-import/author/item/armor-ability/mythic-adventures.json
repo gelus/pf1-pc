@@ -1,0 +1,131 @@
+{
+ "Deflecting": {
+  "data": {
+   "ability": {
+    "only": {
+     "note": "steel shields"
+    },
+    "features": [
+     {
+      "name": "Deflecting",
+      "description": "Three times per day, the wearer of a shield with this ability can cause metal plates to orbit his immediate area, granting him and all allies within 10 feet a deflection bonus to AC equal to the shield's enhancement bonus. This ability lasts for 1 minute.",
+      "adjustments": {
+       "defensiveAbilities": {
+        "name": "Deflecting",
+        "description": "orbiting plates: a deflection bonus to AC equal to the shield's enhancement for him and allies within 10 feet",
+        "active": false,
+        "adjustments": {
+         "ac": {
+          "value": "{stat:shieldEnhancement}",
+          "type": "deflection"
+         }
+        },
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      },
+      "descriptionOnly": "no path: the allies' deflection bonus is theirs; the mythic tier's increase"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/shield/heavy-steel",
+     "enhancement": 1
+    },
+    "name": "+1 deflecting heavy steel",
+    "price": 16170,
+    "expect": {}
+   }
+  ]
+ },
+ "Denying": {
+  "data": {
+   "ability": {
+    "only": {
+     "armorCategories": [
+      "heavy"
+     ]
+    },
+    "features": [
+     {
+      "name": "Denying",
+      "description": "Once per day, when this armor's wearer is subject to either a critical hit or a sneak attack made with a melee weapon, she can automatically negate that critical or sneak attack and make it a normal attack.",
+      "adjustments": {
+       "defensiveAbilities": {
+        "name": "Denying",
+        "description": "negate a melee critical hit or sneak attack",
+        "active": true,
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      },
+      "descriptionOnly": "no number: the negation is played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/full-plate",
+     "enhancement": 1
+    },
+    "name": "+1 denying full plate",
+    "price": 26650,
+    "expect": {}
+   }
+  ]
+ },
+ "Resonating": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Resonating",
+      "description": "Three times per day, when the wearer expends at least one use of mythic power on his turn, its enhancement bonus increases by 2, and any damage reduction the wearer has increases by 5. This lasts for a number of rounds equal to the wearer's tier.",
+      "adjustments": {
+       "defensiveAbilities": {
+        "name": "Resonating",
+        "description": "+2 to the armor's enhancement, +5 to damage reduction",
+        "active": false,
+        "adjustments": {
+         "armorEnhancement": 2
+        },
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      },
+      "descriptionOnly": "no path: the +5 on damage reduction the wearer already has (no path raises every DR)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 resonating chain shirt",
+    "price": 4250,
+    "expect": {}
+   }
+  ]
+ }
+}

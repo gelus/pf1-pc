@@ -1,0 +1,193 @@
+{
+ "Liberating (UI)": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Liberating (UI)",
+      "description": "A liberating weapon grants its wielder a competence bonus equal to the weapon's enhancement bonus on Sense Motive checks, and this bonus is doubled when attempting a Sense Motive check to sense enchantment. When a liberating weapon is used to attack a creature under direct mental control, the weapon deals nonlethal damage and grants the target a new saving throw against the effect.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the Sense Motive bonus equal to the weapon's enhancement bonus (the weapon's own enhancement bonus, which no formula reads); the target's new save is the target's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 liberating (ui) longsword",
+    "price": 18315,
+    "expect": {}
+   }
+  ]
+ },
+ "Peaceful": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Peaceful",
+      "description": "A creature that has taken nonlethal damage from a peaceful weapon becomes shaken for 1 round each time it deals lethal damage to another living creature.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the shaken condition is the creature's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 peaceful longsword",
+    "price": 18315,
+    "expect": {}
+   }
+  ]
+ },
+ "Silencing": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Silencing",
+      "description": "A silencing weapon makes no noise when drawn or when used to attack. After hitting a creature, the wielder can surround that creature with an aura that muffles all sounds coming from it. If the wielder confirms a critical hit with a silencing weapon, the target is also encased in a mobile aura of magical silence (Will DC 13 negates).",
+      "adjustments": {},
+      "descriptionOnly": "no path: the muffling and the silence (Will DC 13) are the target's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 silencing longsword",
+    "price": 18315,
+    "expect": {}
+   }
+  ]
+ },
+ "Slithering": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Slithering",
+      "description": "When a slithering weapon is used to attack a creature with cover, the target's cover bonus to Armor Class is halved. In addition, the wielder adds the weapon's enhancement bonus to her CMD against attempts to disarm or sunder her slithering weapon.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the CMD against disarm and sunder equal to the weapon's enhancement bonus (the weapon's own enhancement bonus, which no formula reads); the target's cover halved"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 slithering longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Truthful": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Truthful",
+      "description": "A truthful weapon unerringly pierces concealment provided by illusions, allowing the wielder to ignore the miss chance provided by illusions such as blur, displacement, and invisibility.",
+      "adjustments": {},
+      "descriptionOnly": "no number: the miss chances ignored are the target's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 truthful longsword",
+    "price": 18315,
+    "expect": {}
+   }
+  ]
+ },
+ "Umbral": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Umbral",
+      "description": "An umbral weapon is considered to have concealment for the purposes of attacks or effects directed at the weapon. The wielder gains darkvision 30 feet while grasping the hilt or handle of the weapon. Upon command, an umbral weapon radiates darkness in a 20-foot radius.",
+      "adjustments": {
+       "senses.darkvision": 30
+      },
+      "descriptionOnly": "no path: the darkness it radiates (20 feet) is played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 umbral longsword",
+    "price": 32315,
+    "expect": {
+     "senses.darkvision": 30
+    }
+   }
+  ]
+ },
+ "Unseen": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Unseen",
+      "description": "Upon command, an unseen weapon can be made invisible. While invisible, an unseen weapon causes its wielder to take a –1 penalty on attack rolls unless she has the Blind-Fight feat or is able to see invisible objects. On the first attack made with an unseen weapon during a combat, the defender is denied its Dexterity bonus to Armor Class.",
+      "adjustments": {
+       "specialQuality": {
+        "name": "Unseen",
+        "description": "the weapon invisible: –1 on attack rolls with it unless she has Blind-Fight",
+        "active": false,
+        "adjustments": {
+         "melee.@this.toHitBonus": {
+          "value": -1,
+          "unless": "Blind-Fight"
+         }
+        }
+       }
+      },
+      "descriptionOnly": "no path: the defender denied its Dexterity bonus on the first attack is the defender's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 unseen longsword",
+    "price": 18315,
+    "expect": {}
+   }
+  ]
+ }
+}

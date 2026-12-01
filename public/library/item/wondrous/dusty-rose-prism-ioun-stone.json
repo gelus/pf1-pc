@@ -1,0 +1,107 @@
+{
+ "id": "item/wondrous/dusty-rose-prism-ioun-stone",
+ "kind": "item",
+ "name": "Dusty Rose Prism Ioun Stone",
+ "source": {
+  "book": "core-rulebook",
+  "page": "521",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Ioun%20Stone%20Dusty%20Rose%20Prism"
+ },
+ "schemaVersion": 1,
+ "text": "**Dusty Rose Prism (Normal) Ioun Stone**\n\n**Source** Adventurer's Guide pg. 149, PRPG Core Rulebook pg. 521, Ultimate Equipment pg. 305\n**Aura** strong varied; **CL** 12th\n**Slot** none; **Price** 5,000 gp; **Weight** —\n**Description**\n+1 insight bonus to AC.\n**Resonance**\n+1 insight bonus on combat maneuver checks.\n**Construction**\n**Requirements** Craft Wondrous Item, creator must be 12th level; **Cost** 2,500 gp\n\n**Dusty Rose Prism (Flawed) Ioun Stone**\n\n**Source** Seekers of Secrets pg. 47\n**Aura** strong varied; **CL** 12th\n**Slot** none; **Price** 4,000 gp; **Weight** —\n**Description**\nThis stone grants a +1 insight bonus to AC and a –2 penalty to Strength.\n**Resonance**\n+1 insight bonus on combat maneuver checks.\n**Construction**\n**Requirements** Craft Wondrous Item, creator must be 12th level; **Cost** 2,000 gp\n\n**Dusty Rose Prism (Cracked) Ioun Stone**\n\n**Source** Seekers of Secrets pg. 46\n**Aura** strong varied; **CL** 12th\n**Slot** none; **Price** 500 gp; **Weight** —\n**Description**\nThis stone grants a +1 competence bonus on initiative checks.\n**Resonance**\n+1 insight bonus on combat maneuver checks.\n**Construction**\n**Requirements** Craft Wondrous Item, creator must be 12th level; **Cost** 250 gp\n",
+ "facts": {
+  "price": "5,000 gp",
+  "weight": "—",
+  "aura": "strong varied",
+  "cl": "12th",
+  "slot": "none",
+  "requirements": "Craft Wondrous Item, creator must be 12th level",
+  "cost": "2,500 gp"
+ },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "its grade",
+   "options": [
+    "normal",
+    "flawed",
+    "cracked"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "choices": {
+    "grade": "normal"
+   },
+   "name": "Dusty Rose Prism Ioun Stone (normal)",
+   "price": 5000,
+   "expect": {
+    "ac": 11
+   }
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "weight": 0,
+  "slot": "slotless",
+  "casterLevel": 12,
+  "aura": "strong varied",
+  "grades": {
+   "normal": {
+    "price": 5000,
+    "weight": 0
+   },
+   "flawed": {
+    "price": 4000,
+    "weight": 0
+   },
+   "cracked": {
+    "price": 500,
+    "weight": 0
+   }
+  },
+  "features": [
+   {
+    "name": "Dusty Rose Prism ({choice:grade})",
+    "description": "+1 insight bonus to AC.\n**Resonance**\n+1 insight bonus on combat maneuver checks.",
+    "adjustments": {
+     "{choice:grade}": {
+      "normal": {
+       "ac": {
+        "value": 1,
+        "type": "insight"
+       }
+      },
+      "flawed": {
+       "ac": {
+        "value": 1,
+        "type": "insight"
+       },
+       "abilityScores.str": -2
+      },
+      "cracked": {
+       "init": {
+        "value": 1,
+        "type": "competence"
+       }
+      }
+     },
+     "specialQuality": {
+      "name": "Resonance",
+      "description": "+1 insight bonus on combat maneuver checks.",
+      "active": false,
+      "adjustments": {
+       "cmb": {
+        "value": 1,
+        "type": "insight"
+       }
+      }
+     }
+    },
+    "descriptionOnly": "its normal, flawed and cracked grades each give what their own paragraph says; its resonance holds while it is set in a wayfinder"
+   }
+  ]
+ }
+}

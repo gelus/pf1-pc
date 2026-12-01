@@ -1,0 +1,181 @@
+{
+ "Culling": {
+  "data": {
+   "ability": {
+    "only": {
+     "damageTypes": [
+      "S"
+     ]
+    },
+    "features": [
+     {
+      "name": "Culling",
+      "description": "When a culling weapon is used to make an attack using the Cleave or Great Cleave feat, it deals an additional 2d6 points of damage on both the initial attack and any additional attacks granted by Cleave or Great Cleave.",
+      "adjustments": {
+       "melee.@this.damageDice[cleave]": "2d6"
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 culling longsword",
+    "price": 18315,
+    "expect": {}
+   }
+  ]
+ },
+ "Growing": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Growing",
+      "description": "Once per day, a growing weapon is able to grow by one size category, dealing damage as appropriate for its new size. The weapon remains at its increased size for 10 minutes.",
+      "adjustments": {
+       "specialAttack": {
+        "name": "Growing",
+        "description": "the weapon one size larger for 10 minutes",
+        "active": false,
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      },
+      "descriptionOnly": "no path: its dice one size larger (no adjustment changes the size an attack's dice are for)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 growing longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Shrinking": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Shrinking",
+      "description": "When the wielder issues the command word, a shrinking weapon shrinks to the size of a standard dagger. While in this state, the weapon deals 1d4 points of damage but is more easily concealable.",
+      "adjustments": {},
+      "descriptionOnly": "no path: its 1d4 dice while shrunk (no adjustment sets an attack's dice)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 shrinking longsword",
+    "price": 3315,
+    "expect": {}
+   }
+  ]
+ },
+ "Smashing": {
+  "data": {
+   "ability": {
+    "only": {
+     "damageTypes": [
+      "B"
+     ]
+    },
+    "features": [
+     {
+      "name": "Smashing",
+      "description": "A smashing weapon deals an additional 2d6 points of damage to inanimate objects, including when it is used to sunder armor and weapons.",
+      "adjustments": {
+       "melee.@this.damageDice[objects]": "2d6"
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/warhammer",
+     "enhancement": 1
+    },
+    "name": "+1 smashing warhammer",
+    "price": 8312,
+    "expect": {}
+   }
+  ]
+ },
+ "Spell Siphon": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Spell Siphon",
+      "description": "When the wielder rolls a critical threat against the target, she can forgo confirming the critical hit to learn what combat spells are active on the target, then attempt a check against a DC of 11 + the targeted spell's caster level to siphon one.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the spell siphoned (DC 11 + its caster level) is played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 spell siphon longsword",
+    "price": 72315,
+    "expect": {}
+   }
+  ]
+ },
+ "Sticky": {
+  "data": {
+   "ability": {
+    "only": {
+     "note": "reach weapons, piercing melee weapons, and flails"
+    },
+    "features": [
+     {
+      "name": "Sticky",
+      "description": "When a sticky weapon scores a critical hit against a target, instead of rolling to confirm the critical threat, the wielder can deal normal damage and attempt a steal combat maneuver check against the target of the attack. The wielder gains a +2 bonus on the combat maneuver check.",
+      "adjustments": {
+       "cmb[steal]": 2
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/spear",
+     "enhancement": 1
+    },
+    "name": "+1 sticky spear",
+    "price": 8302,
+    "expect": {}
+   }
+  ]
+ }
+}

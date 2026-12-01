@@ -1,0 +1,46 @@
+{
+ "Drowscourge": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Drowscourge",
+      "description": "Against driders and creatures with the drow subtype, the weapon's enhancement bonus is +1 better. The bearer is able to detect drow once per day and gain darkvision (as the spell) once per day.",
+      "adjustments": {
+       "melee.@this.toHitBonus[drow]": 1,
+       "melee.@this.damageBonus[drow]": 1,
+       "melee.@this.toHitBonus[driders]": 1,
+       "melee.@this.damageBonus[driders]": 1,
+       "specialQuality": {
+        "name": "Drowscourge",
+        "description": "detect drow once per day; darkvision (as the spell) once per day",
+        "active": false,
+        "adjustments": {
+         "senses.darkvision": 60
+        },
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "darkvision"
+        }
+       }
+      },
+      "descriptionOnly": "no path: detecting drow once a day is played at the table; the darkvision spell's 60 feet is the spell's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 drowscourge longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ }
+}

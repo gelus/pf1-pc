@@ -1,0 +1,64 @@
+{
+ "id": "item/armor-ability/cotraveling",
+ "kind": "item",
+ "name": "Cotraveling",
+ "source": {
+  "book": "planar-adventures",
+  "page": "46",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Cotraveling"
+ },
+ "schemaVersion": 1,
+ "text": "**Cotraveling**\n\n**Source** Planar Adventures pg. 46\n**Aura** strong conjuration **CL** 14th\n**Slot** none; **Price** +3 bonus; **Weight** —\n**Description**\nCotraveling armor is decorated with the embroidered image of a five-armed spiral. While the armor is worn, the wearer can touch a willing creature and attune that creature to one of the five arms; once an arm is attuned, it glows faintly with what appears to be starlight. Once per day as a free action (even if it is not the wearer’s turn) when the wearer is sent to another plane by a spell or effect, he can activate the armor to allow all creatures attuned to it to accompany him, provided the attuned creature is within 30 feet. If an attuned creature is willing, it travels along with the character, arriving with that character on the destination plane at the same relative distance from the wearer as when the wearer used this ability (or as close to it as possible, given the nature of the new plane). Once used, all five arms of the spiral deactivate, even if not all of the attuned characters were willing or able to accompany the traveler to the new destination, and the wearer must wait 24 hours before attuning new creatures to the spiral.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, plane shift; **Price** +3 bonus\n",
+ "facts": {
+  "aura": "strong conjuration",
+  "cl": "14th",
+  "slot": "none",
+  "price": "+3 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, plane shift",
+  "cost": "+3 bonus"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "name": "+1 cotraveling chain shirt",
+   "price": 16250,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Cotraveling",
+     "description": "Once per day when the wearer is sent to another plane by a spell or effect, he can activate the armor to allow all creatures attuned to it to accompany him, provided the attuned creature is within 30 feet.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Cotraveling",
+       "description": "creatures attuned to it within 30 feet travel with the wearer to another plane",
+       "active": true,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the creatures that travel are theirs"
+    }
+   ],
+   "bonus": 3,
+   "casterLevel": 14,
+   "aura": "strong conjuration"
+  }
+ }
+}

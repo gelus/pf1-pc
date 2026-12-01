@@ -1,0 +1,62 @@
+{
+ "id": "item/armor-ability/spellrending",
+ "kind": "item",
+ "name": "Spellrending",
+ "source": {
+  "book": "armor-masters-handbook",
+  "page": "31",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Spellrending"
+ },
+ "schemaVersion": 1,
+ "text": "**Spellrending**\n\n**Source** Armor Master's Handbook pg. 31\n**Aura** moderate abjuration **CL** 9th\n**Slot** shield quality; **Price** +1 bonus; **Weight** —\n**Description**\nIf a spellrending shield successfully protects its wearer from a spell effect, the shield stores the spell’s energy and glows as bright as a torch for 1 round per level of the spell negated. If the wearer of the spellrending shield successfully performs a shield bash during this time, the spell’s energy is discharged and the wearer gains a bonus on attack and damage rolls for the shield bash equal to the level of the absorbed spell effect. Only a shield with a spell resistance special ability can have the spellrending special ability.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, spell absorptionISM; **Price** +1 bonus\n",
+ "facts": {
+  "aura": "moderate abjuration",
+  "cl": "9th",
+  "slot": "shield quality",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, spell absorptionISM",
+  "cost": "+1 bonus"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/shield/heavy-steel",
+    "enhancement": 1,
+    "abilities": [
+     "item/armor-ability/spell-resistance"
+    ]
+   },
+   "choices": {
+    "grade": "13"
+   },
+   "name": "+1 spell resistance spellrending heavy steel",
+   "price": 16170,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "shield"
+   ],
+   "features": [
+    {
+     "name": "Spellrending",
+     "description": "If a spellrending shield successfully protects its wearer from a spell effect, the shield stores the spell's energy. If the wearer successfully performs a shield bash during this time, the wearer gains a bonus on attack and damage rolls for the shield bash equal to the level of the absorbed spell effect.",
+     "adjustments": {},
+     "descriptionOnly": "no path: the bash's bonus equal to the absorbed spell's level is played at the table"
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 9,
+   "aura": "moderate abjuration",
+   "only": {
+    "requires": [
+     "item/armor-ability/spell-resistance"
+    ]
+   }
+  }
+ }
+}

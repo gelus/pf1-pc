@@ -1,0 +1,58 @@
+{
+ "id": "item/armor-ability/spirit-bonded",
+ "kind": "item",
+ "name": "Spirit-bonded",
+ "source": {
+  "book": "armor-masters-handbook",
+  "page": "26",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Spirit-bonded"
+ },
+ "schemaVersion": 1,
+ "text": "**Spirit-bonded**\n\n**Source** Armor Master's Handbook pg. 26\n**Aura** moderate conjuration **CL** 9th\n**Slot** armor quality; **Price** +6,000 gp; **Weight** —\n**Description**\nThe wearer of armor with the spirit-bonded special ability gains a +1 bonus on saving throws to resist psychic spells and effects originating from incorporeal creatures. Additionally, if the wearer of the armor has the spirit bonus medium class feature, his spirit bonus increases by 1. The spirit-bonded special ability can be applied only to medium armor.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, call spirit; **Price** 3,000 gp\n",
+ "facts": {
+  "aura": "moderate conjuration",
+  "cl": "9th",
+  "slot": "armor quality",
+  "price": "+6,000 gp",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, call spirit",
+  "cost": "3,000 gp"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/breastplate",
+    "enhancement": 1
+   },
+   "name": "+1 spirit-bonded breastplate",
+   "price": 7350,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Spirit-bonded",
+     "description": "The wearer of armor with the spirit-bonded special ability gains a +1 bonus on saving throws to resist psychic spells and effects originating from incorporeal creatures. Additionally, if the wearer of the armor has the spirit bonus medium class feature, his spirit bonus increases by 1.",
+     "adjustments": {
+      "savingThrowBonus[psychic effects of incorporeal creatures]": 1
+     },
+     "descriptionOnly": "no path: the medium's spirit bonus +1 is the class feature's"
+    }
+   ],
+   "price": 6000,
+   "casterLevel": 9,
+   "aura": "moderate conjuration",
+   "only": {
+    "armorCategories": [
+     "medium"
+    ]
+   }
+  }
+ }
+}

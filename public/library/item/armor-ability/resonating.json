@@ -1,0 +1,66 @@
+{
+ "id": "item/armor-ability/resonating",
+ "kind": "item",
+ "name": "Resonating",
+ "source": {
+  "book": "mythic-adventures",
+  "page": "142",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Resonating"
+ },
+ "schemaVersion": 1,
+ "text": "**Resonating**\n\n**Source** Mythic Adventures pg. 142\n**Aura** moderate abjuration **CL** 7th\n**Slot** armor; **Price** +1 bonus; **Weight** —\n**Description**\nThree times per day, when the wearer expends at least one use of mythic power on his turn, this armor surges with sympathetic power. Its enhancement bonus increases by 2, and any damage reduction the wearer has increases by 5. This lasts for a number of rounds equal to the wearer’s tier, and doesn’t stack with itself.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, Mythic Crafter, lend power; **Price** +1 bonus\n",
+ "facts": {
+  "aura": "moderate abjuration",
+  "cl": "7th",
+  "slot": "armor",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, Mythic Crafter, lend power",
+  "cost": "+1 bonus"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "name": "+1 resonating chain shirt",
+   "price": 4250,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Resonating",
+     "description": "Three times per day, when the wearer expends at least one use of mythic power on his turn, its enhancement bonus increases by 2, and any damage reduction the wearer has increases by 5. This lasts for a number of rounds equal to the wearer's tier.",
+     "adjustments": {
+      "defensiveAbilities": {
+       "name": "Resonating",
+       "description": "+2 to the armor's enhancement, +5 to damage reduction",
+       "active": false,
+       "adjustments": {
+        "armorEnhancement": 2
+       },
+       "charges": {
+        "total": 3,
+        "current": 3,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the +5 on damage reduction the wearer already has (no path raises every DR)"
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 7,
+   "aura": "moderate abjuration"
+  }
+ }
+}

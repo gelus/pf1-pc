@@ -1,0 +1,66 @@
+{
+ "id": "item/armor-ability/mind-buttressing",
+ "kind": "item",
+ "name": "Mind Buttressing",
+ "source": {
+  "book": "magical-marketplace",
+  "page": "7",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Mind%20Buttressing"
+ },
+ "schemaVersion": 1,
+ "text": "**Mind Buttressing**\n\n**Source** Magical Marketplace pg. 7\n**Aura** faint abjuration **CL** 12th\n**Slot** armor; **Price** +2 bonus; **Weight** —\n**Description**\nMind buttressing armor grants the wearer a +2 resistance bonus on Will saves and renders her immune to possession and mental control (including charm and compulsion effects like command and charm person). If it’s donned by a creature already under the influence of such an effect, the creature immediately receives another saving throw (if one was allowed to begin with) against the spell or effect. If the check is successful, the effects are suppressed until the creature removes the armor, after which they resume. This ability can be applied only to medium or heavy armor.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, protection from chaos, evil, good, or law; **Price** +2 bonus\n",
+ "facts": {
+  "aura": "faint abjuration",
+  "cl": "12th",
+  "slot": "armor",
+  "price": "+2 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, protection from chaos, evil, good, or law",
+  "cost": "+2 bonus"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/breastplate",
+    "enhancement": 1
+   },
+   "name": "+1 mind buttressing breastplate",
+   "price": 9350,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Mind Buttressing",
+     "description": "Mind buttressing armor grants the wearer a +2 resistance bonus on Will saves and renders her immune to possession and mental control (including charm and compulsion effects).",
+     "adjustments": {
+      "saves.will": {
+       "value": 2,
+       "type": "resistance"
+      },
+      "immunities": [
+       "possession",
+       "charm",
+       "compulsion"
+      ]
+     }
+    }
+   ],
+   "bonus": 2,
+   "casterLevel": 12,
+   "aura": "faint abjuration",
+   "only": {
+    "armorCategories": [
+     "medium",
+     "heavy"
+    ]
+   }
+  }
+ }
+}

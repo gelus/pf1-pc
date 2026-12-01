@@ -1,59 +1,72 @@
 {
-  "id": "item/weapon/quarterstaff",
-  "kind": "item",
-  "name": "Quarterstaff",
-  "source": {
-    "book": "core-rulebook",
-    "page": "142",
-    "url": "https://aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Quarterstaff"
+ "id": "item/weapon/quarterstaff",
+ "kind": "item",
+ "name": "Quarterstaff",
+ "source": {
+  "book": "core-rulebook",
+  "page": "142",
+  "url": "https://aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Quarterstaff"
+ },
+ "schemaVersion": 1,
+ "text": "**Quarterstaff**\n\n**Source** Ultimate Equipment pg. 17, PRPG Core Rulebook pg. 142\n**Statistics**\n**Cost** — **Weight** 4 lbs.\n**Damage** 1d4/1d4 (small), 1d6/1d6 (medium); **Critical** x2; **Range** —; **Type** B; **Special** double, monk\n**Category** Two-Handed; **Proficiency** Simple\n**Weapon Groups** Double; Monk\n**Description**\nA quarterstaff is a simple piece of wood, about 5 feet in length. In battle, it’s held with one hand at the butt and the other a quarter of the way up the staff, allowing it to block blows and make quick strikes.\n",
+ "facts": {
+  "price": "—",
+  "weight": "4 lbs.",
+  "damage": "1d6/1d6",
+  "critical": "x2",
+  "range": "—",
+  "type": "B",
+  "special": "double, monk",
+  "category": "Two-Handed",
+  "proficiency": "Simple",
+  "groups": "Double; Monk"
+ },
+ "examples": [
+  {
+   "name": "Quarterstaff",
+   "price": 0,
+   "weight": 4,
+   "expect": {}
   },
-  "schemaVersion": 1,
-  "text": "**Quarterstaff**\n\n**Source** Ultimate Equipment pg. 17, PRPG Core Rulebook pg. 142\n**Statistics**\n**Cost** — **Weight** 4 lbs.\n**Damage** 1d4/1d4 (small), 1d6/1d6 (medium); **Critical** x2; **Range** —; **Type** B; **Special** double, monk\n**Category** Two-Handed; **Proficiency** Simple\n**Weapon Groups** Double; Monk\n**Description**\nA quarterstaff is a simple piece of wood, about 5 feet in length. In battle, it’s held with one hand at the butt and the other a quarter of the way up the staff, allowing it to block blows and make quick strikes.\n",
-  "facts": {
-    "price": "—",
-    "weight": "4 lbs.",
-    "range": "—"
-  },
-  "data": {
-    "category": "weapon",
-    "price": 0,
-    "weight": 4,
-    "weapon": {
-      "groups": [
-        "double",
-        "monk"
-      ],
-      "special": [
-        "double",
-        "monk"
-      ],
-      "proficiency": "simple",
-      "use": "two-handed",
-      "damage": "1d6",
-      "critical": "x2",
-      "damageType": "B",
-      "double": {
-        "damage": "1d6",
-        "critical": "x2",
-        "damageType": "B"
-      }
+  {
+   "item": {
+    "enhancement": 1,
+    "second": {
+     "enhancement": 1
     }
-  },
-  "examples": [
-    {
-      "item": {
-        "enhancement": 1,
-        "second": {
-          "enhancement": 1
-        }
-      },
-      "name": "+1 quarterstaff",
-      "price": 4600,
-      "expect": {
-        "melee.0.enhancement": 1,
-        "melee.1.enhancement": 1,
-        "melee.1.hand": "off"
-      }
-    }
-  ]
+   },
+   "name": "+1 quarterstaff",
+   "price": 4600,
+   "expect": {
+    "melee.0.enhancement": 1,
+    "melee.1.enhancement": 1,
+    "melee.1.hand": "off"
+   }
+  }
+ ],
+ "data": {
+  "category": "weapon",
+  "price": 0,
+  "weight": 4,
+  "weapon": {
+   "proficiency": "simple",
+   "use": "two-handed",
+   "damage": "1d6",
+   "critical": "x2",
+   "damageType": "B",
+   "groups": [
+    "double",
+    "monk"
+   ],
+   "special": [
+    "double",
+    "monk"
+   ],
+   "double": {
+    "damage": "1d6",
+    "critical": "x2",
+    "damageType": "B"
+   }
+  }
+ }
 }

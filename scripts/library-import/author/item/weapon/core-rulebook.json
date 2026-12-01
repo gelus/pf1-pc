@@ -1,0 +1,377 @@
+{
+ "Arrows (20)": {},
+ "Bastard sword": {},
+ "Battleaxe": {},
+ "Blowgun": {},
+ "Blowgun darts (10)": {},
+ "Bolas": {
+  "data": {
+   "weapon": {
+    "strengthToDamage": true
+   }
+  }
+ },
+ "Club": {},
+ "Composite longbow": {
+  "data": {
+   "weapon": {
+    "bow": "composite",
+    "compositePrice": 100
+   }
+  },
+  "examples": [
+   {
+    "name": "Composite longbow",
+    "price": 100,
+    "weight": 3,
+    "expect": {}
+   },
+   {
+    "item": {
+     "rating": 2
+    },
+    "name": "Composite longbow",
+    "price": 300,
+    "expect": {
+     "ranged.0.result.damage.dice": "1d8",
+     "ranged.0.compositeRating": 2,
+     "ranged.0.result.critical": "20/x3"
+    }
+   }
+  ]
+ },
+ "Composite shortbow": {
+  "data": {
+   "weapon": {
+    "bow": "composite",
+    "compositePrice": 75
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "rating": 1
+    },
+    "name": "Composite shortbow",
+    "price": 150,
+    "expect": {
+     "ranged.0.compositeRating": 1
+    }
+   }
+  ]
+ },
+ "Crossbow bolts (10)": {},
+ "Dagger": {},
+ "Dart": {
+  "data": {
+   "weapon": {
+    "strengthToDamage": true
+   }
+  }
+ },
+ "Dire flail": {},
+ "Dwarven urgrosh": {
+  "data": {
+   "weapon": {
+    "damageType": "S",
+    "double": {
+     "damage": "1d6",
+     "critical": "x3",
+     "damageType": "P"
+    }
+   }
+  }
+ },
+ "Dwarven waraxe": {},
+ "Elven curve blade": {},
+ "Falchion": {},
+ "Gauntlet": {},
+ "Glaive": {},
+ "Gnome hooked hammer": {
+  "data": {
+   "weapon": {
+    "damageType": "B",
+    "double": {
+     "damage": "1d6",
+     "critical": "x4",
+     "damageType": "P"
+    }
+   }
+  }
+ },
+ "Greataxe": {},
+ "Greatclub": {},
+ "Greatsword": {},
+ "Guisarme": {},
+ "Halberd": {},
+ "Halfling sling staff": {
+  "data": {
+   "weapon": {
+    "strengthToDamage": true
+   }
+  }
+ },
+ "Hand crossbow": {},
+ "Handaxe": {},
+ "Heavy crossbow": {},
+ "Heavy flail": {},
+ "Heavy mace": {},
+ "Heavy pick": {},
+ "Heavy shield": {
+  "data": {
+   "addOn": {
+    "to": [
+     "shield"
+    ],
+    "price": 0
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/shield/heavy-steel"
+    },
+    "name": "Heavy steel",
+    "price": 20,
+    "expect": {
+     "melee.0.result.damage.dice": "1d4"
+    }
+   }
+  ]
+ },
+ "Javelin": {
+  "data": {
+   "weapon": {
+    "strengthToDamage": true
+   }
+  }
+ },
+ "Kama": {},
+ "Kukri": {},
+ "Lance": {},
+ "Light crossbow": {},
+ "Light flail": {},
+ "Light hammer": {},
+ "Light mace": {},
+ "Light pick": {},
+ "Light shield": {
+  "data": {
+   "addOn": {
+    "to": [
+     "shield"
+    ],
+    "price": 0
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/shield/light-steel"
+    },
+    "name": "Light steel",
+    "price": 9,
+    "expect": {
+     "melee.0.result.damage.dice": "1d3"
+    }
+   }
+  ]
+ },
+ "Longbow": {
+  "data": {
+   "weapon": {
+    "bow": "bow"
+   }
+  }
+ },
+ "Longspear": {},
+ "Longsword": {
+  "examples": [
+   {
+    "name": "Longsword",
+    "price": 15,
+    "weight": 4,
+    "expect": {
+     "melee.0.result.damage.dice": "1d8",
+     "melee.0.result.critical": "19-20/x2",
+     "melee.0.result.toHit.total": -4
+    }
+   },
+   {
+    "wielder": "Small",
+    "item": {
+     "enhancement": 1
+    },
+    "name": "+1 longsword",
+    "price": 2315,
+    "weight": 2,
+    "expect": {
+     "melee.0.result.damage.dice": "1d6",
+     "melee.0.result.bypasses": [
+      "magic"
+     ]
+    }
+   },
+   {
+    "wielder": "Small",
+    "item": {
+     "sizedFor": "Medium"
+    },
+    "price": 15,
+    "weight": 4,
+    "expect": {
+     "melee.0.result.damage.dice": "1d8",
+     "melee.0.hand": "two-handed"
+    }
+   }
+  ]
+ },
+ "Morningstar": {},
+ "Net": {},
+ "Nunchaku": {},
+ "Orc double axe": {},
+ "Punching dagger": {},
+ "Quarterstaff": {
+  "examples": [
+   {
+    "name": "Quarterstaff",
+    "price": 0,
+    "weight": 4,
+    "expect": {}
+   },
+   {
+    "item": {
+     "enhancement": 1,
+     "second": {
+      "enhancement": 1
+     }
+    },
+    "name": "+1 quarterstaff",
+    "price": 4600,
+    "expect": {
+     "melee.0.enhancement": 1,
+     "melee.1.enhancement": 1,
+     "melee.1.hand": "off"
+    }
+   }
+  ]
+ },
+ "Ranseur": {},
+ "Rapier": {},
+ "Repeating crossbow bolts (5)": {},
+ "Repeating heavy crossbow": {},
+ "Repeating light crossbow": {},
+ "Sai": {},
+ "Sap": {},
+ "Scimitar": {},
+ "Scythe": {},
+ "Short sword": {},
+ "Shortbow": {
+  "data": {
+   "weapon": {
+    "bow": "bow"
+   }
+  }
+ },
+ "Shortspear": {},
+ "Shuriken (5)": {
+  "data": {
+   "weapon": {
+    "strengthToDamage": true
+   }
+  }
+ },
+ "Siangham": {},
+ "Sickle": {},
+ "Sling": {
+  "data": {
+   "weapon": {
+    "strengthToDamage": true
+   }
+  },
+  "examples": [
+   {
+    "name": "Sling",
+    "price": 0,
+    "weight": 0,
+    "expect": {}
+   }
+  ]
+ },
+ "Sling bullets (10)": {},
+ "Spear": {},
+ "Spiked armor": {
+  "data": {
+   "addOn": {
+    "to": [
+     "armor"
+    ],
+    "price": 50
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt"
+    },
+    "name": "Chain shirt",
+    "price": 150,
+    "expect": {
+     "melee.0.result.damage.dice": "1d6",
+     "ac": 14
+    }
+   }
+  ]
+ },
+ "Spiked chain": {},
+ "Spiked gauntlet": {},
+ "Spiked heavy shield": {
+  "data": {
+   "addOn": {
+    "to": [
+     "shield"
+    ],
+    "price": 10
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/shield/heavy-steel"
+    },
+    "name": "Heavy steel",
+    "price": 30,
+    "expect": {
+     "melee.0.result.damage.dice": "1d6"
+    }
+   }
+  ]
+ },
+ "Spiked light shield": {
+  "data": {
+   "addOn": {
+    "to": [
+     "shield"
+    ],
+    "price": 10
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/shield/light-wooden"
+    },
+    "name": "Light wooden",
+    "price": 13,
+    "expect": {
+     "melee.0.result.damage.dice": "1d4"
+    }
+   }
+  ]
+ },
+ "Starknife": {},
+ "Throwing axe": {},
+ "Trident": {},
+ "Two-bladed sword": {},
+ "Warhammer": {},
+ "Whip": {}
+}

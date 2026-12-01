@@ -1,0 +1,342 @@
+{
+ "Amorphous": {
+  "data": {
+   "ability": {
+    "only": {
+     "note": "leather, fabric, or another flexible, organic material"
+    },
+    "features": [
+     {
+      "name": "Amorphous",
+      "description": "Armor with this special ability grants its wearer a +5 competence bonus on Escape Artist checks and to CMD against grapple combat maneuvers. Once per day on command, the wearer can take the form of viscous liquid. While using this ability, the wearer's speed is reduced by 10 feet, and she can take only move actions.",
+      "adjustments": {
+       "skills.escape artist.value": {
+        "value": 5,
+        "type": "competence"
+       },
+       "cmd[grapple]": {
+        "value": 5,
+        "type": "competence"
+       },
+       "specialQuality": {
+        "name": "Amorphous",
+        "description": "a viscous liquid form for 1 minute: speed –10 feet, move actions only",
+        "active": false,
+        "adjustments": {
+         "speed.land": -10
+        },
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/leather",
+     "enhancement": 1
+    },
+    "name": "+1 amorphous leather",
+    "price": 5660,
+    "expect": {}
+   }
+  ]
+ },
+ "Burdenless": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Burdenless",
+      "description": "The wearer's carrying capacity is increased by 50% across each load (light, medium and heavy).",
+      "adjustments": {},
+      "descriptionOnly": "no path: the carrying capacity times 1.5 (no adjustment multiplies a number)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 burdenless chain shirt",
+    "price": 5250,
+    "expect": {}
+   }
+  ]
+ },
+ "Calming": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Calming",
+      "description": "As a swift action, the wearer can create a 5-foot aura that quiets the emotions of any agitated opponent threatening her. A creature that is raging or under an emotion effect must succeed at a DC 15 Will saving throw or those effects are suppressed. The aura can be used up to 10 rounds each day.",
+      "adjustments": {
+       "specialQuality": {
+        "name": "Calming",
+        "description": "a 5-foot aura: raging or emotion-affected foes, DC 15 Will or suppressed",
+        "active": false,
+        "adjustments": {},
+        "charges": {
+         "total": 10,
+         "current": 10,
+         "per": "day",
+         "label": "rounds"
+        }
+       }
+      },
+      "descriptionOnly": "no path: the DC 15 Will save is the others'"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 calming chain shirt",
+    "price": 4250,
+    "expect": {}
+   }
+  ]
+ },
+ "Jarring": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Jarring",
+      "description": "As an immediate action up to three times per day, when the wearer is hit by a melee attack made with a weapon, he can activate the armor or shield to send jarring vibrations back through the weapon. The attacker must succeed at a DC 16 Fortitude saving throw or become dazed for 1 round.",
+      "adjustments": {
+       "defensiveAbilities": {
+        "name": "Jarring",
+        "description": "an attacker hitting with a weapon: DC 16 Fortitude or dazed 1 round",
+        "active": true,
+        "adjustments": {},
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      },
+      "descriptionOnly": "no path: the DC 16 Fortitude save is the attacker's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 jarring chain shirt",
+    "price": 9250,
+    "expect": {}
+   }
+  ]
+ },
+ "Restful": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Restful",
+      "description": "A suit of restful armor permits the wearer to reduce the amount of uninterrupted sleep or rest she needs from 8 hours to 2 hours.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the hours of rest are played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 restful chain shirt",
+    "price": 5750,
+    "expect": {}
+   }
+  ]
+ },
+ "Sensing": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Sensing",
+      "description": "When the wearer has been blinded or is in total or magical darkness, sensing armor immediately grants its wearer blindsight with a 5-foot range and blindsense with a 60-foot range.",
+      "adjustments": {
+       "specialQuality": {
+        "name": "Sensing",
+        "description": "blinded or in darkness: blindsight 5 feet, blindsense 60 feet",
+        "active": false,
+        "adjustments": {
+         "senses.blindsight": 5,
+         "senses.blindsense": 60
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 sensing chain shirt",
+    "price": 16250,
+    "expect": {}
+   }
+  ]
+ },
+ "Spell Dodging": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Spell Dodging",
+      "description": "The wearer gains a +4 dodge bonus to AC against attack rolls from spells and spell-like abilities (including touch attacks) and the attacks of summoned creatures.",
+      "adjustments": {
+       "ac[spells]": {
+        "value": 4,
+        "type": "dodge"
+       },
+       "ac[spell-like abilities]": {
+        "value": 4,
+        "type": "dodge"
+       },
+       "ac[summoned creatures]": {
+        "value": 4,
+        "type": "dodge"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 spell dodging chain shirt",
+    "price": 9250,
+    "expect": {}
+   }
+  ]
+ },
+ "Spiteful": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Spiteful",
+      "description": "When a melee attack made by an enemy within the wearer's melee reach would reduce the wearer to fewer than 0 hit points, the wearer can spend 1 panache point as an immediate action to make a single melee attack against the creature.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the panache spent is counted at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 spiteful chain shirt",
+    "price": 8250,
+    "expect": {}
+   }
+  ]
+ },
+ "Trackless": {
+  "data": {
+   "ability": {
+    "only": {
+     "note": "leather armor or hide armor"
+    },
+    "features": [
+     {
+      "name": "Trackless",
+      "description": "Survival checks to track the wearer take a –5 penalty, and the wearer gains a +5 competence bonus on Stealth checks.",
+      "adjustments": {
+       "skills.stealth.value": {
+        "value": 5,
+        "type": "competence"
+       }
+      },
+      "descriptionOnly": "no path: the –5 on others' Survival checks to track the wearer is theirs"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/leather",
+     "enhancement": 1
+    },
+    "name": "+1 trackless leather",
+    "price": 8660,
+    "expect": {}
+   }
+  ]
+ },
+ "Vouchsafing": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Vouchsafing",
+      "description": "Vouchsafing armor grants its wearer DR 5/— while she is unconscious, nauseated, stunned, or pinned. This DR stacks with any other DR the wearer already has.",
+      "adjustments": {
+       "damageReduction.-": {
+        "value": 5,
+        "ifAny": [
+         "Unconscious",
+         "Nauseated",
+         "Stunned",
+         "Pinned"
+        ]
+       }
+      },
+      "descriptionOnly": "no path: its stacking with other DR (the best DR applies)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 vouchsafing chain shirt",
+    "price": 4250,
+    "expect": {}
+   }
+  ]
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "id": "item/wondrous/deep-red-sphere-ioun-stone",
+ "kind": "item",
+ "name": "Deep Red Sphere Ioun Stone",
+ "source": {
+  "book": "core-rulebook",
+  "page": "521",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Ioun%20Stone%20Deep%20Red%20Sphere"
+ },
+ "schemaVersion": 1,
+ "text": "**Deep Red Sphere (Normal) Ioun Stone**\n\n**Source** Adventurer's Guide pg. 149, PRPG Core Rulebook pg. 521, Ultimate Equipment pg. 305\n**Aura** strong varied; **CL** 12th\n**Slot** none; **Price** 8,000 gp; **Weight** —\n**Description**\n+2 enhancement bonus to Dexterity.\n**Resonance**\nImproved Unarmed Strike.\n**Construction**\n**Requirements** Craft Wondrous Item, creator must be 12th level; **Cost** 4,000 gp\n\n**Deep Red Sphere (Flawed) Ioun Stone**\n\n**Source** Seekers of Secrets pg. 47\n**Aura** strong varied; **CL** 12th\n**Slot** none; **Price** 6,000 gp; **Weight** —\n**Description**\nThis stone grants a +2 enhancement bonus to Dexterity, and a –2 penalty to Constitution.\n**Resonance**\nImproved Unarmed Strike.\n**Construction**\n**Requirements** Craft Wondrous Item, creator must be 12th level; **Cost** 3,000 gp\n\n**Deep Red Sphere (Cracked) Ioun Stone**\n\n**Source** Seekers of Secrets pg. 46\n**Aura** strong varied; **CL** 12th\n**Slot** none; **Price** 200 gp; **Weight** —\n**Description**\nThis stone grants a +1 competence bonus on one Dexterity-based skill.\n**Resonance**\nImproved Unarmed Strike.\n**Construction**\n**Requirements** Craft Wondrous Item, creator must be 12th level; **Cost** 100 gp\n",
+ "facts": {
+  "price": "8,000 gp",
+  "weight": "—",
+  "aura": "strong varied",
+  "cl": "12th",
+  "slot": "none",
+  "requirements": "Craft Wondrous Item, creator must be 12th level",
+  "cost": "4,000 gp"
+ },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "its grade",
+   "options": [
+    "normal",
+    "flawed",
+    "cracked"
+   ]
+  },
+  {
+   "id": "skill",
+   "kind": "skill",
+   "label": "the Dexterity-based skill (a cracked stone)"
+  }
+ ],
+ "examples": [
+  {
+   "choices": {
+    "grade": "normal",
+    "skill": "stealth"
+   },
+   "name": "Deep Red Sphere Ioun Stone (normal)",
+   "price": 8000,
+   "expect": {
+    "abilityScores.dex": 12
+   }
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "weight": 0,
+  "slot": "slotless",
+  "casterLevel": 12,
+  "aura": "strong varied",
+  "grades": {
+   "normal": {
+    "price": 8000,
+    "weight": 0
+   },
+   "flawed": {
+    "price": 6000,
+    "weight": 0
+   },
+   "cracked": {
+    "price": 200,
+    "weight": 0
+   }
+  },
+  "features": [
+   {
+    "name": "Deep Red Sphere ({choice:grade})",
+    "description": "+2 enhancement bonus to Dexterity.\n**Resonance**\nImproved Unarmed Strike.",
+    "adjustments": {
+     "{choice:grade}": {
+      "normal": {
+       "abilityScores.dex": {
+        "value": 2,
+        "type": "enhancement"
+       }
+      },
+      "flawed": {
+       "abilityScores.dex": {
+        "value": 2,
+        "type": "enhancement"
+       },
+       "abilityScores.con": -2
+      },
+      "cracked": {
+       "skills.{choice:skill}.value": {
+        "value": 1,
+        "type": "competence"
+       }
+      }
+     },
+     "specialQuality": {
+      "name": "Resonance",
+      "description": "Improved Unarmed Strike.",
+      "active": false,
+      "adjustments": {
+       "bonusFeats": 1,
+       "feats": [
+        {
+         "name": "Improved Unarmed Strike",
+         "description": "You are skilled at fighting while unarmed.\n\n**Benefit**: You are considered to be armed even when unarmed—you do not provoke attacks of opportunity when you attack foes while unarmed. Your unarmed strikes can deal lethal or nonlethal damage, at your choice.\n\n**Normal**: Without this feat, you are considered unarmed when attacking with an unarmed strike, and you can deal only nonlethal damage with such an attack.\n## Combat Trick (from the Combat Stamina feat)\n**Source** Pathfinder Unchained pg. 124\nWhen you deal nonlethal damage with an unarmed strike, you can spend up to 5 stamina points to deal an amount of additional nonlethal damage equal to double the amount of stamina points you spent.",
+         "adjustments": {}
+        }
+       ]
+      }
+     }
+    },
+    "descriptionOnly": "its normal, flawed and cracked grades each give what their own paragraph says; its resonance holds while it is set in a wayfinder"
+   }
+  ]
+ }
+}

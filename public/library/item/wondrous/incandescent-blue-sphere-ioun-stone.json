@@ -1,0 +1,117 @@
+{
+ "id": "item/wondrous/incandescent-blue-sphere-ioun-stone",
+ "kind": "item",
+ "name": "Incandescent Blue Sphere Ioun Stone",
+ "source": {
+  "book": "core-rulebook",
+  "page": "521",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Ioun%20Stone%20Incandescent%20Blue%20Sphere"
+ },
+ "schemaVersion": 1,
+ "text": "**Incandescent Blue Sphere (Normal) Ioun Stone**\n\n**Source** Adventurer's Guide pg. 149, PRPG Core Rulebook pg. 521, Ultimate Equipment pg. 305\n**Aura** strong varied; **CL** 12th\n**Slot** none; **Price** 8,000 gp; **Weight** —\n**Description**\n+2 enhancement bonus to Wisdom.\n**Resonance**\nBlind-Fight.\n**Construction**\n**Requirements** Craft Wondrous Item, creator must be 12th level; **Cost** 4,000 gp\n\n**Incandescent Blue Sphere (Flawed) Ioun Stone**\n\n**Source** Seekers of Secrets pg. 47\n**Aura** strong varied; **CL** 12th\n**Slot** none; **Price** 7,200 gp; **Weight** —\n**Description**\nThis stone grants a +2 enhancement bonus to Wisdom and a –2 penalty on Perception checks.\n**Resonance**\nBlind-Fight.\n**Construction**\n**Requirements** Craft Wondrous Item, creator must be 12th level; **Cost** 3,600 gp\n\n**Incandescent Blue Sphere (Cracked) Ioun Stone**\n\n**Source** Seekers of Secrets pg. 47\n**Aura** strong varied; **CL** 12th\n**Slot** none; **Price** 200 gp; **Weight** —\n**Description**\nThis stone grants a +1 competence bonus on one Wisdom-based skill.\n**Resonance**\nBlind-Fight.\n**Construction**\n**Requirements** Craft Wondrous Item, creator must be 12th level; **Cost** 100 gp\n",
+ "facts": {
+  "price": "8,000 gp",
+  "weight": "—",
+  "aura": "strong varied",
+  "cl": "12th",
+  "slot": "none",
+  "requirements": "Craft Wondrous Item, creator must be 12th level",
+  "cost": "4,000 gp"
+ },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "its grade",
+   "options": [
+    "normal",
+    "flawed",
+    "cracked"
+   ]
+  },
+  {
+   "id": "skill",
+   "kind": "skill",
+   "label": "the Wisdom-based skill (a cracked stone)"
+  }
+ ],
+ "examples": [
+  {
+   "choices": {
+    "grade": "normal",
+    "skill": "perception"
+   },
+   "name": "Incandescent Blue Sphere Ioun Stone (normal)",
+   "price": 8000,
+   "expect": {
+    "abilityScores.wis": 12
+   }
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "weight": 0,
+  "slot": "slotless",
+  "casterLevel": 12,
+  "aura": "strong varied",
+  "grades": {
+   "normal": {
+    "price": 8000,
+    "weight": 0
+   },
+   "flawed": {
+    "price": 7200,
+    "weight": 0
+   },
+   "cracked": {
+    "price": 200,
+    "weight": 0
+   }
+  },
+  "features": [
+   {
+    "name": "Incandescent Blue Sphere ({choice:grade})",
+    "description": "+2 enhancement bonus to Wisdom.\n**Resonance**\nBlind-Fight.",
+    "adjustments": {
+     "{choice:grade}": {
+      "normal": {
+       "abilityScores.wis": {
+        "value": 2,
+        "type": "enhancement"
+       }
+      },
+      "flawed": {
+       "abilityScores.wis": {
+        "value": 2,
+        "type": "enhancement"
+       },
+       "skills.perception.value": -2
+      },
+      "cracked": {
+       "skills.{choice:skill}.value": {
+        "value": 1,
+        "type": "competence"
+       }
+      }
+     },
+     "specialQuality": {
+      "name": "Resonance",
+      "description": "Blind-Fight.",
+      "active": false,
+      "adjustments": {
+       "bonusFeats": 1,
+       "feats": [
+        {
+         "name": "Blind-Fight",
+         "description": "You are skilled at attacking opponents that you cannot clearly perceive.\n\n**Benefit**: In melee, every time you miss because of concealment (see Combat), you can reroll your miss chance percentile roll one time to see if you actually hit.\n\nAn invisible attacker gets no advantages related to hitting you in melee. That is, you don't lose your Dexterity bonus to Armor Class, and the attacker doesn't get the usual +2 bonus for being invisible. The invisible attacker's bonuses do still apply for ranged attacks, however.\n\nYou do not need to make Acrobatics skill checks to move at full speed while blinded.\n\n**Normal**: Regular attack roll modifiers for invisible attackers trying to hit you apply, and you lose your Dexterity bonus to AC. The speed reduction for darkness and poor visibility also applies.\n\n**Special**: The Blind-Fight feat is of no use against a character who is the subject of a blink spell.\n## Combat Trick (from the Combat Stamina feat)\n**Source** Pathfinder Unchained pg. 114\nOnce per round, when you hit a creature that benefits from concealment, you can spend 2 stamina points to ignore the miss chance from that creature’s concealment until the end of your next turn.",
+         "adjustments": {}
+        }
+       ]
+      }
+     }
+    },
+    "descriptionOnly": "its normal, flawed and cracked grades each give what their own paragraph says; its resonance holds while it is set in a wayfinder"
+   }
+  ]
+ }
+}

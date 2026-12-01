@@ -1,0 +1,58 @@
+{
+ "id": "item/weapon-ability/sniping-improved",
+ "kind": "item",
+ "name": "Sniping (improved)",
+ "source": {
+  "book": "ranged-tactics-toolbox",
+  "page": "27",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Sniping%20(improved)"
+ },
+ "schemaVersion": 1,
+ "text": "**Sniping (improved)**\n\n**Source** Ranged Tactics Toolbox pg. 27\n**Aura** moderate illusion **CL** 10th\n**Slot** none; **Price** +7,500 gp; **Weight** —\n**Description**\nThis special ability functions as sniping, except the wielder gains a +10 competence bonus on Stealth checks to remain hidden after sniping with the weapon.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, invisibility, silence; **Price** 3,750 gp\n",
+ "facts": {
+  "aura": "moderate illusion",
+  "cl": "10th",
+  "slot": "none",
+  "price": "+7,500 gp",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, invisibility, silence",
+  "cost": "3,750 gp"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/composite-longbow",
+    "enhancement": 1
+   },
+   "name": "+1 sniping (improved) composite longbow",
+   "price": 9900,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "ranged"
+   ],
+   "features": [
+    {
+     "name": "Sniping (improved)",
+     "description": "This special ability functions as sniping, except the wielder gains a +10 competence bonus on Stealth checks to remain hidden after sniping with the weapon.",
+     "adjustments": {
+      "skills.stealth.value[sniping]": {
+       "value": 10,
+       "type": "competence"
+      }
+     }
+    }
+   ],
+   "price": 7500,
+   "casterLevel": 10,
+   "aura": "moderate illusion",
+   "only": {
+    "note": "projectile weapons"
+   }
+  }
+ }
+}

@@ -1,0 +1,120 @@
+{
+ "Bewildering": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Bewildering",
+      "description": "Three times per day, when the wielder of a bewildering weapon makes a successful attack with this weapon, the wielder can inflict the confused condition on that enemy for 1d6 rounds. The target can attempt a DC 17 Will saving throw each round to end this effect.",
+      "adjustments": {
+       "specialAttack": {
+        "name": "Bewildering",
+        "description": "confuse an enemy hit for 1d6 rounds (DC 17 Will each round ends it)",
+        "active": true,
+        "adjustments": {},
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      },
+      "descriptionOnly": "no path: the confusion (DC 17 Will) is the target's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 bewildering longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Dazzling Radiance": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Dazzling Radiance",
+      "description": "When a character wielding a dazzling radiance weapon uses the Dazzling Display feat, all creatures within 15 feet of the wielder who can see the display must attempt a DC 17 Fortitude save. Those who fail are blinded for 2 rounds and dazzled for an additional 1d4 rounds.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the DC 17 Fortitude save is the others'"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 dazzling radiance longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Gory": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Gory",
+      "description": "A gory weapon functions as a wounding weapon, except it deals 1d2 points of bleed damage when it strikes. Additionally, when the wielder confirms a critical hit with this weapon, he can attempt an Intimidate check to demoralize the target as an immediate action with a circumstance bonus equal to his character level.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the bleed damage is the target's; the Intimidate bonus equal to the character level on a demoralize after a critical hit is rolled at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 gory longsword",
+    "price": 32315,
+    "expect": {}
+   }
+  ]
+ },
+ "Sapping": {
+  "data": {
+   "ability": {
+    "only": {
+     "note": "weapons that deal nonlethal damage"
+    },
+    "features": [
+     {
+      "name": "Sapping",
+      "description": "A sapping weapon deals an additional 2d6 points of nonlethal damage. When the wielder confirms a critical hit with the weapon, the target becomes fatigued for 5 rounds.",
+      "adjustments": {
+       "melee.@this.damageDice": "2d6 nonlethal"
+      },
+      "descriptionOnly": "no path: the fatigue (5 rounds) is the target's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/sap",
+     "enhancement": 1
+    },
+    "name": "+1 sapping sap",
+    "price": 8301,
+    "expect": {}
+   }
+  ]
+ }
+}

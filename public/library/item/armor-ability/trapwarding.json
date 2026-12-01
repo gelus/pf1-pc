@@ -1,0 +1,55 @@
+{
+ "id": "item/armor-ability/trapwarding",
+ "kind": "item",
+ "name": "Trapwarding",
+ "source": {
+  "book": "pathfinder-society-field-guide",
+  "page": "50",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Trapwarding"
+ },
+ "schemaVersion": 1,
+ "text": "**Trapwarding**\n\n**Source** Pathfinder Society Field Guide pg. 50\n**Aura** faint transmutation **CL** 5th\n**Slot** armor quality; **Price** +1 bonus; **Weight** —\n**Description**\nA suit of trapwarding armor helps to protect the wearer against all manner of traps. The wearer of a suit of trapwarding armor gains a luck bonus on all saving throws against traps equal to the armor’s enhancement bonus.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, find traps; **Price** +1 bonus\n",
+ "facts": {
+  "aura": "faint transmutation",
+  "cl": "5th",
+  "slot": "armor quality",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, find traps",
+  "cost": "+1 bonus"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "name": "+1 trapwarding chain shirt",
+   "price": 4250,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Trapwarding",
+     "description": "The wearer of a suit of trapwarding armor gains a luck bonus on all saving throws against traps equal to the armor's enhancement bonus.",
+     "adjustments": {
+      "savingThrowBonus[traps]": {
+       "value": "{stat:armorEnhancement}",
+       "type": "luck"
+      }
+     }
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 5,
+   "aura": "faint transmutation"
+  }
+ }
+}

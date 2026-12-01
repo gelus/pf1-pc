@@ -1,0 +1,72 @@
+{
+ "id": "item/armor-ability/deflecting",
+ "kind": "item",
+ "name": "Deflecting",
+ "source": {
+  "book": "mythic-adventures",
+  "page": "142",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Deflecting"
+ },
+ "schemaVersion": 1,
+ "text": "**Deflecting**\n\n**Source** Mythic Adventures pg. 142\n**Aura** strong abjuration **CL** 13th\n**Slot** shield; **Price** +3 bonus; **Weight** —\n**Description**\nThree times per day, the wearer of a shield with this ability can cause a group of two dozen small, shiny metal plates to dislodge from the shield and orbit his immediate area. These metal plates protect the wearer and his allies from attacks, granting him and all allies within 10 feet a deflection bonus to AC. This bonus is equal to the shield’s enhancement bonus. This ability lasts for 1 minute or until dismissed as a free action. A mythic wearer can expend one use of mythic power when using this ability to increase the deflection bonus granted by the shield by half his mythic tier (minimum 1). This ability can be applied only to steel shields.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, Mythic Crafter, deflection; **Price** +3 bonus\n",
+ "facts": {
+  "aura": "strong abjuration",
+  "cl": "13th",
+  "slot": "shield",
+  "price": "+3 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, Mythic Crafter, deflection",
+  "cost": "+3 bonus"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/shield/heavy-steel",
+    "enhancement": 1
+   },
+   "name": "+1 deflecting heavy steel",
+   "price": 16170,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "shield"
+   ],
+   "features": [
+    {
+     "name": "Deflecting",
+     "description": "Three times per day, the wearer of a shield with this ability can cause metal plates to orbit his immediate area, granting him and all allies within 10 feet a deflection bonus to AC equal to the shield's enhancement bonus. This ability lasts for 1 minute.",
+     "adjustments": {
+      "defensiveAbilities": {
+       "name": "Deflecting",
+       "description": "orbiting plates: a deflection bonus to AC equal to the shield's enhancement for him and allies within 10 feet",
+       "active": false,
+       "adjustments": {
+        "ac": {
+         "value": "{stat:shieldEnhancement}",
+         "type": "deflection"
+        }
+       },
+       "charges": {
+        "total": 3,
+        "current": 3,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the allies' deflection bonus is theirs; the mythic tier's increase"
+    }
+   ],
+   "bonus": 3,
+   "casterLevel": 13,
+   "aura": "strong abjuration",
+   "only": {
+    "note": "steel shields"
+   }
+  }
+ }
+}

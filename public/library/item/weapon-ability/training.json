@@ -1,0 +1,70 @@
+{
+ "id": "item/weapon-ability/training",
+ "kind": "item",
+ "name": "Training",
+ "source": {
+  "book": "inner-sea-intrigue",
+  "page": "52",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Training"
+ },
+ "schemaVersion": 1,
+ "text": "**Training**\n\n**Source** Inner Sea Intrigue pg. 52\n**Aura** faint transmutation **CL** 3rd\n**Slot** none; **Price** +1 bonus; **Weight** —\n**Description**\nPopular among those who seek to impersonate skilled warriors, a training weapon grants one combat feat to the wielder as long as the weapon is drawn and in hand. The feat is chosen when this special ability is placed on the weapon. That feat cannot be used as a prerequisite for any other feats and functions for the wielder only if she meets its prerequisites. Once chosen, the feat stored in the weapon cannot be changed.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, magic weapon, creator must have the chosen combat feat and its prerequisites; **Price** —\n",
+ "facts": {
+  "aura": "faint transmutation",
+  "cl": "3rd",
+  "slot": "none",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, magic weapon, creator must have the chosen combat feat and its prerequisites",
+  "cost": "—"
+ },
+ "choices": [
+  {
+   "id": "feat",
+   "kind": "text",
+   "label": "the combat feat it grants"
+  }
+ ],
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/longsword",
+    "enhancement": 1
+   },
+   "name": "+1 training longsword",
+   "price": 8315,
+   "expect": {},
+   "choices": {
+    "feat": "Power Attack"
+   }
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee",
+    "ranged"
+   ],
+   "features": [
+    {
+     "name": "Training",
+     "description": "A training weapon grants one combat feat to the wielder as long as the weapon is drawn and in hand. The feat is chosen when this special ability is placed on the weapon. That feat cannot be used as a prerequisite for any other feats and functions for the wielder only if she meets its prerequisites.",
+     "adjustments": {
+      "feats": [
+       {
+        "name": "{choice:feat}",
+        "description": "a combat feat granted by a training weapon",
+        "adjustments": {}
+       }
+      ]
+     },
+     "descriptionOnly": "no path: the feat's own rules are its entry's, taken by name"
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 3,
+   "aura": "faint transmutation"
+  }
+ }
+}

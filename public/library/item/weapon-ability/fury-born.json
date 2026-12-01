@@ -1,0 +1,59 @@
+{
+ "id": "item/weapon-ability/fury-born",
+ "kind": "item",
+ "name": "Fury-Born",
+ "source": {
+  "book": "advanced-race-guide",
+  "page": "142",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Fury-Born"
+ },
+ "schemaVersion": 1,
+ "text": "**Fury-Born**\n\n**Source** Advanced Race Guide pg. 142\n**Aura** Faint enchantment **CL** 7th\n**Slot** weapon quality; **Price** +2 bonus; **Weight** —\n**Description**\nA fury-born weapon draws power from the anger and frustration the wielder feels when battling foes that refuse to die. Each time the wielder damages an opponent with the weapon, its enhancement bonus increases by +1 when making attacks against that opponent (maximum total enhancement bonus of +5). This extra enhancement bonus goes away if the opponent dies, the wielder uses the weapon to attack a different creature, or 1 hour passes. Only melee weapons can have the fury-born ability.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, rage; **Price** —\n",
+ "facts": {
+  "aura": "Faint enchantment",
+  "cl": "7th",
+  "slot": "weapon quality",
+  "price": "+2 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, rage",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/longsword",
+    "enhancement": 1
+   },
+   "name": "+1 fury-born longsword",
+   "price": 18315,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee"
+   ],
+   "features": [
+    {
+     "name": "Fury-Born",
+     "description": "Each time the wielder damages an opponent with the weapon, its enhancement bonus increases by +1 when making attacks against that opponent (maximum total enhancement bonus of +5).",
+     "adjustments": {
+      "melee.@this.toHitBonus": "{stacks}",
+      "melee.@this.damageBonus": "{stacks}"
+     },
+     "stacks": {
+      "current": 0,
+      "max": 4,
+      "label": "hits on this opponent"
+     },
+     "descriptionOnly": "no path: the cap at a total enhancement of +5 is set by the stacks' max (4 over a +1 weapon)"
+    }
+   ],
+   "bonus": 2,
+   "casterLevel": 7,
+   "aura": "Faint enchantment"
+  }
+ }
+}

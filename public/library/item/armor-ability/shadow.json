@@ -1,0 +1,57 @@
+{
+ "id": "item/armor-ability/shadow",
+ "kind": "item",
+ "name": "Shadow",
+ "source": {
+  "book": "core-rulebook",
+  "page": "463",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Shadow"
+ },
+ "schemaVersion": 1,
+ "text": "**Shadow**\n\n**Source** Ultimate Equipment pg. 121, PRPG Core Rulebook pg. 463\n**Aura** faint illusion **CL** 5th\n**Slot** armor quality; **Price** +3,750 gp; **Weight** —\n**Description**\nThis armor blurs the wearer whenever she tries to hide, while also dampening the sound around her, granting a +5 competence bonus on Stealth checks. The armor’s armor check penalty still applies normally.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, invisibility, silence; **Price** +1,875 gp\n",
+ "facts": {
+  "aura": "faint illusion",
+  "cl": "5th",
+  "slot": "armor quality",
+  "price": "+3,750 gp",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, invisibility, silence",
+  "cost": "+1,875 gp"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "name": "+1 shadow chain shirt",
+   "price": 5000,
+   "expect": {
+    "skills.stealth.value": 5
+   }
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Shadow",
+     "description": "This armor blurs the wearer and dampens the sound around her, granting a +5 competence bonus on Stealth checks.",
+     "adjustments": {
+      "skills.stealth.value": {
+       "value": 5,
+       "type": "competence"
+      }
+     }
+    }
+   ],
+   "price": 3750,
+   "casterLevel": 5,
+   "aura": "faint illusion"
+  }
+ }
+}

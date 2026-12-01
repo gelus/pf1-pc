@@ -1,0 +1,57 @@
+{
+ "id": "item/armor-ability/slick",
+ "kind": "item",
+ "name": "Slick",
+ "source": {
+  "book": "core-rulebook",
+  "page": "463",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Slick"
+ },
+ "schemaVersion": 1,
+ "text": "**Slick**\n\n**Source** Ultimate Equipment pg. 122, PRPG Core Rulebook pg. 463\n**Aura** faint conjuration **CL** 4th\n**Slot** armor quality; **Price** +3,750 gp; **Weight** —\n**Description**\nSlick armor seems coated at all times with a slightly greasy oil. It provides a +5 competence bonus on its wearer’s Escape Artist checks. The armor’s armor check penalty still applies normally.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, grease; **Price** +1,875 gp\n",
+ "facts": {
+  "aura": "faint conjuration",
+  "cl": "4th",
+  "slot": "armor quality",
+  "price": "+3,750 gp",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, grease",
+  "cost": "+1,875 gp"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "name": "+1 slick chain shirt",
+   "price": 5000,
+   "expect": {
+    "skills.escape artist.value": 5
+   }
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Slick",
+     "description": "Slick armor seems coated at all times with a slightly greasy oil. It provides a +5 competence bonus on its wearer's Escape Artist checks.",
+     "adjustments": {
+      "skills.escape artist.value": {
+       "value": 5,
+       "type": "competence"
+      }
+     }
+    }
+   ],
+   "price": 3750,
+   "casterLevel": 4,
+   "aura": "faint conjuration"
+  }
+ }
+}

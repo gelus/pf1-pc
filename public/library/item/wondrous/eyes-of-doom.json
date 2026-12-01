@@ -1,0 +1,90 @@
+{
+ "id": "item/wondrous/eyes-of-doom",
+ "kind": "item",
+ "name": "Eyes of Doom",
+ "source": {
+  "book": "core-rulebook",
+  "page": "512",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Eyes%20of%20Doom"
+ },
+ "schemaVersion": 1,
+ "text": "**Eyes of Doom**\n\n**Source** Ultimate Equipment pg. 224, PRPG Core Rulebook pg. 512\n**Aura** moderate necromancy; **CL** 11th\n**Slot** eyes; **Price** 25,000 gp; **Weight** —\n**Description**\nThese crystal lenses fit over the user’s\neyes, enabling him to cast doom upon\nthose around him (one target per\nround) as a gaze attack, except that\nthe wearer must take a standard action, and those merely\nlooking at the wearer are not affected. Those failing a DC 11\nWill save are affected as by the doom spell. The wearer also\ngains the additional power of a continual deathwatch effect\nand can use fear (Will DC 16 partial) as a normal gaze attack\nonce per week. Both lenses must be worn for the magic item\nto take effect.\n\n**Construction**\n**Requirements** Craft Wondrous Item, doom, deathwatch, fear; **Cost** 12,500 gp\n",
+ "facts": {
+  "price": "25,000 gp",
+  "weight": "—",
+  "aura": "moderate necromancy",
+  "cl": "11th",
+  "slot": "eyes",
+  "requirements": "Craft Wondrous Item, doom, deathwatch, fear",
+  "cost": "12,500 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Eyes of Doom",
+   "price": 25000.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 25000,
+  "weight": 0,
+  "slot": "eyes",
+  "casterLevel": 11,
+  "aura": "moderate necromancy",
+  "features": [
+   {
+    "name": "Eyes of Doom",
+    "description": "These crystal lenses fit over the user’s\neyes, enabling him to cast doom upon\nthose around him (one target per\nround) as a gaze attack, except that\nthe wearer must take a standard action, and those merely\nlooking at the wearer are not affected. Those failing a DC 11\nWill save are affected as by the doom spell. The wearer also\ngains the additional power of a continual deathwatch effect\nand can use fear (Will DC 16 partial) as a normal gaze attack\nonce per week. Both lenses must be worn for the magic item\nto take effect.",
+    "adjustments": {
+     "spellLikeAbilities.eyes of doom": {
+      "name": "Eyes of Doom",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Doom",
+          "school": "necromancy",
+          "descriptors": [
+           "emotion",
+           "fear",
+           "mind-affecting"
+          ],
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "DF"
+          ],
+          "range": "medium (100 ft. + 10 ft./level)",
+          "target": "one living creature",
+          "duration": "1 min./level",
+          "savingThrow": "Will negates",
+          "spellResistance": true,
+          "description": "This spell fills a single subject with a feeling of horrible dread that causes it to become shaken."
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.eyes of doom.casterLevel": 11
+    },
+    "descriptionOnly": "doom as a gaze, a standard action, one target a round (Will DC 11); deathwatch continual, judged at the table; fear as a gaze once a week (Will DC 16), told at the table"
+   }
+  ]
+ }
+}

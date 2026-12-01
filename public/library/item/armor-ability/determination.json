@@ -1,0 +1,65 @@
+{
+ "id": "item/armor-ability/determination",
+ "kind": "item",
+ "name": "Determination",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "117",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Determination"
+ },
+ "schemaVersion": 1,
+ "text": "**Determination**\n\n**Source** Ultimate Equipment pg. 117, Advanced Player's Guide pg. 283\n**Aura** moderate conjuration **CL** 10th\n**Slot** armor/shield quality; **Price** +30,000 gp; **Weight** —\n**Description**\nA shield or armor with the determination special ability provides the ability to fight on even in the face of seemingly impossible odds. Once per day, when the owner reaches 0 or fewer hit points, the item automatically provides a breath of life spell.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, breath of life; **Price** +15,000 gp\n",
+ "facts": {
+  "aura": "moderate conjuration",
+  "cl": "10th",
+  "slot": "armor/shield quality",
+  "price": "+30,000 gp",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, breath of life",
+  "cost": "+15,000 gp"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "name": "+1 determination chain shirt",
+   "price": 31250,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor",
+    "shield"
+   ],
+   "features": [
+    {
+     "name": "Determination",
+     "description": "Once per day, when the owner reaches 0 or fewer hit points, the item automatically provides a breath of life spell.",
+     "adjustments": {
+      "defensiveAbilities": {
+       "name": "Determination",
+       "description": "breath of life when reduced to 0 or fewer hit points, once per day",
+       "active": true,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the breath of life it casts is played at the table"
+    }
+   ],
+   "price": 30000,
+   "casterLevel": 10,
+   "aura": "moderate conjuration"
+  }
+ }
+}

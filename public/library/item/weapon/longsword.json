@@ -1,74 +1,79 @@
 {
-  "id": "item/weapon/longsword",
-  "kind": "item",
-  "name": "Longsword",
-  "source": {
-    "book": "core-rulebook",
-    "page": "142",
-    "url": "https://aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Longsword"
+ "id": "item/weapon/longsword",
+ "kind": "item",
+ "name": "Longsword",
+ "source": {
+  "book": "core-rulebook",
+  "page": "142",
+  "url": "https://aonprd.com/EquipmentWeaponsDisplay.aspx?ItemName=Longsword"
+ },
+ "schemaVersion": 1,
+ "text": "**Longsword**\n\n**Source** Ultimate Equipment pg. 18, PRPG Core Rulebook pg. 142\n**Statistics**\n**Cost** 15 gp **Weight** 4 lbs.\n**Damage** 1d6 (small), 1d8 (medium); **Critical** 19-20/x2; **Range** —; **Type** S; **Special** —\n**Category** One-Handed; **Proficiency** Martial\n**Weapon Groups** Blades, Heavy\n**Description**\nThis sword is about 3-1/2 feet in length.\n",
+ "facts": {
+  "price": "15 gp",
+  "weight": "4 lbs.",
+  "damage": "1d8",
+  "critical": "19-20/x2",
+  "range": "—",
+  "type": "S",
+  "special": "—",
+  "category": "One-Handed",
+  "proficiency": "Martial",
+  "groups": "Blades, Heavy"
+ },
+ "examples": [
+  {
+   "name": "Longsword",
+   "price": 15,
+   "weight": 4,
+   "expect": {
+    "melee.0.result.damage.dice": "1d8",
+    "melee.0.result.critical": "19-20/x2",
+    "melee.0.result.toHit.total": -4
+   }
   },
-  "schemaVersion": 1,
-  "text": "**Longsword**\n\n**Source** Ultimate Equipment pg. 18, PRPG Core Rulebook pg. 142\n**Statistics**\n**Cost** 15 gp **Weight** 4 lbs.\n**Damage** 1d6 (small), 1d8 (medium); **Critical** 19-20/x2; **Range** —; **Type** S; **Special** —\n**Category** One-Handed; **Proficiency** Martial\n**Weapon Groups** Blades, Heavy\n**Description**\nThis sword is about 3-1/2 feet in length.\n",
-  "facts": {
-    "price": "15 gp",
-    "weight": "4 lbs.",
-    "damage": "1d8",
-    "critical": "19-20/x2",
-    "range": "—"
+  {
+   "wielder": "Small",
+   "item": {
+    "enhancement": 1
+   },
+   "name": "+1 longsword",
+   "price": 2315,
+   "weight": 2,
+   "expect": {
+    "melee.0.result.damage.dice": "1d6",
+    "melee.0.result.bypasses": [
+     "magic"
+    ]
+   }
   },
-  "data": {
-    "category": "weapon",
-    "price": 15,
-    "weight": 4,
-    "weapon": {
-      "groups": [
-        "heavy blades"
-      ],
-      "special": [],
-      "proficiency": "martial",
-      "use": "one-handed",
-      "damage": "1d8",
-      "critical": "19-20/x2",
-      "damageType": "S"
-    }
-  },
-  "examples": [
-    {
-      "name": "Longsword",
-      "price": 15,
-      "weight": 4,
-      "expect": {
-        "melee.0.result.damage.dice": "1d8",
-        "melee.0.result.critical": "19-20/x2",
-        "melee.0.result.toHit.total": -4
-      }
-    },
-    {
-      "wielder": "Small",
-      "item": {
-        "enhancement": 1
-      },
-      "name": "+1 longsword",
-      "price": 2315,
-      "weight": 2,
-      "expect": {
-        "melee.0.result.damage.dice": "1d6",
-        "melee.0.result.bypasses": [
-          "magic"
-        ]
-      }
-    },
-    {
-      "wielder": "Small",
-      "item": {
-        "sizedFor": "Medium"
-      },
-      "price": 15,
-      "weight": 4,
-      "expect": {
-        "melee.0.result.damage.dice": "1d8",
-        "melee.0.hand": "two-handed"
-      }
-    }
-  ]
+  {
+   "wielder": "Small",
+   "item": {
+    "sizedFor": "Medium"
+   },
+   "price": 15,
+   "weight": 4,
+   "expect": {
+    "melee.0.result.damage.dice": "1d8",
+    "melee.0.hand": "two-handed"
+   }
+  }
+ ],
+ "data": {
+  "category": "weapon",
+  "price": 15,
+  "weight": 4,
+  "weapon": {
+   "proficiency": "martial",
+   "use": "one-handed",
+   "damage": "1d8",
+   "critical": "19-20/x2",
+   "damageType": "S",
+   "groups": [
+    "heavy blades"
+   ],
+   "special": []
+  }
+ }
 }

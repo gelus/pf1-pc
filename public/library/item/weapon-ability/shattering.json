@@ -1,0 +1,55 @@
+{
+ "id": "item/weapon-ability/shattering",
+ "kind": "item",
+ "name": "Shattering",
+ "source": {
+  "book": "dungeoneers-handbook",
+  "page": "28",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Shattering"
+ },
+ "schemaVersion": 1,
+ "text": "**Shattering**\n\n**Source** Dungeoneer's Handbook pg. 28\n**Aura** moderate evocation **CL** 8th\n**Slot** weapon quality; **Price** +2 bonus; **Weight** —\n**Description**\nA shattering weapon functions as a breaking weapon that also explodes with a resounding crash upon striking a successful critical hit. In addition to the extra damage from the breaking ability, a shattering weapon deals an extra 1d10 points of damage to objects and crystalline creatures on a successful critical hit. If the weapon’s critical multiplier is ×3, it deals an extra 2d10 points of damage instead, and if the multiplier is ×4, it deals an extra 3d10 points instead. When used against a crystalline creature, this damage stacks with bane and similar weapon special abilities (though the damage from the breaking ability still doesn’t).\n\nEven if the breaking ability is not active, the weapon still deals its extra damage on a successful critical hit. A shattering weapon ignores the hardness of objects with a hardness of 10 or lower.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, break or shatter; **Price** —\n",
+ "facts": {
+  "aura": "moderate evocation",
+  "cl": "8th",
+  "slot": "weapon quality",
+  "price": "+2 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, break or shatter",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/longsword",
+    "enhancement": 1
+   },
+   "name": "+1 shattering longsword",
+   "price": 18315,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee",
+    "ranged"
+   ],
+   "features": [
+    {
+     "name": "Shattering",
+     "description": "A shattering weapon functions as a breaking weapon that also explodes with a resounding crash upon striking a successful critical hit. In addition to the extra damage from the breaking ability, a shattering weapon deals an extra 1d10 points of damage to objects and crystalline creatures on a successful critical hit (2d10 at ×3, 3d10 at ×4). A shattering weapon ignores the hardness of objects with a hardness of 10 or lower.",
+     "adjustments": {
+      "melee.@this.damageDice[objects]": "2d6",
+      "melee.@this.damageDice[crystalline creatures]": "2d6"
+     },
+     "descriptionOnly": "no path: the 1d10 (2d10, 3d10) on a critical hit against objects and crystalline creatures, and the hardness of 10 or lower ignored"
+    }
+   ],
+   "bonus": 2,
+   "casterLevel": 8,
+   "aura": "moderate evocation"
+  }
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "id": "item/weapon-ability/ambushing",
+ "kind": "item",
+ "name": "Ambushing",
+ "source": {
+  "book": "ultimate-wilderness",
+  "page": "246",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Ambushing"
+ },
+ "schemaVersion": 1,
+ "text": "**Ambushing**\n\n**Source** Ultimate Wilderness pg. 246\n**Aura** moderate transmutation **CL** 7th\n**Slot** none; **Price** +1 bonus; **Weight** —\n**Description**\nThis special ability can be placed only on ranged weapons. If the wielder spends at least 1 minute preparing a hiding place or when she uses the sniping rules (Core Rulebook 106), she adds the weapon’s enhancement bonus as a competence bonus on Stealth checks. An ambushing weapon deals an additional 1d6 points of damage on a successful hit during a surprise round or against a creature that is unaware of the wielder’s presence. This extra damage is precision damage; it is not multiplied on a critical hit but does stack with other forms of precision damage.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, cat’s grace, invisibility; **Price** —\n",
+ "facts": {
+  "aura": "moderate transmutation",
+  "cl": "7th",
+  "slot": "none",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, cat’s grace, invisibility",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/composite-longbow",
+    "enhancement": 1
+   },
+   "name": "+1 ambushing composite longbow",
+   "price": 8400,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "ranged"
+   ],
+   "features": [
+    {
+     "name": "Ambushing",
+     "description": "If the wielder spends at least 1 minute preparing a hiding place or when she uses the sniping rules, she adds the weapon's enhancement bonus as a competence bonus on Stealth checks. An ambushing weapon deals an additional 1d6 points of damage on a successful hit during a surprise round or against a creature that is unaware of the wielder's presence.",
+     "adjustments": {
+      "melee.@this.damageDice[surprise round]": "1d6",
+      "melee.@this.damageDice[unaware creature]": "1d6"
+     },
+     "descriptionOnly": "no path: the Stealth bonus equal to the weapon's enhancement bonus (the weapon's own enhancement bonus, which no formula reads)"
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 7,
+   "aura": "moderate transmutation"
+  }
+ }
+}

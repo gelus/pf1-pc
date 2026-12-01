@@ -1,0 +1,110 @@
+{
+ "id": "item/wondrous/cloak-of-arachnida",
+ "kind": "item",
+ "name": "Cloak of Arachnida",
+ "source": {
+  "book": "core-rulebook",
+  "page": "506",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Cloak%20of%20Arachnida"
+ },
+ "schemaVersion": 1,
+ "text": "**Cloak of Arachnida**\n\n**Source** Ultimate Equipment pg. 262, PRPG Core Rulebook pg. 506\n**Aura** moderate conjuration and transmutation; **CL** 6th\n**Slot** shoulders; **Price** 14,000 gp; **Weight** 1 lb.\n**Description**\nThis red and violet silk garment,\ndelicately embroidered with a barely\nperceptible web-like pattern, gives\nthe wearer the ability to climb as if\na spider climb spell had been placed\nupon her. In addition, the cloak grants\nher immunity to entrapment by web\nspells or webs of any sort; she can\nmove in webs at half her normal\nspeed. Once per day, the wearer of this\ncloak can cast web. She also gains a +2\nluck bonus on all Fortitude saves against poison from spiders.\n\n**Construction**\n**Requirements** Craft Wondrous Item, spider climb, web; **Cost** 7,000 gp\n",
+ "facts": {
+  "price": "14,000 gp",
+  "weight": "1 lb.",
+  "aura": "moderate conjuration and transmutation",
+  "cl": "6th",
+  "slot": "shoulders",
+  "requirements": "Craft Wondrous Item, spider climb, web",
+  "cost": "7,000 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Cloak of Arachnida",
+   "price": 14000.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 14000,
+  "weight": 1,
+  "slot": "shoulders",
+  "casterLevel": 6,
+  "aura": "moderate conjuration and transmutation",
+  "features": [
+   {
+    "name": "Cloak of Arachnida",
+    "description": "This red and violet silk garment,\ndelicately embroidered with a barely\nperceptible web-like pattern, gives\nthe wearer the ability to climb as if\na spider climb spell had been placed\nupon her. In addition, the cloak grants\nher immunity to entrapment by web\nspells or webs of any sort; she can\nmove in webs at half her normal\nspeed. Once per day, the wearer of this\ncloak can cast web. She also gains a +2\nluck bonus on all Fortitude saves against poison from spiders.",
+    "adjustments": {
+     "saves.fort[spider poison]": {
+      "value": 2,
+      "type": "luck"
+     },
+     "speed.climb": {
+      "value": 20,
+      "mode": "set"
+     },
+     "immunities": [
+      "webs"
+     ],
+     "spellLikeAbilities.cloak of arachnida": {
+      "name": "Cloak of Arachnida",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Web",
+          "school": "conjuration",
+          "subSchool": "creation",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "M"
+          ],
+          "range": "medium (100 ft. + 10 ft./level)",
+          "target": "webs in a 20-ft.-radius spread",
+          "duration": "10 min./level (D)",
+          "savingThrow": "Reflex negates",
+          "spellResistance": false,
+          "description": "Web creates a many-layered mass of strong, sticky strands. These strands trap those caught in them. The strands are similar to spiderwebs but far larger and tougher. These masses must be anchored to two or more solid and diametrically opposed points or else the web collapses upon itself and disappears. Creatures caught within a web become grappled by the sticky fibers. Attacking a creature in a web doesn't cause you to become grappled.\n\nAnyone in the effect's area when the spell is cast must make a Reflex save. If this save succeeds, the creature is inside the web but is otherwise unaffected. If the save fails, the creature gains the grappled condition, but can break free by making a combat maneuver check or Escape Artist check as a standard action against the DC of this spell. The entire area of the web is considered difficult terrain. Anyone moving through the webs must make a combat maneuver check or Escape Artist check as part of their move action, with a DC equal to the spell's DC. Creatures that fail lose their movement and become grappled in the first square of webbing that they enter.\n\nIf you have at least 5 feet of web between you and an opponent, it provides cover. If you have at least 20 feet of web between you, it provides total cover.\n\nThe strands of a web spell are flammable. A flaming weapon can slash them away as easily as a hand brushes away cobwebs. Any fire can set the webs alight and burn away one 5-foot square in 1 round. All creatures within flaming webs take 2d4 points of fire damage from the flames.\n\nWeb can be made permanent with a permanency spell. A permanent web that is damaged (but not destroyed) regrows in 10 minutes.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.cloak of arachnida.casterLevel": 6
+    },
+    "descriptionOnly": "it climbs as with spider climb (20 feet), and moves in webs at half its speed"
+   }
+  ]
+ }
+}

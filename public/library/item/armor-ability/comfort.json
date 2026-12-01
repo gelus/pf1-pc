@@ -1,0 +1,55 @@
+{
+ "id": "item/armor-ability/comfort",
+ "kind": "item",
+ "name": "Comfort",
+ "source": {
+  "book": "pathfinder-society-field-guide",
+  "page": "50",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Comfort"
+ },
+ "schemaVersion": 1,
+ "text": "**Comfort**\n\n**Source** Pathfinder Society Field Guide pg. 50\n**Aura** faint transmutation **CL** 5th\n**Slot** armor quality; **Price** +5,000 gp; **Weight** —\n**Description**\nArmor of comfort sheds dirt and sweat as they accumulate, and remains as comfortable as weather-appropriate clothing regardless of environmental conditions. A suit of armor with this enhancement always looks immaculately clean, can be slept in as though it were light armor, and does not cause a penalty to the wearer’s saving throws to resist the effects of extreme heat. In cold weather, it counts as cold-weather clothing. In addition, the armor’s armor check penalty is reduced by 1 (to a minimum of 0).\n**Construction**\n**Requirements** Craft Magic Arms and Armor, endure elements, prestidigitation; **Price** +2,500 gp\n",
+ "facts": {
+  "aura": "faint transmutation",
+  "cl": "5th",
+  "slot": "armor quality",
+  "price": "+5,000 gp",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, endure elements, prestidigitation",
+  "cost": "+2,500 gp"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "name": "+1 comfort chain shirt",
+   "price": 6250,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Comfort",
+     "description": "A suit of armor with this enhancement can be slept in as though it were light armor, and does not cause a penalty to the wearer's saving throws to resist the effects of extreme heat. In addition, the armor's armor check penalty is reduced by 1 (to a minimum of 0).",
+     "adjustments": {
+      "armorCheckPenalty": {
+       "value": 1
+      }
+     },
+     "descriptionOnly": "no path: the minimum of 0 (armor check penalty is never above 0)"
+    }
+   ],
+   "price": 5000,
+   "casterLevel": 5,
+   "aura": "faint transmutation"
+  }
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "id": "item/armor-ability/withstanding",
+ "kind": "item",
+ "name": "Withstanding",
+ "source": {
+  "book": "armor-masters-handbook",
+  "page": "27",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Withstanding"
+ },
+ "schemaVersion": 1,
+ "text": "**Withstanding**\n\n**Source** Armor Master's Handbook pg. 27\n**Aura** moderate enchantment **CL** 10th\n**Slot** armor quality; **Price** +1 bonus; **Weight** —\n**Description**\nA suit of withstanding armor is inscribed with eldritch runes across its surface and decorated with the snarling countenances of specific creatures. Each suit of withstanding armor is tailored to a specific type of creature, chosen from the same list as the options for bane weapons. The wearer of this armor gains a +2 enhancement bonus on Knowledge checks related to the chosen type of creature, and when the wearer is struck by a sneak attack or a confirmed critical hit by creatures of the chosen type, there is a 50% chance that the critical hit or sneak attack is negated and damage is instead rolled normally. This does not stack with any other form of critical hit negation, such as that imposed by the fortification special ability. Only medium armor can be enchanted with the withstanding special ability.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, crushing despair; **Price** +1 bonus\n",
+ "facts": {
+  "aura": "moderate enchantment",
+  "cl": "10th",
+  "slot": "armor quality",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, crushing despair",
+  "cost": "+1 bonus"
+ },
+ "choices": [
+  {
+   "id": "foe",
+   "kind": "text",
+   "label": "its creature type, from the bane weapon's table",
+   "options": [
+    "aberrations",
+    "animals",
+    "constructs",
+    "dragons",
+    "fey",
+    "humanoids (dwarf)",
+    "humanoids (elf)",
+    "humanoids (giant)",
+    "humanoids (gnome)",
+    "humanoids (goblinoid)",
+    "humanoids (halfling)",
+    "humanoids (human)",
+    "humanoids (orc)",
+    "humanoids (reptilian)",
+    "magical beasts",
+    "monstrous humanoids",
+    "oozes",
+    "outsiders (air)",
+    "outsiders (chaotic)",
+    "outsiders (earth)",
+    "outsiders (evil)",
+    "outsiders (fire)",
+    "outsiders (good)",
+    "outsiders (lawful)",
+    "outsiders (native)",
+    "outsiders (water)",
+    "plants",
+    "undead",
+    "vermin"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/breastplate",
+    "enhancement": 1
+   },
+   "name": "+1 withstanding breastplate",
+   "price": 4350,
+   "expect": {},
+   "choices": {
+    "foe": "undead"
+   }
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Withstanding",
+     "description": "The wearer of this armor gains a +2 enhancement bonus on Knowledge checks related to the chosen type of creature, and when the wearer is struck by a sneak attack or a confirmed critical hit by creatures of the chosen type, there is a 50% chance that the critical hit or sneak attack is negated.",
+     "adjustments": {
+      "skills.knowledge.subSkills.*.value[{choice:foe}]": {
+       "value": 2,
+       "type": "enhancement"
+      }
+     },
+     "descriptionOnly": "no path: the 50% chance to negate a critical hit or sneak attack (fortification has no stat)"
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 10,
+   "aura": "moderate enchantment",
+   "only": {
+    "armorCategories": [
+     "medium"
+    ]
+   }
+  }
+ }
+}

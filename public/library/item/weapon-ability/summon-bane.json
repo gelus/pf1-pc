@@ -1,0 +1,55 @@
+{
+ "id": "item/weapon-ability/summon-bane",
+ "kind": "item",
+ "name": "Summon Bane",
+ "source": {
+  "book": "monster-summoners-handbook",
+  "page": "21",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Summon%20Bane"
+ },
+ "schemaVersion": 1,
+ "text": "**Summon Bane**\n\n**Source** Monster Summoner's Handbook pg. 21\n**Aura** moderate conjuration **CL** 8th\n**Slot** none; **Price** +1 bonus; **Weight** —\n**Description**\nA summon bane weapon excels against summoned creatures, including those summoned by conjuration (summoning) spells (such as summon monster and summon nature’s ally spells), those summoned by conjuration (calling) spells (such as planar ally and planar binding), and eidolons. Against such summoned creatures, the weapon’s enhancement bonus is +2 better than its normal bonus. It also deals an extra 2d6 points of damage against such foes.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, summon monster IV or summon nature's ally IV; **Price** —\n",
+ "facts": {
+  "aura": "moderate conjuration",
+  "cl": "8th",
+  "slot": "none",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, summon monster IV or summon nature's ally IV",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/longsword",
+    "enhancement": 1
+   },
+   "name": "+1 summon bane longsword",
+   "price": 8315,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee",
+    "ranged"
+   ],
+   "features": [
+    {
+     "name": "Summon Bane",
+     "description": "Against such summoned creatures, the weapon's enhancement bonus is +2 better than its normal bonus. It also deals an extra 2d6 points of damage against such foes.",
+     "adjustments": {
+      "melee.@this.toHitBonus[summoned creatures]": 2,
+      "melee.@this.damageBonus[summoned creatures]": 2,
+      "melee.@this.damageDice[summoned creatures]": "2d6"
+     }
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 8,
+   "aura": "moderate conjuration"
+  }
+ }
+}

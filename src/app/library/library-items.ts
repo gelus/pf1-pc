@@ -365,7 +365,10 @@ const partFeatures = (parts: ItemEntry[], picks: {[id: string]: string} = {}): F
   (withChoices(part.data.ability?.features || part.data.material?.features || [], picks)).map(featureFrom));
 
 const unpicked = (parts: ItemEntry[], picks: {[id: string]: string} = {}): string[] => parts.flatMap(part =>
-  (part.choices || []).filter(choice => !String(picks[choice.id] ?? '').trim()).map(choice => `${part.name}: pick ${choice.id} (${choice.label}${choice.options?.length ? `: ${choice.options.join(', ')}` : ''})`));
+  (part.choices || []).filter(choice => !String(picks[choice.id] ?? '').trim()
+    && JSON.stringify(withChoices(part.data.ability?.features || part.data.material?.features || [], picks)).includes(`{choice:${choice.id}}`)
+    // (a graded ability's grade is asked by its price, abilityCost)
+    && choice.id !== (part.data.ability?.grades ? part.data.ability.gradeChoice ?? 'grade' : undefined)).map(choice => `${part.name}: pick ${choice.id} (${choice.label}${choice.options?.length ? `: ${choice.options.join(', ')}` : ''})`));
 
 // a double weapon's ends each take their own special abilities: what an ability gives the weapon's own attacks
 // (melee.@this) goes on its end (melee.@this:1, the engine's ownAttacks)
@@ -573,7 +576,11 @@ const otherItem = (entry: ItemEntry, order: ItemOrder, lookup: Lookup): Composed
   if (grades.length && !grades.includes(String(grade ?? ''))) problems.push(`${entry.name}: pick its grade, one of ${grades.join(', ')}`);
   const row = grade !== undefined ? data.grades?.[grade] : undefined;
   const picks: {[choice: string]: string} = {...(order.picks || {}), ...(grade !== undefined ? {grade: String(grade)} : {})};
-  problems.push(...(entry.choices || []).filter(c => !String(picks[c.id] ?? '').trim()).map(c => `${entry.name}: pick ${c.id} (${c.label}${c.options?.length ? `: ${c.options.join(', ')}` : ''})`));
+  // a pick is asked for while what it builds still names it, as a feat's is: a +2 headband of vast intelligence asks
+  // one skill, not the three of a +6
+  const named = JSON.stringify(withChoices(data.features || [], picks));
+  problems.push(...(entry.choices || []).filter(c => !String(picks[c.id] ?? '').trim() && named.includes(`{choice:${c.id}}`))
+    .map(c => `${entry.name}: pick ${c.id} (${c.label}${c.options?.length ? `: ${c.options.join(', ')}` : ''})`));
   if (order.material || order.enhancement || order.abilities?.length || order.masterwork) problems.push(`${entry.name} is no weapon, armor or shield: it takes no material, enhancement or special ability`);
   const price = round2(row?.price ?? data.price ?? 0);
   const item = Object.assign(new Item(), {

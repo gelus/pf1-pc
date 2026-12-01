@@ -1,0 +1,118 @@
+{
+ "id": "item/wondrous/headband-of-mental-superiority",
+ "kind": "item",
+ "name": "Headband of Mental Superiority",
+ "source": {
+  "book": "core-rulebook",
+  "page": "517",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Headband%20of%20Mental%20Superiority2"
+ },
+ "schemaVersion": 1,
+ "text": "**Headband of Mental Superiority**\n\n**Source** Ultimate Equipment pg. 251, PRPG Core Rulebook pg. 517\n**Aura** strong transmutation; **CL** 16th\n**Slot** headband; **Price** 16,000 gp ( +2), 64,000 gp ( +4), 144,000 gp ( +6); **Weight** 1 lb.\n**Description**\nThis ornate headband is decorated\nwith numerous clusters of small\ngemstones. The headband grants\nthe wearer an enhancement bonus\nto all mental ability scores (Intelligence, Wisdom, and Charisma)\nof +2, +4, or +6. Treat this as a temporary ability bonus for the\nfirst 24 hours the headband is worn. The headband also grants\nskill ranks as a headband of vast intelligence.\n**Construction**\n**Requirements** Craft Wondrous Item, eagle's splendor, fox's cunning, owl's wisdom; **Cost** 8,000 gp (+2), 32,000 gp (+4), 77,000 gp (+6)\n",
+ "facts": {
+  "price": "16,000 gp ( +2), 64,000 gp ( +4), 144,000 gp ( +6)",
+  "weight": "1 lb.",
+  "aura": "strong transmutation",
+  "cl": "16th",
+  "slot": "headband",
+  "requirements": "Craft Wondrous Item, eagle's splendor, fox's cunning, owl's wisdom",
+  "cost": "8,000 gp (+2), 32,000 gp (+4), 77,000 gp (+6)"
+ },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "its bonus",
+   "options": [
+    "2",
+    "4",
+    "6"
+   ]
+  },
+  {
+   "id": "skill1",
+   "kind": "skill",
+   "label": "the skill it grants ranks in"
+  },
+  {
+   "id": "skill2",
+   "kind": "skill",
+   "label": "the second skill (a +4 or +6 headband)"
+  },
+  {
+   "id": "skill3",
+   "kind": "skill",
+   "label": "the third skill (a +6 headband)"
+  }
+ ],
+ "examples": [
+  {
+   "choices": {
+    "grade": "2",
+    "skill1": "knowledge (arcana)",
+    "skill2": "spellcraft",
+    "skill3": "linguistics"
+   },
+   "name": "Headband of Mental Superiority +2",
+   "price": 16000,
+   "expect": {
+    "abilityScores.wis": 12,
+    "abilityScores.cha": 12
+   }
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "weight": 1,
+  "slot": "headband",
+  "casterLevel": 16,
+  "aura": "strong transmutation",
+  "grades": {
+   "2": {
+    "price": 16000,
+    "weight": 1
+   },
+   "4": {
+    "price": 64000,
+    "weight": 1
+   },
+   "6": {
+    "price": 144000,
+    "weight": 1
+   }
+  },
+  "features": [
+   {
+    "name": "Headband of Mental Superiority",
+    "description": "This ornate headband is decorated\nwith numerous clusters of small\ngemstones. The headband grants\nthe wearer an enhancement bonus\nto all mental ability scores (Intelligence, Wisdom, and Charisma)\nof +2, +4, or +6. Treat this as a temporary ability bonus for the\nfirst 24 hours the headband is worn. The headband also grants\nskill ranks as a headband of vast intelligence.",
+    "adjustments": {
+     "abilityScores.int": {
+      "value": "{choice:grade}",
+      "type": "enhancement"
+     },
+     "abilityScores.wis": {
+      "value": "{choice:grade}",
+      "type": "enhancement"
+     },
+     "abilityScores.cha": {
+      "value": "{choice:grade}",
+      "type": "enhancement"
+     },
+     "skills.{choice:skill1}.ranks": {
+      "value": "{level}",
+      "mode": "max"
+     },
+     "skills.{choice:skill2}.ranks": {
+      "value": "{level} * min(1, floor({choice:grade} / 4))",
+      "mode": "max"
+     },
+     "skills.{choice:skill3}.ranks": {
+      "value": "{level} * floor({choice:grade} / 6)",
+      "mode": "max"
+     }
+    },
+    "descriptionOnly": "it counts as a temporary ability bonus for the first 24 hours it is worn (no skill ranks or hit points from it until then), which is judged at the table"
+   }
+  ]
+ }
+}

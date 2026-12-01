@@ -1,0 +1,55 @@
+{
+ "id": "item/material/griffon-mane",
+ "kind": "item",
+ "name": "Griffon Mane",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "51",
+  "url": "https://aonprd.com/SpecialMaterials.aspx"
+ },
+ "schemaVersion": 1,
+ "text": "**Griffon Mane**\n\n**Source** Ultimate Equipment pg. 51\n\nThis rough-spun cloth, ranging in color from golden-brown to brown-black, is woven from the mane of leonine magical beasts, primarily griffons but also chimeras and manticores, and is exceptionally strong and light. Wearing a cloak, robe, clothing outfit, or padded or quilted armor made from griffon mane grants a +2 competence bonus on Fly checks. If an item made of griffon mane is magically given the ability to fly, the cost to add that specific magical property is reduced by 10%, though this does not reduce the cost of any other abilities the item has.\n\nGriffon mane has twice the number of hit points of normal cloth and hardness 1.\n\n| **Type of Griffon Mane Item** | **Item Price Modifier**\n| Light armor | +200 gp\n| Other items | +50 gp/lb.\n",
+ "facts": {
+  "price": "Light armor +200 gp; Other items +50 gp/lb."
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/padded"
+   },
+   "name": "Griffon mane padded",
+   "price": 205,
+   "weight": 10,
+   "expect": {
+    "skills.fly.value": 2
+   }
+  }
+ ],
+ "data": {
+  "category": "material",
+  "material": {
+   "appliesTo": [
+    "armor"
+   ],
+   "price": {
+    "byArmor": {
+     "light": 200
+    },
+    "perPound": 50
+   },
+   "features": [
+    {
+     "name": "Griffon Mane",
+     "description": "This rough-spun cloth, ranging in color from golden-brown to brown-black, is woven from the mane of leonine magical beasts, primarily griffons but also chimeras and manticores, and is exceptionally strong and light. Wearing a cloak, robe, clothing outfit, or padded or quilted armor made from griffon mane grants a +2 competence bonus on Fly checks. If an item made of griffon mane is magically given the ability to fly, the cost to add that specific magical property is reduced by 10%, though this does not reduce the cost of any other abilities the item has.\n\nGriffon mane has twice the number of hit points of normal cloth and hardness 1.\n\n| **Type of Griffon Mane Item** | **Item Price Modifier**\n| Light armor | +200 gp\n| Other items | +50 gp/lb.",
+     "adjustments": {
+      "skills.fly.value": {
+       "value": 2,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "no path: 10% off adding flight to it; twice the hit points of cloth, hardness 1"
+    }
+   ]
+  }
+ }
+}

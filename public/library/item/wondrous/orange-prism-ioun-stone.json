@@ -1,0 +1,88 @@
+{
+ "id": "item/wondrous/orange-prism-ioun-stone",
+ "kind": "item",
+ "name": "Orange Prism Ioun Stone",
+ "source": {
+  "book": "core-rulebook",
+  "page": "521",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Ioun%20Stone%20Orange%20Prism"
+ },
+ "schemaVersion": 1,
+ "text": "**Orange Prism (Normal) Ioun Stone**\n\n**Source** Adventurer's Guide pg. 149, PRPG Core Rulebook pg. 521, Ultimate Equipment pg. 305\n**Aura** strong varied; **CL** 12th\n**Slot** none; **Price** 30,000 gp; **Weight** —\n**Description**\n+1 caster level.\n**Resonance**\nEvery time the bearer casts a spell, he rolls 1d4–2 and adds the result (as well as the +1 caster level granted by the normal power of the ioun stone) to his caster level.\n**Construction**\n**Requirements** Craft Wondrous Item, creator must be 12th level; **Cost** 15,000 gp\n\n**Orange Prism (Flawed) Ioun Stone**\n\n**Source** Seekers of Secrets pg. 48\n**Aura** strong varied; **CL** 12th\n**Slot** none; **Price** 25,000 gp; **Weight** —\n**Description**\nThis stone grants a +1 caster level and a –2 penalty to the wearer’s primary casting ability score (Wisdom for clerics, Intelligence for wizards, and so on).\n**Resonance**\nEvery time the bearer casts a spell, he rolls 1d4–2 and adds the result (as well as the +1 caster level granted by the normal power of the ioun stone) to his caster level.\n**Construction**\n**Requirements** Craft Wondrous Item, creator must be 12th level; **Cost** 12,500 gp\n\n**Orange Prism (Cracked) Ioun Stone**\n\n**Source** Seekers of Secrets pg. 47\n**Aura** strong varied; **CL** 12th\n**Slot** none; **Price** 1,000 gp; **Weight** —\n**Description**\nWearer adds one cantrip or orison (determined when the stone is created) to his list of spells known or spells prepared.\n**Resonance**\nEvery time the bearer casts a spell, he rolls 1d4–2 and adds the result (as well as the +1 caster level granted by the normal power of the ioun stone) to his caster level.\n**Construction**\n**Requirements** Craft Wondrous Item, creator must be 12th level; **Cost** 500 gp\n",
+ "facts": {
+  "price": "30,000 gp",
+  "weight": "—",
+  "aura": "strong varied",
+  "cl": "12th",
+  "slot": "none",
+  "requirements": "Craft Wondrous Item, creator must be 12th level",
+  "cost": "15,000 gp"
+ },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "its grade",
+   "options": [
+    "normal",
+    "flawed",
+    "cracked"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "choices": {
+    "grade": "normal"
+   },
+   "name": "Orange Prism Ioun Stone (normal)",
+   "price": 30000,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "weight": 0,
+  "slot": "slotless",
+  "casterLevel": 12,
+  "aura": "strong varied",
+  "grades": {
+   "normal": {
+    "price": 30000,
+    "weight": 0
+   },
+   "flawed": {
+    "price": 25000,
+    "weight": 0
+   },
+   "cracked": {
+    "price": 1000,
+    "weight": 0
+   }
+  },
+  "features": [
+   {
+    "name": "Orange Prism ({choice:grade})",
+    "description": "+1 caster level.\n**Resonance**\nEvery time the bearer casts a spell, he rolls 1d4–2 and adds the result (as well as the +1 caster level granted by the normal power of the ioun stone) to his caster level.",
+    "adjustments": {
+     "{choice:grade}": {
+      "normal": {
+       "spells.*.casterLevel": 1
+      },
+      "flawed": {
+       "spells.*.casterLevel": 1
+      },
+      "cracked": {}
+     },
+     "specialQuality": {
+      "name": "Resonance",
+      "description": "Each spell cast: 1d4–2 more to its caster level, rolled.",
+      "active": false,
+      "adjustments": {}
+     }
+    },
+    "descriptionOnly": "its normal, flawed and cracked grades each give what their own paragraph says; its resonance holds while it is set in a wayfinder; the flawed one's –2 to the primary casting ability and the cracked one's cantrip or orison are the caster's, set at the table; its resonance's 1d4–2 is rolled"
+   }
+  ]
+ }
+}

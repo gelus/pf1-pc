@@ -1,0 +1,188 @@
+{
+ "Channeling": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Channeling",
+      "description": "If the bearer can channel energy of the keyed type, three times per day he can increase the total number of dice of channeled energy by 1. The wearer also reduces any damage taken from energy of the type opposed to the keyed type by 10 points.",
+      "adjustments": {
+       "energyResistance.{choice:opposed}": 10,
+       "specialAttack": {
+        "name": "Channeling",
+        "description": "+1 die of channeled energy",
+        "active": false,
+        "adjustments": {},
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      },
+      "descriptionOnly": "no path: the extra die is added to the channel at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/shield/heavy-steel",
+     "enhancement": 1
+    },
+    "name": "+1 channeling heavy steel",
+    "price": 19170,
+    "expect": {},
+    "choices": {
+     "opposed": "negative"
+    }
+   }
+  ],
+  "choices": [
+   {
+    "id": "opposed",
+    "kind": "text",
+    "label": "the energy opposed to its keyed type (negative for a positive shield)",
+    "options": [
+     "negative",
+     "positive"
+    ]
+   }
+  ]
+ },
+ "Evolving": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Evolving",
+      "description": "Once per day on command, the armor fuses with the flesh of the wearer for 30 minutes. The armor doesn't grant any armor bonus to AC during this time. While fused, the wearer can manifest two of the following evolutions: gills, improved natural armor, resistance, scent, slam, and swim.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the evolutions picked are the eidolon's rules, played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 evolving chain shirt",
+    "price": 4250,
+    "expect": {}
+   }
+  ]
+ },
+ "Frosted": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Frosted",
+      "description": "The wearer gains a +4 bonus to CMD against grapple combat maneuvers. Additionally, the armor deals 1d8 points of cold damage every round to opponents that constrict or pin the wearer or swallow the wearer whole.",
+      "adjustments": {
+       "cmd[grapple]": 4
+      },
+      "descriptionOnly": "no path: the cold damage is the opponents'"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/chain-shirt",
+     "enhancement": 1
+    },
+    "name": "+1 frosted chain shirt",
+    "price": 9250,
+    "expect": {}
+   }
+  ]
+ },
+ "Singing": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Singing",
+      "description": "Once per day, a singing shield's bearer can command the shield to sing for 10 rounds to counter magical effects that depend on sound (as the bard's countersong ability). Once per round during this time, the bearer can roll 1d20+10 as the result of the shield's Perform check for countersong.",
+      "adjustments": {
+       "specialQuality": {
+        "name": "Singing",
+        "description": "countersong for 10 rounds, its Perform 1d20+10",
+        "active": true,
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      },
+      "descriptionOnly": "no path: the shield's own Perform roll"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/shield/heavy-steel",
+     "enhancement": 1
+    },
+    "name": "+1 singing heavy steel",
+    "price": 4170,
+    "expect": {}
+   }
+  ]
+ },
+ "Volcanic": {
+  "data": {
+   "ability": {
+    "only": {
+     "armorCategories": [
+      "heavy"
+     ]
+    },
+    "features": [
+     {
+      "name": "Volcanic",
+      "description": "Once per day, the wearer can command the armor to erupt in a 5-foot radius. The smoke provides concealment, and the liquid deals 1d6 points of fire damage.",
+      "adjustments": {
+       "specialAttack": {
+        "name": "Volcanic",
+        "description": "erupt: smoke and molten liquid in 5 feet, 1d6 fire",
+        "active": true,
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      },
+      "descriptionOnly": "no path: the fire is the others'; the concealment is the situation's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/armor/full-plate",
+     "enhancement": 1
+    },
+    "name": "+1 volcanic full plate",
+    "price": 10650,
+    "expect": {}
+   }
+  ]
+ }
+}

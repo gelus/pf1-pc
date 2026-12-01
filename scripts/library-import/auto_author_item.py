@@ -26,9 +26,13 @@ where = os.path.join(HERE, 'author', 'item', category, f'{book}.json')
 os.makedirs(os.path.dirname(where), exist_ok=True)
 author = json.load(open(where)) if os.path.exists(where) else {}
 made = drafted = 0
-for p in sorted(glob.glob(os.path.join(HERE, 'parsed', 'item', category, '*.json'))):
-    item = json.load(open(p))
-    if (book_of(item) or {}).get('book') != book or item['name'] in author: continue
+# keyed as gen_item.py keys them: by name, or by the parsed file's name when the book has two items of that name
+mine = [(os.path.basename(p)[:-5], json.load(open(p))) for p in sorted(glob.glob(os.path.join(HERE, 'parsed', 'item', category, '*.json')))]
+mine = [(stem, i) for stem, i in mine if (book_of(i) or {}).get('book') == book]
+names = [i['name'] for _, i in mine]
+for stem, item in mine:
+    key = stem if names.count(item['name']) > 1 else item['name']
+    if key in author: continue
     entry = {}
     if category in EFFECTS:
         text = description_of(item)
@@ -38,6 +42,6 @@ for p in sorted(glob.glob(os.path.join(HERE, 'parsed', 'item', category, '*.json
             entry = {'drafted': True, 'data': {'ability': {'features': [feature]}} if category.endswith('-ability') else {'features': [feature]}}
             if choices: entry['choices'] = choices
             drafted += 1
-    author[item['name']] = entry; made += 1
+    author[key] = entry; made += 1
 with open(where, 'w') as fh: fh.write(json.dumps(dict(sorted(author.items())), indent=1, ensure_ascii=False) + '\n')
 print(f'{category} {book}: {made} drafted ({drafted} with adjustments read), {len(author)} in all')

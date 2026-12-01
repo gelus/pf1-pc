@@ -1,0 +1,643 @@
+{
+ "Answering": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Answering",
+      "description": "For the purpose of the opportune parry and riposte deed, the weapon's enhancement bonus increases by 4 (to a maximum of +5).",
+      "adjustments": {},
+      "descriptionOnly": "no path: the +4 enhancement for the opportune parry and riposte deed (a deed's roll, played at the table)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 answering longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Blood-Hunting": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Blood-Hunting",
+      "description": "Against a designated foe, the weapon's enhancement bonus is 2 better than its actual bonus. It also deals an additional 2d6 points of damage against such foes. When combined with abilities like bane or spirit-hunting, the enhancement bonus increases granted by these abilities don't stack, but an extra 1d6 points of damage are added to the additional damage for each special ability beyond the first.",
+      "adjustments": {
+       "melee.@this.toHitBonus[{choice:foe} bloodline]": 2,
+       "melee.@this.damageBonus[{choice:foe} bloodline]": 2,
+       "melee.@this.damageDice[{choice:foe} bloodline]": "2d6"
+      },
+      "descriptionOnly": "no path: the extra 1d6 a further bane-like ability adds against the same foe, and their +2s not stacking, are judged at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 blood-hunting longsword",
+    "price": 8315,
+    "expect": {},
+    "choices": {
+     "foe": "draconic"
+    }
+   }
+  ],
+  "choices": [
+   {
+    "id": "foe",
+    "kind": "text",
+    "label": "its designated foe's bloodline",
+    "options": [
+     "aberrant",
+     "abyssal",
+     "arcane",
+     "celestial",
+     "destined",
+     "draconic",
+     "elemental",
+     "fey",
+     "infernal",
+     "undead"
+    ]
+   }
+  ]
+ },
+ "Bloodsong": {
+  "data": {
+   "ability": {
+    "only": {
+     "damageTypes": [
+      "P",
+      "S"
+     ]
+    },
+    "features": [
+     {
+      "name": "Bloodsong",
+      "description": "While the wielder benefits from a raging song performance, this weapon gains the keen weapon special ability. If the wearer confirms a critical hit while under the effects of a raging song, she gains 1d10 temporary hit points (2d10 if the weapon's critical multiplier is ×3, 3d10 if ×4).",
+      "adjustments": {
+       "specialAttack": {
+        "name": "Bloodsong",
+        "description": "under a raging song: the weapon is keen; 1d10 temporary hit points on a confirmed critical hit",
+        "active": false,
+        "adjustments": {
+         "melee.@this.threatRangeDoubled": true
+        }
+       }
+      },
+      "descriptionOnly": "no path: the temporary hit points rolled on a critical hit"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 bloodsong longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Brawling": {
+  "data": {
+   "ability": {
+    "only": {
+     "note": "brass knuckles, a cestus, a sap, or a light bludgeoning weapon"
+    },
+    "features": [
+     {
+      "name": "Brawling",
+      "description": "The wielder of this weapon gains an enhancement bonus on combat maneuver checks equal to the enhancement bonus of the weapon.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the CMB bonus equal to the weapon's enhancement bonus (the weapon's own enhancement bonus, which no formula reads)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/sap",
+     "enhancement": 1
+    },
+    "name": "+1 brawling sap",
+    "price": 8301,
+    "expect": {}
+   }
+  ]
+ },
+ "Confounding": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Confounding",
+      "description": "When the wielder confirms a critical hit with a confounding weapon, she can spend 1 panache point to attempt a combat maneuver to disarm, reposition, sunder, or trip the target as an immediate action, gaining an enhancement bonus on the combat maneuver check equal to the enhancement bonus of the confounding weapon.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the maneuver for 1 panache point on a critical hit, its bonus equal to the weapon's enhancement bonus (the weapon's own enhancement bonus, which no formula reads)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 confounding longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Distracting, Greater": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Distracting, Greater",
+      "description": "Any time a creature that has been struck by a greater distracting weapon would have to succeed at a concentration check to complete a spell or use a special ability or item, the DC of that check increases by 10. This distraction lasts for 1 minute.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the +10 on the DC of the struck creature's concentration checks is the creature's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 distracting, greater longsword",
+    "price": 18315,
+    "expect": {}
+   }
+  ]
+ },
+ "Distracting": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Distracting",
+      "description": "Any time a creature that has been struck by a distracting weapon would have to succeed at a concentration check to complete a spell or use a special ability or item, the DC of that check increases by 5. This distraction lasts for 1 minute.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the +5 on the DC of the struck creature's concentration checks is the creature's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 distracting longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Exclusionary": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Exclusionary",
+      "description": "When the wielder of an exclusionary weapon damages a creature with it, she can choose to not affect that creature with any channel energy ability she uses within the next minute. The maximum number of targets the wielder can exclude at one time is equal to her Wisdom bonus plus the enhancement bonus of the exclusionary weapon.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the creatures excluded from channel energy are counted at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 exclusionary longsword",
+    "price": 6065,
+    "expect": {}
+   }
+  ]
+ },
+ "Exhausting": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Exhausting",
+      "description": "On a critical hit, the wielder can choose to forgo the additional damage dice to instead sap the struck creature's strength and stamina, causing it to become exhausted.",
+      "adjustments": {},
+      "descriptionOnly": "no number: the struck creature exhausted is the target's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 exhausting longsword",
+    "price": 32315,
+    "expect": {}
+   }
+  ]
+ },
+ "Fate-Stealing": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Fate-Stealing",
+      "description": "When a fate-stealing weapon strikes a creature that possesses either grit or panache, the wielder can steal 1 grit point or panache point as a swift action, and regain 1 grit point or 1 panache point.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the grit or panache stolen is counted at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 fate-stealing longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Flamboyant, Greater": {
+  "data": {
+   "ability": {
+    "only": {
+     "damageTypes": [
+      "P"
+     ],
+     "uses": [
+      "light",
+      "one-handed"
+     ],
+     "note": "not with flamboyant"
+    },
+    "features": [
+     {
+      "name": "Flamboyant, Greater",
+      "description": "A greater flamboyant weapon is nearly identical to a flamboyant weapon, but its reservoir holds 3 panache points instead of 1.",
+      "adjustments": {
+       "specialQuality": {
+        "name": "Flamboyant, Greater",
+        "description": "3 panache points a day, for deeds or to reroll a natural 1 on an attack with it",
+        "active": true,
+        "adjustments": {},
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "panache"
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/dagger",
+     "enhancement": 1
+    },
+    "name": "+1 flamboyant, greater dagger",
+    "price": 32302,
+    "expect": {}
+   }
+  ]
+ },
+ "Flamboyant": {
+  "data": {
+   "ability": {
+    "only": {
+     "damageTypes": [
+      "P"
+     ],
+     "uses": [
+      "light",
+      "one-handed"
+     ]
+    },
+    "features": [
+     {
+      "name": "Flamboyant",
+      "description": "A flamboyant weapon has its own magical reservoir of panache that its wielder can spend to use her deeds. This reservoir holds 1 panache point, which is refreshed at the start of each day.",
+      "adjustments": {
+       "specialQuality": {
+        "name": "Flamboyant",
+        "description": "1 panache point a day, for deeds or to reroll a natural 1 on an attack with it",
+        "active": true,
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "panache"
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/dagger",
+     "enhancement": 1
+    },
+    "name": "+1 flamboyant dagger",
+    "price": 8302,
+    "expect": {}
+   }
+  ]
+ },
+ "Flying": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Flying",
+      "description": "A flying weapon acts as a dancing weapon, but while dancing it can be directed to attack foes up to 30 feet away. At any time the last wielder to draw the weapon can will it to return to him as a swift action. It flies up to 500 feet per round to return to its wielder. If the weapon can't return after 4 rounds, it falls inert.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the weapon dancing (foes up to 30 feet away) and flying back (500 feet a round) are played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 flying longsword",
+    "price": 72315,
+    "expect": {}
+   }
+  ]
+ },
+ "Fortuitous": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Fortuitous",
+      "description": "Once per round, when the wielder of a fortuitous weapon hits with an attack of opportunity, he can make a second attack of opportunity with this weapon against that foe at a –5 penalty.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the second attack of opportunity at –5 is rolled at the table (an attack of opportunity has no attack of its own on the sheet)"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 fortuitous longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Inspired": {
+  "data": {
+   "ability": {
+    "appliesTo": [
+     "melee",
+     "ranged"
+    ],
+    "only": {
+     "note": "simple weapons, hand crossbows, rapiers, shortbows, short swords, and sword canes"
+    },
+    "features": [
+     {
+      "name": "Inspired",
+      "description": "In the hands of an investigator, an inspired weapon reduces the cost of using inspiration on attack rolls made with the weapon. The weapon's wielder needs to expend only one use of inspiration to augment his attack rolls with this weapon.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the inspiration spent is counted at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/rapier",
+     "enhancement": 1
+    },
+    "name": "+1 inspired rapier",
+    "price": 8320,
+    "expect": {}
+   }
+  ]
+ },
+ "Phantom Ammunition": {
+  "data": {
+   "ability": {
+    "appliesTo": [
+     "ammunition"
+    ],
+    "features": [
+     {
+      "name": "Phantom Ammunition",
+      "description": "Ammunition with this weapon special ability dissolves 1 round after it is fired. Additionally, if the projectile strikes true, the wound closes after the ammunition disintegrates.",
+      "adjustments": {},
+      "descriptionOnly": "no number: the ammunition dissolving is played at the table; its price is for 50 pieces"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/arrows-20",
+     "enhancement": 1
+    },
+    "name": "+1 phantom ammunition arrows (20)",
+    "price": 86.05,
+    "expect": {}
+   }
+  ]
+ },
+ "Prehensile": {
+  "data": {
+   "ability": {
+    "only": {
+     "weapons": [
+      "whip"
+     ]
+    },
+    "features": [
+     {
+      "name": "Prehensile",
+      "description": "A prehensile whip can, as a swift action, be attached to an object as if it were a grappling hook. By spending 1 panache point as a free action, a swashbuckler increases a prehensile whip's reach to 20 feet for a single attack.",
+      "adjustments": {},
+      "descriptionOnly": "no path: the reach of 20 feet for one attack is played at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/whip",
+     "enhancement": 1
+    },
+    "name": "+1 prehensile whip",
+    "price": 4801,
+    "expect": {}
+   }
+  ]
+ },
+ "Sacred": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Sacred",
+      "description": "A sacred weapon is filled with divine energy, and acts as a holy symbol. If the wielder has the blessings class feature, whenever he channels energy, he can choose one ally or ally's weapon within the area and bestow upon it the benefits of one of his minor blessings.",
+      "adjustments": {},
+      "descriptionOnly": "no number: the blessing bestowed is the ally's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 sacred longsword",
+    "price": 8315,
+    "expect": {}
+   }
+  ]
+ },
+ "Sneaky": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Sneaky",
+      "description": "Once per day as a free action, the wielder of a sneaky weapon can designate a single foe within his melee reach as his prey. If the wielder has the sneak attack class feature, he adds his sneak attack damage to the next attack he makes against his prey. If the wielder is a rogue or slayer with the hunter's surprise talent, he can use that talent one additional time per day.",
+      "adjustments": {
+       "specialAttack": {
+        "name": "Sneaky",
+        "description": "designate a foe as prey: sneak attack on the next attack against it",
+        "active": true,
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      },
+      "descriptionOnly": "no path: the extra use of hunter's surprise is the talent's"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 sneaky longsword",
+    "price": 7315,
+    "expect": {}
+   }
+  ]
+ },
+ "Spirit-Hunting": {
+  "data": {
+   "ability": {
+    "features": [
+     {
+      "name": "Spirit-Hunting",
+      "description": "Against a designated foe, the weapon's enhancement bonus is 2 better than its actual bonus. It also deals 2d6 additional points of damage against such foes. When combined with abilities like bane or blood-hunting, an additional 1d6 points of damage are added for each special ability beyond the first.",
+      "adjustments": {
+       "melee.@this.toHitBonus[{choice:foe}]": 2,
+       "melee.@this.damageBonus[{choice:foe}]": 2,
+       "melee.@this.damageDice[{choice:foe}]": "2d6"
+      },
+      "descriptionOnly": "no path: the extra 1d6 a further bane-like ability adds against the same foe is judged at the table"
+     }
+    ]
+   }
+  },
+  "examples": [
+   {
+    "item": {
+     "base": "item/weapon/longsword",
+     "enhancement": 1
+    },
+    "name": "+1 spirit-hunting longsword",
+    "price": 8315,
+    "expect": {},
+    "choices": {
+     "foe": "bones"
+    }
+   }
+  ],
+  "choices": [
+   {
+    "id": "foe",
+    "kind": "text",
+    "label": "its designated foe's mystery or spirit",
+    "options": [
+     "battle",
+     "bones",
+     "flame",
+     "heavens",
+     "life",
+     "lore",
+     "nature",
+     "stone",
+     "waves",
+     "wind"
+    ]
+   }
+  ]
+ }
+}

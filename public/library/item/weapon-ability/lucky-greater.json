@@ -1,0 +1,69 @@
+{
+ "id": "item/weapon-ability/lucky-greater",
+ "kind": "item",
+ "name": "Lucky, Greater",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "145",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Lucky,%20Greater"
+ },
+ "schemaVersion": 1,
+ "text": "**Lucky, Greater**\n\n**Source** Ultimate Equipment pg. 145, Ultimate Combat pg. 142\n**Aura** strong enchantment **CL** 12th\n**Slot** weapon quality; **Price** +3 bonus; **Weight** —\n**Description**\nThis special ability can only be placed on one-handed or two-handed firearms. A greater lucky firearm is nearly identical to a lucky firearm, but its reservoir holds 3 grit points instead of 1. A firearm cannot have both this special ability and the lucky special ability.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, greater heroism, creator must be a grit user; **Price** —\n",
+ "facts": {
+  "aura": "strong enchantment",
+  "cl": "12th",
+  "slot": "weapon quality",
+  "price": "+3 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, greater heroism, creator must be a grit user",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/musket",
+    "enhancement": 1
+   },
+   "name": "+1 lucky, greater musket",
+   "price": 33800,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "ranged"
+   ],
+   "features": [
+    {
+     "name": "Lucky, Greater",
+     "description": "A greater lucky firearm is nearly identical to a lucky firearm, but its reservoir holds 3 grit points instead of 1.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Lucky, Greater",
+       "description": "3 grit points a day to reroll a misfire",
+       "active": true,
+       "adjustments": {},
+       "charges": {
+        "total": 3,
+        "current": 3,
+        "per": "day",
+        "label": "grit"
+       }
+      }
+     }
+    }
+   ],
+   "bonus": 3,
+   "casterLevel": 12,
+   "aura": "strong enchantment",
+   "only": {
+    "weapons": [
+     "firearms"
+    ],
+    "note": "one-handed or two-handed firearms; not with lucky"
+   }
+  }
+ }
+}

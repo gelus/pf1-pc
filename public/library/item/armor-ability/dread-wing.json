@@ -1,0 +1,80 @@
+{
+ "id": "item/armor-ability/dread-wing",
+ "kind": "item",
+ "name": "Dread Wing",
+ "source": {
+  "book": "armor-masters-handbook",
+  "page": "28",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Dread%20Wing"
+ },
+ "schemaVersion": 1,
+ "text": "**Dread Wing**\n\n**Source** Armor Master's Handbook pg. 28\n**Aura** strong transmutation **CL** 15th\n**Slot** armor quality; **Price** +5 bonus; **Weight** —\n**Description**\nAs an immediate action, the wearer of a suit of dread wing armor can order it to disassemble and reconfigure itself as a pair of immense dragon’s wings. These wings grant the armor’s wearer a fly speed of 60 feet (average maneuverability) and can be used as secondary natural weapons. These bladed wings each deal 1d6 points of damage for a Medium wearer (1d4 points of damage for a Small wearer). The wings are treated as the same kind of material as the base armor for the purpose of penetrating damage reduction. While the wings are unfurled, a suit of dread wing armor’s total armor bonus decreases by half. The dread wing special ability can be applied only to full-plate armor or Hellknight armor.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, fly, iron body; **Price** +5 bonus\n",
+ "facts": {
+  "aura": "strong transmutation",
+  "cl": "15th",
+  "slot": "armor quality",
+  "price": "+5 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, fly, iron body",
+  "cost": "+5 bonus"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/full-plate",
+    "enhancement": 1
+   },
+   "name": "+1 dread wing full plate",
+   "price": 37650,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Dread Wing",
+     "description": "As an immediate action, the wearer of a suit of dread wing armor can order it to reconfigure itself as a pair of immense dragon's wings. These wings grant the armor's wearer a fly speed of 60 feet (average maneuverability) and can be used as secondary natural weapons. These bladed wings each deal 1d6 points of damage for a Medium wearer. While the wings are unfurled, a suit of dread wing armor's total armor bonus decreases by half.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Dread Wing",
+       "description": "wings unfurled: fly 60 feet (average), two wing attacks (1d6), the armor's bonus halved",
+       "active": false,
+       "adjustments": {
+        "speed.fly": {
+         "value": 60,
+         "mode": "max"
+        },
+        "flyManeuverability": "average",
+        "melee": {
+         "name": "Wing",
+         "type": "natural",
+         "damage": "1d6",
+         "damageType": [
+          "S"
+         ],
+         "secondary": true,
+         "count": 2,
+         "toHitAbility": "str",
+         "damageAbility": "str"
+        }
+       }
+      }
+     },
+     "descriptionOnly": "no path: the armor bonus halved while unfurled (no adjustment halves AC)"
+    }
+   ],
+   "bonus": 5,
+   "casterLevel": 15,
+   "aura": "strong transmutation",
+   "only": {
+    "weapons": [],
+    "note": "full-plate armor or Hellknight armor"
+   }
+  }
+ }
+}

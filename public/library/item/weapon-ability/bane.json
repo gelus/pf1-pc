@@ -1,0 +1,97 @@
+{
+ "id": "item/weapon-ability/bane",
+ "kind": "item",
+ "name": "Bane",
+ "source": {
+  "book": "core-rulebook",
+  "page": "469",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Bane"
+ },
+ "schemaVersion": 1,
+ "text": "**Bane**\n\n**Source** Ultimate Equipment pg. 136, PRPG Core Rulebook pg. 469\n**Aura** moderate conjuration **CL** 8th\n**Slot** weapon quality; **Price** +1 bonus; **Weight** —\n**Description**\nA bane weapon excels against certain foes. Against a designated foe, the weapon’s enhancement bonus is +2 better than its actual bonus. It also deals an extra 2d6 points of damage against such foes. To randomly determine a weapon’s designated foe, roll on the following table.\n\n| **d%** | **Designated Foe**\n| 01–05 | Aberrations\n| 06–09 | Animals\n| 10–16 | Constructs\n| 17–22 | Dragons\n| 23–27 | Fey\n| 28–60 | Humanoids (pick one subtype)\n| 61–65 | Magical beasts\n| 66–70 | Monstrous humanoids\n| 71–72 | Oozes\n| 73–88 | Outsiders (pick one subtype)\n| 89–90 | Plants\n| 91–98 | Undead\n| 99–100 | Vermin\n\n**Construction**\n**Requirements** Craft Magic Arms and Armor, summon monster I; **Price** —\n",
+ "facts": {
+  "aura": "moderate conjuration",
+  "cl": "8th",
+  "slot": "weapon quality",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, summon monster I",
+  "cost": "—"
+ },
+ "choices": [
+  {
+   "id": "foe",
+   "kind": "text",
+   "label": "its designated foe (a creature type, or a subtype of humanoids or outsiders)",
+   "options": [
+    "aberrations",
+    "animals",
+    "constructs",
+    "dragons",
+    "fey",
+    "humanoids (dwarf)",
+    "humanoids (elf)",
+    "humanoids (giant)",
+    "humanoids (gnome)",
+    "humanoids (goblinoid)",
+    "humanoids (halfling)",
+    "humanoids (human)",
+    "humanoids (orc)",
+    "humanoids (reptilian)",
+    "magical beasts",
+    "monstrous humanoids",
+    "oozes",
+    "outsiders (air)",
+    "outsiders (chaotic)",
+    "outsiders (earth)",
+    "outsiders (evil)",
+    "outsiders (fire)",
+    "outsiders (good)",
+    "outsiders (lawful)",
+    "outsiders (native)",
+    "outsiders (water)",
+    "plants",
+    "undead",
+    "vermin"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/longsword",
+    "enhancement": 1
+   },
+   "choices": {
+    "foe": "undead"
+   },
+   "name": "+1 bane longsword",
+   "price": 8315,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee",
+    "ranged",
+    "ammunition"
+   ],
+   "features": [
+    {
+     "name": "Bane",
+     "description": "A bane weapon excels against certain foes. Against a designated foe, the weapon's enhancement bonus is +2 better than its actual bonus. It also deals an extra 2d6 points of damage against such foes.",
+     "adjustments": {
+      "melee.@this.toHitBonus[{choice:foe}]": 2,
+      "melee.@this.damageBonus[{choice:foe}]": 2,
+      "melee.@this.damageDice[{choice:foe}]": "2d6"
+     }
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 8,
+   "aura": "moderate conjuration"
+  }
+ }
+}

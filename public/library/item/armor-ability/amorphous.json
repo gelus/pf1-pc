@@ -1,0 +1,76 @@
+{
+ "id": "item/armor-ability/amorphous",
+ "kind": "item",
+ "name": "Amorphous",
+ "source": {
+  "book": "advanced-class-guide",
+  "page": "209",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Amorphous"
+ },
+ "schemaVersion": 1,
+ "text": "**Amorphous**\n\n**Source** Advanced Class Guide pg. 209\n**Aura** moderate transmutation **CL** 8th\n**Slot** none; **Price** +4,500 gp; **Weight** —\n**Description**\nArmor with this special ability grants its wearer a +5 competence bonus on Escape Artist checks and to CMD against grapple combat maneuvers. Additionally, once per day on command, the wearer (along with any gear she is wearing) can take the form of viscous liquid that can pass through any space through which thick mud could reasonably flow. While using this ability, the wearer’s speed is reduced by 10 feet, and she can take only move actions. The wearer can take this form for 1 minute or until she spends a move action to return to her normal form. Amorphous armor must be made primarily of leather, fabric, or another flexible, organic material.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, fluid form; **Price** 2,250 gp\n",
+ "facts": {
+  "aura": "moderate transmutation",
+  "cl": "8th",
+  "slot": "none",
+  "price": "+4,500 gp",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, fluid form",
+  "cost": "2,250 gp"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/leather",
+    "enhancement": 1
+   },
+   "name": "+1 amorphous leather",
+   "price": 5660,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Amorphous",
+     "description": "Armor with this special ability grants its wearer a +5 competence bonus on Escape Artist checks and to CMD against grapple combat maneuvers. Once per day on command, the wearer can take the form of viscous liquid. While using this ability, the wearer's speed is reduced by 10 feet, and she can take only move actions.",
+     "adjustments": {
+      "skills.escape artist.value": {
+       "value": 5,
+       "type": "competence"
+      },
+      "cmd[grapple]": {
+       "value": 5,
+       "type": "competence"
+      },
+      "specialQuality": {
+       "name": "Amorphous",
+       "description": "a viscous liquid form for 1 minute: speed –10 feet, move actions only",
+       "active": false,
+       "adjustments": {
+        "speed.land": -10
+       },
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     }
+    }
+   ],
+   "price": 4500,
+   "casterLevel": 8,
+   "aura": "moderate transmutation",
+   "only": {
+    "note": "leather, fabric, or another flexible, organic material"
+   }
+  }
+ }
+}

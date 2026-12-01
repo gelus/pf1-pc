@@ -1,0 +1,86 @@
+{
+ "id": "item/armor-ability/spell-resistance",
+ "kind": "item",
+ "name": "Spell Resistance",
+ "source": {
+  "book": "core-rulebook",
+  "page": "463",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Spell%20Resistance%20(13)"
+ },
+ "schemaVersion": 1,
+ "text": "**Spell Resistance**\n\n**Source** Ultimate Equipment pg. 122, PRPG Core Rulebook pg. 463\n**Aura** strong abjuration **CL** 15th\n**Slot** armor/shield quality; **Price** 13 (+2 bonus), 15 (+3 bonus), 17 (+4 bonus), 19 (+5 bonus); **Weight** —\n**Description**\nThis special ability grants the armor or shield’s wearer spell resistance while the armor or shield is worn.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, spell resistance; **Price** varies\n",
+ "facts": {
+  "aura": "strong abjuration",
+  "cl": "15th",
+  "slot": "armor/shield quality",
+  "price": "13 (+2 bonus), 15 (+3 bonus), 17 (+4 bonus), 19 (+5 bonus)",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, spell resistance",
+  "cost": "varies"
+ },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "its spell resistance",
+   "options": [
+    "13",
+    "15",
+    "17",
+    "19"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "name": "+1 spell resistance chain shirt",
+   "price": 16250,
+   "expect": {
+    "spellResistance": 15
+   },
+   "choices": {
+    "grade": "15"
+   }
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor",
+    "shield"
+   ],
+   "features": [
+    {
+     "name": "Spell Resistance",
+     "description": "This special ability grants the armor or shield's wearer spell resistance while the armor or shield is worn. Spell resistance 13, 15, 17 or 19.",
+     "adjustments": {
+      "spellResistance": "{choice:grade}"
+     }
+    }
+   ],
+   "casterLevel": 15,
+   "aura": "strong abjuration",
+   "grades": {
+    "13": {
+     "bonus": 2
+    },
+    "15": {
+     "bonus": 3
+    },
+    "17": {
+     "bonus": 4
+    },
+    "19": {
+     "bonus": 5
+    }
+   },
+   "gradeChoice": "grade"
+  },
+  "grades": null
+ }
+}

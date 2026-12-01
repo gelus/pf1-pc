@@ -1,0 +1,149 @@
+{
+ "id": "item/wondrous/pale-green-prism-ioun-stone",
+ "kind": "item",
+ "name": "Pale Green Prism Ioun Stone",
+ "source": {
+  "book": "core-rulebook",
+  "page": "521",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Ioun%20Stone%20Pale%20Green%20Prism"
+ },
+ "schemaVersion": 1,
+ "text": "**Pale Green Prism (Normal) Ioun Stone**\n\n**Source** Adventurer's Guide pg. 149, PRPG Core Rulebook pg. 521, Ultimate Equipment pg. 305\n**Aura** strong varied; **CL** 12th\n**Slot** none; **Price** 30,000 gp; **Weight** —\n**Description**\n+1 competence bonus on attack rolls, saves, skill checks, and ability checks.\n**Resonance**\nTwice per day as a free action, the bearer can remove the fatigued condition from himself (or reduce the exhausted condition to fatigued).\n**Construction**\n**Requirements** Craft Wondrous Item, creator must be 12th level; **Cost** 15,000 gp\n\n**Pale Green Prism (Flawed) Ioun Stone**\n\n**Source** Seekers of Secrets pg. 48\n**Aura** strong varied; **CL** 12th\n**Slot** none; **Price** 28,000 gp; **Weight** —\n**Description**\nThis stone grants a +1 morale bonus on attack rolls, saves, skill checks, and ability checks.\n**Resonance**\nTwice per day as a free action, the bearer can remove the fatigued condition from himself (or reduce the exhausted condition to fatigued).\n**Construction**\n**Requirements** Craft Wondrous Item, creator must be 12th level; **Cost** 14,000 gp\n\n**Pale Green Prism (Cracked) Ioun Stone**\n\n**Source** Seekers of Secrets pg. 47\n**Aura** strong varied; **CL** 12th\n**Slot** none; **Price** 4,000 gp; **Weight** —\n**Description**\nThis stone grants a +1 competence bonus on attack rolls or saving throws.\n**Resonance**\nTwice per day as a free action, the bearer can remove the fatigued condition from himself (or reduce the exhausted condition to fatigued).\n**Construction**\n**Requirements** Craft Wondrous Item, creator must be 12th level; **Cost** 2,000 gp\n",
+ "facts": {
+  "price": "30,000 gp",
+  "weight": "—",
+  "aura": "strong varied",
+  "cl": "12th",
+  "slot": "none",
+  "requirements": "Craft Wondrous Item, creator must be 12th level",
+  "cost": "15,000 gp"
+ },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "its grade",
+   "options": [
+    "normal",
+    "flawed",
+    "cracked"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "choices": {
+    "grade": "normal"
+   },
+   "name": "Pale Green Prism Ioun Stone (normal)",
+   "price": 30000,
+   "expect": {
+    "savingThrowBonus": 1
+   }
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "weight": 0,
+  "slot": "slotless",
+  "casterLevel": 12,
+  "aura": "strong varied",
+  "grades": {
+   "normal": {
+    "price": 30000,
+    "weight": 0
+   },
+   "flawed": {
+    "price": 28000,
+    "weight": 0
+   },
+   "cracked": {
+    "price": 4000,
+    "weight": 0
+   }
+  },
+  "features": [
+   {
+    "name": "Pale Green Prism ({choice:grade})",
+    "description": "+1 competence bonus on attack rolls, saves, skill checks, and ability checks.\n**Resonance**\nTwice per day as a free action, the bearer can remove the fatigued condition from himself (or reduce the exhausted condition to fatigued).",
+    "adjustments": {
+     "{choice:grade}": {
+      "normal": {
+       "attackRollBonus": {
+        "value": 1,
+        "type": "competence"
+       },
+       "savingThrowBonus": {
+        "value": 1,
+        "type": "competence"
+       },
+       "skillCheckBonus": {
+        "value": 1,
+        "type": "competence"
+       },
+       "abilityCheckBonus": {
+        "value": 1,
+        "type": "competence"
+       }
+      },
+      "flawed": {
+       "attackRollBonus": {
+        "value": 1,
+        "type": "morale"
+       },
+       "savingThrowBonus": {
+        "value": 1,
+        "type": "morale"
+       },
+       "skillCheckBonus": {
+        "value": 1,
+        "type": "morale"
+       },
+       "abilityCheckBonus": {
+        "value": 1,
+        "type": "morale"
+       }
+      },
+      "cracked": {
+       "specialAttack": {
+        "name": "Pale Green Prism (cracked): attack rolls",
+        "description": "A cracked stone made for attack rolls: +1 competence bonus on attack rolls.",
+        "active": false,
+        "adjustments": {
+         "attackRollBonus": {
+          "value": 1,
+          "type": "competence"
+         }
+        }
+       },
+       "defensiveAbilities": {
+        "name": "Pale Green Prism (cracked): saving throws",
+        "description": "A cracked stone made for saving throws: +1 competence bonus on saving throws.",
+        "active": false,
+        "adjustments": {
+         "savingThrowBonus": {
+          "value": 1,
+          "type": "competence"
+         }
+        }
+       }
+      }
+     },
+     "specialQuality": {
+      "name": "Resonance",
+      "description": "Twice per day as a free action, remove the fatigued condition (or make exhausted fatigued).",
+      "active": false,
+      "adjustments": {},
+      "charges": {
+       "total": 2,
+       "current": 2,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    },
+    "descriptionOnly": "its normal, flawed and cracked grades each give what their own paragraph says; its resonance holds while it is set in a wayfinder; a cracked one gives its +1 on attack rolls or on saving throws, as it was made: the player switches that one on"
+   }
+  ]
+ }
+}

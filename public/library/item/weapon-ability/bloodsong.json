@@ -1,0 +1,66 @@
+{
+ "id": "item/weapon-ability/bloodsong",
+ "kind": "item",
+ "name": "Bloodsong",
+ "source": {
+  "book": "advanced-class-guide",
+  "page": "212",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Bloodsong"
+ },
+ "schemaVersion": 1,
+ "text": "**Bloodsong**\n\n**Source** Advanced Class Guide pg. 212\n**Aura** moderate transmutation **CL** 6th\n**Slot** none; **Price** +1 bonus; **Weight** —\n**Description**\nThis special ability can be placed only on slashing or piercing melee weapons. While the wielder benefits from a raging song performance (whether her own or from an ally), this weapon gains the keen weapon special ability. If the wearer confirms a critical hit while under the effects of a raging song, she gains 1d10 temporary hit points that last until they’re reduced to 0 or the raging song ends, whichever comes first. If the weapon’s critical multiplier is ×3, add 2d10 temporary hit points instead; if the multiplier is ×4, add 3d10 temporary hit points instead. While its powers are active, the weapon vibrates and makes a barely audible hum that rises to a shriek of triumph when it confirms a critical hit.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, keen edge, creator must have the raging song class feature; **Price** —\n",
+ "facts": {
+  "aura": "moderate transmutation",
+  "cl": "6th",
+  "slot": "none",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, keen edge, creator must have the raging song class feature",
+  "cost": "—"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/weapon/longsword",
+    "enhancement": 1
+   },
+   "name": "+1 bloodsong longsword",
+   "price": 8315,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "weapon-ability",
+  "ability": {
+   "appliesTo": [
+    "melee"
+   ],
+   "features": [
+    {
+     "name": "Bloodsong",
+     "description": "While the wielder benefits from a raging song performance, this weapon gains the keen weapon special ability. If the wearer confirms a critical hit while under the effects of a raging song, she gains 1d10 temporary hit points (2d10 if the weapon's critical multiplier is ×3, 3d10 if ×4).",
+     "adjustments": {
+      "specialAttack": {
+       "name": "Bloodsong",
+       "description": "under a raging song: the weapon is keen; 1d10 temporary hit points on a confirmed critical hit",
+       "active": false,
+       "adjustments": {
+        "melee.@this.threatRangeDoubled": true
+       }
+      }
+     },
+     "descriptionOnly": "no path: the temporary hit points rolled on a critical hit"
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 6,
+   "aura": "moderate transmutation",
+   "only": {
+    "damageTypes": [
+     "P",
+     "S"
+    ]
+   }
+  }
+ }
+}

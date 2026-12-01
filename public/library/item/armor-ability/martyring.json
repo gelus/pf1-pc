@@ -1,0 +1,67 @@
+{
+ "id": "item/armor-ability/martyring",
+ "kind": "item",
+ "name": "Martyring",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "120",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Martyring"
+ },
+ "schemaVersion": 1,
+ "text": "**Martyring**\n\n**Source** Ultimate Equipment pg. 120\n**Aura** moderate conjuration **CL** 9th\n**Slot** armor quality; **Price** +18,000 gp; **Weight** —\n**Description**\nThis armor allows the wearer to capitalize on her own injuries to heal her allies. Once per day as an immediate action, when an enemy confirms a critical hit against someone wearing martyring armor, the wearer can heal up to nine allies within 30 feet as if using the mass cure light wounds spell (1d8+9 hit points each). This special ability cannot be placed on armor that possesses an ability that reduces the chance of or negates a critical hit (such as the fortification special ability).\n**Construction**\n**Requirements** Craft Magic Arms and Armor, mass cure light wounds; **Price** +9,000 gp\n",
+ "facts": {
+  "aura": "moderate conjuration",
+  "cl": "9th",
+  "slot": "armor quality",
+  "price": "+18,000 gp",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, mass cure light wounds",
+  "cost": "+9,000 gp"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "name": "+1 martyring chain shirt",
+   "price": 19250,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor"
+   ],
+   "features": [
+    {
+     "name": "Martyring",
+     "description": "Once per day as an immediate action, when an enemy confirms a critical hit against someone wearing martyring armor, the wearer can heal up to nine allies within 30 feet as if using the mass cure light wounds spell (1d8+9 hit points each).",
+     "adjustments": {
+      "specialAttack": {
+       "name": "Martyring",
+       "description": "mass cure light wounds on up to nine allies within 30 feet when a critical hit is confirmed against the wearer",
+       "active": true,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the healing of the allies (1d8+9 each) is theirs"
+    }
+   ],
+   "price": 18000,
+   "casterLevel": 9,
+   "aura": "moderate conjuration",
+   "only": {
+    "note": "not with fortification or another ability that negates critical hits"
+   }
+  }
+ }
+}

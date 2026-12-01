@@ -1,0 +1,64 @@
+{
+ "id": "item/armor-ability/spellsink",
+ "kind": "item",
+ "name": "Spellsink",
+ "source": {
+  "book": "dirty-tactics-toolbox",
+  "page": "24",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Spellsink"
+ },
+ "schemaVersion": 1,
+ "text": "**Spellsink**\n\n**Source** Dirty Tactics Toolbox pg. 24\n**Aura** moderate abjuration **CL** 6th\n**Price** +1 bonus; **Weight** —\n**Description**\nA suit of armor or a shield with this ability can absorb and neutralize magical effects, albeit on a limited basis. Once per day as an immediate action, the bearer can command the armor or shield to absorb a spell, spell-like ability, or magical ability created by a magic item that specifically targets only her. It cannot absorb spells, spell-like abilities, or item effects that target an area or multiple targets. The attacker creating the magical effect to be absorbed must succeed at a DC 14 Will saving throw or the shield or armor absorbs and neutralizes the effect.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, dispel magic; **Price** +1 bonus\n",
+ "facts": {
+  "aura": "moderate abjuration",
+  "cl": "6th",
+  "price": "+1 bonus",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, dispel magic",
+  "cost": "+1 bonus"
+ },
+ "examples": [
+  {
+   "item": {
+    "base": "item/armor/chain-shirt",
+    "enhancement": 1
+   },
+   "name": "+1 spellsink chain shirt",
+   "price": 4250,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "armor-ability",
+  "ability": {
+   "appliesTo": [
+    "armor",
+    "shield"
+   ],
+   "features": [
+    {
+     "name": "Spellsink",
+     "description": "Once per day as an immediate action, the bearer can command the armor or shield to absorb a spell that specifically targets only her. The attacker must succeed at a DC 14 Will saving throw or the shield or armor absorbs and neutralizes the effect.",
+     "adjustments": {
+      "defensiveAbilities": {
+       "name": "Spellsink",
+       "description": "absorb a spell targeting only the wearer (DC 14 Will)",
+       "active": true,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the DC 14 Will save is the attacker's"
+    }
+   ],
+   "bonus": 1,
+   "casterLevel": 6,
+   "aura": "moderate abjuration"
+  }
+ }
+}
