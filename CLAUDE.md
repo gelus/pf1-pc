@@ -189,6 +189,9 @@ is written by someone other than the code.
 - **A formula reading another feature**, `{feature:Bravery}` (or `{feature:Bravery:saves.will[fear]}` for one path):
   that feature's amount, else what it gave once everything is applied, 0 when the character lacks it ("your bravery
   bonus"), NaN for a loop. A symbol on the applied character answers it, so it is never saved.
+- **The enhancement bonus of the item a feature is on**, `{enhancement}` ("a bonus on Swim checks equal to twice the
+  weapon's enhancement bonus": `"skills.swim.value": "2 * {enhancement}"`), written in as an equipped item's features are
+  applied (`itemEnhancement`: its parts' enhancement, else its attacks' or its armor's), as a spell's `{casterLevel}` is.
 - **Dice an attack adds** (`damageDice`): an attack's own ("1d6 fire") and those features give it while on
   (`"melee.*.damageDice": "{feature:Sneak Attack}d6"` on sneak attack's toggle entry). The attacks rule sums alike dice,
   and adds them to the damage expression ("1d6 +3d6") and the tooltip. A variant's dice (a bane's) are in the notes.

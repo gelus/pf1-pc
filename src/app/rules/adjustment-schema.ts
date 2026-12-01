@@ -484,6 +484,8 @@ const formulaProblems = (formula: string, path: string, reference: Character): A
     }
     // (a picked feature's bonus for each of its picks, written in by the engine: rules/picks.ts)
     if (/^pick\.amount$/i.test(ref)) continue;
+    // (the enhancement bonus of the item a feature is on, written in as its features apply: rules/item-enhancement.ts)
+    if (/^enhancement$/i.test(ref)) continue;
     if (levelReference(reference, ref) !== undefined) continue;
     if (/^level\./i.test(ref)) continue;
     const resolved = resolvePath(ref, reference);

@@ -39,8 +39,17 @@
     {
      "name": "Liberating (UI)",
      "description": "A liberating weapon grants its wielder a competence bonus equal to the weapon's enhancement bonus on Sense Motive checks, and this bonus is doubled when attempting a Sense Motive check to sense enchantment. When a liberating weapon is used to attack a creature under direct mental control, the weapon deals nonlethal damage and grants the target a new saving throw against the effect.",
-     "adjustments": {},
-     "descriptionOnly": "no path: the Sense Motive bonus equal to the weapon's enhancement bonus (the weapon's own enhancement bonus, which no formula reads); the target's new save is the target's"
+     "adjustments": {
+      "skills.sense motive.value": {
+       "value": "{enhancement}",
+       "type": "competence"
+      },
+      "skills.sense motive.value[sense enchantment]": {
+       "value": "{enhancement}",
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "no path: the target's new save is the target's"
     }
    ],
    "bonus": 2,

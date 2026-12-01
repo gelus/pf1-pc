@@ -61,8 +61,16 @@
      {
       "name": "Leveraging",
       "description": "The wielder of a leveraging weapon gains a bonus equal to the weapon's enhancement bonus to her Combat Maneuver Defense against bull rush, drag, reposition, and trip combat maneuvers. The leveraging weapon's enhancement bonus is doubled when applied to combat maneuver checks to attempt bull rush, drag, reposition, and trip combat maneuvers.",
-      "adjustments": {},
-      "descriptionOnly": "no path: the CMD and CMB bonuses equal to the weapon's enhancement bonus (the weapon's own enhancement bonus, which no formula reads)"
+      "adjustments": {
+       "cmd[bull rush]": "{enhancement}",
+       "cmd[drag]": "{enhancement}",
+       "cmd[reposition]": "{enhancement}",
+       "cmd[trip]": "{enhancement}",
+       "cmb[bull rush]": "2 * {enhancement}",
+       "cmb[drag]": "2 * {enhancement}",
+       "cmb[reposition]": "2 * {enhancement}",
+       "cmb[trip]": "2 * {enhancement}"
+      }
      }
     ]
    }

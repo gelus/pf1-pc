@@ -49,7 +49,7 @@ import {
 } from './rules/spell-sources';
 import {RestOptions, RestSummary, restChange} from './rules/rest';
 import {tagItemAttacks} from './rules/attacks.util';
-import {withEnhancement} from './rules/item-enhancement';
+import {atItemEnhancement, itemEnhancement, withEnhancement} from './rules/item-enhancement';
 import {ATTACK_SELECTOR, Attack, attackMatches, defaultTwoWeaponFighting} from './utils/attack.class';
 import {CharacterHistory, HistoryState} from './utils/character-history';
 import {withChoice} from './rules/feature-choices';
@@ -546,7 +546,7 @@ export class ApplyCharacterService {
       // the attacks an item gives know the item, for its proficiency, ammunition, ... (see rules/attacks.ts)
       if (!item.equipped) return cur;
       tagItemAttacks(item);
-      const features = namedAfterItem(item, withEnhancement(item));
+      const features = namedAfterItem(item, atItemEnhancement(withEnhancement(item), itemEnhancement(item)));
       // gear melded into a form: its armor, shield and attacks set aside, what else it gives goes on
       if (form?.form?.meldsGear || (form?.form?.meldsArmor && isArmor(item))) {
         const melded = meldedFeatures(features);

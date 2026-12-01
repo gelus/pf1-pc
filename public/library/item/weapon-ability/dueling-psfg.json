@@ -39,8 +39,24 @@
     {
      "name": "Dueling (PSFG)",
      "description": "When a dueling weapon is used to perform a combat maneuver that utilizes the weapon only, it grants a luck bonus equal to twice its enhancement bonus on the CMB check made to carry out the maneuver. The dueling weapon also grants this same luck bonus to the wielder's CMD score against these types of combat maneuvers.",
-     "adjustments": {},
-     "descriptionOnly": "no path: the luck bonus on disarm, trip, dirty trick and reposition, twice the weapon's enhancement bonus (the weapon's own enhancement bonus, which no formula reads)"
+     "adjustments": {
+      "cmb[disarm]": {
+       "value": "2 * {enhancement}",
+       "type": "luck"
+      },
+      "cmb[trip]": {
+       "value": "2 * {enhancement}",
+       "type": "luck"
+      },
+      "cmb[dirty trick]": {
+       "value": "2 * {enhancement}",
+       "type": "luck"
+      },
+      "cmb[reposition]": {
+       "value": "2 * {enhancement}",
+       "type": "luck"
+      }
+     }
     }
    ],
    "bonus": 1,

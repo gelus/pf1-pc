@@ -39,8 +39,13 @@
     {
      "name": "Courageous",
      "description": "The wielder gains a morale bonus on saving throws against fear equal to the weapon's enhancement bonus. In addition, any morale bonus on saving throws against fear the wielder gains from any other source is increased by half the weapon's enhancement bonus (minimum 1).",
-     "adjustments": {},
-     "descriptionOnly": "no path: the morale bonus against fear equal to the weapon's enhancement bonus (the weapon's own enhancement bonus, which no formula reads)"
+     "adjustments": {
+      "savingThrowBonus[fear]": {
+       "value": "{enhancement}",
+       "type": "morale"
+      }
+     },
+     "descriptionOnly": "no path: other morale bonuses against fear raised by half its enhancement bonus (minimum 1)"
     }
    ],
    "bonus": 1,

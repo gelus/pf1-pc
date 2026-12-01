@@ -40,8 +40,10 @@
     {
      "name": "Impervious",
      "description": "An impervious weapon is warded from damage and decay. An impervious weapon gains double the normal bonus to its hardness and hit points for each point of its enhancement bonus. The break DC and the wielder's CMD against sunder maneuvers against the weapon each gain a bonus equal to twice the weapon's enhancement bonus.",
-     "adjustments": {},
-     "descriptionOnly": "no path: the weapon's hardness and hit points, and the CMD against sunder equal to twice its enhancement bonus (the weapon's own enhancement bonus, which no formula reads)"
+     "adjustments": {
+      "cmd[sunder]": "2 * {enhancement}"
+     },
+     "descriptionOnly": "no path: the weapon's hardness and hit points"
     }
    ],
    "price": 3000,

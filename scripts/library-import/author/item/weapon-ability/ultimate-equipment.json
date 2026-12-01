@@ -333,8 +333,13 @@
      {
       "name": "Courageous",
       "description": "The wielder gains a morale bonus on saving throws against fear equal to the weapon's enhancement bonus. In addition, any morale bonus on saving throws against fear the wielder gains from any other source is increased by half the weapon's enhancement bonus (minimum 1).",
-      "adjustments": {},
-      "descriptionOnly": "no path: the morale bonus against fear equal to the weapon's enhancement bonus (the weapon's own enhancement bonus, which no formula reads)"
+      "adjustments": {
+       "savingThrowBonus[fear]": {
+        "value": "{enhancement}",
+        "type": "morale"
+       }
+      },
+      "descriptionOnly": "no path: other morale bonuses against fear raised by half its enhancement bonus (minimum 1)"
      }
     ]
    }
@@ -445,8 +450,10 @@
      {
       "name": "Defiant",
       "description": "She adds the weapon's enhancement bonus as a bonus on checks to stabilize when dying and on saving throws to end ongoing conditions such as disease, poison, and hold person. If the wielder possesses Heroic Defiance, Heroic Recovery, Improved Great Fortitude, Improved Iron Will, or Improved Lightning Reflexes, she gains a number of additional daily uses equal to the weapon's enhancement bonus.",
-      "adjustments": {},
-      "descriptionOnly": "no path: the bonus on checks to stabilize and on saves to end conditions, and the extra daily uses of those feats, equal to the weapon's enhancement bonus (the weapon's own enhancement bonus, which no formula reads)"
+      "adjustments": {
+       "savingThrowBonus[ending ongoing conditions]": "{enhancement}"
+      },
+      "descriptionOnly": "no path: its bonus on checks to stabilize, and its extra daily uses of Heroic Defiance and the like, equal to the weapon's enhancement bonus"
      }
     ]
    }
@@ -928,9 +935,9 @@
       "name": "Huntsman",
       "description": "When the weapon is held in hand, the wielder gains the weapon's enhancement bonus on Survival checks made to track any creature the weapon has damaged in the past day. It also deals +1d6 points of damage to creatures the wielder has tracked with Survival in the past day.",
       "adjustments": {
-       "melee.@this.damageDice[tracked creatures]": "1d6"
-      },
-      "descriptionOnly": "no path: the Survival bonus to track equal to the weapon's enhancement bonus (the weapon's own enhancement bonus, which no formula reads)"
+       "melee.@this.damageDice[tracked creatures]": "1d6",
+       "skills.survival.value[track a creature it damaged]": "{enhancement}"
+      }
      }
     ]
    }
@@ -992,8 +999,10 @@
      {
       "name": "Impact",
       "description": "An impact weapon delivers a potent kinetic jolt when it strikes, dealing damage as if the weapon were one size category larger. In addition, any bull rush combat maneuver the wielder attempts while wielding the weapon gains a bonus equal to the weapon's enhancement bonus.",
-      "adjustments": {},
-      "descriptionOnly": "no path: its dice one size larger (no adjustment changes the size an attack's dice are for) and the bull rush bonus equal to the weapon's enhancement bonus (the weapon's own enhancement bonus, which no formula reads)"
+      "adjustments": {
+       "cmb[bull rush]": "{enhancement}"
+      },
+      "descriptionOnly": "no path: its dice one size larger (no adjustment changes the size an attack's dice are for)"
      }
     ]
    }
@@ -1017,8 +1026,10 @@
      {
       "name": "Impervious",
       "description": "An impervious weapon is warded from damage and decay. An impervious weapon gains double the normal bonus to its hardness and hit points for each point of its enhancement bonus. The break DC and the wielder's CMD against sunder maneuvers against the weapon each gain a bonus equal to twice the weapon's enhancement bonus.",
-      "adjustments": {},
-      "descriptionOnly": "no path: the weapon's hardness and hit points, and the CMD against sunder equal to twice its enhancement bonus (the weapon's own enhancement bonus, which no formula reads)"
+      "adjustments": {
+       "cmd[sunder]": "2 * {enhancement}"
+      },
+      "descriptionOnly": "no path: the weapon's hardness and hit points"
      }
     ]
    }
@@ -1153,8 +1164,10 @@
      {
       "name": "Lifesurge",
       "description": "The wielder gains a bonus on saving throws against necromantic effects equal to the weapon's enhancement bonus. In combat, the weapon's critical threat range is doubled against undead. Whenever a lifesurge weapon confirms a critical hit against an undead creature, it erupts with 1d8 points of positive energy (2d8 for weapons with a critical multiplier of ×3, 3d8 if it is ×4).",
-      "adjustments": {},
-      "descriptionOnly": "no path: the bonus against necromantic effects equal to the weapon's enhancement bonus (the weapon's own enhancement bonus, which no formula reads), the threat range doubled against undead alone (a flag has no variant) and the positive energy on a critical hit against undead"
+      "adjustments": {
+       "savingThrowBonus[necromantic effects]": "{enhancement}"
+      },
+      "descriptionOnly": "no path: the threat range doubled against undead alone (a flag has no variant) and the positive energy on a critical hit against undead"
      }
     ]
    }
@@ -1448,8 +1461,10 @@
      {
       "name": "Ominous",
       "description": "An ominous weapon adds its enhancement bonus on Intimidate checks made by the wielder. In addition, when an ominous weapon confirms a critical hit, the target is shaken for 1 minute (DC 13 Will negates).",
-      "adjustments": {},
-      "descriptionOnly": "no path: the Intimidate bonus equal to the weapon's enhancement bonus (the weapon's own enhancement bonus, which no formula reads); the target shaken (DC 13 Will) is the target's"
+      "adjustments": {
+       "skills.intimidate.value": "{enhancement}"
+      },
+      "descriptionOnly": "no path: the target shaken (DC 13 Will) is the target's"
      }
     ]
    }
@@ -1642,8 +1657,9 @@
      {
       "name": "Seaborne",
       "description": "With the weapon in hand, the wielder gains a bonus on Swim checks equal to twice the weapon's enhancement bonus. In addition, the wielder does not take the normal penalties to attack and damage rolls imposed by being underwater, as if he were subject to the spell freedom of movement.",
-      "adjustments": {},
-      "descriptionOnly": "no path: the Swim bonus of twice the weapon's enhancement bonus (the weapon's own enhancement bonus, which no formula reads)"
+      "adjustments": {
+       "skills.swim.value": "2 * {enhancement}"
+      }
      }
     ]
    }

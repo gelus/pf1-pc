@@ -19,3 +19,32 @@ export const withEnhancement = (item: Item): Feature[] => {
   }
   return item.features || [];
 };
+
+// the enhancement bonus of an item, which {enhancement} in its features' formulas reads (a quality's Stealth bonus
+// "equal to the weapon's enhancement bonus", impervious' CMD of twice it): its parts' when the library made it, else
+// the best of its attacks' and its armor's or shield's own (armorEnhancement), 0 for none
+export const itemEnhancement = (item: Item): number => {
+  const parts = Number(item.parts?.enhancement);
+  if (parts > 0) return parts;
+  let best = 0;
+  for (const feature of item.features || []) {
+    const adjustments = (feature?.adjustments || {}) as {[path: string]: unknown};
+    for (const list of ['melee', 'ranged']) {
+      for (const attack of ([] as {enhancement?: unknown}[]).concat((adjustments[list] as {enhancement?: unknown}[]) || [])) {
+        best = Math.max(best, Number(attack?.enhancement) || 0);
+      }
+    }
+    for (const path of ['armorEnhancement', 'shieldEnhancement']) {
+      const given = adjustments[path] as {value?: unknown} | number | undefined;
+      best = Math.max(best, Number(typeof given === 'object' ? given?.value : given) || 0);
+    }
+  }
+  return best;
+};
+
+// an item's features with {enhancement} written as its enhancement bonus, as a spell's {casterLevel} is at its cast
+export const atItemEnhancement = (features: Feature[], enhancement: number): Feature[] => features.map(feature => {
+  const written = JSON.stringify(feature?.adjustments ?? {});
+  return /\{enhancement\}/i.test(written)
+    ? new Feature({...feature, adjustments: JSON.parse(written.replace(/\{enhancement\}/gi, String(enhancement)))}) : feature;
+});

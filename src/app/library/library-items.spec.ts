@@ -1,3 +1,5 @@
+import {statTotal} from '../stat-display/stat-total';
+import {resolveStat} from '../ai/character-reader';
 import {TestBed} from '@angular/core/testing';
 
 import {ApplyCharacterService} from '../apply-character.service';
@@ -174,6 +176,20 @@ describe('library items', () => {
     // heatstone plating isn't sewn into heavy armor
     expect(composeItem({base: 'item/armor/leather', material: 'item/material/heatstone-plating'}, find).problems).toEqual([]);
     expect(composeItem({base: 'item/armor/full-plate', material: 'item/material/heatstone-plating'}, find).problems.join(' ')).toContain('made only into light or medium armor');
+  });
+
+  it('gives a quality\'s bonus of its item\'s enhancement bonus ({enhancement})', async () => {
+    const swim = () => statTotal(service.applied(), resolveStat(service.applied(), 'swim')!.spec);
+    const before = swim();
+    const taken = await takeItem(service, defaultLibrary, {base: 'item/weapon/longsword', enhancement: 3, abilities: ['item/weapon-ability/seaborne'], equip: true});
+    expect(taken.error).withContext(JSON.stringify(taken)).toBeUndefined();
+    // twice its +3
+    expect(swim() - before).toBe(6);
+    service.initializeCharacter(new Character());
+    await takeItem(service, defaultLibrary, {base: 'item/weapon/longsword', enhancement: 2, abilities: ['item/weapon-ability/courageous'], equip: true});
+    service.applied();
+    const fear = (service.adjustmentsMap['savingThrowBonus'] || []).find(a => a.variant === 'fear');
+    expect(Number(fear?.value)).withContext(JSON.stringify(fear)).toBe(2);
   });
 });
 

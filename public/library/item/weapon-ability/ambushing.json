@@ -41,9 +41,16 @@
      "description": "If the wielder spends at least 1 minute preparing a hiding place or when she uses the sniping rules, she adds the weapon's enhancement bonus as a competence bonus on Stealth checks. An ambushing weapon deals an additional 1d6 points of damage on a successful hit during a surprise round or against a creature that is unaware of the wielder's presence.",
      "adjustments": {
       "melee.@this.damageDice[surprise round]": "1d6",
-      "melee.@this.damageDice[unaware creature]": "1d6"
-     },
-     "descriptionOnly": "no path: the Stealth bonus equal to the weapon's enhancement bonus (the weapon's own enhancement bonus, which no formula reads)"
+      "melee.@this.damageDice[unaware creature]": "1d6",
+      "skills.stealth.value[sniping]": {
+       "value": "{enhancement}",
+       "type": "competence"
+      },
+      "skills.stealth.value[prepared hiding place]": {
+       "value": "{enhancement}",
+       "type": "competence"
+      }
+     }
     }
    ],
    "bonus": 1,
