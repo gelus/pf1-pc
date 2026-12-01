@@ -18,14 +18,59 @@
   "requirements": "Craft Wondrous Item, additional spells (see text), creator must be a sorcerer of the appropriate bloodline",
   "cost": "7,500 gp (Aberrant), 6,000 gp (Abyssal), 6,000 gp (Accursed), 6,000 gp (Celestial), 5,000 gp (Destined), 6,000 gp (Draconic), 6,000 gp (Elemental), 5,000 gp (Fey), 6,000 gp (Infernal), 6,000 gp (Undead)"
  },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "its bloodline",
+   "options": [
+    "Destined",
+    "Fey",
+    "Abyssal",
+    "Accursed",
+    "Celestial",
+    "Draconic",
+    "Elemental",
+    "Infernal",
+    "Undead",
+    "Aberrant"
+   ]
+  },
+  {
+   "id": "energy",
+   "kind": "text",
+   "label": "its energy type",
+   "options": [
+    "acid",
+    "cold",
+    "electricity",
+    "fire"
+   ]
+  }
+ ],
  "examples": [
   {
-   "expect": {},
-   "item": {
-    "grade": "Destined"
+   "choices": {
+    "grade": "Celestial"
    },
-   "name": "Amulet of the Blooded (Destined)",
-   "price": 10000
+   "item": {
+    "grade": "Celestial"
+   },
+   "expect": {
+    "energyResistance.acid": 5
+   }
+  },
+  {
+   "choices": {
+    "grade": "Draconic",
+    "energy": "fire"
+   },
+   "item": {
+    "grade": "Draconic"
+   },
+   "expect": {
+    "energyResistance.fire": 5
+   }
   }
  ],
  "data": {

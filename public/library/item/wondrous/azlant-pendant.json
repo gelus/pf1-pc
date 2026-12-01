@@ -18,11 +18,34 @@
   "requirements": "Craft Wondrous Item, moment of prescience, creator must have 5 ranks in the appropriate Knowledge skill",
   "cost": "1,550 gp, 124 XP"
  },
+ "choices": [
+  {
+   "id": "knowledge",
+   "kind": "skill",
+   "label": "its Knowledge specialty",
+   "options": [
+    "knowledge (arcana)",
+    "knowledge (dungeoneering)",
+    "knowledge (engineering)",
+    "knowledge (geography)",
+    "knowledge (history)",
+    "knowledge (local)",
+    "knowledge (nature)",
+    "knowledge (nobility)",
+    "knowledge (planes)",
+    "knowledge (religion)"
+   ]
+  }
+ ],
  "examples": [
   {
-   "expect": {},
+   "choices": {
+    "knowledge": "knowledge (history)"
+   },
    "name": "Azlant Pendant",
-   "price": 3100.0
+   "expect": {
+    "skills.knowledge.subSkills.history.value": 5
+   }
   }
  ],
  "data": {

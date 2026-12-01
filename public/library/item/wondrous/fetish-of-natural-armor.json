@@ -18,14 +18,30 @@
   "requirements": "Craft Wondrous Item, barkskin, creator's caster level must be at least 3 times the fetish's bonus",
   "cost": "750 gp, 60 XP (+1), 3,500 gp, 280 XP (+2), 8,250 gp, 660 XP (+3)"
  },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "its bonus",
+   "options": [
+    "1",
+    "2",
+    "3"
+   ]
+  }
+ ],
  "examples": [
   {
-   "expect": {},
-   "item": {
-    "grade": "1"
+   "choices": {
+    "grade": "2"
    },
-   "name": "Fetish of Natural Armor +1",
-   "price": 1500
+   "item": {
+    "grade": "2"
+   },
+   "name": "Fetish of Natural Armor +2",
+   "expect": {
+    "ac": 12
+   }
   }
  ],
  "data": {

@@ -18,11 +18,30 @@
   "requirements": "Craft Wondrous Item, mage armor, protection from spells, resist energy, secret chest",
   "cost": "82,000 gp"
  },
+ "choices": [
+  {
+   "id": "energy",
+   "kind": "text",
+   "label": "its energy",
+   "options": [
+    "acid",
+    "cold",
+    "electricity",
+    "fire",
+    "sonic"
+   ]
+  }
+ ],
  "examples": [
   {
-   "expect": {},
+   "choices": {
+    "energy": "fire"
+   },
    "name": "Robes of Xin-Edasseril",
-   "price": 164000.0
+   "expect": {
+    "ac": 15,
+    "energyResistance.fire": 10
+   }
   }
  ],
  "data": {

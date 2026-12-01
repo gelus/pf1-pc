@@ -32,7 +32,9 @@ export const withChoices = <T>(data: T, picks: {[choice: string]: string} = {}):
           // unpicked it stays, and is no path
           const whole = /^\{choice:([^}]+)\}$/.exec(adjusted);
           if (whole && given && typeof given === 'object' && !Array.isArray(given) && picks[whole[1]] !== undefined) {
-            const set = (given as {[option: string]: unknown})[String(picks[whole[1]]).trim().toLowerCase()];
+            // (an option's key matched however it is capitalised: "Agility" is the pick "agility")
+            const wanted = String(picks[whole[1]]).trim().toLowerCase();
+            const set = Object.entries(given as {[option: string]: unknown}).find(([option]) => option.trim().toLowerCase() === wanted)?.[1];
             return set && typeof set === 'object' ? Object.entries(set as object).map(([p, v]) => [fill(p, true), copy(v, /\{[a-z]+\./.test(String(v)))]) : [];
           }
           return [[fill(adjusted, true), copy(given, /\{[a-z]+\./.test(String(given)))]];

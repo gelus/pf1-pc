@@ -18,14 +18,35 @@
   "requirements": "Craft Wondrous Item, bear’s endurance, bull’s strength, cat’s",
   "cost": "8,000 gp"
  },
+ "choices": [
+  {
+   "id": "ability",
+   "kind": "ability",
+   "label": "its ability score"
+  },
+  {
+   "id": "save",
+   "kind": "text",
+   "label": "its resonance's save",
+   "options": [
+    "fort",
+    "ref",
+    "will"
+   ]
+  }
+ ],
  "examples": [
   {
-   "expect": {},
+   "choices": {
+    "ability": "dex",
+    "save": "will"
+   },
    "item": {
     "grade": "normal"
    },
-   "name": "Magenta Prism Ioun Stone (normal)",
-   "price": 16000
+   "expect": {
+    "abilityScores.dex": 12
+   }
   }
  ],
  "data": {

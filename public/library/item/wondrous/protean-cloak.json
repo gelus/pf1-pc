@@ -18,14 +18,43 @@
   "requirements": "Craft Wondrous Item, entropic shield, resistance, creator must be chaotic, creator’s caster level must be at least three times the cloak’s bonus",
   "cost": "250 gp (+1 bonus), 1,000 gp (+2 bonus), 2,250 gp (+3 bonus), 4,000 gp (+4 bonus), 6,250 gp (+5 bonus)"
  },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "its bonus",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "id": "save",
+   "kind": "text",
+   "label": "its save",
+   "options": [
+    "fort",
+    "ref",
+    "will"
+   ]
+  }
+ ],
  "examples": [
   {
-   "expect": {},
-   "item": {
-    "grade": "1"
+   "choices": {
+    "grade": "2",
+    "save": "will"
    },
-   "name": "Protean Cloak +1",
-   "price": 500
+   "item": {
+    "grade": "2"
+   },
+   "name": "Protean Cloak +2",
+   "expect": {
+    "saves.will": 2
+   }
   }
  ],
  "data": {

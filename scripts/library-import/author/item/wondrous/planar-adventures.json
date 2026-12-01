@@ -145,7 +145,15 @@
      "descriptionOnly": "no path: a running start on every jump"
     }
    ]
-  }
+  },
+  "examples": [
+   {
+    "name": "Mask of the Rabbit Prince",
+    "expect": {
+     "init": 2
+    }
+   }
+  ]
  },
  "Planar Keystone": {
   "data": {
@@ -213,7 +221,46 @@
      "descriptionOnly": "no path: the save is changed once a day, picked in play (Will by default)"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its bonus",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ]
+   },
+   {
+    "id": "save",
+    "kind": "text",
+    "label": "its save",
+    "options": [
+     "fort",
+     "ref",
+     "will"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "choices": {
+     "grade": "2",
+     "save": "will"
+    },
+    "item": {
+     "grade": "2"
+    },
+    "name": "Protean Cloak +2",
+    "expect": {
+     "saves.will": 2
+    }
+   }
+  ]
  },
  "Soul Scribe Quill": {
   "data": {

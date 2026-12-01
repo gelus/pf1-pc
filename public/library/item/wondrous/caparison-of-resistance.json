@@ -18,14 +18,32 @@
   "requirements": "Craft Wondrous Item, resistance, creator’s caster level must be at least three times the cloak’s bonus",
   "cost": "1,350 gp (+1 bonus), 5,400 gp (+2 bonus), 12,150 gp (+3 bonus), 21,600 gp (+4 bonus), 33,750 gp (+5 bonus)"
  },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "its bonus",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ]
+  }
+ ],
  "examples": [
   {
-   "expect": {},
-   "item": {
-    "grade": "1"
+   "choices": {
+    "grade": "2"
    },
-   "name": "Caparison of Resistance +1",
-   "price": 2700
+   "item": {
+    "grade": "2"
+   },
+   "name": "Caparison of Resistance +2",
+   "expect": {
+    "savingThrowBonus": 2
+   }
   }
  ],
  "data": {

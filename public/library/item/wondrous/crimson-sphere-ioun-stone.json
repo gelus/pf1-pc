@@ -18,14 +18,37 @@
   "requirements": "Craft Wondrous Item, fox’s cunning, creator must be 12th level",
   "cost": "12,000 gp"
  },
+ "choices": [
+  {
+   "id": "knowledge",
+   "kind": "skill",
+   "label": "its resonance's Knowledge",
+   "options": [
+    "knowledge (arcana)",
+    "knowledge (dungeoneering)",
+    "knowledge (engineering)",
+    "knowledge (geography)",
+    "knowledge (history)",
+    "knowledge (local)",
+    "knowledge (nature)",
+    "knowledge (nobility)",
+    "knowledge (planes)",
+    "knowledge (religion)"
+   ]
+  }
+ ],
  "examples": [
   {
-   "expect": {},
+   "choices": {
+    "knowledge": "knowledge (arcana)"
+   },
    "item": {
     "grade": "normal"
    },
    "name": "Crimson Sphere Ioun Stone (normal)",
-   "price": 24000
+   "expect": {
+    "abilityScores.int": 12
+   }
   }
  ],
  "data": {

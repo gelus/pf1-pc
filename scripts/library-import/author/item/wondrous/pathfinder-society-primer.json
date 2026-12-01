@@ -213,7 +213,38 @@
      "descriptionOnly": "no path: the ability (and its resonance's save) changed once a day at its own hour"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "ability",
+    "kind": "ability",
+    "label": "its ability score"
+   },
+   {
+    "id": "save",
+    "kind": "text",
+    "label": "its resonance's save",
+    "options": [
+     "fort",
+     "ref",
+     "will"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "choices": {
+     "ability": "dex",
+     "save": "will"
+    },
+    "item": {
+     "grade": "normal"
+    },
+    "expect": {
+     "abilityScores.dex": 12
+    }
+   }
+  ]
  },
  "Noisemaker Wayfinder": {
   "data": {

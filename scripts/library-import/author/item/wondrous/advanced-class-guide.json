@@ -189,7 +189,62 @@
      "descriptionOnly": "no path: the energy of a draconic or elemental amulet is its table's (rolled when made); an undead amulet's DR 5/— is against nonlethal damage alone; its DCs, damage and the 25% fortification are its targets' or the table's; a wearer of the bloodline gains +2 levels of bloodline powers instead"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its bloodline",
+    "options": [
+     "Destined",
+     "Fey",
+     "Abyssal",
+     "Accursed",
+     "Celestial",
+     "Draconic",
+     "Elemental",
+     "Infernal",
+     "Undead",
+     "Aberrant"
+    ]
+   },
+   {
+    "id": "energy",
+    "kind": "text",
+    "label": "its energy type",
+    "options": [
+     "acid",
+     "cold",
+     "electricity",
+     "fire"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "choices": {
+     "grade": "Celestial"
+    },
+    "item": {
+     "grade": "Celestial"
+    },
+    "expect": {
+     "energyResistance.acid": 5
+    }
+   },
+   {
+    "choices": {
+     "grade": "Draconic",
+     "energy": "fire"
+    },
+    "item": {
+     "grade": "Draconic"
+    },
+    "expect": {
+     "energyResistance.fire": 5
+    }
+   }
+  ]
  },
  "Amulet of the Spirits": {
   "data": {
@@ -326,7 +381,35 @@
      "descriptionOnly": "no path: the curses and hexes on other creatures (their DCs, damage, durations, the -4 to AC, the 20% miss chance on ranged attacks, an extra 1d6 from cure spells) are theirs or the table's; a battle ward loses 1 an attack; a wearer of the spirit gains +2 levels of its powers instead"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its spirit",
+    "options": [
+     "Heavens",
+     "Wind",
+     "Flame",
+     "Stone",
+     "Waves",
+     "Battle",
+     "Bones",
+     "Life"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "choices": {
+     "grade": "Bones"
+    },
+    "item": {
+     "grade": "Bones"
+    },
+    "expect": {}
+   }
+  ]
  },
  "Aspect Mask": {
   "data": {
@@ -447,7 +530,33 @@
      "descriptionOnly": "no path: its bonus is on the one maneuver picked in play as it is used"
     }
    ]
-  }
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its bonus",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "choices": {
+     "grade": "2"
+    },
+    "item": {
+     "grade": "2"
+    },
+    "name": "Belt of Superior Maneuvers +2",
+    "expect": {}
+   }
+  ]
  },
  "Bloodstained Gloves": {
   "data": {
@@ -525,7 +634,15 @@
      }
     }
    ]
-  }
+  },
+  "examples": [
+   {
+    "name": "Boots of Swift Fury",
+    "expect": {
+     "speed.land": 40
+    }
+   }
+  ]
  },
  "Boots of Vaulting": {
   "data": {
@@ -716,7 +833,15 @@
      "descriptionOnly": "no path: a hidden light blade found with DC 20 Perception (others'); vanish for 1 panache point"
     }
    ]
-  }
+  },
+  "examples": [
+   {
+    "name": "Cloak of the Sneaky Scoundrel",
+    "expect": {
+     "skills.stealth.value": 5
+    }
+   }
+  ]
  },
  "Cups of Rapport": {
   "data": {
