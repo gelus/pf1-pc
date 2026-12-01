@@ -1,4 +1,4 @@
-import {CHARGES_PER, CasterType, Charges, Spell} from '../interfaces/character.interface';
+import {CHARGES_PER, CasterType, chargesPerLabel, Charges, Spell} from '../interfaces/character.interface';
 import {formatProblems, spellSchools, validateAdjustments} from '../rules/adjustment-schema';
 import {parseJsonArg} from './json-arg';
 
@@ -36,7 +36,7 @@ const usesOf = (value: unknown): Charges | undefined => {
   const total = Math.floor(Number(/^(\d+)/.exec(said)?.[1] ?? given['total']));
   if (!(total > 0)) return undefined;
   const per = CHARGES_PER.includes(given['per'] as NonNullable<Charges['per']>) ? given['per'] as Charges['per'] : 'day';
-  return {total, current: total, per, label: per === 'encounter' ? 'per encounter' : 'per day'};
+  return {total, current: total, per, label: chargesPerLabel(per ?? 'day')};
 };
 
 // a spell as the engine keeps it, from what the AI wrote, with what is wrong with it

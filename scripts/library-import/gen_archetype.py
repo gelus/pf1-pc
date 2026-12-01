@@ -6,6 +6,13 @@ import sys, json, re, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from entry_parts import extras
 parsed = json.load(open(sys.argv[1])); author = json.load(open(sys.argv[2])); out = sys.argv[3]
+
+
+# a feature's uses by level as the authoring gives them: by level ("at"), or a start that grows by a step every few
+# levels, with what they come back by
+def uses_form(u):
+    at = {str(l): u['start'] + u.get('step', 0) * (l - u.get('from', 1)) // u.get('every', 1) for l in range(u.get('from', 1), 21)} if 'start' in u else u['at']
+    return {'at': at, **{x: u[x] for x in ('plus', 'per', 'label') if x in u}}
 arch = author['archetype']
 # the first of its sources whose book's notice the OGL page can list
 books = json.load(open(os.path.join(out, 'books.json')))
@@ -81,16 +88,15 @@ for f in parsed['features']:
     for x in ('shownIn', 'charges', 'descriptionOnly', 'active', 'stacks', 'picks', 'choice'):
         if x in a: feature[x] = a[x]
     if 'grows' in a: feature['grows'] = a['grows']
-    if 'uses' in a:
-        u = a['uses']
-        at = {str(l): u['start'] + u.get('step', 0) * (l - u.get('from', 1)) // u.get('every', 1) for l in range(u.get('from', 1), 21)} if 'start' in u else u['at']
-        feature['uses_by_level'] = {'at': at, **{x: u[x] for x in ('plus', 'per', 'label') if x in u}}
+    if 'uses' in a: feature['uses_by_level'] = uses_form(a['uses'])
     features.append(feature)
     # a feature that gives more at later levels than a number can grow by (a sense at 10th, another at 13th): the same
     # feature gained again at each of those levels with what it adds then
     for stage in a.get('stages', []):
         features.append({'name': feature['name'], 'description': f['text'], 'adjustments': extras(stage, feature['name'], cites), 'gainedAt': stage['gainedAt'],
                          **({'grows': stage['grows']} if 'grows' in stage else {}),
+                         # (a stage's uses: rising from its ashes once a week at 20th)
+                         **({'uses_by_level': uses_form(stage['uses'])} if 'uses' in stage else {}),
                          **({'descriptionOnly': feature['descriptionOnly']} if 'descriptionOnly' in feature else {}),
                          **({'shownIn': stage.get('shownIn', feature.get('shownIn'))} if stage.get('shownIn', feature.get('shownIn')) else {})})
 # every step of a feature taken is the whole feature

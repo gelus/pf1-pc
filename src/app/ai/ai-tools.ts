@@ -1,3 +1,4 @@
+import {CHARGES_PER} from '../interfaces/character.interface';
 import {parseJsonList} from './json-arg';
 import {priceInGp} from '../utils/wealth.util';
 import {craftQuote} from '../rules/crafting';
@@ -266,17 +267,17 @@ export const aiTools: AiTool[] = [
   {
     name: 'rest',
     description: 'The character rests: a night (8 hours) or a full day of bed rest. Heals, gives back spell slots and '
-      + 'uses per day, ends fatigue. Gives what came back.',
+      + 'uses per day (per week, month or year when that long has passed), ends fatigue. Gives what came back.',
     parameters: {
       type: 'object',
       properties: {
         kind: {type: 'string', enum: ['night', 'bed rest'], description: 'night, or bed rest for a full day'},
-        week_passed: {type: 'boolean', description: 'a week has passed since weekly uses came back (the player says so): they come back too'},
+        time_passed: {type: 'string', enum: ['week', 'month', 'year'], description: 'how long has passed since uses per week, month or year came back, only when the player says so: those of as long or less come back too (a year: all)'},
       },
     },
     changes: true,
     label: () => 'resting',
-    run: (args, {character}) => rest(character, args['kind'], args['week_passed']),
+    run: (args, {character}) => rest(character, args['kind'], args['time_passed']),
   },
 
   // building: looking a rule up, then adding what it describes
@@ -383,10 +384,10 @@ export const aiTools: AiTool[] = [
         name: {type: 'string'},
         description: {type: 'string', description: 'what it does, in short, as the sheet shows it'},
         adjustments: {type: 'string', description: 'a JSON object, {"attackRollBonus": {"value": 1, "type": "morale"}}'},
-        uses_total: {type: 'integer', description: 'uses per day or encounter'},
+        uses_total: {type: 'integer', description: 'uses per day, encounter, week, month or year'},
         grows: {type: 'string', description: 'a number that grows with the character\'s level, as the rules list it, never a formula of your own: a JSON object of the adjustment path and its value by level, {"hp": {"1": 3, "4": 4, "5": 5}}; the app writes the formula'},
         uses_label: {type: 'string', description: 'rounds per day, uses per day, ...'},
-        uses_per: {type: 'string', enum: ['day', 'encounter', 'none']},
+        uses_per: {type: 'string', enum: CHARGES_PER as string[], description: 'how often its uses come back: day, encounter, week, month, year, none (never by themselves)'},
         can_turn_off: {type: 'boolean', description: 'the player turns it on and off; conditions always can'},
         description_only: {type: 'string', description: 'only when it changes no number: why'},
         spell_like_abilities: {type: 'string', description: 'the spell-like abilities it gives (a racial or class "spell-like ability"), a JSON array: [{"name": "Darkness", "level": 2, "uses": 1, "school": "evocation", "components": "V, M/DF", "range": "touch", "duration": "1 min./level", "saving_throw": "none", "spell_resistance": "no", "description": "..."}], "uses": "at will" for one at will'},
@@ -1071,9 +1072,9 @@ export const aiTools: AiTool[] = [
         new_name: {type: 'string'},
         description: {type: 'string'},
         adjustments: {type: 'string', description: 'a JSON object of every adjustment it should have'},
-        uses_total: {type: 'integer', description: 'uses per day or encounter, 0 for none'},
+        uses_total: {type: 'integer', description: 'uses per day, encounter, week, month or year, 0 for none'},
         uses_label: {type: 'string'},
-        uses_per: {type: 'string', enum: ['day', 'encounter', 'none']},
+        uses_per: {type: 'string', enum: CHARGES_PER as string[], description: 'how often its uses come back: day, encounter, week, month, year, none (never by themselves)'},
         can_turn_off: {type: 'boolean'},
       },
       required: ['name'],

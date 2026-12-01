@@ -440,4 +440,14 @@ describe('feature mechanics', () => {
     expect(named('charging with an ally with this feat')).toContain('piece of the sentence');
     expect(named('fear')).toBe('');
   });
+
+  it('holds uses a week, a month or a year its text gives to charges of that period, or a note saying why there are none', () => {
+    const text = 'Once per week on command, the wearer can use atonement. Once per month, it can conjure a storm of vengeance.';
+    const entry = (per: string) => ({name: per, description: '', adjustments: {}, charges: {total: 1, current: 1, per, label: `per ${per}`}});
+    const problems = (feature: object) => mechanicsProblems([new Feature({name: 'Mitre', description: text, adjustments: {}, descriptionOnly: 'no path: its spells', ...feature} as any)]);
+    expect(problems({}).join(' ')).toContain('uses a week and a month');
+    expect(problems({adjustments: {specialQuality: [entry('week')]}}).join(' ')).toContain('uses a month');
+    expect(problems({adjustments: {specialQuality: [entry('week'), entry('month')]}})).toEqual([]);
+    expect(problems({descriptionOnly: 'no path: its spells; no uses: a downtime rule'})).toEqual([]);
+  });
 });

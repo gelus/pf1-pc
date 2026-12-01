@@ -93,7 +93,7 @@
             }
             @for (spell of spellLevel.spells; track $index; let last = $last) {
               <a class="spell-name" (click)="openSpell(spellModal, origin, levelIndex, caster, spell)">{{spell.name}}</a>
-              @if (spell.uses; as uses) { <span class="spell-uses" title="uses {{uses.per === 'encounter' ? 'an encounter' : 'a day'}} left"> ({{uses.current}}/{{uses.total}})</span> }
+              @if (spell.uses; as uses) { <span class="spell-uses" title="uses {{uses.per === 'encounter' ? 'an encounter' : 'a ' + (uses.per || 'day')}} left"> ({{uses.current}}/{{uses.total}})</span> }
               @if (spell.dc !== undefined && hasSavingThrow(spell)) { <span class="spell-dc"> (DC {{spell.dc}})</span> }
               @if (spellFailure(caster, spell); as failure) { <span class="spell-failure" title="spell failure chance"> {{failure}}%</span> }
               @if (!last) {, }

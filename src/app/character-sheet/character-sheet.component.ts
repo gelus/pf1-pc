@@ -19,7 +19,7 @@ import {Character} from '../utils/character.class';
 import {CommonModule, isPlatformBrowser} from '@angular/common';
 import {FormsModule} from '@angular/forms';
 import {AddFeatureModalComponent} from '../add-feature-modal/add-feature-modal.component';
-import {Feature, Skill, sizes} from '../interfaces/character.interface';
+import {Feature, Skill, TIME_PASSED, TimePassed, sizes} from '../interfaces/character.interface';
 import {InventoryListComponent} from '../inventory-list/inventory-list.component';
 import {SkillListComponent} from '../skill-list/skill-list.component';
 import {StatDisplayComponent} from '../stat-display/stat-display.component';
@@ -175,7 +175,9 @@ export class CharacterSheetComponent {
   restLabels = REST_LABELS;
   // a caregiver tends the character while it rests (long-term care), see rules/rest.ts
   restLongTermCare = false;
-  restWeekPassed = false;
+  // how long has passed since uses per week, month or year came back, said by the player at a rest
+  restPassed: TimePassed | '' = '';
+  readonly timePassed = TIME_PASSED;
 
   // a dead or dying character can not rest
   restBlocked(char: Character): 'dead' | 'dying' | undefined {
@@ -192,7 +194,7 @@ export class CharacterSheetComponent {
 
   // a rest taken closes the dialog: the sheet shows what came back, and Undo takes it back
   rest(kind: RestKind): void {
-    this.character.rest({kind, longTermCare: this.restLongTermCare, weekPassed: this.restWeekPassed});
+    this.character.rest({kind, longTermCare: this.restLongTermCare, ...(this.restPassed ? {passed: this.restPassed} : {})});
     this.closeRest();
   }
 

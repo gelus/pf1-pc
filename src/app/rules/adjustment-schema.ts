@@ -1,4 +1,4 @@
-import {SHOWN_IN} from '../interfaces/character.interface';
+import {CHARGES_PER, SHOWN_IN} from '../interfaces/character.interface';
 import {adjustmentModes, combatOptionLabels, energyTypes} from '../interfaces/character.interface';
 import {Character} from '../utils/character.class';
 import {MeleeAttack} from '../utils/attack.class';
@@ -691,9 +691,9 @@ export const validateFeature = (feature: any, options: ValidationOptions = {}, w
   if (feature.charges !== undefined) {
     const {charges} = feature;
     if (!isPlainObject(charges) || typeof charges.total !== 'number' || typeof charges.current !== 'number') {
-      problems.push({severity: 'error', path: `${where}.charges`, message: 'charges are {"total": <number>, "current": <number>, "per": "day" | "encounter" | "none"}'});
-    } else if (charges.per !== undefined && !['day', 'encounter', 'none'].includes(charges.per)) {
-      problems.push({severity: 'error', path: `${where}.charges`, message: `charges are per day, encounter or none, not "${charges.per}"`});
+      problems.push({severity: 'error', path: `${where}.charges`, message: `charges are {"total": <number>, "current": <number>, "per": ${CHARGES_PER.map(p => `"${p}"`).join(' | ')}}`});
+    } else if (charges.per !== undefined && !CHARGES_PER.includes(charges.per)) {
+      problems.push({severity: 'error', path: `${where}.charges`, message: `charges are per ${CHARGES_PER.join(', ')}, not "${charges.per}"`});
     }
   }
   problems.push(...validateAdjustments(feature.adjustments, options, `${where}.adjustments`));

@@ -2210,15 +2210,15 @@ export class ApplyCharacterService {
 
   // the character rests (a night, or a full day of bed rest, with long-term care or not): it heals, its spell slots and
   // daily charges come back, its fatigue goes, see restChange. a dying or dead character does not rest, nothing changes
-  rest(options: Pick<RestOptions, 'kind' | 'longTermCare' | 'weekPassed'>): RestSummary {
+  rest(options: Pick<RestOptions, 'kind' | 'longTermCare' | 'passed'>): RestSummary {
     return this.labelled(options.kind === 'bedRest' ? 'a day of bed rest' : 'rest for the night', () => this.restNow(options));
   }
 
-  private restNow(options: Pick<RestOptions, 'kind' | 'longTermCare' | 'weekPassed'>): RestSummary {
+  private restNow(options: Pick<RestOptions, 'kind' | 'longTermCare' | 'passed'>): RestSummary {
     const {change, summary} = restChange(this.raw(), this.applied(), {
       kind: options.kind,
       longTermCare: options.longTermCare,
-      weekPassed: options.weekPassed,
+      passed: options.passed,
       conditionTemplates: this.conditionsService.list,
       featureListLocations: this.featureListLocations,
     });

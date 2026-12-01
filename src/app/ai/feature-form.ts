@@ -1,4 +1,4 @@
-import {Feature} from '../interfaces/character.interface';
+import {CHARGES_PER, Feature} from '../interfaces/character.interface';
 import {abilityModifier} from '../ability-mod.pipe';
 import {evaluateVal} from '../utils/object.util';
 
@@ -198,7 +198,7 @@ export const fromForm = (
     else {
       // kept on the feature: a later level of the class works its uses out again
       f.usesByLevel = {at: Object.fromEntries(read.points!.map(([l, v]) => [String(l), v])), ...(plus ? {plus} : {})};
-      const per = ['day', 'encounter', 'none'].includes(String(form.per)) ? String(form.per) : 'day';
+      const per = (CHARGES_PER as string[]).includes(String(form.per)) ? String(form.per) : 'day';
       const label = typeof form.label === 'string' && form.label.trim() ? form.label.trim() : 'uses';
       const total = usesAt(f.usesByLevel as UsesByLevel, options.classLevel ?? 1, options.applied);
       if (total > 0) {

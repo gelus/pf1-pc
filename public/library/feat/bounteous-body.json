@@ -21,8 +21,16 @@
   "feature": {
    "name": "Bounteous Body",
    "description": "You can spend 1 hour in concentration to grow a number of fist-sized fruits equal to one-third your character level. Eating a fruit grants the benefits of a lesser restoration spell. Fruits lose their magical potency after 24 hours. This ability is usable once per week plus one additional time per week equal to your Constitution modifier (minimum 0).",
-   "adjustments": {},
-   "prerequisites": "Character level 5th, grapevine or natural magic racial trait"
+   "adjustments": {
+    "extraUses.Bounteous Body": "max(0, {mod:abilityScores.con})"
+   },
+   "prerequisites": "Character level 5th, grapevine or natural magic racial trait",
+   "charges": {
+    "total": 1,
+    "current": 1,
+    "per": "week",
+    "label": "per week"
+   }
   }
  }
 }

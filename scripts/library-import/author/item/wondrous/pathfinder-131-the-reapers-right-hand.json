@@ -5,7 +5,21 @@
     {
      "name": "Ohalia's Horn",
      "description": "The bell of this slightly curved horn resembles the head of a roaring lioness. The horn functions in many ways like a horn of valhalla, but while held in one hand, the wielder gains the benefits of deathwatch. Once per year when the wielder sounds the horn, she can summon one sleipnir with a saddle for 1 hour in place of summoning the barbarians. The sleipnir willingly serves as a mount or combatant.",
-     "adjustments": {},
+     "adjustments": {
+      "specialQuality": [
+       {
+        "name": "Sleipnir",
+        "description": "A sleipnir with a saddle for 1 hour",
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "year",
+         "label": "per year"
+        }
+       }
+      ]
+     },
      "descriptionOnly": "no path: a horn of valhalla; deathwatch while held; a sleipnir once a year"
     }
    ]
@@ -26,25 +40,38 @@
        "value": 5,
        "type": "competence"
       },
-      "specialQuality": {
-       "name": "Seeking Lens (lens)",
-       "description": "compressed as a lens: +5 competence on Appraise, Perception and Survival to follow tracks",
-       "active": false,
-       "adjustments": {
-        "skills.appraise.value": {
-         "value": 5,
-         "type": "competence"
-        },
-        "skills.perception.value": {
-         "value": 5,
-         "type": "competence"
-        },
-        "skills.survival.value[follow tracks]": {
-         "value": 5,
-         "type": "competence"
+      "specialQuality": [
+       {
+        "name": "Seeking Lens (lens)",
+        "description": "compressed as a lens: +5 competence on Appraise, Perception and Survival to follow tracks",
+        "active": false,
+        "adjustments": {
+         "skills.appraise.value": {
+          "value": 5,
+          "type": "competence"
+         },
+         "skills.perception.value": {
+          "value": 5,
+          "type": "competence"
+         },
+         "skills.survival.value[follow tracks]": {
+          "value": 5,
+          "type": "competence"
+         }
+        }
+       },
+       {
+        "name": "Quarry",
+        "description": "Designate a creature as its quarry",
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "week",
+         "label": "per week"
         }
        }
-      }
+      ]
      },
      "descriptionOnly": "no path: quarry once a week"
     }

@@ -1,6 +1,6 @@
 import {sizes} from '../interfaces/character.interface';
 import {combatOptionLabels} from '../interfaces/character.interface';
-import {CHARGES_PER, Charges, Feature, ShownIn} from '../interfaces/character.interface';
+import {CHARGES_PER, Charges, Feature, ShownIn, chargesPer} from '../interfaces/character.interface';
 import {parseJsonArg} from './json-arg';
 import {casterNumberFields, featureFields, validateAdjustments} from '../rules/adjustment-schema';
 import {skillAbilityMap} from '../utils/skilllist.class';
@@ -221,7 +221,7 @@ const chargesOf = (value: unknown): Charges | undefined => {
   const current = Math.floor(Number(given['current']));
   const label = typeof given['label'] === 'string' && given['label'].trim() ? given['label'].trim() : 'per day';
   const per = CHARGES_PER.includes(given['per'] as NonNullable<Charges['per']>) ? given['per'] as Charges['per']
-    : /encounter|combat/i.test(label) ? 'encounter' : /\bday|daily/i.test(label) ? 'day' : undefined;
+    : chargesPer({total, current: total, label}) === 'none' ? undefined : chargesPer({total, current: total, label});
   return {total, current: current >= 0 && current <= total ? current : total, label, ...(per ? {per} : {})};
 };
 
@@ -760,6 +760,7 @@ export const mechanicsProblems = (
     problems.push(...spellLikeProblems(name, textOf(feature), allPaths(feature), reason));
     problems.push(...variantNameProblems(name, allPaths(feature)));
     problems.push(...unsignedEffectProblems(name, textOf(feature), allPaths(feature), reason));
+    problems.push(...periodicUsesProblems(feature, name, reason));
     const option = combatOptionOf(name);
     if (option && !paths.includes(`availableCombatOptions.${option}`)) {
       problems.push(`${name} is a combat option the sheet works out: its adjustments are {"availableCombatOptions.${option}": true}, nothing else`);
@@ -873,6 +874,21 @@ const usesProblems = (feature: Feature, name: string, reason: unknown): string[]
     || entriesGiven(feature).some(entry => entry['charges'])) return [];
   return [`${name}: its text gives uses a day, which the sheet counts: give "uses_by_level" ({"at": {"1": 3}, "plus": "<ability, if any>", "label": "per day"}). `
     + 'If it has none, start descriptionOnly with "no uses:" and why'];
+};
+
+// uses a week, a month or a year a text gives ("atonement once per week", "storm of vengeance once per month"), which
+// a rest gives back once the player says that long has passed: charges of that period on the feature, an entry it gives
+// or a spell-like ability, or a note saying "no uses:" and why (a limit on others, a downtime rule). they were notes
+// alone while charges came back by the day only
+const PERIODIC = /\b(once|twice|thrice|(?:\d+|two|three|four|five) times)\s+(?:a|per|each)\s+(week|month|year)\b/gi;
+const periodicUsesProblems = (feature: Feature, name: string, reason: unknown): string[] => {
+  if (typeof reason === 'string' && /\bno uses:/i.test(reason)) return [];
+  const periods = [...new Set([...textOf(feature).matchAll(PERIODIC)].map(m => m[2].toLowerCase()))];
+  const kept = JSON.stringify(feature);
+  const missing = periods.filter(period => !kept.includes(`"per":"${period}"`));
+  return missing.length ? [`${name}: its text gives uses a ${missing.join(' and a ')}, which a rest gives back once that long has passed: give the entry `
+    + `or spell-like ability they are of "charges" ({"total": 1, "per": "${missing[0]}", "label": "per ${missing[0]}"}), or say "no uses:" in descriptionOnly and why `
+    + '(a limit on others, a downtime rule)'] : [];
 };
 
 // whether a variant's situation is the feature's own (rage's "[raging]", studied target's "[studied target]"):

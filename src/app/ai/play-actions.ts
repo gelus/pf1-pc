@@ -1,5 +1,5 @@
 import {ApplyCharacterService} from '../apply-character.service';
-import {CombatOption, Feature, Spell, alwaysAvailableCombatOptions, combatOptionLabels} from '../interfaces/character.interface';
+import {CombatOption, Feature, Spell, TIME_PASSED, alwaysAvailableCombatOptions, combatOptionLabels} from '../interfaces/character.interface';
 import {SpellCastingType} from '../rules/spell-sources';
 import {currentHpChange} from '../rules/damage-taken';
 import {excludedCombatOptions} from '../rules/defensive-combat';
@@ -234,10 +234,11 @@ export const castSpell = (
   });
 };
 
-export const rest = (service: ApplyCharacterService, kind: unknown = 'night', weekPassed: unknown = false): ActionResult => {
+export const rest = (service: ApplyCharacterService, kind: unknown = 'night', timePassed: unknown = undefined): ActionResult => {
   const restKind: RestKind = lower(kind).includes('bed') ? 'bedRest' : 'night';
   const before = hpNow(service);
-  const summary = service.rest({kind: restKind, longTermCare: false, weekPassed: weekPassed === true || weekPassed === 'true'});
+  const passed = TIME_PASSED.find(t => lower(timePassed).includes(t));
+  const summary = service.rest({kind: restKind, longTermCare: false, ...(passed ? {passed} : {})});
   if (!summary.rested) return {error: 'the character could not rest', summary};
   // what came back in words, as the sheet says it: only what is in it changed
   return {

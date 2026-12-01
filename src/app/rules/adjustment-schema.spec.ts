@@ -186,7 +186,7 @@ describe('adjustment schema', () => {
       expect(messages(validateFeature({nmae: 'Rage', adjustments: {}, charges: {total: 3}}))).toEqual([
         'warning: feature: a feature has no field "nmae", the engine ignores it, did you mean "name"?',
         'warning: feature: the feature has no name, the tooltips show where a number comes from by it',
-        'error: feature.charges: charges are {"total": <number>, "current": <number>, "per": "day" | "encounter" | "none"}',
+        'error: feature.charges: charges are {"total": <number>, "current": <number>, "per": "day" | "encounter" | "week" | "month" | "year" | "none"}',
       ]);
     });
 

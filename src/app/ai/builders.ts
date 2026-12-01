@@ -8,7 +8,7 @@ import {ApplyCharacterService} from '../apply-character.service';
 import {mechanicsProblems, mechanicsRefusal, normalizedFeature} from './mechanics';
 import {parseJsonArg, parseJsonList} from './json-arg';
 import {availableFeats, featsTaken} from '../rules/class-progression';
-import {Adjustments, Charges, Feature} from '../interfaces/character.interface';
+import {Adjustments, CHARGES_PER, Charges, Feature} from '../interfaces/character.interface';
 import {AdjustmentProblem, formatProblems, hasErrors, validateFeature} from '../rules/adjustment-schema';
 import {itemsToUnequip} from '../utils/equipment.util';
 import {
@@ -108,7 +108,7 @@ const chargesOf = (args: {[name: string]: unknown}): Charges | undefined => {
   const per = text(args['uses_per']);
   return {
     total, current: total, label: text(args['uses_label']) || 'uses',
-    ...(['day', 'encounter', 'none'].includes(per) ? {per: per as Charges['per']} : {}),
+    ...((CHARGES_PER as string[]).includes(per) ? {per: per as Charges['per']} : {}),
   };
 };
 

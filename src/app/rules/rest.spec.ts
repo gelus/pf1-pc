@@ -199,6 +199,19 @@ describe('rest', () => {
       expect(restSummaryText(summary)).toContain('Rage 0 → 3');
     });
 
+    it('refills charges per week, month or year only when as long or longer has passed', () => {
+      const uses = (name: string, per: any) => new Feature({name, adjustments: {}, charges: {current: 0, total: 1, label: `per ${per}`, per}});
+      const refilled = (passed?: 'week' | 'month' | 'year') => {
+        const char = new Character();
+        char.specialQuality = [uses('Atonement', 'week'), uses('Storm of Vengeance', 'month'), uses('Sleipnir', 'year')];
+        return restChange(char, char, {kind: 'night', ...(passed ? {passed} : {})}).summary.charges.map(c => c.name);
+      };
+      expect(refilled()).toEqual([]);
+      expect(refilled('week')).toEqual(['Atonement']);
+      expect(refilled('month')).toEqual(['Atonement', 'Storm of Vengeance']);
+      expect(refilled('year')).toEqual(['Atonement', 'Storm of Vengeance', 'Sleipnir']);
+    });
+
     it('refills the charges of a feature another feature gives (a class feature giving Rage as a special attack)', () => {
       const char = fighter();
       const rage = new Feature({name: 'Rage', adjustments: {}, charges: {current: 1, total: 4, label: 'rages per day'}});

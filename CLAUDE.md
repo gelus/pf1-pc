@@ -235,8 +235,10 @@ An adjustment can give whole features: `feats`, `specialAttack`, `defensiveAbili
 Rage, an item giving Uncanny Dodge and a condition granting another condition all work this way. Features that the
 player switches on and off keep their toggle (`active: false` until switched on) and their bonuses **on the entry
 they give**. That entry is where the sheet shows the checkbox, and the class feature itself has no checkbox.
-`charges` (`{total, current, per: 'day'|'encounter'|'none', label}`) live on the entry too. A rest refills
-`day` and `encounter` charges.
+`charges` (`{total, current, per: 'day'|'encounter'|'week'|'month'|'year'|'none', label}`) live on the entry too. A
+rest refills `day` and `encounter` charges, and the longer ones when the player says that long has passed (the rest's
+`passed`: a year also refills a month's and a week's). A text giving uses a week, month or year is held to charges of
+that period, or a note saying "no uses:" and why (a limit, a downtime rule).
 
 Entries that features give in `defensiveAbilities` and `specialQuality` are applied after the equipped items, like
 `specialAttack` entries. The character's own entries in those two lists apply as feats do (an SQ the player adds,

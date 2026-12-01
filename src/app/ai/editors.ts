@@ -2,7 +2,7 @@ import {formFrom} from '../rules/forms';
 import {parseJsonArg} from './json-arg';
 import {normalizedFeature} from './mechanics';
 import {ApplyCharacterService} from '../apply-character.service';
-import {Charges, Feature} from '../interfaces/character.interface';
+import {CHARGES_PER, Charges, Feature} from '../interfaces/character.interface';
 import {formatProblems, hasErrors, validateFeature} from '../rules/adjustment-schema';
 import {itemsToUnequip} from '../utils/equipment.util';
 import {Item, Slot} from '../utils/item.class';
@@ -113,7 +113,7 @@ export const editFeature = (service: ApplyCharacterService, args: {[name: string
       changed.charges = {
         ...(changed.charges || {label: 'uses'}), total, current: Math.min(changed.charges?.current ?? total, total),
         ...(text(args['uses_label']) ? {label: text(args['uses_label'])} : {}),
-        ...(['day', 'encounter', 'none'].includes(per) ? {per: per as Charges['per']} : {}),
+        ...((CHARGES_PER as string[]).includes(per) ? {per: per as Charges['per']} : {}),
       } as Charges;
       what.push(`${total} ${changed.charges.label || 'uses'}`);
     } else {

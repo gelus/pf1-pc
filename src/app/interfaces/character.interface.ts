@@ -62,10 +62,19 @@ export type Size = 'Fine'| 'Diminutive'| 'Tiny'| 'Small'| 'Medium'| 'Large'| 'La
 export type Alignment = 'LG'|'NG'|'CG'|'LN'|'N'|'CN'|'LE'|'NE'|'CE';
 
 // how often the charges of a feature come back: once a day (rage, channel energy, a ring's 3/day), once an encounter,
-// once a week (a ritual, a weekly boon), or never by themselves (a wand's charges, a potion). a rest refills daily and
-// per-encounter charges, and weekly ones when a week has passed, see rules/rest.ts
-export type ChargesPer = 'day' | 'encounter' | 'week' | 'none';
-export const CHARGES_PER: ChargesPer[] = ['day', 'encounter', 'week', 'none'];
+// once a week, a month or a year (a ritual, an item's atonement once a week, its storm of vengeance once a month), or
+// never by themselves (a wand's charges, a potion). a rest refills daily and per-encounter charges, and the longer
+// ones when as long has passed (TimePassed), see rules/rest.ts
+export type ChargesPer = 'day' | 'encounter' | 'week' | 'month' | 'year' | 'none';
+export const CHARGES_PER: ChargesPer[] = ['day', 'encounter', 'week', 'month', 'year', 'none'];
+// how long has passed since the longer charges came back, said at a rest: a year has also been a month and a week
+export const TIME_PASSED = ['week', 'month', 'year'] as const;
+export type TimePassed = typeof TIME_PASSED[number];
+// whether charges that come back so often come back once this long has passed
+export const comesBackAfter = (per: ChargesPer, passed: TimePassed | undefined): boolean =>
+  !(TIME_PASSED as readonly string[]).includes(per) || (!!passed && TIME_PASSED.indexOf(passed) >= TIME_PASSED.indexOf(per as TimePassed));
+// the words of how often charges come back, for a label: "per day", "per week"
+export const chargesPerLabel = (per: ChargesPer): string => per === 'none' ? 'charges' : `per ${per}`;
 
 export interface Charges {
   total: number;
@@ -84,6 +93,8 @@ export const chargesPer = (charges: Charges | undefined): ChargesPer => {
   if (/\bday\b|\bdays\b|\bdaily\b|\/\s*day/.test(label)) return 'day';
   if (/encounter|combat/.test(label)) return 'encounter';
   if (/\bweek\b|\bweekly\b|\/\s*week/.test(label)) return 'week';
+  if (/\bmonth\b|\bmonthly\b|\/\s*month/.test(label)) return 'month';
+  if (/\byear\b|\byearly\b|\bannually\b|\/\s*year/.test(label)) return 'year';
   return 'none';
 };
 
