@@ -1,0 +1,61 @@
+{
+ "id": "item/specific-weapon/storvals-thunder-shoanti",
+ "kind": "item",
+ "name": "Storval's Thunder (Shoanti)",
+ "source": {
+  "book": "inner-sea-races",
+  "page": "227",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Storval's%20Thunder%20(Shoanti)"
+ },
+ "schemaVersion": 1,
+ "text": "**Storval's Thunder (Shoanti)**\n\n**Source** Inner Sea Races pg. 227\n**Aura** moderate transmutation **CL** 8th\n**Slot** none; **Price** 50,340 gp; **Weight** 14 lbs.\n**Description**\nThe following weapon is generally available only to members of the indicated race or ethnicity.\n\nThe hematite head of this +1 earth breaker crackles with electricity, dealing an additional 1d6 points of electricity and 1d6 points of sonic damage on each hit. Three times per day, after a confirmed critical hit, the wielder can trigger a great thunderclap as an immediate action, stunning the target of the critical hit for 1 round unless that target succeeds at a DC 16 Fortitude save.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, lightning bolt, sound burst, creator must be a Shoanti; **Price** 25,340 gp\n",
+ "facts": {
+  "aura": "moderate transmutation",
+  "cl": "8th",
+  "slot": "none",
+  "price": "50,340 gp",
+  "weight": "14 lbs.",
+  "requirements": "Craft Magic Arms and Armor, lightning bolt, sound burst, creator must be a Shoanti",
+  "cost": "25,340 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Storval's Thunder (Shoanti)",
+   "price": 50340.0
+  }
+ ],
+ "data": {
+  "category": "specific-weapon",
+  "price": 50340,
+  "weight": 14,
+  "slot": "none",
+  "casterLevel": 8,
+  "aura": "moderate transmutation",
+  "base": "item/weapon/earth-breaker",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Storval's Thunder (Shoanti)",
+    "description": "The following weapon is generally available only to members of the indicated race or ethnicity. The hematite head of this +1 earth breaker crackles with electricity, dealing an additional 1d6 points of electricity and 1d6 points of sonic damage on each hit. Three times per day, after a confirmed critical hit, the wielder can trigger a great thunderclap as an immediate action, stunning the target of the critical hit for 1 round unless that target succeeds at a DC 16 Fortitude save.",
+    "adjustments": {
+     "melee.@this.damageDice": "1d6 electricity +1d6 sonic",
+     "specialAttack": [
+      {
+       "name": "Thunderclap",
+       "description": "Stun the target of a critical hit",
+       "adjustments": {},
+       "charges": {
+        "total": 3,
+        "current": 3,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     ]
+    },
+    "descriptionOnly": "no path: its +1 is its enhancement; the DC 16 Fortitude save is the target's"
+   }
+  ]
+ }
+}

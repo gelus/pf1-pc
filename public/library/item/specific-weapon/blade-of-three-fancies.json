@@ -1,0 +1,124 @@
+{
+ "id": "item/specific-weapon/blade-of-three-fancies",
+ "kind": "item",
+ "name": "Blade of Three Fancies",
+ "source": {
+  "book": "inner-sea-gods",
+  "page": "254",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Blade%20of%20Three%20Fancies"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Blade of Three Fancies**\n\n**Source** Inner Sea Gods pg. 254\n**Aura** faint illusion **CL** 3rd\n**Slot** none; **Price** 5,248 gp; **Weight** 10 lbs.\n**Description**\nThree colorful silk ribbons tied at the base of this elegant, ornately chased +1 glaive flutter gracefully with every movement and never seem to get dirty. The glaive grants a +4 sacred bonus on one Perform skill (chosen when the weapon is created). The wielder retains this bonus so long as the weapon remains within 10 feet, which allows two-handed instruments to be played. Additionally, once per day the wielder may use color spray.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, color spray, eagle's splendor; **Price** 2,778 gp\n",
+ "facts": {
+  "aura": "faint illusion",
+  "cl": "3rd",
+  "slot": "none",
+  "price": "5,248 gp",
+  "weight": "10 lbs.",
+  "requirements": "Craft Magic Arms and Armor, color spray, eagle's splendor",
+  "cost": "2,778 gp"
+ },
+ "choices": [
+  {
+   "id": "perform",
+   "kind": "text",
+   "label": "its Perform skill",
+   "options": [
+    "act",
+    "comedy",
+    "dance",
+    "keyboard instruments",
+    "oratory",
+    "percussion instruments",
+    "sing",
+    "string instruments",
+    "wind instruments"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "choices": {
+    "perform": "dance"
+   },
+   "name": "Blade of Three Fancies",
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "specific-weapon",
+  "price": 5248,
+  "weight": 10,
+  "slot": "none",
+  "casterLevel": 3,
+  "aura": "faint illusion",
+  "base": "item/weapon/glaive",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Blade of Three Fancies",
+    "description": "Three colorful silk ribbons tied at the base of this elegant, ornately chased +1 glaive flutter gracefully with every movement and never seem to get dirty. The glaive grants a +4 sacred bonus on one Perform skill (chosen when the weapon is created). The wielder retains this bonus so long as the weapon remains within 10 feet, which allows two-handed instruments to be played. Additionally, once per day the wielder may use color spray.",
+    "adjustments": {
+     "skills.perform.subSkills.{choice:perform}.value": {
+      "value": 4,
+      "type": "sacred"
+     },
+     "spellLikeAbilities.blade of three fancies": {
+      "name": "Blade of Three Fancies",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Color Spray",
+          "school": "illusion",
+          "subSchool": "pattern",
+          "descriptors": [
+           "mind-affecting"
+          ],
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "M"
+          ],
+          "range": "15 ft.",
+          "target": "cone-shaped burst",
+          "duration": "instantaneous",
+          "savingThrow": "Will negates",
+          "spellResistance": true,
+          "description": "A vivid cone of clashing colors springs forth from your hand, causing creatures to become stunned, perhaps also blinded, and possibly knocking them unconscious. Each creature within the cone is affected according to its HD.\n\n2 HD or less: The creature is unconscious, blinded, and stunned for 2d4 rounds, then blinded and stunned for 1d4 rounds, and then stunned for 1 round. (Only living creatures are knocked unconscious.)\n\n3 or 4 HD: The creature is blinded and stunned for 1d4 rounds, then stunned for 1 round.\n\n5 or more HD: The creature is stunned for 1 round.\n\nSightless creatures are not affected by color spray.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.blade of three fancies.casterLevel": 3
+    },
+    "descriptionOnly": "its +1 is its enhancement; the bonus within 10 feet"
+   }
+  ]
+ }
+}

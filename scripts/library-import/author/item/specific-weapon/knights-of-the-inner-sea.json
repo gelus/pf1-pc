@@ -1,0 +1,75 @@
+{
+ "Glaive-Guisarme of the Vanguard": {
+  "data": {
+   "base": "item/weapon/glaive-guisarme",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Glaive-Guisarme of the Vanguard",
+     "description": "This well-crafted +1 glaive-guisarme has an image of a roaring lion built into its fastener, and the entire weapon is unnaturally warm to the touch. When used to brace against a charge, this weapon acts as a +3 glaive-guisarme and deals an additional 2d6 points of precision damage on a successful hit, in addition to dealing double damage against a charging character for being a weapon with the brace special feature.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 is its enhancement; its +3 and 2d6 precision damage when braced against a charge"
+    }
+   ]
+  }
+ },
+ "Knight-Captain's Lance": {
+  "data": {
+   "base": "item/weapon/lance",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Knight-Captain's Lance",
+     "description": "This ornate +2 lance changes in color and style to match the armor of the wielder. A bright pennon flies from the end of the lance, mounted just behind the lance’s point, and if the wielder has personal heraldry, the pennon displays that heraldry. This pennon can serve as a cavalier’s banner. The weapon counts as alchemical silver for purposes of penetrating DR. Three times per day, when the wielder successfully damages a target with the knight-captain’s lance, as a swift action she may grant all allies within 60 feet a +2 morale bonus on the next attack roll they make against the same target. The bonus lasts for 1 round.",
+     "adjustments": {
+      "melee.@this.bypasses": [
+       "silver"
+      ],
+      "specialAttack": [
+       {
+        "name": "Rally",
+        "description": "Allies within 60 feet gain a morale bonus on their next attack against the target",
+        "adjustments": {},
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "its +2 is its enhancement; the allies' +2 for 1 round"
+    }
+   ]
+  }
+ },
+ "War Lance": {
+  "data": {
+   "base": "item/weapon/lance",
+   "enhancement": 3,
+   "features": [
+    {
+     "name": "War Lance",
+     "description": "Shorter and thicker than most lances, this +3 lance has a full-sized shield worked into the vamplate, though it is too heavy to count as a shield for shield bash and similar maneuvers, and does not automatically grant the wielder a shield bonus to AC. However, a war lance grants the wielder and her steed a +2 shield bonus to AC when the wielder is mounted.",
+     "adjustments": {
+      "defensiveAbilities": [
+       {
+        "name": "Mounted",
+        "description": "The vamplate shields the mounted wielder and her steed",
+        "adjustments": {
+         "ac": {
+          "value": 2,
+          "type": "shield"
+         }
+        },
+        "active": false
+       }
+      ]
+     },
+     "descriptionOnly": "its +3 is its enhancement"
+    }
+   ]
+  }
+ }
+}

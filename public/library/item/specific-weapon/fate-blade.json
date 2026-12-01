@@ -1,0 +1,85 @@
+{
+ "id": "item/specific-weapon/fate-blade",
+ "kind": "item",
+ "name": "Fate Blade",
+ "source": {
+  "book": "inner-sea-gods",
+  "page": "255",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Fate%20Blade"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Fate Blade**\n\n**Source** Inner Sea Gods pg. 255\n**Aura** faint necromancy **CL** 3rd\n**Slot** none; **Price** 3,072 gp; **Weight** 1 lb.\n**Description**\nThis +1 dagger is etched with spiderweb designs and its hilt is shaped like a skeleton that has been laid to rest. Pharasmin priests sometimes use these daggers during ceremonies sacred to the Lady of Graves, such as to cut umbilical cords of newborns or to lay beside the corpses of honored Pharasmins as their spirits travel to their resting place in the Great Beyond. A fate blade counts as a silver weapon for the purpose of overcoming damage reduction. At will, the wielder can use disrupt undead.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, disrupt undead; **Price** 1,697 gp\n",
+ "facts": {
+  "aura": "faint necromancy",
+  "cl": "3rd",
+  "slot": "none",
+  "price": "3,072 gp",
+  "weight": "1 lb.",
+  "requirements": "Craft Magic Arms and Armor, disrupt undead",
+  "cost": "1,697 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Fate Blade",
+   "price": 3072.0
+  }
+ ],
+ "data": {
+  "category": "specific-weapon",
+  "price": 3072,
+  "weight": 1,
+  "slot": "none",
+  "casterLevel": 3,
+  "aura": "faint necromancy",
+  "base": "item/weapon/dagger",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Fate Blade",
+    "description": "This +1 dagger is etched with spiderweb designs and its hilt is shaped like a skeleton that has been laid to rest. Pharasmin priests sometimes use these daggers during ceremonies sacred to the Lady of Graves, such as to cut umbilical cords of newborns or to lay beside the corpses of honored Pharasmins as their spirits travel to their resting place in the Great Beyond. A fate blade counts as a silver weapon for the purpose of overcoming damage reduction. At will, the wielder can use disrupt undead.",
+    "adjustments": {
+     "melee.@this.bypasses": [
+      "silver"
+     ],
+     "spellLikeAbilities.fate blade": {
+      "name": "Fate Blade",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Disrupt Undead",
+          "school": "necromancy",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S"
+          ],
+          "range": "close (25 ft. + 5 ft./2 levels)",
+          "target": "ray",
+          "duration": "instantaneous",
+          "savingThrow": "none",
+          "spellResistance": true,
+          "description": "You direct a ray of positive energy. You must make a ranged touch attack to hit, and if the ray hits an undead creature, it deals 1d6 points of damage to it."
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.fate blade.casterLevel": 3
+    },
+    "descriptionOnly": "its +1 is its enhancement; disrupt undead at will"
+   }
+  ]
+ }
+}

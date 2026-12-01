@@ -1,0 +1,677 @@
+{
+ "Adamantine Battleaxe": {
+  "data": {
+   "base": "item/weapon/battleaxe",
+   "madeOf": "item/material/adamantine",
+   "features": [
+    {
+     "name": "Adamantine Battleaxe",
+     "description": "This nonmagical axe is made of adamantine. As a masterwork weapon, it has a +1 enhancement bonus on attack rolls.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 on attack rolls is its masterwork (its parts)"
+    }
+   ]
+  }
+ },
+ "Adamantine Dagger": {
+  "data": {
+   "base": "item/weapon/dagger",
+   "madeOf": "item/material/adamantine",
+   "features": [
+    {
+     "name": "Adamantine Dagger",
+     "description": "This nonmagical dagger is made out of adamantine. As a masterwork weapon, it has a +1 enhancement bonus on attack rolls.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 on attack rolls is its masterwork (its parts)"
+    }
+   ]
+  }
+ },
+ "Assassin's Dagger": {
+  "data": {
+   "base": "item/weapon/dagger",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Assassin's Dagger",
+     "description": "This wicked-looking, curved +2 dagger provides a +1 bonus to the DC of a Fortitude save forced by the death attack of an assassin.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +2 is its enhancement; the +1 to the DC of an assassin's death attack is a DC no path holds"
+    }
+   ]
+  }
+ },
+ "Cold Iron Masterwork Longsword": {
+  "data": {
+   "base": "item/weapon/longsword",
+   "madeOf": "item/material/cold-iron",
+   "masterwork": true,
+   "features": [
+    {
+     "name": "Cold Iron Masterwork Longsword",
+     "description": "This nonmagical longsword is crafted out of cold iron. As a masterwork weapon, it has a +1 enhancement bonus on attack rolls.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 on attack rolls is its masterwork (its parts)"
+    }
+   ]
+  }
+ },
+ "Dagger of Venom": {
+  "data": {
+   "base": "item/weapon/dagger",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Dagger of Venom",
+     "description": "This black +1 dagger has a serrated edge. It allows the wielder to use a poison effect (as the spell, save DC 14) upon a creature struck by the blade once per day. The wielder can decide to use the power after he has struck. Doing so is a free action, but the poison effect must be invoked in the same round that the dagger strikes.",
+     "adjustments": {
+      "specialAttack": [
+       {
+        "name": "Poison",
+        "description": "Poison a creature struck (as the spell)",
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its +1 is its enhancement; the poison's save DC 14 is the creature struck's"
+    }
+   ]
+  }
+ },
+ "Dwarven Thrower": {
+  "data": {
+   "base": "item/weapon/warhammer",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Dwarven Thrower",
+     "description": "This weapon functions as a +2 warhammer in the hands of most users. Yet in the hands of a dwarf, the warhammer gains an additional +1 enhancement bonus (for a total enhancement bonus of +3) and gains the returning special ability. It can be hurled with a 30-foot range increment. When hurled, a dwarven thrower deals an extra 2d8 points of damage against creatures of the giant subtype or an extra 1d8 points of damage against any other target.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +2 is its enhancement; in a dwarf's hands its +3 and returning, its 30-foot range increment when hurled and its 2d8 or 1d8 extra damage then are a thrown attack the item's parts do not give"
+    }
+   ]
+  }
+ },
+ "Flame Tongue": {
+  "data": {
+   "base": "item/weapon/longsword",
+   "enhancement": 1,
+   "abilities": [
+    "item/weapon-ability/flaming-burst"
+   ],
+   "features": [
+    {
+     "name": "Flame Tongue",
+     "description": "This is a +1 flaming burst longsword. Once per day, the sword can blast forth a fiery ray at any target within 30 feet as a ranged touch attack. The ray deals 4d6 points of fire damage on a successful hit.",
+     "adjustments": {
+      "specialAttack": [
+       {
+        "name": "Fiery Ray",
+        "description": "A ranged touch attack ray within 30 feet",
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its +1 flaming burst is its parts; the ray's 4d6 fire damage is dealt to its target"
+    }
+   ]
+  }
+ },
+ "Frost Brand": {
+  "data": {
+   "base": "item/weapon/greatsword",
+   "enhancement": 3,
+   "abilities": [
+    "item/weapon-ability/frost"
+   ],
+   "features": [
+    {
+     "name": "Frost Brand",
+     "description": "This +3 frost greatsword sheds light as a torch when the temperature drops below 0° F. At such times it cannot be concealed when drawn, nor can its light be shut off. Its wielder is protected from fire; the sword absorbs the first 10 points of fire damage each round that the wielder would otherwise take. A frost brand extinguishes all nonmagical fires in a 20-foot radius. As a standard action, it can also dispel lasting fire spells, but not instantaneous effects. You must succeed at a dispel check (1d20 +14) against each spell to dispel it. The DC to dispel such spells is 11 + the caster level of the fire spell.",
+     "adjustments": {
+      "energyResistance.fire": 10
+     },
+     "descriptionOnly": "its +3 frost is its parts; the dispel check (1d20 +14) and its DC 11 + caster level are rolled at the table"
+    }
+   ]
+  }
+ },
+ "Holy Avenger": {
+  "data": {
+   "base": "item/weapon/longsword",
+   "madeOf": "item/material/cold-iron",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Holy Avenger",
+     "description": "This +2 cold iron longsword becomes a +5 holy cold iron longsword in the hands of a paladin. When wielded by a paladin, this sacred weapon provides spell resistance of 5 + the paladin’s class level to the wielder and anyone adjacent to her. It also enables the paladin to use greater dispel magic (once per round as a standard action) at the class level of the paladin. Only the area dispel is possible, not the targeted dispel or counterspell versions of greater dispel magic.",
+     "adjustments": {
+      "specialQuality": [
+       {
+        "name": "In a paladin's hands",
+        "description": "Spell resistance for the paladin and those adjacent, greater dispel magic once per round",
+        "adjustments": {
+         "spellResistance": "5 + {level.paladin}"
+        },
+        "active": false
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its +2 is its enhancement; as a +5 holy cold iron longsword in a paladin's hands its parts do not change, and the spell resistance of those adjacent is theirs"
+    }
+   ]
+  }
+ },
+ "Javelin of Lightning": {
+  "data": {
+   "base": "item/weapon/javelin",
+   "features": [
+    {
+     "name": "Javelin of Lightning",
+     "description": "This javelin becomes a 5d6 lightning bolt when thrown (Reflex DC 14 half). It is consumed in the attack.",
+     "adjustments": {},
+     "descriptionOnly": "no path: the 5d6 lightning bolt (Reflex DC 14 half) it becomes is dealt to its targets"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Life Drinker": {
+  "data": {
+   "base": "item/weapon/greataxe",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Life Drinker",
+     "description": "This +1 greataxe is favored by undead and constructs, who do not suffer its drawbacks. A life-drinker bestows two negative levels on its target whenever it deals damage, just as if its target had been struck by an undead creature. One day after being struck, subjects must succeed at a DC 16 Fortitude save for each negative level or the negative levels become permanent. Each time a life-drinker deals damage to a foe, it also bestows one negative level on the wielder. Any negative levels gained by the wielder in this fashion lasts for 1 hour.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 is its enhancement; the negative levels it bestows (and the DC 16 Fortitude save) are its target's, and the one it bestows on its wielder is told at the table"
+    }
+   ]
+  }
+ },
+ "Luck Blade": {
+  "data": {
+   "base": "item/weapon/short-sword",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Luck Blade",
+     "description": "This +2 short sword gives its possessor a +1 luck bonus on all saving throws. Its possessor also gains the power of good fortune, usable once per day. This extraordinary ability allows its possessor to reroll one roll that she just made, before the results are revealed. She must take the result of the reroll, even if it’s worse than the original roll. In addition, a luck blade may contain up to three wishes (when randomly rolled, a luck blade holds 1d4–1 wishes, minimum 0). When the last wish is used, the sword remains a +2 short sword, still grants the +1 luck bonus, and still grants its reroll power.",
+     "adjustments": {
+      "savingThrowBonus": {
+       "value": 1,
+       "type": "luck"
+      },
+      "specialQuality": [
+       {
+        "name": "Good Fortune",
+        "description": "Reroll one roll just made",
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       },
+       {
+        "name": "Wishes",
+        "description": "Wishes it holds",
+        "adjustments": {},
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "none",
+         "label": "wishes"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "its +2 is its enhancement; 1d4–1 wishes when randomly rolled, its grade"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "choices": {},
+    "name": "Luck Blade",
+    "expect": {}
+   }
+  ]
+ },
+ "Mace of Smiting": {
+  "data": {
+   "base": "item/weapon/heavy-mace",
+   "madeOf": "item/material/adamantine",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Mace of Smiting",
+     "description": "A lesser mace of smiting is a +1 adamantine heavy mace with a +3 enhancement bonus against constructs. When it deals a successful critical hit to a construct, it deals ×4 damage rather than ×2. A critical hit dealt to an outsider deals ×3 damage rather than ×2. A mace of smiting is a +3 adamantine heavy mace has a +5 enhancement bonus against constructs. When it deals a successful critical hit to a construct, it completely destroys the construct (no saving throw). A critical hit dealt to an outsider deals ×4 damage rather than ×2.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 (+3 a mace of smiting) is its enhancement, its +3 or +5 against constructs and its ×4 or ×3 critical multipliers against constructs and outsiders are its own attacks' in a situation no path holds"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Mace of Smiting",
+    "expect": {}
+   }
+  ]
+ },
+ "Mace of Terror": {
+  "data": {
+   "base": "item/weapon/heavy-mace",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Mace of Terror",
+     "description": "This weapon usually appears to be a particularly frighteninglooking iron or steel mace. On command, this +2 heavy mace causes the wielder’s clothes and appearance to transform into an illusion of darkest horror, such that living creatures in a 30- foot cone become panicked as if by a fear spell (Will DC 16 partial). Those who fail this save take a –2 morale penalty on saving throws, and they flee from the wielder. The wielder may use this ability up to three times per day.",
+     "adjustments": {
+      "specialAttack": [
+       {
+        "name": "Fear",
+        "description": "Living creatures in a 30-foot cone become panicked (as fear)",
+        "adjustments": {},
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its +2 is its enhancement; the Will DC 16 and the –2 morale penalty are the creatures' that fail"
+    }
+   ]
+  }
+ },
+ "Masterwork Silver Dagger": {
+  "data": {
+   "base": "item/weapon/dagger",
+   "madeOf": "item/material/alchemical-silver",
+   "masterwork": true,
+   "features": [
+    {
+     "name": "Masterwork Silver Dagger",
+     "description": "As a masterwork weapon, this alchemical silver dagger has a +1 enhancement bonus on attack rolls (but not on damage rolls).",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 on attack rolls is its masterwork (its parts)"
+    }
+   ]
+  }
+ },
+ "Nine Lives Stealer": {
+  "data": {
+   "base": "item/weapon/longsword",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Nine Lives Stealer",
+     "description": "This longsword always performs as a +2 longsword, but it also has the power to draw the life force from an opponent. It can do this nine times before the ability is lost. At that point, the sword becomes a simple +2 longsword (with a faint evil aura). A critical hit must be dealt for the sword’s death-dealing ability to function, and this ability has no effect on creatures not subject to critical hits. The victim is entitled to a DC 20 Fortitude save to avoid death. If the save is successful, the sword’s death-dealing ability does not function, no use of the ability is expended, and normal critical damage is determined. This sword is evil, and any good character attempting to wield it gains two negative levels. These negative levels remain as long as the sword is in hand and disappear when the sword is no longer wielded. These negative levels never result in actual level loss, but they cannot be overcome in any way (including by restoration spells) while the sword is wielded.",
+     "adjustments": {
+      "specialAttack": [
+       {
+        "name": "Death-dealing",
+        "description": "Draws the life force of a creature critically hit",
+        "adjustments": {},
+        "charges": {
+         "total": 9,
+         "current": 9,
+         "per": "none",
+         "label": "uses left"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its +2 is its enhancement; the DC 20 Fortitude save is its victim's, and the two negative levels of a good wielder are told at the table"
+    }
+   ]
+  }
+ },
+ "Oathbow": {
+  "data": {
+   "base": "item/weapon/composite-longbow",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Oathbow",
+     "description": "Of elven make, this white +2 composite longbow (+2 Str bonus) whispers “Swift defeat to my enemies” in Elven when nocked and pulled. Once per day, if the archer swears aloud to slay her target (a free action), the bow's whisper becomes the shout “Death to those who have wronged me!” Against such a sworn enemy, the bow has a +5 enhancement bonus, and arrows launched from it deal an additional 2d6 points of damage (and ×4 on a critical hit instead of the normal ×3). After an enemy has been sworn, the bow is treated as only a masterwork weapon against all foes other than the sworn enemy, and the archer takes a –1 penalty on attack rolls with any weapon other than the oathbow. These bonuses and penalties last for 7 days or until the sworn enemy is slain or destroyed by the wielder of the oathbow, whichever comes first. The oathbow may only have one sworn enemy at a time. Once the wielder swears to slay a target, he cannot make a new oath until he has slain that target or 7 days have passed. Even if the wielder slays the sworn enemy on the same day that he makes the oath, he cannot activate the oathbow's special power again until 24 hours have passed from the time he made the oath.",
+     "adjustments": {
+      "specialAttack": [
+       {
+        "name": "Sworn Enemy",
+        "description": "Swear to slay a target: against it +5 enhancement, 2d6 more damage, ×4 critical",
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its +2 is its enhancement and its Strength rating +2 a part the item does not keep yet; the +5, 2d6 and ×4 against the sworn enemy and the –1 penalty with other weapons are played at the table"
+    }
+   ]
+  }
+ },
+ "Rapier of Puncturing": {
+  "data": {
+   "base": "item/weapon/rapier",
+   "enhancement": 2,
+   "abilities": [
+    "item/weapon-ability/wounding"
+   ],
+   "features": [
+    {
+     "name": "Rapier of Puncturing",
+     "description": "Three times per day, this +2 wounding rapier allows the wielder to make a touch attack with the weapon that deals 1d6 points of Constitution damage by draining blood. Creatures immune to critical hits are immune to the Constitution damage dealt by this weapon.",
+     "adjustments": {
+      "specialAttack": [
+       {
+        "name": "Drain Blood",
+        "description": "A touch attack that deals Constitution damage",
+        "adjustments": {},
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its +2 wounding is its parts; the 1d6 Constitution damage is its target's"
+    }
+   ]
+  }
+ },
+ "Screaming Bolt": {
+  "data": {
+   "base": "item/weapon/crossbow-bolts-10",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Screaming Bolt",
+     "description": "This +2 bolt screams when fired, forcing all enemies of the shooter within 20 feet of the path of the bolt to make a successful DC 14 Will save or become shaken for 1 round. This is a mind-affecting fear effect.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +2 is its enhancement; the DC 14 Will save is the enemies'"
+    }
+   ]
+  }
+ },
+ "Shatterspike": {
+  "data": {
+   "base": "item/weapon/longsword",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Shatterspike",
+     "description": "This intimidating weapon appears to be a longsword with multiple hooks, barbs, and serrations along the blade, excellent for catching and sundering a foe’s weapon. Wielders without the Improved Sunder feat use a shatterspike as a +1 longsword only. Wielders with the Improved Sunder feat instead use shatterspike as a +4 longsword when attempting to sunder an opponent’s weapon. Shatterspike can damage weapons with an enhancement bonus of +4 or lower.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 is its enhancement; its +4 when sundering with Improved Sunder, and the weapons of +4 or lower it can damage, are told at the table"
+    }
+   ]
+  }
+ },
+ "Shifter's Sorrow": {
+  "data": {
+   "base": "item/weapon/two-bladed-sword",
+   "madeOf": "item/material/alchemical-silver",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Shifter's Sorrow",
+     "description": "This +1/+1 two-bladed sword has blades of alchemical silver. The weapon deals an extra 2d6 points of damage against any creature with the shapechanger subtype. When a shapechanger or a creature in an alternate form (such as a druid using wild shape) is struck by the weapon, it must make a successful DC 15 Will save or return to its natural form.",
+     "adjustments": {
+      "melee.@this.damageDice[shapechangers]": "2d6"
+     },
+     "descriptionOnly": "its +1/+1: the other end's +1 is a part the item does not keep yet; the DC 15 Will save is the creature struck's"
+    }
+   ]
+  }
+ },
+ "Slaying Arrow": {
+  "data": {
+   "base": "item/weapon/arrows-20",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Slaying Arrow",
+     "description": "This +1 arrow is keyed to a particular type or subtype of creature. If it strikes such a creature, the target must succeed at a DC 20 Fortitude save or take 50 points of damage. Note that even creatures normally exempt from Fortitude saves (undead and constructs) are subject to this attack. When keyed to a living creature, this is a death effect (and thus death ward protects a target). To determine the type or subtype of creature the arrow is keyed to, roll on the table below. A greater slaying arrow functions just like a normal slaying arrow, but the DC to avoid the death effect is 23 and the arrow deals 100 points of damage if the saving throw is failed. | **d%** | **Designated Type or Subtype** | 01–05 | Aberrations | 06–09 | Animals | 10–16 | Constructs | 17–27 | Dragons | 28–32 | Fey | 33 | Humanoids, aquatic | 34–35 | Humanoids, dwarf | 36–37 | Humanoids, elf | 38–44 | Humanoids, giant | 45 | Humanoids, gnoll | 46 | Humanoids, gnome | 47–49 | Humanoids, goblinoid | 50 | Humanoids, halfling | 51–54 | Humanoids, human | 55–57 | Humanoids, reptilian | 58–60 | Humanoids, orc | 61–65 | Magical beasts | 66–70 | Monstrous humanoids | 71–72 | Oozes | 73 | Outsiders, air | 74–76 | Outsiders, chaotic | 77 | Outsiders, earth | 78–80 | Outsiders, evil | 81 | Outsiders, fire | 82–84 | Outsiders, good | 85–87 | Outsiders, lawful | 88 | Outsiders, water | 89–90 | Plants | 91–98 | Undead | 99–100 | Vermin",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 is its enhancement; the DC 20 (23) Fortitude save and 50 (100) points of damage are the {choice:foe} it strikes'"
+    }
+   ],
+   "consumable": true
+  },
+  "choices": [
+   {
+    "id": "foe",
+    "kind": "text",
+    "label": "the type or subtype it is keyed to",
+    "options": [
+     "aberrations",
+     "animals",
+     "constructs",
+     "dragons",
+     "fey",
+     "humanoids (aquatic)",
+     "humanoids (dwarf)",
+     "humanoids (elf)",
+     "humanoids (giant)",
+     "humanoids (gnoll)",
+     "humanoids (gnome)",
+     "humanoids (goblinoid)",
+     "humanoids (halfling)",
+     "humanoids (human)",
+     "humanoids (reptilian)",
+     "humanoids (orc)",
+     "magical beasts",
+     "monstrous humanoids",
+     "oozes",
+     "outsiders (air)",
+     "outsiders (chaotic)",
+     "outsiders (earth)",
+     "outsiders (evil)",
+     "outsiders (fire)",
+     "outsiders (good)",
+     "outsiders (lawful)",
+     "outsiders (water)",
+     "plants",
+     "undead",
+     "vermin"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "choices": {
+     "foe": "undead"
+    },
+    "name": "Slaying Arrow",
+    "expect": {}
+   }
+  ]
+ },
+ "Sleep Arrow": {
+  "data": {
+   "base": "item/weapon/arrows-20",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Sleep Arrow",
+     "description": "This +1 arrow is painted white and has white fletching. If it strikes a foe so that it would normally deal damage, it instead bursts into magical energy that deals nonlethal damage (the same amount as it would deal lethal damage) and forces the target to make a successful DC 11 Will save or fall asleep.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 is its enhancement; the DC 11 Will save is its target's"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Sun Blade": {
+  "data": {
+   "base": "item/weapon/bastard-sword",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Sun Blade",
+     "description": "This sword is the size of a bastard sword. However, a sun blade is wielded as if it were a short sword with respect to weight and ease of use. In other words, the weapon appears to all viewers to be a bastard sword, and deals bastard sword damage, but the wielder feels and reacts as if the weapon were a short sword. Any individual able to use either a bastard sword or a short sword with proficiency is proficient in the use of a sun blade. Likewise, Weapon Focus and Weapon Specialization in short sword and bastard sword apply equally, but the benefits of those feats do not stack. In normal combat, the glowing golden blade of the weapon is equal to a +2 bastard sword. Against evil creatures, its enhancement bonus is +4. Against Negative Energy Plane creatures or undead creatures, the sword deals double damage (and ×3 on a critical hit instead of the usual ×2). The blade also has a special sunlight power. Once per day, the wielder can swing the blade vigorously above his head while speaking a command word. The sun blade then sheds a bright yellow radiance that acts like bright light and affects creatures susceptible to light as if it were natural sunlight. The radiance begins shining in a 10-foot radius around the sword wielder and extends outward at 5 feet per round for 10 rounds thereafter, to create a globe of light with a 60- foot radius. When the wielder stops swinging the sword, the radiance fades to a dim glow that persists for another minute before disappearing entirely. All sun blades are of good alignment, and any evil creature attempting to wield one gains one negative level. The negative level remains as long as the sword is in hand and disappears when the sword is no longer wielded. This negative level cannot be overcome in any way (including by restoration spells) while the sword is wielded.",
+     "adjustments": {
+      "melee.@this.toHitBonus[evil]": {
+       "value": 2,
+       "type": "enhancement"
+      },
+      "melee.@this.damageBonus[evil]": {
+       "value": 2,
+       "type": "enhancement"
+      },
+      "specialAttack": [
+       {
+        "name": "Sunlight",
+        "description": "A globe of bright light, as natural sunlight",
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "its +2 is its enhancement, its +4 against evil creatures the +2 more of its variant; its double damage and ×3 critical against undead and the negative level of an evil wielder are told at the table"
+    }
+   ]
+  }
+ },
+ "Sword of Life Stealing": {
+  "data": {
+   "base": "item/weapon/longsword",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Sword of Life Stealing",
+     "description": "This black iron +2 longsword bestows a negative level when it deals a critical hit. The sword wielder gains 1d6 temporary hit points each time a negative level is bestowed on another. These temporary hit points last for 24 hours. One day after being struck, subjects must succeed at a DC 16 Fortitude save for each negative level gained or any such levels become permanent.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +2 is its enhancement; the 1d6 temporary hit points a negative level bestowed gives (for 24 hours) are rolled at the table, the DC 16 Fortitude save is its target's"
+    }
+   ]
+  }
+ },
+ "Sword of Subtlety": {
+  "data": {
+   "base": "item/weapon/short-sword",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Sword of Subtlety",
+     "description": "A +1 short sword with a thin, dull gray blade, this weapon provides a +4 bonus on its wielder’s attack and damage rolls when she makes a sneak attack with it.",
+     "adjustments": {
+      "melee.@this.toHitBonus[sneak attack]": 4,
+      "melee.@this.damageBonus[sneak attack]": 4
+     },
+     "descriptionOnly": "its +1 is its enhancement"
+    }
+   ]
+  }
+ },
+ "Sword of the Planes": {
+  "data": {
+   "base": "item/weapon/longsword",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Sword of the Planes",
+     "description": "This longsword has an enhancement bonus of +1 on the Material Plane, but on any elemental planes its enhancement bonus increases to +2. The +2 enhancement bonus also applies whenever the weapon is used against creatures native to the elemental planes. It operates as a +3 longsword on the Astral Plane and the Ethereal Plane, or when used against opponents native to either of those planes. On any other plane, or against any outsider, it functions as a +4 longsword.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 on the Material Plane is its enhancement; its +2, +3 and +4 on other planes and against their natives are told at the table"
+    }
+   ]
+  }
+ },
+ "Sylvan Scimitar": {
+  "data": {
+   "base": "item/weapon/scimitar",
+   "enhancement": 3,
+   "features": [
+    {
+     "name": "Sylvan Scimitar",
+     "description": "When used outdoors in a temperate climate, this +3 scimitar grants its wielder the use of the Cleave feat and deals an extra 1d6 points of damage.",
+     "adjustments": {
+      "specialQuality": [
+       {
+        "name": "Outdoors in a temperate climate",
+        "description": "Cleave and extra damage",
+        "adjustments": {
+         "melee.@this.damageDice": "1d6"
+        },
+        "active": false
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its +3 is its enhancement; the Cleave feat it grants outdoors and its 1d6 there are played at the table"
+    }
+   ]
+  }
+ },
+ "Trident of Fish Command": {
+  "data": {
+   "base": "item/weapon/trident",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Trident of Fish Command",
+     "description": "The magical properties of this +1 trident with a 6-foot-long haft enable its wielder to charm up to 14 Hit Dice of aquatic animals as per the spell charm animals (Will DC 16 negates, animals get a +5 bonus if currently under attack by the wielder or her allies), no two of which can be more than 30 feet apart. The wielder can use this effect up to three times per day. The wielder can communicate with the animals as if using a speak with animals spell. Animals that successfully make their saving throws are free of control, but they will not approach within 10 feet of the trident.",
+     "adjustments": {
+      "specialAttack": [
+       {
+        "name": "Charm Animals",
+        "description": "Charm aquatic animals (as charm animals)",
+        "adjustments": {},
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its +1 is its enhancement; the 14 Hit Dice, Will DC 16 and the animals' +5 are theirs"
+    }
+   ]
+  }
+ },
+ "Trident of Warning": {
+  "data": {
+   "base": "item/weapon/trident",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Trident of Warning",
+     "description": "A weapon of this type enables its wielder to determine the location, depth, kind, and number of aquatic predators within 680 feet. A trident of warning must be grasped and pointed in order for the character using it to gain such information, and scanning a hemisphere with a radius of 680 feet takes 1 round. The weapon is otherwise a +2 trident.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +2 is its enhancement; it finds aquatic predators within 680 feet"
+    }
+   ]
+  }
+ }
+}

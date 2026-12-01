@@ -1,0 +1,69 @@
+{
+ "Hammertail": {
+  "data": {
+   "base": "item/weapon/bolas",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Hammertail",
+     "description": "This +1 bolas, crafted from strands of jungle vine woven into strong cord and weighted with rocks, is favored by the charauka. Ranged trip attacks with a hammertail are made with a +4 enhancement bonus on the CMB check. In addition, if an attack with a hammertail misses its target, the weapon returns as if it had the returning property.",
+     "adjustments": {
+      "cmb[ranged trip]": {
+       "value": 4,
+       "type": "enhancement"
+      }
+     },
+     "descriptionOnly": "its +1 is its enhancement; it returns on a miss"
+    }
+   ]
+  }
+ },
+ "Savage Sting": {
+  "data": {
+   "base": "item/weapon/blowgun",
+   "enhancement": 1,
+   "abilities": [
+    "item/weapon-ability/seeking"
+   ],
+   "features": [
+    {
+     "name": "Savage Sting",
+     "description": "This +1 seeking blowgun is made of a hollowed piece of reed lacquered in vibrant orange hues and decorated with a fetish of brilliantly colored feathers. Up to three times per day, the wielder may envenom a dart fired from the blowgun with a virulent toxin, which functions as the poison spell.",
+     "adjustments": {
+      "specialAttack": [
+       {
+        "name": "Envenom",
+        "description": "A dart envenomed as the poison spell",
+        "adjustments": {},
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its +1 seeking is its parts"
+    }
+   ]
+  }
+ },
+ "Wavecutter": {
+  "data": {
+   "base": "item/weapon/terbutje",
+   "enhancement": 1,
+   "abilities": [
+    "item/weapon-ability/keen"
+   ],
+   "features": [
+    {
+     "name": "Wavecutter",
+     "description": "This unusual +1 keen terbutje (Adventurer’s Armory 5, or as a longsword) is made of sharp chunks of quartz embedded along a length of steel. A wavecutter may be used underwater without suffering a slashing weapon’s normal –2 penalty on attack rolls.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 keen is its parts (Adventurer's Armory 5); no –2 underwater"
+    }
+   ]
+  }
+ }
+}

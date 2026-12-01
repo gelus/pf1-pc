@@ -1,0 +1,57 @@
+{
+ "Tamer's Whip": {
+  "data": {
+   "base": "item/weapon/whip",
+   "enhancement": 1,
+   "abilities": [
+    "item/weapon-ability/bane"
+   ],
+   "features": [
+    {
+     "name": "Tamer's Whip",
+     "description": "This leathern lash is dyed with special unguents that give it a disturbing crimson hue. A tamer’s whip is a +1 animal-bane whip that deals lethal damage to animals and magical beasts regardless of their natural armor bonus. Cracking a tamer’s whip as a move action grants the wielder the following benefits until the end of her turn: a +4 competence bonus on Intimidate checks made against animals and magical beasts, a +4 competence bonus on Handle Animal checks made to push them, and a +2 bonus on any combat maneuvers against animals or magical beasts.",
+     "adjustments": {
+      "specialQuality": [
+       {
+        "name": "Crack the Whip",
+        "description": "Until the end of the turn",
+        "adjustments": {
+         "skills.intimidate.value[animals and magical beasts]": {
+          "value": 4,
+          "type": "competence"
+         },
+         "skills.handle animal.value[push]": {
+          "value": 4,
+          "type": "competence"
+         },
+         "cmb[animals and magical beasts]": 2
+        },
+        "active": false
+       }
+      ]
+     },
+     "descriptionOnly": "its +1 animal-bane is its parts; lethal damage to animals and magical beasts; its bane's foe is {choice:foe}"
+    }
+   ]
+  },
+  "choices": [
+   {
+    "id": "foe",
+    "kind": "text",
+    "label": "its designated foe",
+    "options": [
+     "animals"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "choices": {
+     "foe": "animals"
+    },
+    "name": "Tamer's Whip",
+    "expect": {}
+   }
+  ]
+ }
+}

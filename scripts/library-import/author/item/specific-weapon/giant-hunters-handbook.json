@@ -1,0 +1,130 @@
+{
+ "Axe of Felling": {
+  "data": {
+   "base": "item/weapon/dwarven-waraxe",
+   "enhancement": 1,
+   "abilities": [
+    "item/weapon-ability/bane"
+   ],
+   "features": [
+    {
+     "name": "Axe of Felling",
+     "description": "Born from dwarven forges, these +1 giant-bane dwarven waraxes are crafted in the likeness of the favored weapon of King Harral, the last king of the Pious Kingdom of Saggorak. According to legend, before he and his comrades starved to death during the orc siege of Saggorak, King Harral challenged and defeated an ettin in single combat by hacking its legs from beneath its body with his axe. An axe of felling possesses the trip weapon feature and can be used to trip opponents up to two size categories larger than its wielder.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 giant-bane is its parts; its trip against foes two sizes larger; its bane's foe is {choice:foe}"
+    }
+   ]
+  },
+  "choices": [
+   {
+    "id": "foe",
+    "kind": "text",
+    "label": "its designated foe",
+    "options": [
+     "humanoids (giant)"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "choices": {
+     "foe": "humanoids (giant)"
+    },
+    "name": "Axe of Felling",
+    "expect": {}
+   }
+  ]
+ },
+ "Effortless Lace": {
+  "skip": "a ribbon merged into any one-handed piercing or slashing weapon, no weapon of its own: it has no base, and is an addition to a weapon the shapes do not have"
+ },
+ "Grasping Bolas": {
+  "data": {
+   "base": "item/weapon/bolas",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Grasping Bolas",
+     "description": "This +1 bolas is favored in the southern Mwangi Expanse, where it is commonly crafted from assassin vines and used as a means of escape from the likes of derhii and jungle-dwelling giants. Once per day, the wielder of a grasping bolas can attempt a special ranged trip combat maneuver check that ignores any size modifiers to CMD the target may possess. If the attempt succeeds, the target falls prone and becomes entangled for 1 round as a mass of animated vines bursts out from within the bolas. For every 5 by which the combat maneuver check exceeds the target’s modified CMD, the duration of this condition increases by 1 round. An entangled creature can break free with a successful DC 20 Strength or Escape Artist check. The animated ropes employed by a grasping bolas have AC 22, hardness 10, and damage reduction 5/slashing. If a grasping bolas is severed (all 12 hit points are lost to damage), it is destroyed.",
+     "adjustments": {
+      "specialAttack": [
+       {
+        "name": "Grasping Vines",
+        "description": "A ranged trip that ignores size and entangles",
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its +1 is its enhancement; the 1 round more for every 5, DC 20 to break free, AC 22 and hardness 10 of the vines are the target's"
+    }
+   ]
+  }
+ },
+ "Shrivelblade": {
+  "data": {
+   "base": "item/weapon/swordbreaker-dagger",
+   "madeOf": "item/material/adamantine",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Shrivelblade",
+     "description": "This +1 adamantine swordbreaker dagger (Pathfinder RPG Ultimate Equipment 38) has a jagged ebon blade inscribed with ancient Thassilonian runes that translate to “cut down to size.” Three times per day, when the wielder successfully sunders a weapon using a shrivelblade, he can permanently reduce the size of the sundered weapon by one size category, thus reducing its damage and its intended wielder size by one size category and its weight by half. Using this ability is a swift action. If the sundered weapon is magical, it can attempt a DC 14 Will save to negate this effect. Multiple uses of this ability don’t stack. A make whole spell can return a weapon shrunken by a shrivelblade to its proper size.",
+     "adjustments": {
+      "specialAttack": [
+       {
+        "name": "Shrivel",
+        "description": "Shrink a sundered weapon one size",
+        "adjustments": {},
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its +1 adamantine is its parts (Ultimate Equipment 38); the DC 14 Will save is the weapon's"
+    }
+   ]
+  }
+ },
+ "Smuggler's Sling": {
+  "data": {
+   "base": "item/weapon/sling",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Smuggler's Sling",
+     "description": "Smuggler’s slings are favored in Chu Ye, where they are employed by freedom fighters sneaking contraband weapons past oni slave masters. The wielder of this +1 sling gains a +5 competence bonus on Sleight of Hand checks to conceal the sling. Up to five times per day, the wearer can load the sling with a conjured bullet as a swift action. A conjured bullet counts as magical for the purposes of overcoming damage reduction and attacking incorporeal creatures, but is otherwise a standard sling bullet. This bullet must be fired by the end of the round or it vanishes.",
+     "adjustments": {
+      "skills.sleight of hand.value[conceal it]": {
+       "value": 5,
+       "type": "competence"
+      },
+      "specialAttack": [
+       {
+        "name": "Conjured Bullet",
+        "description": "Load a conjured magic bullet",
+        "adjustments": {},
+        "charges": {
+         "total": 5,
+         "current": 5,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "its +1 is its enhancement"
+    }
+   ]
+  }
+ }
+}

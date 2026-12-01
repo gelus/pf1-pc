@@ -1,0 +1,60 @@
+{
+ "id": "item/specific-weapon/shearing-sword",
+ "kind": "item",
+ "name": "Shearing Sword",
+ "source": {
+  "book": "inner-sea-combat",
+  "page": "57",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Shearing%20Sword"
+ },
+ "schemaVersion": 1,
+ "text": "**Shearing Sword**\n\n**Source** Inner Sea Combat pg. 57\n**Aura** moderate evocation **CL** 9th\n**Slot** none; **Price** 8,350 gp; **Weight** 8 lbs.\n**Description**\nThis +1 greatsword is often found among the robot-hunters of Numeria. Three times per day as a standard action, the wielder can envelop the blade with a razor-edged field of force for 1 minute. Thanks to this field, the sword ignores the damage reduction of creatures with DR 5 or less (other than DR/epic), and when it’s used to attack an object or sunder a weapon, the sword treats the item as having a hardness of 5 less than the item’s actual hardness.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, wall of force; **Price** 4,350 gp\n",
+ "facts": {
+  "aura": "moderate evocation",
+  "cl": "9th",
+  "slot": "none",
+  "price": "8,350 gp",
+  "weight": "8 lbs.",
+  "requirements": "Craft Magic Arms and Armor, wall of force",
+  "cost": "4,350 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Shearing Sword",
+   "price": 8350.0
+  }
+ ],
+ "data": {
+  "category": "specific-weapon",
+  "price": 8350,
+  "weight": 8,
+  "slot": "none",
+  "casterLevel": 9,
+  "aura": "moderate evocation",
+  "base": "item/weapon/greatsword",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Shearing Sword",
+    "description": "This +1 greatsword is often found among the robot-hunters of Numeria. Three times per day as a standard action, the wielder can envelop the blade with a razor-edged field of force for 1 minute. Thanks to this field, the sword ignores the damage reduction of creatures with DR 5 or less (other than DR/epic), and when it’s used to attack an object or sunder a weapon, the sword treats the item as having a hardness of 5 less than the item’s actual hardness.",
+    "adjustments": {
+     "specialAttack": [
+      {
+       "name": "Force Field",
+       "description": "A field of force about the blade for 1 minute",
+       "adjustments": {},
+       "charges": {
+        "total": 3,
+        "current": 3,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     ]
+    },
+    "descriptionOnly": "no path: its +1 is its enhancement; it ignores DR 5 or less and 5 of a sundered item's hardness while on"
+   }
+  ]
+ }
+}

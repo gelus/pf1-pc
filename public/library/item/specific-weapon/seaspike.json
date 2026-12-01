@@ -1,0 +1,139 @@
+{
+ "id": "item/specific-weapon/seaspike",
+ "kind": "item",
+ "name": "Seaspike",
+ "source": {
+  "book": "pathfinder-124-city-in-the-deep",
+  "page": "42",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Seaspike"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Seaspike**\n\n**Source** Pathfinder #124: City in the Deep pg. 42\n**Aura** strong conjuration and transmutation **CL** 12th\n**Slot** weapon; **Price** 70,338 gp; **Weight** 3 lbs.\n**Description**\nThis elegant, short-hafted spear has a razor-sharp head carved from a single piece of ivory. A twisting ring of ivory and jade tentacles hovers and slowly rotates just beneath the spearhead. Along the walnut haft sparkle tiny chips of peridot, each the size of a pinhead. Seaspike is a +3 aberration bane shortspear with three special properties.\n\nFirst, the wielder of Seaspike can cast fire shield (chill) on herself three times per day as a 7th-level sorcerer. The chill shield takes the appearance of luminous blue and green flames that swirl around the wielder as if underwater.\n\nSecond, Seaspike grants its wielder a swim speed of 30 feet when held. If the wielder already has a swim speed, Seaspike increases the swim speed by 10 feet.\n\nThird, Seaspike is treated as a light weapon for purposes of the Weapon Finesse feat and other similar abilities.\n**Construction**\n**Requirements** Craft Weapon, fire shield, magic weapon, creator must have the Weapon Finesse feat, creator must have 5 ranks in Swim; **Price** 35,169 gp\n",
+ "facts": {
+  "aura": "strong conjuration and transmutation",
+  "cl": "12th",
+  "slot": "weapon",
+  "price": "70,338 gp",
+  "weight": "3 lbs.",
+  "requirements": "Craft Weapon, fire shield, magic weapon, creator must have the Weapon Finesse feat, creator must have 5 ranks in Swim",
+  "cost": "35,169 gp"
+ },
+ "choices": [
+  {
+   "id": "foe",
+   "kind": "text",
+   "label": "its designated foe",
+   "options": [
+    "aberrations"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "choices": {
+    "foe": "aberrations"
+   },
+   "name": "Seaspike",
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "specific-weapon",
+  "price": 70338,
+  "weight": 3,
+  "slot": "weapon",
+  "casterLevel": 12,
+  "aura": "strong conjuration and transmutation",
+  "base": "item/weapon/shortspear",
+  "enhancement": 3,
+  "abilities": [
+   "item/weapon-ability/bane"
+  ],
+  "features": [
+   {
+    "name": "Seaspike",
+    "description": "This elegant, short-hafted spear has a razor-sharp head carved from a single piece of ivory. A twisting ring of ivory and jade tentacles hovers and slowly rotates just beneath the spearhead. Along the walnut haft sparkle tiny chips of peridot, each the size of a pinhead. Seaspike is a +3 aberration bane shortspear with three special properties. First, the wielder of Seaspike can cast fire shield (chill) on herself three times per day as a 7th-level sorcerer. The chill shield takes the appearance of luminous blue and green flames that swirl around the wielder as if underwater. Second, Seaspike grants its wielder a swim speed of 30 feet when held. If the wielder already has a swim speed, Seaspike increases the swim speed by 10 feet. Third, Seaspike is treated as a light weapon for purposes of the Weapon Finesse feat and other similar abilities.",
+    "adjustments": {
+     "speed.swim": {
+      "value": 30,
+      "mode": "set"
+     },
+     "spellLikeAbilities.seaspike": {
+      "name": "Seaspike",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Fire Shield",
+          "school": "evocation",
+          "descriptors": [
+           "fire or cold"
+          ],
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "M"
+          ],
+          "range": "personal",
+          "target": "you",
+          "duration": "1 round/level (D)",
+          "savingThrow": "none",
+          "spellResistance": false,
+          "description": "This spell wreathes you in flame and causes damage to each creature that attacks you in melee. The flames also protect you from either cold-based or fire-based attacks, depending on if you choose cool or warm flames for your fire shield.\n\nAny creature striking you with its body or a handheld weapon deals normal damage, but at the same time the attacker takes 1d6 points of damage + 1 point per caster level (maximum +15). This damage is either cold damage (if you choose a chill shield) or fire damage (if you choose a warm shield). If the attacker has spell resistance, it applies to this effect. Creatures wielding melee weapons with reach are not subject to this damage if they attack you.\n\nWhen casting this spell, you appear to immolate yourself, but the flames are thin and wispy, increasing the light level within 10 feet by one step, up to normal light. The color of the flames is blue or green if the chill shield is cast, violet or red if the warm shield is employed. The special powers of each version are as follows.\n\nChill Shield: The flames are cool to the touch. You take only half damage from fire-based attacks. If such an attack allows a Reflex save for half damage, you take no damage on a successful saving throw.\n\nWarm Shield: The flames are warm to the touch. You take only half damage from cold-based attacks. If such an attack allows a Reflex save for half damage, you take no damage on a successful saving throw.",
+          "uses": {
+           "total": 3,
+           "current": 3,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.seaspike.casterLevel": 7
+    },
+    "descriptionOnly": "its +3 aberration bane is its parts; its other properties are told at the table; its bane's foe is {choice:foe}"
+   }
+  ]
+ }
+}

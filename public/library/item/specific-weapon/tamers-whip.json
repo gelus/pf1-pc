@@ -1,0 +1,80 @@
+{
+ "id": "item/specific-weapon/tamers-whip",
+ "kind": "item",
+ "name": "Tamer's Whip",
+ "source": {
+  "book": "animal-archive",
+  "page": "27",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Tamer's%20Whip"
+ },
+ "schemaVersion": 1,
+ "text": "**Tamer's Whip**\n\n**Source** Animal Archive pg. 27\n**Aura** moderate conjuration and enchantment [mind-affecting, sonic] **CL** 8th\n**Slot** none; **Price** 11,901 gp; **Weight** 2 lbs.\n**Description**\nThis leathern lash is dyed with special unguents that give it a disturbing crimson hue. A tamer’s whip is a +1 animal-bane whip that deals lethal damage to animals and magical beasts regardless of their natural armor bonus. Cracking a tamer’s whip as a move action grants the wielder the following benefits until the end of her turn: a +4 competence bonus on Intimidate checks made against animals and magical beasts, a +4 competence bonus on Handle Animal checks made to push them, and a +2 bonus on any combat maneuvers against animals or magical beasts.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, animal trance, snare, summon nature’s ally I; **Price** 6,101 gp\n",
+ "facts": {
+  "aura": "moderate conjuration and enchantment [mind-affecting, sonic]",
+  "cl": "8th",
+  "slot": "none",
+  "price": "11,901 gp",
+  "weight": "2 lbs.",
+  "requirements": "Craft Magic Arms and Armor, animal trance, snare, summon nature’s ally I",
+  "cost": "6,101 gp"
+ },
+ "choices": [
+  {
+   "id": "foe",
+   "kind": "text",
+   "label": "its designated foe",
+   "options": [
+    "animals"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "choices": {
+    "foe": "animals"
+   },
+   "name": "Tamer's Whip",
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "specific-weapon",
+  "price": 11901,
+  "weight": 2,
+  "slot": "none",
+  "casterLevel": 8,
+  "aura": "moderate conjuration and enchantment [mind-affecting, sonic]",
+  "base": "item/weapon/whip",
+  "enhancement": 1,
+  "abilities": [
+   "item/weapon-ability/bane"
+  ],
+  "features": [
+   {
+    "name": "Tamer's Whip",
+    "description": "This leathern lash is dyed with special unguents that give it a disturbing crimson hue. A tamer’s whip is a +1 animal-bane whip that deals lethal damage to animals and magical beasts regardless of their natural armor bonus. Cracking a tamer’s whip as a move action grants the wielder the following benefits until the end of her turn: a +4 competence bonus on Intimidate checks made against animals and magical beasts, a +4 competence bonus on Handle Animal checks made to push them, and a +2 bonus on any combat maneuvers against animals or magical beasts.",
+    "adjustments": {
+     "specialQuality": [
+      {
+       "name": "Crack the Whip",
+       "description": "Until the end of the turn",
+       "adjustments": {
+        "skills.intimidate.value[animals and magical beasts]": {
+         "value": 4,
+         "type": "competence"
+        },
+        "skills.handle animal.value[push]": {
+         "value": 4,
+         "type": "competence"
+        },
+        "cmb[animals and magical beasts]": 2
+       },
+       "active": false
+      }
+     ]
+    },
+    "descriptionOnly": "its +1 animal-bane is its parts; lethal damage to animals and magical beasts; its bane's foe is {choice:foe}"
+   }
+  ]
+ }
+}

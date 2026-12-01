@@ -1,0 +1,75 @@
+{
+ "id": "item/specific-weapon/dagger-of-repose",
+ "kind": "item",
+ "name": "Dagger of Repose",
+ "source": {
+  "book": "feast-of-dust",
+  "page": "7",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Dagger%20of%20Repose"
+ },
+ "schemaVersion": 1,
+ "text": "**Dagger of Repose**\n\n**Source** Feast of Dust pg. 7\n**Aura** moderate conjuration **CL** 8th\n**Slot** none; **Price** 8,902 gp; **Weight** 1 lb.\n**Description**\nThis short, curved dagger shimmers with folded layers of iron and steel. It acts as a +1 undead-bane dagger. Once per day when the dagger of repose is used to perform a coup de grace to slay a living creature, the wielder can bless the victim’s corpse, preventing the victim from rising as an undead because of ongoing diseases or curse effects. This protection also prevents the victim’s corpse from being animated by necromancy magic such as animate dead or create undead for 24 hours.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, sanctify corpse, summon monster I; **Price** 4,602 gp\n",
+ "facts": {
+  "aura": "moderate conjuration",
+  "cl": "8th",
+  "slot": "none",
+  "price": "8,902 gp",
+  "weight": "1 lb.",
+  "requirements": "Craft Magic Arms and Armor, sanctify corpse, summon monster I",
+  "cost": "4,602 gp"
+ },
+ "choices": [
+  {
+   "id": "foe",
+   "kind": "text",
+   "label": "its designated foe",
+   "options": [
+    "undead"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "choices": {
+    "foe": "undead"
+   },
+   "name": "Dagger of Repose",
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "specific-weapon",
+  "price": 8902,
+  "weight": 1,
+  "slot": "none",
+  "casterLevel": 8,
+  "aura": "moderate conjuration",
+  "base": "item/weapon/dagger",
+  "enhancement": 1,
+  "abilities": [
+   "item/weapon-ability/bane"
+  ],
+  "features": [
+   {
+    "name": "Dagger of Repose",
+    "description": "This short, curved dagger shimmers with folded layers of iron and steel. It acts as a +1 undead-bane dagger. Once per day when the dagger of repose is used to perform a coup de grace to slay a living creature, the wielder can bless the victim’s corpse, preventing the victim from rising as an undead because of ongoing diseases or curse effects. This protection also prevents the victim’s corpse from being animated by necromancy magic such as animate dead or create undead for 24 hours.",
+    "adjustments": {
+     "specialAttack": [
+      {
+       "name": "Bless the Corpse",
+       "description": "A victim slain by a coup de grace cannot rise as undead",
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     ]
+    },
+    "descriptionOnly": "no path: its +1 undead-bane is its parts; for 24 hours; its bane's foe is {choice:foe}"
+   }
+  ]
+ }
+}

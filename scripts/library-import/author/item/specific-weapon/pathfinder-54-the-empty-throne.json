@@ -1,0 +1,73 @@
+{
+ "Ikarikurusai, the Raging Cyclone": {
+  "data": {
+   "base": "item/weapon/sansetsukon",
+   "enhancement": 3,
+   "abilities": [
+    "item/weapon-ability/shock"
+   ],
+   "features": [
+    {
+     "name": "Ikarikurusai, the Raging Cyclone",
+     "description": "Ikarikurusai is an ornate +3 shock sansetsukon (Ultimate Combat 134) that automatically resizes itself to match the size of its wielder. The chains joining the segments of this three-section staff crackle with arcs of electricity, and while held in at least one hand, the weapon acts as a lightning rod, drawing away incoming electrical attacks and granting its wielder electricity resistance 10. Upon striking a successful critical hit, Ikarikurusai explodes with electricity. In addition to the electricity damage from the shock ability, the target of the attack is struck by a stroke of lightning, which then arcs to other targets, as chain lightning. The bolt deals 5d6 points of electricity damage to the primary target (Reflex DC 19 for half damage). After it strikes, the lightning can arc to up to five secondary targets within 30 feet of the primary target. The secondary bolts each strike one target and deal as much damage as the primary bolt (Reflex DC 17 for half damage). The chain lightning effect only triggers on the first critical hit confirmed in a round, regardless of how many critical hits are made by the weapon that round.",
+     "adjustments": {
+      "energyResistance.electricity": 10
+     },
+     "descriptionOnly": "no path: its +3 shock is its parts (Ultimate Combat 134); the chain lightning on a critical hit and its 5d6 are others'"
+    }
+   ]
+  }
+ },
+ "Karusetsu, the Cutting Light": {
+  "data": {
+   "base": "item/weapon/nodachi",
+   "enhancement": 3,
+   "features": [
+    {
+     "name": "Karusetsu, the Cutting Light",
+     "description": "This exquisitely detailed +3 nodachi (Ultimate Combat 133) comes sheathed in a black-lacquered scabbard with gold filigree. Its hilt is wrapped in red dragonhide, and a single golden feather hangs from the pommel. Karusetsu enables its wielder to execute a flourishing slash three times per day in the direction of a single distant opponent (i.e., one not already engaged in melee combat with the wielder) up to 60 feet away. This flourishing slash projects a plane of scintillating force across the intervening distance, functioning as a ranged attack with a thrown weapon using the wielder’s highest base attack bonus. On a successful hit, the blade’s cutting light deals 4d6+3 points of force damage to the target, with a threat range of 18–20 and a critical multiplier of ×2. In addition, a creature struck by the cutting light must succeed at a DC 14 Reflex save or be blinded for 1d4 rounds.",
+     "adjustments": {
+      "specialAttack": [
+       {
+        "name": "Flourishing Slash",
+        "description": "A slash of force at a foe within 60 feet",
+        "adjustments": {},
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its +3 is its enhancement; Ultimate Combat 133; the 4d6+3 force damage"
+    }
+   ]
+  }
+ },
+ "Tsuruhashi, the Silent Crane": {
+  "data": {
+   "base": "item/weapon/sai",
+   "madeOf": "item/material/adamantine",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Tsuruhashi, the Silent Crane",
+     "description": "The cross-guard and tines of this +2 adamantine sai are crafted of a mysterious red metal, adorned with grinning skulls. The haft is wrapped with delicate white crane feathers. Only a handful of tsuruhashi are known to exist, each one crafted as a silent killer. The weapon grants a +1 bonus to the DC of Fortitude saves made against an assassin’s death attack or ninja’s assassinate ability. In addition, while executing such an attack, the wielder of a tsuruhashi may cast silence upon his victim as a swift action. This ability can be used once per day and affects only the victim of the attack.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +2 adamantine is its parts; the +1 to the DC of a death attack or assassinate",
+     "sla": {
+      "spells": [
+       {
+        "name": "Silence",
+        "uses": 1
+       }
+      ],
+      "casterLevel": 9
+     }
+    }
+   ]
+  }
+ }
+}

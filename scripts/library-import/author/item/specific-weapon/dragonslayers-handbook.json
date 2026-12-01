@@ -1,0 +1,69 @@
+{
+ "Dragon's Tail": {
+  "data": {
+   "base": "item/weapon/guisarme",
+   "enhancement": 2,
+   "abilities": [
+    "item/weapon-ability/bane"
+   ],
+   "features": [
+    {
+     "name": "Dragon's Tail",
+     "description": "This +2 dragonbane guisarme seems to vibrate with a low hum. On a successful hit, the target must succeed at a DC 20 Fortitude save or become staggered for 1 round. If the target is of the dragon type and the dragon fails its save, the creature is stunned for 1 round and staggered for 2 rounds thereafter. It is staggered for 1 round even on a successful save.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +2 dragonbane is its parts; the DC 20 Fortitude save and the rounds staggered or stunned are the target's; its bane's foe is {choice:foe}"
+    }
+   ]
+  },
+  "choices": [
+   {
+    "id": "foe",
+    "kind": "text",
+    "label": "its designated foe",
+    "options": [
+     "dragons"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "choices": {
+     "foe": "dragons"
+    },
+    "name": "Dragon's Tail",
+    "expect": {}
+   }
+  ]
+ },
+ "Net of Snaring": {
+  "data": {
+   "base": "item/weapon/net",
+   "enhancement": 1,
+   "abilities": [
+    "item/weapon-ability/distance"
+   ],
+   "features": [
+    {
+     "name": "Net of Snaring",
+     "description": "This +1 distance net seems lighter than expected and is slightly sticky to the touch. Three times per day, the wielder may speak the command word and throw the net of snaring at a target. This is a ranged touch attack with a range of 40 feet. The net immediately grows by two size categories. If the attack hits, the target must succeed at a DC 25 Reflex save or become entangled. So long as the wielder retains control of the trailing rope, he may attempt or otherwise act on a grapple as a free action that does not provoke an attack of opportunity. Speaking the command word again shrinks the item to normal size so long as no creature is confined within it.",
+     "adjustments": {
+      "specialAttack": [
+       {
+        "name": "Snare",
+        "description": "Throw the net, grown two sizes, within 40 feet",
+        "adjustments": {},
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its +1 distance is its parts; the DC 25 Reflex save is the target's"
+    }
+   ]
+  }
+ }
+}

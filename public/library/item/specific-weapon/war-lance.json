@@ -1,0 +1,60 @@
+{
+ "id": "item/specific-weapon/war-lance",
+ "kind": "item",
+ "name": "War Lance",
+ "source": {
+  "book": "knights-of-the-inner-sea",
+  "page": "30",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=War%20Lance"
+ },
+ "schemaVersion": 1,
+ "text": "**War Lance**\n\n**Source** Knights of the Inner Sea pg. 30\n**Aura** moderate abjuration **CL** 8th\n**Slot** none; **Price** 10,310 gp; **Weight** 10 lbs.\n**Description**\nShorter and thicker than most lances, this +3 lance has a full-sized shield worked into the vamplate, though it is too heavy to count as a shield for shield bash and similar maneuvers, and does not automatically grant the wielder a shield bonus to AC. However, a war lance grants the wielder and her steed a +2 shield bonus to AC when the wielder is mounted.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, shield; **Price** 5,310 gp\n",
+ "facts": {
+  "aura": "moderate abjuration",
+  "cl": "8th",
+  "slot": "none",
+  "price": "10,310 gp",
+  "weight": "10 lbs.",
+  "requirements": "Craft Magic Arms and Armor, shield",
+  "cost": "5,310 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "War Lance",
+   "price": 10310.0
+  }
+ ],
+ "data": {
+  "category": "specific-weapon",
+  "price": 10310,
+  "weight": 10,
+  "slot": "none",
+  "casterLevel": 8,
+  "aura": "moderate abjuration",
+  "base": "item/weapon/lance",
+  "enhancement": 3,
+  "features": [
+   {
+    "name": "War Lance",
+    "description": "Shorter and thicker than most lances, this +3 lance has a full-sized shield worked into the vamplate, though it is too heavy to count as a shield for shield bash and similar maneuvers, and does not automatically grant the wielder a shield bonus to AC. However, a war lance grants the wielder and her steed a +2 shield bonus to AC when the wielder is mounted.",
+    "adjustments": {
+     "defensiveAbilities": [
+      {
+       "name": "Mounted",
+       "description": "The vamplate shields the mounted wielder and her steed",
+       "adjustments": {
+        "ac": {
+         "value": 2,
+         "type": "shield"
+        }
+       },
+       "active": false
+      }
+     ]
+    },
+    "descriptionOnly": "its +3 is its enhancement"
+   }
+  ]
+ }
+}

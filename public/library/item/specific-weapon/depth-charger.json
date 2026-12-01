@@ -1,0 +1,56 @@
+{
+ "id": "item/specific-weapon/depth-charger",
+ "kind": "item",
+ "name": "Depth Charger",
+ "source": {
+  "book": "down-the-blighted-path",
+  "page": "60",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Depth%20Charger"
+ },
+ "schemaVersion": 1,
+ "text": "**Depth Charger**\n\n**Source** Down the Blighted Path pg. 60\n**Aura** moderate conjuration and transmutation **CL** 11th\n**Slot** none; **Price** 58,800 gp; **Weight** 3 lbs.\n**Description**\nCarved to look like the bones of fish, the barrel and mechanical components of this blunderbuss are made of mithral. A depth charger is a +2 reliable blunderbuss that gains an additional +2 enhancement bonus on attack rolls against creatures with the aquatic subtype, and deals an additional 2d6 points of damage to such creatures with a successful attack. All ammunition used by a depth charger is considered to have the dry load weapon special ability in addition to any other magical enhancements it previously contained.\n\nWhen a depth charger is wielded underwater, it enables its wielder to breathe normally. The wielder can continue to breathe underwater for a total of 12 hours as long as she continues to hold the blunderbuss. These hours do not have to be consecutive but must be used in 1-hour increments. The available breathing time is reset only if a depth charger is kept dry for 12 continuous hours.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, Gunsmithing, air bubble, mending, summon monster I, water breathing; **Price** 30,550 gp\n",
+ "facts": {
+  "aura": "moderate conjuration and transmutation",
+  "cl": "11th",
+  "slot": "none",
+  "price": "58,800 gp",
+  "weight": "3 lbs.",
+  "requirements": "Craft Magic Arms and Armor, Gunsmithing, air bubble, mending, summon monster I, water breathing",
+  "cost": "30,550 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Depth Charger",
+   "price": 58800.0
+  }
+ ],
+ "data": {
+  "category": "specific-weapon",
+  "price": 58800,
+  "weight": 3,
+  "slot": "none",
+  "casterLevel": 11,
+  "aura": "moderate conjuration and transmutation",
+  "base": "item/weapon/blunderbuss",
+  "madeOf": "item/material/mithral",
+  "enhancement": 2,
+  "abilities": [
+   "item/weapon-ability/reliable"
+  ],
+  "features": [
+   {
+    "name": "Depth Charger",
+    "description": "Carved to look like the bones of fish, the barrel and mechanical components of this blunderbuss are made of mithral. A depth charger is a +2 reliable blunderbuss that gains an additional +2 enhancement bonus on attack rolls against creatures with the aquatic subtype, and deals an additional 2d6 points of damage to such creatures with a successful attack. All ammunition used by a depth charger is considered to have the dry load weapon special ability in addition to any other magical enhancements it previously contained. When a depth charger is wielded underwater, it enables its wielder to breathe normally. The wielder can continue to breathe underwater for a total of 12 hours as long as she continues to hold the blunderbuss. These hours do not have to be consecutive but must be used in 1-hour increments. The available breathing time is reset only if a depth charger is kept dry for 12 continuous hours.",
+    "adjustments": {
+     "melee.@this.toHitBonus[aquatic]": {
+      "value": 2,
+      "type": "enhancement"
+     },
+     "melee.@this.damageDice[aquatic]": "2d6"
+    },
+    "descriptionOnly": "its +2 reliable mithral is its parts; dry load on its ammunition, and breathing underwater for 12 hours"
+   }
+  ]
+ }
+}

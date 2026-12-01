@@ -1,0 +1,46 @@
+{
+ "Icicle Wand": {
+  "data": {
+   "base": "item/weapon/dagger",
+   "masterwork": true,
+   "features": [
+    {
+     "name": "Icicle Wand",
+     "description": "This fragile-looking wand appears to be nothing more than a sharpened icicle nearly a foot in length, though it is as sturdy as any wand and the ice never melts. A combination of arcane tool and weapon, icicle wands find frequent use among the winter witches of Irrisen, and traders have carried them as far south as the mountains of Cheliax, Andoran, and Taldor. An icicle wand functions primarily as a wand of ice spears (see page 72), granting its user the ability to create and turn icy terrain against her enemies. In addition, an icicle wand can also be wielded as a masterwork dagger that deals 1 point of cold damage with a successful attack in addition to normal dagger damage. An icicle wand with a caster level of 7th or higher functions as a +1 frost dagger instead.",
+     "adjustments": {
+      "melee.@this.damageDice": "1 cold"
+     },
+     "descriptionOnly": "masterwork; a wand of ice spears besides"
+    }
+   ]
+  }
+ },
+ "Spear of Manhunting": {
+  "data": {
+   "base": "item/weapon/boar-spear",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Spear of Manhunting",
+     "description": "A 2-foot-long blade extends from the heavy crossbar of this +1 boar spear. Designed to catch and hold humanoid prey, a spear of manhunting automatically resizes to match the size of its wielder when grasped. Once per day on a successful critical hit, the wielder of a spear of manhunting can cast hold person as an immediate action on the target hit by the attack (Will DC 13 negates). The hold person effect immediately ends if the spear is dropped or withdrawn, such as by making additional attacks with the weapon.",
+     "adjustments": {
+      "specialAttack": [
+       {
+        "name": "Hold Person",
+        "description": "Hold person on a target critically hit",
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its +1 is its enhancement; resized to its wielder; the DC 13 Will save"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "id": "item/specific-weapon/spiders-fang",
+ "kind": "item",
+ "name": "Spider's Fang",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "160",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Spider's%20Fang"
+ },
+ "schemaVersion": 1,
+ "text": "**Spider's Fang**\n\n**Source** Ultimate Equipment pg. 160\n**Aura** moderate evocation **CL** 10th\n**Slot** none; **Price** 79,102 gp; **Weight** 1 lb.\n**Description**\nThis punching dagger’s blade is engraved with images of spider webs. Upon close inspection, the images seem to come alive as if spiders were swarming across the webs on the blade. Twice per day as a free action, this +2 keen wounding punching dagger can poison a living creature hit by an attack made by this weapon as the poison spell (Fortitude DC 20 negates). In addition, the wielder gains a +2 competence bonus on Acrobatics checks made to move through an enemy’s threatened area without provoking an attack of opportunity.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, bleed, keen edge, ray of enfeeblement; **Price** 39,702 gp\n",
+ "facts": {
+  "aura": "moderate evocation",
+  "cl": "10th",
+  "slot": "none",
+  "price": "79,102 gp",
+  "weight": "1 lb.",
+  "requirements": "Craft Magic Arms and Armor, bleed, keen edge, ray of enfeeblement",
+  "cost": "39,702 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Spider's Fang",
+   "price": 79102.0
+  }
+ ],
+ "data": {
+  "category": "specific-weapon",
+  "price": 79102,
+  "weight": 1,
+  "slot": "none",
+  "casterLevel": 10,
+  "aura": "moderate evocation",
+  "base": "item/weapon/punching-dagger",
+  "enhancement": 2,
+  "abilities": [
+   "item/weapon-ability/keen",
+   "item/weapon-ability/wounding"
+  ],
+  "features": [
+   {
+    "name": "Spider's Fang",
+    "description": "This punching dagger’s blade is engraved with images of spider webs. Upon close inspection, the images seem to come alive as if spiders were swarming across the webs on the blade. Twice per day as a free action, this +2 keen wounding punching dagger can poison a living creature hit by an attack made by this weapon as the poison spell (Fortitude DC 20 negates). In addition, the wielder gains a +2 competence bonus on Acrobatics checks made to move through an enemy’s threatened area without provoking an attack of opportunity.",
+    "adjustments": {
+     "skills.acrobatics.value[move through threatened area]": {
+      "value": 2,
+      "type": "competence"
+     },
+     "specialAttack": [
+      {
+       "name": "Poison",
+       "description": "Poison a creature hit (as the poison spell)",
+       "adjustments": {},
+       "charges": {
+        "total": 2,
+        "current": 2,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     ]
+    },
+    "descriptionOnly": "its +2 keen wounding is its parts; the poison's Fortitude DC 20 is the creature's"
+   }
+  ]
+ }
+}

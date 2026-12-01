@@ -1,0 +1,63 @@
+{
+ "id": "item/specific-weapon/smugglers-sling",
+ "kind": "item",
+ "name": "Smuggler's Sling",
+ "source": {
+  "book": "giant-hunters-handbook",
+  "page": "29",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Smuggler's%20Sling"
+ },
+ "schemaVersion": 1,
+ "text": "**Smuggler's Sling**\n\n**Source** Giant Hunter's Handbook pg. 29\n**Aura** faint conjuration **CL** 5th\n**Slot** none; **Price** 5,300 gp; **Weight** —\n**Description**\nSmuggler’s slings are favored in Chu Ye, where they are employed by freedom fighters sneaking contraband weapons past oni slave masters. The wielder of this +1 sling gains a +5 competence bonus on Sleight of Hand checks to conceal the sling. Up to five times per day, the wearer can load the sling with a conjured bullet as a swift action. A conjured bullet counts as magical for the purposes of overcoming damage reduction and attacking incorporeal creatures, but is otherwise a standard sling bullet. This bullet must be fired by the end of the round or it vanishes.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, reloading hands; **Price** 2,650 gp\n",
+ "facts": {
+  "aura": "faint conjuration",
+  "cl": "5th",
+  "slot": "none",
+  "price": "5,300 gp",
+  "weight": "—",
+  "requirements": "Craft Magic Arms and Armor, reloading hands",
+  "cost": "2,650 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Smuggler's Sling",
+   "price": 5300.0
+  }
+ ],
+ "data": {
+  "category": "specific-weapon",
+  "price": 5300,
+  "slot": "none",
+  "casterLevel": 5,
+  "aura": "faint conjuration",
+  "base": "item/weapon/sling",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Smuggler's Sling",
+    "description": "Smuggler’s slings are favored in Chu Ye, where they are employed by freedom fighters sneaking contraband weapons past oni slave masters. The wielder of this +1 sling gains a +5 competence bonus on Sleight of Hand checks to conceal the sling. Up to five times per day, the wearer can load the sling with a conjured bullet as a swift action. A conjured bullet counts as magical for the purposes of overcoming damage reduction and attacking incorporeal creatures, but is otherwise a standard sling bullet. This bullet must be fired by the end of the round or it vanishes.",
+    "adjustments": {
+     "skills.sleight of hand.value[conceal it]": {
+      "value": 5,
+      "type": "competence"
+     },
+     "specialAttack": [
+      {
+       "name": "Conjured Bullet",
+       "description": "Load a conjured magic bullet",
+       "adjustments": {},
+       "charges": {
+        "total": 5,
+        "current": 5,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     ]
+    },
+    "descriptionOnly": "its +1 is its enhancement"
+   }
+  ]
+ }
+}

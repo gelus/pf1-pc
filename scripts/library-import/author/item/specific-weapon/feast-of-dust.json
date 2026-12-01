@@ -1,0 +1,52 @@
+{
+ "Dagger of Repose": {
+  "data": {
+   "base": "item/weapon/dagger",
+   "enhancement": 1,
+   "abilities": [
+    "item/weapon-ability/bane"
+   ],
+   "features": [
+    {
+     "name": "Dagger of Repose",
+     "description": "This short, curved dagger shimmers with folded layers of iron and steel. It acts as a +1 undead-bane dagger. Once per day when the dagger of repose is used to perform a coup de grace to slay a living creature, the wielder can bless the victim’s corpse, preventing the victim from rising as an undead because of ongoing diseases or curse effects. This protection also prevents the victim’s corpse from being animated by necromancy magic such as animate dead or create undead for 24 hours.",
+     "adjustments": {
+      "specialAttack": [
+       {
+        "name": "Bless the Corpse",
+        "description": "A victim slain by a coup de grace cannot rise as undead",
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its +1 undead-bane is its parts; for 24 hours; its bane's foe is {choice:foe}"
+    }
+   ]
+  },
+  "choices": [
+   {
+    "id": "foe",
+    "kind": "text",
+    "label": "its designated foe",
+    "options": [
+     "undead"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "choices": {
+     "foe": "undead"
+    },
+    "name": "Dagger of Repose",
+    "expect": {}
+   }
+  ]
+ }
+}

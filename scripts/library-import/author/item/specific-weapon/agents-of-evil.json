@@ -1,0 +1,117 @@
+{
+ "Closing Offer": {
+  "data": {
+   "base": "item/weapon/short-sword",
+   "enhancement": 2,
+   "abilities": [
+    "item/weapon-ability/bane"
+   ],
+   "features": [
+    {
+     "name": "Closing Offer",
+     "description": "A closing offer is a rusty +2 shortsword with a thin, unblemished section along the center of the blade. Inscribing the surname of a humanoid on that section attunes the sword to its family, causing it to act as a bane weapon against that family line. Anytime a marked target takes damage from this blade, the wielder can ask a single question that must have a yes/no response. If the target succeeds at a DC 14 Will save, she can ignore the question; otherwise, she must answer it truthfully. A closing offer can be re-attuned to a new family name via a ritual that takes 8 hours to complete and requires 200 gp in alchemical reagents.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +2 and bane are its parts; the DC 14 Will save, 8 hours and 200 gp to re-attune; its bane's foe is {choice:foe}"
+    }
+   ]
+  },
+  "choices": [
+   {
+    "id": "foe",
+    "kind": "text",
+    "label": "its designated foe",
+    "options": [
+     "a family line"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "choices": {
+     "foe": "a family line"
+    },
+    "name": "Closing Offer",
+    "expect": {}
+   }
+  ]
+ },
+ "Fiend's Relief": {
+  "data": {
+   "base": "item/weapon/longspear",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Fiend's Relief",
+     "description": "A creature wielding one of these +1 longspears—which are favored gifts of House Thrune—gains a +3 bonus on attack rolls when flanking with an evil-aligned outsider, instead of +2. A creature using the longspear’s reach to attack through a square occupied by an allied evil-aligned outsider ignores any cover bonus the fiend would grant to the target.",
+     "adjustments": {
+      "attackRollBonus[flanking with an evil outsider]": 1
+     },
+     "descriptionOnly": "its +1 is its enhancement; its +3 instead of +2 when flanking is 1 more on the flank's +2"
+    }
+   ]
+  }
+ },
+ "Grave Marker Arrow": {
+  "data": {
+   "base": "item/weapon/arrows-20",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Grave Marker Arrow",
+     "description": "This +1 arrow is crafted from human bone by agents of the Whispering Way. When it strikes a target, all mindless undead within 300 feet are compelled to attack the creature struck. This effect ignores the immunity to mind-affecting effects normally granted by the undead creature type. Undead under the control of another creature can be forced to ignore this command if their master succeeds at a DC 11 caster level check. Sentient undead are unaffected. The compulsion lasts for 1 minute, after which the undead revert to their normal behavior.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 is its enhancement; mindless undead within 300 feet attack the creature struck, and the DC 11 caster level check of their master"
+    }
+   ]
+  }
+ },
+ "Snakebite": {
+  "data": {
+   "base": "item/weapon/rapier",
+   "enhancement": 2,
+   "abilities": [
+    "item/weapon-ability/injecting",
+    "item/weapon-ability/wounding"
+   ],
+   "features": [
+    {
+     "name": "Snakebite",
+     "description": "This +2 injecting wounding rapier is prized among the cults of Ydersius. This sword increases the save DC of any poison applied to its blade by 1. If the wielder worships Ydersius, she can utter a silent prayer to the god as a swift action up to three times per day. Each prayer creates 1 dose of purple worm poison (Pathfinder RPG Core Rulebook 560) in the sword’s pommel reservoir.",
+     "adjustments": {
+      "specialAttack": [
+       {
+        "name": "Purple Worm Poison",
+        "description": "A dose of purple worm poison (Core Rulebook 560) for a worshiper of Ydersius",
+        "adjustments": {},
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its +2 injecting wounding is its parts; its poison's save DC 1 higher"
+    }
+   ]
+  }
+ },
+ "Withershot": {
+  "data": {
+   "base": "item/weapon/musket",
+   "enhancement": 2,
+   "abilities": [
+    "item/weapon-ability/shock"
+   ],
+   "features": [
+    {
+     "name": "Withershot",
+     "description": "This +2 shock musket is inscribed with imagery of storms and plagues, glorifying the daemonic harbinger Cixyron. When a bullet fired from a withershot strikes a good- or neutral-aligned target, it burrows into the target’s flesh and infects the target with cackle fever (Core Rulebook 557). Infected creatures can resist the disease normally, but can’t be cured or recover lost ability damage until the cursed bullet is removed (this requires a successful DC 15 Heal check or a restoration spell). Additional bullet impacts do not increase the effects, but each bullet must be removed before the target can be cured of its disease.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +2 shock is its parts; cackle fever (Core Rulebook 557) and the DC 15 Heal check are the target's"
+    }
+   ]
+  }
+ }
+}

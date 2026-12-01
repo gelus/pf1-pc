@@ -1,0 +1,72 @@
+{
+ "id": "item/specific-weapon/steadfast-urumi",
+ "kind": "item",
+ "name": "Steadfast Urumi",
+ "source": {
+  "book": "inner-sea-combat",
+  "page": "57",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Steadfast%20Urumi"
+ },
+ "schemaVersion": 1,
+ "text": "**Steadfast Urumi**\n\n**Source** Inner Sea Combat pg. 57\n**Aura** moderate abjuration and evocation **CL** 8th\n**Slot** none; **Price** 18,830 gp; **Weight** 6 lbs.\n**Description**\nThis weapon consists of a flexible blade attached to a handle by a fine coil of steel, and is favored by tieflings and other outcasts in Jalmeray. This +1 mighty cleaving urumi grants its wielder a deflection bonus to AC equal to the number of enemies within her reach with the urumi (maximum +4). The wielder also gains a +5 competence bonus on Acrobatics checks to move through a threatened area.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, shield of faith; **Price** 9,580 gp\n",
+ "facts": {
+  "aura": "moderate abjuration and evocation",
+  "cl": "8th",
+  "slot": "none",
+  "price": "18,830 gp",
+  "weight": "6 lbs.",
+  "requirements": "Craft Magic Arms and Armor, shield of faith",
+  "cost": "9,580 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Steadfast Urumi",
+   "price": 18830.0
+  }
+ ],
+ "data": {
+  "category": "specific-weapon",
+  "price": 18830,
+  "weight": 6,
+  "slot": "none",
+  "casterLevel": 8,
+  "aura": "moderate abjuration and evocation",
+  "base": "item/weapon/urumi",
+  "enhancement": 1,
+  "abilities": [
+   "item/weapon-ability/mighty-cleaving"
+  ],
+  "features": [
+   {
+    "name": "Steadfast Urumi",
+    "description": "This weapon consists of a flexible blade attached to a handle by a fine coil of steel, and is favored by tieflings and other outcasts in Jalmeray. This +1 mighty cleaving urumi grants its wielder a deflection bonus to AC equal to the number of enemies within her reach with the urumi (maximum +4). The wielder also gains a +5 competence bonus on Acrobatics checks to move through a threatened area.",
+    "adjustments": {
+     "skills.acrobatics.value[move through threatened area]": {
+      "value": 5,
+      "type": "competence"
+     },
+     "defensiveAbilities": [
+      {
+       "name": "Enemies in reach",
+       "description": "A deflection bonus for each enemy within reach",
+       "adjustments": {
+        "ac": {
+         "value": "{stacks}",
+         "type": "deflection"
+        }
+       },
+       "active": false,
+       "stacks": {
+        "current": 0,
+        "max": 4,
+        "label": "enemies in reach"
+       }
+      }
+     ]
+    },
+    "descriptionOnly": "its +1 mighty cleaving is its parts; the deflection bonus is at most +4"
+   }
+  ]
+ }
+}

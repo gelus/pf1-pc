@@ -1,0 +1,62 @@
+{
+ "id": "item/specific-weapon/pirates-arm",
+ "kind": "item",
+ "name": "Pirate's Arm",
+ "source": {
+  "book": "melee-tactics-toolbox",
+  "page": "25",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Pirate's%20Arm"
+ },
+ "schemaVersion": 1,
+ "text": "**Pirate's Arm**\n\n**Source** Melee Tactics Toolbox pg. 25\n**Aura** moderate transmutation **CL** 7th\n**Slot** none; **Price** 9,905 gp; **Weight** 25 lbs.\n**Description**\nThis heavy arm of stone appears to have been broken off a statue of a well-muscled female warrior at the shoulder. The arm’s wrist serves as a handle, and its fist, clutched around a punching dagger, serves as a pommel. The arm thickens with well-defined musculature all the way to the shoulder. Detailed carvings of tattoos on the stony arm identify the statue as a representation—or perhaps the petrified remains—of a pirate serving under the legendary pirate queen Captain Mastrien Slash.\n\nThe pirate’s arm functions as a +1 seaborne greatclub. Although it is typically immobile, when the wielder is restrained or grappled, the arm flexes to grant her a +4 circumstance bonus on Escape Artist checks and checks to escape a grapple.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, freedom of movement, touch of the sea; **Price** 5,105 gp\n",
+ "facts": {
+  "aura": "moderate transmutation",
+  "cl": "7th",
+  "slot": "none",
+  "price": "9,905 gp",
+  "weight": "25 lbs.",
+  "requirements": "Craft Magic Arms and Armor, freedom of movement, touch of the sea",
+  "cost": "5,105 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Pirate's Arm",
+   "price": 9905.0
+  }
+ ],
+ "data": {
+  "category": "specific-weapon",
+  "price": 9905,
+  "weight": 25,
+  "slot": "none",
+  "casterLevel": 7,
+  "aura": "moderate transmutation",
+  "base": "item/weapon/greatclub",
+  "enhancement": 1,
+  "abilities": [
+   "item/weapon-ability/seaborne"
+  ],
+  "features": [
+   {
+    "name": "Pirate's Arm",
+    "description": "This heavy arm of stone appears to have been broken off a statue of a well-muscled female warrior at the shoulder. The arm’s wrist serves as a handle, and its fist, clutched around a punching dagger, serves as a pommel. The arm thickens with well-defined musculature all the way to the shoulder. Detailed carvings of tattoos on the stony arm identify the statue as a representation—or perhaps the petrified remains—of a pirate serving under the legendary pirate queen Captain Mastrien Slash. The pirate’s arm functions as a +1 seaborne greatclub. Although it is typically immobile, when the wielder is restrained or grappled, the arm flexes to grant her a +4 circumstance bonus on Escape Artist checks and checks to escape a grapple.",
+    "adjustments": {
+     "skills.escape artist.value[restrained]": {
+      "value": 4,
+      "type": "circumstance"
+     },
+     "skills.escape artist.value[grappled]": {
+      "value": 4,
+      "type": "circumstance"
+     },
+     "cmb[escape a grapple]": {
+      "value": 4,
+      "type": "circumstance"
+     }
+    },
+    "descriptionOnly": "its +1 seaborne is its parts"
+   }
+  ]
+ }
+}

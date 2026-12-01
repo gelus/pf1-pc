@@ -1,0 +1,51 @@
+{
+ "Bone Bearer's Cutter": {
+  "data": {
+   "base": "item/weapon/dagger",
+   "enhancement": 1,
+   "abilities": [
+    "item/weapon-ability/wounding"
+   ],
+   "features": [
+    {
+     "name": "Bone Bearer's Cutter",
+     "description": "The bone handle of this +1 wounding dagger is engraved with imagery of fierce beasts. Once per day as a standard action, the dagger can be driven into a target’s appendage by making a melee attack with a –5 penalty. If this attack hits, the dagger drives itself into the bone of the creature, giving the creature a –2 penalty on attacks, damage rolls, and Reflex saves for 1 minute. The dagger can be removed by the target or another adjacent creature with a successful DC 15 Strength check. The dagger also grants a +4 competence bonus on skill checks attempted in conjunction with the Harvest Parts feat.",
+     "adjustments": {
+      "skillCheckBonus[Harvest Parts]": {
+       "value": 4,
+       "type": "competence"
+      },
+      "specialAttack": [
+       {
+        "name": "Drive into Bone",
+        "description": "An attack that drives the dagger into a foe's bone",
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "its +1 wounding is its parts; the attack's –5, the creature's –2 penalties for 1 minute and the DC 15 Strength check are played at the table"
+    }
+   ]
+  }
+ },
+ "Detecting Dart": {
+  "data": {
+   "base": "item/weapon/dart",
+   "features": [
+    {
+     "name": "Detecting Dart",
+     "description": "This tiny dart is made of iron and engraved with runes. The back half of the dart has a colorful tuft of fletching that detaches when the dart is thrown or fired through a blowgun, fluttering to the ground in the user’s space. A successful ranged touch attack with the front half of the dart deals 1 point of damage and embeds the needle-like point into the target’s flesh. The attack causes little pain, and the target only notices the embedded dart with a successful DC 14 Perception check. Removing the dart takes a standard action and deals 1 additional point of damage. Once separated, the back half of the dart detects where the front half is as long as both pieces are within 1 mile of each other. Every hour, the back half gives a distinct hum and its fletching flutters in the direction of the front half for 1 minute. This effect continues for up to 24 hours or until the dart is removed, at which point its magic fades forever. Should a creature eat the flesh of a target with an embedded detecting dart, it has a 50% chance of consuming the dart. Should the dart transfer from one creature to another in this way, the dart’s back half instead tracks the new creature.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its 1 point of damage and DC 14 Perception check are the target's; within 1 mile"
+    }
+   ],
+   "consumable": true
+  }
+ }
+}

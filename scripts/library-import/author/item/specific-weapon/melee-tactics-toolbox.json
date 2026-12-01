@@ -1,0 +1,271 @@
+{
+ "Akitonian Blade": {
+  "data": {
+   "base": "item/weapon/bill",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Akitonian Blade",
+     "description": "This delicate-looking +1 bill imparts to its wielder the grace and agility of one born in the low gravity of the red planet Akiton. When holding the blade, the wielder triples the result of any Acrobatics checks to determine how far she can jump. In addition, a successful DC 15 Acrobatics check allows the wielder to negate any damage from the first 30 feet of falling damage and converts any damage from the second 30 feet to nonlethal damage.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 is its enhancement; its tripled jump distance and the DC 15 Acrobatics check against 30 feet of falling are played at the table"
+    }
+   ]
+  }
+ },
+ "Dakak's Tusks": {
+  "data": {
+   "base": "item/weapon/heavy-pick",
+   "enhancement": 1,
+   "abilities": [
+    "item/weapon-ability/vicious"
+   ],
+   "features": [
+    {
+     "name": "Dakak's Tusks",
+     "description": "Containing the bound essence of a troll warlord, this matched pair of +1 vicious heavy picks rends flesh with horrifying efficiency. Each pick is a darkwood shaft pierced by a weathered tusk. The ends of the picks are connected with a cord of dried sinew. This cord is long enough that the picks can be wielded with one in each hand. A wielder holding only one of the picks can recover its mate with a swift action as though the unattended pick were on a weapon cord. If the wielder hits an opponent with both picks in the same round, the picks additionally deal 1d4 points of bleed damage.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 vicious is its parts (each of the pair); the 1d4 bleed damage when both hit"
+    }
+   ]
+  }
+ },
+ "Dinosaur-Killer": {
+  "data": {
+   "base": "item/weapon/boar-spear",
+   "enhancement": 1,
+   "abilities": [
+    "item/weapon-ability/bane"
+   ],
+   "features": [
+    {
+     "name": "Dinosaur-Killer",
+     "description": "This +1 animal-bane boar spear has a wide crossbar engraved with symbols depicting an open hand. The boar spear increases the shield bonus to AC against a charging opponent hit with the spear by 2. If the dinosaur-killer is set against a charging foe and hits that foe, the wielder can attempt a bull rush combat maneuver check against the charging opponent as an immediate action after the charge attack is resolved. This combat maneuver doesn’t provoke attacks of opportunity.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 animal-bane is its parts; the shield bonus increased by 2 against a charger hit and its bull rush are played at the table; its bane's foe is {choice:foe}"
+    }
+   ]
+  },
+  "choices": [
+   {
+    "id": "foe",
+    "kind": "text",
+    "label": "its designated foe",
+    "options": [
+     "animals"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "choices": {
+     "foe": "animals"
+    },
+    "name": "Dinosaur-Killer",
+    "expect": {}
+   }
+  ]
+ },
+ "Diplomat's Traveling Stick": {
+  "data": {
+   "base": "item/weapon/sword-cane",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Diplomat's Traveling Stick",
+     "description": "The blade of this +1 sword cane is sheathed within a polished oaken cane bearing a brass head in the shape of clasped hands. When sheathed, the diplomat’s traveling stick grants the wielder a +3 competence bonus on Diplomacy checks. Once per day as part of an action to draw the blade, the wielder can attempt an Intimidate check to demoralize all foes within 30 feet who can see or hear him.",
+     "adjustments": {
+      "skills.diplomacy.value[sheathed]": {
+       "value": 3,
+       "type": "competence"
+      },
+      "specialAttack": [
+       {
+        "name": "Demoralize All",
+        "description": "Demoralize all foes within 30 feet when drawing it",
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "its +1 is its enhancement"
+    }
+   ]
+  }
+ },
+ "Goad of Obedience": {
+  "data": {
+   "base": "item/weapon/ankus",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Goad of Obedience",
+     "description": "This +1 ankus (see page 18) grants the wielder a +2 competence bonus on wild empathy checks. Five times per day, the wielder can make a touch attack with the goad of obedience against any animal as a standard action. On a hit, the animal must succeed at a DC 11 Will save or be charmed by the wielder, as charm animal. An animal that successfully saves against this effect can’t be charmed by the goad of obedience for 24 hours. In addition, once per day as an immediate action, the wielder can paralyze an animal hit by the goad of obedience, as hold animal (Will DC 13 negates).",
+     "adjustments": {
+      "amounts.wild empathy": 2,
+      "specialAttack": [
+       {
+        "name": "Charm Animal",
+        "description": "A touch attack that charms an animal",
+        "adjustments": {},
+        "charges": {
+         "total": 5,
+         "current": 5,
+         "per": "day",
+         "label": "uses"
+        }
+       },
+       {
+        "name": "Hold Animal",
+        "description": "Paralyze an animal hit",
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its +1 is its enhancement; its +2 competence bonus on wild empathy checks is an amount of wild empathy, with no bonus type; the DC 11 and DC 13 Will saves are the animal's"
+    }
+   ]
+  }
+ },
+ "Hourglass Quarterstaff": {
+  "data": {
+   "base": "item/weapon/quarterstaff",
+   "enhancement": 1,
+   "abilities": [
+    "item/weapon-ability/disruption"
+   ],
+   "features": [
+    {
+     "name": "Hourglass Quarterstaff",
+     "description": "This +1 disruption/+1 invigorating quarterstaff is a sturdy shaft of yew with heavy metal rings at each end. The quarterstaff is thinner in the center than at the ends, giving it the appearance of a very elongated hourglass. The wielder of the hourglass quarterstaff can use threefold aspect once each day, but this spell expires if the hourglass quarterstaff leaves the wielder’s hand for more than 1 minute. The wielder instantly knows the age step of any humanoid creature she views; for most creatures, this is young, adult, middle age, old, or venerable. This ability penetrates mundane disguises but not illusions or magical disguises. For example, the wielder would identify a middle-aged halfling masquerading as a human child as middle-aged, but would identify a doppelganger in the form of an old woman as old.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 disruption is its parts and the other end's +1 invigorating a part the item does not keep yet; knowing a humanoid's age step",
+     "sla": {
+      "spells": [
+       {
+        "name": "Threefold Aspect",
+        "uses": 1
+       }
+      ],
+      "casterLevel": 14
+     }
+    }
+   ]
+  }
+ },
+ "Husk Dart": {
+  "data": {
+   "base": "item/weapon/wushu-dart",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Husk Dart",
+     "description": "This thick metal +2 wushu dart has a ring at its base tied with a short ribbon of green silk. If the wielder confirms a critical hit against a living creature with the husk dart, the creature is stricken with an insatiable hunger, as feast of ashes (Fortitude DC 16 negates). If the creature fails its saving throw, the husk dart’s wielder gains 2d6 temporary hit points that last up to 24 hours and is nourished as though he had just eaten a normal meal; a wielder with the ki pool class feature also regains 1 ki point.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +2 is its enhancement; feast of ashes (Fortitude DC 16) on a critical hit, and the 2d6 temporary hit points and 1 ki point gained then, are played at the table"
+    }
+   ]
+  }
+ },
+ "Infecting Spike": {
+  "skip": "an armor add-on (it gives +2 armor spikes to the armor it attaches to): a specific item cannot be an add-on, and its base would be armor spikes, an add-on"
+ },
+ "Leng Flail": {
+  "data": {
+   "base": "item/weapon/heavy-flail",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Leng Flail",
+     "description": "The immense and inscrutable Leng spiders are known to construct makeshift flails by linking nearby debris, such as rocks or skulls, with their own extruded web fibers. Although this organic webbing typically degrades over time, skillful alchemy can preserve one of these weapons indefinitely. A lesser Leng flail is a +1 heavy flail that allows its wielder to use spider climb at will. Much less common are greater Leng flails, which are +2 throwing heavy flails that have the same spider climb ability of the lesser flail. In addition, when the wielder of a greater Leng flail confirms a critical hit against a creature, the target suffers horrific hallucinations for 1d4 rounds, becoming confused (Will DC 19 negates). This is a mind-affecting effect.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 (a greater one's +2 throwing) is its enhancement; spider climb at will; a greater one's 1d4 rounds of confusion (Will DC 19) on a critical hit",
+     "sla": {
+      "spells": [
+       {
+        "name": "Spider Climb"
+       }
+      ],
+      "casterLevel": 6
+     }
+    }
+   ]
+  },
+  "examples": [
+   {
+    "choices": {},
+    "name": "Leng Flail",
+    "expect": {}
+   }
+  ]
+ },
+ "Pirate's Arm": {
+  "data": {
+   "base": "item/weapon/greatclub",
+   "enhancement": 1,
+   "abilities": [
+    "item/weapon-ability/seaborne"
+   ],
+   "features": [
+    {
+     "name": "Pirate's Arm",
+     "description": "This heavy arm of stone appears to have been broken off a statue of a well-muscled female warrior at the shoulder. The arm’s wrist serves as a handle, and its fist, clutched around a punching dagger, serves as a pommel. The arm thickens with well-defined musculature all the way to the shoulder. Detailed carvings of tattoos on the stony arm identify the statue as a representation—or perhaps the petrified remains—of a pirate serving under the legendary pirate queen Captain Mastrien Slash. The pirate’s arm functions as a +1 seaborne greatclub. Although it is typically immobile, when the wielder is restrained or grappled, the arm flexes to grant her a +4 circumstance bonus on Escape Artist checks and checks to escape a grapple.",
+     "adjustments": {
+      "skills.escape artist.value[restrained]": {
+       "value": 4,
+       "type": "circumstance"
+      },
+      "skills.escape artist.value[grappled]": {
+       "value": 4,
+       "type": "circumstance"
+      },
+      "cmb[escape a grapple]": {
+       "value": 4,
+       "type": "circumstance"
+      }
+     },
+     "descriptionOnly": "its +1 seaborne is its parts"
+    }
+   ]
+  }
+ },
+ "Riddling Khopesh": {
+  "data": {
+   "base": "item/weapon/khopesh",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Riddling Khopesh",
+     "description": "This +1 khopesh has a handle in the shape of an elongated sphinx, with the sphinx’s serene face as the pommel of the sword. Once per day, the wielder can attempt to answer a series of riddles posed telepathically by the khopesh over 10 minutes. At the end of that time, if the wielder succeeds at a DC 15 Intelligence check (the wielder can’t take 10 or 20 on this check), the sword’s enhancement bonus increases by 1 for the next 24 hours as long as it is wielded by the creature who correctly answered its riddles. If the result of the Intelligence check is 20 or more, the wielder can also add the flaming, ghost touch, or keen special weapon ability to the weapon for 24 hours.",
+     "adjustments": {
+      "specialAttack": [
+       {
+        "name": "Riddles",
+        "description": "Answer riddles for a better enhancement",
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its +1 is its enhancement; the DC 15 Intelligence check, its 1 more enhancement for 24 hours and the ability a 20 or more adds"
+    }
+   ]
+  }
+ }
+}

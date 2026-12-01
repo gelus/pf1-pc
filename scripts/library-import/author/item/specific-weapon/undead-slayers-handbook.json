@@ -1,0 +1,96 @@
+{
+ "Axe of Forced Life": {
+  "data": {
+   "base": "item/weapon/battleaxe",
+   "enhancement": 3,
+   "features": [
+    {
+     "name": "Axe of Forced Life",
+     "description": "This +3 battleaxe has a well-worn haft and a blackened blade etched with an ouroboros. An axe of forced life briefly disrupts the damage reduction of undead creatures. Once per round when the wielder strikes an undead creature that has DR/bludgeoning, DR/good, DR/magic, or DR/piercing, the wielder can reduce the target’s damage reduction by 5 points (to a minimum of 0). This effect lasts for 1 round, and reduces only the types of damage reduction listed. On a confirmed critical hit, the wielder may reduce the target’s damage reduction by up to 15 points. The effects of multiple axes of forced life don’t stack, and the effects of an axe of forced life do not stack with the effects of a negating weapon. Once per day as a move action, the wielder of an axe of forced life may cause life energy to course through the weapon for 1 minute. Doing so causes the axe’s ouroboros to shed light as a candle. Thereafter, the first undead creature struck by the axe must succeed at a DC 17 Will save or lose the benefits of all forms of damage reduction it possesses except DR/epic for 1 round.",
+     "adjustments": {
+      "specialAttack": [
+       {
+        "name": "Life Energy",
+        "description": "The first undead struck loses its damage reduction",
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its +3 is its enhancement; the undead's DR reduced by 5 (15 on a critical hit) and its DC 17 Will save are the target's"
+    }
+   ]
+  }
+ },
+ "Lady's Spiral": {
+  "data": {
+   "base": "item/weapon/whip",
+   "enhancement": 1,
+   "abilities": [
+    "item/weapon-ability/ghost-touch",
+    "item/weapon-ability/bane"
+   ],
+   "features": [
+    {
+     "name": "Lady's Spiral",
+     "description": "This heavy whip features Pharasmin imagery on its silver handle. The Lady’s spiral is a +1 ghost touch undead-bane whip that deals lethal damage to undead creatures regardless of their armor bonus or natural armor bonus. In addition, the handle of a Lady’s spiral can be wielded as a +1 silver stake. This stake has the same statistics and properties as a wooden stake, except it is made of silver and thus overcomes DR/silver. Though it’s effectively two weapons in one, a Lady’s spiral is not a double weapon and cannot be wielded as one.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 ghost touch undead-bane is its parts; lethal damage to undead, and its handle a +1 silver stake; its bane's foe is {choice:foe}"
+    }
+   ]
+  },
+  "choices": [
+   {
+    "id": "foe",
+    "kind": "text",
+    "label": "its designated foe",
+    "options": [
+     "undead"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "choices": {
+     "foe": "undead"
+    },
+    "name": "Lady's Spiral",
+    "expect": {}
+   }
+  ]
+ },
+ "Master's Woe Stiletto": {
+  "data": {
+   "base": "item/weapon/dagger",
+   "madeOf": "item/material/living-steel",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Master's Woe Stiletto",
+     "description": "The black-lacquered handle of this slender blade is inlaid with the image of a broken skull. A master’s woe stiletto is a +1 living steel dagger that allows its wielder to weaken a would-be necromancer’s control over the undead. Three times per day when the wielder successfully strikes a target with the stiletto, the wielder can activate the stiletto as a free action to force the target to attempt a DC 13 Will save. On a failure, the number of undead creatures the target can control through spells like animate dead or feats like Command Undead is reduced by 6 Hit Dice (to a minimum of 1 HD). Any excess undead become uncontrolled, but their former controller may choose which creatures are released. This effect lasts for 3 hours and cannot be dispelled, though it can be removed by remove curse, break enchantment, or similar effects. Any uncontrolled undead remain uncontrolled when the effect ends.",
+     "adjustments": {
+      "specialAttack": [
+       {
+        "name": "Woe",
+        "description": "Weaken a creature's control of undead",
+        "adjustments": {},
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its +1 living steel is its parts; the DC 13 Will save and 6 Hit Dice"
+    }
+   ]
+  }
+ }
+}

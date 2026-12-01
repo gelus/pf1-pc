@@ -1,0 +1,59 @@
+{
+ "Infested Bandages": {
+  "data": {
+   "base": "item/weapon/handwraps",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Infested Bandages",
+     "description": "Originally invented by a wandering Deskaran priest and serial killer, these pale, worn-looking +1 handwraps have become popular among those interested in gruesome yet versatile weapons. As a swift action, the wielder can summon clouds of vermin to land on her hands, covering her fists in living gauntlets of squirming, chitinous insects. The insects do not harm the wielder and can be dismissed with another swift action. While the wielder’s hands are covered in vermin, she gains a +5 competence bonus on Intimidate checks, and her unarmed strikes with her fists deal full damage to swarms, regardless of the swarms’ immunity to weapon damage (if any, although damage reduction applies as normal). In addition, three times per day as an immediate action upon succeeding at an attack with the infested bandages, the wielder can transfer some of the insects from her hands to the target. The target must succeed at a DC 16 Fortitude saving throw or be nauseated for 1 round.",
+     "adjustments": {
+      "specialQuality": [
+       {
+        "name": "Vermin Fists",
+        "description": "Fists covered in vermin",
+        "adjustments": {
+         "skills.intimidate.value": {
+          "value": 5,
+          "type": "competence"
+         }
+        },
+        "active": false
+       }
+      ]
+     },
+     "descriptionOnly": "its +1 is its enhancement; full damage to swarms"
+    }
+   ]
+  }
+ },
+ "Secure Sheath": {
+  "skip": "a sheath, no weapon: it has no weapon base"
+ },
+ "Wandering Punishment": {
+  "data": {
+   "base": "item/weapon/tetsubo",
+   "enhancement": 3,
+   "features": [
+    {
+     "name": "Wandering Punishment",
+     "description": "The oni of Chu Ye grant these +3 tetsubos to loyal human servants, who use them to enforce the oni’s will throughout the nation in spite of the Steel Dictate limiting their involvement. The wielder of a wandering punishment can, as a standard action, assume the appearance of an oni of her size as though under the effects of alter self. This transformation does not affect her ability scores and lasts as long as the weapon is held in one or both hands. Once per day, the wielder can also grow in stature as per enlarge person, taking on the form of a larger oni in the process. This growth lasts 10 minutes or until the wielder drops the wandering punishment. Once per day while enlarged, the wielder can deliver an awesome blow. As a standard action, the wielder can attempt a free bull rush combat maneuver check as part of a standard attack with a wandering punishment. She can’t move with her target if this combat maneuver succeeds.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +3 is its enhancement; an oni's appearance while held, 10 minutes enlarged",
+     "sla": {
+      "spells": [
+       {
+        "name": "Alter Self"
+       },
+       {
+        "name": "Enlarge Person",
+        "uses": 1
+       }
+      ],
+      "casterLevel": 15
+     }
+    }
+   ]
+  }
+ }
+}

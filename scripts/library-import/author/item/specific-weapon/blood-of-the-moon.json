@@ -1,0 +1,41 @@
+{
+ "Trident of the Storm Captain": {
+  "data": {
+   "base": "item/weapon/trident",
+   "enhancement": 4,
+   "abilities": [
+    "item/weapon-ability/shock"
+   ],
+   "features": [
+    {
+     "name": "Trident of the Storm Captain",
+     "description": "This +4 shock trident is carved from fish-bone and its points are shark teeth. The wielder gains a +4 competence bonus on Profession (sailor) and Swim checks as long as it is held in hand. Once per day, the wielder can utter a command word to create one of the following effects: vortex (Pathfinder RPG Advanced Player’s Guide 254) or control weather. If the wielder uses a polymorph or supernatural effect to take the shape of a creature with a natural bite attack, the trident of the storm captain vanishes and the wielder’s bite attack gains a +4 enhancement bonus until the shapechanging effect ends and the trident reappears. The wielder cannot use the trident’s other abilities while shapechanged.",
+     "adjustments": {
+      "skills.profession.subSkills.sailor.value": {
+       "value": 4,
+       "type": "competence"
+      },
+      "skills.swim.value": {
+       "value": 4,
+       "type": "competence"
+      },
+      "specialAttack": [
+       {
+        "name": "Storm",
+        "description": "Vortex (Advanced Player's Guide 254) or control weather",
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "its +4 shock is its parts; the +4 to a shapechanged bite is told at the table; vortex or control weather is picked in play"
+    }
+   ]
+  }
+ }
+}

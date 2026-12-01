@@ -1,0 +1,98 @@
+{
+ "Duelist's Comate": {
+  "data": {
+   "base": "item/weapon/rapier",
+   "enhancement": 2,
+   "abilities": [
+    "item/weapon-ability/countering",
+    "item/weapon-ability/dueling"
+   ],
+   "features": [
+    {
+     "name": "Duelist's Comate",
+     "description": "This +2 countering dueling rapier is particularly well balanced, and features a stout steel ball on the pommel. Three times per day, the wielder can make a surprise melee attack with the pommel as a swift action, as if proficient with the attack and at her normal attack bonus. The attack deals 1d6+2 points of bludgeoning damage, and the critical multiplier is 20/×2.",
+     "adjustments": {
+      "specialAttack": [
+       {
+        "name": "Pommel Strike",
+        "description": "A surprise attack with the pommel",
+        "adjustments": {},
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its +2 countering dueling is its parts; the pommel's 1d6+2 bludgeoning damage, 20/×2"
+    }
+   ]
+  }
+ },
+ "Headsman's Blade": {
+  "data": {
+   "base": "item/weapon/greatsword",
+   "enhancement": 1,
+   "abilities": [
+    "item/weapon-ability/keen"
+   ],
+   "features": [
+    {
+     "name": "Headsman's Blade",
+     "description": "This scalpel-sharp greatsword has a simple black handle and crosspiece, and is made of unusually dark steel etched with an organic wave pattern. Once per day, the wielder of this +1 keen greatsword can attempt to assassinate a target, per the slayer advanced talent of the same name. If the wielder is not a slayer, he must spend a full-round action studying the target before attempting the assassination, and the target’s DC to avoid death is 15. In the hands of a slayer, the sword’s enhancement bonus on attack rolls is 2 better against a studied target, and the DC to avoid death from an assassination attempt increases by 2. Additionally, if the assassination attempt is successful, the target is decapitated instead of merely slain.",
+     "adjustments": {
+      "specialAttack": [
+       {
+        "name": "Assassinate",
+        "description": "Assassinate, as the slayer advanced talent",
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its +1 keen is its parts; the DC 15, a slayer's 2 better against a studied target and DC 2 higher"
+    }
+   ]
+  }
+ },
+ "Rapier of Battlefield Movement": {
+  "data": {
+   "base": "item/weapon/rapier",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Rapier of Battlefield Movement",
+     "description": "This +2 rapier has elegant lines and a stylish basket hilt. The wielder of this weapon gains a +5 competence bonus on Acrobatics checks made to move through an enemy’s threatened area or through its space. As a swift action after hitting with a melee attack using this weapon, the wielder can spend 1 panache point to move 10 feet without provoking attacks of opportunity.",
+     "adjustments": {
+      "skills.acrobatics.value[move through threatened area]": {
+       "value": 5,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "its +2 is its enhancement; 10 feet moved for a panache point"
+    }
+   ]
+  }
+ },
+ "Swashbuckler's Rapier": {
+  "data": {
+   "base": "item/weapon/rapier",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Swashbuckler's Rapier",
+     "description": "This +1 rapier has the nondescript, clean lines of a practice foil. The wielder can spend 1 panache point as a swift action to give the rapier the bane special ability for 1 round, and can pick any subtype of humanoids as the designated foe.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 is its enhancement; bane against a subtype of humanoids for 1 round, for a panache point"
+    }
+   ]
+  }
+ }
+}

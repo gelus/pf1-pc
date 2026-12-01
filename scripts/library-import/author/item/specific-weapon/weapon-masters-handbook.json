@@ -1,0 +1,172 @@
+{
+ "Cailean Fighting Tankard": {
+  "data": {
+   "base": "item/weapon/light-hammer",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Cailean Fighting Tankard",
+     "description": "This steel tankard functions as a +1 light hammer. Worshipers of Cayden Cailean are automatically proficient with it. The interior of the tankard contains six identical extradimensional spaces. Each space can hold 1 dose of a different potable liquid of up to 1/2 cubic foot in volume (including potions, but not poisons). Liquid never sloshes out of the these spaces accidentally (though it often appears ready to do so), and when the wielder drinks from the tankard, it provides the drink from the desired extradimensional pocket (or a random pocket, if the wielder has no preference).",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 is its enhancement; six doses of drink in its spaces; proficiency for worshipers of Cayden Cailean"
+    }
+   ]
+  }
+ },
+ "Crusader's Longsword": {
+  "data": {
+   "base": "item/weapon/longsword",
+   "madeOf": "item/material/cold-iron",
+   "enhancement": 1,
+   "abilities": [
+    "item/weapon-ability/holy",
+    "item/weapon-ability/bane"
+   ],
+   "features": [
+    {
+     "name": "Crusader's Longsword",
+     "description": "This +1 cold iron holy demon-bane longsword is marked with the symbol of Iomedae. Whenever the wielder uses the divine bond ability or sacred weapon ability to enhance it, a crusader’s longsword increases the points of enhancement bonus she has to spend on its abilities by 1.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 cold iron holy demon-bane is its parts; its 1 more point to spend with divine bond or sacred weapon; its bane's foe is {choice:foe}"
+    }
+   ]
+  },
+  "choices": [
+   {
+    "id": "foe",
+    "kind": "text",
+    "label": "its designated foe",
+    "options": [
+     "outsiders (demon)"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "choices": {
+     "foe": "outsiders (demon)"
+    },
+    "name": "Crusader's Longsword",
+    "expect": {}
+   }
+  ]
+ },
+ "Shieldmarshal's Pistol": {
+  "data": {
+   "base": "item/weapon/double-barreled-pistol",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Shieldmarshal's Pistol",
+     "description": "This +1 double-barreled pistol contains a single grit feat from the following list: Deft Shootist Deed, Fabulist (Pathfinder Player Companion: Champions of Balance 19), Gun Twirling (Champions of Balance 19), Leaping Shot Deed, No Name, and Ricochet Shot Deed. Anyone who wields or carries the shieldmarshal’s pistol and meets the feat’s prerequisites gains the feat’s benefit. The wielder can’t use the pistol’s feat to meet prerequisites.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 is its enhancement; the grit feat {choice:feat} (Champions of Balance 19) is gained while it is carried, if its prerequisites are met"
+    }
+   ]
+  },
+  "choices": [
+   {
+    "id": "feat",
+    "kind": "text",
+    "label": "the grit feat it holds",
+    "options": [
+     "Deft Shootist Deed",
+     "Fabulist",
+     "Gun Twirling",
+     "Leaping Shot Deed",
+     "No Name",
+     "Ricochet Shot Deed"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "choices": {
+     "feat": "No Name"
+    },
+    "name": "Shieldmarshal's Pistol",
+    "expect": {}
+   }
+  ]
+ },
+ "Spear of the Honored Ancestors": {
+  "data": {
+   "base": "item/weapon/spear",
+   "enhancement": 1,
+   "abilities": [
+    "item/weapon-ability/ghost-touch"
+   ],
+   "features": [
+    {
+     "name": "Spear of the Honored Ancestors",
+     "description": "When the wielder of this glimmering +1 ghost touch spear enters a rage, she can drum the spear against a shield or the ground as a swift action. If she does, colorful lights dance around the spear and the wielder can choose to gain the benefit of guidance, grant the touched shield the ghost touch special ability, or grant the spear the returning special ability. The chosen benefit lasts for the duration of the rage.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 ghost touch is its parts; guidance, ghost touch on a shield or returning for a rage"
+    }
+   ]
+  }
+ },
+ "Valorous Blade": {
+  "data": {
+   "base": "item/weapon/scimitar",
+   "enhancement": 1,
+   "abilities": [
+    "item/weapon-ability/valiant"
+   ],
+   "features": [
+    {
+     "name": "Valorous Blade",
+     "description": "Once per day within 1 minute of using this +1 valiant scimitar to kill or knock unconscious a foe, as a standard action, the wielder can inspire all allies within 60 feet who can see her. Those allies gain a +2 morale bonus on attack rolls, skill checks, and saving throws for 10 minutes.",
+     "adjustments": {
+      "specialAttack": [
+       {
+        "name": "Inspire",
+        "description": "Allies within 60 feet gain a morale bonus for 10 minutes",
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its +1 valiant is its parts; the allies' +2 morale bonus"
+    }
+   ]
+  }
+ },
+ "Windreader's Bow": {
+  "data": {
+   "base": "item/weapon/composite-longbow",
+   "enhancement": 1,
+   "abilities": [
+    "item/weapon-ability/adaptive",
+    "item/weapon-ability/seeking"
+   ],
+   "features": [
+    {
+     "name": "Windreader's Bow",
+     "description": "Whenever an arrow fired from this +1 adaptive seeking composite longbow damages the wielder’s favored enemy or studied target (as per the ranger and slayer class features, respectively), in addition to its normal effects, it also deals 2 points of bleed damage. As long as the bleed effect continues, the wielder can sense that foe’s approximate direction and distance twice per day by smelling the wind as a standard action.",
+     "adjustments": {
+      "specialAttack": [
+       {
+        "name": "Smell the Wind",
+        "description": "Sense a bleeding foe's direction and distance",
+        "adjustments": {},
+        "charges": {
+         "total": 2,
+         "current": 2,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its +1 adaptive seeking is its parts; the 2 points of bleed damage to a favored enemy or studied target"
+    }
+   ]
+  }
+ }
+}

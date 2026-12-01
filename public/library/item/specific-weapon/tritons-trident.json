@@ -1,0 +1,75 @@
+{
+ "id": "item/specific-weapon/tritons-trident",
+ "kind": "item",
+ "name": "Triton's Trident",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "163",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Triton's%20Trident"
+ },
+ "schemaVersion": 1,
+ "text": "**Triton's Trident**\n\n**Source** Ultimate Equipment pg. 163\n**Aura** moderate evocation **CL** 6th\n**Slot** none; **Price** 15,065 gp; **Weight** 4 lbs.\n**Description**\nThis curve-tined +1 monstrous humanoid bane trident is etched with a pattern of alternating scales and shells. A triton’s trident can unleash a hydraulic push three times per day, once from each tine; alternatively, their power can be combined to release a single hydraulic torrent once per day. The CMB for either effect is +6.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, hydraulic push, hydraulic torrent, summon monster I; **Price** 7,690 gp\n",
+ "facts": {
+  "aura": "moderate evocation",
+  "cl": "6th",
+  "slot": "none",
+  "price": "15,065 gp",
+  "weight": "4 lbs.",
+  "requirements": "Craft Magic Arms and Armor, hydraulic push, hydraulic torrent, summon monster I",
+  "cost": "7,690 gp"
+ },
+ "choices": [
+  {
+   "id": "foe",
+   "kind": "text",
+   "label": "its designated foe",
+   "options": [
+    "monstrous humanoids"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "choices": {
+    "foe": "monstrous humanoids"
+   },
+   "name": "Triton's Trident",
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "specific-weapon",
+  "price": 15065,
+  "weight": 4,
+  "slot": "none",
+  "casterLevel": 6,
+  "aura": "moderate evocation",
+  "base": "item/weapon/trident",
+  "enhancement": 1,
+  "abilities": [
+   "item/weapon-ability/bane"
+  ],
+  "features": [
+   {
+    "name": "Triton's Trident",
+    "description": "This curve-tined +1 monstrous humanoid bane trident is etched with a pattern of alternating scales and shells. A triton’s trident can unleash a hydraulic push three times per day, once from each tine; alternatively, their power can be combined to release a single hydraulic torrent once per day. The CMB for either effect is +6.",
+    "adjustments": {
+     "specialAttack": [
+      {
+       "name": "Hydraulic Push",
+       "description": "A hydraulic push from a tine (or one hydraulic torrent a day)",
+       "adjustments": {},
+       "charges": {
+        "total": 3,
+        "current": 3,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     ]
+    },
+    "descriptionOnly": "no path: its +1 monstrous humanoid bane is its parts; the CMB +6 of its effects is its own; its bane's foe is {choice:foe}"
+   }
+  ]
+ }
+}

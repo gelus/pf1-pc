@@ -1,0 +1,115 @@
+{
+ "Pale Maiden": {
+  "data": {
+   "base": "item/weapon/longsword",
+   "enhancement": 3,
+   "features": [
+    {
+     "name": "Pale Maiden",
+     "description": "This +3 longsword is a variant luck blade (Pathfinder RPG Ultimate Equipment 157). It grants its wielder a +1 luck bonus on all saving throws. Once per day, its possessor can reroll one d20 roll that he just made, before the results of the original roll are revealed. He must take the results of the reroll, even if they are worse. This reroll power is an extraordinary ability. Finally, Pale Maiden can hold up to three wishes, as a luck blade. When the last wish is used, Pale Maiden remains a +3 longsword, still grants the +1 luck bonus on saving throws, and still grants the daily use of its reroll power.",
+     "adjustments": {
+      "savingThrowBonus": {
+       "value": 1,
+       "type": "luck"
+      },
+      "specialQuality": [
+       {
+        "name": "Reroll",
+        "description": "Reroll a d20 roll just made",
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       },
+       {
+        "name": "Wishes",
+        "description": "Wishes it holds",
+        "adjustments": {},
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "none",
+         "label": "wishes"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "its +3 is its enhancement; a variant luck blade (Ultimate Equipment 157)"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "choices": {},
+    "name": "Pale Maiden",
+    "expect": {}
+   }
+  ]
+ },
+ "Talmandor Blade": {
+  "data": {
+   "base": "item/weapon/longsword",
+   "madeOf": "item/material/mithral",
+   "enhancement": 2,
+   "abilities": [
+    "item/weapon-ability/holy"
+   ],
+   "features": [
+    {
+     "name": "Talmandor Blade",
+     "description": "This +2 holy mithral longsword continually sheds light as the spell. While wielded, the Talmandor Blade grants the wielder low-light vision (or darkvision 60 feet, if the wielder already has low-light vision) and a +4 bonus on Perception checks. Additionally, the sword grants a +4 sacred bonus on saving throws against paralysis and petrification spells and effects.",
+     "adjustments": {
+      "senses.low-light vision": 0,
+      "skills.perception.value": 4,
+      "savingThrowBonus[paralysis]": {
+       "value": 4,
+       "type": "sacred"
+      },
+      "savingThrowBonus[petrification]": {
+       "value": 4,
+       "type": "sacred"
+      }
+     },
+     "descriptionOnly": "its +2 holy mithral is its parts; darkvision 60 feet instead for a wielder with low-light vision already is told at the table"
+    }
+   ]
+  }
+ },
+ "Tigress's Strand": {
+  "data": {
+   "base": "item/weapon/scorpion-whip",
+   "enhancement": 1,
+   "abilities": [
+    "item/weapon-ability/dueling"
+   ],
+   "features": [
+    {
+     "name": "Tigress's Strand",
+     "description": "This unusual whip is made of spider silk hardened to the consistency of cartilage and studded with bear claws. Tigress’s Strand acts as +1 dueling scorpion whip. Tigress’s Strand also provides a +4 bonus on saving throws against the effects of web and similar spells as well as against web special attacks (such as from spiders or aranea).",
+     "adjustments": {
+      "savingThrowBonus[web]": 4
+     },
+     "descriptionOnly": "its +1 dueling is its parts"
+    }
+   ]
+  }
+ },
+ "Trailwalker": {
+  "data": {
+   "base": "item/weapon/bladed-scarf",
+   "madeOf": "item/material/mithral",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Trailwalker",
+     "description": "This +1 mithral bladed scarf is unusually long and ornate, patched and expanded over several generations into a garish collection of colors and stitching in the shapes of Varisian names and stylized map icons. Because of its extra length and magically enhanced balance and accuracy, when the wielder makes a full attack with Trailwalker, he can strike foes with it as if the item had the reach quality and still attack opponents adjacent to the wielder. This doesn't expand the wielder's reach for any attacks beyond those made as part of the full attack (such as attacks of opportunity). Once per day as a standard action, Trailwalker's wielder can whirl the scarf through the air and teleport as though using dimension door. The wielder can't transport other creatures with this ability. If this ability is used to take the wielder from one spot on a road or trail to another spot on that or a connected road or trail (even if the connection is lengthy or indirect), this is a move action instead.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 mithral is its parts; its reach in a full attack, and its teleport once a day"
+    }
+   ]
+  }
+ }
+}

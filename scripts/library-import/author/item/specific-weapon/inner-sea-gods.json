@@ -1,0 +1,599 @@
+{
+ "Black Alibi": {
+  "data": {
+   "base": "item/weapon/short-sword",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Black Alibi",
+     "description": "The blade of this +1 short sword appears to be nothing more than a shadow, but is quite solid and as sharp as steel. Five times per day, the wielder can as a move action create a featureless black “mask” of illusory cloth on the face of a willing target he touches. This mask obscures the wearer’s identity and lasts for 10 minutes. Once per day, the wielder can activate the sword as a swift action; 1 minute afterward, the sword completely erases the wielder’s memory of the previous minute (as if using modify memory).",
+     "adjustments": {
+      "specialAttack": [
+       {
+        "name": "Black Mask",
+        "description": "An illusory mask on a willing target",
+        "adjustments": {},
+        "charges": {
+         "total": 5,
+         "current": 5,
+         "per": "day",
+         "label": "uses"
+        }
+       },
+       {
+        "name": "Forget",
+        "description": "Erase the wielder's memory of the previous minute",
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its +1 is its enhancement"
+    }
+   ]
+  }
+ },
+ "Blade of Three Fancies": {
+  "data": {
+   "base": "item/weapon/glaive",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Blade of Three Fancies",
+     "description": "Three colorful silk ribbons tied at the base of this elegant, ornately chased +1 glaive flutter gracefully with every movement and never seem to get dirty. The glaive grants a +4 sacred bonus on one Perform skill (chosen when the weapon is created). The wielder retains this bonus so long as the weapon remains within 10 feet, which allows two-handed instruments to be played. Additionally, once per day the wielder may use color spray.",
+     "adjustments": {
+      "skills.perform.subSkills.{choice:perform}.value": {
+       "value": 4,
+       "type": "sacred"
+      }
+     },
+     "descriptionOnly": "its +1 is its enhancement; the bonus within 10 feet",
+     "sla": {
+      "spells": [
+       {
+        "name": "Color Spray",
+        "uses": 1
+       }
+      ],
+      "casterLevel": 3
+     }
+    }
+   ]
+  },
+  "choices": [
+   {
+    "id": "perform",
+    "kind": "text",
+    "label": "its Perform skill",
+    "options": [
+     "act",
+     "comedy",
+     "dance",
+     "keyboard instruments",
+     "oratory",
+     "percussion instruments",
+     "sing",
+     "string instruments",
+     "wind instruments"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "choices": {
+     "perform": "dance"
+    },
+    "name": "Blade of Three Fancies",
+    "expect": {}
+   }
+  ]
+ },
+ "Bloodlight": {
+  "data": {
+   "base": "item/weapon/greatsword",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Bloodlight",
+     "description": "This wicked-looking +1 greatsword is engraved with glowing Ulfen runes that spell out a Gorumite battle song. When wielded, the blade sheds light as a candle. Once per day, the wielder can use rage (self only). The runes shine with a murderous red light, equivalent to a torch, whenever the rage ability is active and for 1 round whenever the weapon is used to deal damage to a living creature.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 is its enhancement; rage on the wielder only",
+     "sla": {
+      "spells": [
+       {
+        "name": "Rage",
+        "uses": 1
+       }
+      ],
+      "casterLevel": 3
+     }
+    }
+   ]
+  }
+ },
+ "Carouser's Retort": {
+  "data": {
+   "base": "item/weapon/rapier",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Carouser's Retort",
+     "description": "This simple but finely crafted +1 rapier has a hilt in the shape of a tankard, open on one end for the wielder’s hand. Once per day, the wielder can use remove fear; if the wielder ever becomes frightened or panicked and this ability has not already been expended for the day, the weapon automatically activates this ability on the wielder’s next turn. Once per day, the wielder can turn up to 8 gallons of water (fresh, salt, or contaminated) into weak beer that is safe to drink.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 is its enhancement; 8 gallons of water turned to beer",
+     "sla": {
+      "spells": [
+       {
+        "name": "Remove Fear",
+        "uses": 1
+       }
+      ],
+      "casterLevel": 3
+     }
+    }
+   ]
+  }
+ },
+ "Dawnfire": {
+  "data": {
+   "base": "item/weapon/scimitar",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Dawnfire",
+     "description": "This +1 scimitar has a twisted hilt that evokes a stylized version of Sarenrae’s holy symbol. The blade is etched with a prayer to the goddess to redeem the repentant and consume the unremorseful. Once per day, the wielder can use spell combat (as a magus) to make a full attack with the scimitar in one hand (with a –2 penalty on all attacks) and project a 15-foot cone of flame from the other hand that deals 3d4 points of fire damage to creatures in the area. This cone of fire does not provoke attacks of opportunity, and is otherwise identical to burning hands, except the flames are yellow-white and undead creatures in the area take 3 additional points of damage from the fire. The hand projecting the fire must be free—not wielding a weapon or holding an object—for the wielder to use this ability.",
+     "adjustments": {
+      "specialAttack": [
+       {
+        "name": "Spell Combat",
+        "description": "A full attack and a cone of flame",
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its +1 is its enhancement; the –2 on its attacks, the 15-foot cone's 3d4 fire damage and the 3 more to undead are played at the table"
+    }
+   ]
+  }
+ },
+ "Enduring Bloom": {
+  "data": {
+   "base": "item/weapon/morningstar",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Enduring Bloom",
+     "description": "This +1 morningstar has a rose design on the handle and the spikes on its head resemble thorns. Once per day, the wielder can use bless. Additionally, once per day when the wielder is reduced to 0 hit points or fewer, the weapon automatically casts cure light wounds on the wielder at the start of her next turn, so long as it remains in the same square as the wielder.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 is its enhancement; cure light wounds cast on its own when the wielder falls to 0 hit points",
+     "sla": {
+      "spells": [
+       {
+        "name": "Bless",
+        "uses": 1
+       },
+       {
+        "name": "Cure Light Wounds",
+        "uses": 1
+       }
+      ],
+      "casterLevel": 3
+     }
+    }
+   ]
+  }
+ },
+ "Fate Blade": {
+  "data": {
+   "base": "item/weapon/dagger",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Fate Blade",
+     "description": "This +1 dagger is etched with spiderweb designs and its hilt is shaped like a skeleton that has been laid to rest. Pharasmin priests sometimes use these daggers during ceremonies sacred to the Lady of Graves, such as to cut umbilical cords of newborns or to lay beside the corpses of honored Pharasmins as their spirits travel to their resting place in the Great Beyond. A fate blade counts as a silver weapon for the purpose of overcoming damage reduction. At will, the wielder can use disrupt undead.",
+     "adjustments": {
+      "melee.@this.bypasses": [
+       "silver"
+      ]
+     },
+     "descriptionOnly": "its +1 is its enhancement; disrupt undead at will",
+     "sla": {
+      "spells": [
+       {
+        "name": "Disrupt Undead"
+       }
+      ],
+      "casterLevel": 3
+     }
+    }
+   ]
+  }
+ },
+ "Forgefather's Sledge": {
+  "data": {
+   "base": "item/weapon/warhammer",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Forgefather's Sledge",
+     "description": "This hefty +1 warhammer is crafted to resemble a dwarven face and is decorated with lavish gems. By speaking a command word, the wielder can transform the Forgefather’s sledge into a blacksmithing hammer of any size suitable for the wielder’s size and strength or back into its weapon form. The weapon grants the wielder fire resistance 1. If the wielder places the Forgefather’s sledge in a Small or larger fire (such as a campfire, forge, or woodburning stove) for at least 1 minute, the hammer’s head glows bright red from the heat for 1d4 minutes, though the handle remains cool to the touch. If used in combat during this time, the hammer deals 1 point of fire damage to creatures struck in addition to the regular damage dealt.",
+     "adjustments": {
+      "energyResistance.fire": 1
+     },
+     "descriptionOnly": "its +1 is its enhancement; the 1 fire damage while glowing for 1d4 minutes is played at the table"
+    }
+   ]
+  }
+ },
+ "Fugitive Finder": {
+  "data": {
+   "base": "item/weapon/light-crossbow",
+   "enhancement": 1,
+   "abilities": [
+    "item/weapon-ability/bane"
+   ],
+   "features": [
+    {
+     "name": "Fugitive Finder",
+     "description": "This +1 human-bane light crossbow has a gold-colored metal lath and a keyhole-shaped slot for the bolt to rest in. The wielder gains a +10-foot enhancement bonus to his base speed. The church of Abadar typically commissions fugitive finders to aid officials in chasing down and capturing escaped criminals, but Abadarans also craft variants that have the merciful special ability instead of human-bane, giving the wielder a better opportunity to capture a fleeing target alive.",
+     "adjustments": {
+      "speed.land": {
+       "value": 10,
+       "type": "enhancement"
+      }
+     },
+     "descriptionOnly": "its +1 human-bane is its parts; its bane's foe is {choice:foe}"
+    }
+   ]
+  },
+  "choices": [
+   {
+    "id": "foe",
+    "kind": "text",
+    "label": "its designated foe",
+    "options": [
+     "humanoids (human)"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "choices": {
+     "foe": "humanoids (human)"
+    },
+    "name": "Fugitive Finder",
+    "expect": {}
+   }
+  ]
+ },
+ "Fuming Blood Sabre": {
+  "data": {
+   "base": "item/weapon/sawtooth-sabre",
+   "enhancement": 1,
+   "abilities": [
+    "item/weapon-ability/corrosive"
+   ],
+   "features": [
+    {
+     "name": "Fuming Blood Sabre",
+     "description": "This vicious-looking +1 corrosive sawtooth sabre has a crimson blade and a hilt that appears to be beautifully carved from dark red stone. On command, a corrosive acid with a deep blood-red hue drips from the sabre. Once per day, the wielder of a fuming blood sabre can use vanish —typically to approach an unaware victim or flee undetected from the scene of an assassination.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 corrosive is its parts",
+     "sla": {
+      "spells": [
+       {
+        "name": "Vanish",
+        "uses": 1
+       }
+      ],
+      "casterLevel": 12
+     }
+    }
+   ]
+  }
+ },
+ "Hell's Eye": {
+  "data": {
+   "base": "item/weapon/light-mace",
+   "enhancement": 1,
+   "abilities": [
+    "item/weapon-ability/flaming"
+   ],
+   "features": [
+    {
+     "name": "Hell's Eye",
+     "description": "This +1 flaming light mace has an iron shaft and a polished ruby-red stone head, similar to a gemstone. Sometimes a diabolical eye or face is visible for a moment within the stone. The stone is suitable for use as a scrying device for spells such as scrying. Once per day as a swift action, the wielder can transform the mace’s flames to hellfire for 1 minute. This hellfire deals half fire damage and half damage from unholy energy. Evil creatures and creatures with the evil subtype take no damage from this unholy energy; good creatures and those with the good subtype take double the usual damage from it. Protection from evil and similar effects protect against the damage from unholy energy.",
+     "adjustments": {
+      "specialAttack": [
+       {
+        "name": "Hellfire",
+        "description": "Its flames become hellfire for 1 minute",
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its +1 flaming is its parts; hellfire's halves and double damage to good creatures are the target's"
+    }
+   ]
+  }
+ },
+ "Inheritor's Light": {
+  "data": {
+   "base": "item/weapon/longsword",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Inheritor's Light",
+     "description": "This +1 longsword sheds light as a torch and when drawn emits a shining starburst around the hilt, similar to Iomedae’s holy symbol. Any cure spells or lay on hands effects used to heal the wielder of this blade heal an additional 1 point of damage per die, up to the effect’s normal maximum healing amount. Once per day, the wielder can use inheritor’s smite.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 is its enhancement; the 1 more point a die of healing",
+     "sla": {
+      "spells": [
+       {
+        "name": "Inheritor's Smite",
+        "uses": 1
+       }
+      ],
+      "casterLevel": 3
+     }
+    }
+   ]
+  }
+ },
+ "Kinbonded Bow": {
+  "data": {
+   "base": "item/weapon/longbow",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Kinbonded Bow",
+     "description": "This stout +1 longbow is engraved with images of leaping deer. Designed to prevent inaccuracy while hunting in a group, the bow is imbued with magic that allows the wielder to accurately shoot past an ally. At will, the wielder can spend 1 minute attuning the bow to a touched ally. Thereafter, that ally no longer provides soft cover against ranged attacks with the kinbonded bow (Core Rulebook 196). Only one ally can be attuned to the bow at a time.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 is its enhancement; an attuned ally provides no soft cover (Core Rulebook 196)"
+    }
+   ]
+  }
+ },
+ "Nail of the Princess": {
+  "data": {
+   "base": "item/weapon/scythe",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Nail of the Princess",
+     "description": "This +1 scythe has five onyx gems set into its blade. A creature with the ability to channel negative energy can expend one use of that ability to charge the weapon with power, causing one onyx gem per 1d6 points of channeled energy to glow (multiple channels do not stack; the wielder must be able to channel 5d6 points of negative energy to activate all five gems). Anytime the wielder deals damage to a creature with the scythe, he can activate one charged gem as a swift action, releasing its energy and dealing 1d6 points of channeled negative energy damage to the target. Alternatively, as a standard action the wielder can touch the scythe to a willing creature healed by negative energy (such as undead) and release any number of stored charges, each of which heals the target for 1d6 points of damage.",
+     "adjustments": {
+      "specialAttack": [
+       {
+        "name": "Onyx Gems",
+        "description": "Charged gems released as negative energy",
+        "adjustments": {},
+        "charges": {
+         "total": 5,
+         "current": 5,
+         "per": "none",
+         "label": "charged gems"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its +1 is its enhancement; each gem's 1d6 negative energy is the target's"
+    }
+   ]
+  }
+ },
+ "Obliviating Flail": {
+  "data": {
+   "base": "item/weapon/heavy-flail",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Obliviating Flail",
+     "description": "The head of this +1 heavy flail looks like a human skull with wicked spikes growing out of it. At will, the wielder can affect a creature struck by the obliviating flail with lesser confusion as a free action (a successful DC 11 Will saving throw negates this effect). If the struck opponent fails its save against the lesser confusion effect, the wielder of the obliviating flail is automatically affected by this effect as well (no saving throw). If the wielder uses the flail to perform a coup de grace and successfully kills her target, she gains 1d4 temporary hit points, which last for 1 minute per HD of the target slain.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 is its enhancement; the lesser confusion (DC 11 Will) is the creature's; the 1d4 temporary hit points of a coup de grace are gained in play"
+    }
+   ]
+  }
+ },
+ "Perfectionist Shavtoosh": {
+  "data": {
+   "base": "item/weapon/whip",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Perfectionist Shavtoosh",
+     "description": "This long piece of cloth is so fine that it can pass through a finger ring. Delicately woven with multiple colors to spell out Iroran prayers, it is usually worn as a shawl or belt, or wrapped around the chest and shoulders—it does not use a magic item body slot. If wrapped around at least one limb, it grants the wearer the Improved Unarmed Strike feat. It may also be wielded as a +1 whip. The wearer can meditate on the shawl’s sacred mantras to use cure light wounds and know the enemy each once per day.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 is its enhancement; Improved Unarmed Strike while wrapped around a limb",
+     "sla": {
+      "spells": [
+       {
+        "name": "Cure Light Wounds",
+        "uses": 1
+       },
+       {
+        "name": "Know the Enemy",
+        "uses": 1
+       }
+      ],
+      "casterLevel": 3
+     },
+     "grantsFeat": {
+      "name": "Improved Unarmed Strike"
+     }
+    }
+   ]
+  }
+ },
+ "Quarterstaff of Entwined Serpents": {
+  "data": {
+   "base": "item/weapon/quarterstaff",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Quarterstaff of Entwined Serpents",
+     "description": "This +1 quarterstaff is made of wood carved and dyed to look like two entwined asps, one black and one white. At will, the wielder can use the staff to cast magic missile, creating two such missiles. One of the created missiles always takes the form of a glowing white snake, while the other missile always takes the form of a shadowy black snake. When held in hand, the wielder of the quarterstaff of entwined serpents can cast spells as if he had the Eschew Materials feat.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 is its enhancement; magic missile at will, two missiles; Eschew Materials while held",
+     "sla": {
+      "spells": [
+       {
+        "name": "Magic Missile"
+       }
+      ],
+      "casterLevel": 3
+     }
+    }
+   ]
+  }
+ },
+ "Redlust's Daughter": {
+  "data": {
+   "base": "item/weapon/falchion",
+   "enhancement": 1,
+   "abilities": [
+    "item/weapon-ability/flaming"
+   ],
+   "features": [
+    {
+     "name": "Redlust's Daughter",
+     "description": "This +1 flaming falchion is engraved with leering, long-tongued demonic faces. As a standard action, the bearer can will the weapon to transform into a +1 flaming kukri or back to its larger form. The weapon has an affinity for humanoid blood and remains slick and wet with it long after it would normally dry. If the wielder kills a humanoid with Redlust’s Daughter, she can lick clean this blood as a move action to heal 1d4 hit points. Lamashtu’s church also creates a similar weapon called Chillheart’s Daughter, which is a +1 frost falchion that otherwise has the same properties as this weapon.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 flaming is its parts; its kukri form, and the 1d4 hit points healed licking blood"
+    }
+   ]
+  }
+ },
+ "Rusting Teeth of the Rough Beast": {
+  "data": {
+   "base": "item/weapon/greataxe",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Rusting Teeth of the Rough Beast",
+     "description": "This +1 greataxe has a corroded edge that constantly sheds metal shards and rusty powder, though the blade never gets any smaller and this doesn’t weaken the weapon in any way. Whenever the axe damages a creature, the target must succeed at a DC 14 Reflex save or a shard from the weapon lodges in the creature’s flesh; the target is sickened until the shard is removed. Removing a shard deals 1d4+1 points of damage to the target, unless whoever is removing the shard succeeds at a DC 15 Heal check as a full-round action. For every 5 by which the check exceeds the DC, an additional shard is removed. A rusting grasp spell immediately destroys all shards embedded in the target.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 is its enhancement; the DC 14 Reflex save, 1d4+1 damage and DC 15 Heal check are the target's"
+    }
+   ]
+  }
+ },
+ "Shooting Starknife": {
+  "data": {
+   "base": "item/weapon/starknife",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Shooting Starknife",
+     "description": "This bright +1 starknife is engraved with a beautiful moth icon. When wielded, it leaves a trail of harmless starry motes that shed light as a candle in any squares the wielder occupies or moves through. These motes last for 1 round before fading away. Once per day, the wielder can speak a command word to use jump (with a +20 bonus), but this effect immediately ends if the wielder loses its grasp on the weapon. Additionally, once per day the wielder can use it to fire a blast of motes, with the same effect as color spray.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 is its enhancement; jump with a +20 bonus while grasped",
+     "sla": {
+      "spells": [
+       {
+        "name": "Jump",
+        "uses": 1
+       },
+       {
+        "name": "Color Spray",
+        "uses": 1
+       }
+      ],
+      "casterLevel": 5
+     }
+    }
+   ]
+  }
+ },
+ "Stormstrike": {
+  "data": {
+   "base": "item/weapon/trident",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Stormstrike",
+     "description": "This +1 trident has a green-blue metal head, a pole made of driftwood, and a sheaf of white human hair tied at the joint. The wielder of stormstrike can speak one command word to use it as a frost weapon (which turns its tines blue-white), or a second command word to use it as a shock weapon (which turns its tines sea-green). Activating one of these abilities deactivates the other.",
+     "adjustments": {
+      "specialQuality": [
+       {
+        "name": "Frost",
+        "description": "Its tines turn blue-white",
+        "adjustments": {
+         "melee.@this.damageDice": "1d6 cold"
+        },
+        "active": false
+       },
+       {
+        "name": "Shock",
+        "description": "Its tines turn sea-green",
+        "adjustments": {
+         "melee.@this.damageDice": "1d6 electricity"
+        },
+        "active": false
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its +1 is its enhancement; one of frost or shock on command"
+    }
+   ]
+  }
+ },
+ "Umbral Chain": {
+  "data": {
+   "base": "item/weapon/spiked-chain",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Umbral Chain",
+     "description": "This bloodstained spiked chain has a large handle-ring that glows a pale violet color when wielded in normal light. An umbral chain grows more potent in darkness. It acts as a +1 spiked chain when in dim light. In darkness, it acts as a +2 spiked chain. When surrounded by supernatural darkness (such as in an area of deeper darkness), it acts as a +2 spiked chain and grants the wielder the Blind-Fight feat. In daylight or bright illumination, the weapon temporarily loses all its magical enhancement bonuses and is effectively a masterwork weapon, though it resumes its magical functions once it’s no longer in bright light. The violet glow from the weapon dims in response to ambient light, vanishing completely in darkness or supernatural darkness.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 in dim light is its enhancement; its +2 in darkness, Blind-Fight in supernatural darkness and its masterwork alone in bright light are told at the table"
+    }
+   ]
+  }
+ },
+ "Vengeful Kiss": {
+  "data": {
+   "base": "item/weapon/whip",
+   "enhancement": 1,
+   "abilities": [
+    "item/weapon-ability/deadly"
+   ],
+   "features": [
+    {
+     "name": "Vengeful Kiss",
+     "description": "This +1 deadly whip is made of braided black and yellow leather cords, and is as strong as a silk rope. The bearer of a vengeful kiss can activate the weapon as a standard action to make it stretch up to 50 feet long or retract to normal whip length (although it cannot be used to attack when greater than its normal length). Once per day, a creature wielding the whip can use invigorate.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 deadly is its parts; it stretches to 50 feet",
+     "sla": {
+      "spells": [
+       {
+        "name": "Invigorate",
+        "uses": 1
+       }
+      ],
+      "casterLevel": 5
+     }
+    }
+   ]
+  }
+ }
+}

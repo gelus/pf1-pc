@@ -1,0 +1,37 @@
+{
+ "Ranseur of the Gargoyle": {
+  "data": {
+   "base": "item/weapon/ranseur",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Ranseur of the Gargoyle",
+     "description": "A ranseur of the gargoyle appears to have a head crafted of obsidian, but is in fact as hard and resilient as steel. This weapon functions as a +1 ranseur that grants a +4 bonus on disarm checks rather than the typical +2 bonus a ranseur grants. Up to 5 times per day as a swift action, the wielder of a ranseur of the gargoyle can cause its skin to harden for 1 round, gaining a +2 enhancement bonus to its natural armor score.",
+     "adjustments": {
+      "cmb[disarm]": 2,
+      "defensiveAbilities": [
+       {
+        "name": "Stone Skin",
+        "description": "Hardened skin for 1 round: natural armor",
+        "adjustments": {
+         "ac": {
+          "value": 2,
+          "type": "enhancement"
+         }
+        },
+        "active": false,
+        "charges": {
+         "total": 5,
+         "current": 5,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "its +1 is its enhancement; its +4 on disarm checks is the ranseur's +2 and 2 more"
+    }
+   ]
+  }
+ }
+}

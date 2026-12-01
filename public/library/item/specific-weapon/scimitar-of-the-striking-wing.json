@@ -1,0 +1,108 @@
+{
+ "id": "item/specific-weapon/scimitar-of-the-striking-wing",
+ "kind": "item",
+ "name": "Scimitar of the Striking Wing",
+ "source": {
+  "book": "pathfinder-82-secrets-of-the-sphinx",
+  "page": "63",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Scimitar%20of%20the%20Striking%20Wing"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Scimitar of the Striking Wing**\n\n**Source** Pathfinder #82: Secrets of the Sphinx pg. 63\n**Aura** moderate transmutation **CL** 11th\n**Slot** none; **Price** 27,000 gp; **Weight** 4 lbs.\n**Description**\nThis bronze +2 scimitar bears an eagle motif on its pommel, and allows the user to soar through the air to deliver his attacks. As a free action, the wielder can fly without having to maintain concentration, as if affected by the fly spell for up to 20 rounds each day, with a +5 bonus on Fly checks. These rounds need not be consecutive. In addition, as long as the scimitar is in hand, the wielder can use feather fall at will.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, feather fall, fly; **Price** 13,500 gp\n",
+ "facts": {
+  "aura": "moderate transmutation",
+  "cl": "11th",
+  "slot": "none",
+  "price": "27,000 gp",
+  "weight": "4 lbs.",
+  "requirements": "Craft Magic Arms and Armor, feather fall, fly",
+  "cost": "13,500 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Scimitar of the Striking Wing",
+   "price": 27000.0
+  }
+ ],
+ "data": {
+  "category": "specific-weapon",
+  "price": 27000,
+  "weight": 4,
+  "slot": "none",
+  "casterLevel": 11,
+  "aura": "moderate transmutation",
+  "base": "item/weapon/scimitar",
+  "enhancement": 2,
+  "features": [
+   {
+    "name": "Scimitar of the Striking Wing",
+    "description": "This bronze +2 scimitar bears an eagle motif on its pommel, and allows the user to soar through the air to deliver his attacks. As a free action, the wielder can fly without having to maintain concentration, as if affected by the fly spell for up to 20 rounds each day, with a +5 bonus on Fly checks. These rounds need not be consecutive. In addition, as long as the scimitar is in hand, the wielder can use feather fall at will.",
+    "adjustments": {
+     "specialQuality": [
+      {
+       "name": "Fly",
+       "description": "Fly as the spell",
+       "adjustments": {
+        "speed.fly": {
+         "value": 60,
+         "mode": "set"
+        },
+        "flyManeuverability": "good"
+       },
+       "active": false,
+       "charges": {
+        "total": 20,
+        "current": 20,
+        "per": "day",
+        "label": "rounds"
+       }
+      }
+     ],
+     "spellLikeAbilities.scimitar of the striking wing": {
+      "name": "Scimitar of the Striking Wing",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Feather Fall",
+          "school": "transmutation",
+          "castingTime": "1 immediate action",
+          "components": [
+           "V"
+          ],
+          "range": "close (25 ft. + 5 ft./2 levels)",
+          "target": "",
+          "duration": "until landing or 1 round/level",
+          "savingThrow": "Will negates (harmless) or Will negates (object)",
+          "spellResistance": true,
+          "description": "The affected creatures or objects fall slowly. Feather fall instantly changes the rate at which the targets fall to a mere 60 feet per round (equivalent to the end of a fall from a few feet), and the subjects take no damage upon landing while the spell is in effect. When the spell duration expires, a normal rate of falling resumes.\n\nThe spell affects one or more Medium or smaller creatures (including gear and carried objects up to each creature's maximum load) or objects, or the equivalent in larger creatures: a Large creature or object counts as two Medium creatures or objects, a Huge creature or object counts as four Medium creatures or objects, and so forth.\n\nThis spell has no special effect on ranged weapons unless they are falling quite a distance. If the spell is cast on a falling item, the object does half normal damage based on its weight, with no bonus for the height of the drop.\n\nFeather fall works only upon free-falling objects. It does not affect a sword blow or a charging or flying creature."
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.scimitar of the striking wing.casterLevel": 11
+    },
+    "descriptionOnly": "no path: its +2 is its enhancement; the fly spell's 60 feet and good maneuverability (+5 on Fly checks as its text says) for up to 20 rounds a day"
+   }
+  ]
+ }
+}

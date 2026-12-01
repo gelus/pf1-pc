@@ -1,0 +1,51 @@
+{
+ "Battlepot Cauldron": {
+  "data": {
+   "base": "item/weapon/heavy-mace",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Battlepot Cauldron",
+     "description": "This small cast-iron cauldron has ring handles and three latches that can secure the lid in place. While the pot can be used for cooking and brewing potions, when gripped by the handles, it can also be wielded as a +1 heavy mace without imposing an improvised weapon penalty. As a standard action that provokes an attack of opportunity, a potion can be sealed inside the cauldron, destroying the potion and infusing the iron with its magic. As a free action when he successfully strikes a creature with the battlepot, the wielder can inject the stored potion into the target, treating the struck creature as if it had just consumed the potion. Up to five potions can be stored in a battlepot at a time, but only one potion can be expended per successful hit; the wielder decides which potion is discharged with each blow.",
+     "adjustments": {
+      "specialAttack": [
+       {
+        "name": "Stored Potions",
+        "description": "Potions sealed inside, injected on a hit",
+        "adjustments": {},
+        "charges": {
+         "total": 5,
+         "current": 5,
+         "per": "none",
+         "label": "potions"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its +1 is its enhancement"
+    }
+   ]
+  }
+ },
+ "Pactseeker's Blade": {
+  "data": {
+   "base": "item/weapon/longsword",
+   "enhancement": 2,
+   "abilities": [
+    "item/weapon-ability/cruel"
+   ],
+   "features": [
+    {
+     "name": "Pactseeker's Blade",
+     "description": "This +2 cruel longsword features layers of cold iron and steel folded over one another repeatedly. The blade counts as cold iron for the purpose of overcoming a creature’s damage reduction. Whenever a pactseeker’s blade successfully deals at least 1 point of damage (after damage reduction) to a target, the weapon also deals damage equal to the weapon’s enhancement bonus to each ally that shares an ongoing spell (such as haste) with or is otherwise magically bound to the target (such as other members of a hag coven). This damage disregards the range between the weapon’s target and such bound creatures, and the damage bypasses damage reduction.",
+     "adjustments": {
+      "melee.@this.bypasses": [
+       "cold iron"
+      ]
+     },
+     "descriptionOnly": "no path: its +2 cruel is its parts; its damage to those bound to the target"
+    }
+   ]
+  }
+ }
+}

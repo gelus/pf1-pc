@@ -1,0 +1,176 @@
+{
+ "Arachnid's Fang": {
+  "data": {
+   "base": "item/weapon/dagger",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Arachnid's Fang",
+     "description": "Poison applied to this +1 dagger seeps into the blade, awaiting the perfect moment for release. After a hit with the dagger but before damage is determined, the wielder of an arachnid’s fang can release a stored dose of poison into the creature struck by the blade as a free action. Up to 8 doses of poison can be stored in the dagger at a time, but only 1 dose can be released on a given attack.",
+     "adjustments": {
+      "specialAttack": [
+       {
+        "name": "Stored Poison",
+        "description": "Doses of poison stored in the blade",
+        "adjustments": {},
+        "charges": {
+         "total": 8,
+         "current": 8,
+         "per": "none",
+         "label": "doses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its +1 is its enhancement; one dose released a hit"
+    }
+   ]
+  }
+ },
+ "Constrictor's Gauntlets": {
+  "data": {
+   "base": "item/weapon/gauntlet",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Constrictor's Gauntlets",
+     "description": "These +1 gauntlets are made of snakeskin and grant a +1 enhancement bonus on grapple checks. Once per day as a standard action, the wielder of a pair of constrictor’s gauntlets can target a single creature wearing medium or heavy armor within 30 feet. The target must succeed at a DC 16 Will saving throw or its armor shrinks and constricts, dealing 1d6 points of bludgeoning damage to the target if it’s wearing medium armor or 1d8 points of bludgeoning damage if it’s wearing heavy armor. The armor deals this damage each round for 3 rounds, and then returns to its normal size. The armor’s armor bonus, maximum Dexterity bonus, armor check penalty, and other attributes do not change while it is shrunken.",
+     "adjustments": {
+      "cmb[grapple]": {
+       "value": 1,
+       "type": "enhancement"
+      },
+      "specialAttack": [
+       {
+        "name": "Constrict Armor",
+        "description": "Shrink a creature's medium or heavy armor",
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its +1 is its enhancement; the DC 16 Will save and the 1d6 or 1d8 damage for 3 rounds within 30 feet are the target's"
+    }
+   ]
+  }
+ },
+ "Doppelganger's Sword": {
+  "data": {
+   "base": "item/weapon/short-sword",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Doppelganger's Sword",
+     "description": "Once per day as a standard action, the wielder of this +1 short sword can appear as a specific humanoid enemy the blade has injured within the previous 7 minutes. The target must be within one size category of the wielder. The wielder can appear as that humanoid for up to 7 minutes and can dismiss the effect as a free action. Anyone interacting with the wielder of a doppelganger’s sword who is familiar with the impersonated humanoid can attempt a DC 14 Will saving throw to disbelieve the illusion.",
+     "adjustments": {
+      "specialAttack": [
+       {
+        "name": "Impersonate",
+        "description": "Appear as a humanoid enemy the blade injured",
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its +1 is its enhancement; the 7 minutes and DC 14 Will save are played at the table"
+    }
+   ]
+  }
+ },
+ "Nimble Whip": {
+  "data": {
+   "base": "item/weapon/scorpion-whip",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Nimble Whip",
+     "description": "On a successful critical hit with this +1 scorpion whip (Pathfinder RPG Ultimate Combat 145), the wielder can attempt a steal combat maneuver (Pathfinder RPG Advanced Player’s Guide 322) against the target as a swift action as if she had the Improved Steal (Advanced Player’s Guide 163) feat.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 is its enhancement; a steal (Advanced Player's Guide 322) on a critical hit as with Improved Steal (163)"
+    }
+   ]
+  }
+ },
+ "Shade Bow": {
+  "data": {
+   "base": "item/weapon/light-crossbow",
+   "enhancement": 2,
+   "abilities": [
+    "item/weapon-ability/distance"
+   ],
+   "features": [
+    {
+     "name": "Shade Bow",
+     "description": "This +2 distance light crossbow shrouds its wielder in shadows, granting her a +4 competence bonus on Stealth checks. Three times per day, the wielder can also become invisible, as per the invisibility spell, for up to 6 minutes.",
+     "adjustments": {
+      "skills.stealth.value": {
+       "value": 4,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "its +2 distance is its parts; the invisibility lasts up to 6 minutes",
+     "sla": {
+      "spells": [
+       {
+        "name": "Invisibility",
+        "uses": 3
+       }
+      ],
+      "casterLevel": 6
+     }
+    }
+   ]
+  }
+ },
+ "Stirge Dart": {
+  "data": {
+   "base": "item/weapon/dart",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Stirge Dart",
+     "description": "When thrown, this +1 dart animates and attacks a single target as a dancing weapon for 4 rounds. When a stirge dart hits, instead of dealing normal damage, the dart drains blood from the target, dealing 1 point of Constitution damage. The dart falls to the ground harmlessly once it stops attacking. A stirge dart can be used only once before it loses all of its magical properties.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +1 is its enhancement; it dances 4 rounds, dealing 1 point of Constitution damage"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Traitor's Blade": {
+  "data": {
+   "base": "item/weapon/dagger",
+   "enhancement": 2,
+   "abilities": [
+    "item/weapon-ability/wounding"
+   ],
+   "features": [
+    {
+     "name": "Traitor's Blade",
+     "description": "This +2 wounding (Ultimate Equipment 149) dagger allows the wielder to use charm monster (DC 18) three times per day. When the wielder hits a creature affected by the dagger’s charm effect, the dagger deals an additional 2d6 points of damage to that creature, even if the creature is no longer charmed because of the hostile action. All other creatures charmed by the blade that see this act of betrayal become sickened for 1d4 rounds, but are immediately freed from the charm effect.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its +2 wounding (Ultimate Equipment 149) is its parts; charm monster at DC 18, the 2d6 damage to a creature it charmed and the 1d4 rounds sickened are others'",
+     "sla": {
+      "spells": [
+       {
+        "name": "Charm Monster",
+        "uses": 3
+       }
+      ],
+      "casterLevel": 14
+     }
+    }
+   ]
+  }
+ }
+}

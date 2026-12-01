@@ -1,0 +1,76 @@
+{
+ "id": "item/specific-weapon/cerebrum-drill",
+ "kind": "item",
+ "name": "Cerebrum Drill",
+ "source": {
+  "book": "pathfinder-126-beyond-the-veiled-past",
+  "page": "43",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Cerebrum%20Drill"
+ },
+ "schemaVersion": 1,
+ "text": "**Cerebrum Drill**\n\n**Source** Pathfinder #126: Beyond the Veiled Past pg. 43\n**Aura** strong abjuration and conjuration **CL** 15th\n**Slot** none; **Price** 82,000 gp; **Weight** 8 lbs.\n**Description**\nThis +3 aberration-bane conserving heavy crossbow is crafted with a darkwood body and embedded with brass, gold, and silver inlays. A creature struck by a bolt from this crossbow is affected by calm emotions (Will DC 16). On a confirmed critical hit, the save DC for this effect increases by 4.\n\nUp to three times per day as a swift action, the wielder can modify a loaded bolt into a brain-boring shot. These shots are not replenished by the conserving property of the weapon and are destroyed on impact or miss.\n\n**Brain-Boring Shot**: The bolt is magically capped with a reinforced metal head. When the bolt hits, it automatically strikes somewhere near the target’s brain (this attack has no effect against a target without a brain). The bolt head detaches and bores into the target’s flesh, dealing an additional 6d6 points of damage before dissolving. This damage is not multiplied on a critical hit. If the target is affected by an ongoing mind-affecting effect, it can immediately attempt a new Will save to remove the effect. If the brain-boring shot was a confirmed critical hit, the target gains a +4 circumstance bonus on its Will save.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, break enchantment, calm emotions, mind fog; **Price** 41,175 gp\n",
+ "facts": {
+  "aura": "strong abjuration and conjuration",
+  "cl": "15th",
+  "slot": "none",
+  "price": "82,000 gp",
+  "weight": "8 lbs.",
+  "requirements": "Craft Magic Arms and Armor, break enchantment, calm emotions, mind fog",
+  "cost": "41,175 gp"
+ },
+ "choices": [
+  {
+   "id": "foe",
+   "kind": "text",
+   "label": "its designated foe",
+   "options": [
+    "aberrations"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "choices": {
+    "foe": "aberrations"
+   },
+   "name": "Cerebrum Drill",
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "specific-weapon",
+  "price": 82000,
+  "weight": 8,
+  "slot": "none",
+  "casterLevel": 15,
+  "aura": "strong abjuration and conjuration",
+  "base": "item/weapon/heavy-crossbow",
+  "enhancement": 3,
+  "abilities": [
+   "item/weapon-ability/conserving",
+   "item/weapon-ability/bane"
+  ],
+  "features": [
+   {
+    "name": "Cerebrum Drill",
+    "description": "This +3 aberration-bane conserving heavy crossbow is crafted with a darkwood body and embedded with brass, gold, and silver inlays. A creature struck by a bolt from this crossbow is affected by calm emotions (Will DC 16). On a confirmed critical hit, the save DC for this effect increases by 4. Up to three times per day as a swift action, the wielder can modify a loaded bolt into a brain-boring shot. These shots are not replenished by the conserving property of the weapon and are destroyed on impact or miss. **Brain-Boring Shot**: The bolt is magically capped with a reinforced metal head. When the bolt hits, it automatically strikes somewhere near the target’s brain (this attack has no effect against a target without a brain). The bolt head detaches and bores into the target’s flesh, dealing an additional 6d6 points of damage before dissolving. This damage is not multiplied on a critical hit. If the target is affected by an ongoing mind-affecting effect, it can immediately attempt a new Will save to remove the effect. If the brain-boring shot was a confirmed critical hit, the target gains a +4 circumstance bonus on its Will save.",
+    "adjustments": {
+     "specialAttack": [
+      {
+       "name": "Brain-Boring Shot",
+       "description": "A bolt made a brain-boring shot",
+       "adjustments": {},
+       "charges": {
+        "total": 3,
+        "current": 3,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     ]
+    },
+    "descriptionOnly": "no path: its +3 aberration-bane conserving is its parts; calm emotions (Will DC 16, 4 more on a critical hit) is the creature's; its bane's foe is {choice:foe}"
+   }
+  ]
+ }
+}

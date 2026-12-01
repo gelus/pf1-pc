@@ -1,0 +1,65 @@
+{
+ "id": "item/specific-weapon/stormstrike",
+ "kind": "item",
+ "name": "Stormstrike",
+ "source": {
+  "book": "inner-sea-gods",
+  "page": "257",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Stormstrike"
+ },
+ "schemaVersion": 1,
+ "text": "**Stormstrike**\n\n**Source** Inner Sea Gods pg. 257\n**Aura** moderate evocation **CL** 8th\n**Slot** none; **Price** 9,315 gp; **Weight** 4 lbs.\n**Description**\nThis +1 trident has a green-blue metal head, a pole made of driftwood, and a sheaf of white human hair tied at the joint. The wielder of stormstrike can speak one command word to use it as a frost weapon (which turns its tines blue-white), or a second command word to use it as a shock weapon (which turns its tines sea-green). Activating one of these abilities deactivates the other.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, chill metal or ice storm, call lightning or lightning bolt; **Price** 4,815 gp\n",
+ "facts": {
+  "aura": "moderate evocation",
+  "cl": "8th",
+  "slot": "none",
+  "price": "9,315 gp",
+  "weight": "4 lbs.",
+  "requirements": "Craft Magic Arms and Armor, chill metal or ice storm, call lightning or lightning bolt",
+  "cost": "4,815 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Stormstrike",
+   "price": 9315.0
+  }
+ ],
+ "data": {
+  "category": "specific-weapon",
+  "price": 9315,
+  "weight": 4,
+  "slot": "none",
+  "casterLevel": 8,
+  "aura": "moderate evocation",
+  "base": "item/weapon/trident",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Stormstrike",
+    "description": "This +1 trident has a green-blue metal head, a pole made of driftwood, and a sheaf of white human hair tied at the joint. The wielder of stormstrike can speak one command word to use it as a frost weapon (which turns its tines blue-white), or a second command word to use it as a shock weapon (which turns its tines sea-green). Activating one of these abilities deactivates the other.",
+    "adjustments": {
+     "specialQuality": [
+      {
+       "name": "Frost",
+       "description": "Its tines turn blue-white",
+       "adjustments": {
+        "melee.@this.damageDice": "1d6 cold"
+       },
+       "active": false
+      },
+      {
+       "name": "Shock",
+       "description": "Its tines turn sea-green",
+       "adjustments": {
+        "melee.@this.damageDice": "1d6 electricity"
+       },
+       "active": false
+      }
+     ]
+    },
+    "descriptionOnly": "no path: its +1 is its enhancement; one of frost or shock on command"
+   }
+  ]
+ }
+}

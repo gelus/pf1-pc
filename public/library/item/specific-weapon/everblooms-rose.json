@@ -1,0 +1,95 @@
+{
+ "id": "item/specific-weapon/everblooms-rose",
+ "kind": "item",
+ "name": "Everbloom's Rose",
+ "source": {
+  "book": "pathfinder-68-the-shackled-hut",
+  "page": "60",
+  "url": "https://aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Everbloom's%20Rose"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Everbloom's Rose**\n\n**Source** Pathfinder #68: The Shackled Hut pg. 60\n**Aura** faint abjuration **CL** 3rd\n**Slot** none; **Price** 3,000 gp; **Weight** 6 lbs.\n**Description**\nOften created by evangelistic clerics of Milani, an Everbloom’s rose is a +1 morningstar. Once per day, the wielder of an Everbloom’s rose can cast remove fear on a creature touched by the weapon. If the subject succeeds at a saving throw against a fear effect while under effects of this spell, the subject gains a +1 morale bonus on attack and damage rolls against the source of the fear effect for 1 round. If the subject is immune to fear effects, she gains no bonuses from this effect.\n**Construction**\n**Requirements** Craft Arms and Armor, bless, remove fear; **Price** 1,654 gp\n",
+ "facts": {
+  "aura": "faint abjuration",
+  "cl": "3rd",
+  "slot": "none",
+  "price": "3,000 gp",
+  "weight": "6 lbs.",
+  "requirements": "Craft Arms and Armor, bless, remove fear",
+  "cost": "1,654 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Everbloom's Rose",
+   "price": 3000.0
+  }
+ ],
+ "data": {
+  "category": "specific-weapon",
+  "price": 3000,
+  "weight": 6,
+  "slot": "none",
+  "casterLevel": 3,
+  "aura": "faint abjuration",
+  "base": "item/weapon/morningstar",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Everbloom's Rose",
+    "description": "Often created by evangelistic clerics of Milani, an Everbloom’s rose is a +1 morningstar. Once per day, the wielder of an Everbloom’s rose can cast remove fear on a creature touched by the weapon. If the subject succeeds at a saving throw against a fear effect while under effects of this spell, the subject gains a +1 morale bonus on attack and damage rolls against the source of the fear effect for 1 round. If the subject is immune to fear effects, she gains no bonuses from this effect.",
+    "adjustments": {
+     "spellLikeAbilities.everbloom's rose": {
+      "name": "Everbloom's Rose",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Remove Fear",
+          "school": "abjuration",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S"
+          ],
+          "range": "close (25 ft. + 5 ft./2 levels)",
+          "target": "",
+          "duration": "10 minutes",
+          "savingThrow": "Will negates (harmless)",
+          "spellResistance": true,
+          "description": "You instill courage in the subject, granting it a +4 morale bonus against fear effects for 10 minutes. If the subject is under the influence of a fear effect when receiving the spell, that effect is suppressed for the duration of the spell.\n\nRemove fear counters and dispels cause fear.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.everbloom's rose.casterLevel": 3
+    },
+    "descriptionOnly": "no path: its +1 is its enhancement; the subject's +1 morale bonus after a save against fear"
+   }
+  ]
+ }
+}
