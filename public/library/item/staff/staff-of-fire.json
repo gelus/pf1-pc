@@ -1,0 +1,65 @@
+{
+ "id": "item/staff/staff-of-fire",
+ "kind": "item",
+ "name": "Staff of Fire",
+ "source": {
+  "book": "core-rulebook",
+  "page": "494",
+  "url": "https://aonprd.com/MagicStavesDisplay.aspx?ItemName=Staff%20of%20Fire"
+ },
+ "schemaVersion": 1,
+ "text": "**Staff of Fire**\n\n**Source** Ultimate Equipment pg. 197, PRPG Core Rulebook pg. 494\n**Aura** moderate evocation **CL** 8th\n**Slot** none; **Price** 18,950 gp; **Weight** 5 lbs.\n**Description**\nCrafted from bronzewood with brass bindings, this staff allows use of the following spells:\n- Burning hands (1 charge)\n- Fireball (2 charges)\n- Wall of fire (3 charges)\n**Construction**\n**Requirements** Craft Staff, burning hands, fireball, wall of fire; **Cost** 9,475 gp\n",
+ "facts": {
+  "price": "18,950 gp",
+  "weight": "5 lbs.",
+  "aura": "moderate evocation",
+  "cl": "8th",
+  "slot": "none",
+  "requirements": "Craft Staff, burning hands, fireball, wall of fire",
+  "cost": "9,475 gp"
+ },
+ "examples": [
+  {
+   "name": "Staff of Fire",
+   "expect": {
+    "inventory.0.casts.charges.total": 10,
+    "inventory.0.casts.spells.0.spell.name": "Burning Hands"
+   }
+  }
+ ],
+ "data": {
+  "category": "staff",
+  "price": 18950,
+  "weight": 5,
+  "slot": "held",
+  "casterLevel": 8,
+  "aura": "moderate evocation",
+  "casts": {
+   "kind": "staff",
+   "charges": 10,
+   "spells": [
+    {
+     "spell": "spell/burning-hands",
+     "level": 1
+    },
+    {
+     "spell": "spell/fireball",
+     "level": 3,
+     "charges": 2
+    },
+    {
+     "spell": "spell/wall-of-fire",
+     "level": 3,
+     "charges": 3
+    }
+   ]
+  },
+  "features": [
+   {
+    "name": "Staff of Fire",
+    "description": "Crafted from bronzewood with brass bindings, this staff allows use of the following spells:\n- Burning hands (1 charge)\n- Fireball (2 charges)\n- Wall of fire (3 charges)",
+    "adjustments": {}
+   }
+  ]
+ }
+}

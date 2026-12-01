@@ -1,0 +1,73 @@
+{
+ "id": "item/rod/lava-rod",
+ "kind": "item",
+ "name": "Lava Rod",
+ "source": {
+  "book": "pathfinder-95-anvil-of-fire",
+  "page": "32",
+  "url": "https://aonprd.com/MagicRodsDisplay.aspx?FinalName=Lava%20Rod"
+ },
+ "schemaVersion": 1,
+ "text": "**Lava Rod**\n\n**Source** Pathfinder #95: Anvil of Fire pg. 32\n**Aura** strong evocation [fire] **CL** 13th\n**Slot** none; **Price** 80,000 gp; **Weight** 8 lbs.\n**Description**\nThis irregularly shaped iron rod is studded with orange gems. It can be wielded as a +2 club. For 10 rounds per day, the rod can be wielded as a +2 flaming burst club. These rounds need not be consecutive. Additionally, three times per day as a standard action, a creature wielding this rod can use it to spray a 30-foot cone of lava droplets that deals 13d6 points of fire damage (Reflex DC 20 half). Once per day as a standard action, the wielder can instead release a cone of harmless pebbles that fall to the ground and cover the area. These pebbles transform into tiny blobs of lava up to 5 rounds later. The user determines the round upon which the pebbles transform into lava when initially activating the rod for this effect. Any creature in the area of the pebbles when they transform takes 13d6 points of fire damage (Reflex DC 20 half).\n**Construction**\n**Requirements** Craft Rod, delayed blast fireball; **Cost** 40,000 gp\n",
+ "facts": {
+  "price": "80,000 gp",
+  "weight": "8 lbs.",
+  "aura": "strong evocation [fire]",
+  "cl": "13th",
+  "slot": "none",
+  "requirements": "Craft Rod, delayed blast fireball",
+  "cost": "40,000 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Lava Rod",
+   "price": 80000.0
+  }
+ ],
+ "data": {
+  "category": "rod",
+  "price": 80000,
+  "weight": 8,
+  "slot": "held",
+  "casterLevel": 13,
+  "aura": "strong evocation [fire]",
+  "features": [
+   {
+    "adjustments": {
+     "melee": [
+      {
+       "name": "Lava Rod",
+       "damage": "1d6",
+       "toHitAbility": "str",
+       "damageAbility": "str",
+       "crit": 20,
+       "critMultiplier": 2,
+       "damageType": [
+        "B"
+       ],
+       "enhancement": 2
+      }
+     ],
+     "specialAttack": {
+      "name": "Lava Rod",
+      "adjustments": {
+       "melee.@lava rod.damageDice": "1d6 fire"
+      },
+      "description": "a +2 flaming burst club",
+      "active": false,
+      "charges": {
+       "total": 10,
+       "current": 10,
+       "per": "day",
+       "label": "rounds"
+      }
+     }
+    },
+    "descriptionOnly": "no path: its cone of lava's 13d6 fire damage and DC 20 are others'",
+    "name": "Lava Rod",
+    "description": "This irregularly shaped iron rod is studded with orange gems. It can be wielded as a +2 club. For 10 rounds per day, the rod can be wielded as a +2 flaming burst club. These rounds need not be consecutive. Additionally, three times per day as a standard action, a creature wielding this rod can use it to spray a 30-foot cone of lava droplets that deals 13d6 points of fire damage (Reflex DC 20 half). Once per day as a standard action, the wielder can instead release a cone of harmless pebbles that fall to the ground and cover the area. These pebbles transform into tiny blobs of lava up to 5 rounds later. The user determines the round upon which the pebbles transform into lava when initially activating the rod for this effect. Any creature in the area of the pebbles when they transform takes 13d6 points of fire damage (Reflex DC 20 half)."
+   }
+  ]
+ }
+}

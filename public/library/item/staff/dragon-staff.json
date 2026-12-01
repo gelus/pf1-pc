@@ -1,0 +1,98 @@
+{
+ "id": "item/staff/dragon-staff",
+ "kind": "item",
+ "name": "Dragon Staff",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "192",
+  "url": "https://aonprd.com/MagicStavesDisplay.aspx?ItemName=Dragon%20Staff"
+ },
+ "schemaVersion": 1,
+ "text": "**Dragon Staff**\n\n**Source** Ultimate Equipment pg. 192\n**Aura** strong transmutation **CL** 13th\n**Slot** none; **Price** 81,000 gp; **Weight** 7 lbs.\n**Description**\nMade from a large dragon bone, wrapped in scales and topped with the fearsome image of a dragon, this staff radiates power. Each dragon staff is linked to one type of chromatic dragon: black, blue, green, red, or white. All the spells that can be cast using the staff are tied to that choice. If the wielder uses the staff to cast form of the dragon II, she must assume the type linked to the staff. Any energy types chosen by spells from the staff must match the type as well (black and green are linked to acid, blue is linked to electricity, red is linked to fire, and white is linked to cold). The staff allows use of the following spells:\n- Fly (1 charge)\n- Protection from energy (1 charge)\n- Dragon’s breath (2 charges; Advanced Player’s Guide)\n- Form of the dragon II (4 charges) In addition to these powers, the wielder of the dragon staff also receives a +2 natural armor bonus to her AC and the ability to make a bite attack as a primary natural weapon. This bite deals 1d8 points of damage if the wielder is Medium. These bonuses are a polymorph effect and are replaced by those gained from casting form of the dragon II, or other similar spells.\n**Construction**\n**Requirements** Craft Staff, alter self, dragon’s breath, fly, form of the dragon II, protection from energy; **Cost** 40,500 gp\n",
+ "facts": {
+  "price": "81,000 gp",
+  "weight": "7 lbs.",
+  "aura": "strong transmutation",
+  "cl": "13th",
+  "slot": "none",
+  "requirements": "Craft Staff, alter self, dragon’s breath, fly, form of the dragon II, protection from energy",
+  "cost": "40,500 gp"
+ },
+ "choices": [
+  {
+   "id": "dragon",
+   "kind": "text",
+   "label": "its dragon",
+   "options": [
+    "black",
+    "blue",
+    "green",
+    "red",
+    "white"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "choices": {
+    "dragon": "red"
+   },
+   "name": "Dragon Staff",
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "staff",
+  "price": 81000,
+  "weight": 7,
+  "slot": "held",
+  "casterLevel": 13,
+  "aura": "strong transmutation",
+  "features": [
+   {
+    "adjustments": {
+     "ac": {
+      "value": 2,
+      "type": "natural armor"
+     },
+     "melee": [
+      {
+       "name": "Bite",
+       "type": "natural",
+       "damage": "1d8",
+       "toHitAbility": "str",
+       "damageAbility": "str",
+       "damageType": [
+        "B",
+        "P",
+        "S"
+       ]
+      }
+     ]
+    },
+    "descriptionOnly": "its {choice:dragon} dragon's energy is the one its spells choose; the natural armor and bite are a polymorph effect, replaced by form of the dragon II",
+    "name": "Dragon Staff",
+    "description": "Made from a large dragon bone, wrapped in scales and topped with the fearsome image of a dragon, this staff radiates power. Each dragon staff is linked to one type of chromatic dragon: black, blue, green, red, or white. All the spells that can be cast using the staff are tied to that choice. If the wielder uses the staff to cast form of the dragon II, she must assume the type linked to the staff. Any energy types chosen by spells from the staff must match the type as well (black and green are linked to acid, blue is linked to electricity, red is linked to fire, and white is linked to cold). The staff allows use of the following spells:\n- Fly (1 charge)\n- Protection from energy (1 charge)\n- Dragon’s breath (2 charges; Advanced Player’s Guide)\n- Form of the dragon II (4 charges) In addition to these powers, the wielder of the dragon staff also receives a +2 natural armor bonus to her AC and the ability to make a bite attack as a primary natural weapon. This bite deals 1d8 points of damage if the wielder is Medium. These bonuses are a polymorph effect and are replaced by those gained from casting form of the dragon II, or other similar spells."
+   }
+  ],
+  "casts": {
+   "kind": "staff",
+   "charges": 10,
+   "spells": [
+    {
+     "spell": "spell/fly",
+     "level": 3
+    },
+    {
+     "spell": "spell/protection-from-energy",
+     "level": 2
+    },
+    {
+     "spell": "spell/dragons-breath",
+     "level": 4,
+     "charges": 2
+    }
+   ]
+  }
+ }
+}

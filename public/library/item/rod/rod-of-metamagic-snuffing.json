@@ -1,0 +1,71 @@
+{
+ "id": "item/rod/rod-of-metamagic-snuffing",
+ "kind": "item",
+ "name": "Rod of Metamagic, Snuffing",
+ "source": {
+  "book": "blood-of-shadows",
+  "page": "27",
+  "url": "https://aonprd.com/MagicRodsDisplay.aspx?FinalName=Rod%20of%20Metamagic,%20Snuffinglesser"
+ },
+ "schemaVersion": 1,
+ "text": "**Rod of Metamagic, Snuffing**\n\n**Source** Blood of Shadows pg. 27\n**Aura** strong (no school) **CL** 17th\n**Slot** none; **Price** 9,000 gp (lesser), 32,500 gp (normal), 73,000 gp (greater); **Weight** 5 lbs.\n**Description**\nThe wielder can cast up to three spells per day that extinguish magical and nonmagical sources of light active on the target as though using the Snuffing Spell feat (see page 25).\n**Construction**\n**Requirements** Craft Rod, Snuffing Spell; **Cost** 4,500 gp (lesser), 16,250 gp (normal), 36,500 gp (greater)\n",
+ "facts": {
+  "price": "9,000 gp (lesser), 32,500 gp (normal), 73,000 gp (greater)",
+  "weight": "5 lbs.",
+  "aura": "strong (no school)",
+  "cl": "17th",
+  "slot": "none",
+  "requirements": "Craft Rod, Snuffing Spell",
+  "cost": "4,500 gp (lesser), 16,250 gp (normal), 36,500 gp (greater)"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "item": {
+    "grade": "lesser"
+   },
+   "name": "Rod of Metamagic, Snuffing (lesser)",
+   "price": 9000
+  }
+ ],
+ "data": {
+  "category": "rod",
+  "weight": 5,
+  "slot": "held",
+  "casterLevel": 17,
+  "aura": "strong (no school)",
+  "grades": {
+   "lesser": {
+    "price": 9000,
+    "weight": 5
+   },
+   "normal": {
+    "price": 32500,
+    "weight": 5
+   },
+   "greater": {
+    "price": 73000,
+    "weight": 5
+   }
+  },
+  "features": [
+   {
+    "name": "Rod of Metamagic, Snuffing",
+    "description": "The wielder can cast up to three spells per day that extinguish magical and nonmagical sources of light active on the target as though using the Snuffing Spell feat (see page 25).",
+    "adjustments": {
+     "specialAttack": {
+      "name": "Rod of Metamagic, Snuffing",
+      "description": "Snuffing Spell on a spell, without raising its level or casting time; up to three spells per day",
+      "charges": {
+       "total": 3,
+       "current": 3,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    },
+    "descriptionOnly": "no path: the metamagic (Snuffing Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+   }
+  ]
+ }
+}

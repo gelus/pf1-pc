@@ -1,0 +1,43 @@
+{
+ "Ring of Resistance": {
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its bonus",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "choices": {
+     "grade": "2"
+    },
+    "name": "Ring of Resistance +2",
+    "price": 6000,
+    "expect": {}
+   }
+  ],
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "savingThrowBonus": {
+       "value": "{choice:grade}",
+       "type": "resistance"
+      }
+     },
+     "descriptionOnly": "a cloak of resistance's: a resistance bonus of +1 to +5 on saving throws",
+     "name": "Ring of Resistance",
+     "description": "Protective symbols adorn this magic ring. It functions as a cloak of resistance with an equivalent bonus."
+    }
+   ]
+  }
+ }
+}

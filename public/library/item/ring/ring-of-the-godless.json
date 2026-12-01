@@ -1,0 +1,86 @@
+{
+ "id": "item/ring/ring-of-the-godless",
+ "kind": "item",
+ "name": "Ring of the Godless",
+ "source": {
+  "book": "people-of-the-sands",
+  "page": "29",
+  "url": "https://aonprd.com/MagicRingsDisplay.aspx?FinalName=Ring%20of%20the%20Godless1"
+ },
+ "schemaVersion": 1,
+ "text": "**Ring of the Godless**\n\n**Source** People of the Sands pg. 29\n**Aura** faint abjuration and divination **CL** 5th\n**Slot** ring; **Price** 8,000 gp (+1), 17,000 gp (+2), 27,000 gp (+3), 38,000 gp (+4), 50,000 gp (+5); **Weight** —\n**Description**\nThese rings are said to have first been forged in Rahadoum by the Council of Elders to help root out the hidden faithful and other practitioners of the divine. A ring of the godless grants a luck bonus on saving throws against divine spells. This bonus does not apply to spell-like or supernatural abilities unless they are class abilities of a divine spellcasting class, such as channel energy or domain powers, or unless they are used by a creature that has been called, created, or summoned by divine magic. The wearer’s spell resistance (if any) increases by an amount equal to the ring’s luck bonus, though this increase applies only against divine spells (and spell-like abilities as described above).\n\nA ring of the godless also allows the wearer to use detect magic at will, though it detects only divine magic. In addition, the wearer can use a specialized form of arcane sight a number of times per day equal to the ring’s luck bonus. This ability can be activated as a swift action, its effect lasts until the end of the wearer’s turn, and it detects only divine magic or divine spellcasting ability.\n**Construction**\n**Requirements** Forge Ring, arcane sight, detect magic, spell resistance, creator cannot be a divine spellcaster, creator must be of a level at least three times higher than the bonus of the ring; **Cost** 4,000 gp (+1), 8,500 gp (+2), 13,500 gp (+3), 19,000 gp (+4), 25,000 gp (+5)\n",
+ "facts": {
+  "price": "8,000 gp (+1), 17,000 gp (+2), 27,000 gp (+3), 38,000 gp (+4), 50,000 gp (+5)",
+  "weight": "—",
+  "aura": "faint abjuration and divination",
+  "cl": "5th",
+  "slot": "ring",
+  "requirements": "Forge Ring, arcane sight, detect magic, spell resistance, creator cannot be a divine spellcaster, creator must be of a level at least three times higher than the bonus of the ring",
+  "cost": "4,000 gp (+1), 8,500 gp (+2), 13,500 gp (+3), 19,000 gp (+4), 25,000 gp (+5)"
+ },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "its bonus",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "choices": {
+    "grade": "1"
+   },
+   "name": "Ring of the Godless +1",
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "ring",
+  "weight": 0,
+  "slot": "ring",
+  "casterLevel": 5,
+  "aura": "faint abjuration and divination",
+  "grades": {
+   "1": {
+    "price": 8000,
+    "weight": 0
+   },
+   "2": {
+    "price": 17000,
+    "weight": 0
+   },
+   "3": {
+    "price": 27000,
+    "weight": 0
+   },
+   "4": {
+    "price": 38000,
+    "weight": 0
+   },
+   "5": {
+    "price": 50000,
+    "weight": 0
+   }
+  },
+  "features": [
+   {
+    "adjustments": {
+     "savingThrowBonus[divine spells]": {
+      "value": "{choice:grade}",
+      "type": "luck"
+     }
+    },
+    "descriptionOnly": "no path: spell resistance the wearer has rises by its bonus against divine spells; its arcane sight as many times a day",
+    "name": "Ring of the Godless",
+    "description": "These rings are said to have first been forged in Rahadoum by the Council of Elders to help root out the hidden faithful and other practitioners of the divine. A ring of the godless grants a luck bonus on saving throws against divine spells. This bonus does not apply to spell-like or supernatural abilities unless they are class abilities of a divine spellcasting class, such as channel energy or domain powers, or unless they are used by a creature that has been called, created, or summoned by divine magic. The wearer’s spell resistance (if any) increases by an amount equal to the ring’s luck bonus, though this increase applies only against divine spells (and spell-like abilities as described above).\n\nA ring of the godless also allows the wearer to use detect magic at will, though it detects only divine magic. In addition, the wearer can use a specialized form of arcane sight a number of times per day equal to the ring’s luck bonus. This ability can be activated as a swift action, its effect lasts until the end of the wearer’s turn, and it detects only divine magic or divine spellcasting ability."
+   }
+  ]
+ }
+}

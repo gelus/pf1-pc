@@ -1,0 +1,89 @@
+{
+ "id": "item/staff/staff-of-the-avenger",
+ "kind": "item",
+ "name": "Staff of the Avenger",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "201",
+  "url": "https://aonprd.com/MagicStavesDisplay.aspx?ItemName=Staff%20of%20the%20Avenger"
+ },
+ "schemaVersion": 1,
+ "text": "**Staff of the Avenger**\n\n**Source** Ultimate Equipment pg. 201\n**Aura** moderate evocation **CL** 10th\n**Slot** none; **Price** 37,310 gp; **Weight** 5 lbs.\n**Description**\nThis shining golden staff is topped with a radiant gemstone that emits light like a torch. As a swift action, the wielder of the staff can cause it to change into a +2 lance, although it retains its other abilities. It can be made to revert to its staff form as a free action. The staff allows use of the following spells:\n- Bless weapon (1 charge, cast on the staff only)\n- Shield other (1 charge)\n- Discern lies (2 charges)\n- Holy sword (4 charges, cast on the staff only)\n**Construction**\n**Requirements** Craft Magic Arms and Armor, Craft Staff, bless weapon, discern lies, holy sword, shield other; **Cost** 18,810 gp\n",
+ "facts": {
+  "price": "37,310 gp",
+  "weight": "5 lbs.",
+  "aura": "moderate evocation",
+  "cl": "10th",
+  "slot": "none",
+  "requirements": "Craft Magic Arms and Armor, Craft Staff, bless weapon, discern lies, holy sword, shield other",
+  "cost": "18,810 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Staff of the Avenger",
+   "price": 37310.0
+  }
+ ],
+ "data": {
+  "category": "staff",
+  "price": 37310,
+  "weight": 5,
+  "slot": "held",
+  "casterLevel": 10,
+  "aura": "moderate evocation",
+  "features": [
+   {
+    "adjustments": {
+     "specialAttack": {
+      "name": "Staff of the Avenger",
+      "adjustments": {
+       "melee": [
+        {
+         "name": "Staff of the Avenger (lance)",
+         "damage": "1d8",
+         "toHitAbility": "str",
+         "damageAbility": "str",
+         "crit": 20,
+         "critMultiplier": 3,
+         "damageType": [
+          "P"
+         ],
+         "enhancement": 2
+        }
+       ]
+      },
+      "description": "changed into a +2 lance",
+      "active": false
+     }
+    },
+    "name": "Staff of the Avenger",
+    "description": "This shining golden staff is topped with a radiant gemstone that emits light like a torch. As a swift action, the wielder of the staff can cause it to change into a +2 lance, although it retains its other abilities. It can be made to revert to its staff form as a free action. The staff allows use of the following spells:\n- Bless weapon (1 charge, cast on the staff only)\n- Shield other (1 charge)\n- Discern lies (2 charges)\n- Holy sword (4 charges, cast on the staff only)"
+   }
+  ],
+  "casts": {
+   "kind": "staff",
+   "charges": 10,
+   "spells": [
+    {
+     "spell": "spell/bless-weapon",
+     "level": 1
+    },
+    {
+     "spell": "spell/shield-other",
+     "level": 2
+    },
+    {
+     "spell": "spell/discern-lies",
+     "level": 3,
+     "charges": 2
+    },
+    {
+     "spell": "spell/holy-sword",
+     "level": 4,
+     "charges": 4
+    }
+   ]
+  }
+ }
+}

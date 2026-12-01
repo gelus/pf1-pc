@@ -1,0 +1,66 @@
+{
+ "id": "item/ring/spiritualist-rings",
+ "kind": "item",
+ "name": "Spiritualist Rings",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "177",
+  "url": "https://aonprd.com/MagicRingsDisplay.aspx?FinalName=Spiritualist%20Rings"
+ },
+ "schemaVersion": 1,
+ "text": "**Spiritualist Rings**\n\n**Source** Ultimate Equipment pg. 177\n**Aura** strong necromancy **CL** 12th\n**Slot** ring; **Price** 70,000 gp; **Weight** —\n**Description**\nThese four garish and gaudy rings must be worn on one hand, though they take up only a single ring slot. They grant the wearer the ability to commune with and affect the dead in the following ways.\n- The wearer can use speak with dead, as the spell, three times per day. It takes 10 minutes to use this ability.\n- The wearer can use spectral hand, as the spell, three times per day.\n- The wearer’s weapons gain the ghost touch weapon special ability while the wearer is wielding the weapons.\n- The wearer gains a +4 sacred or profane bonus on saving throws against positive and negative energy effects. The bonus depends on the wearer’s alignment—good-aligned wearers gain a sacred bonus, whereas evil-aligned wearers gain a profane bonus. Neutral-aligned wearers pick either a sacred or profane bonus when the ring is first put on, which cannot be changed later .\n**Construction**\n**Requirements** Forge Ring, speak with dead, spectral hand, plane shift; **Cost** 45,000 gp\n",
+ "facts": {
+  "price": "70,000 gp",
+  "weight": "—",
+  "aura": "strong necromancy",
+  "cl": "12th",
+  "slot": "ring",
+  "requirements": "Forge Ring, speak with dead, spectral hand, plane shift",
+  "cost": "45,000 gp"
+ },
+ "choices": [
+  {
+   "id": "type",
+   "kind": "text",
+   "label": "its bonus type",
+   "options": [
+    "sacred",
+    "profane"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "choices": {
+    "type": "sacred"
+   },
+   "name": "Spiritualist Rings",
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "ring",
+  "price": 70000,
+  "weight": 0,
+  "slot": "ring",
+  "casterLevel": 12,
+  "aura": "strong necromancy",
+  "features": [
+   {
+    "adjustments": {
+     "savingThrowBonus[positive energy]": {
+      "value": 4,
+      "type": "{choice:type}"
+     },
+     "savingThrowBonus[negative energy]": {
+      "value": 4,
+      "type": "{choice:type}"
+     }
+    },
+    "descriptionOnly": "its weapons' ghost touch while wielded, speak with dead and spectral hand three times a day are used in play",
+    "name": "Spiritualist Rings",
+    "description": "These four garish and gaudy rings must be worn on one hand, though they take up only a single ring slot. They grant the wearer the ability to commune with and affect the dead in the following ways.\n- The wearer can use speak with dead, as the spell, three times per day. It takes 10 minutes to use this ability.\n- The wearer can use spectral hand, as the spell, three times per day.\n- The wearer’s weapons gain the ghost touch weapon special ability while the wearer is wielding the weapons.\n- The wearer gains a +4 sacred or profane bonus on saving throws against positive and negative energy effects. The bonus depends on the wearer’s alignment—good-aligned wearers gain a sacred bonus, whereas evil-aligned wearers gain a profane bonus. Neutral-aligned wearers pick either a sacred or profane bonus when the ring is first put on, which cannot be changed later ."
+   }
+  ]
+ }
+}

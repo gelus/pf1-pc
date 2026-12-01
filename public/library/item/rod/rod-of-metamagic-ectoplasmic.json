@@ -1,0 +1,71 @@
+{
+ "id": "item/rod/rod-of-metamagic-ectoplasmic",
+ "kind": "item",
+ "name": "Rod of Metamagic, Ectoplasmic",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "188",
+  "url": "https://aonprd.com/MagicRodsDisplay.aspx?FinalName=Rod%20of%20Metamagic,%20Ectoplasmiclesser"
+ },
+ "schemaVersion": 1,
+ "text": "**Rod of Metamagic, Ectoplasmic**\n\n**Source** Ultimate Equipment pg. 188, Advanced Player's Guide pg. 294\n**Aura** strong (no school) **CL** 17th\n**Slot** none; **Price** 3,000 gp (lesser), 11,000 gp (normal), 24,500 gp (greater); **Weight** 5 lbs.\n**Description**\nThe wielder can cast up to three spells per day that have full effect against incorporeal creatures, as though she were using the Ectoplasmic Spell feat (Advanced Player’s Guide 158).\n**Construction**\n**Requirements** Craft Rod, Ectoplasmic Spell; **Cost** 1,500 gp (lesser), 5,500 gp (normal), 12,250 gp (greater)\n",
+ "facts": {
+  "price": "3,000 gp (lesser), 11,000 gp (normal), 24,500 gp (greater)",
+  "weight": "5 lbs.",
+  "aura": "strong (no school)",
+  "cl": "17th",
+  "slot": "none",
+  "requirements": "Craft Rod, Ectoplasmic Spell",
+  "cost": "1,500 gp (lesser), 5,500 gp (normal), 12,250 gp (greater)"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "item": {
+    "grade": "lesser"
+   },
+   "name": "Rod of Metamagic, Ectoplasmic (lesser)",
+   "price": 3000
+  }
+ ],
+ "data": {
+  "category": "rod",
+  "weight": 5,
+  "slot": "held",
+  "casterLevel": 17,
+  "aura": "strong (no school)",
+  "grades": {
+   "lesser": {
+    "price": 3000,
+    "weight": 5
+   },
+   "normal": {
+    "price": 11000,
+    "weight": 5
+   },
+   "greater": {
+    "price": 24500,
+    "weight": 5
+   }
+  },
+  "features": [
+   {
+    "name": "Rod of Metamagic, Ectoplasmic",
+    "description": "The wielder can cast up to three spells per day that have full effect against incorporeal creatures, as though she were using the Ectoplasmic Spell feat (Advanced Player’s Guide 158).",
+    "adjustments": {
+     "specialAttack": {
+      "name": "Rod of Metamagic, Ectoplasmic",
+      "description": "Ectoplasmic Spell on a spell, without raising its level or casting time; up to three spells per day",
+      "charges": {
+       "total": 3,
+       "current": 3,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    },
+    "descriptionOnly": "no path: the metamagic (Ectoplasmic Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+   }
+  ]
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "id": "item/rod/rod-of-metamagic-traumatic",
+ "kind": "item",
+ "name": "Rod of Metamagic, Traumatic",
+ "source": {
+  "book": "occult-adventures",
+  "page": "254",
+  "url": "https://aonprd.com/MagicRodsDisplay.aspx?FinalName=Rod%20of%20Metamagic,%20Traumaticlesser"
+ },
+ "schemaVersion": 1,
+ "text": "**Rod of Metamagic, Traumatic**\n\n**Source** Occult Adventures pg. 254\n**Aura** strong (no school) **CL** 17th\n**Slot** none; **Price** 9,000 gp (lesser), 32,500 gp (normal), 73,000 gp (greater); **Weight** 1 lb.\n**Description**\nThe wielder of this rod can cast up to three spells per day that cause nightmares as though using the Traumatic Spell feat.\n**Construction**\n**Requirements** Craft Rod, Traumatic Spell; **Cost** 4,500 gp (lesser), 16,250 gp (normal), 36,500 gp (greater)\n",
+ "facts": {
+  "price": "9,000 gp (lesser), 32,500 gp (normal), 73,000 gp (greater)",
+  "weight": "1 lb.",
+  "aura": "strong (no school)",
+  "cl": "17th",
+  "slot": "none",
+  "requirements": "Craft Rod, Traumatic Spell",
+  "cost": "4,500 gp (lesser), 16,250 gp (normal), 36,500 gp (greater)"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "item": {
+    "grade": "lesser"
+   },
+   "name": "Rod of Metamagic, Traumatic (lesser)",
+   "price": 9000
+  }
+ ],
+ "data": {
+  "category": "rod",
+  "weight": 1,
+  "slot": "held",
+  "casterLevel": 17,
+  "aura": "strong (no school)",
+  "grades": {
+   "lesser": {
+    "price": 9000,
+    "weight": 1
+   },
+   "normal": {
+    "price": 32500,
+    "weight": 1
+   },
+   "greater": {
+    "price": 73000,
+    "weight": 1
+   }
+  },
+  "features": [
+   {
+    "name": "Rod of Metamagic, Traumatic",
+    "description": "The wielder of this rod can cast up to three spells per day that cause nightmares as though using the Traumatic Spell feat.",
+    "adjustments": {
+     "specialAttack": {
+      "name": "Rod of Metamagic, Traumatic",
+      "description": "Traumatic Spell on a spell, without raising its level or casting time; up to three spells per day",
+      "charges": {
+       "total": 3,
+       "current": 3,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    },
+    "descriptionOnly": "no path: the metamagic (Traumatic Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+   }
+  ]
+ }
+}

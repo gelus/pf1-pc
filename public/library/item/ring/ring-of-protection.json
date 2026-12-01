@@ -1,75 +1,89 @@
 {
-  "id": "item/ring/ring-of-protection",
-  "kind": "item",
-  "name": "Ring of Protection",
-  "source": {
-    "book": "core-rulebook",
-    "page": "479",
-    "url": "https://aonprd.com/MagicRingsDisplay.aspx?FinalName=Ring%20of%20Protection1"
+ "id": "item/ring/ring-of-protection",
+ "kind": "item",
+ "name": "Ring of Protection",
+ "source": {
+  "book": "core-rulebook",
+  "page": "479",
+  "url": "https://aonprd.com/MagicRingsDisplay.aspx?FinalName=Ring%20of%20Protection1"
+ },
+ "schemaVersion": 1,
+ "text": "**Ring of Protection**\n\n**Source** Ultimate Equipment pg. 172, PRPG Core Rulebook pg. 479\n**Aura** faint abjuration **CL** 5th\n**Slot** ring; **Price** 2,000 gp (+1), 8,000 gp (+2), 18,000 gp (+3), 32,000 gp (+4), 50,000 gp (+5); **Weight** —\n**Description**\nThis ring offers continual magical protection in the form of a deflection bonus of +1 to +5 to AC.\n**Construction**\n**Requirements** Forge Ring, shield of faith, caster must be of a level at least three times higher than the bonus of the ring; **Cost** 1,000 gp (+1), 4,000 gp (+2), 9,000 gp (+3), 16,000 gp (+4), 25,000 gp (+5)\n",
+ "facts": {
+  "price": "2,000 gp (+1), 8,000 gp (+2), 18,000 gp (+3), 32,000 gp (+4), 50,000 gp (+5)",
+  "weight": "—",
+  "aura": "faint abjuration",
+  "cl": "5th",
+  "slot": "ring",
+  "requirements": "Forge Ring, shield of faith, caster must be of a level at least three times higher than the bonus of the ring",
+  "cost": "1,000 gp (+1), 4,000 gp (+2), 9,000 gp (+3), 16,000 gp (+4), 25,000 gp (+5)"
+ },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "its bonus",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "choices": {
+    "grade": "3"
+   },
+   "name": "Ring of Protection +3",
+   "price": 18000,
+   "expect": {
+    "ac": 13,
+    "touchAc": 13
+   }
+  }
+ ],
+ "data": {
+  "category": "ring",
+  "weight": 0,
+  "slot": "ring",
+  "casterLevel": 5,
+  "aura": "faint abjuration",
+  "grades": {
+   "1": {
+    "price": 2000,
+    "weight": 0
+   },
+   "2": {
+    "price": 8000,
+    "weight": 0
+   },
+   "3": {
+    "price": 18000,
+    "weight": 0
+   },
+   "4": {
+    "price": 32000,
+    "weight": 0
+   },
+   "5": {
+    "price": 50000,
+    "weight": 0
+   }
   },
-  "schemaVersion": 1,
-  "text": "**Ring of Protection**\n\n**Source** Ultimate Equipment pg. 172, PRPG Core Rulebook pg. 479\n**Aura** faint abjuration **CL** 5th\n**Slot** ring; **Price** 2,000 gp (+1), 8,000 gp (+2), 18,000 gp (+3), 32,000 gp (+4), 50,000 gp (+5); **Weight** —\n**Description**\nThis ring offers continual magical protection in the form of a deflection bonus of +1 to +5 to AC.\n**Construction**\n**Requirements** Forge Ring, shield of faith, caster must be of a level at least three times higher than the bonus of the ring; **Cost** 1,000 gp (+1), 4,000 gp (+2), 9,000 gp (+3), 16,000 gp (+4), 25,000 gp (+5)\n",
-  "choices": [
-    {
-      "id": "grade",
-      "kind": "text",
-      "label": "its bonus",
-      "options": [
-        "1",
-        "2",
-        "3",
-        "4",
-        "5"
-      ]
-    }
-  ],
-  "data": {
-    "category": "ring",
-    "slot": "ring",
-    "weight": 0,
-    "casterLevel": 5,
-    "aura": "faint abjuration",
-    "grades": {
-      "1": {
-        "price": 2000
-      },
-      "2": {
-        "price": 8000
-      },
-      "3": {
-        "price": 18000
-      },
-      "4": {
-        "price": 32000
-      },
-      "5": {
-        "price": 50000
-      }
+  "features": [
+   {
+    "adjustments": {
+     "ac": {
+      "value": "{choice:grade}",
+      "type": "deflection"
+     }
     },
-    "features": [
-      {
-        "name": "Ring of Protection",
-        "description": "This ring offers continual magical protection in the form of a deflection bonus of +1 to +5 to AC.",
-        "adjustments": {
-          "ac": {
-            "value": "{choice:grade}",
-            "type": "deflection"
-          }
-        }
-      }
-    ]
-  },
-  "examples": [
-    {
-      "choices": {
-        "grade": "3"
-      },
-      "name": "Ring of Protection +3",
-      "price": 18000,
-      "expect": {
-        "ac": 13,
-        "touchAc": 13
-      }
-    }
+    "description": "This ring offers continual magical protection in the form of a deflection bonus of +1 to +5 to AC.",
+    "name": "Ring of Protection"
+   }
   ]
+ }
 }

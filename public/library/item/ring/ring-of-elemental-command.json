@@ -1,0 +1,85 @@
+{
+ "id": "item/ring/ring-of-elemental-command",
+ "kind": "item",
+ "name": "Ring of Elemental Command",
+ "source": {
+  "book": "core-rulebook",
+  "page": "479",
+  "url": "https://aonprd.com/MagicRingsDisplay.aspx?FinalName=Ring%20of%20Elemental%20Command"
+ },
+ "schemaVersion": 1,
+ "text": "**Ring of Elemental Command**\n\n**Source** Ultimate Equipment pg. 169, PRPG Core Rulebook pg. 479\n**Aura** strong conjuration **CL** 15th\n**Slot** ring; **Price** 200,000 gp; **Weight** —\n**Description**\nAll four kinds of rings of elemental command are very powerful. Each appears to be nothing more than a lesser magic ring until fully activated (by meeting a special condition, such as single-handedly slaying an elemental of the appropriate type or exposure to a sacred material of the appropriate element), but each has certain other powers as well as the following common properties.\n\nElementals of the plane to which the ring is attuned can’t attack the wearer, or even approach within 5 feet of her. If the wearer desires, she may forgo this protection and instead attempt to charm the elemental (as charm monster, Will DC 17 negates). If the charm attempt fails, however, absolute protection is lost and no further attempt at charming can be made.\n\nCreatures from the plane to which the ring is attuned that attack the wearer take a –1 penalty on their attack rolls. The ring wearer makes applicable saving throws against the extraplanar creature’s attacks with a +2 resistance bonus. She gains a +4 morale bonus on all attack rolls against such creatures. Any weapons he uses bypasses the damage reduction of such creatures, regardless of any qualities the weapon may or may not have.\n\nThe wearer of the ring is able to converse with creatures from the plane to which her ring is attuned. These creatures recognize that she wears the ring, and show a healthy respect for the wearer if their alignments are similar. If alignments are opposed, creatures fear the wearer if she is strong. If she is weak, they hate and desire to slay her.\n\nThe possessor of a ring of elemental command takes a saving throw penalty as follows.\n\n| **Element** | **Saving Throw Penalty**\n| Air | –2 against earth-based effects\n| Earth | –2 against air- or electricity-based effects\n| Fire | –2 against water- or cold-based effects\n| Water | –2 against fire-based effects\n\nIn addition to the powers described above, each specific ring gives its wearer the following abilities according to its kind.\n**Ring of Elemental Command (Air)**\n\n- Wind wall (unlimited use)\n- Feather fall (unlimited use, wearer only)\n- Resist energy (electricity) (unlimited use, wearer only)\n- Gust of wind (twice per day)\n- Air walk (once per day, wearer only)\n- Chain lightning (once per week) This ring appears to be a ring of feather falling until a certain condition is met to activate its full potential. It must be reactivated each time a new wearer acquires it.\n**Ring of Elemental Command (Earth)**\n\n- Soften earth and stone (unlimited use)\n- Meld into stone (unlimited use, wearer only)\n- Stone shape (twice per day)\n- Wall of stone (once per day)\n- Stoneskin (once per week, wearer only)\n- Passwall (twice per week) This ring appears to be a ring of meld into stone (allowing the wearer to cast meld into stone at will) until the established condition is met.\n**Ring of Elemental Command (Fire)**\n\n- Resist energy (fire) (as a major ring of energy resistance [fire])\n- Burning hands (unlimited use)\n- Flaming sphere (twice per day)\n- Pyrotechnics (twice per day)\n- Wall of fire (once per day)\n- Flame strike (twice per week) This ring appears to be a major ring of energy resistance (fire) until the established condition is met.\n**Ring of Elemental Command (Water)**\n\n- Create water (unlimited use)\n- Water breathing (unlimited use)\n- Water walk (unlimited use)\n- Wall of ice (once per day)\n- Ice storm (twice per week)\n- Control water (twice per week) This ring appears to be a ring of water walking until the established condition is met.\n**Construction**\n**Requirements** Forge Ring, summon monster VI, all appropriate spells; **Cost** 100,000 gp\n",
+ "facts": {
+  "price": "200,000 gp",
+  "weight": "—",
+  "aura": "strong conjuration",
+  "cl": "15th",
+  "slot": "ring",
+  "requirements": "Forge Ring, summon monster VI, all appropriate spells",
+  "cost": "100,000 gp"
+ },
+ "choices": [
+  {
+   "id": "element",
+   "kind": "text",
+   "label": "its element",
+   "options": [
+    "air",
+    "earth",
+    "fire",
+    "water"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "choices": {
+    "element": "fire"
+   },
+   "name": "Ring of Elemental Command",
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "ring",
+  "price": 200000,
+  "weight": 0,
+  "slot": "ring",
+  "casterLevel": 15,
+  "aura": "strong conjuration",
+  "features": [
+   {
+    "adjustments": {
+     "attackRollBonus[creatures of its plane]": {
+      "value": 4,
+      "type": "morale"
+     },
+     "savingThrowBonus[creatures of its plane]": {
+      "value": 2,
+      "type": "resistance"
+     },
+     "{choice:element}": {
+      "air": {
+       "savingThrowBonus[earth]": -2
+      },
+      "earth": {
+       "savingThrowBonus[air]": -2,
+       "savingThrowBonus[electricity]": -2
+      },
+      "fire": {
+       "savingThrowBonus[water]": -2,
+       "savingThrowBonus[cold]": -2,
+       "energyResistance.fire": 30
+      },
+      "water": {
+       "savingThrowBonus[fire]": -2
+      }
+     }
+    },
+    "descriptionOnly": "no path: the –1 on attack rolls is its plane's creatures'; the charm's DC 17 is theirs; a fire ring's resistance is a major ring of energy resistance's 30; the spells of each kind are cast in play",
+    "name": "Ring of Elemental Command",
+    "description": "All four kinds of rings of elemental command are very powerful. Each appears to be nothing more than a lesser magic ring until fully activated (by meeting a special condition, such as single-handedly slaying an elemental of the appropriate type or exposure to a sacred material of the appropriate element), but each has certain other powers as well as the following common properties.\n\nElementals of the plane to which the ring is attuned can’t attack the wearer, or even approach within 5 feet of her. If the wearer desires, she may forgo this protection and instead attempt to charm the elemental (as charm monster, Will DC 17 negates). If the charm attempt fails, however, absolute protection is lost and no further attempt at charming can be made.\n\nCreatures from the plane to which the ring is attuned that attack the wearer take a –1 penalty on their attack rolls. The ring wearer makes applicable saving throws against the extraplanar creature’s attacks with a +2 resistance bonus. She gains a +4 morale bonus on all attack rolls against such creatures. Any weapons he uses bypasses the damage reduction of such creatures, regardless of any qualities the weapon may or may not have.\n\nThe wearer of the ring is able to converse with creatures from the plane to which her ring is attuned. These creatures recognize that she wears the ring, and show a healthy respect for the wearer if their alignments are similar. If alignments are opposed, creatures fear the wearer if she is strong. If she is weak, they hate and desire to slay her.\n\nThe possessor of a ring of elemental command takes a saving throw penalty as follows.\n\n| **Element** | **Saving Throw Penalty**\n| Air | –2 against earth-based effects\n| Earth | –2 against air- or electricity-based effects\n| Fire | –2 against water- or cold-based effects\n| Water | –2 against fire-based effects\n\nIn addition to the powers described above, each specific ring gives its wearer the following abilities according to its kind.\n**Ring of Elemental Command (Air)**\n\n- Wind wall (unlimited use)\n- Feather fall (unlimited use, wearer only)\n- Resist energy (electricity) (unlimited use, wearer only)\n- Gust of wind (twice per day)\n- Air walk (once per day, wearer only)\n- Chain lightning (once per week) This ring appears to be a ring of feather falling until a certain condition is met to activate its full potential. It must be reactivated each time a new wearer acquires it.\n**Ring of Elemental Command (Earth)**\n\n- Soften earth and stone (unlimited use)\n- Meld into stone (unlimited use, wearer only)\n- Stone shape (twice per day)\n- Wall of stone (once per day)\n- Stoneskin (once per week, wearer only)\n- Passwall (twice per week) This ring appears to be a ring of meld into stone (allowing the wearer to cast meld into stone at will) until the established condition is met.\n**Ring of Elemental Command (Fire)**\n\n- Resist energy (fire) (as a major ring of energy resistance [fire])\n- Burning hands (unlimited use)\n- Flaming sphere (twice per day)\n- Pyrotechnics (twice per day)\n- Wall of fire (once per day)\n- Flame strike (twice per week) This ring appears to be a major ring of energy resistance (fire) until the established condition is met.\n**Ring of Elemental Command (Water)**\n\n- Create water (unlimited use)\n- Water breathing (unlimited use)\n- Water walk (unlimited use)\n- Wall of ice (once per day)\n- Ice storm (twice per week)\n- Control water (twice per week) This ring appears to be a ring of water walking until the established condition is met."
+   }
+  ]
+ }
+}

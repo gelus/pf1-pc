@@ -1,0 +1,1872 @@
+{
+ "Animate Staff": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/make-whole",
+      "level": 2
+     },
+     {
+      "spell": "spell/mending",
+      "level": 0
+     },
+     {
+      "spell": "spell/animate-objects",
+      "level": 6,
+      "charges": 2
+     }
+    ]
+   }
+  }
+ },
+ "Chaotic Staff": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/align-weapon",
+      "level": 2
+     },
+     {
+      "spell": "spell/detect-law",
+      "level": 1
+     },
+     {
+      "spell": "spell/chaos-hammer",
+      "level": 4,
+      "charges": 2
+     },
+     {
+      "spell": "spell/magic-circle-against-law",
+      "level": 3,
+      "charges": 2
+     }
+    ]
+   }
+  }
+ },
+ "Dragon Staff": {
+  "choices": [
+   {
+    "id": "dragon",
+    "kind": "text",
+    "label": "its dragon",
+    "options": [
+     "black",
+     "blue",
+     "green",
+     "red",
+     "white"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "choices": {
+     "dragon": "red"
+    },
+    "name": "Dragon Staff",
+    "expect": {}
+   }
+  ],
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "ac": {
+       "value": 2,
+       "type": "natural armor"
+      },
+      "melee": [
+       {
+        "name": "Bite",
+        "type": "natural",
+        "damage": "1d8",
+        "toHitAbility": "str",
+        "damageAbility": "str",
+        "damageType": [
+         "B",
+         "P",
+         "S"
+        ]
+       }
+      ]
+     },
+     "descriptionOnly": "its {choice:dragon} dragon's energy is the one its spells choose; the natural armor and bite are a polymorph effect, replaced by form of the dragon II",
+     "name": "Dragon Staff",
+     "description": "Made from a large dragon bone, wrapped in scales and topped with the fearsome image of a dragon, this staff radiates power. Each dragon staff is linked to one type of chromatic dragon: black, blue, green, red, or white. All the spells that can be cast using the staff are tied to that choice. If the wielder uses the staff to cast form of the dragon II, she must assume the type linked to the staff. Any energy types chosen by spells from the staff must match the type as well (black and green are linked to acid, blue is linked to electricity, red is linked to fire, and white is linked to cold). The staff allows use of the following spells:\n- Fly (1 charge)\n- Protection from energy (1 charge)\n- Dragon’s breath (2 charges; Advanced Player’s Guide)\n- Form of the dragon II (4 charges) In addition to these powers, the wielder of the dragon staff also receives a +2 natural armor bonus to her AC and the ability to make a bite attack as a primary natural weapon. This bite deals 1d8 points of damage if the wielder is Medium. These bonuses are a polymorph effect and are replaced by those gained from casting form of the dragon II, or other similar spells."
+    }
+   ],
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/fly",
+      "level": 3
+     },
+     {
+      "spell": "spell/protection-from-energy",
+      "level": 2
+     },
+     {
+      "spell": "spell/dragons-breath",
+      "level": 4,
+      "charges": 2
+     }
+    ]
+   }
+  }
+ },
+ "Heretic's Bane": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/castigate",
+      "level": 2
+     },
+     {
+      "spell": "spell/command",
+      "level": 1
+     },
+     {
+      "spell": "spell/zone-of-truth",
+      "level": 2
+     },
+     {
+      "spell": "spell/denounce",
+      "level": 4,
+      "charges": 2
+     }
+    ]
+   }
+  }
+ },
+ "Holy Staff": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/align-weapon",
+      "level": 2
+     },
+     {
+      "spell": "spell/detect-evil",
+      "level": 1
+     },
+     {
+      "spell": "spell/holy-smite",
+      "level": 4,
+      "charges": 2
+     },
+     {
+      "spell": "spell/magic-circle-against-evil",
+      "level": 3,
+      "charges": 2
+     }
+    ]
+   }
+  }
+ },
+ "Lawful Staff": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/align-weapon",
+      "level": 2
+     },
+     {
+      "spell": "spell/detect-chaos",
+      "level": 1
+     },
+     {
+      "spell": "spell/magic-circle-against-chaos",
+      "level": 3,
+      "charges": 2
+     },
+     {
+      "spell": "spell/orders-wrath",
+      "level": 4,
+      "charges": 2
+     }
+    ]
+   }
+  }
+ },
+ "Musical Staff": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "specialQuality": {
+       "name": "Musical Staff",
+       "adjustments": {
+        "skills.perform.subSkills.*.value": {
+         "value": 5,
+         "type": "competence"
+        }
+       },
+       "description": "an instrument: +5 competence on Perform checks made with it",
+       "active": false
+      }
+     },
+     "name": "Musical Staff",
+     "description": "This staff is made from high-quality wood and festooned with brass rods and keys, looking almost like an instrument. The staff allows use of the following spells:\n- Ghost sound (1 charge)\n- Piercing shriek (1 charge; Ultimate Magic)\n- Sculpt sound (2 charges)\n- Wall of sound (2 charges; Ultimate Magic) In addition, as a swift action, the wielder of the musical staff can cause it to transform into a string or wind instrument. Any Perform skill checks made with the musical staff gain a +5 competence bonus. The staff can still be used to cast spells while it is an instrument, and it can revert back to a staff as a free action."
+    }
+   ],
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/ghost-sound",
+      "level": 0
+     },
+     {
+      "spell": "spell/piercing-shriek",
+      "level": 2
+     },
+     {
+      "spell": "spell/sculpt-sound",
+      "level": 3,
+      "charges": 2
+     },
+     {
+      "spell": "spell/wall-of-sound",
+      "level": 4,
+      "charges": 2
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Accompaniment": {
+  "drafted": true,
+  "data": {
+   "features": [
+    {
+     "name": "Staff of Accompaniment",
+     "description": "This staff is adorned with musical notes. When held and used with bardic performance, it accompanies the song with the sounds of wind instruments, granting a +2 competence bonus on Perform checks. The staff allows use of the following spells:\n- Chord of shards (1 charge; Ultimate Magic)\n- Saving finale (1 charge; Advanced Player’s Guide)\n- Allegro (2 charges; Ultimate Magic)",
+     "adjustments": {
+      "skills.perform.subSkills.*.value[held and used with bardic performance]": {
+       "value": 2,
+       "type": "competence"
+      }
+     }
+    }
+   ],
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/chord-of-shards",
+      "level": 1
+     },
+     {
+      "spell": "spell/saving-finale",
+      "level": 1
+     },
+     {
+      "spell": "spell/allegro",
+      "level": 2,
+      "charges": 2
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Acid": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/corrosive-touch",
+      "level": 1
+     },
+     {
+      "spell": "spell/acid-arrow",
+      "level": 2,
+      "charges": 2
+     },
+     {
+      "spell": "spell/acid-fog",
+      "level": 6,
+      "charges": 3
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Aspects": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "melee": [
+       {
+        "name": "Staff of Aspects",
+        "damage": "1d6",
+        "toHitAbility": "str",
+        "damageAbility": "str",
+        "crit": 20,
+        "critMultiplier": 2,
+        "damageType": [
+         "B"
+        ],
+        "enhancement": 1
+       },
+       {
+        "name": "Staff of Aspects (other end)",
+        "damage": "1d6",
+        "toHitAbility": "str",
+        "damageAbility": "str",
+        "crit": 20,
+        "critMultiplier": 2,
+        "damageType": [
+         "B"
+        ],
+        "enhancement": 1,
+        "hand": "off"
+       }
+      ]
+     },
+     "name": "Staff of Aspects",
+     "description": "This stout staff is made of ash. Four faces of animals—a bear, a falcon, a stag, and a wolf—are carved at its top. The aspect staff functions as a +1/+1 quarterstaff and allows the use of the following spells:\n- Aspect of the bear (1 charge; Advanced Player’s Guide)\n- Aspect of the falcon (1 charge; Advanced Player’s Guide)\n- Aspect of the stag (2 charges; Advanced Player’s Guide)\n- Aspect of the wolf (3 charges; Advanced Player’s Guide)"
+    }
+   ],
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/aspect-of-the-bear",
+      "level": 2
+     },
+     {
+      "spell": "spell/aspect-of-the-falcon",
+      "level": 1
+     },
+     {
+      "spell": "spell/aspect-of-the-stag",
+      "level": 3,
+      "charges": 2
+     },
+     {
+      "spell": "spell/aspect-of-the-wolf",
+      "level": 4,
+      "charges": 3
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Authority": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "melee": [
+       {
+        "name": "Staff of Authority",
+        "damage": "1d6",
+        "toHitAbility": "str",
+        "damageAbility": "str",
+        "crit": 20,
+        "critMultiplier": 2,
+        "damageType": [
+         "B"
+        ],
+        "enhancement": 1
+       },
+       {
+        "name": "Staff of Authority (other end)",
+        "damage": "1d6",
+        "toHitAbility": "str",
+        "damageAbility": "str",
+        "crit": 20,
+        "critMultiplier": 2,
+        "damageType": [
+         "B"
+        ],
+        "enhancement": 1,
+        "hand": "off"
+       }
+      ]
+     },
+     "name": "Staff of Authority",
+     "description": "This stout ironbound staff functions as a +1/+1 quarterstaff. It allows the use of the following spells:\n- Forced quiet (1 charge; Ultimate Magic)\n- Interrogation (1 charge; Ultimate Magic)\n- Oppressive boredom (2 charges; Ultimate Magic)"
+    }
+   ],
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/forced-quiet",
+      "level": 1
+     },
+     {
+      "spell": "spell/interrogation",
+      "level": 1
+     },
+     {
+      "spell": "spell/oppressive-boredom",
+      "level": 2,
+      "charges": 2
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Belittling": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/reduce-person",
+      "level": 1
+     },
+     {
+      "spell": "spell/reduce-animal",
+      "level": 2,
+      "charges": 2
+     },
+     {
+      "spell": "spell/shrink-item",
+      "level": 3,
+      "charges": 2
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Blessed Relief": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/create-water",
+      "level": 0
+     },
+     {
+      "spell": "spell/stabilize",
+      "level": 0
+     },
+     {
+      "spell": "spell/bless",
+      "level": 1,
+      "charges": 2
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Bolstering": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/bears-endurance",
+      "level": 2
+     },
+     {
+      "spell": "spell/bulls-strength",
+      "level": 2
+     },
+     {
+      "spell": "spell/cats-grace",
+      "level": 2
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Cackling Wrath": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/blindness-deafness",
+      "level": 2
+     },
+     {
+      "spell": "spell/charm-person",
+      "level": 1
+     },
+     {
+      "spell": "spell/hold-person",
+      "level": 2
+     },
+     {
+      "spell": "spell/inflict-moderate-wounds",
+      "level": 2
+     },
+     {
+      "spell": "spell/baleful-polymorph",
+      "level": 4,
+      "charges": 2
+     },
+     {
+      "spell": "spell/bestow-curse",
+      "level": 2,
+      "charges": 2
+     },
+     {
+      "spell": "spell/vampiric-touch",
+      "level": 3,
+      "charges": 2
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Courage": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/bless",
+      "level": 1
+     },
+     {
+      "spell": "spell/remove-fear",
+      "level": 1
+     },
+     {
+      "spell": "spell/prayer",
+      "level": 3,
+      "charges": 2
+     },
+     {
+      "spell": "spell/remove-paralysis",
+      "level": 2,
+      "charges": 2
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Curses": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "melee": [
+       {
+        "name": "Staff of Curses",
+        "damage": "1d6",
+        "toHitAbility": "str",
+        "damageAbility": "str",
+        "crit": 20,
+        "critMultiplier": 2,
+        "damageType": [
+         "B"
+        ],
+        "enhancement": 1
+       },
+       {
+        "name": "Staff of Curses (other end)",
+        "damage": "1d6",
+        "toHitAbility": "str",
+        "damageAbility": "str",
+        "crit": 20,
+        "critMultiplier": 2,
+        "damageType": [
+         "B"
+        ],
+        "enhancement": 1,
+        "hand": "off"
+       }
+      ]
+     },
+     "descriptionOnly": "no path: the curse's –2 on saves and –2 to AC are the cursed creature's",
+     "name": "Staff of Curses",
+     "description": "This gnarled wooden staff is bedecked with broken charms and burnt fetishes that were once used to ward against bad luck, but now are in shambles. The staff allows use of the following spells:\n- Blindness/deafness (1 charge)\n- Ill omen (1 charge; Advanced Player’s Guide)\n- Baleful polymorph (2 charges)\n- Bestow curse (2 charges) In addition, the staff of curses is a +1/+1 quarterstaff, and whenever the wielder strikes a creature with the staff, he can expend one charge to cause the creature to become cursed for a number of rounds equal to the number of charges remaining in the staff. While this curse persists, the creature takes a –2 penalty on saving throws from spells cast from the staff and a –2 penalty to AC against any attacks made by the staff."
+    }
+   ],
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/blindness-deafness",
+      "level": 2
+     },
+     {
+      "spell": "spell/ill-omen",
+      "level": 1
+     },
+     {
+      "spell": "spell/baleful-polymorph",
+      "level": 4,
+      "charges": 2
+     },
+     {
+      "spell": "spell/bestow-curse",
+      "level": 2,
+      "charges": 2
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Dark Flame": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "melee": [
+       {
+        "name": "Staff of Dark Flame",
+        "damage": "1d6",
+        "toHitAbility": "str",
+        "damageAbility": "str",
+        "crit": 20,
+        "critMultiplier": 2,
+        "damageType": [
+         "B"
+        ],
+        "enhancement": 1,
+        "damageDice": "1d6 fire"
+       }
+      ]
+     },
+     "name": "Staff of Dark Flame",
+     "description": "Made from bleached bones that have been fused together, the head of this staff burns with an unholy fire. This staff can be used as a +1 flaming quarterstaff (only one end of the staff bears magical enhancement), and it retains this property even if all its charges are drained. This staff can cast the following spells:\n- False life (1 charge)\n- Ray of enfeeblement (1 charge)\n- Scorching ray (1 charge)\n- Fireball (2 charges)\n- Animate dead (3 charges)"
+    }
+   ],
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/false-life",
+      "level": 2
+     },
+     {
+      "spell": "spell/ray-of-enfeeblement",
+      "level": 1
+     },
+     {
+      "spell": "spell/scorching-ray",
+      "level": 2
+     },
+     {
+      "spell": "spell/fireball",
+      "level": 3,
+      "charges": 2
+     },
+     {
+      "spell": "spell/animate-dead",
+      "level": 3,
+      "charges": 3
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Eidolons": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/rejuvenate-eidolon-lesser",
+      "level": 1
+     },
+     {
+      "spell": "spell/unfetter",
+      "level": 1
+     },
+     {
+      "spell": "spell/evolution-surge-lesser",
+      "level": 2,
+      "charges": 2
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Electricity": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/shocking-grasp",
+      "level": 1
+     },
+     {
+      "spell": "spell/lightning-bolt",
+      "level": 3,
+      "charges": 2
+     },
+     {
+      "spell": "spell/chain-lightning",
+      "level": 6,
+      "charges": 3
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Feast and Famine": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/create-water",
+      "level": 0
+     },
+     {
+      "spell": "spell/goodberry",
+      "level": 1
+     },
+     {
+      "spell": "spell/purify-food-and-drink",
+      "level": 0
+     },
+     {
+      "spell": "spell/cup-of-dust",
+      "level": 3,
+      "charges": 2
+     },
+     {
+      "spell": "spell/feast-of-ashes",
+      "level": 2,
+      "charges": 2
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Heaven and Earth": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/gust-of-wind",
+      "level": 2
+     },
+     {
+      "spell": "spell/stone-shape",
+      "level": 3
+     },
+     {
+      "spell": "spell/air-walk",
+      "level": 4,
+      "charges": 2
+     },
+     {
+      "spell": "spell/control-winds",
+      "level": 5,
+      "charges": 2
+     },
+     {
+      "spell": "spell/spike-stones",
+      "level": 4,
+      "charges": 2
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Hoarding": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/identify",
+      "level": 1
+     },
+     {
+      "spell": "spell/locate-object",
+      "level": 2
+     },
+     {
+      "spell": "spell/magic-aura",
+      "level": 1
+     },
+     {
+      "spell": "spell/secret-chest",
+      "level": 5,
+      "charges": 2
+     },
+     {
+      "spell": "spell/legend-lore",
+      "level": 4,
+      "charges": 3
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Hungry Shadows": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/darkness",
+      "level": 2
+     },
+     {
+      "spell": "spell/ray-of-enfeeblement",
+      "level": 1
+     },
+     {
+      "spell": "spell/vampiric-touch",
+      "level": 3
+     },
+     {
+      "spell": "spell/enervation",
+      "level": 4,
+      "charges": 2
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Journeys": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/detect-snares-and-pits",
+      "level": 1
+     },
+     {
+      "spell": "spell/endure-elements",
+      "level": 1
+     },
+     {
+      "spell": "spell/longstrider",
+      "level": 1
+     },
+     {
+      "spell": "spell/pass-without-trace",
+      "level": 1
+     },
+     {
+      "spell": "spell/freedom-of-movement",
+      "level": 4,
+      "charges": 2
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Many Rays": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/ray-of-enfeeblement",
+      "level": 1
+     },
+     {
+      "spell": "spell/ray-of-exhaustion",
+      "level": 3
+     },
+     {
+      "spell": "spell/scorching-ray",
+      "level": 2
+     },
+     {
+      "spell": "spell/enervation",
+      "level": 4,
+      "charges": 2
+     },
+     {
+      "spell": "spell/disintegrate",
+      "level": 6,
+      "charges": 3
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Minor Arcana": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/shield",
+      "level": 1
+     },
+     {
+      "spell": "spell/magic-missile",
+      "level": 1,
+      "charges": 2
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Mithral Might": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "melee": [
+       {
+        "name": "Staff of Mithral Might",
+        "damage": "1d6",
+        "toHitAbility": "str",
+        "damageAbility": "str",
+        "crit": 20,
+        "critMultiplier": 2,
+        "damageType": [
+         "B"
+        ],
+        "enhancement": 2
+       },
+       {
+        "name": "Staff of Mithral Might (other end)",
+        "damage": "1d6",
+        "toHitAbility": "str",
+        "damageAbility": "str",
+        "crit": 20,
+        "critMultiplier": 2,
+        "damageType": [
+         "B"
+        ],
+        "enhancement": 2,
+        "hand": "off"
+       }
+      ],
+      "abilityScores.int": {
+       "value": 2,
+       "type": "enhancement"
+      }
+     },
+     "name": "Staff of Mithral Might",
+     "description": "This staff is made of silver, with a shimmering sphere of mithral at either end. One end features a golden snake wrapped around the staff and cradling the larger of these two mithral spheres. The staff may be used as a weapon, functioning as a +2/+2 quarterstaff. It also grants a +2 enhancement bonus to Intelligence to whoever possesses it. These two attributes continue to function after all the charges are expended. It allows the use of the following spells:\n- Bull’s strength (1 charge)\n- Enlarge person (1 charge)\n- Telekinesis (3 charges)\n- Flesh to stone (4 charges)"
+    }
+   ],
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/bulls-strength",
+      "level": 2
+     },
+     {
+      "spell": "spell/enlarge-person",
+      "level": 1
+     },
+     {
+      "spell": "spell/telekinesis",
+      "level": 4,
+      "charges": 3
+     },
+     {
+      "spell": "spell/flesh-to-stone",
+      "level": 6,
+      "charges": 4
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Obstacles": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/arcane-lock",
+      "level": 2
+     },
+     {
+      "spell": "spell/grease",
+      "level": 1
+     },
+     {
+      "spell": "spell/wind-wall",
+      "level": 2
+     },
+     {
+      "spell": "spell/wall-of-fire",
+      "level": 3,
+      "charges": 2
+     },
+     {
+      "spell": "spell/wall-of-ice",
+      "level": 3,
+      "charges": 2
+     },
+     {
+      "spell": "spell/wall-of-stone",
+      "level": 4,
+      "charges": 3
+     }
+    ]
+   }
+  }
+ },
+ "Staff of One Hundred Hands": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/forceful-hand",
+      "level": 6
+     },
+     {
+      "spell": "spell/interposing-hand",
+      "level": 5
+     },
+     {
+      "spell": "spell/clenched-fist",
+      "level": 8,
+      "charges": 2
+     },
+     {
+      "spell": "spell/grasping-hand",
+      "level": 7,
+      "charges": 2
+     },
+     {
+      "spell": "spell/crushing-hand",
+      "level": 9,
+      "charges": 3
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Performance": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/calm-emotions",
+      "level": 2
+     },
+     {
+      "spell": "spell/glibness",
+      "level": 3
+     },
+     {
+      "spell": "spell/hypnotic-pattern",
+      "level": 2
+     },
+     {
+      "spell": "spell/pyrotechnics",
+      "level": 2
+     },
+     {
+      "spell": "spell/enthrall",
+      "level": 2,
+      "charges": 2
+     },
+     {
+      "spell": "spell/sculpt-sound",
+      "level": 3,
+      "charges": 2
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Radiance": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/glitterdust",
+      "level": 2
+     },
+     {
+      "spell": "spell/daylight",
+      "level": 3,
+      "charges": 2
+     },
+     {
+      "spell": "spell/searing-light",
+      "level": 3,
+      "charges": 2
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Revelations": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/augury",
+      "level": 2
+     },
+     {
+      "spell": "spell/speak-with-dead",
+      "level": 2
+     },
+     {
+      "spell": "spell/divination",
+      "level": 3,
+      "charges": 2
+     },
+     {
+      "spell": "spell/commune",
+      "level": 5,
+      "charges": 3
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Rigor": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/bane",
+      "level": 1
+     },
+     {
+      "spell": "spell/cause-fear",
+      "level": 1
+     },
+     {
+      "spell": "spell/command",
+      "level": 1
+     },
+     {
+      "spell": "spell/magic-weapon",
+      "level": 1
+     },
+     {
+      "spell": "spell/align-weapon",
+      "level": 2,
+      "charges": 2
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Shrieking": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/shatter",
+      "level": 2
+     },
+     {
+      "spell": "spell/sound-burst",
+      "level": 2
+     },
+     {
+      "spell": "spell/shout",
+      "level": 4,
+      "charges": 2
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Slumber": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/deep-slumber",
+      "level": 3
+     },
+     {
+      "spell": "spell/ray-of-exhaustion",
+      "level": 3
+     },
+     {
+      "spell": "spell/dream",
+      "level": 3,
+      "charges": 2
+     },
+     {
+      "spell": "spell/nightmare",
+      "level": 4,
+      "charges": 2
+     },
+     {
+      "spell": "spell/waves-of-fatigue",
+      "level": 5,
+      "charges": 2
+     },
+     {
+      "spell": "spell/symbol-of-sleep",
+      "level": 4,
+      "charges": 3
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Souls": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/deathwatch",
+      "level": 1
+     },
+     {
+      "spell": "spell/detect-undead",
+      "level": 1
+     },
+     {
+      "spell": "spell/gentle-repose",
+      "level": 2
+     },
+     {
+      "spell": "spell/death-ward",
+      "level": 4,
+      "charges": 2
+     },
+     {
+      "spell": "spell/speak-with-dead",
+      "level": 2,
+      "charges": 2
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Speaking": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/suggestion",
+      "level": 2
+     },
+     {
+      "spell": "spell/tongues",
+      "level": 2
+     },
+     {
+      "spell": "spell/denounce",
+      "level": 4,
+      "charges": 2
+     },
+     {
+      "spell": "spell/glibness",
+      "level": 3,
+      "charges": 2
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Spiders": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "melee": [
+       {
+        "name": "Staff of Spiders",
+        "damage": "1d6",
+        "toHitAbility": "str",
+        "damageAbility": "str",
+        "crit": 20,
+        "critMultiplier": 2,
+        "damageType": [
+         "B"
+        ],
+        "enhancement": 1
+       },
+       {
+        "name": "Staff of Spiders (other end)",
+        "damage": "1d6",
+        "toHitAbility": "str",
+        "damageAbility": "str",
+        "crit": 20,
+        "critMultiplier": 2,
+        "damageType": [
+         "B"
+        ],
+        "enhancement": 1,
+        "hand": "off"
+       }
+      ]
+     },
+     "name": "Staff of Spiders",
+     "description": "This staff is constructed from thousands of carefully prepared spiderwebs packed around a base and layered to make a shaft just as hard as oak, if not harder. A staff of spiders functions as a +1/+1 quarterstaff. It allows the use of the following spells:\n- Spider climb (1 charge)\n- Web (1 charge)\n- Summon spider (as summon monster III, but only summons 1d3 giant spiders; 2 charges)"
+    }
+   ],
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/spider-climb",
+      "level": 2
+     },
+     {
+      "spell": "spell/web",
+      "level": 2
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Stealth": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/disguise-self",
+      "level": 1
+     },
+     {
+      "spell": "spell/invisibility",
+      "level": 2
+     },
+     {
+      "spell": "spell/nondetection",
+      "level": 2
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Toxins": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/stinking-cloud",
+      "level": 3
+     },
+     {
+      "spell": "spell/cloudkill",
+      "level": 5,
+      "charges": 2
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Traps": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/alarm",
+      "level": 1
+     },
+     {
+      "spell": "spell/magic-mouth",
+      "level": 1
+     },
+     {
+      "spell": "spell/phantom-trap",
+      "level": 2
+     },
+     {
+      "spell": "spell/explosive-runes",
+      "level": 3,
+      "charges": 2
+     },
+     {
+      "spell": "spell/fire-trap",
+      "level": 2,
+      "charges": 2
+     },
+     {
+      "spell": "spell/sepia-snake-sigil",
+      "level": 3,
+      "charges": 2
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Travel": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "speed.land": {
+       "value": 10,
+       "type": "enhancement"
+      }
+     },
+     "name": "Staff of Travel",
+     "description": "This staff appears to be nothing more than a finely made walking stick, but closer inspection reveals that it is inlaid with a fine copper tracery that makes up an intricate and incomprehensible arcane map. The staff allows use of the following spells:\n- Dimension door (1 charge)\n- Fly (1 charge)\n- Teleport (2 charges) In addition to these spells, the wielder of the staff of travel receives a +10-foot enhancement bonus to his base speed."
+    }
+   ],
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/dimension-door",
+      "level": 3
+     },
+     {
+      "spell": "spell/fly",
+      "level": 3
+     },
+     {
+      "spell": "spell/teleport",
+      "level": 4,
+      "charges": 2
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Tricks": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/ghost-sound",
+      "level": 0
+     },
+     {
+      "spell": "spell/mage-hand",
+      "level": 0
+     },
+     {
+      "spell": "spell/prestidigitation",
+      "level": 0
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Understanding": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/comprehend-languages",
+      "level": 1
+     },
+     {
+      "spell": "spell/detect-thoughts",
+      "level": 1,
+      "charges": 2
+     },
+     {
+      "spell": "spell/tongues",
+      "level": 2,
+      "charges": 2
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Vision": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/arcane-eye",
+      "level": 4
+     },
+     {
+      "spell": "spell/arcane-sight",
+      "level": 3
+     },
+     {
+      "spell": "spell/see-invisibility",
+      "level": 2
+     },
+     {
+      "spell": "spell/prying-eyes",
+      "level": 5,
+      "charges": 2
+     },
+     {
+      "spell": "spell/scrying",
+      "level": 3,
+      "charges": 2
+     },
+     {
+      "spell": "spell/true-seeing",
+      "level": 4,
+      "charges": 3
+     }
+    ]
+   }
+  }
+ },
+ "Staff of Weather": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/fog-cloud",
+      "level": 2
+     },
+     {
+      "spell": "spell/gust-of-wind",
+      "level": 2
+     },
+     {
+      "spell": "spell/wind-wall",
+      "level": 2
+     },
+     {
+      "spell": "spell/ice-storm",
+      "level": 4,
+      "charges": 2
+     },
+     {
+      "spell": "spell/sleet-storm",
+      "level": 3,
+      "charges": 2
+     },
+     {
+      "spell": "spell/control-weather",
+      "level": 7,
+      "charges": 3
+     }
+    ]
+   }
+  }
+ },
+ "Staff of the Avenger": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "specialAttack": {
+       "name": "Staff of the Avenger",
+       "adjustments": {
+        "melee": [
+         {
+          "name": "Staff of the Avenger (lance)",
+          "damage": "1d8",
+          "toHitAbility": "str",
+          "damageAbility": "str",
+          "crit": 20,
+          "critMultiplier": 3,
+          "damageType": [
+           "P"
+          ],
+          "enhancement": 2
+         }
+        ]
+       },
+       "description": "changed into a +2 lance",
+       "active": false
+      }
+     },
+     "name": "Staff of the Avenger",
+     "description": "This shining golden staff is topped with a radiant gemstone that emits light like a torch. As a swift action, the wielder of the staff can cause it to change into a +2 lance, although it retains its other abilities. It can be made to revert to its staff form as a free action. The staff allows use of the following spells:\n- Bless weapon (1 charge, cast on the staff only)\n- Shield other (1 charge)\n- Discern lies (2 charges)\n- Holy sword (4 charges, cast on the staff only)"
+    }
+   ],
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/bless-weapon",
+      "level": 1
+     },
+     {
+      "spell": "spell/shield-other",
+      "level": 2
+     },
+     {
+      "spell": "spell/discern-lies",
+      "level": 3,
+      "charges": 2
+     },
+     {
+      "spell": "spell/holy-sword",
+      "level": 4,
+      "charges": 4
+     }
+    ]
+   }
+  }
+ },
+ "Staff of the Hierophant": {
+  "drafted": true,
+  "data": {
+   "features": [
+    {
+     "name": "Staff of the Hierophant",
+     "description": "The staff of the hierophant is a powerful magic item with the ability to both heal and harm, which also gives its wielder a number of protections. The staff is crafted from platinum and topped with a glowing blue diamond. The staff allows the use of the following spells:\n- Bless (1 charge)\n- Cure moderate wounds (1 charge)\n- Freedom of movement (1 charge)\n- Hold person (heightened to 5th level, 1 charge)\n- Prayer (1 charge)\n- Searing light (1 charge)\n- Cure critical wounds (2 charges)\n- Flame strike (2 charges)\n- Righteous might (2 charges)\n- True seeing (2 charges) The wielder of a staff of the hierophant gains a +2 luck bonus to AC and on saving throws. The staff is also a +2/+2 quarterstaff, and its wielder may use it to smite opponents. If 1 charge is expended (as a free action), the staff deals double damage (×3 on a critical hit) for 1 round.\n\nA staff of the hierophant can be used to restore the life of a dead creature by calling upon the wielder’s deity to take the staff as a blessing. This causes the staff to vanish, but restores life to any one dead creature as if casting true resurrection. In addition, after using this effect, the wielder who triggered it receives a +2 luck bonus on all ability checks, attack rolls, saving throws, and skill checks for 1 day.",
+     "adjustments": {
+      "ac": {
+       "value": 2,
+       "type": "luck"
+      },
+      "savingThrowBonus": {
+       "value": 2,
+       "type": "luck"
+      }
+     }
+    }
+   ],
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/bless",
+      "level": 1
+     },
+     {
+      "spell": "spell/cure-moderate-wounds",
+      "level": 2
+     },
+     {
+      "spell": "spell/freedom-of-movement",
+      "level": 4
+     },
+     {
+      "spell": "spell/hold-person",
+      "level": 5
+     },
+     {
+      "spell": "spell/prayer",
+      "level": 3
+     },
+     {
+      "spell": "spell/searing-light",
+      "level": 3
+     },
+     {
+      "spell": "spell/cure-critical-wounds",
+      "level": 4,
+      "charges": 2
+     },
+     {
+      "spell": "spell/flame-strike",
+      "level": 4,
+      "charges": 2
+     },
+     {
+      "spell": "spell/righteous-might",
+      "level": 5,
+      "charges": 2
+     },
+     {
+      "spell": "spell/true-seeing",
+      "level": 4,
+      "charges": 2
+     }
+    ]
+   }
+  }
+ },
+ "Staff of the Master": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "melee": [
+       {
+        "name": "Staff of the Master",
+        "damage": "1d6",
+        "toHitAbility": "str",
+        "damageAbility": "str",
+        "crit": 20,
+        "critMultiplier": 2,
+        "damageType": [
+         "B"
+        ],
+        "enhancement": 1
+       },
+       {
+        "name": "Staff of the Master (other end)",
+        "damage": "1d6",
+        "toHitAbility": "str",
+        "damageAbility": "str",
+        "crit": 20,
+        "critMultiplier": 2,
+        "damageType": [
+         "B"
+        ],
+        "enhancement": 1,
+        "hand": "off"
+       }
+      ]
+     },
+     "descriptionOnly": "no path: metamagic applied to its spells costs charges, not slots",
+     "name": "Staff of the Master",
+     "description": "Often given as gifts to apprentices upon reaching the rank of master, these staves come in eight different varieties, one for each school of magic. This particular staff is for the school of necromancy. Aside from acting as a +1/+1 quarterstaff, this staff allows use of the following spells:\n- Ray of enfeeblement (1 charge)\n- Spectral hand (1 charge)\n- Vampiric touch (2 charges) Additionally, the wielder can apply any metamagic feats she knows when she casts the spells above from the staff. This consumes a number of charges equal to the number of spell levels increased by the feat. She can apply no more than one metamagic feat to a spell cast from the staff in this way. Using the staff for this purpose does not increase the casting time of the spell."
+    }
+   ],
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/ray-of-enfeeblement",
+      "level": 1
+     },
+     {
+      "spell": "spell/spectral-hand",
+      "level": 2
+     },
+     {
+      "spell": "spell/vampiric-touch",
+      "level": 3,
+      "charges": 2
+     }
+    ]
+   }
+  }
+ },
+ "Staff of the Planes": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/planar-adaptation",
+      "level": 4
+     },
+     {
+      "spell": "spell/planar-binding",
+      "level": 5,
+      "charges": 2
+     },
+     {
+      "spell": "spell/plane-shift",
+      "level": 4,
+      "charges": 5
+     }
+    ]
+   }
+  }
+ },
+ "Staff of the Scout": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/know-direction",
+      "level": 0
+     },
+     {
+      "spell": "spell/pass-without-trace",
+      "level": 1
+     },
+     {
+      "spell": "spell/summon-natures-ally-1",
+      "level": 1,
+      "charges": 2
+     }
+    ]
+   }
+  }
+ },
+ "Unholy Staff": {
+  "data": {
+   "casts": {
+    "kind": "staff",
+    "charges": 10,
+    "spells": [
+     {
+      "spell": "spell/align-weapon",
+      "level": 2
+     },
+     {
+      "spell": "spell/detect-good",
+      "level": 1
+     },
+     {
+      "spell": "spell/magic-circle-against-good",
+      "level": 3,
+      "charges": 2
+     },
+     {
+      "spell": "spell/unholy-blight",
+      "level": 4,
+      "charges": 2
+     }
+    ]
+   }
+  }
+ }
+}

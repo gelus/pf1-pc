@@ -1,0 +1,71 @@
+{
+ "id": "item/rod/rod-of-metamagic-steam",
+ "kind": "item",
+ "name": "Rod of Metamagic, Steam",
+ "source": {
+  "book": "aquatic-adventures",
+  "page": "63",
+  "url": "https://aonprd.com/MagicRodsDisplay.aspx?FinalName=Rod%20of%20Metamagic,%20Steamlesser"
+ },
+ "schemaVersion": 1,
+ "text": "**Rod of Metamagic, Steam**\n\n**Source** Aquatic Adventures pg. 63\n**Aura** strong (no school) **CL** 17th\n**Slot** none; **Price** 1,500 gp (lesser), 5,500 gp (normal), 12,250 gp (greater); **Weight** 1 lb.\n**Description**\nThe wielder of this rod can cast fire spells effortlessly underwater up to three times per day as though using the Steam Spell feat.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, freedom of movement; **Cost** 750 gp (lesser), 2,750 gp (normal), 6,125 gp (greater)\n",
+ "facts": {
+  "price": "1,500 gp (lesser), 5,500 gp (normal), 12,250 gp (greater)",
+  "weight": "1 lb.",
+  "aura": "strong (no school)",
+  "cl": "17th",
+  "slot": "none",
+  "requirements": "Craft Magic Arms and Armor, freedom of movement",
+  "cost": "750 gp (lesser), 2,750 gp (normal), 6,125 gp (greater)"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "item": {
+    "grade": "lesser"
+   },
+   "name": "Rod of Metamagic, Steam (lesser)",
+   "price": 1500
+  }
+ ],
+ "data": {
+  "category": "rod",
+  "weight": 1,
+  "slot": "held",
+  "casterLevel": 17,
+  "aura": "strong (no school)",
+  "grades": {
+   "lesser": {
+    "price": 1500,
+    "weight": 1
+   },
+   "normal": {
+    "price": 5500,
+    "weight": 1
+   },
+   "greater": {
+    "price": 12250,
+    "weight": 1
+   }
+  },
+  "features": [
+   {
+    "name": "Rod of Metamagic, Steam",
+    "description": "The wielder of this rod can cast fire spells effortlessly underwater up to three times per day as though using the Steam Spell feat.",
+    "adjustments": {
+     "specialAttack": {
+      "name": "Rod of Metamagic, Steam",
+      "description": "Steam Spell on a spell, without raising its level or casting time; up to three spells per day",
+      "charges": {
+       "total": 3,
+       "current": 3,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    },
+    "descriptionOnly": "no path: the metamagic (Steam Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+   }
+  ]
+ }
+}

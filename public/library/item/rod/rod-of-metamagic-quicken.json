@@ -1,0 +1,71 @@
+{
+ "id": "item/rod/rod-of-metamagic-quicken",
+ "kind": "item",
+ "name": "Rod of Metamagic, Quicken",
+ "source": {
+  "book": "core-rulebook",
+  "page": "485",
+  "url": "https://aonprd.com/MagicRodsDisplay.aspx?FinalName=Rod%20of%20Metamagic,%20Quickenlesser"
+ },
+ "schemaVersion": 1,
+ "text": "**Rod of Metamagic, Quicken**\n\n**Source** Ultimate Equipment pg. 190, PRPG Core Rulebook pg. 485\n**Aura** strong (no school) **CL** 17th\n**Slot** none; **Price** 35,000 gp (lesser), 75,500 gp (normal), 170,000 gp (greater); **Weight** 5 lbs.\n**Description**\nThe wielder can cast up to three spells per day that are quickened as though using the Quicken Spell feat.\n**Construction**\n**Requirements** Craft Rod, Quicken Spell; **Cost** 17,500 gp (lesser), 37,750 gp (normal), 85,000 gp (greater)\n",
+ "facts": {
+  "price": "35,000 gp (lesser), 75,500 gp (normal), 170,000 gp (greater)",
+  "weight": "5 lbs.",
+  "aura": "strong (no school)",
+  "cl": "17th",
+  "slot": "none",
+  "requirements": "Craft Rod, Quicken Spell",
+  "cost": "17,500 gp (lesser), 37,750 gp (normal), 85,000 gp (greater)"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "item": {
+    "grade": "lesser"
+   },
+   "name": "Rod of Metamagic, Quicken (lesser)",
+   "price": 35000
+  }
+ ],
+ "data": {
+  "category": "rod",
+  "weight": 5,
+  "slot": "held",
+  "casterLevel": 17,
+  "aura": "strong (no school)",
+  "grades": {
+   "lesser": {
+    "price": 35000,
+    "weight": 5
+   },
+   "normal": {
+    "price": 75500,
+    "weight": 5
+   },
+   "greater": {
+    "price": 170000,
+    "weight": 5
+   }
+  },
+  "features": [
+   {
+    "name": "Rod of Metamagic, Quicken",
+    "description": "The wielder can cast up to three spells per day that are quickened as though using the Quicken Spell feat.",
+    "adjustments": {
+     "specialAttack": {
+      "name": "Rod of Metamagic, Quicken",
+      "description": "Quicken Spell on a spell, without raising its level or casting time; up to three spells per day",
+      "charges": {
+       "total": 3,
+       "current": 3,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    },
+    "descriptionOnly": "no path: the metamagic (Quicken Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+   }
+  ]
+ }
+}

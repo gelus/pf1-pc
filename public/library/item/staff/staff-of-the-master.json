@@ -1,0 +1,91 @@
+{
+ "id": "item/staff/staff-of-the-master",
+ "kind": "item",
+ "name": "Staff of the Master",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "202",
+  "url": "https://aonprd.com/MagicStavesDisplay.aspx?ItemName=Staff%20of%20the%20Master"
+ },
+ "schemaVersion": 1,
+ "text": "**Staff of the Master**\n\n**Source** Ultimate Equipment pg. 202\n**Aura** moderate necromancy **CL** 8th\n**Slot** none; **Price** 30,000 gp; **Weight** 5 lbs.\n**Description**\nOften given as gifts to apprentices upon reaching the rank of master, these staves come in eight different varieties, one for each school of magic. This particular staff is for the school of necromancy. Aside from acting as a +1/+1 quarterstaff, this staff allows use of the following spells:\n- Ray of enfeeblement (1 charge)\n- Spectral hand (1 charge)\n- Vampiric touch (2 charges) Additionally, the wielder can apply any metamagic feats she knows when she casts the spells above from the staff. This consumes a number of charges equal to the number of spell levels increased by the feat. She can apply no more than one metamagic feat to a spell cast from the staff in this way. Using the staff for this purpose does not increase the casting time of the spell.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, Craft Staff, ray of enfeeblement, spectral hand, vampiric touch; **Cost** 15,300 gp\n",
+ "facts": {
+  "price": "30,000 gp",
+  "weight": "5 lbs.",
+  "aura": "moderate necromancy",
+  "cl": "8th",
+  "slot": "none",
+  "requirements": "Craft Magic Arms and Armor, Craft Staff, ray of enfeeblement, spectral hand, vampiric touch",
+  "cost": "15,300 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Staff of the Master",
+   "price": 30000.0
+  }
+ ],
+ "data": {
+  "category": "staff",
+  "price": 30000,
+  "weight": 5,
+  "slot": "held",
+  "casterLevel": 8,
+  "aura": "moderate necromancy",
+  "features": [
+   {
+    "adjustments": {
+     "melee": [
+      {
+       "name": "Staff of the Master",
+       "damage": "1d6",
+       "toHitAbility": "str",
+       "damageAbility": "str",
+       "crit": 20,
+       "critMultiplier": 2,
+       "damageType": [
+        "B"
+       ],
+       "enhancement": 1
+      },
+      {
+       "name": "Staff of the Master (other end)",
+       "damage": "1d6",
+       "toHitAbility": "str",
+       "damageAbility": "str",
+       "crit": 20,
+       "critMultiplier": 2,
+       "damageType": [
+        "B"
+       ],
+       "enhancement": 1,
+       "hand": "off"
+      }
+     ]
+    },
+    "descriptionOnly": "no path: metamagic applied to its spells costs charges, not slots",
+    "name": "Staff of the Master",
+    "description": "Often given as gifts to apprentices upon reaching the rank of master, these staves come in eight different varieties, one for each school of magic. This particular staff is for the school of necromancy. Aside from acting as a +1/+1 quarterstaff, this staff allows use of the following spells:\n- Ray of enfeeblement (1 charge)\n- Spectral hand (1 charge)\n- Vampiric touch (2 charges) Additionally, the wielder can apply any metamagic feats she knows when she casts the spells above from the staff. This consumes a number of charges equal to the number of spell levels increased by the feat. She can apply no more than one metamagic feat to a spell cast from the staff in this way. Using the staff for this purpose does not increase the casting time of the spell."
+   }
+  ],
+  "casts": {
+   "kind": "staff",
+   "charges": 10,
+   "spells": [
+    {
+     "spell": "spell/ray-of-enfeeblement",
+     "level": 1
+    },
+    {
+     "spell": "spell/spectral-hand",
+     "level": 2
+    },
+    {
+     "spell": "spell/vampiric-touch",
+     "level": 3,
+     "charges": 2
+    }
+   ]
+  }
+ }
+}

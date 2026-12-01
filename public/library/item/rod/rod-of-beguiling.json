@@ -1,0 +1,53 @@
+{
+ "id": "item/rod/rod-of-beguiling",
+ "kind": "item",
+ "name": "Rod of Beguiling",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "180",
+  "url": "https://aonprd.com/MagicRodsDisplay.aspx?FinalName=Rod%20of%20Beguiling"
+ },
+ "schemaVersion": 1,
+ "text": "**Rod of Beguiling**\n\n**Source** Ultimate Equipment pg. 180\n**Aura** faint abjuration **CL** 5th\n**Slot** none; **Price** 18,000 gp; **Weight** 5 lbs.\n**Description**\nThis eye-catching rod is bedecked with glittering spangles. The wielder gains a +5 competence bonus on Bluff and Sleight of Hand checks, as well as on opposed Charisma checks to give commands to charmed creatures.\n\nA rod of beguiling allows a bard’s fascinate, suggestion, and mass suggestion bardic performance to take effect as if she were 5 levels higher, and grants a +5 bonus on a bard’s Perform checks when using distraction.\n**Construction**\n**Requirements** Craft Rod, hypnosis; **Cost** 9,000 gp\n",
+ "facts": {
+  "price": "18,000 gp",
+  "weight": "5 lbs.",
+  "aura": "faint abjuration",
+  "cl": "5th",
+  "slot": "none",
+  "requirements": "Craft Rod, hypnosis",
+  "cost": "9,000 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Rod of Beguiling",
+   "price": 18000.0
+  }
+ ],
+ "data": {
+  "category": "rod",
+  "price": 18000,
+  "weight": 5,
+  "slot": "held",
+  "casterLevel": 5,
+  "aura": "faint abjuration",
+  "features": [
+   {
+    "name": "Rod of Beguiling",
+    "description": "This eye-catching rod is bedecked with glittering spangles. The wielder gains a +5 competence bonus on Bluff and Sleight of Hand checks, as well as on opposed Charisma checks to give commands to charmed creatures.\n\nA rod of beguiling allows a bard’s fascinate, suggestion, and mass suggestion bardic performance to take effect as if she were 5 levels higher, and grants a +5 bonus on a bard’s Perform checks when using distraction.",
+    "adjustments": {
+     "skills.bluff.value": {
+      "value": 5,
+      "type": "competence"
+     },
+     "skills.sleight of hand.value": {
+      "value": 5,
+      "type": "competence"
+     },
+     "skills.perform.subSkills.*.value[using distraction]": 5
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "id": "item/rod/rod-of-metamagic-merciful",
+ "kind": "item",
+ "name": "Rod of Metamagic, Merciful",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "190",
+  "url": "https://aonprd.com/MagicRodsDisplay.aspx?FinalName=Rod%20of%20Metamagic,%20Mercifullesser"
+ },
+ "schemaVersion": 1,
+ "text": "**Rod of Metamagic, Merciful**\n\n**Source** Ultimate Equipment pg. 190, Advanced Player's Guide pg. 295\n**Aura** strong (no school) **CL** 17th\n**Slot** none; **Price** 1,500 gp (lesser), 5,500 gp (normal), 12,250 gp (greater); **Weight** 5 lbs.\n**Description**\nThe wielder can cast up to three spells per day that deal nonlethal damage as though using the Merciful Spell feat (Advanced Player’s Guide).\n**Construction**\n**Requirements** Craft Rod, Merciful Spell; **Cost** 750 gp (lesser), 2,750 gp (normal), 6,125 gp (greater)\n",
+ "facts": {
+  "price": "1,500 gp (lesser), 5,500 gp (normal), 12,250 gp (greater)",
+  "weight": "5 lbs.",
+  "aura": "strong (no school)",
+  "cl": "17th",
+  "slot": "none",
+  "requirements": "Craft Rod, Merciful Spell",
+  "cost": "750 gp (lesser), 2,750 gp (normal), 6,125 gp (greater)"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "item": {
+    "grade": "lesser"
+   },
+   "name": "Rod of Metamagic, Merciful (lesser)",
+   "price": 1500
+  }
+ ],
+ "data": {
+  "category": "rod",
+  "weight": 5,
+  "slot": "held",
+  "casterLevel": 17,
+  "aura": "strong (no school)",
+  "grades": {
+   "lesser": {
+    "price": 1500,
+    "weight": 5
+   },
+   "normal": {
+    "price": 5500,
+    "weight": 5
+   },
+   "greater": {
+    "price": 12250,
+    "weight": 5
+   }
+  },
+  "features": [
+   {
+    "name": "Rod of Metamagic, Merciful",
+    "description": "The wielder can cast up to three spells per day that deal nonlethal damage as though using the Merciful Spell feat (Advanced Player’s Guide).",
+    "adjustments": {
+     "specialAttack": {
+      "name": "Rod of Metamagic, Merciful",
+      "description": "Merciful Spell on a spell, without raising its level or casting time; up to three spells per day",
+      "charges": {
+       "total": 3,
+       "current": 3,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    },
+    "descriptionOnly": "no path: the metamagic (Merciful Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+   }
+  ]
+ }
+}

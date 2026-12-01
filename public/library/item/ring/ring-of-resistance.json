@@ -1,0 +1,87 @@
+{
+ "id": "item/ring/ring-of-resistance",
+ "kind": "item",
+ "name": "Ring of Resistance",
+ "source": {
+  "book": "pathfinder-123-the-flooded-cathedral",
+  "page": "44",
+  "url": "https://aonprd.com/MagicRingsDisplay.aspx?FinalName=Ring%20of%20Resistance1"
+ },
+ "schemaVersion": 1,
+ "text": "**Ring of Resistance**\n\n**Source** Pathfinder #123: The Flooded Cathedral pg. 44\n**Aura** faint abjuration **CL** 5th\n**Slot** ring; **Price** 1,500 gp (+1), 6,000 gp (+2), 13,500 gp (+3), 24,000 gp (+4), 37,500 gp (+5); **Weight** —\n**Description**\nProtective symbols adorn this magic ring. It functions as a cloak of resistance with an equivalent bonus.\n**Construction**\n**Requirements** Forge Ring, resistance, creator’s caster level must be at least three times the ring’s bonus; **Cost** 750 gp (+1), 3,000 gp (+2), 6,750 gp (+3), 12,000 gp (+4), 17,750 gp (+5)\n",
+ "facts": {
+  "price": "1,500 gp (+1), 6,000 gp (+2), 13,500 gp (+3), 24,000 gp (+4), 37,500 gp (+5)",
+  "weight": "—",
+  "aura": "faint abjuration",
+  "cl": "5th",
+  "slot": "ring",
+  "requirements": "Forge Ring, resistance, creator’s caster level must be at least three times the ring’s bonus",
+  "cost": "750 gp (+1), 3,000 gp (+2), 6,750 gp (+3), 12,000 gp (+4), 17,750 gp (+5)"
+ },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "its bonus",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "choices": {
+    "grade": "2"
+   },
+   "name": "Ring of Resistance +2",
+   "price": 6000,
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "ring",
+  "weight": 0,
+  "slot": "ring",
+  "casterLevel": 5,
+  "aura": "faint abjuration",
+  "grades": {
+   "1": {
+    "price": 1500,
+    "weight": 0
+   },
+   "2": {
+    "price": 6000,
+    "weight": 0
+   },
+   "3": {
+    "price": 13500,
+    "weight": 0
+   },
+   "4": {
+    "price": 24000,
+    "weight": 0
+   },
+   "5": {
+    "price": 37500,
+    "weight": 0
+   }
+  },
+  "features": [
+   {
+    "adjustments": {
+     "savingThrowBonus": {
+      "value": "{choice:grade}",
+      "type": "resistance"
+     }
+    },
+    "descriptionOnly": "a cloak of resistance's: a resistance bonus of +1 to +5 on saving throws",
+    "name": "Ring of Resistance",
+    "description": "Protective symbols adorn this magic ring. It functions as a cloak of resistance with an equivalent bonus."
+   }
+  ]
+ }
+}

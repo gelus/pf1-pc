@@ -1,0 +1,67 @@
+{
+ "id": "item/staff/staff-of-accompaniment",
+ "kind": "item",
+ "name": "Staff of Accompaniment",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "194",
+  "url": "https://aonprd.com/MagicStavesDisplay.aspx?ItemName=Staff%20of%20Accompaniment"
+ },
+ "schemaVersion": 1,
+ "text": "**Staff of Accompaniment**\n\n**Source** Ultimate Equipment pg. 194\n**Aura** moderate evocation and transmutation **CL** 8th\n**Slot** none; **Price** 14,800 gp; **Weight** 5 lbs.\n**Description**\nThis staff is adorned with musical notes. When held and used with bardic performance, it accompanies the song with the sounds of wind instruments, granting a +2 competence bonus on Perform checks. The staff allows use of the following spells:\n- Chord of shards (1 charge; Ultimate Magic)\n- Saving finale (1 charge; Advanced Player’s Guide)\n- Allegro (2 charges; Ultimate Magic)\n**Construction**\n**Requirements** Craft Staff, allegro, chord of shards, saving finale; **Cost** 7,400 gp\n",
+ "facts": {
+  "price": "14,800 gp",
+  "weight": "5 lbs.",
+  "aura": "moderate evocation and transmutation",
+  "cl": "8th",
+  "slot": "none",
+  "requirements": "Craft Staff, allegro, chord of shards, saving finale",
+  "cost": "7,400 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Staff of Accompaniment",
+   "price": 14800.0
+  }
+ ],
+ "data": {
+  "category": "staff",
+  "price": 14800,
+  "weight": 5,
+  "slot": "held",
+  "casterLevel": 8,
+  "aura": "moderate evocation and transmutation",
+  "features": [
+   {
+    "name": "Staff of Accompaniment",
+    "description": "This staff is adorned with musical notes. When held and used with bardic performance, it accompanies the song with the sounds of wind instruments, granting a +2 competence bonus on Perform checks. The staff allows use of the following spells:\n- Chord of shards (1 charge; Ultimate Magic)\n- Saving finale (1 charge; Advanced Player’s Guide)\n- Allegro (2 charges; Ultimate Magic)",
+    "adjustments": {
+     "skills.perform.subSkills.*.value[held and used with bardic performance]": {
+      "value": 2,
+      "type": "competence"
+     }
+    }
+   }
+  ],
+  "casts": {
+   "kind": "staff",
+   "charges": 10,
+   "spells": [
+    {
+     "spell": "spell/chord-of-shards",
+     "level": 1
+    },
+    {
+     "spell": "spell/saving-finale",
+     "level": 1
+    },
+    {
+     "spell": "spell/allegro",
+     "level": 2,
+     "charges": 2
+    }
+   ]
+  }
+ }
+}

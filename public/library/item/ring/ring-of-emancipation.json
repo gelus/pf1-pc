@@ -1,0 +1,116 @@
+{
+ "id": "item/ring/ring-of-emancipation",
+ "kind": "item",
+ "name": "Ring of Emancipation",
+ "source": {
+  "book": "second-darkness-players-guide",
+  "page": "25",
+  "url": "https://aonprd.com/MagicRingsDisplay.aspx?FinalName=Ring%20of%20Emancipation"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Ring of Emancipation**\n\n**Source** Second Darkness Player's Guide pg. 25\n**Aura** faint transmutation and moderate evocation **CL** 7th\n**Slot** ring; **Price** 2,100 gp; **Weight** —\n**Description**\nThis single thick iron band makes for a rather ugly ring. Rust pits the surface of the ring in places and the item seems on the brink of falling apart. Occasionally, these rings bear a tiny chain link or dented tankard symbol.\n\nWhile wearing a ring of emancipation, you gain a +2 competence bonus on all Open Lock and Escape Artist checks, in addition to all attack rolls made to sunder. Also, the ring has three charges, which can be expended at any time to cast shatter as a spell-like ability with a caster level equal to your character level. Each time a charge is expended, the ring becomes more rusted and marred. Upon the third charge being expended, the ring is destroyed.\n**Construction**\n**Requirements** Forge Ring, cat's grace, shatter; **Cost** 1,050 gp, 84 XP\n",
+ "facts": {
+  "price": "2,100 gp",
+  "weight": "—",
+  "aura": "faint transmutation and moderate evocation",
+  "cl": "7th",
+  "slot": "ring",
+  "requirements": "Forge Ring, cat's grace, shatter",
+  "cost": "1,050 gp, 84 XP"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Ring of Emancipation",
+   "price": 2100.0
+  }
+ ],
+ "data": {
+  "category": "ring",
+  "price": 2100,
+  "weight": 0,
+  "slot": "ring",
+  "casterLevel": 7,
+  "aura": "faint transmutation and moderate evocation",
+  "features": [
+   {
+    "adjustments": {
+     "skills.escape artist.value": {
+      "value": 2,
+      "type": "competence"
+     },
+     "skills.disable device.value[open locks]": {
+      "value": 2,
+      "type": "competence"
+     },
+     "attackRollBonus[sunder]": {
+      "value": 2,
+      "type": "competence"
+     },
+     "spellLikeAbilities.ring of emancipation": {
+      "name": "Ring of Emancipation",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Shatter",
+          "school": "evocation",
+          "descriptors": [
+           "sonic"
+          ],
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "M/DF"
+          ],
+          "range": "close (25 ft. + 5 ft./2 levels)",
+          "target": "",
+          "duration": "instantaneous",
+          "savingThrow": "Will negates (object)",
+          "spellResistance": true,
+          "description": "Shatter creates a loud, ringing noise that breaks brittle, nonmagical objects; sunders a single solid, nonmagical object; or damages a crystalline creature.\n\nUsed as an area attack, shatter destroys nonmagical objects of crystal, glass, ceramic, or porcelain. All such unattended objects within a 5-foot radius of the point of origin are smashed into dozens of pieces by the spell. Objects weighing more than 1 pound per your level are not affected, but all other objects of the appropriate composition are shattered.\n\nAlternatively, you can target shatter against a single solid nonmagical object, regardless of composition, weighing up to 10 pounds per caster level. Targeted against a crystalline creature (of any weight), shatter deals 1d6 points of sonic damage per caster level (maximum 10d6), with a Fortitude save for half damage.",
+          "uses": {
+           "total": 3,
+           "current": 3,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.ring of emancipation.casterLevel": "{level}"
+    },
+    "descriptionOnly": "Open Lock is now Disable Device; its three charges of shatter destroy it when spent",
+    "name": "Ring of Emancipation",
+    "description": "This single thick iron band makes for a rather ugly ring. Rust pits the surface of the ring in places and the item seems on the brink of falling apart. Occasionally, these rings bear a tiny chain link or dented tankard symbol.\n\nWhile wearing a ring of emancipation, you gain a +2 competence bonus on all Open Lock and Escape Artist checks, in addition to all attack rolls made to sunder. Also, the ring has three charges, which can be expended at any time to cast shatter as a spell-like ability with a caster level equal to your character level. Each time a charge is expended, the ring becomes more rusted and marred. Upon the third charge being expended, the ring is destroyed."
+   }
+  ]
+ }
+}

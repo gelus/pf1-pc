@@ -1,0 +1,71 @@
+{
+ "id": "item/rod/rod-of-metamagic-extend",
+ "kind": "item",
+ "name": "Rod of Metamagic, Extend",
+ "source": {
+  "book": "core-rulebook",
+  "page": "485",
+  "url": "https://aonprd.com/MagicRodsDisplay.aspx?FinalName=Rod%20of%20Metamagic,%20Extendlesser"
+ },
+ "schemaVersion": 1,
+ "text": "**Rod of Metamagic, Extend**\n\n**Source** Ultimate Equipment pg. 189, PRPG Core Rulebook pg. 485\n**Aura** strong (no school) **CL** 17th\n**Slot** none; **Price** 3,000 gp (lesser), 11,000 gp (normal), 24,500 gp (greater); **Weight** 5 lbs.\n**Description**\nThe wielder can cast up to three spells per day that are extended as though using the Extend Spell feat.\n**Construction**\n**Requirements** Craft Rod, Extend Spell; **Cost** 1,500 gp (lesser), 5,500 gp (normal), 12,250 gp (greater)\n",
+ "facts": {
+  "price": "3,000 gp (lesser), 11,000 gp (normal), 24,500 gp (greater)",
+  "weight": "5 lbs.",
+  "aura": "strong (no school)",
+  "cl": "17th",
+  "slot": "none",
+  "requirements": "Craft Rod, Extend Spell",
+  "cost": "1,500 gp (lesser), 5,500 gp (normal), 12,250 gp (greater)"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "item": {
+    "grade": "lesser"
+   },
+   "name": "Rod of Metamagic, Extend (lesser)",
+   "price": 3000
+  }
+ ],
+ "data": {
+  "category": "rod",
+  "weight": 5,
+  "slot": "held",
+  "casterLevel": 17,
+  "aura": "strong (no school)",
+  "grades": {
+   "lesser": {
+    "price": 3000,
+    "weight": 5
+   },
+   "normal": {
+    "price": 11000,
+    "weight": 5
+   },
+   "greater": {
+    "price": 24500,
+    "weight": 5
+   }
+  },
+  "features": [
+   {
+    "name": "Rod of Metamagic, Extend",
+    "description": "The wielder can cast up to three spells per day that are extended as though using the Extend Spell feat.",
+    "adjustments": {
+     "specialAttack": {
+      "name": "Rod of Metamagic, Extend",
+      "description": "Extend Spell on a spell, without raising its level or casting time; up to three spells per day",
+      "charges": {
+       "total": 3,
+       "current": 3,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    },
+    "descriptionOnly": "no path: the metamagic (Extend Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+   }
+  ]
+ }
+}

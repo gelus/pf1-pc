@@ -1,0 +1,105 @@
+{
+ "id": "item/rod/rod-of-animal-training",
+ "kind": "item",
+ "name": "Rod of Animal Training",
+ "source": {
+  "book": "animal-archive",
+  "page": "27",
+  "url": "https://aonprd.com/MagicRodsDisplay.aspx?FinalName=Rod%20of%20Animal%20Training"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Rod of Animal Training**\n\n**Source** Animal Archive pg. 27\n**Aura** moderate enchantment **CL** 9th\n**Slot** none; **Price** 12,300 gp; **Weight** 5 lbs.\n**Description**\nThe head of this bronze scepter is shaped like a roaring lion leaping forward. When held by a creature with no ranks in the Handle Animal skill, this rod allows the wielder to teach tricks to any animal with an Intelligence score of 1 or 2 as though the wielder were trained in the use of that skill. Regardless of whether the wielder of a rod of animal training has ranks in Handle Animal, she gains a +5 competence bonus on Handle Animal checks to teach a trick to an animal or to train an animal for a general purpose, and the wielder can use charm animal (DC 11) as a spell-like ability three times per day.\n**Construction**\n**Requirements** Craft Rod, charm animal; **Cost** 6,150 gp\n",
+ "facts": {
+  "price": "12,300 gp",
+  "weight": "5 lbs.",
+  "aura": "moderate enchantment",
+  "cl": "9th",
+  "slot": "none",
+  "requirements": "Craft Rod, charm animal",
+  "cost": "6,150 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Rod of Animal Training",
+   "price": 12300.0
+  }
+ ],
+ "data": {
+  "category": "rod",
+  "price": 12300,
+  "weight": 5,
+  "slot": "held",
+  "casterLevel": 9,
+  "aura": "moderate enchantment",
+  "features": [
+   {
+    "adjustments": {
+     "skills.handle animal.value[teach a trick]": {
+      "value": 5,
+      "type": "competence"
+     },
+     "skills.handle animal.value[train an animal]": {
+      "value": 5,
+      "type": "competence"
+     },
+     "spellLikeAbilities.rod of animal training": {
+      "name": "Rod of Animal Training",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Charm Animal",
+          "school": "enchantment",
+          "subSchool": "charm",
+          "descriptors": [
+           "mind-affecting"
+          ],
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S"
+          ],
+          "range": "close (25 ft. + 5 ft./2 levels)",
+          "target": "one animal",
+          "duration": "1 hour/level",
+          "savingThrow": "Will negates",
+          "spellResistance": true,
+          "description": "This spell functions like charm person, except that it affects a creature of the animal type.",
+          "uses": {
+           "total": 3,
+           "current": 3,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.rod of animal training.casterLevel": 9
+    },
+    "descriptionOnly": "no path: charm animal's DC 11 is the animal's",
+    "name": "Rod of Animal Training",
+    "description": "The head of this bronze scepter is shaped like a roaring lion leaping forward. When held by a creature with no ranks in the Handle Animal skill, this rod allows the wielder to teach tricks to any animal with an Intelligence score of 1 or 2 as though the wielder were trained in the use of that skill. Regardless of whether the wielder of a rod of animal training has ranks in Handle Animal, she gains a +5 competence bonus on Handle Animal checks to teach a trick to an animal or to train an animal for a general purpose, and the wielder can use charm animal (DC 11) as a spell-like ability three times per day."
+   }
+  ]
+ }
+}

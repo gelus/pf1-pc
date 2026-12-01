@@ -1,0 +1,71 @@
+{
+ "id": "item/rod/rod-of-metamagic-murky",
+ "kind": "item",
+ "name": "Rod of Metamagic, Murky",
+ "source": {
+  "book": "aquatic-adventures",
+  "page": "63",
+  "url": "https://aonprd.com/MagicRodsDisplay.aspx?FinalName=Rod%20of%20Metamagic,%20Murkylesser"
+ },
+ "schemaVersion": 1,
+ "text": "**Rod of Metamagic, Murky**\n\n**Source** Aquatic Adventures pg. 63\n**Aura** (no school) **CL** 5th\n**Slot** none; **Price** 1,500 gp (lesser), 5,500 gp (normal), 12,250 gp (greater); **Weight** —\n**Description**\nThe wielder of this rod can transform mist and fog spells into murky sediment underwater up to three times per day as though using the Murky Spell feat.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, freedom of movement; **Cost** 750 gp (lesser), 2,750 gp (normal), 6,125 gp (greater)\n",
+ "facts": {
+  "price": "1,500 gp (lesser), 5,500 gp (normal), 12,250 gp (greater)",
+  "weight": "—",
+  "aura": "(no school)",
+  "cl": "5th",
+  "slot": "none",
+  "requirements": "Craft Magic Arms and Armor, freedom of movement",
+  "cost": "750 gp (lesser), 2,750 gp (normal), 6,125 gp (greater)"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "item": {
+    "grade": "lesser"
+   },
+   "name": "Rod of Metamagic, Murky (lesser)",
+   "price": 1500
+  }
+ ],
+ "data": {
+  "category": "rod",
+  "weight": 0,
+  "slot": "held",
+  "casterLevel": 5,
+  "aura": "(no school)",
+  "grades": {
+   "lesser": {
+    "price": 1500,
+    "weight": 0
+   },
+   "normal": {
+    "price": 5500,
+    "weight": 0
+   },
+   "greater": {
+    "price": 12250,
+    "weight": 0
+   }
+  },
+  "features": [
+   {
+    "name": "Rod of Metamagic, Murky",
+    "description": "The wielder of this rod can transform mist and fog spells into murky sediment underwater up to three times per day as though using the Murky Spell feat.",
+    "adjustments": {
+     "specialAttack": {
+      "name": "Rod of Metamagic, Murky",
+      "description": "Murky Spell on a spell, without raising its level or casting time; up to three spells per day",
+      "charges": {
+       "total": 3,
+       "current": 3,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    },
+    "descriptionOnly": "no path: the metamagic (Murky Spell) it applies without raising the spell's slot is no feat the character has, and the engine's metamagic reads feats only; the spell level it works on is its grade's (lesser 3rd or lower, normal 6th, greater 9th)"
+   }
+  ]
+ }
+}
