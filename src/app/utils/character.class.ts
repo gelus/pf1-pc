@@ -172,6 +172,9 @@ export class Character {
   companions: string[] = [];
   proficiencies: Proficiencies = {weapons: [], armor: []};
 
+  // its mythic tier (Mythic Adventures), 0 for a character that is not mythic. it is set with its Mythic Power pool
+  // (ApplyCharacterService.setMythicTier), and formulas read it as {mythicTier}
+  mythicTier: number = 0;
   // background
   deity: string = '';
   traits: Feature[] = [];

@@ -36,8 +36,13 @@
    {
     "name": "Stonefist Gloves",
     "description": "These heavy, stone gloves feel surprisingly supple to anyone who puts them on. While a creature wears stonefist gloves, his unarmed strike damage is treated as if he were one size category larger, and bypasses hardness of 8 or lower. When a mythic creature uses these gloves to make a sunder combat maneuver, he adds half his tier as a bonus on the combat maneuver check.",
-    "adjustments": {},
-    "descriptionOnly": "no path: unarmed strikes deal damage one size larger and bypass hardness 8; half its tier on sunder for a mythic creature"
+    "adjustments": {
+     "cmb[sunder]": {
+      "value": "floor({mythicTier} / 2)",
+      "if": "mythic:true"
+     }
+    },
+    "descriptionOnly": "no path: unarmed strikes deal damage one size larger and bypass hardness 8"
    }
   ]
  }

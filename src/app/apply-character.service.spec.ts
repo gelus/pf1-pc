@@ -1619,6 +1619,39 @@ describe('ApplyCharacterService extra uses', () => {
   });
 });
 
+// mythic (Mythic Adventures): a tier, its Mythic Power pool of 3 + 2 a tier uses a day, an item's power that spends
+// it (usesFrom), formulas of {mythicTier} and what holds for a mythic character alone (mythic:true)
+describe('ApplyCharacterService mythic', () => {
+  let service: ApplyCharacterService;
+  beforeEach(() => {
+    TestBed.configureTestingModule({});
+    service = TestBed.inject(ApplyCharacterService);
+    const char = new Character();
+    char.inventory = [Object.assign(new Item(), {name: 'Blind Helm', equipped: true, features: [new Feature({name: 'Blind Helm', adjustments: {
+      specialQuality: {name: 'Blindsight', description: 'blindsight 60 feet for 1 minute', adjustments: {}, usesFrom: {feature: 'Mythic Power'}},
+      'skills.perception.value': {value: '{mythicTier}', if: 'mythic:true'}} as any})]})];
+    service.initializeCharacter(char);
+  });
+
+  it('gives a mythic character its pool, spent by what uses it and rested back', () => {
+    const pool = () => service.applied().specialAttack.find(f => f.name === 'Mythic Power');
+    const perception = () => (service.adjustmentsMap['skills.perception.value'] || []).length;
+    service.applied();
+    expect(pool()).toBeUndefined();
+    expect(perception()).toBe(0);
+    service.setMythicTier(2);
+    expect(pool()!.charges).toEqual(jasmine.objectContaining({total: 7, current: 7}));
+    service.applied();
+    expect(perception()).toBe(1);
+    service.useFeatureCharges(service.applied().specialQuality.find(f => f.name === 'Blindsight')!);
+    expect(pool()!.charges!.current).toBe(6);
+    service.rest({kind: 'night'});
+    expect(pool()!.charges!.current).toBe(7);
+    service.setMythicTier(0);
+    expect(pool()).toBeUndefined();
+  });
+});
+
 // what the character is, as names if and unless test: its race, creature type and subtypes, alignment and deity (an item
 // that works for an evil wearer, a worshiper of Iomedae, an elf)
 describe('ApplyCharacterService facts of the character', () => {

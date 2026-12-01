@@ -13,6 +13,8 @@
       }
       @if(feature.charges) {
         <span class="feature-item__charges"><a class="use-feature" (click)="character.useFeatureCharges(feature)" title="use 1">{{feature.charges.current}}</a>/<a (click)="character.resetFeatureCharges(feature)" title="reset">{{feature.charges.total}}</a> {{feature.charges.label}}</span>
+      } @else if(feature.usesFrom) {
+        <span class="feature-item__charges"><a class="use-feature use-pool" (click)="character.useFeatureCharges(feature)" [attr.title]="'spends ' + (feature.usesFrom.cost || 1) + ' of ' + feature.usesFrom.feature">use</a> ({{feature.usesFrom.cost || 1}} {{feature.usesFrom.feature}})</span>
       }
       @if(charType === 'raw'){ <button type="button" class="remove feature-item__remove" [attr.aria-label]="'Remove ' + feature.name" (click)="character.removeFeature(getByPath(), feature)">×</button> }
     </span>

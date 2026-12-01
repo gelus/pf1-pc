@@ -18,8 +18,18 @@
     {
      "name": "Essence of Wandering Dreams",
      "description": "This minute crystal vial contains a single drop distilled from the captured dreams of a hundred different worlds. The drop can be poured into a vessel of water, wine, or other drink, and shared between as many as nine recipients. If not drunk within an hour of mixing, it loses potency. The imbibers drift into sleep for at least 2d6 × 5 minutes (Will DC 17 negates). Anyone who sleeps for at least 2 hours receives a +2 insight bonus on Intelligence, Wisdom, and Charisma-based skill checks for the next 24 hours.\n\nIf an imbiber expends two uses of mythic power and envisions a destination as she falls asleep, she gains the benefits above and sleeps for 2 hours before waking on a plane of her choice as though using plane shift. Each imbiber who expends the uses of mythic power can travel to a different plane. All imbibers traveling to the same plane wake up at the same location on that plane.",
-     "adjustments": {},
-     "descriptionOnly": "no path: sleep for 2d6 × 5 minutes (Will DC 17) for nine; after 2 hours +2 insight on Int-, Wis- and Cha-based skill checks for 24 hours; plane shift for two uses of mythic power"
+     "adjustments": {
+      "specialQuality": {
+       "name": "Essence of Wandering Dreams (mythic power)",
+       "description": "If an imbiber expends two uses of mythic power and envisions a destination as she falls asleep, she gains the benefits above and sleeps for 2 hours before waking on a plane of her choice as though using plane shift.",
+       "adjustments": {},
+       "usesFrom": {
+        "feature": "Mythic Power",
+        "cost": 2
+       }
+      }
+     },
+     "descriptionOnly": "no path: sleep for 2d6 × 5 minutes (Will DC 17) for nine; after 2 hours +2 insight on Int-, Wis- and Cha-based skill checks for 24 hours"
     }
    ],
    "consumable": true
@@ -31,8 +41,16 @@
     {
      "name": "Token of the Eldest",
      "description": "A gift from an enigmatic master of the First World, each token of the Eldest exemplifies the unique and specific relationship between its creator and its first recipient. The Green Mother might bestow a crown of interwoven willow branches, or the Lantern King a tiara spun from moonlight. These tokens have an ethereal and fragile beauty, but prove surprisingly resistant to harm.\n\nOnce per day, the wearer of a token of the Eldest can use commune with nature. In addition to that spell’s usual effects, if the area has a powerful natural protector likely to be helpful to the wearer, this protector automatically learns of the wearer and her location as well as a vague impression of her needs.\n\nOnce per day, the wearer can expend one use of mythic power to cast charm monster on a creature (DC 16 negates); fey creatures targeted by this effect take a –4 penalty on the saving throw.\n\nFinally, as an immediate action the wearer can expend one use of mythic power to reroll any saving throw against a spell, spelllike ability, or supernatural ability of a fey, receiving a +2 bonus on the new saving throw. This ability must be used after the save but before the results are revealed. The wearer must take the result of the second roll, even if it’s worse.",
-     "adjustments": {},
-     "descriptionOnly": "no path: charm monster (DC 16, fey at –4) and a reroll at +2 against a fey's effect, for mythic power",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Token of the Eldest (mythic power)",
+       "description": "Once per day, the wearer can expend one use of mythic power to cast charm monster on a creature (DC 16 negates); fey creatures targeted by this effect take a –4 penalty on the saving throw.",
+       "adjustments": {},
+       "usesFrom": {
+        "feature": "Mythic Power"
+       }
+      }
+     },
      "sla": {
       "spells": [
        {
@@ -61,9 +79,17 @@
       "savingThrowBonus": {
        "value": 3,
        "type": "resistance"
+      },
+      "specialQuality": {
+       "name": "Tyrant's Mark (mythic power)",
+       "description": "As a free action after failing a saving throw, the wearer can expend one use of mythic power to reduce any damage resulting from the failed save by half.",
+       "adjustments": {},
+       "usesFrom": {
+        "feature": "Mythic Power"
+       }
       }
      },
-     "descriptionOnly": "no path: half damage after a failed save for mythic power; its maker's scrying on the wearer at –10"
+     "descriptionOnly": "its maker's scrying on the wearer at –10"
     }
    ]
   }

@@ -705,6 +705,7 @@ export const aiTools: AiTool[] = [
         name: {type: 'string'},
         alignment: {type: 'string', description: 'LG, NG, CG, LN, N, CN, LE, NE or CE'},
         deity: {type: 'string'},
+        mythic_tier: {type: 'integer', description: 'its mythic tier (Mythic Adventures), 0 for not mythic: gives its Mythic Power pool'},
         description: {type: 'string', description: 'how they look and act: appearance and personality'},
         backstory: {type: 'string', description: 'where they come from and what made them who they are'},
         age: {type: 'integer'}, height: {type: 'integer', description: 'in inches'}, weight: {type: 'integer', description: 'in pounds'},

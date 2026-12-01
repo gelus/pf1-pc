@@ -234,6 +234,14 @@ const checkConditionals = (rawAdj: any, activeFeatureNames: Set<string>): boolea
   return true;
 };
 
+// the feature whose charges an entry's uses are (Feature.usesFrom), by its name, among the character's lists
+const POOL_LISTS = ['specialAttack', 'specialQuality', 'defensiveAbilities', 'feats', 'traits'] as const;
+export const usesPoolOf = (applied: Character, feature: Feature): Feature | undefined => {
+  const name = (feature.usesFrom?.feature || '').trim().toLowerCase();
+  return name ? POOL_LISTS.flatMap(list => (applied[list] as Feature[] | undefined) || []).find(f => f !== feature && f.charges && (f.name || '').trim().toLowerCase() === name) : undefined;
+};
+export const MYTHIC_POWER = 'Mythic Power';
+
 // what a character is, as names an if or unless tests beside its active features (rules gated by who has them: an item
 // that works for an evil wearer, a worshiper of Iomedae, an elf, an outsider): race:<its race>, type:<its creature
 // type> and subtype:<each subtype> (from "Humanoid (human, orc)"), alignment:<lawful|neutral|chaotic|good|evil> and
@@ -253,6 +261,7 @@ export const characterFacts = (char: Character): string[] => {
   }
   const deity = (char.deity || '').trim().toLowerCase();
   if (deity) facts.push(`deity:${deity}`);
+  if ((Number(char.mythicTier) || 0) > 0) facts.push('mythic:true');
   return facts;
 };
 
@@ -2161,10 +2170,32 @@ export class ApplyCharacterService {
 
   useFeatureCharges(feature: Feature, uses = 1): void {
     const own = this.rawFeature(feature);
+    // (uses that are another feature's charges: the pool it names, cost of them a use)
+    if (!own.charges && feature.usesFrom) {
+      const pool = usesPoolOf(this.applied(), feature);
+      if (pool) this.useFeatureCharges(pool, uses * (Number(feature.usesFrom.cost) || 1));
+      return;
+    }
     if (!own.charges) return;
     const charges = own.charges;
     this.labelled(`use ${own.name || 'a feature'}${uses > 1 ? ` x${uses}` : ''}`, () => {
       charges.current = (Number(charges.current) || 0) - uses;
+      this.update();
+    });
+  }
+
+  // the character's mythic tier, with its Mythic Power pool (Mythic Adventures: 3 + 2 a tier uses a day, the mythic rule
+  // module adds them): a special attack of its own, kept on the raw character so its uses are spent and rested back
+  setMythicTier(tier: number): void {
+    const n = Math.max(0, Math.min(10, Math.floor(Number(tier) || 0)));
+    this.labelled(n ? `mythic tier ${n}` : 'not mythic', () => {
+      const raw = this.raw();
+      raw.mythicTier = n;
+      const pool = (raw.specialAttack || []).find(f => (f.name || '').toLowerCase() === MYTHIC_POWER.toLowerCase());
+      if (n && !pool) raw.specialAttack = [...(raw.specialAttack || []), new Feature({name: MYTHIC_POWER,
+        description: 'Uses a day of mythic power (3 + 2 a mythic tier), spent on mythic abilities and items.', adjustments: {},
+        charges: {total: 0, current: 0, per: 'day', label: 'uses'}})];
+      if (!n && pool) raw.specialAttack = raw.specialAttack.filter(f => f !== pool);
       this.update();
     });
   }

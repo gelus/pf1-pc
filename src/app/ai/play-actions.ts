@@ -1,4 +1,4 @@
-import {ApplyCharacterService} from '../apply-character.service';
+import {ApplyCharacterService, usesPoolOf} from '../apply-character.service';
 import {CombatOption, Feature, Spell, TIME_PASSED, alwaysAvailableCombatOptions, combatOptionLabels} from '../interfaces/character.interface';
 import {SpellCastingType} from '../rules/spell-sources';
 import {freeMetamagic, metamagicNamesIn} from '../rules/metamagic';
@@ -150,8 +150,18 @@ export const setFeatureActive = (service: ApplyCharacterService, name: unknown, 
 export const useCharges = (service: ApplyCharacterService, name: unknown, uses: unknown = 1): ActionResult => {
   const count = uses === undefined ? 1 : amountOf(uses);
   if (!(count > 0)) return {error: 'the uses are a whole number above 0'};
-  const charged = playFeatures(service).filter(f => f.charges);
+  // (an entry whose uses are a pool's, usesFrom: a mythic item's power, a ki ability)
+  const charged = playFeatures(service).filter(f => f.charges || usesPoolOf(service.applied(), f));
   const {found, matches} = byName(charged, String(name ?? ''), f => f.name);
+  const pool = found && !found.charges ? usesPoolOf(service.applied(), found) : undefined;
+  if (pool) {
+    const cost = count * (Number(found!.usesFrom!.cost) || 1);
+    if (pool.charges!.current < cost) return {error: `${found!.name} takes ${cost} of ${pool.name}, which has ${pool.charges!.current} left`};
+    return act(service, `use ${found!.name}`, () => {
+      service.useFeatureCharges(found!, count);
+      return {done: `used ${found!.name}, ${cost} of ${pool.name}`, charges: {...service.rawFeature(pool).charges!}};
+    });
+  }
   if (!found || !found.charges) {
     return {error: matches.length ? `"${name}" could be ${matches.map(f => f.name).join(', ')}` : `the character has no feature "${name}" with uses`,
       features: charged.map(f => `${f.name} (${f.charges!.current}/${f.charges!.total} ${f.charges!.label || 'uses'})`)};

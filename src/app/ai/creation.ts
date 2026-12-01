@@ -163,9 +163,16 @@ export const setCharacterDetails = (service: ApplyCharacterService, args: {[name
     change['advancementTrack'] = track;
     what.push(`${track} advancement`);
   }
-  if (!what.length) return {error: goldKept ?? 'say what to set: name, alignment, deity, description, age, height, weight, favored_classes, advancement_track, starting_level or starting_gold'};
+  // (its mythic tier comes with its Mythic Power pool, setMythicTier)
+  const tier = args['mythic_tier'] === undefined || args['mythic_tier'] === null || args['mythic_tier'] === '' ? undefined : Number(args['mythic_tier']);
+  if (tier !== undefined) {
+    if (!Number.isInteger(tier) || tier < 0 || tier > 10) return {error: 'mythic_tier is a whole number from 0 (not mythic) to 10'};
+    what.push(tier ? `mythic tier ${tier}` : 'not mythic');
+  }
+  if (!what.length) return {error: goldKept ?? 'say what to set: name, alignment, deity, description, age, height, weight, favored_classes, advancement_track, mythic_tier, starting_level or starting_gold'};
   return service.labelled(`details: ${what.join(', ')}`, () => {
-    service.update(change);
+    if (Object.keys(change).length) service.update(change);
+    if (tier !== undefined) service.setMythicTier(tier);
     return {done: `set ${what.join(', ')}`, ...(goldKept ? {note: goldKept} : {})};
   });
 };

@@ -166,6 +166,9 @@ export class Feature {
   // a bonus that builds up (Blood Rage's +2 Strength for every 5 points of damage taken, a bonus a kill): how many times
   // it has, read as {stacks} in its formulas ("2 * {stacks}"), set as it is played (setFeatureStacks), up to max
   stacks?: {current: number, max?: number, label?: string};
+  // its uses are another feature's charges, cost of them a use (an item's power "for one use of mythic power", a ki
+  // pool's ability, a deed's grit): spending it spends that feature's, by its name
+  usesFrom?: {feature: string, cost?: number};
   // a class feature the player picks for again as the class levels (weapon training's groups, favored enemy's
   // creatures): see rules/picks.ts. its adjustments name the pick, {pick} and {pick.amount}
   picks?: FeaturePicks;

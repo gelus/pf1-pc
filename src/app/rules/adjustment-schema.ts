@@ -87,6 +87,7 @@ export const characterFields: {[path: string]: FieldDoc} = {
   backstory: {kind: 'state', description: 'where the character comes from and what made it who it is'},
   alignment: {kind: 'state', description: 'LG, NG, CG, LN, N, CN, LE, NE or CE'},
   deity: {kind: 'state', description: 'the deity the character worships'},
+  mythicTier: {kind: 'state', description: 'the mythic tier, 0 when not mythic. formulas read it as {mythicTier} (half the tier: "floor({mythicTier} / 2)")'},
   classLevels: {kind: 'state', description: 'one entry per character level, its class and the features it gives'},
   race: {kind: 'state', description: 'the race: name, subtype, its features (race.features), quadruped and its alternate favored class bonuses (race.favoredClassOptions, picked on a class level)'},
   favoredClasses: {kind: 'state', description: 'the classes whose levels give the favored class bonus'},
@@ -220,12 +221,12 @@ export const adjustmentObjectFields: {[field: string]: string} = {
   type: 'the bonus type, see the bonus types',
   mode: 'add (the default), set, min, max, raise or lower (a defense that does not stack, after the best: energy resistance, DR, SR), see the modes',
   if: 'the name (or names) of features that must be active for it to apply. a combat option\'s name (Fighting Defensively, Total Defense, Combat Expertise, Power Attack, Deadly Aim, Two-Weapon Fighting) means the option in use',
-  ifAny: 'names of which at least one must be active: {"ifAny": ["Fighting Defensively", "Total Defense"]}. a name may be a fact of the character: race:<race>, type:<creature type>, subtype:<subtype>, alignment:<lawful|neutral|chaotic|good|evil|its two letters>, deity:<deity> ({"if": "alignment:evil"}, {"ifAny": ["race:elf", "race:half-elf"]})',
+  ifAny: 'names of which at least one must be active: {"ifAny": ["Fighting Defensively", "Total Defense"]}. a name may be a fact of the character: race:<race>, type:<creature type>, subtype:<subtype>, alignment:<lawful|neutral|chaotic|good|evil|its two letters>, deity:<deity>, mythic:true (a mythic tier) ({"if": "alignment:evil"}, {"ifAny": ["race:elf", "race:half-elf"]})',
   unless: 'the name (or names) of features that keep it from applying while active',
   always: 'true: it applies even while its feature is switched off (a style feat\'s bonus that needs no stance)',
 };
 
-export const featureFields = ['id', 'name', 'description', 'adjustments', 'active', 'charges', 'shownIn', 'usesByLevel', 'source', 'reason', 'replaces', 'prerequisites', 'form', 'atLevel', 'cost', 'metamagic', 'style', 'stacks', 'picks', 'choice', 'optionOf'];
+export const featureFields = ['id', 'name', 'description', 'adjustments', 'active', 'charges', 'shownIn', 'usesByLevel', 'source', 'reason', 'replaces', 'prerequisites', 'form', 'atLevel', 'cost', 'metamagic', 'style', 'stacks', 'picks', 'choice', 'optionOf', 'usesFrom'];
 const attackFields = Object.keys(new MeleeAttack());
 const casterFields = [
   'name', 'ability', 'casterLevel', 'concentration', 'spells', 'dcBonus', 'casting', 'arcane', 'classTable',
@@ -458,7 +459,7 @@ const resolveCasterPath = (top: string, rest: string[]): Resolved => {
 
 // the problems of one formula: whether it parses, what it references, and whether it divides without rounding
 // the facts of a character an if or unless names (ApplyCharacterService characterFacts)
-const FACTS = ['race', 'type', 'subtype', 'alignment', 'deity'] as const;
+const FACTS = ['race', 'type', 'subtype', 'alignment', 'deity', 'mythic'] as const;
 const ALIGNMENT_FACTS = ['lawful', 'neutral', 'chaotic', 'good', 'evil', 'lg', 'ng', 'cg', 'ln', 'n', 'cn', 'le', 'ne', 'ce'];
 
 const formulaProblems = (formula: string, path: string, reference: Character): AdjustmentProblem[] => {

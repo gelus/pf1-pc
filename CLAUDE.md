@@ -195,6 +195,12 @@ is written by someone other than the code.
 - **Dice an attack adds** (`damageDice`): an attack's own ("1d6 fire") and those features give it while on
   (`"melee.*.damageDice": "{feature:Sneak Attack}d6"` on sneak attack's toggle entry). The attacks rule sums alike dice,
   and adds them to the damage expression ("1d6 +3d6") and the tooltip. A variant's dice (a bane's) are in the notes.
+- **Uses that are another feature's charges** (`Feature.usesFrom: {feature, cost?}`): an item's power "for one use of
+  mythic power", a ki or grit ability. Spending it spends the named pool's (`usesPoolOf`), the sheet's use link and the AI's
+  use_charges alike.
+- **Mythic** (`rules/mythic.rule.ts`): `mythicTier` on the character (`setMythicTier`, the sheet's Mythic tier, the AI's
+  `mythic_tier`) comes with a Mythic Power pool, a special attack of its own with 3 + 2 a tier uses a day (extra uses, so
+  spent and rested as any). Formulas read `{mythicTier}`, and `mythic:true` is a fact `if` tests.
 - **A bonus that builds up** (+2 Strength for every 5 damage taken, +1 a kill) is a formula of `{stacks}` on a feature
   with `stacks: {current, max?, label?}`. The sheet's −/+ sets it (`setFeatureStacks`), one undo step each.
 - **Senses** are data (`rules/senses.ts`): `senses.<sense>` with its range in feet (0 for low-light vision, scent).
