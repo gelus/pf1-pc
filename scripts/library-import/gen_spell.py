@@ -10,6 +10,14 @@ from entry_parts import extras
 from book_code import BOOKS
 book = sys.argv[1]; out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, '..', '..', 'public', 'library')
 def slug(name): return re.sub(r'[^a-z0-9]+', '-', name.lower().replace('’', '').replace("'", '')).strip('-')
+# a spell numbered as the Archives of Nethys numbers it ("Summon Monster 2") is also named as the rulebooks do, in
+# Roman numerals ("Summon Monster II"), and the other way round
+ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX']
+def numeral_aliases(name):
+    m = re.match(r'^(.*\S)\s+([1-9])$', name)
+    if m: return [f'{m.group(1)} {ROMAN[int(m.group(2)) - 1]}']
+    m = re.match(r'^(.*\S)\s+(I|II|III|IV|V|VI|VII|VIII|IX)$', name)
+    return [f'{m.group(1)} {ROMAN.index(m.group(2)) + 1}'] if m else []
 def book_of(spell): return next((s for s in spell['sources'] if s['book'] in BOOKS), None)
 spells = [s for s in (json.load(open(p)) for p in sorted(glob.glob(os.path.join(HERE, 'parsed', 'spell', '*.json'))))
           if (book_of(s) or {}).get('book') == book]
@@ -44,7 +52,7 @@ for s in spells:
              f"**Saving Throw** {s['savingThrow'] or 'none'}; **Spell Resistance** {s['spellResistanceText'] or 'no'}"]
     text = f"**{s['name']}**\n\n" + '\n'.join(x for x in stats if x) + '\n\n' + s['description'] + '\n'
     entry = {'id': f"spell/{slug(s['name'])}", 'kind': 'spell', 'name': s['name'],
-      **({'aliases': a['aliases']} if a.get('aliases') else {}),
+      **({'aliases': aliases} if (aliases := a.get('aliases', []) + numeral_aliases(s['name'])) else {}),
       'source': {'book': src['book'], 'page': src['page'], 'url': 'https://aonprd.com/SpellDisplay.aspx?ItemName=' + s['name'].replace(' ', '%20')},
       **({'cites': sorted(cites)} if cites else {}), 'schemaVersion': 1, 'text': text,
       'tags': [s['school'].capitalize()] + a.get('tags', []),

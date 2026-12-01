@@ -1,0 +1,285 @@
+{
+ "id": "spell/elemental-body-iv",
+ "kind": "spell",
+ "name": "Elemental Body IV",
+ "aliases": [
+  "Elemental Body 4"
+ ],
+ "source": {
+  "book": "core-rulebook",
+  "page": "277",
+  "url": "https://aonprd.com/SpellDisplay.aspx?ItemName=Elemental%20Body%20IV"
+ },
+ "schemaVersion": 1,
+ "text": "**Elemental Body IV**\n\n**School** transmutation (polymorph); **Level** arcanist 7, sorcerer 7, wizard 7\n**Casting Time** 1 standard action\n**Components** V, S, M (the element you plan to assume)\n**Range** personal\n**Target** you\n**Duration** 1 min./level\n**Saving Throw** none; **Spell Resistance** no\n\nThis spell functions as elemental body III, except that it also allows you to assume the form of a Huge air, earth, fire, or water elemental. The abilities you gain depend upon the type of elemental into which you change. You are also immune to bleed damage, critical hits, and sneak attacks while in elemental form and gain DR 5/—.\n\nAir elemental: As elemental body I except that you gain a +4 size bonus to your Strength, +6 size bonus to your Dexterity, and a +4 natural armor bonus. You also gain fly 120 feet (perfect).\n\nEarth elemental: As elemental body I except that you gain a +8 size bonus to your Strength, a –2 penalty on your Dexterity, a +4 size bonus to your Constitution, and a +6 natural armor bonus. \n\nFire elemental: As elemental body I except that you gain a +6 size bonus to your Dexterity, a +4 size bonus to your Constitution, and a +4 natural armor bonus.\n\nWater elemental: As elemental body I except that you gain a +4 size bonus to your Strength, a –2 penalty on your Dexterity, a +8 size bonus to your Constitution, and a +6 natural armor bonus. You also gain swim 120 feet.\n",
+ "tags": [
+  "Transmutation"
+ ],
+ "facts": {
+  "school": "transmutation",
+  "levels": "arcanist 7, sorcerer 7, wizard 7"
+ },
+ "choices": [
+  {
+   "id": "form",
+   "kind": "text",
+   "label": "Elemental Body IV: the form",
+   "options": [
+    "air elemental",
+    "earth elemental",
+    "fire elemental",
+    "water elemental",
+    "air elemental (elemental body ii)",
+    "earth elemental (elemental body ii)",
+    "fire elemental (elemental body ii)",
+    "water elemental (elemental body ii)",
+    "air elemental (elemental body iii)",
+    "earth elemental (elemental body iii)",
+    "fire elemental (elemental body iii)",
+    "water elemental (elemental body iii)",
+    "air elemental (elemental body iv)",
+    "earth elemental (elemental body iv)",
+    "fire elemental (elemental body iv)",
+    "water elemental (elemental body iv)"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "choices": {
+    "form": "air elemental"
+   },
+   "expect": {}
+  }
+ ],
+ "data": {
+  "spell": {
+   "name": "Elemental Body IV",
+   "school": "transmutation",
+   "subSchool": "polymorph",
+   "castingTime": "1 standard action",
+   "components": [
+    "V",
+    "S",
+    "M"
+   ],
+   "range": "personal",
+   "target": "Target: you",
+   "duration": "1 min./level",
+   "savingThrow": "none",
+   "spellResistance": false,
+   "description": "This spell functions as elemental body III, except that it also allows you to assume the form of a Huge air, earth, fire, or water elemental. The abilities you gain depend upon the type of elemental into which you change. You are also immune to bleed damage, critical hits, and sneak attacks while in elemental form and gain DR 5/—.\n\nAir elemental: As elemental body I except that you gain a +4 size bonus to your Strength, +6 size bonus to your Dexterity, and a +4 natural armor bonus. You also gain fly 120 feet (perfect).\n\nEarth elemental: As elemental body I except that you gain a +8 size bonus to your Strength, a –2 penalty on your Dexterity, a +4 size bonus to your Constitution, and a +6 natural armor bonus. \n\nFire elemental: As elemental body I except that you gain a +6 size bonus to your Dexterity, a +4 size bonus to your Constitution, and a +4 natural armor bonus.\n\nWater elemental: As elemental body I except that you gain a +4 size bonus to your Strength, a –2 penalty on your Dexterity, a +8 size bonus to your Constitution, and a +6 natural armor bonus. You also gain swim 120 feet.",
+   "adjustments": {
+    "{choice:form}": {
+     "air elemental": {
+      "abilityScores.dex": {
+       "value": 2,
+       "type": "size"
+      },
+      "ac": {
+       "value": 2,
+       "type": "natural armor"
+      }
+     },
+     "earth elemental": {
+      "abilityScores.str": {
+       "value": 2,
+       "type": "size"
+      },
+      "ac": {
+       "value": 4,
+       "type": "natural armor"
+      }
+     },
+     "fire elemental": {
+      "abilityScores.dex": {
+       "value": 2,
+       "type": "size"
+      },
+      "ac": {
+       "value": 2,
+       "type": "natural armor"
+      }
+     },
+     "water elemental": {
+      "abilityScores.con": {
+       "value": 2,
+       "type": "size"
+      },
+      "ac": {
+       "value": 4,
+       "type": "natural armor"
+      }
+     },
+     "air elemental (elemental body ii)": {
+      "abilityScores.dex": {
+       "value": 4,
+       "type": "size"
+      },
+      "ac": {
+       "value": 3,
+       "type": "natural armor"
+      }
+     },
+     "earth elemental (elemental body ii)": {
+      "abilityScores.str": {
+       "value": 4,
+       "type": "size"
+      },
+      "ac": {
+       "value": 5,
+       "type": "natural armor"
+      }
+     },
+     "fire elemental (elemental body ii)": {
+      "abilityScores.dex": {
+       "value": 4,
+       "type": "size"
+      },
+      "ac": {
+       "value": 3,
+       "type": "natural armor"
+      }
+     },
+     "water elemental (elemental body ii)": {
+      "abilityScores.con": {
+       "value": 4,
+       "type": "size"
+      },
+      "ac": {
+       "value": 5,
+       "type": "natural armor"
+      }
+     },
+     "air elemental (elemental body iii)": {
+      "abilityScores.str": {
+       "value": 2,
+       "type": "size"
+      },
+      "abilityScores.dex": {
+       "value": 4,
+       "type": "size"
+      },
+      "ac": {
+       "value": 4,
+       "type": "natural armor"
+      }
+     },
+     "earth elemental (elemental body iii)": {
+      "abilityScores.str": {
+       "value": 6,
+       "type": "size"
+      },
+      "abilityScores.dex": -2,
+      "abilityScores.con": {
+       "value": 2,
+       "type": "size"
+      },
+      "ac": {
+       "value": 6,
+       "type": "natural armor"
+      }
+     },
+     "fire elemental (elemental body iii)": {
+      "abilityScores.dex": {
+       "value": 4,
+       "type": "size"
+      },
+      "abilityScores.con": {
+       "value": 2,
+       "type": "size"
+      },
+      "ac": {
+       "value": 4,
+       "type": "natural armor"
+      }
+     },
+     "water elemental (elemental body iii)": {
+      "abilityScores.str": {
+       "value": 2,
+       "type": "size"
+      },
+      "abilityScores.dex": -2,
+      "abilityScores.con": {
+       "value": 6,
+       "type": "size"
+      },
+      "ac": {
+       "value": 6,
+       "type": "natural armor"
+      }
+     },
+     "air elemental (elemental body iv)": {
+      "abilityScores.str": {
+       "value": 4,
+       "type": "size"
+      },
+      "abilityScores.dex": {
+       "value": 6,
+       "type": "size"
+      },
+      "ac": {
+       "value": 4,
+       "type": "natural armor"
+      }
+     },
+     "earth elemental (elemental body iv)": {
+      "abilityScores.str": {
+       "value": 8,
+       "type": "size"
+      },
+      "abilityScores.dex": -2,
+      "abilityScores.con": {
+       "value": 4,
+       "type": "size"
+      },
+      "ac": {
+       "value": 6,
+       "type": "natural armor"
+      }
+     },
+     "fire elemental (elemental body iv)": {
+      "abilityScores.dex": {
+       "value": 6,
+       "type": "size"
+      },
+      "abilityScores.con": {
+       "value": 4,
+       "type": "size"
+      },
+      "ac": {
+       "value": 4,
+       "type": "natural armor"
+      }
+     },
+     "water elemental (elemental body iv)": {
+      "abilityScores.str": {
+       "value": 4,
+       "type": "size"
+      },
+      "abilityScores.dex": -2,
+      "abilityScores.con": {
+       "value": 8,
+       "type": "size"
+      },
+      "ac": {
+       "value": 6,
+       "type": "natural armor"
+      }
+     }
+    },
+    "immunities": [
+     "bleed",
+     "critical hits",
+     "sneak attacks"
+    ]
+   },
+   "descriptionOnly": "no path: the form's speeds (burrow, climb, fly with its maneuverability and Fly bonus, swim), senses (darkvision, blindsense and the like), attacks and abilities, damage reduction, and the resistances, immunities, save bonuses and weaknesses it lends, are the form's, told here"
+  },
+  "levels": {
+   "arcanist": 7,
+   "sorcerer": 7,
+   "wizard": 7
+  }
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "id": "spell/heroism-greater",
+ "kind": "spell",
+ "name": "Heroism, Greater",
+ "source": {
+  "book": "core-rulebook",
+  "page": "295",
+  "url": "https://aonprd.com/SpellDisplay.aspx?ItemName=Heroism,%20Greater"
+ },
+ "schemaVersion": 1,
+ "text": "**Heroism, Greater**\n\n**School** enchantment (compulsion) [mind-affecting]; **Level** arcanist 6, bard 5, psychic 6, skald 5, sorcerer 6, spiritualist 6, summoner 5, summoner (unchained) 6, witch 6, wizard 6\n**Casting Time** 1 standard action\n**Components** V, S\n**Range** touch\n**Target** creature touched\n**Duration** 1 min./level\n**Saving Throw** Will negates (harmless); **Spell Resistance** yes (harmless)\n\nThis spell functions like heroism, except the creature gains a +4 morale bonus on attack rolls, saves, and skill checks, immunity to fear effects, and temporary hit points equal to your caster level (maximum 20).\n",
+ "tags": [
+  "Enchantment"
+ ],
+ "facts": {
+  "school": "enchantment",
+  "levels": "arcanist 6, bard 5, psychic 6, skald 5, sorcerer 6, spiritualist 6, summoner 5, summoner (unchained) 6, witch 6, wizard 6"
+ },
+ "examples": [
+  {
+   "expect": {}
+  }
+ ],
+ "data": {
+  "spell": {
+   "name": "Heroism, Greater",
+   "school": "enchantment",
+   "subSchool": "compulsion",
+   "descriptors": [
+    "mind-affecting"
+   ],
+   "castingTime": "1 standard action",
+   "components": [
+    "V",
+    "S"
+   ],
+   "range": "touch",
+   "target": "Target: creature touched",
+   "duration": "1 min./level",
+   "savingThrow": "Will negates (harmless)",
+   "spellResistance": true,
+   "description": "This spell functions like heroism, except the creature gains a +4 morale bonus on attack rolls, saves, and skill checks, immunity to fear effects, and temporary hit points equal to your caster level (maximum 20).",
+   "adjustments": {
+    "attackRollBonus": {
+     "value": 4,
+     "type": "morale"
+    },
+    "savingThrowBonus": {
+     "value": 4,
+     "type": "morale"
+    },
+    "skillCheckBonus": {
+     "value": 4,
+     "type": "morale"
+    },
+    "immunities": [
+     "fear"
+    ],
+    "tempHp": "min(20, {casterLevel})"
+   }
+  },
+  "levels": {
+   "arcanist": 6,
+   "bard": 5,
+   "psychic": 6,
+   "skald": 5,
+   "sorcerer": 6,
+   "spiritualist": 6,
+   "summoner": 5,
+   "summoner (unchained)": 6,
+   "witch": 6,
+   "wizard": 6
+  }
+ }
+}

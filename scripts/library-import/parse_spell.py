@@ -29,10 +29,23 @@ def components(text):
     # what each component is made of ("M (a pinch of sulfur)") is its text's, the components are their letters
     bare = re.sub(r';.*$', '', re.sub(r'\([^)]*\)', '', text))
     return [c.strip() for c in re.split(r',\s*|\s+or\s+', bare) if re.match(r'^(V|S|M|F|DF|F/DF|M/DF|M/F)$', c.strip())]
+# a page shows a family of spells, the base one first ("Restoration", "Restoration, Greater", "Restoration, Lesser";
+# "Summon Monster 1" to "9"): each page is read for the spell it was fetched for, the section headed with its name
+# (fetch_spells.py names the page after it)
+import html as _html
+LISTED = {re.sub(r'[^A-Za-z0-9]+', '_', n) + '.txt': n for n in (_html.unescape(x).strip() for x in re.findall(
+    r'href="SpellDisplay\.aspx\?ItemName=([^"]+)"', open(os.path.join(HERE, '.pages', 'spell-list.html'), encoding='utf8').read()))}
+def heading_key(name): return re.sub(r'[^a-z0-9]+', '', name.lower().replace('’', "'"))
+def section(text, wanted):
+    sections = list(re.finditer(r'^# (.+?)\s*$\n(.*?)(?=^## |^# |Site Owner:|\Z)', text, re.M | re.S))
+    if wanted:
+        for m in sections:
+            if heading_key(m.group(1)) == heading_key(wanted): return m
+    return sections[0] if sections else None
 bad = []; n = 0
 for path in sorted(glob.glob(os.path.join(HERE, '.pages', 'spells', '*.txt'))):
     text = open(path, encoding='utf8').read()
-    m = re.search(r'^# (.+?)\s*$\n(.*?)(?=^## |^# |Site Owner:|\Z)', text, re.M | re.S)
+    m = section(text, LISTED.get(os.path.basename(path)))
     src = m and re.search(r'^\*\*Source\*\*\s*([^\n]+)', m.group(2), re.M)
     if not m or not src: bad.append(os.path.basename(path)); continue
     name, body = m.group(1).strip(), m.group(2)

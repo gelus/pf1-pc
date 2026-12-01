@@ -63,6 +63,11 @@ Spells, by book (only books with a notice):
 
 - `fetch_spells.py` reads every spell's page (the spell list, `.pages/spell-list.html`), `parse_spell.py` reads them
   into `parsed/spell/` (school, each class's level, the statistics and text, verbatim; a "sorcerer/wizard 3" is both).
+  A page shows a family of spells, the base one first (Restoration, then its Greater and Lesser; Summon Monster 1 to
+  9): each page is read for the section headed with the name it was fetched for. A numbered spell is also named in
+  Roman numerals ("Summon Monster 2" is "Summon Monster II"), `gen_spell.py`'s aliases.
+- A spell's book is its first source with a notice: a notice added later (the Archives of Nethys' licenses) can make
+  an earlier book its own. `gen_spell.py` then stops on it ("authored but not of the book"): move its authoring.
 - `auto_author_spell.py <book>` drafts the book's authoring file (`author/spell/<book>.json`, by spell name): the
   effect its text gives in the rules' fixed forms (`draft_adjustments.py`), and a note on a spell whose every number is
   its damage, healing, DCs or saves against it. `--redo` drafts again what the drafter wrote, keeping the hand's.

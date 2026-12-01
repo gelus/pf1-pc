@@ -1,0 +1,136 @@
+{
+ "id": "spell/fey-form-iii",
+ "kind": "spell",
+ "name": "Fey Form III",
+ "aliases": [
+  "Fey Form 3"
+ ],
+ "source": {
+  "book": "ultimate-wilderness",
+  "page": "230",
+  "url": "https://aonprd.com/SpellDisplay.aspx?ItemName=Fey%20Form%20III"
+ },
+ "schemaVersion": 1,
+ "text": "**Fey Form III**\n\n**School** transmutation (polymorph); **Level** alchemist 6, arcanist 7, druid 6, hunter 6, investigator 6, shaman 6, sorcerer 7, witch 7, wizard 7\n**Casting Time** 1 standard action\n**Components** V, S, M (a piece of the creature whose form you plan to assume)\n**Range** personal\n**Target** you\n**Duration** 1 minute/level (D)\n**Saving Throw** none; **Spell Resistance** no\n\nThis spell functions as fey form II except it allows you to assume the form of a Diminutive or Huge creature of the fey type. If the form you assume has any of the following abilities, you gain those abilities: burrow speed 60 feet, climb speed 90 feet, fly speed 90 feet (good maneuverability), swim speed 90 feet, all-around vision, blindsense 60 feet, blindsight 30 feet, darkvision 90 feet, low-light vision, scent, see in darkness, tremorsense 60 feet, abduct, animated hair, bleed, blood rage, boot stomp, burn, compression, constrict, crushing leap, DR 5/cold iron, fear aura, frightful presence, grab, heavy weapons, icewalking, kneecapper, luminous, nasal spray, no shadow, oversized weapons, poison, putrid vomit, rend, rock throwing (100 feet, 2d6 damage), sound mimicry, supernatural speed, tear shadow, trackless step, trample, tree meld, undersized weapons, and woodland stride. If the creature has immunity or resistance to any energy types, you gain resistance 20 to those energy types. If the creature has immunity to mind-affecting effects or poison, you gain a +8 resistance bonus on saves against those effects. If the creature has any weaknesses, you gain those weaknesses.\n\n **Diminutive Fey**: If you assume this form, you gain a +8 size bonus to your Dexterity score and take a –4 penalty to your Strength score.\n\n **Huge Fey**: If you assume this form, you gain a +6 size bonus to your Strength and Constitution scores and take a –4 penalty to your Dexterity score.\n",
+ "tags": [
+  "Transmutation"
+ ],
+ "facts": {
+  "school": "transmutation",
+  "levels": "alchemist 6, arcanist 7, druid 6, hunter 6, investigator 6, shaman 6, sorcerer 7, witch 7, wizard 7"
+ },
+ "choices": [
+  {
+   "id": "form",
+   "kind": "text",
+   "label": "Fey Form III: the form",
+   "options": [
+    "small fey",
+    "medium fey",
+    "tiny fey",
+    "large fey",
+    "diminutive fey",
+    "huge fey"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "choices": {
+    "form": "small fey"
+   },
+   "expect": {}
+  }
+ ],
+ "data": {
+  "spell": {
+   "name": "Fey Form III",
+   "school": "transmutation",
+   "subSchool": "polymorph",
+   "castingTime": "1 standard action",
+   "components": [
+    "V",
+    "S",
+    "M"
+   ],
+   "range": "personal",
+   "target": "Target: you",
+   "duration": "1 minute/level (D)",
+   "savingThrow": "none",
+   "spellResistance": false,
+   "description": "This spell functions as fey form II except it allows you to assume the form of a Diminutive or Huge creature of the fey type. If the form you assume has any of the following abilities, you gain those abilities: burrow speed 60 feet, climb speed 90 feet, fly speed 90 feet (good maneuverability), swim speed 90 feet, all-around vision, blindsense 60 feet, blindsight 30 feet, darkvision 90 feet, low-light vision, scent, see in darkness, tremorsense 60 feet, abduct, animated hair, bleed, blood rage, boot stomp, burn, compression, constrict, crushing leap, DR 5/cold iron, fear aura, frightful presence, grab, heavy weapons, icewalking, kneecapper, luminous, nasal spray, no shadow, oversized weapons, poison, putrid vomit, rend, rock throwing (100 feet, 2d6 damage), sound mimicry, supernatural speed, tear shadow, trackless step, trample, tree meld, undersized weapons, and woodland stride. If the creature has immunity or resistance to any energy types, you gain resistance 20 to those energy types. If the creature has immunity to mind-affecting effects or poison, you gain a +8 resistance bonus on saves against those effects. If the creature has any weaknesses, you gain those weaknesses.\n\n **Diminutive Fey**: If you assume this form, you gain a +8 size bonus to your Dexterity score and take a –4 penalty to your Strength score.\n\n **Huge Fey**: If you assume this form, you gain a +6 size bonus to your Strength and Constitution scores and take a –4 penalty to your Dexterity score.",
+   "adjustments": {
+    "{choice:form}": {
+     "small fey": {
+      "abilityScores.dex": {
+       "value": 2,
+       "type": "size"
+      },
+      "abilityScores.con": {
+       "value": 2,
+       "type": "size"
+      }
+     },
+     "medium fey": {
+      "abilityScores.str": {
+       "value": 2,
+       "type": "size"
+      },
+      "abilityScores.con": {
+       "value": 2,
+       "type": "size"
+      }
+     },
+     "tiny fey": {
+      "abilityScores.dex": {
+       "value": 6,
+       "type": "size"
+      },
+      "abilityScores.str": -2
+     },
+     "large fey": {
+      "abilityScores.str": {
+       "value": 4,
+       "type": "size"
+      },
+      "abilityScores.con": {
+       "value": 4,
+       "type": "size"
+      },
+      "abilityScores.dex": -2
+     },
+     "diminutive fey": {
+      "abilityScores.dex": {
+       "value": 8,
+       "type": "size"
+      },
+      "abilityScores.str": -4
+     },
+     "huge fey": {
+      "abilityScores.str": {
+       "value": 6,
+       "type": "size"
+      },
+      "abilityScores.con": {
+       "value": 6,
+       "type": "size"
+      },
+      "abilityScores.dex": -4
+     }
+    }
+   },
+   "descriptionOnly": "no path: the form's speeds (burrow, climb, fly with its maneuverability and Fly bonus, swim), senses (darkvision, blindsense and the like), attacks and abilities, damage reduction, and the resistances, immunities, save bonuses and weaknesses it lends, are the form's, told here"
+  },
+  "levels": {
+   "alchemist": 6,
+   "arcanist": 7,
+   "druid": 6,
+   "hunter": 6,
+   "investigator": 6,
+   "shaman": 6,
+   "sorcerer": 7,
+   "witch": 7,
+   "wizard": 7
+  }
+ }
+}

@@ -1,0 +1,133 @@
+{
+ "id": "spell/fey-form-iv",
+ "kind": "spell",
+ "name": "Fey Form IV",
+ "aliases": [
+  "Fey Form 4"
+ ],
+ "source": {
+  "book": "ultimate-wilderness",
+  "page": "230",
+  "url": "https://aonprd.com/SpellDisplay.aspx?ItemName=Fey%20Form%20IV"
+ },
+ "schemaVersion": 1,
+ "text": "**Fey Form IV**\n\n**School** transmutation (polymorph); **Level** arcanist 9, druid 8, shaman 8, sorcerer 9, witch 9, wizard 9\n**Casting Time** 1 standard action\n**Components** V, S, M (a piece of the creature whose form you plan to assume)\n**Range** personal\n**Target** you\n**Duration** 1 minute/level (D)\n**Saving Throw** none; **Spell Resistance** no\n\nThis spell functions as fey form III except it doesn’t limit your base speed and also allows you to use more abilities. If the form you assume has any of the following abilities, you gain those abilities: burrow speed 60 feet, climb speed 90 feet, fly speed 120 feet (good maneuverability), swim speed 120 feet, all-around vision, blindsense 60 feet, blindsight 30 feet, darkvision 90 feet, low-light vision, scent, see in darkness, tremorsense 60 feet, abduct, animated hair, beguiling aura, bleed, blood rage, boot stomp, burn, compression, constrict, crushing leap, DR 5/cold iron, fast healing 5, fear aura, frightful presence, grab, heavy weapons, hide in plain sight, icewalking, kneecapper, luminous, nasal spray, no shadow, oversized weapons, poison, putrid vomit, rend, rock throwing (120 feet, 2d10 damage), sound mimicry, supernatural speed, tear shadow, trackless step, trample, transparency, tree meld, undersized weapons, vault, and woodland stride. If the creature has immunity or resistance to any energy types, you gain resistance 30 to those energy types. If the creature has immunity to mindaffecting effects or poison, you gain a +8 resistance bonus on saves against those effects. If the creature has spell resistance, you gain spell resistance 6 + your caster level. If the creature has any weaknesses, you gain those weaknesses.\n",
+ "tags": [
+  "Transmutation"
+ ],
+ "facts": {
+  "school": "transmutation",
+  "levels": "arcanist 9, druid 8, shaman 8, sorcerer 9, witch 9, wizard 9"
+ },
+ "choices": [
+  {
+   "id": "form",
+   "kind": "text",
+   "label": "Fey Form IV: the form",
+   "options": [
+    "small fey",
+    "medium fey",
+    "tiny fey",
+    "large fey",
+    "diminutive fey",
+    "huge fey"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "choices": {
+    "form": "small fey"
+   },
+   "expect": {}
+  }
+ ],
+ "data": {
+  "spell": {
+   "name": "Fey Form IV",
+   "school": "transmutation",
+   "subSchool": "polymorph",
+   "castingTime": "1 standard action",
+   "components": [
+    "V",
+    "S",
+    "M"
+   ],
+   "range": "personal",
+   "target": "Target: you",
+   "duration": "1 minute/level (D)",
+   "savingThrow": "none",
+   "spellResistance": false,
+   "description": "This spell functions as fey form III except it doesn’t limit your base speed and also allows you to use more abilities. If the form you assume has any of the following abilities, you gain those abilities: burrow speed 60 feet, climb speed 90 feet, fly speed 120 feet (good maneuverability), swim speed 120 feet, all-around vision, blindsense 60 feet, blindsight 30 feet, darkvision 90 feet, low-light vision, scent, see in darkness, tremorsense 60 feet, abduct, animated hair, beguiling aura, bleed, blood rage, boot stomp, burn, compression, constrict, crushing leap, DR 5/cold iron, fast healing 5, fear aura, frightful presence, grab, heavy weapons, hide in plain sight, icewalking, kneecapper, luminous, nasal spray, no shadow, oversized weapons, poison, putrid vomit, rend, rock throwing (120 feet, 2d10 damage), sound mimicry, supernatural speed, tear shadow, trackless step, trample, transparency, tree meld, undersized weapons, vault, and woodland stride. If the creature has immunity or resistance to any energy types, you gain resistance 30 to those energy types. If the creature has immunity to mindaffecting effects or poison, you gain a +8 resistance bonus on saves against those effects. If the creature has spell resistance, you gain spell resistance 6 + your caster level. If the creature has any weaknesses, you gain those weaknesses.",
+   "adjustments": {
+    "{choice:form}": {
+     "small fey": {
+      "abilityScores.dex": {
+       "value": 2,
+       "type": "size"
+      },
+      "abilityScores.con": {
+       "value": 2,
+       "type": "size"
+      }
+     },
+     "medium fey": {
+      "abilityScores.str": {
+       "value": 2,
+       "type": "size"
+      },
+      "abilityScores.con": {
+       "value": 2,
+       "type": "size"
+      }
+     },
+     "tiny fey": {
+      "abilityScores.dex": {
+       "value": 6,
+       "type": "size"
+      },
+      "abilityScores.str": -2
+     },
+     "large fey": {
+      "abilityScores.str": {
+       "value": 4,
+       "type": "size"
+      },
+      "abilityScores.con": {
+       "value": 4,
+       "type": "size"
+      },
+      "abilityScores.dex": -2
+     },
+     "diminutive fey": {
+      "abilityScores.dex": {
+       "value": 8,
+       "type": "size"
+      },
+      "abilityScores.str": -4
+     },
+     "huge fey": {
+      "abilityScores.str": {
+       "value": 6,
+       "type": "size"
+      },
+      "abilityScores.con": {
+       "value": 6,
+       "type": "size"
+      },
+      "abilityScores.dex": -4
+     }
+    }
+   },
+   "descriptionOnly": "no path: the form's speeds (burrow, climb, fly with its maneuverability and Fly bonus, swim), senses (darkvision, blindsense and the like), attacks and abilities, damage reduction, and the resistances, immunities, save bonuses and weaknesses it lends, are the form's, told here"
+  },
+  "levels": {
+   "arcanist": 9,
+   "druid": 8,
+   "shaman": 8,
+   "sorcerer": 9,
+   "witch": 9,
+   "wizard": 9
+  }
+ }
+}

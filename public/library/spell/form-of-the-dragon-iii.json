@@ -1,0 +1,113 @@
+{
+ "id": "spell/form-of-the-dragon-iii",
+ "kind": "spell",
+ "name": "Form of the Dragon III",
+ "aliases": [
+  "Form of the Dragon 3"
+ ],
+ "source": {
+  "book": "core-rulebook",
+  "page": "286",
+  "url": "https://aonprd.com/SpellDisplay.aspx?ItemName=Form%20of%20the%20Dragon%20III"
+ },
+ "schemaVersion": 1,
+ "text": "**Form of the Dragon III**\n\n**School** transmutation (polymorph); **Level** arcanist 8, sorcerer 8, wizard 8\n**Casting Time** 1 standard action\n**Components** V, S, M (a scale of the dragon type you plan to assume)\n**Range** personal\n**Target** you\n**Duration** 1 min./level (D)\n**Saving Throw** see below; **Spell Resistance** no\n\nThis spell functions as form of the dragon II save that it also allows you to take the form of a Huge chromatic or metallic dragon. You gain the following abilities: a +10 size bonus to Strength, a +8 size bonus to Constitution, a +8 natural armor bonus, fly 120 feet (poor), blindsense 60 feet, darkvision 120 feet, a breath weapon, DR 10/magic, frightful presence (DC equal to the DC for this spell), and immunity to one element (of the same type form of the dragon I grants resistance to). You also gain one bite (2d8), two claws (2d6), two wing attacks (1d8), and one tail slap attack (2d6). You can use the breath weapon as often as you like, but you must wait 1d4 rounds between uses. All breath weapons deal 12d8 points of damage and allow a Reflex save for half damage. Line breath weapons increase to 100-foot lines and cones increase to 50-foot cones.\n",
+ "tags": [
+  "Transmutation"
+ ],
+ "facts": {
+  "school": "transmutation",
+  "levels": "arcanist 8, sorcerer 8, wizard 8"
+ },
+ "choices": [
+  {
+   "id": "form",
+   "kind": "text",
+   "label": "Form of the Dragon III: the form",
+   "options": [
+    "form of the dragon i",
+    "large chromatic or metallic dragon",
+    "huge chromatic or metallic dragon"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "choices": {
+    "form": "form of the dragon i"
+   },
+   "expect": {}
+  }
+ ],
+ "data": {
+  "spell": {
+   "name": "Form of the Dragon III",
+   "school": "transmutation",
+   "subSchool": "polymorph",
+   "castingTime": "1 standard action",
+   "components": [
+    "V",
+    "S",
+    "M"
+   ],
+   "range": "personal",
+   "target": "Target: you",
+   "duration": "1 min./level (D)",
+   "savingThrow": "see below",
+   "spellResistance": false,
+   "description": "This spell functions as form of the dragon II save that it also allows you to take the form of a Huge chromatic or metallic dragon. You gain the following abilities: a +10 size bonus to Strength, a +8 size bonus to Constitution, a +8 natural armor bonus, fly 120 feet (poor), blindsense 60 feet, darkvision 120 feet, a breath weapon, DR 10/magic, frightful presence (DC equal to the DC for this spell), and immunity to one element (of the same type form of the dragon I grants resistance to). You also gain one bite (2d8), two claws (2d6), two wing attacks (1d8), and one tail slap attack (2d6). You can use the breath weapon as often as you like, but you must wait 1d4 rounds between uses. All breath weapons deal 12d8 points of damage and allow a Reflex save for half damage. Line breath weapons increase to 100-foot lines and cones increase to 50-foot cones.",
+   "adjustments": {
+    "{choice:form}": {
+     "form of the dragon i": {
+      "abilityScores.str": {
+       "value": 4,
+       "type": "size"
+      },
+      "abilityScores.con": {
+       "value": 2,
+       "type": "size"
+      },
+      "ac": {
+       "value": 4,
+       "type": "natural armor"
+      }
+     },
+     "large chromatic or metallic dragon": {
+      "abilityScores.str": {
+       "value": 6,
+       "type": "size"
+      },
+      "abilityScores.con": {
+       "value": 4,
+       "type": "size"
+      },
+      "ac": {
+       "value": 6,
+       "type": "natural armor"
+      }
+     },
+     "huge chromatic or metallic dragon": {
+      "abilityScores.str": {
+       "value": 10,
+       "type": "size"
+      },
+      "abilityScores.con": {
+       "value": 8,
+       "type": "size"
+      },
+      "ac": {
+       "value": 8,
+       "type": "natural armor"
+      }
+     }
+    }
+   },
+   "descriptionOnly": "no path: the form's speeds (burrow, climb, fly with its maneuverability and Fly bonus, swim), senses (darkvision, blindsense and the like), attacks and abilities, damage reduction, and the resistances, immunities, save bonuses and weaknesses it lends, are the form's, told here"
+  },
+  "levels": {
+   "arcanist": 8,
+   "sorcerer": 8,
+   "wizard": 8
+  }
+ }
+}

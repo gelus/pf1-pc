@@ -1,0 +1,70 @@
+{
+ "id": "spell/ego-whip-v",
+ "kind": "spell",
+ "name": "Ego Whip V",
+ "aliases": [
+  "Ego Whip 5"
+ ],
+ "source": {
+  "book": "occult-adventures",
+  "page": "169",
+  "url": "https://aonprd.com/SpellDisplay.aspx?ItemName=Ego%20Whip%20V"
+ },
+ "schemaVersion": 1,
+ "text": "**Ego Whip V**\n\n**School** enchantment (compulsion) [emotion, mind-affecting]; **Level** psychic 7\n**Casting Time** 1 standard action\n**Components** S\n**Range** close (25 ft. + 5 ft./2 levels)\n**Target** one creature\n**Duration** 1 round/level\n**Saving Throw** Will partial; **Spell Resistance** yes\n\nThis functions as ego whip I, but the target takes –10 penalty to the chosen ability score and is staggered for 1d10 rounds on a failed Will save. This spell can be undercast.\n",
+ "tags": [
+  "Enchantment"
+ ],
+ "facts": {
+  "school": "enchantment",
+  "levels": "psychic 7"
+ },
+ "choices": [
+  {
+   "id": "ability",
+   "kind": "ability",
+   "label": "Ego Whip V: the ability score of the –10",
+   "options": [
+    "int",
+    "wis",
+    "cha"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "choices": {
+    "ability": "wis"
+   },
+   "expect": {}
+  }
+ ],
+ "data": {
+  "spell": {
+   "name": "Ego Whip V",
+   "school": "enchantment",
+   "subSchool": "compulsion",
+   "descriptors": [
+    "emotion",
+    "mind-affecting"
+   ],
+   "castingTime": "1 standard action",
+   "components": [
+    "S"
+   ],
+   "range": "close (25 ft. + 5 ft./2 levels)",
+   "target": "Target: one creature",
+   "duration": "1 round/level",
+   "savingThrow": "Will partial",
+   "spellResistance": true,
+   "description": "This functions as ego whip I, but the target takes –10 penalty to the chosen ability score and is staggered for 1d10 rounds on a failed Will save. This spell can be undercast.",
+   "adjustments": {
+    "abilityScores.{choice:ability}": -10
+   },
+   "descriptionOnly": "its staggering or worse on a failed save, at the table"
+  },
+  "levels": {
+   "psychic": 7
+  }
+ }
+}

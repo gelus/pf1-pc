@@ -1,0 +1,100 @@
+{
+ "id": "spell/giant-form-ii",
+ "kind": "spell",
+ "name": "Giant Form II",
+ "aliases": [
+  "Giant Form 2"
+ ],
+ "source": {
+  "book": "core-rulebook",
+  "page": "289",
+  "url": "https://aonprd.com/SpellDisplay.aspx?ItemName=Giant%20Form%20II"
+ },
+ "schemaVersion": 1,
+ "text": "**Giant Form II**\n\n**School** transmutation (polymorph); **Level** arcanist 8, sorcerer 8, wizard 8\n**Casting Time** 1 standard action\n**Components** V, S, M (a piece of the creature whose form you plan to assume)\n**Range** personal\n**Target** you\n**Duration** 1 min./level (D)\n**Saving Throw** none; **Spell Resistance** no\n\nThis spell functions as giant form I except that it also allows you to assume the form of any Huge creature of the giant type. You gain the following abilities: a +8 size bonus to Strength, a –2 penalty to Dexterity, a +6 size bonus to Constitution, a +6 natural armor bonus, low-light vision, and a +10 foot enhancement bonus to your speed. If the form you assume has any of the following abilities, you gain the listed ability: swim 60 feet, darkvision 60 feet, rend (2d8 damage), regeneration 5, rock catching, and rock throwing (range 120 feet, 2d10 damage). If the creature has immunity or resistance to one element, you gain that immunity or resistance. If the creature has vulnerability to an element, you gain that vulnerability.\n",
+ "tags": [
+  "Transmutation"
+ ],
+ "facts": {
+  "school": "transmutation",
+  "levels": "arcanist 8, sorcerer 8, wizard 8"
+ },
+ "choices": [
+  {
+   "id": "form",
+   "kind": "text",
+   "label": "Giant Form II: the form",
+   "options": [
+    "giant form i",
+    "giant form ii"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "choices": {
+    "form": "giant form i"
+   },
+   "expect": {}
+  }
+ ],
+ "data": {
+  "spell": {
+   "name": "Giant Form II",
+   "school": "transmutation",
+   "subSchool": "polymorph",
+   "castingTime": "1 standard action",
+   "components": [
+    "V",
+    "S",
+    "M"
+   ],
+   "range": "personal",
+   "target": "Target: you",
+   "duration": "1 min./level (D)",
+   "savingThrow": "none",
+   "spellResistance": false,
+   "description": "This spell functions as giant form I except that it also allows you to assume the form of any Huge creature of the giant type. You gain the following abilities: a +8 size bonus to Strength, a –2 penalty to Dexterity, a +6 size bonus to Constitution, a +6 natural armor bonus, low-light vision, and a +10 foot enhancement bonus to your speed. If the form you assume has any of the following abilities, you gain the listed ability: swim 60 feet, darkvision 60 feet, rend (2d8 damage), regeneration 5, rock catching, and rock throwing (range 120 feet, 2d10 damage). If the creature has immunity or resistance to one element, you gain that immunity or resistance. If the creature has vulnerability to an element, you gain that vulnerability.",
+   "adjustments": {
+    "{choice:form}": {
+     "giant form i": {
+      "abilityScores.str": {
+       "value": 6,
+       "type": "size"
+      },
+      "abilityScores.dex": -2,
+      "abilityScores.con": {
+       "value": 4,
+       "type": "size"
+      },
+      "ac": {
+       "value": 4,
+       "type": "natural armor"
+      }
+     },
+     "giant form ii": {
+      "abilityScores.str": {
+       "value": 8,
+       "type": "size"
+      },
+      "abilityScores.dex": -2,
+      "abilityScores.con": {
+       "value": 6,
+       "type": "size"
+      },
+      "ac": {
+       "value": 6,
+       "type": "natural armor"
+      }
+     }
+    }
+   },
+   "descriptionOnly": "no path: the form's speeds (burrow, climb, fly with its maneuverability and Fly bonus, swim), senses (darkvision, blindsense and the like), attacks and abilities, damage reduction, and the resistances, immunities, save bonuses and weaknesses it lends, are the form's, told here"
+  },
+  "levels": {
+   "arcanist": 8,
+   "sorcerer": 8,
+   "wizard": 8
+  }
+ }
+}

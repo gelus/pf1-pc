@@ -1,0 +1,67 @@
+{
+ "id": "spell/barghest-feast",
+ "kind": "spell",
+ "name": "Barghest Feast",
+ "source": {
+  "book": "pathfinder-117-assault-on-longshadow",
+  "page": "76",
+  "url": "https://aonprd.com/SpellDisplay.aspx?ItemName=Barghest%20Feast"
+ },
+ "schemaVersion": 1,
+ "text": "**Barghest Feast**\n\n**School** transmutation [evil]; **Level** alchemist 3, investigator 3 (Hadregash)\n**Casting Time** 1 standard action\n**Components** S\n**Range** touch\n**Target** creature touched\n**Duration** 10 minutes/level; see text\n**Saving Throw** Will negates (harmless); **Spell Resistance** yes (harmless)\n\nThe target gains the ability to absorb power from devouring a humanoid corpse. To use this ability, the target must feed on the corpse of one nonevil humanoid creature, a process that takes 1 full round per Hit Die the creature had and provokes attacks of opportunity. For every 2 rounds it feeds on the corpse in this way, the target gains a +1 profane bonus on attack rolls, saving throws, and skill checks (to a maximum of +5).\n",
+ "tags": [
+  "Transmutation"
+ ],
+ "facts": {
+  "school": "transmutation",
+  "levels": "alchemist 3, investigator 3 (Hadregash)"
+ },
+ "examples": [
+  {
+   "expect": {}
+  }
+ ],
+ "data": {
+  "spell": {
+   "name": "Barghest Feast",
+   "school": "transmutation",
+   "descriptors": [
+    "evil"
+   ],
+   "castingTime": "1 standard action",
+   "components": [
+    "S"
+   ],
+   "range": "touch",
+   "target": "Target: creature touched",
+   "duration": "10 minutes/level; see text",
+   "savingThrow": "Will negates (harmless)",
+   "spellResistance": true,
+   "description": "The target gains the ability to absorb power from devouring a humanoid corpse. To use this ability, the target must feed on the corpse of one nonevil humanoid creature, a process that takes 1 full round per Hit Die the creature had and provokes attacks of opportunity. For every 2 rounds it feeds on the corpse in this way, the target gains a +1 profane bonus on attack rolls, saving throws, and skill checks (to a maximum of +5).",
+   "adjustments": {
+    "attackRollBonus": {
+     "value": "min(5, {stacks})",
+     "type": "profane"
+    },
+    "savingThrowBonus": {
+     "value": "min(5, {stacks})",
+     "type": "profane"
+    },
+    "skillCheckBonus": {
+     "value": "min(5, {stacks})",
+     "type": "profane"
+    }
+   },
+   "descriptionOnly": "+1 profane for every 2 rounds it feeds, +5 at most (its stacks)",
+   "stacks": {
+    "current": 0,
+    "max": 5,
+    "label": "times 2 rounds fed"
+   }
+  },
+  "levels": {
+   "alchemist": 3,
+   "investigator": 3
+  }
+ }
+}

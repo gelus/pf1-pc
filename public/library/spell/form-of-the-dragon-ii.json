@@ -1,0 +1,98 @@
+{
+ "id": "spell/form-of-the-dragon-ii",
+ "kind": "spell",
+ "name": "Form of the Dragon II",
+ "aliases": [
+  "Form of the Dragon 2"
+ ],
+ "source": {
+  "book": "core-rulebook",
+  "page": "286",
+  "url": "https://aonprd.com/SpellDisplay.aspx?ItemName=Form%20of%20the%20Dragon%20II"
+ },
+ "schemaVersion": 1,
+ "text": "**Form of the Dragon II**\n\n**School** transmutation (polymorph); **Level** arcanist 7, sorcerer 7, wizard 7\n**Casting Time** 1 standard action\n**Components** V, S, M (a scale of the dragon type you plan to assume)\n**Range** personal\n**Target** you\n**Duration** 1 min./level (D)\n**Saving Throw** see below; **Spell Resistance** no\n\nThis spell functions as form of the dragon I except that it also allows you to assume the form of a Large chromatic or metallic dragon. You gain the following abilities: a +6 size bonus to Strength, a +4 size bonus to Constitution, a +6 natural armor bonus, fly 90 feet (poor), darkvision 60 feet, a breath weapon, DR 5/magic, and resistance to one element. You also gain one bite (2d6), two claws (1d8), two wing attacks (1d6), and one tail slap attack (1d8). You can only use the breath weapon twice per casting of this spell, and you must wait 1d4 rounds between uses. All breath weapons deal 8d8 points of damage and allow a Reflex save for half damage. Line breath weapons increase to 80-foot lines and cones increase to 40-foot cones.\n",
+ "tags": [
+  "Transmutation"
+ ],
+ "facts": {
+  "school": "transmutation",
+  "levels": "arcanist 7, sorcerer 7, wizard 7"
+ },
+ "choices": [
+  {
+   "id": "form",
+   "kind": "text",
+   "label": "Form of the Dragon II: the form",
+   "options": [
+    "form of the dragon i",
+    "large chromatic or metallic dragon"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "choices": {
+    "form": "form of the dragon i"
+   },
+   "expect": {}
+  }
+ ],
+ "data": {
+  "spell": {
+   "name": "Form of the Dragon II",
+   "school": "transmutation",
+   "subSchool": "polymorph",
+   "castingTime": "1 standard action",
+   "components": [
+    "V",
+    "S",
+    "M"
+   ],
+   "range": "personal",
+   "target": "Target: you",
+   "duration": "1 min./level (D)",
+   "savingThrow": "see below",
+   "spellResistance": false,
+   "description": "This spell functions as form of the dragon I except that it also allows you to assume the form of a Large chromatic or metallic dragon. You gain the following abilities: a +6 size bonus to Strength, a +4 size bonus to Constitution, a +6 natural armor bonus, fly 90 feet (poor), darkvision 60 feet, a breath weapon, DR 5/magic, and resistance to one element. You also gain one bite (2d6), two claws (1d8), two wing attacks (1d6), and one tail slap attack (1d8). You can only use the breath weapon twice per casting of this spell, and you must wait 1d4 rounds between uses. All breath weapons deal 8d8 points of damage and allow a Reflex save for half damage. Line breath weapons increase to 80-foot lines and cones increase to 40-foot cones.",
+   "adjustments": {
+    "{choice:form}": {
+     "form of the dragon i": {
+      "abilityScores.str": {
+       "value": 4,
+       "type": "size"
+      },
+      "abilityScores.con": {
+       "value": 2,
+       "type": "size"
+      },
+      "ac": {
+       "value": 4,
+       "type": "natural armor"
+      }
+     },
+     "large chromatic or metallic dragon": {
+      "abilityScores.str": {
+       "value": 6,
+       "type": "size"
+      },
+      "abilityScores.con": {
+       "value": 4,
+       "type": "size"
+      },
+      "ac": {
+       "value": 6,
+       "type": "natural armor"
+      }
+     }
+    }
+   },
+   "descriptionOnly": "no path: the form's speeds (burrow, climb, fly with its maneuverability and Fly bonus, swim), senses (darkvision, blindsense and the like), attacks and abilities, damage reduction, and the resistances, immunities, save bonuses and weaknesses it lends, are the form's, told here"
+  },
+  "levels": {
+   "arcanist": 7,
+   "sorcerer": 7,
+   "wizard": 7
+  }
+ }
+}

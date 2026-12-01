@@ -56,6 +56,15 @@ const says = (text: string, number: string): boolean =>
   || (NUMBER_WORDS[Number(number)] !== undefined && Number(number) > 0 && new RegExp(`\\b${NUMBER_WORDS[Number(number)]}\\b`, 'i').test(text))
   || (number === '2' && /\btwice\b/i.test(text));
 
+// a spell's text with the text of the spell it functions as ("This spell functions as beast shape II, except ..."), and
+// of that one's, so a form or number it takes from it is said: Beast Shape III's Large animal is Beast Shape II's
+const withBaseSpellText = (entry: LibraryEntry, library: LibraryEntry[], seen = new Set<string>()): string => {
+  seen.add(entry.id);
+  const named = /functions (?:as|like)(?: per)? ([a-z][a-z' ,]+?(?: [ivx]+| \d)?)(?:,| except| save| but)/i.exec(entry.text)?.[1];
+  const base = named ? library.find(e => e.kind === 'spell' && !seen.has(e.id) && [e.name, ...(e.aliases || [])].some(n => nameKey(n) === nameKey(named))) : undefined;
+  return base ? `${entry.text}\n\n${withBaseSpellText(base, library, seen)}` : entry.text;
+};
+
 const textProblems = (text: string, features: Feature[], skip: number): string[] => {
   const problems: string[] = [];
   features.forEach((feature, at) => {
@@ -432,7 +441,7 @@ export const entryProblems = (entry: LibraryEntry, service: ApplyCharacterServic
         if (missing.length) problems.push(`${entry.id}: its racial traits fact lists ${missing.join(', ')}, which no feature is`);
         problems.push(...racialTraitProblems(facts(race), features).map(p => `${entry.id}: ${p}`));
       }
-      problems.push(...textProblems(entry.text, own, entry.kind === 'race' ? racialStatsIndex(own) : -1).map(p => `${entry.id}: ${p}`));
+      problems.push(...textProblems(entry.kind === 'spell' ? withBaseSpellText(entry, library) : entry.text, own, entry.kind === 'race' ? racialStatsIndex(own) : -1).map(p => `${entry.id}: ${p}`));
     }
     problems.push(...expectProblems(service.applied(), example, where));
   });

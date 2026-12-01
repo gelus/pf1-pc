@@ -1,0 +1,191 @@
+{
+ "id": "spell/beast-shape-iv",
+ "kind": "spell",
+ "name": "Beast Shape IV",
+ "aliases": [
+  "Beast Shape 4"
+ ],
+ "source": {
+  "book": "core-rulebook",
+  "page": "247",
+  "url": "https://aonprd.com/SpellDisplay.aspx?ItemName=Beast%20Shape%20IV"
+ },
+ "schemaVersion": 1,
+ "text": "**Beast Shape IV**\n\n**School** transmutation (polymorph); **Level** alchemist 6, arcanist 6, investigator 6, magus 6, sorcerer 6, wizard 6\n**Casting Time** 1 standard action\n**Components** V, S, M (a piece of the creature whose form you plan to assume)\n**Range** personal\n**Target** you\n**Duration** 1 min./level (D)\n**Saving Throw** none; **Spell Resistance** no\n\nThis spell functions as beast shape III except that it also allows you to assume the form of a Tiny or Large creature of the magical beast type. If the form you assume has any of the following abilities, you gain the listed ability: burrow 60 feet, climb 90 feet, fly 120 feet (good maneuverability), swim 120 feet, blindsense 60 feet, darkvision 90 feet, low-light vision, scent, tremorsense 60 feet, breath weapon, constrict, ferocity, grab, jet, poison, pounce, rake, rend, roar, spikes, trample, trip, and web. If the creature has immunity or resistance to any elements, you gain resistance 20 to those elements. If the creature has vulnerability to an element, you gain that vulnerability.\n\nTiny magical beast: If the form you take is that of a Tiny magical beast, you gain a –2 penalty to your Strength, a +8 size bonus to your Dexterity, and a +3 natural armor bonus.\n\nLarge magical beast: If the form you take is that of a Large magical beast, you gain a +6 size bonus to your Strength, a –2 penalty on your Dexterity, a +2 size bonus to your Constitution, and a +6 natural armor bonus.\n",
+ "tags": [
+  "Transmutation"
+ ],
+ "facts": {
+  "school": "transmutation",
+  "levels": "alchemist 6, arcanist 6, investigator 6, magus 6, sorcerer 6, wizard 6"
+ },
+ "choices": [
+  {
+   "id": "form",
+   "kind": "text",
+   "label": "Beast Shape IV: the form",
+   "options": [
+    "small animal",
+    "medium animal",
+    "tiny animal",
+    "large animal",
+    "diminutive animal",
+    "huge animal",
+    "small magical beast",
+    "medium magical beast",
+    "tiny magical beast",
+    "large magical beast"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "choices": {
+    "form": "small animal"
+   },
+   "expect": {}
+  }
+ ],
+ "data": {
+  "spell": {
+   "name": "Beast Shape IV",
+   "school": "transmutation",
+   "subSchool": "polymorph",
+   "castingTime": "1 standard action",
+   "components": [
+    "V",
+    "S",
+    "M"
+   ],
+   "range": "personal",
+   "target": "Target: you",
+   "duration": "1 min./level (D)",
+   "savingThrow": "none",
+   "spellResistance": false,
+   "description": "This spell functions as beast shape III except that it also allows you to assume the form of a Tiny or Large creature of the magical beast type. If the form you assume has any of the following abilities, you gain the listed ability: burrow 60 feet, climb 90 feet, fly 120 feet (good maneuverability), swim 120 feet, blindsense 60 feet, darkvision 90 feet, low-light vision, scent, tremorsense 60 feet, breath weapon, constrict, ferocity, grab, jet, poison, pounce, rake, rend, roar, spikes, trample, trip, and web. If the creature has immunity or resistance to any elements, you gain resistance 20 to those elements. If the creature has vulnerability to an element, you gain that vulnerability.\n\nTiny magical beast: If the form you take is that of a Tiny magical beast, you gain a –2 penalty to your Strength, a +8 size bonus to your Dexterity, and a +3 natural armor bonus.\n\nLarge magical beast: If the form you take is that of a Large magical beast, you gain a +6 size bonus to your Strength, a –2 penalty on your Dexterity, a +2 size bonus to your Constitution, and a +6 natural armor bonus.",
+   "adjustments": {
+    "{choice:form}": {
+     "small animal": {
+      "abilityScores.dex": {
+       "value": 2,
+       "type": "size"
+      },
+      "ac": {
+       "value": 1,
+       "type": "natural armor"
+      }
+     },
+     "medium animal": {
+      "abilityScores.str": {
+       "value": 2,
+       "type": "size"
+      },
+      "ac": {
+       "value": 2,
+       "type": "natural armor"
+      }
+     },
+     "tiny animal": {
+      "abilityScores.dex": {
+       "value": 4,
+       "type": "size"
+      },
+      "abilityScores.str": -2,
+      "ac": {
+       "value": 1,
+       "type": "natural armor"
+      }
+     },
+     "large animal": {
+      "abilityScores.str": {
+       "value": 4,
+       "type": "size"
+      },
+      "abilityScores.dex": -2,
+      "ac": {
+       "value": 4,
+       "type": "natural armor"
+      }
+     },
+     "diminutive animal": {
+      "abilityScores.dex": {
+       "value": 6,
+       "type": "size"
+      },
+      "abilityScores.str": -4,
+      "ac": {
+       "value": 1,
+       "type": "natural armor"
+      }
+     },
+     "huge animal": {
+      "abilityScores.str": {
+       "value": 6,
+       "type": "size"
+      },
+      "abilityScores.dex": -4,
+      "ac": {
+       "value": 6,
+       "type": "natural armor"
+      }
+     },
+     "small magical beast": {
+      "abilityScores.dex": {
+       "value": 4,
+       "type": "size"
+      },
+      "ac": {
+       "value": 2,
+       "type": "natural armor"
+      }
+     },
+     "medium magical beast": {
+      "abilityScores.str": {
+       "value": 4,
+       "type": "size"
+      },
+      "ac": {
+       "value": 4,
+       "type": "natural armor"
+      }
+     },
+     "tiny magical beast": {
+      "abilityScores.str": -2,
+      "abilityScores.dex": {
+       "value": 8,
+       "type": "size"
+      },
+      "ac": {
+       "value": 3,
+       "type": "natural armor"
+      }
+     },
+     "large magical beast": {
+      "abilityScores.str": {
+       "value": 6,
+       "type": "size"
+      },
+      "abilityScores.dex": -2,
+      "abilityScores.con": {
+       "value": 2,
+       "type": "size"
+      },
+      "ac": {
+       "value": 6,
+       "type": "natural armor"
+      }
+     }
+    }
+   },
+   "descriptionOnly": "no path: the form's speeds (burrow, climb, fly with its maneuverability and Fly bonus, swim), senses (darkvision, blindsense and the like), attacks and abilities, damage reduction, and the resistances, immunities, save bonuses and weaknesses it lends, are the form's, told here"
+  },
+  "levels": {
+   "alchemist": 6,
+   "arcanist": 6,
+   "investigator": 6,
+   "magus": 6,
+   "sorcerer": 6,
+   "wizard": 6
+  }
+ }
+}

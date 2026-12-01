@@ -1,0 +1,115 @@
+{
+ "id": "spell/share-shape",
+ "kind": "spell",
+ "name": "Share Shape",
+ "source": {
+  "book": "animal-archive",
+  "page": "25",
+  "url": "https://aonprd.com/SpellDisplay.aspx?ItemName=Share%20Shape"
+ },
+ "schemaVersion": 1,
+ "text": "**Share Shape**\n\n**School** transmutation (polymorph); **Level** arcanist 4, hunter 3, ranger 3, redmantisassassin 4, sorcerer 4, witch 4, wizard 4\n**Casting Time** 1 standard action\n**Components** V, S, M (a piece of the creature whose form you plan to assume)\n**Range** personal\n**Target** you\n**Duration** 1 hour/level (D)\n**Saving Throw** none; **Spell Resistance** no\n\nThis spell functions as beast shape II, but you may only assume the form of an animal of a type identical to your animal companion or familiar. If your familiar or companion is not an animal, this spell has no effect.\n",
+ "tags": [
+  "Transmutation"
+ ],
+ "facts": {
+  "school": "transmutation",
+  "levels": "arcanist 4, hunter 3, ranger 3, redmantisassassin 4, sorcerer 4, witch 4, wizard 4"
+ },
+ "choices": [
+  {
+   "id": "form",
+   "kind": "text",
+   "label": "Share Shape: the form",
+   "options": [
+    "small animal",
+    "medium animal",
+    "tiny animal",
+    "large animal"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "choices": {
+    "form": "small animal"
+   },
+   "expect": {}
+  }
+ ],
+ "data": {
+  "spell": {
+   "name": "Share Shape",
+   "school": "transmutation",
+   "subSchool": "polymorph",
+   "castingTime": "1 standard action",
+   "components": [
+    "V",
+    "S",
+    "M"
+   ],
+   "range": "personal",
+   "target": "Target: you",
+   "duration": "1 hour/level (D)",
+   "savingThrow": "none",
+   "spellResistance": false,
+   "description": "This spell functions as beast shape II, but you may only assume the form of an animal of a type identical to your animal companion or familiar. If your familiar or companion is not an animal, this spell has no effect.",
+   "adjustments": {
+    "{choice:form}": {
+     "small animal": {
+      "abilityScores.dex": {
+       "value": 2,
+       "type": "size"
+      },
+      "ac": {
+       "value": 1,
+       "type": "natural armor"
+      }
+     },
+     "medium animal": {
+      "abilityScores.str": {
+       "value": 2,
+       "type": "size"
+      },
+      "ac": {
+       "value": 2,
+       "type": "natural armor"
+      }
+     },
+     "tiny animal": {
+      "abilityScores.dex": {
+       "value": 4,
+       "type": "size"
+      },
+      "abilityScores.str": -2,
+      "ac": {
+       "value": 1,
+       "type": "natural armor"
+      }
+     },
+     "large animal": {
+      "abilityScores.str": {
+       "value": 4,
+       "type": "size"
+      },
+      "abilityScores.dex": -2,
+      "ac": {
+       "value": 4,
+       "type": "natural armor"
+      }
+     }
+    }
+   },
+   "descriptionOnly": "no path: the form's speeds (burrow, climb, fly with its maneuverability and Fly bonus, swim), senses (darkvision, blindsense and the like), attacks and abilities, damage reduction, and the resistances, immunities, save bonuses and weaknesses it lends, are the form's, told here"
+  },
+  "levels": {
+   "arcanist": 4,
+   "hunter": 3,
+   "ranger": 3,
+   "redmantisassassin": 4,
+   "sorcerer": 4,
+   "witch": 4,
+   "wizard": 4
+  }
+ }
+}

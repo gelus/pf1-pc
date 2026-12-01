@@ -9,6 +9,8 @@
   },
   "descriptionOnly": "+10, +20 at caster level 8th and +30 at 16th"
  },
+ "Age Resistance": {},
+ "Age Resistance, Greater": {},
  "Age Resistance, Lesser": {
   "descriptionOnly": "no path: it sets aside the –1 penalties of middle age to Str, Dex and Con, at the table"
  },
@@ -29,6 +31,7 @@
   },
   "descriptionOnly": "haste's, while it keeps up a bardic performance; haste's extra attack and speed are told here"
  },
+ "Animate Dead, Lesser": {},
  "Anthropomorphic Animal": {},
  "Anticipate Peril": {
   "descriptionOnly": "no path: an insight bonus equal to caster level (+5 at most) on its next initiative check only, at the table"
@@ -47,6 +50,7 @@
  },
  "Arrow of Law": {},
  "Ash Storm": {},
+ "Astral Projection, Lesser": {},
  "Atavism": {
   "adjustments": {
    "attackRollBonus": 2,
@@ -61,6 +65,7 @@
   },
   "descriptionOnly": "the animal's +2 on all rolls, +4 to AC and CMD; its +2 hit points per Hit Die and the +2 on its special abilities' DCs are told here"
  },
+ "Atavism, Mass": {},
  "Aura of Doom": {},
  "Badger's Ferocity": {},
  "Battlemind Link": {
@@ -209,15 +214,25 @@
  "Cold Ice Strike": {},
  "Compassionate Ally": {},
  "Conjure Black Pudding": {},
+ "Contagion, Greater": {
+  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
+  "drafted": true
+ },
  "Control Construct": {},
  "Control Summoned Creature": {},
  "Corrosive Consumption": {},
  "Corrosive Touch": {},
  "Countless Eyes": {},
+ "Create Demiplane": {},
+ "Create Demiplane, Greater": {},
  "Create Demiplane, Lesser": {},
  "Curse of Disgust": {},
  "Curse of Magic Negation": {
   "descriptionOnly": "no path: the negated spellblight; dispel checks to remove it take –5"
+ },
+ "Curse, Major": {
+  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
+  "drafted": true
  },
  "Cursed Earth": {},
  "Cushioning Bands": {
@@ -247,6 +262,16 @@
   },
   "descriptionOnly": "+1 for every three caster levels, +5 at most; it ends on a round it neither moves 10 feet nor attacks in melee"
  },
+ "Dance of a Thousand Cuts": {
+  "descriptionOnly": "no path: the benefits of haste are haste's, and dance of a hundred cuts' that spell's, cast with it"
+ },
+ "Darkvision, Greater": {
+  "adjustments": {
+   "senses.darkvision": 120
+  },
+  "drafted": true
+ },
+ "Daze, Mass": {},
  "Decompose Corpse": {
   "adjustments": {
    "attackRollBonus": -2,
@@ -328,6 +353,7 @@
   ],
   "descriptionOnly": "the –2 leaves the score at 1 at least; other effects the caster invents are told here"
  },
+ "Disguise Other": {},
  "Distracting Cacophony": {},
  "Distressing Tone": {},
  "Divine Pursuit": {},
@@ -346,10 +372,15 @@
   "descriptionOnly": "its nonlethal damage and Dexterity and Constitution damage each round are told here"
  },
  "Exquisite Accompaniment": {},
+ "False Life, Greater": {
+  "descriptionOnly": "no path: its numbers are its damage or healing, DCs and saves against it, rolled at the table",
+  "drafted": true
+ },
  "Familiar Melding": {},
  "Fickle Winds": {},
  "Fleshworm Infestation": {},
  "Forbid Action": {},
+ "Forbid Action, Greater": {},
  "Force Hook Charge": {},
  "Force Punch": {
   "descriptionOnly": "no path: its force damage and push; the push is 5 feet shorter for each size above Medium (–5, –10, –15 and –20 feet)"
@@ -427,6 +458,7 @@
  "Icy Prison": {
   "descriptionOnly": "no path: its cold damage, the ice's 3 hit points an inch and its Strength DC are told here"
  },
+ "Icy Prison, Mass": {},
  "Imbue with Aura": {},
  "Interplanetary Teleport": {},
  "Interrogation": {
@@ -435,6 +467,7 @@
   },
   "descriptionOnly": "its damage is told here"
  },
+ "Interrogation, Greater": {},
  "Joyful Rapture": {},
  "Ki Arrow": {},
  "Ki Leech": {},
@@ -444,6 +477,7 @@
  },
  "Leashed Shackles": {},
  "Lend Judgment": {},
+ "Lend Judgment, Greater": {},
  "Lightning Arc": {},
  "Loathsome Veil": {},
  "Lunar Veil": {
@@ -512,6 +546,264 @@
    }
   ],
   "descriptionOnly": "its form's natural armor, +1 as a Small form and +2 as a Medium one; the form's movement and senses are told here"
+ },
+ "Monstrous Physique II": {
+  "adjustments": {
+   "{choice:form}": {
+    "small monstrous humanoid": {
+     "abilityScores.dex": {
+      "value": 2,
+      "type": "size"
+     },
+     "ac": {
+      "value": 1,
+      "type": "natural armor"
+     }
+    },
+    "medium monstrous humanoid": {
+     "abilityScores.str": {
+      "value": 2,
+      "type": "size"
+     },
+     "ac": {
+      "value": 2,
+      "type": "natural armor"
+     }
+    },
+    "tiny monstrous humanoid": {
+     "abilityScores.dex": {
+      "value": 4,
+      "type": "size"
+     },
+     "abilityScores.str": -2,
+     "ac": {
+      "value": 1,
+      "type": "natural armor"
+     }
+    },
+    "large monstrous humanoid": {
+     "abilityScores.str": {
+      "value": 4,
+      "type": "size"
+     },
+     "abilityScores.dex": -2,
+     "ac": {
+      "value": 4,
+      "type": "natural armor"
+     }
+    }
+   }
+  },
+  "choices": [
+   {
+    "id": "form",
+    "kind": "text",
+    "label": "Monstrous Physique II: the form",
+    "options": [
+     "small monstrous humanoid",
+     "medium monstrous humanoid",
+     "tiny monstrous humanoid",
+     "large monstrous humanoid"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "choices": {
+     "form": "small monstrous humanoid"
+    },
+    "expect": {}
+   }
+  ],
+  "descriptionOnly": "no path: the form's speeds (burrow, climb, fly with its maneuverability and Fly bonus, swim), senses (darkvision, blindsense and the like), attacks and abilities, damage reduction, and the resistances, immunities, save bonuses and weaknesses it lends, are the form's, told here"
+ },
+ "Monstrous Physique III": {
+  "adjustments": {
+   "{choice:form}": {
+    "small monstrous humanoid": {
+     "abilityScores.dex": {
+      "value": 2,
+      "type": "size"
+     },
+     "ac": {
+      "value": 1,
+      "type": "natural armor"
+     }
+    },
+    "medium monstrous humanoid": {
+     "abilityScores.str": {
+      "value": 2,
+      "type": "size"
+     },
+     "ac": {
+      "value": 2,
+      "type": "natural armor"
+     }
+    },
+    "tiny monstrous humanoid": {
+     "abilityScores.dex": {
+      "value": 4,
+      "type": "size"
+     },
+     "abilityScores.str": -2,
+     "ac": {
+      "value": 1,
+      "type": "natural armor"
+     }
+    },
+    "large monstrous humanoid": {
+     "abilityScores.str": {
+      "value": 4,
+      "type": "size"
+     },
+     "abilityScores.dex": -2,
+     "ac": {
+      "value": 4,
+      "type": "natural armor"
+     }
+    },
+    "diminutive monstrous humanoid": {
+     "abilityScores.dex": {
+      "value": 6,
+      "type": "size"
+     },
+     "abilityScores.str": -4,
+     "ac": {
+      "value": 1,
+      "type": "natural armor"
+     }
+    },
+    "huge monstrous humanoid": {
+     "abilityScores.str": {
+      "value": 6,
+      "type": "size"
+     },
+     "abilityScores.dex": -4,
+     "ac": {
+      "value": 6,
+      "type": "natural armor"
+     }
+    }
+   }
+  },
+  "choices": [
+   {
+    "id": "form",
+    "kind": "text",
+    "label": "Monstrous Physique III: the form",
+    "options": [
+     "small monstrous humanoid",
+     "medium monstrous humanoid",
+     "tiny monstrous humanoid",
+     "large monstrous humanoid",
+     "diminutive monstrous humanoid",
+     "huge monstrous humanoid"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "choices": {
+     "form": "small monstrous humanoid"
+    },
+    "expect": {}
+   }
+  ],
+  "descriptionOnly": "no path: the form's speeds (burrow, climb, fly with its maneuverability and Fly bonus, swim), senses (darkvision, blindsense and the like), attacks and abilities, damage reduction, and the resistances, immunities, save bonuses and weaknesses it lends, are the form's, told here"
+ },
+ "Monstrous Physique IV": {
+  "adjustments": {
+   "{choice:form}": {
+    "small monstrous humanoid": {
+     "abilityScores.dex": {
+      "value": 2,
+      "type": "size"
+     },
+     "ac": {
+      "value": 1,
+      "type": "natural armor"
+     }
+    },
+    "medium monstrous humanoid": {
+     "abilityScores.str": {
+      "value": 2,
+      "type": "size"
+     },
+     "ac": {
+      "value": 2,
+      "type": "natural armor"
+     }
+    },
+    "tiny monstrous humanoid": {
+     "abilityScores.dex": {
+      "value": 4,
+      "type": "size"
+     },
+     "abilityScores.str": -2,
+     "ac": {
+      "value": 1,
+      "type": "natural armor"
+     }
+    },
+    "large monstrous humanoid": {
+     "abilityScores.str": {
+      "value": 4,
+      "type": "size"
+     },
+     "abilityScores.dex": -2,
+     "ac": {
+      "value": 4,
+      "type": "natural armor"
+     }
+    },
+    "diminutive monstrous humanoid": {
+     "abilityScores.dex": {
+      "value": 6,
+      "type": "size"
+     },
+     "abilityScores.str": -4,
+     "ac": {
+      "value": 1,
+      "type": "natural armor"
+     }
+    },
+    "huge monstrous humanoid": {
+     "abilityScores.str": {
+      "value": 6,
+      "type": "size"
+     },
+     "abilityScores.dex": -4,
+     "ac": {
+      "value": 6,
+      "type": "natural armor"
+     }
+    }
+   }
+  },
+  "choices": [
+   {
+    "id": "form",
+    "kind": "text",
+    "label": "Monstrous Physique IV: the form",
+    "options": [
+     "small monstrous humanoid",
+     "medium monstrous humanoid",
+     "tiny monstrous humanoid",
+     "large monstrous humanoid",
+     "diminutive monstrous humanoid",
+     "huge monstrous humanoid"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "choices": {
+     "form": "small monstrous humanoid"
+    },
+    "expect": {}
+   }
+  ],
+  "descriptionOnly": "no path: the form's speeds (burrow, climb, fly with its maneuverability and Fly bonus, swim), senses (darkvision, blindsense and the like), attacks and abilities, damage reduction, and the resistances, immunities, save bonuses and weaknesses it lends, are the form's, told here"
  },
  "Murderous Command": {},
  "Oppressive Boredom": {},
@@ -608,6 +900,7 @@
   ],
   "descriptionOnly": "clarity's +1 competence on a single roll and tenacity's 1 temporary hit point are told here"
  },
+ "Possess Object": {},
  "Prediction of Failure": {},
  "Primal Scream": {},
  "Protective Penumbra": {
@@ -616,7 +909,10 @@
   },
   "descriptionOnly": "such as glare or sunburn; it ignores light blindness, light sensitivity and vulnerability to sunlight"
  },
+ "Rain of Frogs": {},
+ "Raise Animal Companion": {},
  "Rapid Repair": {},
+ "Ray of Sickening": {},
  "Reckless Infatuation": {},
  "Remove Sickness": {
   "adjustments": {
@@ -637,6 +933,7 @@
  "Reprobation": {},
  "Resonating Word": {},
  "Restore Corpse": {},
+ "Restore Eidolon": {},
  "Restore Eidolon, Lesser": {},
  "Ride The Waves": {
   "adjustments": {
@@ -678,6 +975,7 @@
   },
   "descriptionOnly": "only on a round it defends with the scarf instead of attacking with it"
  },
+ "Simulacrum, Lesser": {},
  "Skinsend": {
   "descriptionOnly": "no path: the animated skin is a creature of its own: half the caster's hit points, construct type, traits and immunities, Str 3, no Con, DR 10/piercing or slashing and compression; the caster's body is helpless at 0 hit points meanwhile, at the table"
  },
@@ -777,6 +1075,292 @@
   ],
   "descriptionOnly": "its form's natural armor, +1 as a Small form and +2 as a Medium one; the form's attacks, movement and senses are told here"
  },
+ "Undead Anatomy II": {
+  "adjustments": {
+   "{choice:form}": {
+    "small undead": {
+     "abilityScores.dex": {
+      "value": 2,
+      "type": "size"
+     },
+     "ac": {
+      "value": 1,
+      "type": "natural armor"
+     }
+    },
+    "medium undead": {
+     "abilityScores.str": {
+      "value": 2,
+      "type": "size"
+     },
+     "ac": {
+      "value": 2,
+      "type": "natural armor"
+     }
+    },
+    "tiny undead": {
+     "abilityScores.dex": {
+      "value": 4,
+      "type": "size"
+     },
+     "abilityScores.str": -2,
+     "ac": {
+      "value": 1,
+      "type": "natural armor"
+     }
+    },
+    "large undead": {
+     "abilityScores.str": {
+      "value": 4,
+      "type": "size"
+     },
+     "abilityScores.dex": -2,
+     "ac": {
+      "value": 4,
+      "type": "natural armor"
+     }
+    }
+   }
+  },
+  "choices": [
+   {
+    "id": "form",
+    "kind": "text",
+    "label": "Undead Anatomy II: the form",
+    "options": [
+     "small undead",
+     "medium undead",
+     "tiny undead",
+     "large undead"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "choices": {
+     "form": "small undead"
+    },
+    "expect": {}
+   }
+  ],
+  "descriptionOnly": "no path: the form's speeds (burrow, climb, fly with its maneuverability and Fly bonus, swim), senses (darkvision, blindsense and the like), attacks and abilities, damage reduction, and the resistances, immunities, save bonuses and weaknesses it lends, are the form's, told here"
+ },
+ "Undead Anatomy III": {
+  "adjustments": {
+   "{choice:form}": {
+    "small undead": {
+     "abilityScores.dex": {
+      "value": 2,
+      "type": "size"
+     },
+     "ac": {
+      "value": 1,
+      "type": "natural armor"
+     }
+    },
+    "medium undead": {
+     "abilityScores.str": {
+      "value": 2,
+      "type": "size"
+     },
+     "ac": {
+      "value": 2,
+      "type": "natural armor"
+     }
+    },
+    "tiny undead": {
+     "abilityScores.dex": {
+      "value": 4,
+      "type": "size"
+     },
+     "abilityScores.str": -2,
+     "ac": {
+      "value": 1,
+      "type": "natural armor"
+     }
+    },
+    "large undead": {
+     "abilityScores.str": {
+      "value": 4,
+      "type": "size"
+     },
+     "abilityScores.dex": -2,
+     "ac": {
+      "value": 4,
+      "type": "natural armor"
+     }
+    },
+    "diminutive undead": {
+     "abilityScores.dex": {
+      "value": 6,
+      "type": "size"
+     },
+     "abilityScores.str": -4,
+     "ac": {
+      "value": 1,
+      "type": "natural armor"
+     }
+    },
+    "huge undead": {
+     "abilityScores.str": {
+      "value": 6,
+      "type": "size"
+     },
+     "abilityScores.dex": -4,
+     "ac": {
+      "value": 6,
+      "type": "natural armor"
+     }
+    }
+   }
+  },
+  "choices": [
+   {
+    "id": "form",
+    "kind": "text",
+    "label": "Undead Anatomy III: the form",
+    "options": [
+     "small undead",
+     "medium undead",
+     "tiny undead",
+     "large undead",
+     "diminutive undead",
+     "huge undead"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "choices": {
+     "form": "small undead"
+    },
+    "expect": {}
+   }
+  ],
+  "descriptionOnly": "no path: the form's speeds (burrow, climb, fly with its maneuverability and Fly bonus, swim), senses (darkvision, blindsense and the like), attacks and abilities, damage reduction, and the resistances, immunities, save bonuses and weaknesses it lends, are the form's, told here"
+ },
+ "Undead Anatomy IV": {
+  "adjustments": {
+   "{choice:form}": {
+    "small undead": {
+     "abilityScores.dex": {
+      "value": 2,
+      "type": "size"
+     },
+     "ac": {
+      "value": 1,
+      "type": "natural armor"
+     }
+    },
+    "medium undead": {
+     "abilityScores.str": {
+      "value": 2,
+      "type": "size"
+     },
+     "ac": {
+      "value": 2,
+      "type": "natural armor"
+     }
+    },
+    "tiny undead": {
+     "abilityScores.dex": {
+      "value": 4,
+      "type": "size"
+     },
+     "abilityScores.str": -2,
+     "ac": {
+      "value": 1,
+      "type": "natural armor"
+     }
+    },
+    "large undead": {
+     "abilityScores.str": {
+      "value": 4,
+      "type": "size"
+     },
+     "abilityScores.dex": -2,
+     "ac": {
+      "value": 4,
+      "type": "natural armor"
+     }
+    },
+    "diminutive undead": {
+     "abilityScores.dex": {
+      "value": 6,
+      "type": "size"
+     },
+     "abilityScores.str": -4,
+     "ac": {
+      "value": 1,
+      "type": "natural armor"
+     }
+    },
+    "huge undead": {
+     "abilityScores.str": {
+      "value": 6,
+      "type": "size"
+     },
+     "abilityScores.dex": -4,
+     "ac": {
+      "value": 6,
+      "type": "natural armor"
+     }
+    },
+    "tiny undead (undead anatomy iv)": {
+     "abilityScores.str": -2,
+     "abilityScores.dex": {
+      "value": 8,
+      "type": "size"
+     },
+     "ac": {
+      "value": 3,
+      "type": "natural armor"
+     }
+    },
+    "large undead (undead anatomy iv)": {
+     "abilityScores.str": {
+      "value": 6,
+      "type": "size"
+     },
+     "abilityScores.dex": -2,
+     "abilityScores.con": {
+      "value": 2,
+      "type": "size"
+     },
+     "ac": {
+      "value": 6,
+      "type": "natural armor"
+     }
+    }
+   }
+  },
+  "choices": [
+   {
+    "id": "form",
+    "kind": "text",
+    "label": "Undead Anatomy IV: the form",
+    "options": [
+     "small undead",
+     "medium undead",
+     "tiny undead",
+     "large undead",
+     "diminutive undead",
+     "huge undead",
+     "tiny undead (undead anatomy iv)",
+     "large undead (undead anatomy iv)"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "choices": {
+     "form": "small undead"
+    },
+    "expect": {}
+   }
+  ],
+  "descriptionOnly": "no path: the form's speeds (burrow, climb, fly with its maneuverability and Fly bonus, swim), senses (darkvision, blindsense and the like), attacks and abilities, damage reduction, and the resistances, immunities, save bonuses and weaknesses it lends, are the form's, told here"
+ },
  "Unholy Ice": {},
  "Unholy Sword": {
   "descriptionOnly": "no path: the weapon's +5 unholy enhancement is the weapon's"
@@ -858,6 +1442,76 @@
    }
   ],
   "descriptionOnly": "its form's natural armor, +2 as a Small vermin and +3 as a Medium one; the form's movement, senses and lunge are told here"
+ },
+ "Vermin Shape II": {
+  "adjustments": {
+   "{choice:form}": {
+    "small vermin": {
+     "abilityScores.dex": {
+      "value": 2,
+      "type": "size"
+     },
+     "ac": {
+      "value": 2,
+      "type": "natural armor"
+     }
+    },
+    "medium vermin": {
+     "abilityScores.str": {
+      "value": 2,
+      "type": "size"
+     },
+     "ac": {
+      "value": 3,
+      "type": "natural armor"
+     }
+    },
+    "tiny vermin": {
+     "abilityScores.dex": {
+      "value": 4,
+      "type": "size"
+     },
+     "abilityScores.str": -2,
+     "ac": {
+      "value": 1,
+      "type": "natural armor"
+     }
+    },
+    "large vermin": {
+     "abilityScores.str": {
+      "value": 4,
+      "type": "size"
+     },
+     "abilityScores.dex": -2,
+     "ac": {
+      "value": 5,
+      "type": "natural armor"
+     }
+    }
+   }
+  },
+  "choices": [
+   {
+    "id": "form",
+    "kind": "text",
+    "label": "Vermin Shape II: the form",
+    "options": [
+     "small vermin",
+     "medium vermin",
+     "tiny vermin",
+     "large vermin"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "choices": {
+     "form": "small vermin"
+    },
+    "expect": {}
+   }
+  ],
+  "descriptionOnly": "no path: the form's speeds (burrow, climb, fly with its maneuverability and Fly bonus, swim), senses (darkvision, blindsense and the like), attacks and abilities, damage reduction, and the resistances, immunities, save bonuses and weaknesses it lends, are the form's, told here"
  },
  "Vestment of the Champion": {},
  "Virtuoso Performance": {},

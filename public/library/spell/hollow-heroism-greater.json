@@ -1,0 +1,74 @@
+{
+ "id": "spell/hollow-heroism-greater",
+ "kind": "spell",
+ "name": "Hollow Heroism, Greater",
+ "source": {
+  "book": "ultimate-intrigue",
+  "page": "216",
+  "url": "https://aonprd.com/SpellDisplay.aspx?ItemName=Hollow%20Heroism,%20Greater"
+ },
+ "schemaVersion": 1,
+ "text": "**Hollow Heroism, Greater**\n\n**School** enchantment (compulsion) [mind-affecting, ruse]; **Level** arcanist 7, bard 6, psychic 7, skald 6, sorcerer 7, witch 7, wizard 7\n**Casting Time** 1 standard action\n**Components** V, S\n**Range** touch\n**Target** creature touched\n**Duration** 1 minute/level (D)\n**Saving Throw** Will negates (harmless); **Spell Resistance** yes (harmless)\n\nThis spell functions as greater heroism, except that you can reverse the spell by issuing a special command as a standard action if you are within medium range (100 feet + 10 feet per caster level) of the target. The target loses the bonuses and instead takes a –4 penalty on attack rolls, saving throws, and skill checks until the spell’s duration ends (no save), increasing to a –8 penalty against fear effects. Additionally, she takes damage equal to your caster level when you reverse the spell.\n\n Attempts to identify greater hollow heroism with a skill check incorrectly identify it as greater heroism.\n",
+ "tags": [
+  "Enchantment"
+ ],
+ "facts": {
+  "school": "enchantment",
+  "levels": "arcanist 7, bard 6, psychic 7, skald 6, sorcerer 7, witch 7, wizard 7"
+ },
+ "examples": [
+  {
+   "expect": {}
+  }
+ ],
+ "data": {
+  "spell": {
+   "name": "Hollow Heroism, Greater",
+   "school": "enchantment",
+   "subSchool": "compulsion",
+   "descriptors": [
+    "mind-affecting",
+    "ruse"
+   ],
+   "castingTime": "1 standard action",
+   "components": [
+    "V",
+    "S"
+   ],
+   "range": "touch",
+   "target": "Target: creature touched",
+   "duration": "1 minute/level (D)",
+   "savingThrow": "Will negates (harmless)",
+   "spellResistance": true,
+   "description": "This spell functions as greater heroism, except that you can reverse the spell by issuing a special command as a standard action if you are within medium range (100 feet + 10 feet per caster level) of the target. The target loses the bonuses and instead takes a –4 penalty on attack rolls, saving throws, and skill checks until the spell’s duration ends (no save), increasing to a –8 penalty against fear effects. Additionally, she takes damage equal to your caster level when you reverse the spell.\n\n Attempts to identify greater hollow heroism with a skill check incorrectly identify it as greater heroism.",
+   "adjustments": {
+    "attackRollBonus": {
+     "value": 4,
+     "type": "morale"
+    },
+    "savingThrowBonus": {
+     "value": 4,
+     "type": "morale"
+    },
+    "skillCheckBonus": {
+     "value": 4,
+     "type": "morale"
+    },
+    "immunities": [
+     "fear"
+    ],
+    "tempHp": "min(20, {casterLevel})"
+   },
+   "descriptionOnly": "reversed, its bonuses become a –4 penalty on attack rolls, saves and skill checks (–8 against fear), at the table"
+  },
+  "levels": {
+   "arcanist": 7,
+   "bard": 6,
+   "psychic": 7,
+   "skald": 6,
+   "sorcerer": 7,
+   "witch": 7,
+   "wizard": 7
+  }
+ }
+}

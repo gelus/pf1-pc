@@ -628,7 +628,8 @@ const formulaValues = (formula: string): number[] => {
 export const uncoveredNumbers = (feature: Feature): string[] => {
   const reason = String((feature as {descriptionOnly?: unknown}).descriptionOnly ?? '');
   if (/^no path\b/i.test(reason.trim()) || (feature as {metamagic?: unknown}).metamagic) return [];
-  const {name: _name, description: _description, descriptionOnly: _note, ...kept} = feature as Feature & {descriptionOnly?: unknown};
+  // (and not its id: a random id's digits held numbers by chance, an entry passing or failing from run to run)
+  const {name: _name, description: _description, descriptionOnly: _note, id: _id, ...kept} = feature as Feature & {descriptionOnly?: unknown};
   const written = JSON.stringify(kept);
   if (/availableCombatOptions/.test(written)) return [];
   const held = [...written.matchAll(/\d+/g)].map(m => Number(m[0]));
