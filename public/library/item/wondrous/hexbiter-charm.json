@@ -1,0 +1,62 @@
+{
+ "id": "item/wondrous/hexbiter-charm",
+ "kind": "item",
+ "name": "Hexbiter Charm",
+ "source": {
+  "book": "merchants-manifest",
+  "page": "13",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Hexbiter%20Charm"
+ },
+ "schemaVersion": 1,
+ "text": "**Hexbiter Charm**\n\n**Source** Merchant's Manifest pg. 13\n**Aura** faint abjuration; **CL** 3rd\n**Slot** neck or shoulder; **Price** 180 gp; **Weight** —\n**Description**\nThis walrus-shaped charm is typically carved from ivory or bone. When targeted by a witch’s hex or an effect with the curse descriptor, the wearer can activate this charm as an immediate action to gain a +3 resistance bonus on the saving throw to resist the curse effect. If the wearer is affected by the curse effect, he gains a +2 bonus on any subsequent saving throws to resist the effect for up to 1 week, and he gains a +3 bonus on any caster level checks he attempts to remove the effect (such as with remove curse) during this time.\n\nThis charm can only be used once, after which the charm’s magic is gone forever. A charm occupies the wearer’s shoulders or neck slot, though it can share that slot with one other magic item (as a cloak pin or token hanging from a necklace, for example). A character can never wear more than one charm at a time.\n**Construction**\n**Requirements** Craft Wondrous Item, resistance; **Cost** 90 gp\n",
+ "facts": {
+  "price": "180 gp",
+  "weight": "—",
+  "aura": "faint abjuration",
+  "cl": "3rd",
+  "slot": "neck or shoulder",
+  "requirements": "Craft Wondrous Item, resistance",
+  "cost": "90 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Hexbiter Charm",
+   "price": 180.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 180,
+  "weight": 0,
+  "casterLevel": 3,
+  "aura": "faint abjuration",
+  "features": [
+   {
+    "name": "Hexbiter Charm",
+    "description": "This walrus-shaped charm is typically carved from ivory or bone. When targeted by a witch’s hex or an effect with the curse descriptor, the wearer can activate this charm as an immediate action to gain a +3 resistance bonus on the saving throw to resist the curse effect. If the wearer is affected by the curse effect, he gains a +2 bonus on any subsequent saving throws to resist the effect for up to 1 week, and he gains a +3 bonus on any caster level checks he attempts to remove the effect (such as with remove curse) during this time.\n\nThis charm can only be used once, after which the charm’s magic is gone forever. A charm occupies the wearer’s shoulders or neck slot, though it can share that slot with one other magic item (as a cloak pin or token hanging from a necklace, for example). A character can never wear more than one charm at a time.",
+    "adjustments": {
+     "specialQuality": {
+      "name": "Hexbiter Charm",
+      "description": "+3 resistance on a save against a hex or curse; if affected, +2 on later saves against it and +3 on caster level checks to remove it for 1 week",
+      "active": false,
+      "adjustments": {
+       "savingThrowBonus[curses]": {
+        "value": 3,
+        "type": "resistance"
+       }
+      },
+      "charges": {
+       "total": 1,
+       "current": 1,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    },
+    "descriptionOnly": "no path: +2 on later saves and +3 on caster level checks against the curse for a week"
+   }
+  ],
+  "consumable": true
+ }
+}

@@ -1,0 +1,127 @@
+{
+ "id": "item/wondrous/reapers-mask",
+ "kind": "item",
+ "name": "Reaper's Mask",
+ "source": {
+  "book": "pathfinder-102-breaking-the-bones-of-hell",
+  "page": "13",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Reaper's%20Mask"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Reaper's Mask**\n\n**Source** Pathfinder #102: Breaking the Bones of Hell pg. 13, Pathfinder #2: The Skinsaw Murders pg. 47, Rise of the Runelords Anniversary Edition pg. 422\n**Aura** moderate enchantment [evil]; **CL** 7th\n**Slot** head; **Price** 12,000 gp; **Weight** 1 lb.\n**Description**\nThe wearer of a reaper’s mask gains a +2 competence bonus on Perception checks made against creatures that aren’t immune to fear and a +1 profane bonus on damage with slashing weapons made against living creatures. The wearer can cast confusion twice per day (DC 16). When a reaper’s mask is donned, the wearer takes 1 point of Charisma damage—most Skinsaw cultists don their masks well in advance of a mission so they have time to recover.\n**Construction**\n**Requirements** Craft Wondrous Item, confusion, deathwatch; **Cost** 6,000 gp\n",
+ "facts": {
+  "price": "12,000 gp",
+  "weight": "1 lb.",
+  "aura": "moderate enchantment [evil]",
+  "cl": "7th",
+  "slot": "head",
+  "requirements": "Craft Wondrous Item, confusion, deathwatch",
+  "cost": "6,000 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Reaper's Mask",
+   "price": 12000.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 12000,
+  "weight": 1,
+  "slot": "head",
+  "casterLevel": 7,
+  "aura": "moderate enchantment [evil]",
+  "features": [
+   {
+    "name": "Reaper's Mask",
+    "description": "The wearer of a reaper’s mask gains a +2 competence bonus on Perception checks made against creatures that aren’t immune to fear and a +1 profane bonus on damage with slashing weapons made against living creatures. The wearer can cast confusion twice per day (DC 16). When a reaper’s mask is donned, the wearer takes 1 point of Charisma damage—most Skinsaw cultists don their masks well in advance of a mission so they have time to recover.",
+    "adjustments": {
+     "skills.perception.value[creatures not immune to fear]": {
+      "value": 2,
+      "type": "competence"
+     },
+     "melee.*.damageBonus[slashing weapons against living creatures]": {
+      "value": 1,
+      "type": "profane"
+     },
+     "spellLikeAbilities.reaper's mask": {
+      "name": "Reaper's Mask",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Confusion",
+          "school": "enchantment",
+          "subSchool": "compulsion",
+          "descriptors": [
+           "mind-affecting"
+          ],
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "M/DF"
+          ],
+          "range": "medium (100 ft. + 10 ft./level)",
+          "target": "",
+          "duration": "1 round/level",
+          "savingThrow": "Will negates",
+          "spellResistance": true,
+          "description": "This spell causes confusion in the targets, making them unable to determine their actions. Roll on the following table at the start of each subject's turn each round to see what it does in that round.\n\n | **d%** | **Behavior**\n | 01-25 | Act normally\n | 26-50 | Do nothing but babble incoherently\n | 51-75 | Deal 1d8 points of damage + Str modifier to self with item in hand\n | 76-100 | Attack nearest creature (for this purpose, a familiar counts as part of the subject's self)\n\nA confused character who can't carry out the indicated action does nothing but babble incoherently. Attackers are not at any special advantage when attacking a confused character. Any confused character who is attacked automatically attacks its attackers on its next turn, as long as it is still confused when its turn comes. Note that a confused character will not make attacks of opportunity against any creature that it is not already devoted to attacking (either because of its most recent action or because it has just been attacked).",
+          "uses": {
+           "total": 2,
+           "current": 2,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.reaper's mask.casterLevel": 7
+    },
+    "descriptionOnly": "its confusion at DC 16; no path: 1 point of Charisma damage when donned"
+   }
+  ]
+ }
+}

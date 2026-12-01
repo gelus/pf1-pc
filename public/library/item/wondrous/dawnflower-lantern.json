@@ -1,0 +1,98 @@
+{
+ "id": "item/wondrous/dawnflower-lantern",
+ "kind": "item",
+ "name": "Dawnflower Lantern",
+ "source": {
+  "book": "inner-sea-gods",
+  "page": "262",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Dawnflower%20Lantern"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Dawnflower Lantern**\n\n**Source** Inner Sea Gods pg. 262\n**Aura** faint evocation and enchantment; **CL** 5th\n**Slot** none; **Price** 6,400 gp; **Weight** 2 lbs.\n**Description**\nOn command, this ornate Qadiran hooded lantern lights itself with a continual flame or extinguishes itself. Once per day when holding the lantern, the user can speak a command word to use bless. If placed on a sturdy surface and another command word is spoken, it activates a consecrate effect, though this effect immediately ends if the lantern is moved or its light is extinguished.\n**Construction**\n**Requirements** Craft Wondrous Item, bless, consecrate, continual flame; **Cost** 3,200 gp\n",
+ "facts": {
+  "price": "6,400 gp",
+  "weight": "2 lbs.",
+  "aura": "faint evocation and enchantment",
+  "cl": "5th",
+  "slot": "none",
+  "requirements": "Craft Wondrous Item, bless, consecrate, continual flame",
+  "cost": "3,200 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Dawnflower Lantern",
+   "price": 6400.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 6400,
+  "weight": 2,
+  "slot": "slotless",
+  "casterLevel": 5,
+  "aura": "faint evocation and enchantment",
+  "features": [
+   {
+    "name": "Dawnflower Lantern",
+    "description": "On command, this ornate Qadiran hooded lantern lights itself with a continual flame or extinguishes itself. Once per day when holding the lantern, the user can speak a command word to use bless. If placed on a sturdy surface and another command word is spoken, it activates a consecrate effect, though this effect immediately ends if the lantern is moved or its light is extinguished.",
+    "adjustments": {
+     "spellLikeAbilities.dawnflower lantern": {
+      "name": "Dawnflower Lantern",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Bless",
+          "school": "enchantment",
+          "subSchool": "compulsion",
+          "descriptors": [
+           "mind-affecting"
+          ],
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "DF"
+          ],
+          "range": "50 ft.",
+          "target": "The caster and all allies within a 50-ft. burst, centered on the caster",
+          "duration": "1 min./level",
+          "savingThrow": "none",
+          "spellResistance": true,
+          "description": "Bless fills your allies with courage. Each ally gains a +1 morale bonus on attack rolls and on saving throws against fear effects.\n\nBless counters and dispels bane.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.dawnflower lantern.casterLevel": 5
+    },
+    "descriptionOnly": "no path: continual flame on command; consecrate while it stays put"
+   }
+  ]
+ }
+}

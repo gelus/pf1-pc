@@ -1,0 +1,33 @@
+{
+ "Reaper's Mask": {
+  "data": {
+   "features": [
+    {
+     "name": "Reaper's Mask",
+     "description": "The wearer of a reaper’s mask gains a +2 competence bonus on Perception checks made against creatures that aren’t immune to fear and a +1 profane bonus on damage with slashing weapons made against living creatures. The wearer can cast confusion twice per day (DC 16). When a reaper’s mask is donned, the wearer takes 1 point of Charisma damage—most Skinsaw cultists don their masks well in advance of a mission so they have time to recover.",
+     "adjustments": {
+      "skills.perception.value[creatures not immune to fear]": {
+       "value": 2,
+       "type": "competence"
+      },
+      "melee.*.damageBonus[slashing weapons against living creatures]": {
+       "value": 1,
+       "type": "profane"
+      }
+     },
+     "descriptionOnly": "its confusion at DC 16; no path: 1 point of Charisma damage when donned",
+     "sla": {
+      "spells": [
+       {
+        "name": "Confusion",
+        "uses": 2
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 7
+     }
+    }
+   ]
+  }
+ }
+}

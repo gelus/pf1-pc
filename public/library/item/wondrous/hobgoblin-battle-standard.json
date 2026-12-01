@@ -1,0 +1,96 @@
+{
+ "id": "item/wondrous/hobgoblin-battle-standard",
+ "kind": "item",
+ "name": "Hobgoblin Battle Standard",
+ "source": {
+  "book": "advanced-race-guide",
+  "page": "124",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Hobgoblin%20Battle%20StandardIron%20Resolve"
+ },
+ "schemaVersion": 1,
+ "text": "**Hobgoblin Battle Standard**\n\n**Source** Advanced Race Guide pg. 124\n**Aura** moderate enchantment; **CL** 10th\n**Slot** none; **Price** 45,000 gp (Iron Resolve), 50,000 gp (Despair), 60,000 gp (Ferocity); **Weight** 3 lbs.\n**Description**\nA battle standard is a cloth flag or standard, typically 2 feet wide and 4 feet long, meant to be carried and displayed on a lance, polearm, frame, or staff. It has no effect when not mounted properly or when lying on the ground. Hobgoblin battle standards normally depict the device or insignia of a tribe or nation, and different types of standards grant different effects.\n\nA battle standard may be carried (on foot or mounted) or planted. In the latter case, the standard does not need a bearer, but if it is toppled or touched by an enemy, it loses its effectiveness until reclaimed and replanted by allies of its owner.\n\nDespair: Enemies of the bearer of a hobgoblin battle standard of despair are sickened while within 60 feet of the banner. Any enemy that sustains a critical hit while sickened because of the standard must succeed at a Will saving throw (DC 15) or become dazed for 1 round.\n\nFerocity: Allies of the bearer of a hobgoblin battle standard of ferocity gain a +2 morale bonus on attack rolls, weapon damage rolls, and saving throws against mind-affecting effects as long as they are within 60 feet of the banner.\n\nIron Resolve: Allies of the bearer of a hobgoblin battle standard of iron resolve gain 10 temporary hit points and the benefits of the Diehard feat for as long as they are within 30 feet of the banner. The temporary hit points can only be gained once per day per creature.\n**Construction**\n**Requirements** Craft Wondrous Item, crushing despair (despair), rage (ferocity), aid and bear’s endurance (iron resolve); **Cost** 25,000 gp (despair), 30,000 gp (ferocity), 22,500 gp (iron resolve)\n",
+ "facts": {
+  "price": "45,000 gp (Iron Resolve), 50,000 gp (Despair), 60,000 gp (Ferocity)",
+  "weight": "3 lbs.",
+  "aura": "moderate enchantment",
+  "cl": "10th",
+  "slot": "none",
+  "requirements": "Craft Wondrous Item, crushing despair (despair), rage (ferocity), aid and bear’s endurance (iron resolve)",
+  "cost": "25,000 gp (despair), 30,000 gp (ferocity), 22,500 gp (iron resolve)"
+ },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "its standard",
+   "options": [
+    "Iron Resolve",
+    "Despair",
+    "Ferocity"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "choices": {
+    "grade": "Ferocity"
+   },
+   "item": {
+    "grade": "Ferocity"
+   },
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "weight": 3,
+  "slot": "slotless",
+  "casterLevel": 10,
+  "aura": "moderate enchantment",
+  "grades": {
+   "Iron Resolve": {
+    "price": 45000,
+    "weight": 3
+   },
+   "Despair": {
+    "price": 50000,
+    "weight": 3
+   },
+   "Ferocity": {
+    "price": 60000,
+    "weight": 3
+   }
+  },
+  "features": [
+   {
+    "adjustments": {
+     "{choice:grade}": {
+      "ferocity": {
+       "attackRollBonus": {
+        "value": 2,
+        "type": "morale"
+       },
+       "melee.*.damageBonus": {
+        "value": 2,
+        "type": "morale"
+       },
+       "ranged.*.damageBonus": {
+        "value": 2,
+        "type": "morale"
+       },
+       "savingThrowBonus[mind-affecting]": {
+        "value": 2,
+        "type": "morale"
+       }
+      },
+      "iron resolve": {},
+      "despair": {}
+     }
+    },
+    "descriptionOnly": "no path: its bonuses are its bearer's allies' within 60 feet; iron resolve's 10 temporary hit points once a day and Diehard within 30 feet; despair sickens enemies within 60 feet (DC 15 Will or dazed on a critical hit)",
+    "name": "Hobgoblin Battle Standard",
+    "description": "A battle standard is a cloth flag or standard, typically 2 feet wide and 4 feet long, meant to be carried and displayed on a lance, polearm, frame, or staff. It has no effect when not mounted properly or when lying on the ground. Hobgoblin battle standards normally depict the device or insignia of a tribe or nation, and different types of standards grant different effects.\n\nA battle standard may be carried (on foot or mounted) or planted. In the latter case, the standard does not need a bearer, but if it is toppled or touched by an enemy, it loses its effectiveness until reclaimed and replanted by allies of its owner.\n\nDespair: Enemies of the bearer of a hobgoblin battle standard of despair are sickened while within 60 feet of the banner. Any enemy that sustains a critical hit while sickened because of the standard must succeed at a Will saving throw (DC 15) or become dazed for 1 round.\n\nFerocity: Allies of the bearer of a hobgoblin battle standard of ferocity gain a +2 morale bonus on attack rolls, weapon damage rolls, and saving throws against mind-affecting effects as long as they are within 60 feet of the banner.\n\nIron Resolve: Allies of the bearer of a hobgoblin battle standard of iron resolve gain 10 temporary hit points and the benefits of the Diehard feat for as long as they are within 30 feet of the banner. The temporary hit points can only be gained once per day per creature."
+   }
+  ]
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "id": "item/wondrous/elixir-of-forceful-exhalation",
+ "kind": "item",
+ "name": "Elixir of Forceful Exhalation",
+ "source": {
+  "book": "advanced-race-guide",
+  "page": "160",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Elixir%20of%20Forceful%20Exhalation"
+ },
+ "schemaVersion": 1,
+ "text": "**Elixir of Forceful Exhalation**\n\n**Source** Advanced Race Guide pg. 160\n**Aura** faint evocation; **CL** 3rd\n**Slot** none; **Price** 900 gp; **Weight** 1 lb.\n**Description**\nThis fizzy, sky-blue liquid leaves its drinker feeling buoyant, yet bloated. The drinker gains a +4 competence bonus on Acrobatics checks made to make high or long jumps and on Swim checks for up to 1 hour after consuming the elixir. As a standard action, the drinker can exhale a 15-foot-long gust of wind. The drinker can exhale up to three gusts, after which the elixir’s effect is discharged and the skill bonuses end. Unused gusts dissipate after 1 hour.\n**Construction**\n**Requirements** Craft Wondrous Item, gust of wind; **Cost** 450 gp\n",
+ "facts": {
+  "price": "900 gp",
+  "weight": "1 lb.",
+  "aura": "faint evocation",
+  "cl": "3rd",
+  "slot": "none",
+  "requirements": "Craft Wondrous Item, gust of wind",
+  "cost": "450 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Elixir of Forceful Exhalation",
+   "price": 900.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 900,
+  "weight": 1,
+  "slot": "slotless",
+  "casterLevel": 3,
+  "aura": "faint evocation",
+  "features": [
+   {
+    "name": "Elixir of Forceful Exhalation",
+    "description": "This fizzy, sky-blue liquid leaves its drinker feeling buoyant, yet bloated. The drinker gains a +4 competence bonus on Acrobatics checks made to make high or long jumps and on Swim checks for up to 1 hour after consuming the elixir. As a standard action, the drinker can exhale a 15-foot-long gust of wind. The drinker can exhale up to three gusts, after which the elixir’s effect is discharged and the skill bonuses end. Unused gusts dissipate after 1 hour.",
+    "adjustments": {
+     "specialQuality": {
+      "name": "Elixir of Forceful Exhalation",
+      "description": "for 1 hour: +4 competence on Acrobatics to jump and on Swim; gusts of wind of 15 feet",
+      "active": false,
+      "adjustments": {
+       "skills.acrobatics.value[jump]": {
+        "value": 4,
+        "type": "competence"
+       },
+       "skills.swim.value": {
+        "value": 4,
+        "type": "competence"
+       }
+      },
+      "charges": {
+       "total": 3,
+       "current": 3,
+       "per": "none",
+       "label": "gusts"
+      }
+     }
+    }
+   }
+  ],
+  "consumable": true
+ }
+}

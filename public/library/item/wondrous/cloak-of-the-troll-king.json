@@ -1,0 +1,99 @@
+{
+ "id": "item/wondrous/cloak-of-the-troll-king",
+ "kind": "item",
+ "name": "Cloak of the Troll King",
+ "source": {
+  "book": "monster-codex",
+  "page": "225",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Cloak%20of%20the%20Troll%20King"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Cloak of the Troll King**\n\n**Source** Monster Codex pg. 225\n**Aura** faint evocation; **CL** 5th\n**Slot** shoulders; **Price** 9,000 gp; **Weight** 2 lbs.\n**Description**\nThis long cloak is a patchwork of beast and humanoid hides roughly stitched together. A crude, crown-shaped patch of yellow-dyed fabric is sewn on the back, and a length of knotted hemp rope secures the cloak around the wearer’s neck. The wearer gains a +5 competence bonus on Intimidate checks and the ability to use burning hands as a spell-like ability three times per day.\n**Construction**\n**Requirements** Craft Wondrous Item, burning hands, cause fear; **Cost** 4,500 gp\n",
+ "facts": {
+  "price": "9,000 gp",
+  "weight": "2 lbs.",
+  "aura": "faint evocation",
+  "cl": "5th",
+  "slot": "shoulders",
+  "requirements": "Craft Wondrous Item, burning hands, cause fear",
+  "cost": "4,500 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Cloak of the Troll King",
+   "price": 9000.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 9000,
+  "weight": 2,
+  "slot": "shoulders",
+  "casterLevel": 5,
+  "aura": "faint evocation",
+  "features": [
+   {
+    "name": "Cloak of the Troll King",
+    "description": "This long cloak is a patchwork of beast and humanoid hides roughly stitched together. A crude, crown-shaped patch of yellow-dyed fabric is sewn on the back, and a length of knotted hemp rope secures the cloak around the wearer’s neck. The wearer gains a +5 competence bonus on Intimidate checks and the ability to use burning hands as a spell-like ability three times per day.",
+    "adjustments": {
+     "skills.intimidate.value": {
+      "value": 5,
+      "type": "competence"
+     },
+     "spellLikeAbilities.cloak of the troll king": {
+      "name": "Cloak of the Troll King",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Burning Hands",
+          "school": "evocation",
+          "descriptors": [
+           "fire"
+          ],
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S"
+          ],
+          "range": "15 ft.",
+          "target": "cone-shaped burst",
+          "duration": "instantaneous",
+          "savingThrow": "Reflex half",
+          "spellResistance": true,
+          "description": "A cone of searing flame shoots from your fingertips. Any creature in the area of the flames takes 1d4 points of fire damage per caster level (maximum 5d4). Flammable materials burn if the flames touch them. A character can extinguish burning items as a full-round action.",
+          "uses": {
+           "total": 3,
+           "current": 3,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.cloak of the troll king.casterLevel": 5
+    }
+   }
+  ]
+ }
+}

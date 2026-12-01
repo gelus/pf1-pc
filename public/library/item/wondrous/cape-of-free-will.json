@@ -1,0 +1,136 @@
+{
+ "id": "item/wondrous/cape-of-free-will",
+ "kind": "item",
+ "name": "Cape of Free Will",
+ "source": {
+  "book": "mythic-adventures",
+  "page": "148",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Cape%20of%20Free%20Will1/2%20Will"
+ },
+ "schemaVersion": 1,
+ "text": "**Cape of Free Will**\n\n**Source** Mythic Adventures pg. 148\n**Aura** moderate abjuration; **CL** 7th\n**Slot** shoulders; **Price** 1,500 gp (+1/+2 Will), 6,000 gp (+2/+3 Will), 13,500 gp (+3/+4 Will), 24,000 gp (+4/+5 Will), 37,500 gp (+5/+6 Will); **Weight** 1 lb.\n**Description**\nThe wearer of this brightly colored patchwork cape gains a bonus on all saving throws, as with a cloak of resistance, but the resistance bonus on Will saves is one greater. Furthermore, if the wearer fails a Will saving throw, he can expend one use of mythic power as an immediate action to reroll that saving throw. If the wearer fails the saving throw on the reroll, he can’t use this ability again for 24 hours.\n**Construction**\n**Requirements** Craft Wondrous Item, Mythic Crafter, resistance, the creator must have the mythic saves ability; **Cost** 750 gp (+1/+2 Will), 3,000 gp (+2/+3 Will), 6,750 gp (+3/+4 Will), 12,000 gp (+4/+5 Will), 18,750 gp (+5/+6 Will)\n",
+ "facts": {
+  "price": "1,500 gp (+1/+2 Will), 6,000 gp (+2/+3 Will), 13,500 gp (+3/+4 Will), 24,000 gp (+4/+5 Will), 37,500 gp (+5/+6 Will)",
+  "weight": "1 lb.",
+  "aura": "moderate abjuration",
+  "cl": "7th",
+  "slot": "shoulders",
+  "requirements": "Craft Wondrous Item, Mythic Crafter, resistance, the creator must have the mythic saves ability",
+  "cost": "750 gp (+1/+2 Will), 3,000 gp (+2/+3 Will), 6,750 gp (+3/+4 Will), 12,000 gp (+4/+5 Will), 18,750 gp (+5/+6 Will)"
+ },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "its bonus",
+   "options": [
+    "+1/+2 Will",
+    "+2/+3 Will",
+    "+3/+4 Will",
+    "+4/+5 Will",
+    "+5/+6 Will"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "item": {
+    "grade": "+2/+3 Will"
+   },
+   "choices": {
+    "grade": "+2/+3 Will"
+   },
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "weight": 1,
+  "slot": "shoulders",
+  "casterLevel": 7,
+  "aura": "moderate abjuration",
+  "grades": {
+   "+1/+2 Will": {
+    "price": 1500,
+    "weight": 1
+   },
+   "+2/+3 Will": {
+    "price": 6000,
+    "weight": 1
+   },
+   "+3/+4 Will": {
+    "price": 13500,
+    "weight": 1
+   },
+   "+4/+5 Will": {
+    "price": 24000,
+    "weight": 1
+   },
+   "+5/+6 Will": {
+    "price": 37500,
+    "weight": 1
+   }
+  },
+  "features": [
+   {
+    "name": "Cape of Free Will",
+    "description": "The wearer of this brightly colored patchwork cape gains a bonus on all saving throws, as with a cloak of resistance, but the resistance bonus on Will saves is one greater. Furthermore, if the wearer fails a Will saving throw, he can expend one use of mythic power as an immediate action to reroll that saving throw. If the wearer fails the saving throw on the reroll, he can’t use this ability again for 24 hours.",
+    "adjustments": {
+     "{choice:grade}": {
+      "+1/+2 Will": {
+       "savingThrowBonus": {
+        "value": 1,
+        "type": "resistance"
+       },
+       "saves.will": {
+        "value": 2,
+        "type": "resistance"
+       }
+      },
+      "+2/+3 Will": {
+       "savingThrowBonus": {
+        "value": 2,
+        "type": "resistance"
+       },
+       "saves.will": {
+        "value": 3,
+        "type": "resistance"
+       }
+      },
+      "+3/+4 Will": {
+       "savingThrowBonus": {
+        "value": 3,
+        "type": "resistance"
+       },
+       "saves.will": {
+        "value": 4,
+        "type": "resistance"
+       }
+      },
+      "+4/+5 Will": {
+       "savingThrowBonus": {
+        "value": 4,
+        "type": "resistance"
+       },
+       "saves.will": {
+        "value": 5,
+        "type": "resistance"
+       }
+      },
+      "+5/+6 Will": {
+       "savingThrowBonus": {
+        "value": 5,
+        "type": "resistance"
+       },
+       "saves.will": {
+        "value": 6,
+        "type": "resistance"
+       }
+      }
+     }
+    },
+    "descriptionOnly": "a cloak of resistance's +1 to +5 on all saves, +2 to +6 on Will; no path: a mythic reroll of a failed Will save"
+   }
+  ]
+ }
+}

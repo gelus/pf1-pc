@@ -1,0 +1,126 @@
+{
+ "Bogstrider Boots": {
+  "data": {
+   "features": [
+    {
+     "name": "Bogstrider Boots",
+     "description": "These soft leather boots smell strongly of marsh gas, and leave faint wet prints behind even when they’re dry. Despite these aesthetic flaws, bogstrider boots are of great use in areas of swampy terrain. They provide the wearer the ability to move without penalty in squares of shallow or deep bog (Pathfinder RPG Core Rulebook 427), and the DCs of Acrobatics checks attempted by the boots’ wearer are unchanged in squares of shallow bog. In addition, three times per day when the wearer takes a charge or withdraw action, she can increase her speed by 60 feet for 1 round.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Bogstrider Boots",
+       "description": "+60 feet to its speed for 1 round on a charge or withdraw",
+       "active": false,
+       "adjustments": {
+        "speed.land": 60
+       },
+       "charges": {
+        "total": 3,
+        "current": 3,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: no penalty moving in shallow or deep bog"
+    }
+   ]
+  }
+ },
+ "Fan of Autumn": {
+  "data": {
+   "features": [
+    {
+     "name": "Fan of Autumn",
+     "description": "This delicate fan is made of dried leaves and thin twigs. Three times per day as a standard action, the wielder can wave the fan to summon forth a 30-foot cone of swirling red and gold leaves that lasts for 3 rounds. This area acts as obscuring mist, except for the duration and the fact it is composed of leaves rather than fog (thus, creatures able to see through mist and fog can’t see through the fan of autumn’s concealment). As long as the wielder has the fan in her hand, the leaves don’t obscure her vision.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Fan of Autumn",
+       "description": "a 30-foot cone of leaves as obscuring mist for 3 rounds",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 3,
+        "current": 3,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "Frostwild Bridle": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "energyResistance.cold": 20
+     },
+     "descriptionOnly": "no path: worn by a mount; three times a day its 60-foot cone of 9d6 cold (DC 17 Reflex half)",
+     "name": "Frostwild Bridle",
+     "description": "When this bridle of crystal-studded white leather is placed on a horse or similar mount, the animal’s eyes emit a bright azure glow and its hair glistens with magical frost. A frostwild bridle provides cold resistance 20 to its wearer. Also, three times per day on the rider’s command, the animal wearing a frostwild bridle can breathe a 60-foot cone of frost that deals 9d6 points of cold damage to all creatures in the area. A successful DC 17 Reflex save halves the damage."
+    }
+   ]
+  }
+ },
+ "Gauntlets of Twisting Vines": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "cmb[disarm]": {
+       "value": 2,
+       "type": "circumstance"
+      },
+      "cmb[grapple]": {
+       "value": 2,
+       "type": "circumstance"
+      },
+      "cmb[steal]": {
+       "value": 2,
+       "type": "circumstance"
+      }
+     },
+     "descriptionOnly": "no path: once a day a pinned foe is tied up, ending the bonus",
+     "name": "Gauntlets of Twisting Vines",
+     "description": "These wrist wraps are actually dark, thorny vines that constantly move and twist around the wearer’s hands of their own accord. The wearer gains a +2 circumstance bonus on combat maneuver checks to disarm, grapple, and steal. Once per day when the wearer successfully pins a foe with a grapple check, the vines can move off the wearer (ending the circumstance bonus on combat maneuver checks), envelop the target, and tie it up. A tied-up victim can escape the vines by succeeding at a combat maneuver or Escape Artist check with a DC equal to the result of the combat maneuver check that pinned the victim. The character who was wearing the gauntlets when they were used to envelop a target can remove them from the target as a move action. Any other creature must succeed at a combat maneuver or Strength check at the same DC to pry the gauntlets loose of an enveloped target."
+    }
+   ]
+  }
+ },
+ "Storm Goggles": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {},
+     "descriptionOnly": "no path: no Perception penalty from storms; the miss chance of fog rolled twice once a round",
+     "name": "Storm Goggles",
+     "description": "These goggles, made from a pair of smoky crystal lenses set in an adjustable leather strap, help the wearer see through storms of rain, snow, or even dust. A pair of storm goggles fully negates any Perception penalties imposed by a natural storm or atmospheric condition. Also, once per round when the wearer makes an attack against a target that has concealment from him because of natural or magical fog, mist, clouds, or vapor, the wearer can choose to roll the miss chance percentile twice and take the better of the two results."
+    }
+   ]
+  }
+ },
+ "Thunder Strap": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {},
+     "descriptionOnly": "no path: a thunderstorm as control weather once a day, and the storm is cast as in stormy conditions outside",
+     "sla": {
+      "spells": [
+       {
+        "name": "Call Lightning Storm",
+        "uses": 1
+       }
+      ],
+      "casterLevel": 9,
+      "ability": "cha"
+     },
+     "name": "Thunder Strap",
+     "description": "This sturdy leather strap seems worn and weathered, but is as strong as steel. When wrapped around the grip of a melee weapon for 24 hours, the strap’s magic becomes active. Once per day, the wielder of a melee weapon so wrapped can hold the weapon aloft for 1 minute to change local weather conditions to create a thunderstorm. This acts as control weather, except only thunderstorms can be created. Additionally, the wielder can cast call lightning storm once per day. If used outside, this spell is cast as if the local conditions are stormy."
+    }
+   ]
+  }
+ }
+}

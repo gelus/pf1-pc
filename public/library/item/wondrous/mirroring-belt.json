@@ -1,0 +1,105 @@
+{
+ "id": "item/wondrous/mirroring-belt",
+ "kind": "item",
+ "name": "Mirroring Belt",
+ "source": {
+  "book": "mythic-adventures",
+  "page": "154",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Mirroring%20Belt"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Mirroring Belt**\n\n**Source** Mythic Adventures pg. 154\n**Aura** moderate illusion; **CL** 6th\n**Slot** belt; **Price** 36,000 gp; **Weight** 2 lbs.\n**Description**\nThis broad belt is constructed of steel plates polished to a gleaming finish. The belt grants its wearer a +2 enhancement bonus to Dexterity. Treat this as a temporary ability bonus for the first 24 hours the belt is worn.\n\nThree times per day, the wearer can use mirror image to bring forth illusory duplicates that persist for 6 minutes or until destroyed. These function as normal images from that spell, except any ranged attack (including ranged touch spells) that strikes and destroys an image rebounds onto the attacker, using the attacker’s original result to determine whether the attack hits.\n\nIf the wearer expends one use of mythic power to activate the belt, the mirror images replenish when the wearer is hit. This functions as above, except each time an attack hits the wearer instead of an image, the belt creates a new image, up to the spell’s limit of eight images. Unlike mirror image, the effect doesn’t end when the images are gone. If there are no more images, the belt continues to create new images for the effect’s full duration.\n**Construction**\n**Requirements** Craft Wondrous Item, Mythic Crafter, cat’s grace, mirror image; **Cost** 18,000 gp\n",
+ "facts": {
+  "price": "36,000 gp",
+  "weight": "2 lbs.",
+  "aura": "moderate illusion",
+  "cl": "6th",
+  "slot": "belt",
+  "requirements": "Craft Wondrous Item, Mythic Crafter, cat’s grace, mirror image",
+  "cost": "18,000 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Mirroring Belt",
+   "price": 36000.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 36000,
+  "weight": 2,
+  "slot": "belt",
+  "casterLevel": 6,
+  "aura": "moderate illusion",
+  "features": [
+   {
+    "name": "Mirroring Belt",
+    "description": "This broad belt is constructed of steel plates polished to a gleaming finish. The belt grants its wearer a +2 enhancement bonus to Dexterity. Treat this as a temporary ability bonus for the first 24 hours the belt is worn.\n\nThree times per day, the wearer can use mirror image to bring forth illusory duplicates that persist for 6 minutes or until destroyed. These function as normal images from that spell, except any ranged attack (including ranged touch spells) that strikes and destroys an image rebounds onto the attacker, using the attacker’s original result to determine whether the attack hits.\n\nIf the wearer expends one use of mythic power to activate the belt, the mirror images replenish when the wearer is hit. This functions as above, except each time an attack hits the wearer instead of an image, the belt creates a new image, up to the spell’s limit of eight images. Unlike mirror image, the effect doesn’t end when the images are gone. If there are no more images, the belt continues to create new images for the effect’s full duration.",
+    "adjustments": {
+     "abilityScores.dex": {
+      "value": 2,
+      "type": "enhancement"
+     },
+     "spellLikeAbilities.mirroring belt": {
+      "name": "Mirroring Belt",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Mirror Image",
+          "school": "illusion",
+          "subSchool": "figment",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S"
+          ],
+          "range": "personal",
+          "target": "you",
+          "duration": "1 min./level",
+          "savingThrow": "none",
+          "spellResistance": false,
+          "description": "This spell creates a number of illusory doubles of you that inhabit your square. These doubles make it difficult for enemies to precisely locate and attack you. \n\nWhen mirror image is cast, 1d4 images plus one image per three caster levels (maximum eight images total) are created. These images remain in your space and move with you, mimicking your movements, sounds, and actions exactly. Whenever you are attacked or are the target of a spell that requires an attack roll, there is a possibility that the attack targets one of your images instead. If the attack is a hit, roll randomly to see whether the selected target is real or a figment. If it is a figment, the figment is destroyed. If the attack misses by 5 or less, one of your figments is destroyed by the near miss. Area spells affect you normally and do not destroy any of your figments. Spells and effects that do not require an attack roll affect you normally and do not destroy any of your figments. Spells that require a touch attack are harmlessly discharged if used to destroy a figment.\n\nAn attacker must be able to see the figments to be fooled. If you are invisible or the attacker is blind, the spell has no effect (although the normal miss chances still apply).",
+          "uses": {
+           "total": 3,
+           "current": 3,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.mirroring belt.casterLevel": 6
+    },
+    "descriptionOnly": "its images last 6 minutes and rebound ranged attacks; no path: images replenished for mythic power"
+   }
+  ]
+ }
+}

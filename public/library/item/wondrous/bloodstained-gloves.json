@@ -1,0 +1,64 @@
+{
+ "id": "item/wondrous/bloodstained-gloves",
+ "kind": "item",
+ "name": "Bloodstained Gloves",
+ "source": {
+  "book": "advanced-class-guide",
+  "page": "226",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Bloodstained%20Gloves"
+ },
+ "schemaVersion": 1,
+ "text": "**Bloodstained Gloves**\n\n**Source** Advanced Class Guide pg. 226\n**Aura** moderate divination; **CL** 6th\n**Slot** hands; **Price** 8,000 gp; **Weight** 5 lbs.\n**Description**\nThe original color of these supple, calfskin gloves is obfuscated by layers of brown bloodstains that persist through any amount of cleaning. If the gloves are soaked in the blood of a recently killed creature, the wearer gains a +1 insight bonus on attack rolls and damage rolls against creatures of the same type (or subtype for humanoids or outsiders, per the ranger’s favored enemy class feature) for 1 hour. If the gloves are worn by a slayer, the bonus on damage rolls is equal the slayer’s studied target bonus. Creatures that lack blood, such as skeletons, golems, or clockwork creatures, cannot activate the gloves’ ability.\n**Construction**\n**Requirements** Craft Wondrous Item, instant enemy; **Cost** 4,000 gp\n",
+ "facts": {
+  "price": "8,000 gp",
+  "weight": "5 lbs.",
+  "aura": "moderate divination",
+  "cl": "6th",
+  "slot": "hands",
+  "requirements": "Craft Wondrous Item, instant enemy",
+  "cost": "4,000 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Bloodstained Gloves",
+   "price": 8000.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 8000,
+  "weight": 5,
+  "slot": "hands",
+  "casterLevel": 6,
+  "aura": "moderate divination",
+  "features": [
+   {
+    "name": "Bloodstained Gloves",
+    "description": "The original color of these supple, calfskin gloves is obfuscated by layers of brown bloodstains that persist through any amount of cleaning. If the gloves are soaked in the blood of a recently killed creature, the wearer gains a +1 insight bonus on attack rolls and damage rolls against creatures of the same type (or subtype for humanoids or outsiders, per the ranger’s favored enemy class feature) for 1 hour. If the gloves are worn by a slayer, the bonus on damage rolls is equal the slayer’s studied target bonus. Creatures that lack blood, such as skeletons, golems, or clockwork creatures, cannot activate the gloves’ ability.",
+    "adjustments": {
+     "specialAttack": {
+      "name": "Bloodstained Gloves",
+      "description": "soaked in a fresh kill's blood: +1 insight bonus on attack and damage rolls against creatures of its type for 1 hour",
+      "active": false,
+      "adjustments": {
+       "attackRollBonus[creatures of the same type]": {
+        "value": 1,
+        "type": "insight"
+       },
+       "melee.*.damageBonus[creatures of the same type]": {
+        "value": 1,
+        "type": "insight"
+       },
+       "ranged.*.damageBonus[creatures of the same type]": {
+        "value": 1,
+        "type": "insight"
+       }
+      }
+     }
+    },
+    "descriptionOnly": "no path: a slayer's damage bonus is its studied target bonus instead, judged at the table"
+   }
+  ]
+ }
+}

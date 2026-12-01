@@ -1,0 +1,66 @@
+{
+ "Azlant Pendant": {
+  "data": {
+   "features": [
+    {
+     "name": "Azlant Pendant",
+     "description": "This heavy necklace is usually made of gold and looks like a large winged eye. You gain a +5 competence bonus on one type of Knowledge checks (each pendant has a different specialty).\n\nIf Aroden is your patron, the pendant counts as a holy symbol. Once per day as a free action, you may add a +10 insight bonus on a single skill check you are about to roll.",
+     "adjustments": {
+      "skills.{choice:knowledge}.value": {
+       "value": 5,
+       "type": "competence"
+      },
+      "specialQuality": {
+       "name": "Azlant Pendant (insight)",
+       "description": "+10 insight bonus on a single skill check",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the +10 insight bonus is on one skill check, picked in play as it is used"
+    }
+   ]
+  }
+ },
+ "Holy Mask of the Living God": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "skills.heal.value": {
+       "value": 2,
+       "type": "competence"
+      },
+      "skills.intimidate.value": {
+       "value": 2,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "no path: only when Razmir is its wearer's patron",
+     "sla": {
+      "spells": [
+       {
+        "name": "Cause Fear",
+        "uses": 1
+       },
+       {
+        "name": "Cure Light Wounds",
+        "uses": 1
+       }
+      ],
+      "casterLevel": 1,
+      "ability": "cha"
+     },
+     "name": "Holy Mask of the Living God",
+     "description": "This iron mask models the stoic face of the Living God Razmir; its forehead bears a diamond-shaped ivory ornament said to come from the Living God’s own mask.\n\nIf Razmir is your patron, gain a +2 competence bonus on Heal and Intimidate checks. You may use cause fear and cure light wounds once per day."
+    }
+   ]
+  }
+ }
+}

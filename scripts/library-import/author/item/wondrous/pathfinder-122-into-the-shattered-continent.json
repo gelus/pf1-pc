@@ -1,0 +1,260 @@
+{
+ "Arbalest Cloak": {
+  "data": {
+   "features": [
+    {
+     "name": "Arbalest Cloak",
+     "description": "Images of ballistae ornament this metallic cloak, which fits easily over armor and other bulky clothing. The wearer can activate this cloak as a swift action, causing the garment to splay outward for 1 round, its jagged hem protruding around the wearer in stiff, sharp points. While the cloak is active, the wearer counts as wearing masterwork armor spikes with which she is proficient, and she can walk on air (as though using the air walk spell). If she’s riding a mount, the air walk effect instead affects the mount while the cloak is active, and the mount can move with the item’s help even if it’s not specially trained to move with the aid of air walk. If the wearer (or her mount) isn’t standing on a solid surface by the end of the round, she immediately falls, taking any applicable falling damage.\n\nIn addition, on her first successful charge attack during the round the cloak is active, the wearer deals an additional 1d6 points of piercing damage (1d4 if she is Small), plus another 1d6 (or 1d4 if she is Small) for every 20 feet the wearer traveled in a straight line during the charge (maximum 3d6).\n\nThis cloak can be activated up to three times per day, but not more often than once per minute.",
+     "adjustments": {
+      "specialAttack": {
+       "name": "Arbalest Cloak",
+       "description": "for 1 round, once a minute: masterwork armor spikes and air walk; its first charge deals +1d6 piercing (1d4 Small), +1d6 every 20 feet charged (3d6 at most)",
+       "charges": {
+        "total": 3,
+        "current": 3,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the charge's 1d6 (1d4) a 20 feet, 3d6 at most"
+    }
+   ]
+  }
+ },
+ "Electro-Temporal Bracer": {
+  "data": {
+   "features": [
+    {
+     "name": "Electro-Temporal Bracer",
+     "description": "This rune-carved bracelet is made of thick, bright gold and allows the wearer to manipulate time through electricity magic. As a swift action, the wearer can activate the bracer, creating a nimbus of crackling blue energy that surrounds the hand wearing the electro-temporal bracer for up to 3 minutes each day. This duration need not be continuous, but it must be used in 1-minute increments. While the nimbus is active, spells with the electricity descriptor cast by the wearer have an additional effect, chosen by the wearer as each spell is cast: the spell dazzles all targets of the spell for 1 round, the spell staggers a single target of the spell for 1 round, or the spell provides a single target of the spell the benefits of haste for 1 round. The staggered and haste effects affect only one target selected by the caster as the spell is cast, even if the spell affects multiple targets. There is no saving throw for these additional effects, but a target that avoids the effects of the electricity spell entirely (such as by negating the effect with a successful save, or by having immunity to the spell’s damage) is not subject to the additional effect. (A target of an additional effect that successfully saves against the electricity spell but still takes partial damage is still subject to the additional effect.)\n\nIf the wearer takes at least 50 points of electricity damage from a single source (such as a trap or a spell), the wearer immediately benefits from the effects of time stop, and the electro-temporal bracer ceases functioning for 1 month.",
+     "adjustments": {},
+     "descriptionOnly": "no path: for 3 minutes a day its electricity spells dazzle, stagger or haste a target for 1 round; time stop after 50 electricity damage, then 1 month inert"
+    }
+   ]
+  }
+ },
+ "Ioun Gauntlet": {
+  "data": {
+   "features": [
+    {
+     "name": "Ioun Gauntlet",
+     "description": "Much like wayfinders, an ioun gauntlet grants enhanced or altogether new abilities depending on the type of ioun stone inserted into its matrix. In its base form, an ioun gauntlet grants its wearer the ability to cast detect magic as a spell-like ability once per day. When the detect magic effect is active, the gauntlet also sheds illumination as light in the 60- foot cone of the detect magic effect.\n\nAn ioun gauntlet features a single matrix in the back of the hand, suitable for one ioun stone. When an ioun stone is inserted into the matrix as a standard action, the wearer gains the associated bonus from the ioun stone as well an additional effect based on the shape of the ioun stone inserted, as listed below. While a creature can put on two ioun gauntlets, the wearer gains the additional benefit from only one inserted ioun stone.\n\nCabochon: +1 enhancement bonus on Acrobatics checks.\n\nDisk: +1 enhancement bonus on Linguistics checks.\n\nEllipsoid: +1 enhancement bonus on Knowledge (arcana) checks.\n\nNodule: +1 enhancement bonus on Knowledge (geography) checks.\n\nPentacle: +1 enhancement bonus on Knowledge (religion) checks.\n\nPrism: +1 enhancement bonus on Perception checks.\n\nPyramid: +1 enhancement bonus on Appraise checks.\n\nRhomboid: +1 enhancement bonus on Stealth checks.\n\nSphere: +1 enhancement bonus on Sense Motive checks.\n\nSpindle: Bonus language (Aboleth).\n\nStar: +1 enhancement bonus on Knowledge (nobility) checks.\n\nTrillian: +1 enhancement bonus on Bluff checks.",
+     "adjustments": {},
+     "descriptionOnly": "no path: an ioun stone set in it adds +1 enhancement on a skill by its shape (or Aboleth for a spindle)",
+     "sla": {
+      "spells": [
+       {
+        "name": "Detect Magic",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 5
+     }
+    }
+   ]
+  }
+ },
+ "Mossy Disk Ioun Stone": {
+  "data": {
+   "features": [
+    {
+     "name": "Mossy Disk",
+     "description": "This stone grants you a +5 competence bonus on checks with one Knowledge skill (chosen by the stone’s creator).\n**Resonance**\nThis stone grants a +1 competence bonus on Appraise checks.\n\nThis stone grants a +5 competence bonus on checks with one Knowledge skill (chosen by the stone’s creator) and imparts a –2 penalty to Constitution.\n**Resonance**\nThis stone grants a +1 competence bonus on Appraise checks.\n\nThis stone grants a +1 competence bonus on checks with one Knowledge skill (chosen by the stone’s creator).\n**Resonance**\nThis stone grants a +1 competence bonus on Appraise checks.",
+     "adjustments": {
+      "{choice:grade}": {
+       "normal": {
+        "skills.{choice:skill}.value": {
+         "value": 5,
+         "type": "competence"
+        }
+       },
+       "flawed": {
+        "skills.{choice:skill}.value": {
+         "value": 5,
+         "type": "competence"
+        },
+        "abilityScores.con": -2
+       },
+       "cracked": {
+        "skills.{choice:skill}.value": {
+         "value": 1,
+         "type": "competence"
+        }
+       }
+      }
+     },
+     "descriptionOnly": "no path: its resonance in a wayfinder, +1 competence on Appraise"
+    }
+   ]
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its kind",
+    "options": [
+     "normal",
+     "flawed",
+     "cracked"
+    ]
+   },
+   {
+    "id": "skill",
+    "kind": "skill",
+    "label": "its Knowledge skill",
+    "options": [
+     "knowledge (arcana)",
+     "knowledge (dungeoneering)",
+     "knowledge (engineering)",
+     "knowledge (geography)",
+     "knowledge (history)",
+     "knowledge (local)",
+     "knowledge (nature)",
+     "knowledge (nobility)",
+     "knowledge (planes)",
+     "knowledge (religion)"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "item": {
+     "grade": "normal"
+    },
+    "choices": {
+     "grade": "normal",
+     "skill": "knowledge (arcana)"
+    },
+    "expect": {}
+   }
+  ]
+ },
+ "Necklace of Air Adaptation": {
+  "data": {
+   "features": [
+    {
+     "name": "Necklace of Air Adaptation",
+     "description": "This necklace grants an aquatic wearer the ability to breathe air, and renders it amphibious as per the universal monster rule, allowing it to survive on land indefinitely. The necklace also gives the wearer a base speed of 30 feet (or a +10 enhancement bonus to its base speed, if the wearer’s speed is already at least 30 feet).",
+     "adjustments": {},
+     "descriptionOnly": "no path: an aquatic wearer breathes air, amphibious, base speed 30 feet (+10 enhancement if already 30)"
+    }
+   ]
+  }
+ },
+ "Regression Mine": {
+  "data": {
+   "features": [
+    {
+     "name": "Regression Mine",
+     "description": "A regression mine is a nondescript plate of metal that can be armed to deliver a terrible, mind-affecting curse. Arming the mine requires a move action, and deploying it in an adjacent square requires a standard action. An armed regression mine must be deployed within 3 rounds; otherwise, it must be rearmed before it can be deployed.\n\nOnce it has been deployed, a regression mine triggers when any creature enters its space. The triggered mine emits an invisible magical field in a 20-foot-radius burst centered on itself, which lasts for 1 minute before dissipating. Creatures in this field when the mine activates or that enter it while it remains active are confused and take a –4 penalty to their Intelligence scores as long as they remain in the field and for 1 minute thereafter. When a creature with the confused condition from this effect determines its action, it must reroll any result that isn’t “attack nearest creature” and take the second result.\n\nA creature in the field of a regression mine can avoid its effects with a successful DC 15 saving throw, but it must continue attempting saving throws at the same DC each round it remains within the regression mine’s field.\n\nA regression mine is a single-use item; once triggered, the mine is inert and nonmagical. An armed regression mine in the area of another regression mine’s active field automatically triggers; therefore, a string of carefully placed mines can be activated in quick succession when only one of them is triggered. An armed or active regression mine can be disabled with a successful DC 30 Disable Device check. Failing the check to disable an armed regression mine by more than 5 immediately triggers it. If an active mine is disabled, its magical field immediately collapses. A regression mine is inherently unstable; a creature that takes damage while carrying an armed regression mine must succeed at a DC 15 Reflex saving throw, or the mine immediately activates.",
+     "adjustments": {},
+     "descriptionOnly": "no path: confused and –4 Int in a 20-foot burst for 1 minute (DC 15 save each round); DC 30 Disable Device; DC 15 Reflex when its carrier is hurt"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Tourmaline Sphere Ioun Stone": {
+  "data": {
+   "features": [
+    {
+     "name": "Tourmaline Sphere Ioun Stone",
+     "description": "This stone grants you a benefit when you’re dying. When determining the number of negative hit points you must accrue to die, treat your Constitution score as if it were 2 higher. This doesn’t provide a bonus to Constitution, so it doesn’t grant a bonus on checks to stabilize, but it does provide you 2 additional rounds in which you can attempt such checks. You can benefit from only one tourmaline sphere ioun stone at a time.\n**Resonance**\nThis stone grants a +1 bonus on Constitution checks to stabilize when dying.\n\nThis stone grants a +1 insight bonus on saving throws against death effects.\n**Resonance**\nThis stone grants a +1 bonus on Constitution checks to stabilize when dying.\n\nThis stone functions as a normal tourmaline sphere ioun stone, but you take a –1 penalty on Constitution checks to stabilize when dying.\n**Resonance**\nThis stone grants a +1 bonus on Constitution checks to stabilize when dying.",
+     "adjustments": {
+      "{choice:grade}": {
+       "normal": {},
+       "cracked": {
+        "savingThrowBonus[death effects]": {
+         "value": 1,
+         "type": "insight"
+        }
+       },
+       "flawed": {}
+      }
+     },
+     "descriptionOnly": "no path: Con 2 higher for the hit points that kill it (normal and flawed); the flawed one's –1 and resonance's +1 on Constitution checks to stabilize"
+    }
+   ]
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its kind",
+    "options": [
+     "normal",
+     "cracked",
+     "flawed"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "item": {
+     "grade": "cracked"
+    },
+    "choices": {
+     "grade": "cracked"
+    },
+    "expect": {}
+   }
+  ]
+ },
+ "Unctous Waders": {
+  "data": {
+   "features": [
+    {
+     "name": "Unctous Waders",
+     "description": "Created by a race of unknown undersea creatures only passingly familiar with humanoid physiology, these tall, uncomfortable boots are made of slimy skin that wriggles slightly. The boots function as slippers of the triton, allowing the wearer to breathe and swim underwater. The boots constantly murmur telepathically to the wearer, alternating between sycophantic praise of the wearer’s prowess and smug assurance that the boots will ensure that the wearer comes to no harm while underwater. The unctuous waders urge the wearer to explore beneath the waves, hoping to find some clues as to their creators and purpose, which the boots have long ago forgotten. If the wearer goes for more than a week without submerging herself in the ocean, the unctuous waders become less obsequious and more demanding. The unctuous waders can remove the ability to allow the wielder to breathe underwater, which they might do as a threat to compel obedience, or out of mere petulance.\n\nThree times per day as a standard action, the unctuous waders can exude slimy water from the heels to propel the user, as the slipstream spell.",
+     "adjustments": {
+      "speed.swim": {
+       "value": 30,
+       "mode": "max"
+      }
+     },
+     "descriptionOnly": "slippers of the triton's swim speed of 30 feet and water breathing",
+     "sla": {
+      "spells": [
+       {
+        "name": "Slipstream",
+        "uses": 3
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 7
+     }
+    }
+   ]
+  }
+ },
+ "Wave Harp": {
+  "data": {
+   "features": [
+    {
+     "name": "Wave Harp",
+     "description": "The wave harp is an unusual musical instrument that was popular in ancient Azlant. Three thin mithral rods extend from a thick plate, emitting invisible, short-range fields that respond to specific movements with notes of different pitches and timbres. Plucking the air between the mithral rods creates a variety of tones that a skilled musician can work into complicated chords and melodies.\n\nThe music of a wave harp is usually thin and high pitched, even when the lower notes are played closest to the plate. A wave harp is generally placed upon a stool or table at waist height to the musician, but it can be fitted with a strap to hang in front of the musician like a marching drum. As the necessary finger-motions are something between playing an organ and a zither, a musician can use either Perform (keyboard) or Perform (strings) to play a wave harp, although a musician without ranks in both skills takes a –4 penalty on his Perform checks.\n\nThere is no limit to the time a wave harp can be played as a mundane instrument, but the device has two additional magical effects that can be activated by anyone playing the wave harp as a standard action three times per day. First, the musician can conjure a pair of ghostly hands made of sonic energy to assist in plucking the air for 1 minute; the hands automatically assist the wearer with Perform checks, providing a +2 bonus on Perform checks with the instrument for 1 minute. These hands also absorb errant noises that would impact the performance, providing the musician with sonic resistance 10. Second, the musician can cause the wave harp to emit a discordant wail. The musician attempts a DC 15 Perform check with the wave harp; on a success, all creatures within 30 feet other than the musician take a –2 penalty on saving throws against sonic effects for 1 round, plus 1 additional round for every 5 points by which the Perform check result exceeds the DC.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Wave Harp",
+       "description": "for 1 minute ghostly hands: +2 on Perform with it and sonic resistance 10; or a wail (DC 15 Perform): –2 on saves against sonic effects within 30 feet",
+       "active": false,
+       "adjustments": {
+        "skills.perform.subSkills.*.value": 2,
+        "energyResistance.sonic": 10
+       },
+       "charges": {
+        "total": 3,
+        "current": 3,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: –4 without ranks in both Perform skills; the wail's –2 is others' for 1 round, +1 every 5 points; the pick of hands or wail is picked in play"
+    }
+   ]
+  }
+ }
+}

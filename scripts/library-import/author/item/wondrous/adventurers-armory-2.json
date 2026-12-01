@@ -1,0 +1,80 @@
+{
+ "Gloves of Improvised Might": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "attackRollBonus[improvised weapons]": {
+       "value": "{choice:grade}",
+       "type": "enhancement"
+      },
+      "melee.*.damageBonus[improvised weapons]": {
+       "value": "{choice:grade}",
+       "type": "enhancement"
+      },
+      "ranged.*.damageBonus[improvised weapons]": {
+       "value": "{choice:grade}",
+       "type": "enhancement"
+      }
+     },
+     "descriptionOnly": "no path: the –4 nonproficiency penalty with improvised weapons is the sheet's; melee special abilities instead of bonus, +5 in all",
+     "name": "Gloves of Improvised Might",
+     "description": "These rough leather gloves grant an enhancement bonus of +1 to +5 on attack and damage rolls with improvised weapons. Alternatively, the gloves can grant melee weapon special abilities, so long as they can be applied to melee or thrown weapons (see pages 136– 137 of Pathfinder RPG Ultimate Equipment for a list of abilities). Special abilities count as additional bonuses for determining the market value of the item, but do not modify attack or damage bonuses. Gloves of improvised might cannot have a modified bonus (enhancement bonus plus special ability bonus equivalents) higher than +5. Unlike an amulet of mighty fists, gloves of improvised might must have a +1 enhancement bonus to grant a melee weapon special ability.\n\nNormal weapons are unaffected by gloves of improvised might except when used as an improvised weapon in a way specifically permitted by the weapon description, such as using an arrow or bolt as a melee weapon (or if the user has an ability that allows the use of normal weapons as improvised weapons). The wearer still takes a –4 nonproficiency penalty on attack rolls with improvised weapons, as normal, unless he has the Catch Off-Guard feat or a similar ability."
+    }
+   ]
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its bonus",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "choices": {
+     "grade": "2"
+    },
+    "item": {
+     "grade": "2"
+    },
+    "expect": {}
+   }
+  ]
+ },
+ "Quickmetal Bracers": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "specialAttack": {
+       "name": "Quickmetal Bracers (coated)",
+       "description": "weapons overcome DR as its metal for 10 rounds, once a day, at –2 on attack rolls with manufactured weapons",
+       "active": false,
+       "adjustments": {
+        "attackRollBonus": -2
+       },
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the –2 is not with improvised weapons; its metal by its type",
+     "name": "Quickmetal Bracers",
+     "description": "Once per day when a user wearing both these bracers speaks a command word, the metal turns entirely liquid and swims over the wearer’s hands to cover her weapons. The user can cover a two-handed melee weapon or up to two one-handed or light melee weapons. For the next 10 rounds, the affected weapons can overcome damage reduction as though the weapons were made of adamantine, cold iron, or silver (as determined by the quickmetal bracers’ type).\n\nThe heavy, shifting metal coating affects the balance of manufactured weapons, imposing a –2 penalty on attack rolls. Improvised weapons, however, are already unwieldy, and the metal coating doesn’t significantly affect their balance. If the wielder lets go of a weapon affected by the bracers, the liquid metal immediately turns back into a solid metal bracer— or bracers, in the case of a two-handed weapon—reappearing on the user’s wrists. The bracers cannot therefore affect thrown weapons or ranged weapon ammunition."
+    }
+   ]
+  }
+ },
+ "Scrap Collector's Strap": {}
+}

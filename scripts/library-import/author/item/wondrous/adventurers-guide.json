@@ -1,0 +1,739 @@
+{
+ "Amulet of the Storm": {
+  "data": {
+   "features": [
+    {
+     "name": "Amulet of the Storm",
+     "description": "Carved from a single piece of reddish coral, this small amulet is shaped into a swirling, counterclockwise spiral centered behind a leaf. The design and creation of these amulets is credited to the original Storm Kindlers, and they are rarely found outside of Garund.\n\nWhen worn, the amulet provides energy resistance 5 against cold and electricity. If the wearer worships Gozreh, the energy resistances both increase to 10. The wearer automatically identifies spells with the air, electricity, or water descriptor that are cast in her presence, as if she had succeeded at a Spellcraft check to do so.\n\nOnce per day as an immediate action, the wearer of an amulet of the storm can attempt to counterspell any spell containing the air, electricity, or water descriptor as if the wearer were casting dispel magic. If this counterspell attempt is successful, it redirects the magical energy back at the caster in the form of bolts of lightning, dealing 1d6 points of electricity damage per level of the spell that was countered to the spell’s original caster. A successful DC 18 Reflex save halves this damage.",
+     "adjustments": {
+      "energyResistance.cold": 5,
+      "energyResistance.electricity": 5
+     },
+     "descriptionOnly": "no path: resistance 10 for a worshiper of Gozreh (judged at the table); a counterspell once a day dealing 1d6 electricity a spell level to its caster (Reflex DC 18 half)"
+    }
+   ]
+  }
+ },
+ "Aspis Badge of Last Resort": {
+  "data": {
+   "features": [
+    {
+     "name": "Aspis Badge of Last Resort",
+     "description": "This badge depicts the Aspis Consortium’s insignia: a coiled serpent. By speaking a command word, the wearer can transform the badge into one of five tools, selected from the following:\n- A masterwork light steel shield bearing the Aspis insignia\n- A masterwork whip\n- A dagger poisoned with a dose of blue whinnis\n- A 50-foot silk rope with a grappling hook\n- A set of masterwork thieves’ tools The badge remains in the chosen form for up to 24 hours or until it is commanded to return to its natural shape. Each form retains the badge’s metallic hue, and the badge can transform in this way only five times before it loses its magical properties forever, becoming a mundane Aspis badge.\n\nMost Aspis badges of last resort are bronze, yet some higher-ranking agents commission badges made of silver or gold. Most of these badges also have a unique array of objects they can turn into—including weapons and shields with magical properties.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Aspis Badge of Last Resort",
+       "description": "becomes a shield, whip, poisoned dagger, rope or thieves' tools for up to 24 hours",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 5,
+        "current": 5,
+        "per": "none",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the form is picked in play each time it is used; the tool's numbers are the item it becomes"
+    }
+   ]
+  }
+ },
+ "Bands of Unbreakable Camaraderie": {
+  "data": {
+   "features": [
+    {
+     "name": "Bands of Unbreakable Camaraderie",
+     "description": "While worn, this pair of plain steel armbands limits the ability of the wearer to strike out against his comrades with weapon attacks, in the event he is unable to control his own actions (such as if confused or dominated) or unable to distinguish friends from foes (such as if blinded). The armbands grow heavier and hinder the wearer’s momentum under these circumstances, causing him to take a –4 penalty on attack rolls against creatures he would otherwise consider allies.\n\nAlternatively, two creatures can each wear one of the armbands, occupying the wrists slot for both. Under these conditions, the bands apply only half the normal penalty on attack rolls against allies. However, the two wearers ignore each other for any effects that would cause them to attack the closest creature, unless one wearer purposefully attacks the other. Even if the wearers do attack one another, their attacks take the full –4 penalty, always fail to confirm critical hits, and deal nonlethal damage only.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its -4 penalty is on attacks against allies when the wearer can't control its actions or tell friend from foe (-2 when two wear one each)"
+    }
+   ]
+  }
+ },
+ "Banner of the Scarlet Rose": {
+  "data": {
+   "features": [
+    {
+     "name": "Banner of the Scarlet Rose",
+     "description": "This flag bears an image of a red rose on a silvery field. Made for the Scarlet Rose’s standard-bearers, these flags offer protection to the wielder and inspiration to her allies. To grant any benefit, a banner of the Scarlet Rose must be held firmly in one hand by a woman. While held, it grants the bearer a +2 shield bonus to AC and a +4 luck bonus to her CMD. A banner of the Scarlet Rose counts as a heavy shield for the purpose of any feat or class feature that requires the user to be wielding a shield (such as Sisterhood Style† or Shield Wall).\n\nWhenever the banner’s bearer uses a class ability that grants a competence bonus (such as the bard’s inspire courage ability or the cavalier’s lion’s call order ability), the competence bonus granted to allies increases by 1. This benefit does not apply to spells that grant competence bonuses, nor does it stack with other item effects that increase competence bonuses.\n\nFinally, allies within 30 feet (including the banner’s bearer) gain a +2 resistance bonus on saving throws against mind-affecting effects.",
+     "adjustments": {
+      "ac": {
+       "value": 2,
+       "type": "shield"
+      },
+      "cmd": {
+       "value": 4,
+       "type": "luck"
+      },
+      "savingThrowBonus[mind-affecting]": {
+       "value": 2,
+       "type": "resistance"
+      }
+     },
+     "descriptionOnly": "no path: only while held by a woman (judged at the table); +1 to the competence bonuses its bearer's class abilities grant allies; allies within 30 feet share the +2 against mind-affecting effects"
+    }
+   ]
+  }
+ },
+ "Caparison of Resistance": {
+  "data": {
+   "features": [
+    {
+     "name": "Caparison of Resistance",
+     "description": "This garment is intended for a horse or similar quadruped, but it can change size and shape to fit any four-legged creature ranging from Small to Huge in size. When worn, a caparison of resistance offers the wearer magic protection in the form of a +1 to +5 resistance bonus on all saving throws (Fortitude, Reflex, and Will). This bonus on saving throws also applies to a single rider who is mounted on the creature (in the case of multiple riders, the resistance bonus is not shared at all and applies only to the mount).",
+     "adjustments": {
+      "savingThrowBonus": {
+       "value": "{choice:grade}",
+       "type": "resistance"
+      }
+     },
+     "descriptionOnly": "no path: worn by a four-legged mount; its rider shares the bonus"
+    }
+   ]
+  }
+ },
+ "Cloak of Heavenly Fire": {
+  "data": {
+   "features": [
+    {
+     "name": "Cloak of Heavenly Fire",
+     "description": "This white silk cloak shimmers with divine energy. Once per day as an immediate action, the wearer of a cloak of heavenly fire can cause it to flash with flames as another creature touches the wearer or strikes the wearer with a melee attack. These flames deal 1d8+5 points of fire damage to the creature that touched the wearer. If the creature subjected to this damage is evil, it takes an additional 1d8+5 points of damage as the fire glows with golden light—this additional damage is divine in nature and not subject to energy resistance or immunity. A target that succeeds at a DC 15 Reflex save takes half the total damage. Once per day as a standard action, the wearer of a cloak of heavenly fire can also use the magic to cure wounds, restoring 2d8+5 hit points to a touched creature.",
+     "adjustments": {
+      "defensiveAbilities": {
+       "name": "Cloak of Heavenly Fire (flames)",
+       "description": "1d8+5 fire to a creature touching or striking it, 1d8+5 more divine if evil (Reflex DC 15 half)",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      },
+      "specialQuality": {
+       "name": "Cloak of Heavenly Fire (cure)",
+       "description": "restore 2d8+5 hit points to a touched creature",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: its damage, DC and healing are others'"
+    }
+   ]
+  }
+ },
+ "Dhoti of Style Mastery": {
+  "data": {
+   "features": [
+    {
+     "name": "Dhoti of Style Mastery",
+     "description": "When the wearer enters a stance from a style feat while wearing a dhoti of style mastery, he gains 1d8+3 temporary hit points plus an additional 1d8 temporary hit points for each feat he has that lists that style feat as a prerequisite (maximum 3d8+3 temporary hit points). These temporary hit points last as long as the wearer maintains the stance during that combat, but vanish when the combat concludes. The wearer cannot gain temporary hit points in this way more than once per day.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Dhoti of Style Mastery",
+       "description": "entering a style stance: 1d8+3 temporary hit points, +1d8 for each feat that needs the style (3d8+3 at most)",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: its temporary hit points are rolled (1d8+3, +1d8 for each feat that needs the style, 3d8+3 at most) as the stance is entered"
+    }
+   ]
+  }
+ },
+ "Discretion Charm": {
+  "data": {
+   "features": [
+    {
+     "name": "Discretion Charm",
+     "description": "These magical baubles were originally created to aid Chelish nobles in slipping away to engage in trysts with fellow partygoers, but the Silver Ravens have seized upon them as an excellent way to baffle foes in public areas without resorting to combat. A discretion charm usually comes in the form of a cuff link, an earring, or another small piece of jewelry. Pressing the face of the charm (a standard action) activates it, after which it remains active for up to 5 minutes.\n\nOnce it has been activated, the wearer can drop the charm as a free action to render herself invisible, as per vanish. Simultaneously, the dropped charm generates an illusory duplicate of the user in the square, as per programmed image. This image repeats whatever activities the user performed between the time the charm was activated and the time it was dropped. Unlike programmed image, the illusory duplicate of the user can react to external stimuli to a limited degree. It can turn to face those who speak to it and respond by nodding and smiling, but otherwise cannot say anything that it did not record before being dropped. If the charm was dropped less than 1 minute after being activated, anyone interacting with the illusion gains a +5 bonus on the Will save to disbelieve the programmed image effect.\n\nThis illusory duplicate lasts for 10 minutes, whereas the vanish effect on the user lasts only 5 rounds. Once the illusion effect ends, the discretion charm loses its powers and becomes a worthless, nonmagical piece of costume jewelry.",
+     "adjustments": {},
+     "descriptionOnly": "no path: vanish for 5 rounds and a programmed image for 10 minutes (+5 on others' saves to disbelieve when dropped within a minute)"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Dust of Hex Hiding": {
+  "data": {
+   "features": [
+    {
+     "name": "Dust of Hex Hiding",
+     "description": "This translucent dust warps harmful magical auras, making it difficult to discern cursed items from beneficial ones. Sprinkling the dust over a cursed magic item shields it from divination magic for 5 days. When identifying the item, a creature must exceed the item’s DC by 15 (instead of by 10) to determine whether the item is cursed. If a creature activates the curse while the item is under this effect, treat the curse’s caster level as 2 higher for the purpose of resisting spells such as remove curse and break enchantment.\n\nThe dust can also be scattered over a magical glyph, rune, or symbol to increase the DC to find and disable the trap by 5 for 5 days.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its numbers (the DC to identify a curse 15 over, caster level 2 higher against removal, +5 to the DC of a glyph) are the cursed item's and the trap's"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Efreeti Horns": {
+  "data": {
+   "features": [
+    {
+     "name": "Efreeti Horns",
+     "description": "The wearer of efreeti horns gains a +4 enhancement bonus to Wisdom. In addition, the wearer can spend 1 ki point as a full-round action to gain the effects of enlarge person (self only) or reduce person (self only) for 1 minute. These effects apply to the wearer regardless of her actual creature type.",
+     "adjustments": {
+      "abilityScores.wis": {
+       "value": 4,
+       "type": "enhancement"
+      },
+      "specialQuality": [
+       {
+        "name": "Efreeti Horns (enlarge person)",
+        "description": "enlarge person on itself for 1 minute, 1 ki point",
+        "active": false,
+        "adjustments": {
+         "size": 1,
+         "abilityScores.str": {
+          "value": 2,
+          "type": "size"
+         },
+         "abilityScores.dex": {
+          "value": -2,
+          "type": "size"
+         }
+        }
+       },
+       {
+        "name": "Efreeti Horns (reduce person)",
+        "description": "reduce person on itself for 1 minute, 1 ki point",
+        "active": false,
+        "adjustments": {
+         "size": -1,
+         "abilityScores.str": {
+          "value": -2,
+          "type": "size"
+         },
+         "abilityScores.dex": {
+          "value": 2,
+          "type": "size"
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "Erinyes Company Cloak": {
+  "data": {
+   "features": [
+    {
+     "name": "Erinyes Company Cloak",
+     "description": "This crimson cloak is trimmed with feathers taken from erinyes devils. Three times per day on command, the cloak transforms into a pair of black-feathered wings that grant the wearer a fly speed of 30 feet (average maneuverability) for 10 minutes. If the wearer is wearing Gray Maiden plate, its armor check penalty does not apply to the wearer’s Fly checks. In addition, the wearer gains a +2 resistance bonus on all saving throws.",
+     "adjustments": {
+      "savingThrowBonus": {
+       "value": 2,
+       "type": "resistance"
+      },
+      "specialQuality": {
+       "name": "Erinyes Company Cloak (wings)",
+       "description": "fly 30 feet (average) for 10 minutes",
+       "active": false,
+       "adjustments": {
+        "speed.fly": {
+         "value": 30,
+         "mode": "set"
+        },
+        "flyManeuverability": "average"
+       },
+       "charges": {
+        "total": 3,
+        "current": 3,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: Gray Maiden plate's check penalty does not apply to Fly"
+    }
+   ]
+  }
+ },
+ "Eye of the Mantis": {
+  "data": {
+   "features": [
+    {
+     "name": "Eye of the Mantis",
+     "description": "This 1-inch red marble statue depicts a tiny praying mantis. When the command word is uttered, the mantis comes to life and moves as its owner instructs, as per a sensor eye from a prying eyes spell. The mantis remains animated for up to 9 hours or until it returns to the bearer and replays what it saw, at which point it reverts to statue form for 1 day. If the mantis is destroyed while animate, it reverts to statue form.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Eye of the Mantis",
+       "description": "a sensor of prying eyes for up to 9 hours",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "First Aid Gloves": {},
+ "Gloves of Unfolding Wind": {},
+ "Golden Eagle Epaulets": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "skills.diplomacy.value": {
+       "value": 2,
+       "type": "competence"
+      },
+      "skills.{choice:skill}.value": {
+       "value": 2,
+       "type": "competence"
+      }
+     },
+     "sla": {
+      "spells": [
+       {
+        "name": "Bless",
+        "uses": 1
+       },
+       {
+        "name": "Sanctuary",
+        "uses": 1
+       }
+      ],
+      "casterLevel": 5,
+      "ability": "cha"
+     },
+     "name": "Golden Eagle Epaulets",
+     "description": "These decorative golden braids allow the wearer to cast bless and sanctuary each once per day. They also grant a +2 competence bonus on Diplomacy checks and checks for one other skill, depending on what branch of the Eagle Knights the epaulets are attuned to (Perception for the Steel Falcons, Ride for the Golden Legion, Swim for the Gray Corsairs, or Stealth for the Twilight Talons)."
+    }
+   ]
+  },
+  "choices": [
+   {
+    "id": "skill",
+    "kind": "skill",
+    "label": "its branch's skill",
+    "options": [
+     "perception",
+     "ride",
+     "swim",
+     "stealth"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "choices": {
+     "skill": "ride"
+    },
+    "expect": {
+     "skills.ride.value": 2,
+     "skills.diplomacy.value": 2
+    }
+   }
+  ]
+ },
+ "Goz Mask": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "savingThrowBonus[wind]": 4
+     },
+     "descriptionOnly": "no path: sees through fog and silt; one size larger against wind; water breathing 60 minutes a day in 10-minute increments",
+     "name": "Goz Mask",
+     "description": "Shortly after the Eye of Abendego began, the Storm Kindlers created enchanted masks to aid in the navigation of the often storm-lashed swamps. Today, many of these distinctive masks remain, now worn by humanoid chieftains and Koboto witch doctors. The masks are often defaced, with their original appearance twisted into monstrous or demonic visages. Their new owners refer to them as goz masks.\n\nA goz mask allows the wearer to see through fog, smoke, and other obscuring vapors as if they did not exist. This ability functions underwater as well, allowing the wearer to see through thick silt and other aquatic precipitates. Additionally, the wearer is treated as one size category larger and gains a +4 bonus on all saving throws made to resist the effects of wind. A goz mask allows its wearer to breathe water for 60 minutes per day—these minutes need not be consecutive, but must be expended in 10-minute increments."
+    }
+   ]
+  }
+ },
+ "Greathelm of the Mammoth Lord": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "melee": [
+       {
+        "name": "Gore",
+        "damage": "1d8",
+        "toHitAbility": "str",
+        "damageAbility": "str"
+       }
+      ],
+      "skills.handle animal.value[elephant-like creatures]": {
+       "value": 5,
+       "type": "competence"
+      },
+      "skills.ride.value[elephant-like creatures]": {
+       "value": 5,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "no path: the gore is 1d6 for a Small wearer and counts as magic and cold; +5 on wild empathy with elephant-like creatures; endure elements against cold; detect animals or plants and speak with animals for elephant-like creatures; beast shape III as a mammoth once a day",
+     "name": "Greathelm of the Mammoth Lord",
+     "description": "This hide helm is a powerful variant of the more common helm of the Mammoth Lord. Like its lesser incarnation, a greathelm of the Mammoth Lord is set with plates of ivory carved with runes, with a pair of tusks curving down either side of the wearer’s face for cheek guards. The helm’s tusks provide a gore attack dealing 1d8 points of damage for a Medium wearer (or 1d6 points of damage for a Small wearer) and count as magic and cold for the purpose of overcoming damage reduction. The greathelm of the Mammoth Lord also protects the wearer from cold environments as per endure elements.\n\nFurthermore, it provides a +5 competence bonus on Handle Animal, Ride, and wild empathy checks with elephants, mammoths, mastodons, and other elephant-like creatures. On command, the wearer can use detect animals or plants or speak with animals, but only to detect or communicate with elephant-like creatures. Once per day, the wearer can transform into a mammoth (treat as an mastodon) as beast shape III."
+    }
+   ]
+  }
+ },
+ "Helm of the Fanged Crown": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {},
+     "descriptionOnly": "no path: its bonuses are penalties against devils, devilbound creatures and infernal sorcerers, for 3 hours",
+     "sla": {
+      "spells": [
+       {
+        "name": "Heroism",
+        "uses": 1
+       }
+      ],
+      "casterLevel": 9,
+      "ability": "cha"
+     },
+     "name": "Helm of the Fanged Crown",
+     "description": "This Gray Maiden–style helm has an ornate crown-like pattern sculpted into its brow. The first such helms were created in the final days of Queen Ileosa’s reign for use by commanders in the organization, but her loyalists have had additional copies made in her honor since her fall from power, and many of the Erinyes Company proudly wear such helms today.\n\nA helm of the Fanged Crown allows its wearer to use heroism on herself once per day as a standard action. However, the spell’s bonuses act as penalties instead on attack rolls and skill checks against devils, devilbound creatures, and creatures with the infernal sorcerer bloodline, and on saving throws against effects generated by such creatures. Once activated, the effects last for 3 hours or until the helm is removed."
+    }
+   ]
+  }
+ },
+ "Ioun Spite Bracers": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {},
+     "descriptionOnly": "no path: steals an orbiting ioun stone within 30 feet (its owner's +4 to CMD) into one of four slots, whose bonuses it gets; a stone drained for magic missile is dull for 2d4 hours",
+     "name": "Ioun Spite Bracers",
+     "description": "These bracers find particular use by Aspis agents who often tangle with the Pathfinder Society. As a standard action, a creature wearing these bracers can attempt a steal combat maneuver check to nab any orbiting ioun stone within 30 feet, though the ioun stone’s owner receives a +4 circumstance bonus to her CMD. If the bracers’ wearer succeeds, the stolen ioun stone embeds itself in one of the bracers’ four available slots (each bracer has two). Embedded ioun stones provide their bonuses to the wearer and can be removed with a move action.\n\nAs a standard action, the wearer can temporarily drain the power of any ioun stone that is embedded in the bracers and isn’t dull gray, and can then channel that power to cast magic missile as a spell-like ability, firing three missiles at a target or targets up to 160 feet away. Drained ioun stones become dull gray for the next 2d4 hours."
+    }
+   ]
+  }
+ },
+ "Jar of Lightning": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {},
+     "descriptionOnly": "no path: thrown, 5d6 electricity and 1d6 splash; opened, a ball of 2d6 a round up to 10d6 (DC 15 Reflex half)",
+     "name": "Jar of Lightning",
+     "description": "This clear glass jar has a stone lid held fast against a leather sealing ring by a hinged metal clamp. A marble-sized orb of crackling electricity flits within the jar. A jar of lightning can be activated only once in one of two ways—it can be thrown, or it can be opened. In either case, once activated, the jar of lightning is expended.\n\nIf the jar is thrown, it behaves as a splash weapon that deals 5d6 points of electricity damage on a direct hit, and deals 1d6 points of electricity damage to adjacent targets as splash damage.\n\nWhen the jar is merely opened, the trapped sphere of lightning floats up and out of the jar to hover in the space in which it was released. When a creature or metal object enters the square in which the ball of lightning is floating, the ball detonates. If it detonates on the first round after its release, the ball of lightning deals 2d6 points of electricity damage to the creature or metal object that detonates it. This damage increases by 2d6 for each additional round after its release, until it reaches its maximum damage potential of 10d6 points of electricity damage on the fifth round. Creatures in adjacent squares take half this damage. If the ball of lightning hasn’t detonated by the end of the fifth round, it fades away harmlessly. Any creature damaged in this way can attempt a DC 15 Reflex save for half damage. An arrow shot into or through the square in which the ball hovers is sufficient to detonate the sphere."
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Lantern of Hidden Light": {},
+ "Liberator's Key": {},
+ "Maiden's Helm": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "skills.intimidate.value": {
+       "value": 5,
+       "type": "competence"
+      }
+     },
+     "sla": {
+      "spells": [
+       {
+        "name": "Command",
+        "uses": 3
+       }
+      ],
+      "casterLevel": 6,
+      "ability": "cha"
+     },
+     "name": "Maiden's Helm",
+     "description": "A maiden’s helm appears as the distinctive plate and plumed helm worn by the Gray Maidens. The helm imparts enhanced power and gravitas to the wearer’s voice, granting a +5 competence bonus on Intimidate checks. The wearer of a maiden’s helm can use command three times per day as a spell-like ability."
+    }
+   ]
+  }
+ },
+ "Maiden's Promise": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "saves.will[compromised loyalty]": {
+       "value": 1,
+       "type": "morale"
+      }
+     },
+     "descriptionOnly": "no path: within 30 feet of the other wearer; +1 morale on attacks against a creature threatening the other helpless; crushing despair for 1 minute if the other dies (DC 16 Will)",
+     "name": "Maiden's Promise",
+     "description": "Each pair of these lockets is made from a piece of jewelry from Castle Korvosa’s treasury that was split into two parts, each of which was fashioned into a necklace. When worn by two individuals, the lockets’ magic enhances their devotion to each other. Many former Gray Maidens cling to these lockets, distributed among Queen Ileosa’s forces during the final days of her reign, as a symbol of their sisterhood.\n\nWhen the wearers of linked maiden’s promise lockets are within 30 feet of each other, each gains a +1 morale bonus on Will saves against any effect that would compromise her loyalty to the other. If one wearer becomes helpless, the other gains a +1 morale bonus on attack rolls against any creature threatening the helpless wearer. If one wearer dies, the other must succeed at a DC 16 Will save or suffer the effects of crushing despair for 1 minute."
+    }
+   ]
+  }
+ },
+ "Mantis Embrace": {},
+ "Mask of the Mantis": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "specialQuality": {
+       "name": "Mask of the Mantis (darkvision)",
+       "description": "darkvision 60 feet for 30 minutes, a charge",
+       "active": false,
+       "adjustments": {
+        "senses.darkvision": 60
+       }
+      },
+      "defensiveAbilities": {
+       "name": "Mask of the Mantis (perception)",
+       "description": "+5 competence bonus on Perception for 30 minutes, a charge",
+       "active": false,
+       "adjustments": {
+        "skills.perception.value": {
+         "value": 5,
+         "type": "competence"
+        }
+       }
+      }
+     },
+     "descriptionOnly": "no path: 3 charges a day shared by its effects, see invisibility and deathwatch too",
+     "name": "Mask of the Mantis",
+     "description": "A mask of the mantis is the traditional headgear of the Red Mantis assassin—a magical helm that evokes the eerie visage of a praying mantis. Designed both to mask the wearer’s identity while on a job and to enhance the wearer’s ferocious appearance, a mask of the mantis has 3 daily charges that can be used to gain additional bonuses. The wearer can spend a charge to gain darkvision to a range of 60 feet, the effects of see invisibility, the effects of deathwatch, or a +5 competence bonus on Perception checks. Once a charge is spent, the effect granted persists for 30 minutes before fading. Multiple effects can be active simultaneously. Charges expended from the mask replenish automatically in 24 hours."
+    }
+   ]
+  }
+ },
+ "Mountainshaper's Girdle": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "abilityScores.str": {
+       "value": 4,
+       "type": "enhancement"
+      }
+     },
+     "descriptionOnly": "no path: stone shape (or shape metal of one-tenth) for 1 ki point",
+     "name": "Mountainshaper's Girdle",
+     "description": "This wide belt grants the wearer a +4 enhancement bonus to Strength. In addition, the wearer can spend 1 ki point to use stone shape. When he uses this ability, he can instead choose to shape metal, but he can affect only one-tenth as much material. To shape a usable weapon out of metal or stone, the wearer must succeed at a Craft (weapons) check. Items created in this way can never be of masterwork quality."
+    }
+   ]
+  }
+ },
+ "Sterling Salt": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {},
+     "descriptionOnly": "no path: a spell's physical damage is good and silver; a silver-hurt creature's –1 on its save",
+     "name": "Sterling Salt",
+     "description": "This coarse-grained salt is flecked with bands of silver running through each crystal. A spellcaster can include this salt as a material component when casting a spell, even if the spell does not normally require material components. Any bludgeoning, slashing, or piercing damage dealt by a spell enhanced by sterling salt is treated as good and silver for the purpose of overcoming damage reduction and suppressing regeneration, in addition to its normal type. If a creature that is adversely affected by silver (such as a devil or lycanthrope) is affected by a spell augmented by sterling salt, that creature takes a –1 penalty on its saving throw to resist or negate the effects of the spell (if a saving throw is allowed)."
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Subtle Slippers": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "skills.stealth.value": {
+       "value": 5,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "no path: pass without trace",
+     "description": "A pair of subtle slippers conceal their wearer’s passage, leaving no footprints or scent trail, as per the spell pass without trace, regardless of terrain. They also grant the wearer a +5 competence bonus on Stealth checks.",
+     "name": "Subtle Slippers"
+    },
+    {
+     "adjustments": {},
+     "descriptionOnly": "no path: once a day +5 competence on Stealth to four others within 30 feet for 1 hour",
+     "name": "Subtle Slippers",
+     "description": "These worn, shapeless leather slippers magically shrink or enlarge to fit any foot placed within, and are as comfortable as a wellbroken- in pair of boots. When worn by a halfling, the slippers fade from view almost entirely, manifesting as strips of soft leather wound around the ankles so as to allow the halfling to enjoy the comforts of being barefoot while still wearing them.\n\nA pair of subtle slippers conceal their wearer’s passage, leaving no footprints or scent trail, as per the spell pass without trace, regardless of terrain. They also grant the wearer a +5 competence bonus on Stealth checks. Once per day as a standard action, a character wearing subtle slippers can select up to four other creatures within 30 feet to gain a +5 competence bonus on Stealth checks. This bonus lasts for 1 hour, but is suppressed for any creature who moves more than 30 feet away from the character wearing the slippers. If that creature returns to a position within 30 feet of the wearer of the slippers before the effect’s duration expires, the bonus reactivates for that character. The effect ends at once for all affected if the wearer of the slippers removes the footwear, is knocked unconscious, or is killed."
+    }
+   ]
+  }
+ },
+ "Swordlord's Cloak": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "savingThrowBonus": {
+       "value": "{choice:grade}",
+       "type": "resistance"
+      }
+     },
+     "description": "A swordlord’s cloak acts as a cloak of resistance.",
+     "name": "Swordlord's Cloak"
+    },
+    {
+     "adjustments": {
+      "ac": {
+       "value": "{choice:grade}",
+       "type": "insight",
+       "if": "Defensive Parry"
+      }
+     },
+     "name": "Swordlord's Cloak",
+     "description": "This exotic, fur-trimmed cloak is decorated with golden filigree. In addition to offering magical protection, the cloak guides a skilled wearer’s blade to block attacks. Such cloaks are often commissioned by Aldori Academy graduates when they attain swordlord status.\n\nA swordlord’s cloak acts as a cloak of resistance. In addition, whenever the wearer is benefiting from the defensive parry class feature, he receives an insight bonus to his AC equal to the cloak’s resistance bonus."
+    }
+   ]
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its bonus",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "choices": {
+     "grade": "2"
+    },
+    "item": {
+     "grade": "2"
+    },
+    "expect": {
+     "savingThrowBonus": 2
+    }
+   }
+  ]
+ },
+ "Tiller's Pendant": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "skills.disguise.value": {
+       "value": 4,
+       "type": "competence"
+      },
+      "skills.stealth.value": {
+       "value": 4,
+       "type": "competence"
+      }
+     },
+     "sla": {
+      "spells": [
+       {
+        "name": "Goodberry",
+        "uses": 1
+       }
+      ],
+      "casterLevel": 3,
+      "ability": "cha"
+     },
+     "name": "Tiller's Pendant",
+     "description": "This cluster of emeralds attached to a delicate golden clasp is arranged in the likeness of a fivepetaled blossom. Regardless of how it is worn, it does not take up an item slot. As long as the pendant is visible on the wearer’s person, it grants a +4 competence bonus on Disguise and Stealth checks to the wearer. In addition, once per day when the command word is spoken, the emeralds take on the appearance of a living flower, gaining the ability to magically imbue 2d4 freshly picked berries so that each can provide a meal and cure 1 point of damage when eaten, as per goodberry."
+    }
+   ]
+  }
+ },
+ "Traveling Master's Turban": {},
+ "Wayfinder of Hidden Strength": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {},
+     "descriptionOnly": "no path: once a day its ioun stone's shape gives a short resonance: +1d6 to +1d10+2 on a failed save, two dice on a d20 roll, temporary hit points of its price / 1,000 (25 at most) for 1 hour, +2d4 to +4d4 on a failed skill check, or 1d4 or 1d6 ability damage healed",
+     "name": "Wayfinder of Hidden Strength",
+     "description": "This wayfinder is made of heat-treated bronze that seems to warp and shimmer in the light. It contains a single slot to store an ioun stone (Pathfinder RPG Ultimate Equipment 305), and the wayfinder's construction allows the bearer to overtax the ioun stone’s magical properties once per day to create a special, short-term resonance effect based on the stone’s shape. This process suppresses any other resonance effects the ioun stone might grant for 24 hours. The ioun stone is especially fragile during this time, crumbling to pieces if removed from the wayfinder of hidden strength before the 24-hour period has ended.\n\n**Ellipsoid**: As an immediate action, the bearer can roll 1d6 after failing a saving throw against a spell or spell-like ability and add the result to the saving throw retroactively; if the bonus is high enough to turn the failure into a success, the save is successful. The bearer instead rolls 1d8+1 if the slotted ioun stone costs between 10,000 and 30,000 gp, or 1d10+2 if the ioun stone costs more than 30,000 gp.\n\n**Prism**: As a free action before attempting any d20 roll, the bearer can roll two dice and choose which result to use.\n\n**Rhomboid**: As a swift action, the bearer gains a number of temporary hit points equal to the slotted ioun stone’s market price divided by 1,000 (maximum 25 temporary hit points). These temporary hit points last 1 hour.\n\n**Sphere**: As an immediate action, the bearer can roll 2d4 after failing a skill check and add the result to the check retroactively; if the bonus is high enough to turn the failure into a success, the check is successful. The bearer instead rolls 3d4 if the slotted ioun stone costs between 10,000 gp and 30,000 gp, or 4d4 if the ioun stone costs more than 30,000 gp.\n\n**Spindle**: As a full-round action, the bearer can restore 1d4 points of ability damage to one of her ability scores. If the slotted ioun stone costs more than 15,000 gp, she instead restores 1d6 points of ability damage."
+    }
+   ]
+  }
+ },
+ "Wayfinder, Ebon": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "senses.darkvision": 60
+     },
+     "descriptionOnly": "no path: darkvision ends with two ioun stones in it",
+     "sla": {
+      "spells": [
+       {
+        "name": "Darkness",
+        "uses": 1
+       }
+      ],
+      "casterLevel": 5,
+      "ability": "cha"
+     },
+     "name": "Wayfinder, Ebon",
+     "description": "Favored by Pathfinders exploring dark and dangerous locales, the exterior of this wayfinder is constructed of panels of darkwood with ebony inlays. The panels slide apart to reveal platinum meshwork capable of holding one or two ioun stones. An ebon wayfinder grants the bearer darkvision with a range of 60 feet, and with a command word it can create darkness (as per the spell) once per day, centered on itself.\n\nWhen one ioun stone is slotted into the device, its darkness ability no longer functions. When a second stone is placed in it, the darkvision ability no longer functions."
+    }
+   ]
+  }
+ },
+ "Wayfinder, Shining": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {},
+     "descriptionOnly": "no path: a wayfinder's light; detect evil points to the nearest evil within 60 feet; only for a good creature",
+     "sla": {
+      "spells": [
+       {
+        "name": "Detect Evil"
+       },
+       {
+        "name": "Protection from Evil",
+        "uses": 1
+       }
+      ],
+      "casterLevel": 3,
+      "ability": "cha"
+     },
+     "name": "Wayfinder, Shining",
+     "description": "A shining wayfinder appears as a polished silver compass. In addition to the usual functions of a wayfinder (including the ability to create light) a shining wayfinder can be used to cast detect evil—when so used, its needle points not to the north but rather to the nearest source of evil within 60 feet. Once per day, a shining wayfinder can be used to cast protection from evil upon the wayfinder’s bearer. A shining wayfinder functions only for a creature that is good-aligned. When held by an evil creature, the shining wayfinder’s needle spins in a frantic circle. When held by any creature that is both nonevil and nongood, the needle does not point to anything in particular (not even to the north)."
+    }
+   ]
+  }
+ },
+ "Wayfinder, Vanishing": {},
+ "Whispering Shell": {},
+ "Zoic Fetish": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "ac[animals]": {
+       "value": 1,
+       "type": "insight"
+      }
+     },
+     "descriptionOnly": "no path: +4 insight on wild empathy; dominate animal once a day on an animal of its kind",
+     "name": "Zoic Fetish",
+     "description": "Originally invented by shamans of the Kellid tribes of the Realms of the Mammoth Lords, zoic fetishes have spread throughout the Inner Sea region and are much sought after in any area where dangerous animals dwell. Each zoic fetish looks different, but is essentially a small fetish made from bone, branches, grass, and twine crafted into one of several shapes—a mammal, a bird, a reptile, an amphibian, or a fish.\n\nAs long as a creature carries a zoic fetish, it is somewhat protected against attacks from animals, gaining a +1 insight bonus to AC against all animals. In addition, possession of a zoic fetish grants a +4 insight bonus on wild empathy checks. Finally, once per day, the wielder can present a zoic fetish to an animal of the same classification as the fetish (amphibian, bird, fish, mammal, or reptile) to use dominate animal on that creature."
+    }
+   ]
+  }
+ }
+}

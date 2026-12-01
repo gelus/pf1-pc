@@ -1,0 +1,124 @@
+{
+ "id": "item/wondrous/bastion-crown",
+ "kind": "item",
+ "name": "Bastion Crown",
+ "source": {
+  "book": "heroes-of-the-high-court",
+  "page": "30",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Bastion%20Crown"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Bastion Crown**\n\n**Source** Heroes of the High Court pg. 30\n**Aura** faint conjuration and conjuration; **CL** 5th\n**Slot** head; **Price** 4,500 gp; **Weight** 2 lbs.\n**Description**\nOften worn by paranoid rulers, this simple iron crown is thick and heavy. The wearer is immune to ninja, rogue, and slayer talents that add effects to a sneak attack, such as bleeding attack or crippling strike, though the wearer takes the extra damage from sneak attacks as normal. In addition, the wearer gains a +4 insight bonus on saving throws against death effects and an assassin’s death attack ability. Finally, the wearer can cast neutralize poison on himself once per day, using the caster level of the item for any caster level check required.\n**Construction**\n**Requirements** Craft Wondrous Item, death ward, neutralize poison, stoneskin; **Cost** 2,250 gp\n",
+ "facts": {
+  "price": "4,500 gp",
+  "weight": "2 lbs.",
+  "aura": "faint conjuration and conjuration",
+  "cl": "5th",
+  "slot": "head",
+  "requirements": "Craft Wondrous Item, death ward, neutralize poison, stoneskin",
+  "cost": "2,250 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Bastion Crown",
+   "price": 4500.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 4500,
+  "weight": 2,
+  "slot": "head",
+  "casterLevel": 5,
+  "aura": "faint conjuration and conjuration",
+  "features": [
+   {
+    "name": "Bastion Crown",
+    "description": "Often worn by paranoid rulers, this simple iron crown is thick and heavy. The wearer is immune to ninja, rogue, and slayer talents that add effects to a sneak attack, such as bleeding attack or crippling strike, though the wearer takes the extra damage from sneak attacks as normal. In addition, the wearer gains a +4 insight bonus on saving throws against death effects and an assassin’s death attack ability. Finally, the wearer can cast neutralize poison on himself once per day, using the caster level of the item for any caster level check required.",
+    "adjustments": {
+     "savingThrowBonus[death effects]": {
+      "value": 4,
+      "type": "insight"
+     },
+     "savingThrowBonus[death attack]": {
+      "value": 4,
+      "type": "insight"
+     },
+     "spellLikeAbilities.bastion crown": {
+      "name": "Bastion Crown",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Neutralize Poison",
+          "school": "conjuration",
+          "subSchool": "healing",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "M/DF"
+          ],
+          "range": "touch",
+          "target": "creature or object of up to 1 cu. ft./level touched",
+          "duration": "instantaneous or 10 min./level",
+          "savingThrow": "Will negates (harmless, object)",
+          "spellResistance": true,
+          "description": "You detoxify any sort of venom in the creature or object touched. If the target is a creature, you must make a caster level check (1d20 + caster level) against the DC of each poison affecting the target. Success means that the poison is neutralized. A cured creature suffers no additional effects from the poison, and any temporary effects are ended, but the spell does not reverse instantaneous effects, such as hit point damage, temporary ability damage, or effects that don't go away on their own.\n\nThis spell can instead neutralize the poison in a poisonous creature or object for 10 minutes per level, at the caster's option. If cast on a creature, the creature receives a Will save to negate the effect.\n# Neutralize Poison, Greater\n**Source** Dirty Tactics Toolbox pg. 28\n**School** conjuration (healing); **Level** alchemist 6, bard 6, cleric 6, druid 5, hunter 5, inquisitor 6, investigator 6, oracle 6, skald 6, warpriest 6, witch 6\n### Casting\n**Casting Time** 1 standard action\n**Components** V, S, M/DF (a lump of charcoal)\n### Effect\n**Range** touch\n**Target** creature or object of up to 1 cu. ft./level touched\n**Duration** instantaneous or 1 hour/level (D)\n**Saving Throw** Will negates (harmless, object); **Spell Resistance** yes (harmless, object)\n### Description\nThis spell functions as neutralize poison, except as noted here. You automatically succeed at all caster level checks to neutralize any poisons affecting the target creature. The spell also reverses all instantaneous or permanent effects caused by poisons, such as temporary ability damage or permanent ability drain (it does not heal ability drain caused by anything other than poison, however). If you use the spell to neutralize the poison in a poisonous creature or object, the duration is 1 hour per level rather than 10 minutes per level. If the spell is cast on a creature, the creature can negate the effect by succeeding at a Will saving throw.\n\n |",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.bastion crown.casterLevel": 5
+    },
+    "descriptionOnly": "immune to talents that add effects to a sneak attack (bleeding attack, crippling strike), which the table judges; neutralize poison only on itself"
+   }
+  ]
+ }
+}

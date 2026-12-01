@@ -1,0 +1,72 @@
+{
+ "Cloak of Moral Refraction": {
+  "data": {
+   "features": [
+    {
+     "name": "Cloak of Moral Refraction",
+     "description": "The cloak of moral refraction has long been a tool of the riftwardens— mystics who charge themselves with maintaining cosmic balance and closing extraplanar portals throughout the multiverse. The shimmering fabric of this light silver-and-red cloak never dirties or wrinkles, and when laid out flat, the cloak reflects light nearly as well as a mirror.\n\nA fully charged cloak of moral refraction has 3 charges— charges used are automatically renewed at a rate of 1 charge per day at dawn. The wearer may use the cloak to expend these charges and create the following effects.\n- 1 charge: Dispel an ongoing spell with an alignment descriptor, as the third function of dispel chaos/evil/good/law.\n- 2 charges: Ready an action to counter a spell or spell-like ability with an alignment descriptor. The effect is automatically countered, and no caster level check is required. The charges are expended only after countering a spell or spell-like ability. If you ready this action but it is not triggered, the charges are not expended.\n- 3 charges: As an immediate action, counter a spell or spell-like ability cast by an outsider with an alignment subtype. The effect is automatically countered, and no caster level check is required. In addition, the outsider must succeed at a DC 20 Will save or be banished back to its home plane, as banishment. An outsider with more than 26 Hit Dice is unaffected by the banishment effect.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Cloak of Moral Refraction",
+       "description": "dispel an alignment spell (1), counter one (2), counter an outsider's and banish it (3, Will DC 20)",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 3,
+        "current": 3,
+        "per": "day",
+        "label": "charges"
+       }
+      }
+     },
+     "descriptionOnly": "no path: a charge a day back at dawn; its DC is the outsider's"
+    }
+   ]
+  }
+ },
+ "Dimensional Acid": {
+  "data": {
+   "features": [
+    {
+     "name": "Dimensional Acid",
+     "description": "The acid in this flask burns not through matter, but through space itself, creating a temporary extradimensional pit wherever it touches. A flask of dimensional acid can be thrown as a splash weapon with a range increment of 10 feet. Alternatively, it can be used as a special component when casting the snare spell. Instead of the spell’s usual effect, the creature that triggers the modified snare is treated as if it had taken a direct hit from the dimensional acid.\n\nDimensional acid comes in a number of varieties.\n\nBasic Pit: This acid creates a pit, as the create pit spell, where it lands. Faint conjuration; CL 3rd; Craft Wondrous Item, create pit.\nCorrosive Pit: This acid affects matter as well, creating an acid pit where it lands. Faint conjuration; CL 7th; Craft Wondrous Item, acid pit.\nJagged Pit: This acid creates a spiked pit spell where it lands. Moderate conjuration; CL 5th; Craft Wondrous Item, spiked pit.\nLiving Pit: This acid burns into a living dimension, creating a hungry pit where it lands. Moderate conjuration; CL 9th; Craft Wondrous Item, hungry pit.",
+     "adjustments": {}
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Eye of Brokerage": {
+  "data": {
+   "features": [
+    {
+     "name": "Eye of Brokerage",
+     "description": "This golden, eye-shaped amulet is relatively unassuming save for the stunning diamond in the center of the piece. An eye of brokerage grants the wearer additional prowess while bartering with merchants and otherwise making deals. The wearer gains a +5 competence bonus on Appraise checks and on Sense Motive checks to avoid being bluffed. In addition, once per day, the wearer can hold the eye of brokerage to one of her eyes for up to 7 rounds to determine whether up to seven creatures within 40 feet are lying (Will DC 16 negates), as discern lies.",
+     "adjustments": {
+      "skills.appraise.value": {
+       "value": 5,
+       "type": "competence"
+      },
+      "skills.sense motive.value[avoid being bluffed]": {
+       "value": 5,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "discern lies for up to 7 rounds on up to seven creatures within 40 feet (Will DC 16)",
+     "sla": {
+      "spells": [
+       {
+        "name": "Discern Lies",
+        "uses": 1
+       }
+      ],
+      "casterLevel": 9,
+      "ability": "wis"
+     }
+    }
+   ]
+  }
+ },
+ "Gauntlets of the Unchained": {},
+ "Liar's Robe": {}
+}

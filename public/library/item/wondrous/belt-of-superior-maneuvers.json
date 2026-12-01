@@ -1,0 +1,91 @@
+{
+ "id": "item/wondrous/belt-of-superior-maneuvers",
+ "kind": "item",
+ "name": "Belt of Superior Maneuvers",
+ "source": {
+  "book": "advanced-class-guide",
+  "page": "226",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Belt%20of%20Superior%20Maneuvers1"
+ },
+ "schemaVersion": 1,
+ "text": "**Belt of Superior Maneuvers**\n\n**Source** Advanced Class Guide pg. 226\n**Aura** faint evocation; **CL** 5th\n**Slot** belt; **Price** 2,000 gp ( +1), 8,000 gp ( +2), 18,000 gp ( +3), 32,000 gp ( +4), 50,000 gp ( +5); **Weight** —\n**Description**\nThis thin, black canvas belt is typically tied loosely about the waist to secure a robe, kimono, or martial artist’s dobok. Three times per day as a free action, the wearer can select a combat maneuver and receive an enhancement bonus of +1 to +5 on combat maneuver checks for this combat maneuver and a +1 to +5 bonus to CMD when defending against this maneuver for 1 round. Additionally, when worn by a brawler, the belt grants one additional use of her martial flexibility class feature each day.\n**Construction**\n**Requirements** Craft Wondrous Item, divine favor, creator's caster level must be at least triple the belt's bonus; **Cost** 1,000 gp (+1), 4,000 gp (+2), 9,000 gp (+3), 16,000 gp (+4), 25,000 gp (+5)\n",
+ "facts": {
+  "price": "2,000 gp ( +1), 8,000 gp ( +2), 18,000 gp ( +3), 32,000 gp ( +4), 50,000 gp ( +5)",
+  "weight": "—",
+  "aura": "faint evocation",
+  "cl": "5th",
+  "slot": "belt",
+  "requirements": "Craft Wondrous Item, divine favor, creator's caster level must be at least triple the belt's bonus",
+  "cost": "1,000 gp (+1), 4,000 gp (+2), 9,000 gp (+3), 16,000 gp (+4), 25,000 gp (+5)"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "item": {
+    "grade": "1"
+   },
+   "name": "Belt of Superior Maneuvers +1",
+   "price": 2000
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "weight": 0,
+  "slot": "belt",
+  "casterLevel": 5,
+  "aura": "faint evocation",
+  "grades": {
+   "1": {
+    "price": 2000,
+    "weight": 0
+   },
+   "2": {
+    "price": 8000,
+    "weight": 0
+   },
+   "3": {
+    "price": 18000,
+    "weight": 0
+   },
+   "4": {
+    "price": 32000,
+    "weight": 0
+   },
+   "5": {
+    "price": 50000,
+    "weight": 0
+   }
+  },
+  "features": [
+   {
+    "name": "Belt of Superior Maneuvers",
+    "description": "This thin, black canvas belt is typically tied loosely about the waist to secure a robe, kimono, or martial artist’s dobok. Three times per day as a free action, the wearer can select a combat maneuver and receive an enhancement bonus of +1 to +5 on combat maneuver checks for this combat maneuver and a +1 to +5 bonus to CMD when defending against this maneuver for 1 round. Additionally, when worn by a brawler, the belt grants one additional use of her martial flexibility class feature each day.",
+    "adjustments": {
+     "extraUses.martial flexibility": 1,
+     "specialAttack": {
+      "name": "Belt of Superior Maneuvers",
+      "description": "+1 to +5 enhancement bonus on combat maneuver checks of one maneuver and to CMD against it, for 1 round",
+      "active": false,
+      "adjustments": {
+       "cmb": {
+        "value": "{choice:grade}",
+        "type": "enhancement"
+       },
+       "cmd": {
+        "value": "{choice:grade}",
+        "type": "enhancement"
+       }
+      },
+      "charges": {
+       "total": 3,
+       "current": 3,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    },
+    "descriptionOnly": "no path: its bonus is on the one maneuver picked in play as it is used"
+   }
+  ]
+ }
+}

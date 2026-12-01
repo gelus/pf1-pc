@@ -1,0 +1,124 @@
+{
+ "id": "item/wondrous/explorers-pith-helmet",
+ "kind": "item",
+ "name": "Explorer's Pith Helmet",
+ "source": {
+  "book": "magical-marketplace",
+  "page": "13",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Explorer's%20Pith%20Helmet"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Explorer's Pith Helmet**\n\n**Source** Magical Marketplace pg. 13\n**Aura** faint abjuration; **CL** 1st\n**Slot** head; **Price** 3,200 gp; **Weight** 1 lb.\n**Description**\nThis colonial-style helmet protects the wearer from jungle nuisances. The wearer is affected by a constant endure elements effect (as the spell, hot weather only) and gains a +4 competence bonus on saving throws against the distraction ability of swarms. In addition, once per day the wearer can conjure an invisible porter that acts as either a floating disk or an unseen servant (wearer’s choice).\n**Construction**\n**Requirements** Craft Wondrous Item, endure elements, floating disk, hide from animals, unseen servant; **Cost** 1,600 gp\n",
+ "facts": {
+  "price": "3,200 gp",
+  "weight": "1 lb.",
+  "aura": "faint abjuration",
+  "cl": "1st",
+  "slot": "head",
+  "requirements": "Craft Wondrous Item, endure elements, floating disk, hide from animals, unseen servant",
+  "cost": "1,600 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Explorer's Pith Helmet",
+   "price": 3200.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 3200,
+  "weight": 1,
+  "slot": "head",
+  "casterLevel": 1,
+  "aura": "faint abjuration",
+  "features": [
+   {
+    "name": "Explorer's Pith Helmet",
+    "description": "This colonial-style helmet protects the wearer from jungle nuisances. The wearer is affected by a constant endure elements effect (as the spell, hot weather only) and gains a +4 competence bonus on saving throws against the distraction ability of swarms. In addition, once per day the wearer can conjure an invisible porter that acts as either a floating disk or an unseen servant (wearer’s choice).",
+    "adjustments": {
+     "savingThrowBonus[swarm distraction]": {
+      "value": 4,
+      "type": "competence"
+     },
+     "spellLikeAbilities.explorer's pith helmet": {
+      "name": "Explorer's Pith Helmet",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Floating Disk",
+          "school": "evocation",
+          "descriptors": [
+           "force"
+          ],
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "M"
+          ],
+          "range": "close (25 ft. + 5 ft./2 levels)",
+          "target": "3-ft.-diameter disk of force",
+          "duration": "1 hour/level",
+          "savingThrow": "none",
+          "spellResistance": false,
+          "description": "You create a slightly concave, circular plane of force that follows you about and carries loads for you. The disk is 3 feet in diameter and 1 inch deep at its center. It can hold 100 pounds of weight per caster level. If used to transport a liquid, its capacity is 2 gallons. The disk floats approximately 3 feet above the ground at all times and remains level. It floats along horizontally within spell range and will accompany you at a rate of no more than your normal speed each round. If not otherwise directed, it maintains a constant interval of 5 feet between itself and you. The disk winks out of existence when the spell duration expires. The disk also winks out if you move beyond its range or try to take the disk more than 3 feet away from the surface beneath it. When the disk winks out, whatever it was supporting falls to the surface beneath it.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         },
+         {
+          "name": "Unseen Servant",
+          "school": "conjuration",
+          "subSchool": "creation",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "M"
+          ],
+          "range": "close (25 ft. + 5 ft./2 levels)",
+          "target": "one invisible, mindless, shapeless servant",
+          "duration": "1 hour/level",
+          "savingThrow": "none",
+          "spellResistance": false,
+          "description": "An unseen servant is an invisible, mindless, shapeless force that performs simple tasks at your command. It can run and fetch things, open unstuck doors, and hold chairs, as well as clean and mend. The servant can perform only one activity at a time, but it repeats the same activity over and over again if told to do so as long as you remain within range. It can open only normal doors, drawers, lids, and the like. It has an effective Strength score of 2 (so it can lift 20 pounds or drag 100 pounds). It can trigger traps and such, but it can exert only 20 pounds of force, which is not enough to activate certain pressure plates and other devices. It can't perform any task that requires a skill check with a DC higher than 10 or that requires a check using a skill that can't be used untrained. This servant cannot fly, climb, or even swim (though it can walk on water). Its base speed is 15 feet.\n\nThe servant cannot attack in any way; it is never allowed an attack roll. It cannot be killed, but it dissipates if it takes 6 points of damage from area attacks. (It gets no saves against attacks.) If you attempt to send it beyond the spell's range (measured from your current position), the servant ceases to exist.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.explorer's pith helmet.casterLevel": 1
+    },
+    "descriptionOnly": "floating disk or unseen servant, one of them once a day; no path: endure elements in hot weather"
+   }
+  ]
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "id": "item/wondrous/harborwing-cloak",
+ "kind": "item",
+ "name": "Harborwing Cloak",
+ "source": {
+  "book": "merchants-manifest",
+  "page": "22",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Harborwing%20Cloak"
+ },
+ "schemaVersion": 1,
+ "text": "**Harborwing Cloak**\n\n**Source** Merchant's Manifest pg. 22\n**Aura** faint transmutation; **CL** 3rd\n**Slot** shoulders; **Price** 5,200 gp; **Weight** 1 lb.\n**Description**\nThis white-hooded cloak is trimmed with seagull feathers. The cloak billows in the slightest breeze, and when the hood is drawn over the wearer’s head, the cloak repels rainwater and seaspray, keeping the wearer dry. Harborwing cloaks were made by Varisian mystery cultists (and put to less-sacred uses by Sczarni bandits) for centuries before Magnimar’s founding, though they are used more widely today. Many who worship Ylimancha, empyreal lord of coastal waters, fisherfolk, and flying creatures, wear these cloaks.\n\nThree times per day, whenever the wearer of this cloak falls more than 5 feet, she can spend an immediate action to gain the benefits of feather fall. In addition, once per day, the wearer can command the cloak as a standard action to become a sheet of rippling, flowing water, causing attacks against her to take a 20% miss chance. While the cloak is in this liquid-like state, the wearer can use the Stealth skill to hide in rainy conditions (or similar areas, such as the spray of a waterfall) even if she is being observed, and she gains a +5 circumstance bonus on Stealth checks in such conditions. This effect lasts for 3 minutes, and the duration need not be used all at once, but it must be used in 1-minute increments.\n**Construction**\n**Requirements** Craft Wondrous Item, create water, feather fall, invisibility, creator must worship Ylimancha; **Cost** 2,600 gp\n",
+ "facts": {
+  "price": "5,200 gp",
+  "weight": "1 lb.",
+  "aura": "faint transmutation",
+  "cl": "3rd",
+  "slot": "shoulders",
+  "requirements": "Craft Wondrous Item, create water, feather fall, invisibility, creator must worship Ylimancha",
+  "cost": "2,600 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Harborwing Cloak",
+   "price": 5200.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 5200,
+  "weight": 1,
+  "slot": "shoulders",
+  "casterLevel": 3,
+  "aura": "faint transmutation",
+  "features": [
+   {
+    "name": "Harborwing Cloak",
+    "description": "This white-hooded cloak is trimmed with seagull feathers. The cloak billows in the slightest breeze, and when the hood is drawn over the wearer’s head, the cloak repels rainwater and seaspray, keeping the wearer dry. Harborwing cloaks were made by Varisian mystery cultists (and put to less-sacred uses by Sczarni bandits) for centuries before Magnimar’s founding, though they are used more widely today. Many who worship Ylimancha, empyreal lord of coastal waters, fisherfolk, and flying creatures, wear these cloaks.\n\nThree times per day, whenever the wearer of this cloak falls more than 5 feet, she can spend an immediate action to gain the benefits of feather fall. In addition, once per day, the wearer can command the cloak as a standard action to become a sheet of rippling, flowing water, causing attacks against her to take a 20% miss chance. While the cloak is in this liquid-like state, the wearer can use the Stealth skill to hide in rainy conditions (or similar areas, such as the spray of a waterfall) even if she is being observed, and she gains a +5 circumstance bonus on Stealth checks in such conditions. This effect lasts for 3 minutes, and the duration need not be used all at once, but it must be used in 1-minute increments.",
+    "adjustments": {
+     "specialQuality": [
+      {
+       "name": "Harborwing Cloak (feather fall)",
+       "description": "feather fall on falling more than 5 feet",
+       "charges": {
+        "total": 3,
+        "current": 3,
+        "per": "day",
+        "label": "uses"
+       }
+      },
+      {
+       "name": "Harborwing Cloak (water)",
+       "description": "rippling water for 3 minutes a day in 1-minute increments: 20% miss chance, Stealth in rain while observed with +5 circumstance",
+       "active": false,
+       "adjustments": {
+        "concealment": 20,
+        "skills.stealth.value[rainy conditions]": {
+         "value": 5,
+         "type": "circumstance"
+        }
+       }
+      }
+     ]
+    },
+    "descriptionOnly": "its water form for 3 minutes a day"
+   }
+  ]
+ }
+}

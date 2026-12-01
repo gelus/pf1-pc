@@ -1,0 +1,737 @@
+{
+ "Brown Thorny Ioun Stone": {
+  "data": {
+   "features": [
+    {
+     "name": "Thorny Ioun Stone",
+     "description": "Used by warriors of ancient Azlant, these strangely shaped ioun stones are popular with combat-savvy members of the Pathfinder Society. These variant ioun stones resemble a thorny sphere—each possesses a circular shape with dozens of needle-like points jutting out. Each type of stone is a different color and grants its wearer a +2 competence bonus on checks for a specific combat maneuver. All varieties of thorny ioun stone have the same price and cost.\n\nThis ioun stone grants a +2 competence bonus on trip attempts.\n**Resonance**\nGrants the bearer the benefit of either the Acrobatic or the Athletic feat. The feat varies by individual ioun stone, and each is equally likely (50% chance).\n\nThe flawed version of a thorny ioun stone of any type functions as the normal version, but the wearer also takes a -2 penalty to CMD against the corresponding type of combat maneuver check.\n**Resonance**\nGrants the bearer the benefit of either the Acrobatic or the Athletic feat. The feat varies by individual ioun stone, and each is equally likely (50% chance).\n\nA cracked thorny ioun stone provides a +1 competence bonus on its corresponding type of combat maneuver check.\n**Resonance**\nGrants the bearer the benefit of either the Acrobatic or the Athletic feat. The feat varies by individual ioun stone, and each is equally likely (50% chance).",
+     "adjustments": {
+      "{choice:grade}": {
+       "normal": {
+        "cmb[trip]": {
+         "value": 2,
+         "type": "competence"
+        }
+       },
+       "flawed": {
+        "cmb[trip]": {
+         "value": 2,
+         "type": "competence"
+        },
+        "cmd[trip]": -2
+       },
+       "cracked": {
+        "cmb[trip]": {
+         "value": 1,
+         "type": "competence"
+        }
+       }
+      }
+     },
+     "descriptionOnly": "no path: its resonance in a wayfinder (Acrobatic or Athletic, 50% chance each) is the stone's own, told here"
+    }
+   ]
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its kind",
+    "options": [
+     "normal",
+     "flawed",
+     "cracked"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "item": {
+     "grade": "flawed"
+    },
+    "choices": {
+     "grade": "flawed"
+    },
+    "expect": {}
+   }
+  ]
+ },
+ "Canopic Wrap": {
+  "data": {
+   "features": [
+    {
+     "name": "Canopic Wrap",
+     "description": "Tattered and yellowed, this belt is made up of dozens of interwoven linen wraps bound together by a simple stone buckle at the front. Crafted from mummifies’ wrappings, these belts are commonly used by explorers in the vast deserts of what was once Ancient Osirion. While worn, the belt grants a +4 resistance bonus on saving throws against disease, including supernatural diseases such as mummy rot.\n\nA canopic wrap also causes strange internal shifts in key organs, moving them randomly within the body. Because of this odd effect, the wearer gains the benefits of the light fortification armor special ability. This effect also plays havoc on trained healers, however, increasing the DC of any Heal check used on the wearer by 5.",
+     "adjustments": {
+      "savingThrowBonus[disease]": {
+       "value": 4,
+       "type": "resistance"
+      }
+     },
+     "descriptionOnly": "no path: light fortification's chance to ignore critical hits and sneak attacks; the +5 to Heal DCs is the healer's"
+    }
+   ]
+  }
+ },
+ "Choker of the Rough Beast": {
+  "data": {
+   "features": [
+    {
+     "name": "Choker of the Rough Beast",
+     "description": "This black iron neckpiece is forged in the likeness of Rovagug’s holy symbol. An evil wearer gains a +2 profane bonus on all saving throws. A creature with the touch of corruption class ability that wears the choker of the Rough Beast increases the damage dice of that ability from 1d6 per 2 antipaladin levels to 1d8 per 2 levels.\n\nGood-aligned creatures within 120 feet of the choker of the Rough Beast hear distant bellows of unimaginable rage, giving them a –2 penalty on all Perception checks as the sounds distract them. Within 30 feet of the necklace, the sound increases, and all good-aligned creatures must succeed at a DC 18 Will save or be shaken while within range. They can attempt another save after 24 hours.\n\nIf the wearer willingly breaks the choker in half (a fullround action), the ground under his feet ruptures open and consumes him (as the imprisonment spell). The blood of Rovagug seeps up from the wound in the earth 1d6 rounds after the wielder is consumed. Treat this as a fiendish carnivorous blob (Bestiary 2 51, 292) that attacks any living creature within sight. The hole seals immediately after the blood rises.",
+     "adjustments": {
+      "savingThrowBonus": {
+       "value": 2,
+       "type": "profane"
+      }
+     },
+     "descriptionOnly": "no path: the +2 is an evil wearer's; touch of corruption's 1d8 per 2 levels in place of 1d6; good creatures' –2 on Perception and DC 18 Will save nearby; breaking it (imprisonment)"
+    }
+   ]
+  }
+ },
+ "Colossus Draught": {
+  "data": {
+   "features": [
+    {
+     "name": "Colossus Draught",
+     "description": "Originating from Thuvia, this potent elixir is rumored to have first emerged from the infamous Citadel of the Alchemist. Each vial of colossus draught is capped with an incredibly tight lid; a successful DC 22 Strength check is needed to open and allow access to the bubbling jade liquid within. Once the vial is opened, the contents must be imbibed within the next minute, or they spoil and have no effect.\n\nDrinking the colossus draught imparts a temporary +4 enhancement bonus to Constitution and Strength, and increases the imbiber’s size to the next larger category (as enlarge person, with all the resulting bonuses and penalties) for the next 24 hours. While under the effects of the elixir, the imbiber takes a –4 penalty on all Will saves as the fluid addles her mind.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Colossus Draught",
+       "description": "+4 enhancement to Str and Con, one size larger (as enlarge person), –4 on Will saves, for 24 hours",
+       "active": false,
+       "adjustments": {
+        "abilityScores.str": {
+         "value": 4,
+         "type": "enhancement"
+        },
+        "abilityScores.con": {
+         "value": 4,
+         "type": "enhancement"
+        },
+        "abilityScores.dex": {
+         "value": -2,
+         "type": "size"
+        },
+        "size": 1,
+        "saves.will": -4
+       }
+      }
+     },
+     "descriptionOnly": "enlarge person's –2 size penalty to Dex; no path: its +2 size bonus to Str beside the +4 enhancement (one path takes one value a feature); the DC 22 Strength check to open it"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Crimson Thorny Ioun Stone": {
+  "data": {
+   "features": [
+    {
+     "name": "Thorny Ioun Stone",
+     "description": "Used by warriors of ancient Azlant, these strangely shaped ioun stones are popular with combat-savvy members of the Pathfinder Society. These variant ioun stones resemble a thorny sphere—each possesses a circular shape with dozens of needle-like points jutting out. Each type of stone is a different color and grants its wearer a +2 competence bonus on checks for a specific combat maneuver. All varieties of thorny ioun stone have the same price and cost.\n\nThis ioun stone grants a +2 competence bonus on bull rush attempts.\n**Resonance**\nGrants the bearer the benefit of either the Acrobatic or the Athletic feat. The feat varies by individual ioun stone, and each is equally likely (50% chance).\n\nThe flawed version of a thorny ioun stone of any type functions as the normal version, but the wearer also takes a -2 penalty to CMD against the corresponding type of combat maneuver check.\n**Resonance**\nGrants the bearer the benefit of either the Acrobatic or the Athletic feat. The feat varies by individual ioun stone, and each is equally likely (50% chance).\n\nA cracked thorny ioun stone provides a +1 competence bonus on its corresponding type of combat maneuver check.\n**Resonance**\nGrants the bearer the benefit of either the Acrobatic or the Athletic feat. The feat varies by individual ioun stone, and each is equally likely (50% chance).",
+     "adjustments": {
+      "{choice:grade}": {
+       "normal": {
+        "cmb[bull rush]": {
+         "value": 2,
+         "type": "competence"
+        }
+       },
+       "flawed": {
+        "cmb[bull rush]": {
+         "value": 2,
+         "type": "competence"
+        },
+        "cmd[bull rush]": -2
+       },
+       "cracked": {
+        "cmb[bull rush]": {
+         "value": 1,
+         "type": "competence"
+        }
+       }
+      }
+     },
+     "descriptionOnly": "no path: its resonance in a wayfinder (Acrobatic or Athletic, 50% chance each) is the stone's own, told here"
+    }
+   ]
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its kind",
+    "options": [
+     "normal",
+     "flawed",
+     "cracked"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "item": {
+     "grade": "flawed"
+    },
+    "choices": {
+     "grade": "flawed"
+    },
+    "expect": {}
+   }
+  ]
+ },
+ "Demonic Smith's Gloves": {
+  "data": {
+   "features": [
+    {
+     "name": "Demonic Smith's Gloves",
+     "description": "Used by the drow smiths of house Caldrana, these worked black leather gloves are stitched with red symbols dedicated to Flauros, the demon lord of fire and volcanoes. Whenever the wearer makes a melee touch attack, she deals 1d6 points of fire damage. If the wearer wields a weapon or makes an attack with an unarmed strike, that attack gains the flaming weapon special ability.\n\nWhen demonic smith’s gloves are used during the construction of armor or weapons, they grant their wearer a +4 competence bonus on the relevant Craft checks. If the wearer rolls a natural 1 while benefiting from this bonus, she draws the ire of Flauros, causing the gloves to become nonmagical until the wearer crafts at least five masterwork items and then destroys them in the name of the demon lord.",
+     "adjustments": {
+      "melee.*.damageDice": "1d6 fire",
+      "ranged.*.damageDice": "1d6 fire",
+      "skills.craft.subSkills.armor.value[making armor]": {
+       "value": 4,
+       "type": "competence"
+      },
+      "skills.craft.subSkills.weapons.value[making weapons]": {
+       "value": 4,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "the weapon's flaming (1d6 fire) and a melee touch attack's 1d6 fire"
+    }
+   ]
+  }
+ },
+ "Dueling Cuffs": {
+  "data": {
+   "features": [
+    {
+     "name": "Dueling Cuffs",
+     "description": "These tight-fitting mithral bracers are used throughout the Inner Sea region in nations where dueling is prominent. The wearer of dueling cuffs gains a +1 deflection bonus to AC. This bonus increases to +2 if the wearer is wielding one or more weapons that benefit from the Weapon Finesse feat.\n\nIn a duel (Ultimate Combat 150), the wielder doesn’t take the normal –5 penalty when using the dueling parry action. In addition, the wielder can attempt to deflect ranged attacks from firearms with a dueling parry, but takes a –5 penalty on such attempts.",
+     "adjustments": {
+      "ac": {
+       "value": 1,
+       "type": "deflection"
+      },
+      "ac[wielding a finesse weapon]": {
+       "value": 2,
+       "type": "deflection"
+      }
+     },
+     "descriptionOnly": "no path: a duel's dueling parry without its –5 penalty, and against firearms at –5"
+    }
+   ]
+  }
+ },
+ "Guerrilla Bandanna": {
+  "data": {
+   "features": [
+    {
+     "name": "Guerrilla Bandanna",
+     "description": "Used by warband leaders in Nirmathas, a guerrilla bandanna is a plain brown and green bandanna that can be tied around the forehead. The wearer gains a +5 competence bonus on Stealth checks while traveling in forested terrain, and can extend this bonus to up to 10 allies while they remain within 100 feet of the wearer.\n\nIf the wearer is a ranger, the guerrilla bandanna increases his favored enemy bonus on attack rolls by 1 for each of his favored enemies. If the ranger has the hunter’s bond (companions) class feature, this increase also applies to the attack roll bonus his allies gain from that ability.",
+     "adjustments": {
+      "skills.stealth.value[forested terrain]": {
+       "value": 5,
+       "type": "competence"
+      },
+      "attackRollBonus[{pick:Favored Enemy}]": 1
+     },
+     "descriptionOnly": "no path: the bonus extended to 10 allies within 100 feet, and to a hunter's bond's allies"
+    }
+   ]
+  }
+ },
+ "Hamatulatsu Robe": {
+  "data": {
+   "features": [
+    {
+     "name": "Hamatulatsu Robe",
+     "description": "Made of exquisite crimson silk, this variant monk’s robe is embroidered with golden pentagrams and other fiendish symbols. If the wearer is evil and has levels in monk, her AC bonus and unarmed damage are treated as if she were a monk of 5 levels higher (maximum 20).\n\nIf the wearer is evil but not a monk, she gains the AC bonus and unarmed damage of a 5th-level monk (although she doesn’t add her Wisdom bonus to her AC). This AC bonus otherwise functions just like the monk’s AC bonus.\n\nIf the robe is donned by a character with the Hamatulatsu feat (Pathfinder Campaign Setting: The Inner Sea World Guide 287), the duration of the sickened effect increases to 2 rounds. If the wearer doesn’t have the Hamatulatsu feat, she gains this feat while wearing the robes, but gains no further benefits to that ability.",
+     "adjustments": {},
+     "descriptionOnly": "no path: an evil monk's AC bonus and unarmed damage as a monk 5 levels higher (20 at most), an evil non-monk's as a 5th-level monk's; the Hamatulatsu feat's sickened for 2 rounds"
+    }
+   ]
+  }
+ },
+ "Imperial Army Greathelm": {
+  "data": {
+   "features": [
+    {
+     "name": "Imperial Army Greathelm",
+     "description": "Many seasoned military commanders in Molthune wear this style of silver helmet adorned with a single oversized red plume. If the wearer of an Imperial Army greathelm has the Leadership feat, he gains a +3 bonus to his Leadership score, and any of his followers or cohorts gain a +1 bonus on attack rolls and on saving throws against fear effects while they’re within line of sight of him.\n\nIf the wearer possesses the tactician class feature, the range of that ability increases to 60 feet.",
+     "adjustments": {},
+     "descriptionOnly": "no path: +3 to its Leadership score; followers' and cohorts' +1 on attack rolls and saves against fear; tactician's range of 60 feet"
+    }
+   ]
+  }
+ },
+ "Infernal Cord": {
+  "data": {
+   "features": [
+    {
+     "name": "Infernal Cord",
+     "description": "The entirety of this thick hide belt is scarred with impressions of fiendish visages, each shifting between a scowl and a smile. Commonly used by the servants of Asmodeus in Cheliax, this belt grants its wearer a +2 enhancement bonus to Constitution. Treat this Constitution bonus as a temporary ability bonus for the first 24 hours the belt is worn.\n\nWhenever an enemy scores a critical hit against the wearer, the wearer gains fast healing 1 for 1 minute. This ability doesn’t trigger if the critical hit deals only nonlethal damage. Damage caused by silver weapons, good-aligned weapons, or spells or effects with the good descriptor doesn’t trigger the fast healing, and suppresses the fast healing for 1 round if it’s already active.\n\nThe wearer of an infernal cord can be detected as though she were an evil creature, and can sense the item’s evil while wearing it. This belt imparts 1 negative level to any nonevil creature that wears it until the belt is removed.\n\n**Greater Infernal Cord**: This item functions as an infernal cord, but it grants a +4 enhancement bonus to Constitution, and the fast healing effect increases to fast healing 4. Treat the Constitution bonus as a temporary ability bonus for the first 24 hours the belt is worn.\n\nThe wearer can be detected as though she were an evil cleric, not just an evil creature.",
+     "adjustments": {
+      "{choice:grade}": {
+       "Normal": {
+        "abilityScores.con": {
+         "value": 2,
+         "type": "enhancement"
+        }
+       },
+       "Greater": {
+        "abilityScores.con": {
+         "value": 4,
+         "type": "enhancement"
+        }
+       }
+      }
+     },
+     "descriptionOnly": "no path: fast healing 1 (4 for the greater) for 1 minute after an enemy's critical hit; 1 negative level to a nonevil wearer"
+    }
+   ]
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its kind",
+    "options": [
+     "Normal",
+     "Greater"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "item": {
+     "grade": "Greater"
+    },
+    "choices": {
+     "grade": "Greater"
+    },
+    "expect": {}
+   }
+  ]
+ },
+ "Iron Guard Pauldrons": {
+  "data": {
+   "features": [
+    {
+     "name": "Iron Guard Pauldrons",
+     "description": "These simple, leather-strapped iron pauldrons are engraved with intricate images of icy winds and howling winter wolves, and are worn by senior members of the military order that serves Baba Yaga’s interests across Irrisen. Iron guard pauldrons grant their wearer a +4 resistance bonus on saving throws against fire effects. If the wearer succeeds at a saving throw against an enemy’s fire effect, the pauldrons shimmer with blue light for 5 rounds.\n\nThe wearer also gains a +2 competence bonus on Intimidate checks. This bonus increases to +5 while the pauldrons cast blue light.\n\nThe wearer of the Iron Guard pauldrons gains the benefits of endure elements, but only for cold temperatures.",
+     "adjustments": {
+      "savingThrowBonus[fire]": {
+       "value": 4,
+       "type": "resistance"
+      },
+      "skills.intimidate.value": {
+       "value": 2,
+       "type": "competence"
+      },
+      "specialQuality": {
+       "name": "Blue light",
+       "description": "for 5 rounds after a save against an enemy's fire effect: +5 competence on Intimidate",
+       "active": false,
+       "adjustments": {
+        "skills.intimidate.value": {
+         "value": 5,
+         "type": "competence"
+        }
+       }
+      }
+     },
+     "descriptionOnly": "no path: endure elements against cold, for 5 rounds"
+    }
+   ]
+  }
+ },
+ "Kalistocrat's Gloves": {
+  "data": {
+   "features": [
+    {
+     "name": "Kalistocrat's Gloves",
+     "description": "Wealthy Kalistocrats wear these elegant, full-length white gloves. Twice per day as a move action, the wearer of these gloves can repel an unwanted creature for 1 minute or until the wearer touches another creature, whichever comes first. Any creature attempting to attack or touch the wearer during this time must succeed at a DC 11 Will save to do so (as the sanctuary spell).\n\nOnce per day, the wearer can summon a surge of invisible force to knock back a single target within 40 feet. The wearer attempts a combat maneuver check to bull rush one creature or object with a +5 bonus. This bull rush combat maneuver doesn’t provoke an attack of opportunity.",
+     "adjustments": {},
+     "descriptionOnly": "no path: sanctuary (DC 11 Will) twice a day for 1 minute; a bull rush within 40 feet at +5 once a day, its own check"
+    }
+   ]
+  }
+ },
+ "Lastwall Banner": {
+  "data": {
+   "features": [
+    {
+     "name": "Lastwall Banner",
+     "description": "A Lastwall banner can be displayed on a lance, polearm, frame, or staff. It has no effect when not mounted properly or when lying on the ground. The banners depict the heraldic symbols of several key sites and fortresses once held by Lastwall, and each provides different benefits, which are described below.\n\nA banner can be carried (on foot or mounted) or planted. In the latter case, the banner does not need a bearer, but if it is toppled or touched by an enemy, it loses its effectiveness until reclaimed and replanted by allies of the owner.\n\nHarchist (abjuration aura): Allies of the owner of the Lastwall Harchist banner gain a +6 morale bonus on saving throws against fear effects so long as they can see the banner. If the mass combat rules (Ultimate Campaign 234) are being used, so long as this banner is visible to the majority of an army, the DC of the Morale check to determine whether the enemy routs decreases by 5.\n\nHordeline (abjuration aura): Allies of the owner of this banner gain a +4 morale bonus on saving throws against fear effects so long as they can see the banner.\n\nSunwall (transmutation aura): Once per day, while this banner is held aloft or planted by someone with the bravery class feature or the Flagbearer feat (The Inner Sea World Guide 286), all allies of the Lastwall Sunwall banner‘s owner gain the benefits of a blessing of fervor spell (Advanced Player’s Guide 205) while the banner is visible. If the banner is defaced or toppled by an enemy force, this effect ends, and the enemy force gains the benefits of this banner for 10 rounds.",
+     "adjustments": {},
+     "descriptionOnly": "no path: allies' morale bonus on saves against fear (+4 Hordeline, +6 Harchist) while they see it, the Morale DC –5 in mass combat; Sunwall's blessing of fervor on allies once a day"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "item": {
+     "grade": "Hordeline"
+    },
+    "expect": {}
+   }
+  ]
+ },
+ "Mantle of the Crusader Host": {
+  "data": {
+   "features": [
+    {
+     "name": "Mantle of the Crusader Host",
+     "description": "This holy shroud is inscribed with hundreds of sacred passages in homage to the gods of good. It grants damage reduction 5/evil to the character wearing it. Against the attacks of creatures with the demon subtype, the damage reduction becomes 5/—. If the wearer is a paladin, the damage reduction changes to 5/— against the target of her smite class feature.",
+     "adjustments": {
+      "damageReduction.evil": 5
+     },
+     "descriptionOnly": "no path: DR 5/— against demons, and a paladin's against her smite's target"
+    }
+   ]
+  }
+ },
+ "Orange Thorny Ioun Stone": {
+  "data": {
+   "features": [
+    {
+     "name": "Thorny Ioun Stone",
+     "description": "Used by warriors of ancient Azlant, these strangely shaped ioun stones are popular with combat-savvy members of the Pathfinder Society. These variant ioun stones resemble a thorny sphere—each possesses a circular shape with dozens of needle-like points jutting out. Each type of stone is a different color and grants its wearer a +2 competence bonus on checks for a specific combat maneuver. All varieties of thorny ioun stone have the same price and cost.\n\nThis ioun stone grants a +2 competence bonus on sunder attempts.\n**Resonance**\nGrants the bearer the benefit of either the Acrobatic or the Athletic feat. The feat varies by individual ioun stone, and each is equally likely (50% chance).\n\nThe flawed version of a thorny ioun stone of any type functions as the normal version, but the wearer also takes a -2 penalty to CMD against the corresponding type of combat maneuver check.\n**Resonance**\nGrants the bearer the benefit of either the Acrobatic or the Athletic feat. The feat varies by individual ioun stone, and each is equally likely (50% chance).\n\nA cracked thorny ioun stone provides a +1 competence bonus on its corresponding type of combat maneuver check.\n**Resonance**\nGrants the bearer the benefit of either the Acrobatic or the Athletic feat. The feat varies by individual ioun stone, and each is equally likely (50% chance).",
+     "adjustments": {
+      "{choice:grade}": {
+       "normal": {
+        "cmb[sunder]": {
+         "value": 2,
+         "type": "competence"
+        }
+       },
+       "flawed": {
+        "cmb[sunder]": {
+         "value": 2,
+         "type": "competence"
+        },
+        "cmd[sunder]": -2
+       },
+       "cracked": {
+        "cmb[sunder]": {
+         "value": 1,
+         "type": "competence"
+        }
+       }
+      }
+     },
+     "descriptionOnly": "no path: its resonance in a wayfinder (Acrobatic or Athletic, 50% chance each) is the stone's own, told here"
+    }
+   ]
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its kind",
+    "options": [
+     "normal",
+     "flawed",
+     "cracked"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "item": {
+     "grade": "flawed"
+    },
+    "choices": {
+     "grade": "flawed"
+    },
+    "expect": {}
+   }
+  ]
+ },
+ "Pelt of the Ulfen Wolf": {
+  "data": {
+   "features": [
+    {
+     "name": "Pelt of the Ulfen Wolf",
+     "description": "This pelt of a large northern wolf is fashioned into a cloak. It can be activated up to five times per day. When struck in combat, the wearer can spend one use as a swift action to animate a ghostly wolf from the pelt. This ghostly apparition strikes the creature that attacked the wearer with a wolf’s bite attack (Bestiary 278). The wearer can spend one additional use each subsequent round to have the wolf continue attacking the target. The apparition can’t be redirected, and disappears if the target moves more than 5 feet of the wearer or dies. The pelt can manifest only one wolf apparition at a time. Apart from these restrictions, the wolf can be directed as a spiritual weapon spell.\n\nWhen a human wears a pelt of the Ulfen wolf, he gains a +1 morale bonus on saving throws against emotion effects. In addition, any round in which he begins his turn affected by a fear effect, he can attempt a new save at the beginning of the turn to reduce the severity of the fear effect from panicked to frightened, frightened to shaken, or shaken to unaffected.",
+     "adjustments": {
+      "savingThrowBonus[emotion]": {
+       "value": 1,
+       "type": "morale"
+      },
+      "specialAttack": {
+       "name": "Pelt of the Ulfen Wolf",
+       "description": "a ghostly wolf's bite against the creature that struck the wearer, a use a round, as spiritual weapon",
+       "charges": {
+        "total": 5,
+        "current": 5,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the +1 is a human's; a new save at a turn's start to lessen fear by a step; the wolf's bite (5 uses a day)"
+    }
+   ]
+  }
+ },
+ "Sable Company Elite Saddle": {
+  "data": {
+   "features": [
+    {
+     "name": "Sable Company Elite Saddle",
+     "description": "Several alterations along the edges of this well-maintained leather saddle allow for the movement of a mount’s wings. A Sable Company elite saddle grants a mount wearing it a +5 competence bonus on Fly checks, and grants the rider a +5 competence bonus on Ride checks. If the rider is unsaddled during flight, he is immediately subject to a feather fall effect.\n\nThe mount additionally gains the benefits of any teamwork feats the rider possesses.",
+     "adjustments": {
+      "skills.ride.value": {
+       "value": 5,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "no path: the mount's +5 competence on Fly and its rider's teamwork feats; feather fall when unsaddled in flight"
+    }
+   ]
+  }
+ },
+ "Sandstorm Sandals": {
+  "data": {
+   "features": [
+    {
+     "name": "Sandstorm Sandals",
+     "description": "These sandals are made of cloth and animal hide stitched to wood blocks that elevate them an inch off the ground. Monks often wear them as they roam across the deserts of northern G arund, traveling with no food or water to perfect their physical forms. The wearer of sandstorm sandals leaves no trace while traveling in desert environments.\n\nIf the wearer possesses the flurry of blows class feature, anytime he makes an unarmed flurry of blows while standing on sand or dirt, a minor storm appears around him for 1 round. Any creature that ends its movement within 5 feet of the wearer during this time takes 1 point of nonlethal damage. While the storm is active, the sandals’ wearer gains concealment (20% miss chance).",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Sandstorm",
+       "description": "for 1 round after an unarmed flurry of blows on sand or dirt: concealment (20% miss chance), 1 nonlethal damage to creatures ending their move within 5 feet",
+       "active": false,
+       "adjustments": {
+        "concealment": 20
+       }
+      }
+     },
+     "descriptionOnly": "no path: 1 point of nonlethal damage to creatures within 5 feet"
+    }
+   ]
+  }
+ },
+ "Scabbard of the Efreet": {
+  "data": {
+   "features": [
+    {
+     "name": "Scabbard of the Efreet",
+     "description": "These black-and-red leather scabbards are produced in the distant Padishah Empire of Kelesh; in the Inner Sea region, they are predominantly found in Qadira. Each scabbard fits any bladed weapon, and has the bound essence of an efreeti within. Any weapon drawn from the scabbard gains the flaming weapon special ability for 5 rounds. Three times per day on command, the scabbard can impart the flaming burst (Ultimate Equipment 141) weapon special ability to a weapon drawn from it for 10 rounds.\n\nOnce per day, the wielder can summon a pyroclastic storm when drawing a weapon from the scabbard. Treat this as an ice storm spell that deals fire damage instead of cold damage. The storm is centered on the location of the wielder, but doesn’t harm or otherwise affect her.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a weapon drawn from it is flaming for 5 rounds, flaming burst for 10 rounds three times a day, and a fire ice storm once a day"
+    }
+   ]
+  }
+ },
+ "Seafaring Stanchions": {},
+ "Silver Thorny Ioun Stone": {
+  "data": {
+   "features": [
+    {
+     "name": "Thorny Ioun Stone",
+     "description": "Used by warriors of ancient Azlant, these strangely shaped ioun stones are popular with combat-savvy members of the Pathfinder Society. These variant ioun stones resemble a thorny sphere—each possesses a circular shape with dozens of needle-like points jutting out. Each type of stone is a different color and grants its wearer a +2 competence bonus on checks for a specific combat maneuver. All varieties of thorny ioun stone have the same price and cost.\n\nThis ioun stone grants a +2 competence bonus on overrun attempts.\n**Resonance**\nGrants the bearer the benefit of either the Acrobatic or the Athletic feat. The feat varies by individual ioun stone, and each is equally likely (50% chance).\n\nThe flawed version of a thorny ioun stone of any type functions as the normal version, but the wearer also takes a -2 penalty to CMD against the corresponding type of combat maneuver check.\n**Resonance**\nGrants the bearer the benefit of either the Acrobatic or the Athletic feat. The feat varies by individual ioun stone, and each is equally likely (50% chance).\n\nA cracked thorny ioun stone provides a +1 competence bonus on its corresponding type of combat maneuver check.\n**Resonance**\nGrants the bearer the benefit of either the Acrobatic or the Athletic feat. The feat varies by individual ioun stone, and each is equally likely (50% chance).",
+     "adjustments": {
+      "{choice:grade}": {
+       "normal": {
+        "cmb[overrun]": {
+         "value": 2,
+         "type": "competence"
+        }
+       },
+       "flawed": {
+        "cmb[overrun]": {
+         "value": 2,
+         "type": "competence"
+        },
+        "cmd[overrun]": -2
+       },
+       "cracked": {
+        "cmb[overrun]": {
+         "value": 1,
+         "type": "competence"
+        }
+       }
+      }
+     },
+     "descriptionOnly": "no path: its resonance in a wayfinder (Acrobatic or Athletic, 50% chance each) is the stone's own, told here"
+    }
+   ]
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its kind",
+    "options": [
+     "normal",
+     "flawed",
+     "cracked"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "item": {
+     "grade": "flawed"
+    },
+    "choices": {
+     "grade": "flawed"
+    },
+    "expect": {}
+   }
+  ]
+ },
+ "Summoner Slayer Eyes": {
+  "data": {
+   "features": [
+    {
+     "name": "Summoner Slayer Eyes",
+     "description": "Crafted by the Arclords of Nex, these golden-white lenses rest in crystal frames that fit comfortably over the eyes. Any creatures conjured by summon monster or a similar spell in the wearer’s field of vision appear to the wearer as though they were surrounded by a shimmering, purple glow. The wearer sees non-native creatures that have been called by other forms of magic (such as planar ally or gate) outlined in a blue glow. This affects only creatures of which the wearer is already aware. It doesn’t bypass concealment or stealth, nor does it work if the target is under the effect of an illusion spell that the wearer hasn’t seen through.\n\nOnce per day when the wearer hits a summoned or called creature with a weapon, the wearer can concentrate on that target, attempting to banish it back to its place of origin. This is treated as a dismissal spell targeting the creature, which must succeed at a DC 16 Will save or be sent back to its home plane.",
+     "adjustments": {},
+     "descriptionOnly": "no path: dismissal (DC 16 Will) on a summoned or called creature it hits, once a day"
+    }
+   ]
+  }
+ },
+ "Tablet of the First Law": {
+  "data": {
+   "features": [
+    {
+     "name": "Tablet of the First Law",
+     "description": "This book-sized stone tablet is a recreation of the famous Laws of Man from the nation of Rahadoum. The tablet lists the anti-religious teachings of the First Law, along with several related verses that have been transcribed along the edges. When the tablet is read—a process that takes 10 minutes—its text glows with a golden light, providing the illumination of a candle, and the reader gains a +1 bonus on Will saving throws against all effects that come from a divine source for 24 hours. Only one person can benefit from this bonus at a time.\n\nA reader who possesses the Godless Healing feat (The Inner Sea World Guide 287) can use the healing granted by that feat while reading the tablet. In this case, at the completion of the reading, the reader rolls twice and chooses the better roll when determining the amount of healing granted by Godless Healing.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Tablet of the First Law",
+       "description": "for 24 hours after reading it: +1 on Will saves against divine effects",
+       "active": false,
+       "adjustments": {
+        "saves.will[divine effects]": 1
+       }
+      }
+     },
+     "descriptionOnly": "no path: Godless Healing rolled twice while reading it"
+    }
+   ]
+  }
+ },
+ "Teal Thorny Ioun Stone": {
+  "data": {
+   "features": [
+    {
+     "name": "Thorny Ioun Stone",
+     "description": "Used by warriors of ancient Azlant, these strangely shaped ioun stones are popular with combat-savvy members of the Pathfinder Society. These variant ioun stones resemble a thorny sphere—each possesses a circular shape with dozens of needle-like points jutting out. Each type of stone is a different color and grants its wearer a +2 competence bonus on checks for a specific combat maneuver. All varieties of thorny ioun stone have the same price and cost.\n\nThis ioun stone grants a +2 competence bonus on disarm attempts.\n**Resonance**\nGrants the bearer the benefit of either the Acrobatic or the Athletic feat. The feat varies by individual ioun stone, and each is equally likely (50% chance).\n\nThe flawed version of a thorny ioun stone of any type functions as the normal version, but the wearer also takes a -2 penalty to CMD against the corresponding type of combat maneuver check.\n**Resonance**\nGrants the bearer the benefit of either the Acrobatic or the Athletic feat. The feat varies by individual ioun stone, and each is equally likely (50% chance).\n\nA cracked thorny ioun stone provides a +1 competence bonus on its corresponding type of combat maneuver check.\n**Resonance**\nGrants the bearer the benefit of either the Acrobatic or the Athletic feat. The feat varies by individual ioun stone, and each is equally likely (50% chance).",
+     "adjustments": {
+      "{choice:grade}": {
+       "normal": {
+        "cmb[disarm]": {
+         "value": 2,
+         "type": "competence"
+        }
+       },
+       "flawed": {
+        "cmb[disarm]": {
+         "value": 2,
+         "type": "competence"
+        },
+        "cmd[disarm]": -2
+       },
+       "cracked": {
+        "cmb[disarm]": {
+         "value": 1,
+         "type": "competence"
+        }
+       }
+      }
+     },
+     "descriptionOnly": "no path: its resonance in a wayfinder (Acrobatic or Athletic, 50% chance each) is the stone's own, told here"
+    }
+   ]
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its kind",
+    "options": [
+     "normal",
+     "flawed",
+     "cracked"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "item": {
+     "grade": "flawed"
+    },
+    "choices": {
+     "grade": "flawed"
+    },
+    "expect": {}
+   }
+  ]
+ },
+ "Violet Thorny Ioun Stone": {
+  "data": {
+   "features": [
+    {
+     "name": "Thorny Ioun Stone",
+     "description": "Used by warriors of ancient Azlant, these strangely shaped ioun stones are popular with combat-savvy members of the Pathfinder Society. These variant ioun stones resemble a thorny sphere—each possesses a circular shape with dozens of needle-like points jutting out. Each type of stone is a different color and grants its wearer a +2 competence bonus on checks for a specific combat maneuver. All varieties of thorny ioun stone have the same price and cost.\n\nThis ioun stone grants a +2 competence bonus on grapple attempts.\n**Resonance**\nGrants the bearer the benefit of either the Acrobatic or the Athletic feat. The feat varies by individual ioun stone, and each is equally likely (50% chance).\n\nThe flawed version of a thorny ioun stone of any type functions as the normal version, but the wearer also takes a -2 penalty to CMD against the corresponding type of combat maneuver check.\n**Resonance**\nGrants the bearer the benefit of either the Acrobatic or the Athletic feat. The feat varies by individual ioun stone, and each is equally likely (50% chance).\n\nA cracked thorny ioun stone provides a +1 competence bonus on its corresponding type of combat maneuver check.\n**Resonance**\nGrants the bearer the benefit of either the Acrobatic or the Athletic feat. The feat varies by individual ioun stone, and each is equally likely (50% chance).",
+     "adjustments": {
+      "{choice:grade}": {
+       "normal": {
+        "cmb[grapple]": {
+         "value": 2,
+         "type": "competence"
+        }
+       },
+       "flawed": {
+        "cmb[grapple]": {
+         "value": 2,
+         "type": "competence"
+        },
+        "cmd[grapple]": -2
+       },
+       "cracked": {
+        "cmb[grapple]": {
+         "value": 1,
+         "type": "competence"
+        }
+       }
+      }
+     },
+     "descriptionOnly": "no path: its resonance in a wayfinder (Acrobatic or Athletic, 50% chance each) is the stone's own, told here"
+    }
+   ]
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its kind",
+    "options": [
+     "normal",
+     "flawed",
+     "cracked"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "item": {
+     "grade": "flawed"
+    },
+    "choices": {
+     "grade": "flawed"
+    },
+    "expect": {}
+   }
+  ]
+ }
+}

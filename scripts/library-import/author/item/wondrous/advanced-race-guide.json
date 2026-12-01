@@ -1,0 +1,488 @@
+{
+ "Amazing Tools of Manufacture": {
+  "data": {
+   "features": [
+    {
+     "name": "Amazing Tools of Manufacture",
+     "description": "Tools of this type always appear to be of the highest quality and wrought of the finest materials, most often mithral, darkwood, and adamantine. In the hands of a casual wielder, these items simply appear to be magically enhanced masterwork tools for a specific Craft skill (determined randomly), granting a +4 circumstance bonus on such skill checks.\n\nHowever, in the hands of a craftsman with 6 or more ranks in the selected Craft skill, the greater power of the amazing tools of manufacture becomes apparent. The wielder may use the tools to create items using the Craft skill much more surely and quickly. The wielder may take raw materials with a value equal to half the price of an object to be crafted, and produce a finished object in as little as 1 hour for an item with a final cost of 2,000 gp or less. For objects with a final cost of more than 2,000 gp, the wielder can perform 2,000 gp worth of work in a single hour, but only once each day. Only a single skill check is required to successfully complete the item, made on the last day of crafting and gaining the +4 circumstance bonus granted by the tools.",
+     "adjustments": {
+      "skills.{choice:skill}.value": {
+       "value": 4,
+       "type": "circumstance"
+      }
+     },
+     "descriptionOnly": "no path: crafting an item of 2,000 gp or less in 1 hour (2,000 gp of work an hour, once a day, for more) with 6 or more ranks, judged at the table"
+    }
+   ]
+  }
+ },
+ "Amulet of Channeled Life": {},
+ "Amulet of Hidden Light": {},
+ "Ancestral Clasp": {
+  "data": {
+   "features": [
+    {
+     "name": "Ancestral Clasp",
+     "description": "Favored by half-elves seeking to distill their heritage into a combat edge, an ancestral clasp resembles a metal tube, open on both sides and covered in delicate elven calligraphy. Whenever a half-elf fits an ancestral clasp to the pommel, grip, or haft of a longbow, longsword, rapier, or shortbow, the character is treated as though she were proficient with that weapon. In addition, when an ancestral clasp is fitted to any weapon with the word \"elven\" in the title, the character treats the weapon as if it were a martial weapon, mirroring the Weapon Familiarity elven racial trait. A half-elf who already is proficient with one of the above weapons adorned with an ancestral clasp receives a +1 insight bonus on attack rolls with that weapon. Although this ability stems from the item’s magic, the affected weapon is treated as nonmagical for the purpose of overcoming damage reduction. Affixing and removing an ancestral clasp is a standard action.",
+     "adjustments": {},
+     "descriptionOnly": "no path: proficiency with the weapon it is fitted to for a half-elf, or +1 insight on its attacks when already proficient; the weapon is the one it is fitted to, judged at the table"
+    }
+   ]
+  }
+ },
+ "Bag of Shadow Clouds": {
+  "data": {
+   "features": [
+    {
+     "name": "Bag of Shadow Clouds",
+     "description": "Anyone peering into this bag of deep gray cloth sees nothing but empty blackness. Within the bag exists an extradimensional space linked to the Plane of Shadow. Three times per day, as a move action, the bearer can reach within the bag and pull out 1d4 semisolid shards of shadow. The bag’s bearer can use each shard of shadow as a thrown weapon targeting a single 5-foot square. When it hits, it acts as a darkness spell, but only affecting one 5-foot square. As a move action, the bearer of the bag can move a shadow cloud up to 10 feet in any direction. Whether or not they are thrown, the shards of shadow and shadow clouds last 10 minutes before dissipating.",
+     "adjustments": {
+      "specialAttack": {
+       "name": "Bag of Shadow Clouds",
+       "description": "pull out 1d4 shards of shadow, each a darkness in one 5-foot square for 10 minutes",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 3,
+        "current": 3,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "Black Feather Fan": {
+  "data": {
+   "features": [
+    {
+     "name": "Black Feather Fan",
+     "description": "This elaborate fan is made with a dozen black feathers set into a metal handle embossed with a stylized crest. The bearer can use it to create a gust of wind, whispering wind, or wind wall. The fan’s effects can be used 3 times per day, in any combination.",
+     "adjustments": {},
+     "descriptionOnly": "3 uses a day in all, in any combination (each spell listed with the three)",
+     "sla": {
+      "spells": [
+       {
+        "name": "Gust of Wind",
+        "uses": 3
+       },
+       {
+        "name": "Whispering Wind",
+        "uses": 3
+       },
+       {
+        "name": "Wind Wall",
+        "uses": 3
+       }
+      ],
+      "casterLevel": 5,
+      "ability": "cha"
+     }
+    }
+   ]
+  }
+ },
+ "Bonebreaker Gauntlets": {
+  "data": {
+   "features": [
+    {
+     "name": "Bonebreaker Gauntlets",
+     "description": "These thick brass and leather gauntlets allow the wearer to tear through bone and muscle like paper. Once per day, as part of a melee attack, the wearer can activate the gauntlets to inflict a horrific injury on an opponent. If the attack hits, the target must make a DC 14 Will save. If the save fails, the gauntlets reduce the target’s Strength, Dexterity, or Constitution (wearer’s choice) by –6. This penalty cannot reduce the target’s ability score below 1. The injury heals over time, reducing the penalty by 1 for each day that passes since the time of the injury, and is immediately removed by heal, regenerate, restoration, or any magic that can break a curse.",
+     "adjustments": {
+      "specialAttack": {
+       "name": "Bonebreaker Gauntlets",
+       "description": "a hit's target takes -6 to Str, Dex or Con (Will DC 14 negates)",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: its -6 penalty and DC are its target's"
+    }
+   ]
+  }
+ },
+ "Book of Marvelous Recipes": {
+  "data": {
+   "features": [
+    {
+     "name": "Book of Marvelous Recipes",
+     "description": "The pages of this thick and travel-worn leather book visibly rewrite themselves as a reader flips through them, creating a number of delicious recipes that seem to anticipate the current craving or culinary desires of the reader. The recipes can aid the reader in creating such dishes, allowing him to use the Profession (cook) skill untrained, or granting a +4 competence bonus on such checks if the reader is trained in that skill.\n\nFurthermore, once per day, this book can be used to enhance a meal the reader is cooking. When used in this way, it grants the meal being cooked the effects of a heroes’ feast spell (caster level 11th).",
+     "adjustments": {
+      "skills.profession.subSkills.cook.value": {
+       "value": 4,
+       "type": "competence"
+      },
+      "specialQuality": {
+       "name": "Book of Marvelous Recipes",
+       "description": "a meal cooked with heroes' feast (caster level 11th)",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: Profession (cook) used untrained, the +4 only when trained, judged at the table"
+    }
+   ]
+  }
+ },
+ "Brooch of Blending": {
+  "data": {
+   "features": [
+    {
+     "name": "Brooch of Blending",
+     "description": "Occasionally, half-elves find it socially advantageous to blend in fully with either elves or humans. As a standard action, the wearer of this brooch can transform his features to appear either entirely elven or entirely human. The magic of this brooch actually changes the wearer’s features physically, granting him a +20 circumstance bonus on Disguise checks to appear as a member of the selected race. The transformation does not otherwise alter the wearer’s features, and those who know him recognize him without a Perception check. This change remains until the brooch is used again or removed. This change does not radiate magic and cannot be seen with detect magic, although true seeing does reveal the alteration. This item only functions for half-elves, but there are versions that exist for half-orcs as well.",
+     "adjustments": {
+      "skills.disguise.value[appear elven]": {
+       "value": 20,
+       "type": "circumstance"
+      },
+      "skills.disguise.value[appear human]": {
+       "value": 20,
+       "type": "circumstance"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "Bubble Vault": {},
+ "Daredevil Softpaws": {
+  "data": {
+   "features": [
+    {
+     "name": "Daredevil Softpaws",
+     "description": "This pair of magical softpaw boots (see above) allows the catfolk wearing them to gain extra maneuverability while moving through hazardous areas. As a free action, the wearer can click her heels together to grant herself a +5 competence bonus on Acrobatics checks made to move through threatened squares or to move through an enemy’s space without provoking attacks of opportunity for up to 10 rounds per day. The rounds need not be consecutive. Furthermore, anytime the wearer of the boots successfully moves though the space of an enemy without provoking an attack of opportunity, she gains a +2 bonus on attack rolls against that enemy until the end of her turn.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Daredevil Softpaws",
+       "description": "+5 competence on Acrobatics to move through threatened squares or enemies' spaces",
+       "active": false,
+       "adjustments": {
+        "skills.acrobatics.value[move through threatened squares]": {
+         "value": 5,
+         "type": "competence"
+        },
+        "skills.acrobatics.value[move through an enemy's space]": {
+         "value": 5,
+         "type": "competence"
+        }
+       },
+       "charges": {
+        "total": 10,
+        "current": 10,
+        "per": "day",
+        "label": "rounds"
+       }
+      }
+     },
+     "descriptionOnly": "no path: its +2 on attacks is against an enemy whose space it moved through, until the end of its turn"
+    }
+   ]
+  }
+ },
+ "Darksire Amulet": {
+  "data": {
+   "features": [
+    {
+     "name": "Darksire Amulet",
+     "description": "This small iron locket contains some token—a scale, a shaving of a horn or claw, or lock of burning hair—from a fiend. When worn by a tiefling, if he has cold, electricity, or fire resistance, this amulet increases that resistance by 5. Furthermore, it provides a +4 insight bonus on Diplomacy skill checks made to influence evil outsiders.",
+     "adjustments": {
+      "skills.diplomacy.value[evil outsiders]": {
+       "value": 4,
+       "type": "insight"
+      }
+     },
+     "descriptionOnly": "no path: a tiefling's cold, electricity or fire resistance it has is 5 higher (only one it has already, judged at the table)"
+    }
+   ]
+  }
+ },
+ "Elixir of Darksight": {
+  "data": {
+   "features": [
+    {
+     "name": "Elixir of Darksight",
+     "description": "This dark, syrupy draught doubles the range of the drinker’s darkvision and also enables her to see through deeper darkness when using darkvision. The effects last for 1 hour.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its darkvision's range doubled for 1 hour (twice the drinker's own)"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Elixir of Forceful Exhalation": {
+  "data": {
+   "features": [
+    {
+     "name": "Elixir of Forceful Exhalation",
+     "description": "This fizzy, sky-blue liquid leaves its drinker feeling buoyant, yet bloated. The drinker gains a +4 competence bonus on Acrobatics checks made to make high or long jumps and on Swim checks for up to 1 hour after consuming the elixir. As a standard action, the drinker can exhale a 15-foot-long gust of wind. The drinker can exhale up to three gusts, after which the elixir’s effect is discharged and the skill bonuses end. Unused gusts dissipate after 1 hour.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Elixir of Forceful Exhalation",
+       "description": "for 1 hour: +4 competence on Acrobatics to jump and on Swim; gusts of wind of 15 feet",
+       "active": false,
+       "adjustments": {
+        "skills.acrobatics.value[jump]": {
+         "value": 4,
+         "type": "competence"
+        },
+        "skills.swim.value": {
+         "value": 4,
+         "type": "competence"
+        }
+       },
+       "charges": {
+        "total": 3,
+        "current": 3,
+        "per": "none",
+        "label": "gusts"
+       }
+      }
+     }
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Escape Dust": {
+  "data": {
+   "features": [
+    {
+     "name": "Escape Dust",
+     "description": "When a handful of this coarse, crystalline powder is thrown at a single creature, it circles around that creature and disrupts its ability to attack and see. Using this dust requires a ranged touch attack by its user (with a range increment of 5 feet), but doing so does not provoke attacks of opportunity. On a hit, the target is dazzled and cannot make attacks of opportunity or immediate actions for 1 round.",
+     "adjustments": {}
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Gloves of Elvenkind": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "skills.spellcraft.value": {
+       "value": 5,
+       "type": "competence"
+      },
+      "spells.*.concentration[cast defensively]": {
+       "value": 5,
+       "type": "competence"
+      }
+     },
+     "name": "Gloves of Elvenkind",
+     "description": "These plain gray leather gloves grant a +5 competence bonus on Spellcraft checks and concentration checks made to cast a spell defensively. Both gloves must be worn for the magic to be effective."
+    }
+   ]
+  }
+ },
+ "Hobgoblin Battle Standard": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "{choice:grade}": {
+       "ferocity": {
+        "attackRollBonus": {
+         "value": 2,
+         "type": "morale"
+        },
+        "melee.*.damageBonus": {
+         "value": 2,
+         "type": "morale"
+        },
+        "ranged.*.damageBonus": {
+         "value": 2,
+         "type": "morale"
+        },
+        "savingThrowBonus[mind-affecting]": {
+         "value": 2,
+         "type": "morale"
+        }
+       },
+       "iron resolve": {},
+       "despair": {}
+      }
+     },
+     "descriptionOnly": "no path: its bonuses are its bearer's allies' within 60 feet; iron resolve's 10 temporary hit points once a day and Diehard within 30 feet; despair sickens enemies within 60 feet (DC 15 Will or dazed on a critical hit)",
+     "name": "Hobgoblin Battle Standard",
+     "description": "A battle standard is a cloth flag or standard, typically 2 feet wide and 4 feet long, meant to be carried and displayed on a lance, polearm, frame, or staff. It has no effect when not mounted properly or when lying on the ground. Hobgoblin battle standards normally depict the device or insignia of a tribe or nation, and different types of standards grant different effects.\n\nA battle standard may be carried (on foot or mounted) or planted. In the latter case, the standard does not need a bearer, but if it is toppled or touched by an enemy, it loses its effectiveness until reclaimed and replanted by allies of its owner.\n\nDespair: Enemies of the bearer of a hobgoblin battle standard of despair are sickened while within 60 feet of the banner. Any enemy that sustains a critical hit while sickened because of the standard must succeed at a Will saving throw (DC 15) or become dazed for 1 round.\n\nFerocity: Allies of the bearer of a hobgoblin battle standard of ferocity gain a +2 morale bonus on attack rolls, weapon damage rolls, and saving throws against mind-affecting effects as long as they are within 60 feet of the banner.\n\nIron Resolve: Allies of the bearer of a hobgoblin battle standard of iron resolve gain 10 temporary hit points and the benefits of the Diehard feat for as long as they are within 30 feet of the banner. The temporary hit points can only be gained once per day per creature."
+    }
+   ]
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its standard",
+    "options": [
+     "Iron Resolve",
+     "Despair",
+     "Ferocity"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "choices": {
+     "grade": "Ferocity"
+    },
+    "item": {
+     "grade": "Ferocity"
+    },
+    "expect": {}
+   }
+  ]
+ },
+ "Incense of Many Fates": {},
+ "Kitsune Star Gem": {},
+ "Lambent Window": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {},
+     "descriptionOnly": "no path: views the Shadow Plane's matching place up to 10 minutes a day; a focus that makes plane shift arrive where it shows",
+     "name": "Lambent Window",
+     "description": "This small pane of glass in a frame made of black metal looks like a small hand mirror at first glance, but when a creature spends at least 1 minute staring into its reflection, the image shifts and changes, showing the landscape of another plane. If the lambent window is activated on the Material Plane, it shows the corresponding location on the Shadow Plane, along with any creatures at that location. Likewise, when used on the Shadow Plane, it shows the corresponding location on the Material Plane. This item only allows those staring into it to see the corresponding location on the other plane; they cannot hear through or gain other sensual information about the other side by way of the window. This effect can be used for up to 10 minutes per day. Those minutes need not be consecutive, and the 1 minute it takes to activate the lambent window does not count against this limit.\n\nA person holding an active lambent window can use it as a special focus when casting plane shift or using plane shift as a spell-like ability to reach the specific location shown in the mirror, rather than 5–500 miles from the bearer’s intended destination."
+    }
+   ]
+  }
+ },
+ "Lantern of Dancing Shadows": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {},
+     "descriptionOnly": "no path: its light moves 30 feet one step toward dim light; shadow conjuration and mass ghostbane dirge once a day each",
+     "name": "Lantern of Dancing Shadows",
+     "description": "This small lantern is made of thin, nearly transparent paper and black iron. The lantern burns for 6 hours on 1 pint of oil. The lantern’s light causes the illumination level in a 30-foot radius to move one step toward dim light, from bright light to normal light, from normal light to dim light, or from darkness to dim light. The lantern has no effect in an area that is already in dim light. Nonmagical sources of light, such as torches and lanterns, do not increase the light level in the lantern’s area. Magical light or darkness only change the light level in the lantern’s area if they have a higher caster level than the lantern.\n\nOnce per day, the lit lantern of dancing shadows can be commanded to create quasi-real illusions from the shadows cast by its light, as the shadow conjuration spell. In addition, once per day, the lantern can be commanded to solidify shadows for a short period of time. These solidified shadows cause incorporeal creatures within the lantern’s illumination radius (30 feet) to coalesce into semi-physical forms, as the mass ghostbane dirge spell."
+    }
+   ]
+  }
+ },
+ "Lenses of Darkness": {},
+ "Living Garments": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "skills.diplomacy.value": {
+       "value": 5,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "no path: it repairs 1 hit point a round (hardness 0, 4 hit points)",
+     "name": "Living Garments",
+     "description": "These sheer and silky robes, many of which are made of spider silk, are of the finest quality. On command, a living garment can make a number of subtle adjustments to itself, including coloring, fit, and basic design, accommodating and accentuating whatever mood the wearer wishes to convey. It always remains clean, and automatically repairs damage to itself at a rate of 1 hit point per round (hardness 0, 4 hit points). It also grants the wearer a +5 competence bonus on Diplomacy checks."
+    }
+   ]
+  }
+ },
+ "Nagaji Scale Polish": {},
+ "Phantasmal Gem": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {},
+     "descriptionOnly": "no path: concentration illusions last up to 10 more rounds, 10 rounds a day in all, recharged by a gnome's gnome magic",
+     "name": "Phantasmal Gem",
+     "description": "This small cut crystal appears to be filled with hazy, indistinct images that constantly shift and vary. If a spellcaster holding the phantasmal gem casts an illusion spell with a duration of concentration (or concentration + a number of rounds), the illusion lasts up to an additional 10 rounds after the spellcaster ceases concentrating on it. The spellcaster may end the illusion early as a swift action. The phantasmal gem can be used multiple times in a day, but cannot grant more than a total of 10 additional rounds of illusion spells per day. A gnome using a phantasmal gem can recharge it by expending uses of spell-like abilities gained through the gnome magic racial trait. Each spell-like ability expended as a standard action recharges 1 round of duration to the phantasmal gem (up to a maximum of 10 rounds)."
+    }
+   ]
+  }
+ },
+ "Pipes of the Warren Guardian": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {},
+     "descriptionOnly": "no path: once a day 1d4+1 dire rats as summon monster III, with swarming",
+     "name": "Pipes of the Warren Guardian",
+     "description": "These finely crafted yellow-ivory pipes are bound in bronze and decorated with bits of amber. If the possessor learns the proper tune, once per day he can use these pipes to summon 1d4+1 dire rats as if using summon monster III. The summoned dire rats also have the swarming racial trait, and count as ratfolk for the purposes of the ratfolk’s swarming racial trait."
+    }
+   ]
+  }
+ },
+ "Purifying Pearl": {},
+ "Quickfingers Gloves": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {},
+     "descriptionOnly": "no path: Sleight of Hand as a move action at –10 instead of –20, with 1 rank",
+     "name": "Quickfingers Gloves",
+     "description": "These dark-colored, skin-tight gloves are typically made of either supple calfskin or silk. A wearer of these gloves with at least 1 rank in Sleight of Hand can perform such a check as a move action by taking a –10 penalty on the check rather than the normal –20. Both gloves must be worn for the magic to be effective."
+    }
+   ]
+  }
+ },
+ "Red Feather Fan": {},
+ "Rubble Gloves": {},
+ "Shark Tooth Amulet": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "attackRollBonus[thrown weapons underwater]": -2
+     },
+     "descriptionOnly": "no path: melee attacks underwater at no penalty; thrown range increments halved underwater",
+     "name": "Shark Tooth Amulet",
+     "description": "This amulet is crafted of a single massive petrified shark tooth suspended on kelp twine and grants its wearer combat potency while underwater. While wearing this amulet, its wearer can use melee weapons normally, taking no penalty to attack and dealing full damage with such attacks. This amulet also allows the wearer to make thrown range weapon attacks underwater, though such attacks take a –2 penalty on attack rolls and their range increment is halved."
+    }
+   ]
+  }
+ },
+ "Solidsmoke Pipeweed": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {},
+     "descriptionOnly": "no path: a halfling smokes an object of up to 9 pounds and 3 cubic feet for 24 hours; non-halflings are sickened 1 round",
+     "name": "Solidsmoke Pipeweed",
+     "description": "When smoked in any pipe, this pinch of magical tobacco produces a languid, milky-white smoke that the smoker can transform into useful objects. A halfling who puffs on the pipe as a full-round action can shape the smoke into an object weighing no more than 5 pounds and having a maximum volume of 1 cubic foot. The halfling can, on following rounds, spend additional full-round actions to increase the object’s weight by 2 additional pounds and its volume by another cubic foot. The halfling must succeed at an appropriate Craft check to make a complex item. If the halfling stops puffing on her pipe for any reason before she finishes creating the object, the figure in the smoke collapses and her pipe is extinguished. Objects created by solidsmoke pipeweed last for 24 hours before fading away into vapor. Objects created by the pipeweed have the same hardness, hit points, and other qualities as manufactured objects of their type, but look smoky and indistinct. Each pinch of solidsmoke pipeweed is sufficient for 3 full rounds of smoking. A single larger item must be created with a single pinch of solidsmoke pipeweed, so any item created with this pipeweed can’t be larger than 9 pounds and 3 cubic feet.\n\nA halfling cannot create an object designed to exactly duplicate or replace another specific object. For instance, while she could create a smoky lock with its own key, she could not puff smoke into an existing keyhole and then create a key that would open that particular lock.\n\nThis smoke is caustic and chokes non-halflings. It grants non-halflings no benefits, and each time they spend a standard action to smoke the pipeweed, they are sickened for 1 round."
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Symbol of Luck": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {},
+     "descriptionOnly": "no path: a halfling's healing channel gives those healed +1 luck on saves for a round a die",
+     "name": "Symbol of Luck",
+     "description": "This translucent sphere of iron-hard glass changes shape to match its bearer’s holy symbol within an hour of coming into her possession. After that transformation is complete, when this symbol is used by a halfling with the luck or adaptable luck racial trait to channel energy in order to heal, it also grants those healed a +1 luck bonus on saving throws for a number of rounds equal to the number of dice healed by the channel energy."
+    }
+   ]
+  }
+ },
+ "Symbol of Unholy Command": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {},
+     "descriptionOnly": "no path: +1 profane to the DC of Command Undead used with it; good creatures of 5 Hit Dice touching it are shaken (DC 15 Will)",
+     "name": "Symbol of Unholy Command",
+     "description": "This unholy symbol is carved entirely from human bone. When the wielder uses this unholy symbol as a focus for the Command Undead feat, he gains a +1 profane bonus to the DC of that feat.\n\nGood creatures of 5 Hit Dice or less that attempt to touch the symbol must make a DC 15 Will save or be shaken for 1 round. Deliberate use of a symbol of unholy command is an evil act."
+    }
+   ]
+  }
+ },
+ "Tengu Drinking Jug": {},
+ "Trapmaker's Sack": {},
+ "Wound Paste": {}
+}

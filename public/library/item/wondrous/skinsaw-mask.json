@@ -1,0 +1,53 @@
+{
+ "id": "item/wondrous/skinsaw-mask",
+ "kind": "item",
+ "name": "Skinsaw Mask",
+ "source": {
+  "book": "pathfinder-100-a-song-of-silver",
+  "page": "21",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Skinsaw%20Mask"
+ },
+ "schemaVersion": 1,
+ "text": "**Skinsaw Mask**\n\n**Source** Pathfinder #100: A Song of Silver pg. 21, Pathfinder #2: The Skinsaw Murders pg. 45, Rise of the Runelords Anniversary Edition pg. 426\n**Aura** faint necromancy [evil]; **CL** 3rd\n**Slot** head; **Price** 1,500 gp; **Weight** 1 lb.\n**Description**\nThe wearer of a skinsaw mask gains a +2 competence bonus on Perception checks against creatures that aren’t immune to fear and a +1 profane bonus on damage rolls with slashing weapons made against living creatures. When a mask is donned, the wearer takes 1 point of Charisma damage—most Skinsaw cultists don their masks well in advance of a mission.\n**Construction**\n**Requirements** Craft Wondrous Item, deathwatch; **Cost** 750 gp\n",
+ "facts": {
+  "price": "1,500 gp",
+  "weight": "1 lb.",
+  "aura": "faint necromancy [evil]",
+  "cl": "3rd",
+  "slot": "head",
+  "requirements": "Craft Wondrous Item, deathwatch",
+  "cost": "750 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Skinsaw Mask",
+   "price": 1500.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 1500,
+  "weight": 1,
+  "slot": "head",
+  "casterLevel": 3,
+  "aura": "faint necromancy [evil]",
+  "features": [
+   {
+    "name": "Skinsaw Mask",
+    "description": "The wearer of a skinsaw mask gains a +2 competence bonus on Perception checks against creatures that aren’t immune to fear and a +1 profane bonus on damage rolls with slashing weapons made against living creatures. When a mask is donned, the wearer takes 1 point of Charisma damage—most Skinsaw cultists don their masks well in advance of a mission.",
+    "adjustments": {
+     "skills.perception.value[creatures not immune to fear]": {
+      "value": 2,
+      "type": "competence"
+     },
+     "melee.*.damageBonus[slashing weapons against living creatures]": {
+      "value": 1,
+      "type": "profane"
+     }
+    },
+    "descriptionOnly": "no path: 1 point of Charisma damage when donned"
+   }
+  ]
+ }
+}

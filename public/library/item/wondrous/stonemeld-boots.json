@@ -1,0 +1,65 @@
+{
+ "id": "item/wondrous/stonemeld-boots",
+ "kind": "item",
+ "name": "Stonemeld Boots",
+ "source": {
+  "book": "heroes-of-the-darklands",
+  "page": "10",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Stonemeld%20Boots"
+ },
+ "schemaVersion": 1,
+ "text": "**Stonemeld Boots**\n\n**Source** Heroes of the Darklands pg. 10\n**Aura** moderate transmutation; **CL** 9th\n**Slot** feet; **Price** 3,500 gp; **Weight** 1 lb.\n**Description**\nThe wearer of a pair of stonemeld boots gains a +4 bonus to CMD against bull rush, drag, reposition, and trip combat maneuvers. Additionally, once per day as a swift action, the boots can be activated to grant the wearer a climb speed of 10 feet on any natural stone surface (but not manufactured stone surfaces like brick walls) for 30 minutes. A creature using stonemeld boots to climb in this fashion leaves obvious deformities in the rock surface. Anyone attempting to track a wearer of stonemeld boots moving in this fashion treats the base DC as though the tracks were left in soft earth, and takes no penalties for time elapsed since the tracks were made.\n**Construction**\n**Requirements** Craft Wondrous Item, transmute rock to mud; **Cost** 1,750 gp\n",
+ "facts": {
+  "price": "3,500 gp",
+  "weight": "1 lb.",
+  "aura": "moderate transmutation",
+  "cl": "9th",
+  "slot": "feet",
+  "requirements": "Craft Wondrous Item, transmute rock to mud",
+  "cost": "1,750 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Stonemeld Boots",
+   "price": 3500.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 3500,
+  "weight": 1,
+  "slot": "feet",
+  "casterLevel": 9,
+  "aura": "moderate transmutation",
+  "features": [
+   {
+    "adjustments": {
+     "cmd[bull rush]": 4,
+     "cmd[drag]": 4,
+     "cmd[reposition]": 4,
+     "cmd[trip]": 4,
+     "specialQuality": {
+      "name": "Stonemeld Boots (climb)",
+      "description": "a climb speed of 10 feet on natural stone for 30 minutes, once a day",
+      "active": false,
+      "adjustments": {
+       "speed.climb": {
+        "value": 10,
+        "mode": "set"
+       }
+      },
+      "charges": {
+       "total": 1,
+       "current": 1,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    },
+    "name": "Stonemeld Boots",
+    "description": "The wearer of a pair of stonemeld boots gains a +4 bonus to CMD against bull rush, drag, reposition, and trip combat maneuvers. Additionally, once per day as a swift action, the boots can be activated to grant the wearer a climb speed of 10 feet on any natural stone surface (but not manufactured stone surfaces like brick walls) for 30 minutes. A creature using stonemeld boots to climb in this fashion leaves obvious deformities in the rock surface. Anyone attempting to track a wearer of stonemeld boots moving in this fashion treats the base DC as though the tracks were left in soft earth, and takes no penalties for time elapsed since the tracks were made."
+   }
+  ]
+ }
+}

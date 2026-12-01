@@ -1,0 +1,108 @@
+{
+ "Amulet of Euphoric Healing": {
+  "data": {
+   "features": [
+    {
+     "name": "Amulet of Euphoric Healing",
+     "description": "These glass amulets hold bubbling red liquid and often feature a religion’s or deity’s holy symbol, most commonly that of Asmodeus or Zon-Kuthon. While worn, the amulet tinges the user’s healing magic with a wash of ecstasy that acts as a magical drug, making the recipient of the magical healing susceptible to mental manipulation by the wearer. Anytime the wearer casts a healing spell or uses a spell-like ability on a single target, the recipient of the magical healing additionally must succeed at a DC 13 Fortitude save or become addicted to the wearer’s healing spells. The wearer can suppress this effect by shielding the amulet from view with a hand or held item as a free action. The drug has the following statistics.\n**Euphoric Healing**\n**Type **spell **Addiction **minor, Fortitude DC 13\n**Effect **24 hours, –2 penalty against all mind-affecting spells cast by the amulet’s wearer\n**Damage **1 Wis damage",
+     "adjustments": {},
+     "descriptionOnly": "no path: its drug is its healing's recipients': Fortitude DC 13, a -2 penalty against the wearer's mind-affecting spells, 1 Wis damage"
+    }
+   ]
+  }
+ },
+ "Collar of Unliving Servitude": {
+  "data": {
+   "features": [
+    {
+     "name": "Collar of Unliving Servitude",
+     "description": "This black iron choker chain forges a link between the wearer and any undead creature of the wearer’s choice. Creating this link requires a command word. The wearer can dismiss this bond with another command word, and reforge it with the same or a different undead creature at a later time. While the two are bound and within 100 feet of one another, any positive energy damage the undead would take is instead transferred to the wearer as healing. Likewise, any negative energy damage the wearer would take transfers to and heals the undead. The collar can transfer up to 70 total points of damage per day.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Collar of Unliving Servitude",
+       "description": "positive energy damage to its bound undead heals the wearer, negative energy damage to the wearer heals the undead",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 70,
+        "current": 70,
+        "per": "day",
+        "label": "points"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "Dirgesinger's Choir": {
+  "data": {
+   "features": [
+    {
+     "name": "Dirgesinger's Choir",
+     "description": "Equal parts grisly and lovely, this unusual harp-like musical instrument is crafted from a corpse, with a bone frame, skin stretched around the soundbox for percussion, and strings of twisted hair. When played, it can summon forth a soul bound to it. Initially, the soul is that of the person whose corpse was used to make the instrument. The spirit manifests in an adjacent square as a translucent, intangible image of the person as he was in life. The image cannot attack or be attacked in any way. It is clearly distressed by the musician’s playing; it wails an eerie, pained accompaniment that nonetheless enhances the music’s quality, granting a +4 circumstance bonus on Performance checks made with the instrument and (if the performer is a bard) adding 1 to the DC of a dirge of doom, frightening tune, or deadly performance played on the instrument.\n\nIf an undead is within 30 feet, the musician can command the bound soul to seize it as a standard action. The undead must attempt a DC 20 Will save. If it’s successful, the image dissipates for 1 day; if it fails, the soul rides the undead for 1d4+1 rounds, acting as control undead cast by the musician. If the musician has the bardic performance ability, she can continue playing and spend a round of bardic performance as a free action each round to prevent that round from counting toward the duration of this effect. The soul dissipates for 1 day after the effect ends.\n\nCrafting the instrument destroys the original body; that creature cannot be brought back to life via raise dead. As long as the instrument exists, resurrection and true resurrection can revive the creature only if they’re cast on the instrument itself; doing so destroys the instrument. The instrument cannot be affected by spells that target corpses, such as animate dead or decompose corpse.",
+     "adjustments": {
+      "skills.perform.subSkills.string instruments.value[played on the instrument]": {
+       "value": 4,
+       "type": "circumstance"
+      }
+     },
+     "descriptionOnly": "no path: +1 to the DC of a bard's dirge of doom, frightening tune or deadly performance on it; its soul rides an undead (Will DC 20) as control undead"
+    }
+   ]
+  }
+ },
+ "Elixir of Repression": {
+  "data": {
+   "features": [
+    {
+     "name": "Elixir of Repression",
+     "description": "A draught of this pale blue liquid imposes a dull placidity upon the imbiber, making him less quick to anger while not significantly impairing his mental functions. A drinker with homicidal or other antisocial tendencies can dull his more extreme urges with regular doses of this elixir, allowing him to blend into society without resorting to murder, assault, or other actions that might make day-to-day life difficult. Additionally, the elixir gives the imbiber a +2 insight bonus on saving throws against any mind-affecting spell or effect. As a side effect, the imbiber must succeed at a DC 13 Will save to benefit from spells and effects that grant a morale bonus. An imbiber who is afflicted with any form of madness receives a +4 insight bonus on any saving throws made to resist the effects of that madness during the elixir’s duration. A dose of elixir of repression lasts for 12 hours.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Elixir of Repression",
+       "description": "for 12 hours: +2 insight on saves against mind-affecting effects, +4 against madness",
+       "active": false,
+       "adjustments": {
+        "savingThrowBonus[mind-affecting]": {
+         "value": 2,
+         "type": "insight"
+        },
+        "savingThrowBonus[madness]": {
+         "value": 4,
+         "type": "insight"
+        }
+       }
+      }
+     },
+     "descriptionOnly": "no path: a DC 13 Will save to benefit from morale bonuses"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Hand of Hoarded Deaths": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {},
+     "descriptionOnly": "no path: death knell on command (DC 13 Fortitude), its benefits stored, up to five, and spent later for 10 minutes each",
+     "name": "Hand of Hoarded Deaths",
+     "description": "The wearer of this single, black silk glove can use death knell on command. The target of death knell dies if it fails a DC 13 Fortitude save as normal, but the glove’s wearer does not immediately benefit from the death; instead the siphoned life energy is stored inside the glove. The glove indefinitely holds a reservoir of up to five deaths. The wearer can tap into these deaths anytime thereafter by touching herself with the glove as a swift action, granting her death knell’s benefits with a duration of 10 minutes. She can spend more than one death at a time, if she wishes. Temporary hit points from multiple deaths stack, but the bonuses to caster level and Strength do not. If multiple deaths are spent at the same time, add their durations together."
+    }
+   ]
+  }
+ },
+ "Sinner's Wage": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {},
+     "descriptionOnly": "no path: its giver's +2 profane on Charisma, Bluff, Diplomacy and Intimidate checks to buy a compromising service; as a focus, a charmed creature's –2 to resist acting against its nature",
+     "name": "Sinner's Wage",
+     "description": "A sinner’s wage is a round golden coin with two blank faces. When placed among nonmagical currency, it adopts the size, shape, and any embellishments (such as an engraving or stamp) of the majority of the other coins.\n\nWhen included as payment for any service that compromises the recipient’s morals (such as a bribe for a lawful city guard to look the other way, or a contribution to a good politician to pass dubious legislation), a sinner’s wage makes the offered payment more tempting. The giver of the sinner’s wage gains a +2 profane bonus on Charisma checks and Bluff, Diplomacy, and Intimidate checks to convince the recipient to perform the service in question. Thus, the item can be used to pay off a guard as well as convince an outsider to perform a service with a planar binding spell (in the latter case, the +2 profane bonus stacks with the bonus normally granted for offering a reward to the outsider).\n\nIn addition, a sinner’s wage can be used as an optional focus component when the owner casts any charm or compulsion spell of 5th level or lower. When a creature is subject to a spell incorporating this focus, it takes a –2 penalty on all rolls to resist acting against its nature (whether a Will saving throw or a Charisma check). Using the sinner’s wage in this fashion temporarily drains the magic from the coin, rendering it unusable for any purpose for a period of 1 week."
+    }
+   ]
+  }
+ }
+}

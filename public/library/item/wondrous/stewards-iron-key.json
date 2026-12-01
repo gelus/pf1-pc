@@ -1,0 +1,144 @@
+{
+ "id": "item/wondrous/stewards-iron-key",
+ "kind": "item",
+ "name": "Steward's Iron Key",
+ "source": {
+  "book": "inner-sea-gods",
+  "page": "270",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Steward's%20Iron%20Key"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Steward's Iron Key**\n\n**Source** Inner Sea Gods pg. 270\n**Aura** faint abjuration and transmutation; **CL** 3rd\n**Slot** none; **Price** 3,000 gp; **Weight** —\n**Description**\nThis simple iron key looks like something a castellan or majordomo would carry on her key ring. When held in hand, the bearer can use open/close at will. Once per day the bearer can speak a command word to use either arcane lock or knock. Though Alseta’s church may use more elaborate keys for important ceremonies, the goddess’s humble nature means most magical keys crafted by her followers are nondescript items such as this one.\n**Construction**\n**Requirements** Craft Wondrous Item, arcane lock, knock, open/close; **Cost** 1,500 gp\n",
+ "facts": {
+  "price": "3,000 gp",
+  "weight": "—",
+  "aura": "faint abjuration and transmutation",
+  "cl": "3rd",
+  "slot": "none",
+  "requirements": "Craft Wondrous Item, arcane lock, knock, open/close",
+  "cost": "1,500 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Steward's Iron Key",
+   "price": 3000.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 3000,
+  "weight": 0,
+  "slot": "slotless",
+  "casterLevel": 3,
+  "aura": "faint abjuration and transmutation",
+  "features": [
+   {
+    "name": "Steward's Iron Key",
+    "description": "This simple iron key looks like something a castellan or majordomo would carry on her key ring. When held in hand, the bearer can use open/close at will. Once per day the bearer can speak a command word to use either arcane lock or knock. Though Alseta’s church may use more elaborate keys for important ceremonies, the goddess’s humble nature means most magical keys crafted by her followers are nondescript items such as this one.",
+    "adjustments": {
+     "spellLikeAbilities.steward's iron key": {
+      "name": "Steward's Iron Key",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Open/Close",
+          "school": "transmutation",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "F"
+          ],
+          "range": "close (25 ft. + 5 ft./2 levels)",
+          "target": "object weighing up to 30 lbs. or portal that can be opened or closed",
+          "duration": "instantaneous",
+          "savingThrow": "Will negates (object)",
+          "spellResistance": true,
+          "description": "You can open or close (your choice) a door, chest, box, window, bag, pouch, bottle, barrel, or other container. If anything resists this activity (such as a bar on a door or a lock on a chest), the spell fails. In addition, the spell can only open and close things weighing 30 pounds or less. Thus, doors, chests, and similar objects sized for enormous creatures may be beyond this spell's ability to affect.",
+          "uses": {
+           "total": "at will",
+           "current": "at will",
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Arcane Lock",
+          "school": "abjuration",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "M"
+          ],
+          "range": "touch",
+          "target": "door, chest, or portal touched, up to 30 sq. ft./level in size",
+          "duration": "permanent",
+          "savingThrow": "none",
+          "spellResistance": false,
+          "description": "An arcane lock spell cast upon a door, chest, or portal magically locks it. You can freely pass your own arcane lock without affecting it. If the locked object has a lock, the DC to open that lock increases by 10 while it remains attached to the object. If the object does not have a lock, this spell creates one that can only be opened with a DC 20 Disable Device skill check. A door or object secured with this spell can be opened only by breaking in or with a successful dispel magic or knock spell. Add 10 to the normal DC to break open a door or portal affected by this spell. A knock spell does not remove an arcane lock; it only suppresses the effect for 10 minutes.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         },
+         {
+          "name": "Knock",
+          "school": "transmutation",
+          "castingTime": "1 standard action",
+          "components": [
+           "V"
+          ],
+          "range": "medium (100 ft. + 10 ft./level)",
+          "target": "one door, box, or chest with an area of up to 10 sq. ft./level",
+          "duration": "instantaneous",
+          "savingThrow": "none",
+          "spellResistance": false,
+          "description": "Knock opens stuck, barred, or locked doors, as well as those subject to hold portal or arcane lock. When you complete the casting of this spell, make a caster level check against the DC of the lock with a +10 bonus. If successful, knock opens up to two means of closure. This spell opens secret doors, as well as locked or trick-opening boxes or chests. It also loosens welds, shackles, or chains (provided they serve to hold something shut). If used to open an arcane locked door, the spell does not remove the arcane lock but simply suspends its functioning for 10 minutes. In all other cases, the door does not relock itself or become stuck again on its own. Knock does not raise barred gates or similar impediments (such as a portcullis), nor does it affect ropes, vines, and the like. The effect is limited by the area. Each casting can undo as many as two means of preventing access.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.steward's iron key.casterLevel": 3
+    },
+    "descriptionOnly": "arcane lock or knock, one of them once a day"
+   }
+  ]
+ }
+}

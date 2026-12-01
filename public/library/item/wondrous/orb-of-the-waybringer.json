@@ -1,0 +1,96 @@
+{
+ "id": "item/wondrous/orb-of-the-waybringer",
+ "kind": "item",
+ "name": "Orb of the Waybringer",
+ "source": {
+  "book": "inner-sea-gods",
+  "page": "267",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Orb%20of%20the%20Waybringer"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Orb of the Waybringer**\n\n**Source** Inner Sea Gods pg. 267, Gods & Magic pg. 58\n**Aura** faint evocation; **CL** 3rd\n**Slot** neck; **Price** 3,900 gp; **Weight** 1 lb.\n**Description**\nThis giant pearl is carved with entwined flying dragons and strung on a fine silver chain; the pearl changes size according to the size of the wearer so that its diameter is no greater than the wearer’s thumb. Once per day, the wearer can breathe a cone of searing flame that functions as burning hands, except it deals electricity damage instead of fire.\n\nIf the dragon god Apsu is the wearer’s patron, once per day the wearer can use eagle’s splendor. On command, the orb glows with a light spell or darkens again.\n**Construction**\n**Requirements** Craft Wondrous Item, eagle's splendor, light, shocking grasp; **Cost** 1,950 gp\n",
+ "facts": {
+  "price": "3,900 gp",
+  "weight": "1 lb.",
+  "aura": "faint evocation",
+  "cl": "3rd",
+  "slot": "neck",
+  "requirements": "Craft Wondrous Item, eagle's splendor, light, shocking grasp",
+  "cost": "1,950 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Orb of the Waybringer",
+   "price": 3900.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 3900,
+  "weight": 1,
+  "slot": "neck",
+  "casterLevel": 3,
+  "aura": "faint evocation",
+  "features": [
+   {
+    "name": "Orb of the Waybringer",
+    "description": "This giant pearl is carved with entwined flying dragons and strung on a fine silver chain; the pearl changes size according to the size of the wearer so that its diameter is no greater than the wearer’s thumb. Once per day, the wearer can breathe a cone of searing flame that functions as burning hands, except it deals electricity damage instead of fire.\n\nIf the dragon god Apsu is the wearer’s patron, once per day the wearer can use eagle’s splendor. On command, the orb glows with a light spell or darkens again.",
+    "adjustments": {
+     "spellLikeAbilities.orb of the waybringer": {
+      "name": "Orb of the Waybringer",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Burning Hands",
+          "school": "evocation",
+          "descriptors": [
+           "fire"
+          ],
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S"
+          ],
+          "range": "15 ft.",
+          "target": "cone-shaped burst",
+          "duration": "instantaneous",
+          "savingThrow": "Reflex half",
+          "spellResistance": true,
+          "description": "A cone of searing flame shoots from your fingertips. Any creature in the area of the flames takes 1d4 points of fire damage per caster level (maximum 5d4). Flammable materials burn if the flames touch them. A character can extinguish burning items as a full-round action.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.orb of the waybringer.casterLevel": 3
+    },
+    "descriptionOnly": "its burning hands deals electricity; no path: eagle's splendor once a day for a worshipper of Apsu, and light"
+   }
+  ]
+ }
+}

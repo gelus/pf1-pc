@@ -1,0 +1,97 @@
+{
+ "Elixir of Shadewalking": {
+  "data": {
+   "features": [
+    {
+     "name": "Elixir of Shadewalking",
+     "description": "Typically kept in a small bone flask, a draught of this potent elixir is enough to catapult the drinker and up to 11 additional creatures the drinker is in contact with at the time of imbibing into the Shadow Plane. Once there, the affected creatures are under the effects of a shadow walk spell and may travel at an effective speed of 50 mph over land for up to 11 hours.",
+     "adjustments": {},
+     "descriptionOnly": "no path: shadow walk for it and 11 others, 50 mph for 11 hours"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Shoanti War Paint": {
+  "data": {
+   "features": [
+    {
+     "name": "Shoanti War Paint",
+     "description": "The Shoanti have developed numerous types of magical war paint, each providing a specific benefit to aid their hunters, warriors, and heroes in a variety of tasks. Shoanti war paint can be applied to any visible part of the body—typically the face, shoulders, legs, or arms. Applying a dose of war paint is a full-round action that provokes an attack of opportunity. Shoanti war paint does not take up a magic item slot, but you can benefit from only one color of Shoanti war paint at a time and applying a dose of a different color replaces the effects of the previous application. Once Shoanti war paint is applied, its effects last for 24 hours. Below are the eight most common colors and their effects. Black (1,800 gp): The wearer becomes cloaked in shadows and smoke, gaining the effects of a blur spell. Blue (900 gp): The wearer gains a 30-foot enhancement bonus to her base move speed. Green (900 gp): When the wearer uses bardic performance to inspire courage, the morale bonus she grants increases by 1. Orange (900 gp): The wearer gains damage reduction 1/—. This effect stacks with damage reduction gained via a character class, such as barbarian. Red (900 gp): The wearer gains fire resistance 10. Silver (900 gp): The wearer gains a +3 deflection bonus to her AC. White (1,800 gp): The wearer gains a +4 resistance bonus on all saving throws against energy drain and negative energy. As soon as the wearer takes a negative level from an energy drain attack, the white war paint absorbs the negative level and then fades away, ending the ongoing duration of the paint’s effect immediately. Yellow (900 gp): The wearer gains a +5 competence bonus on Perception checks.",
+     "adjustments": {
+      "{choice:grade}": {
+       "Blue": {
+        "speed.land": {
+         "value": 30,
+         "type": "enhancement"
+        }
+       },
+       "Green": {},
+       "Orange": {
+        "damageReduction.-": 1
+       },
+       "Red": {
+        "energyResistance.fire": 10
+       },
+       "Silver": {
+        "ac": {
+         "value": 3,
+         "type": "deflection"
+        }
+       },
+       "Yellow": {
+        "skills.perception.value": {
+         "value": 5,
+         "type": "competence"
+        }
+       },
+       "Black": {
+        "concealment": 20
+       },
+       "White": {
+        "savingThrowBonus[energy drain]": {
+         "value": 4,
+         "type": "resistance"
+        },
+        "savingThrowBonus[negative energy]": {
+         "value": 4,
+         "type": "resistance"
+        }
+       }
+      }
+     },
+     "descriptionOnly": "for 24 hours, one color at a time: blue +30 feet, orange DR 1/—, red fire resistance 10, silver +3 deflection, yellow +5 on Perception, white +4 against energy drain, black blur's 20% miss chance; no path: green's +1 to inspire courage; white absorbs a negative level"
+    }
+   ],
+   "consumable": true
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its color",
+    "options": [
+     "Blue",
+     "Green",
+     "Orange",
+     "Red",
+     "Silver",
+     "Yellow",
+     "Black",
+     "White"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "item": {
+     "grade": "Silver"
+    },
+    "choices": {
+     "grade": "Silver"
+    },
+    "expect": {}
+   }
+  ]
+ }
+}

@@ -1,0 +1,271 @@
+{
+ "Dervish Sikke": {
+  "data": {
+   "features": [
+    {
+     "name": "Dervish Sikke",
+     "description": "This cylindrical felt hat, favored by Dawnflower dervishes, grants its wearer a +2 competence bonus on one Knowledge or Perform skill, chosen when the dervish sikke is created. Most dervish sikkes grant bonuses on Knowledge (religion) or Perform (dance) checks.\n\nIf the wearer is a bard, he is considered 5 class levels higher for purposes of determining the effects of his bardic knowledge class feature. In addition, the bonuses granted by a bard’s inspire courage and inspire competence class features are increased by 1. Finally, a bard wearing a dervish sikke can take 10 on any Perform skill check he has ranks in.",
+     "adjustments": {
+      "skills.{choice:skill}.value": {
+       "value": 2,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "no path: a bard's bardic knowledge as 5 levels higher, +1 to inspire courage and inspire competence, taking 10 on Perform"
+    }
+   ]
+  },
+  "choices": [
+   {
+    "id": "skill",
+    "kind": "skill",
+    "label": "its Knowledge or Perform skill",
+    "options": [
+     "knowledge (arcana)",
+     "knowledge (dungeoneering)",
+     "knowledge (engineering)",
+     "knowledge (geography)",
+     "knowledge (history)",
+     "knowledge (local)",
+     "knowledge (nature)",
+     "knowledge (nobility)",
+     "knowledge (planes)",
+     "knowledge (religion)",
+     "perform (act)",
+     "perform (comedy)",
+     "perform (dance)",
+     "perform (keyboard instruments)",
+     "perform (oratory)",
+     "perform (percussion instruments)",
+     "perform (string instruments)",
+     "perform (wind instruments)",
+     "perform (sing)"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "choices": {
+     "skill": "perform (dance)"
+    },
+    "expect": {}
+   }
+  ]
+ },
+ "Elixir of Emulation": {
+  "data": {
+   "features": [
+    {
+     "name": "Elixir of Emulation",
+     "description": "A drinker must add hair, skin, fur, blood, or nail clippings of a single creature to this elixir before drinking it, or it is expended uselessly. Once appropriate material has been added, the elixir retains potency for 24 hours, after which it becomes an inert, valueless liquid. If drunk while potent, the elixir functions as alter self, allowing the drinker to assume the shape of the donor creature, which must be a living, corporeal, Small or Medium creature. In addition, the elixir aids the drinker in duplicating the mannerisms of the donor creature, granting her a +20 bonus on Disguise checks to pass herself off as that creature and eliminating the penalty for masquerading as a different gender, race, or age. Once during the elixir’s duration, the drinker can try to learn information known by the donor creature at the time its material was harvested, as if she had cast harvest knowledge (see below). An elixir of emulation lasts 2d6+12 hours.",
+     "adjustments": {},
+     "descriptionOnly": "no path: alter self as the donor and +20 on Disguise to pass as it, harvest knowledge once, for 2d6+12 hours"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Key Cloak": {
+  "data": {
+   "features": [
+    {
+     "name": "Key Cloak",
+     "description": "This short cloak is made of gold thread spun into a pattern of interlocking key shapes. The cloak grants the wearer a +1 shield bonus to AC. As a move action, the wearer can activate the cloak, which instantly produces enough keys to wrap the wearer in a dome-shaped shield of hardened metal, protecting the wearer as if he were carrying a tower shield with which he is proficient. While using this ability, the wearer can take no other actions (other than adjusting which direction the effective tower shield is considered to be facing) and is immobile. The wearer can remain in this form indefinitely, but resting in this form is equivalent to resting in heavy armor. The dome of keys can be dismissed as a swift action, and it automatically vanishes if the cloak is removed.\n\nOnce per day, the cloak can also create a single special skeleton key as a standard action. This skeleton key can be tried on any one lock that uses a key, even if you aren’t trained in the Disable Device skill. You use the key’s Disable Device bonus of +15 rather than your own; you cannot take 10 when using a skeleton key. You can only attempt to open a particular lock with the skeleton key once. If the roll fails, the key is unable to open or close that lock. The key lasts for 1 hour and can be used on only a single lock during that time.",
+     "adjustments": {
+      "ac": {
+       "value": 1,
+       "type": "shield"
+      },
+      "specialQuality": {
+       "name": "Key Cloak (dome)",
+       "description": "as a move action: a dome of keys as a tower shield it is proficient with; immobile",
+       "active": false,
+       "adjustments": {}
+      }
+     },
+     "descriptionOnly": "no path: the dome is a tower shield's +4 and cover (it replaces the +1); a skeleton key with Disable Device +15 once a day"
+    }
+   ]
+  }
+ },
+ "Meltdown Safe": {
+  "data": {
+   "features": [
+    {
+     "name": "Meltdown Safe",
+     "description": "This iron safe is only 6 inches wide by 6 inches tall, but it opens into an extrtadimensional space—its inside is larger than its outside dimensions, as a type 1 bag of holding. The intricate lock on the door is of superior quality (Disable Device DC 40) and has a powerful security feature: if any attempt to pick the lock is unsuccessful, the inner space floods with magic fire and the contents begin taking 5d6 points of fire damage per round. After 10 rounds of extreme heat, the safe fully consumes itself and is reduced to a pile of ash. If the door is opened through any means during these 10 rounds, blasts of searing hot fire spew forth in a 15-foot cone that deals 5d6 points of fire damage (Reflex DC 23 half) for the remaining rounds.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a bag of holding type 1 behind a DC 40 lock; a failed pick floods it with 5d6 fire a round for 10 rounds (cone 5d6, Reflex DC 23 half)"
+    }
+   ]
+  }
+ },
+ "Neverspill Goblet": {
+  "data": {
+   "features": [
+    {
+     "name": "Neverspill Goblet",
+     "description": "The neverspill goblet was designed for one very simple purpose: to never have to worry about wasting Cayden Cailean’s gifts. A goblet holds up to 1 cup of liquid (or 1 dose of a magic potable, such as a potion), and no matter how it is held or shaken, it never spills a drop, except down the throat of a willing drinker. A neverspill goblet does not dispense its contents for someone unwilling to drink from it. The magic of the goblet also keeps fluids from accidentally entering the goblet. This does not prevent poisoning (since the poisoner’s addition is intentional), but means if a neverspill goblet is placed underwater and removed, its original contents remain undiluted. It is therefore possible to drink a potion from a neverspill goblet while underwater. Most neverspill goblets are made from light, portable materials such as wood or pewter, or come in larger sizes. Its magical nature does not prevent it from corrosion by acid. Liquids placed in a neverspill goblet do not succumb to the ravages of temperature or time, a fact that more than one adventurer has taken advantage of on journeys.",
+     "adjustments": {},
+     "descriptionOnly": "no path: 1 cup that never spills or spoils"
+    }
+   ]
+  }
+ },
+ "Parting Glass": {
+  "data": {
+   "features": [
+    {
+     "name": "Parting Glass",
+     "description": "Not every adventurer returns to the tavern, and Cayden’s Hall has seen many a drink raised in remembrance of a fallen comrade. A parting glass, engraved with the names of adventuring companies and their honored dead, is a rare gift given by senior priests of Cayden Cailean’s church to survivors of quests that fit with the church’s ideals but demanded a high cost.\n\nOnce per day when used in a toast with at least one other creature, a single creature drinking from a parting glass gains a +5 morale bonus on the next saving throw it attempts within 24 hours, and one poison (other than alcohol) currently affecting the drinker is targeted by neutralize poison.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Parting Glass",
+       "description": "drunk in a toast: +5 morale on the next save within 24 hours, and neutralize poison on one poison",
+       "active": false,
+       "adjustments": {
+        "savingThrowBonus": {
+         "value": 5,
+         "type": "morale"
+        }
+       },
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "Saliharion": {
+  "data": {
+   "features": [
+    {
+     "name": "Saliharion",
+     "description": "Named for Nashina aj-Salihar, the Sarenite monk who penned the original work, this hefty tome contains inspiring parables, simple folk remedies for widespread illnesses and injuries, and helpful hints for dealing with common monsters. Its pages are expertly illuminated with brilliant inks and metallic foil, depicting scenes of angels battling various monstrosities. While in possession of this book, the owner gains a +2 sacred bonus on Heal checks and Knowledge skill checks to identify the abilities and weaknesses of monsters.\n\nIf Sarenrae is the owner’s patron, the owner may instead choose to gain a sacred bonus equal to her Wisdom or Charisma modifier on these skill checks instead of the normal +2 bonus.",
+     "adjustments": {
+      "skills.heal.value": {
+       "value": 2,
+       "type": "sacred"
+      },
+      "skills.knowledge.subSkills.*.value[identify monsters]": {
+       "value": 2,
+       "type": "sacred"
+      }
+     },
+     "descriptionOnly": "no path: a worshipper of Sarenrae's bonus of its Wisdom or Charisma modifier in place of the +2"
+    }
+   ]
+  }
+ },
+ "Scabbard of the Lost Kiss": {
+  "data": {
+   "features": [
+    {
+     "name": "Scabbard of the Lost Kiss",
+     "description": "This aged and worn scabbard is believed to have once held one of a dozen legendary scimitar relics named Dawnflower’s Kiss. From its prolonged proximity to such a divine blade, the scabbard has acquired its own unique magical abilities. Twice per day on command, the wearer can draw forth a blazing beam of red-hot fire from the scabbard that can be wielded as if it were a scimitar, as per flame blade.\n\nIf Sarenrae is the wearer’s patron, half of the flame blade’s damage is fire damage, but the other half results directly from divine power and is therefore not subject to being reduced by resistance to fire.",
+     "adjustments": {},
+     "descriptionOnly": "no path: half its damage untouched by fire resistance, for a worshipper of Sarenrae",
+     "sla": {
+      "spells": [
+       {
+        "name": "Flame Blade",
+        "uses": 2
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 4
+     }
+    }
+   ]
+  }
+ },
+ "Secure Paypack": {
+  "data": {
+   "features": [
+    {
+     "name": "Secure Paypack",
+     "description": "This rugged backpack is identical to a handy haversack in most regards, with numerous compartments for storing items. Any effort to identify it with a Spellcraft check result ranging from 24 to 33 by someone unfamiliar with its special properties reveals it to be a handy haversack. A result below 24 does not identify any magic properties, while a result of 34 or higher reveals its additional secret properties. It has two hidden compartments (Perception DC 35), each able to store up to 1 cubic foot of material or 10 pounds in weight. In addition, the entire item is reinforced with thin mithral fibers, giving it a hardness of 15 and 5 hit points. Each compartment has a concealed superior lock (Perception DC 35, Disable Device DC 40) built in to prevent unauthorized access. When a compartment is locked, an item can still be removed from it as a move action by a character who has a key to the lock, like a normal handy haversack. The keys are not magical and can be crafted (Craft DC 25) by a character able to disable the existing locks and who has at least 5 ranks in Craft (locks). Each secure paypack is normally created with two keys.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a handy haversack (Spellcraft 24 to 33 reads it so, 34 its secrets) with two hidden compartments of 10 pounds (Perception DC 35, lock DC 40), hardness 15, 5 hit points"
+    }
+   ]
+  }
+ },
+ "Stone of Tomb Warding": {
+  "data": {
+   "features": [
+    {
+     "name": "Stone of Tomb Warding",
+     "description": "When hung above a door or other portal, this smooth, scarab-shaped stone prevents undead creatures from entering. An intelligent undead creature attempting to move through the warded portal or touch the stone must attempt a DC 13 Will save. If it fails, the creature cannot make another attempt until 24 hours have passed. If it succeeds, the creature is immune to the stone’s effect for 24 hours. Nonintelligent undead creatures don’t get a saving throw against the effect.",
+     "adjustments": {},
+     "descriptionOnly": "no path: intelligent undead pass its portal only on a DC 13 Will save"
+    }
+   ]
+  }
+ },
+ "Sunlord's Feather": {
+  "data": {
+   "features": [
+    {
+     "name": "Sunlord's Feather",
+     "description": "Named after Sarenrae’s herald, Sunlord Thalachos, this +1 flaming holy arrow has a platinum arrowhead and brilliant white fletching. When the arrow successfully strikes an evil-aligned creature, it explodes in a shower of golden sparks that summons a swarm of celestial doves (treat as a celestial bat swarm; Pathfinder RPG Bestiary 294, 30) that continues to attack the arrow’s target for 10 rounds or until destroyed or dismissed. If the target is slain before the duration expires, the remaining doves fly off into the horizon.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a +1 flaming holy arrow; on an evil creature, a celestial swarm attacks it for 10 rounds"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Thundering Collar": {
+  "data": {
+   "features": [
+    {
+     "name": "Thundering Collar",
+     "description": "Made of twisted copper wire braided into a torc with redstained dog paws at its ends, a thundering collar is so named after Cayden Cailean’s faithful red mastiff, Thunder. A thundering collar allows the wearer to issue a rumbling growl that sounds like rolling thunder three times per day. Creatures within 15 feet must succeed at a DC 12 Will save to attack (as if affected by sanctuary). The wielder can bestow the effect on one adjacent ally as well. This effect lasts for 3 rounds or until the wearer or its ally attacks.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Thundering Collar",
+       "description": "a growl: creatures within 15 feet must succeed at a DC 12 Will save to attack the wearer and an adjacent ally (sanctuary), 3 rounds",
+       "charges": {
+        "total": 3,
+        "current": 3,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the DC 12 is the attackers'"
+    }
+   ]
+  }
+ },
+ "Universal Lock": {
+  "data": {
+   "features": [
+    {
+     "name": "Universal Lock",
+     "description": "This intricate padlock (hardness 10, hp 10, break DC 28, Disable Device DC 35) is crafted from pure gold and etched with depictions of the First Vault along its face. The lock can be placed onto any object that can open and close (such as a chest, pouch, door, window, or even a folded napkin, as well as magic items such as bags of holding and portable holes). The lock cannot be placed on a creature. Upon command, the lock merges with the item, becoming an inked image of the lock that covers half of the item being locked. If the item’s hardness and normal hit points are lower than those of the universal lock, the item’s hardness and hit points are increased to match those of the lock. The universal lock remains in place until the owner commands it to unlock or it is successfully picked; it then reverts back to its original form. If the object it is locking is broken open, the universal lock is destroyed. A knock spell does not open an object sealed with a universal lock, but it reduces the lock’s Disable Device DC by 5 for 10 minutes.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a lock of hardness 10, 10 hp, break DC 28, Disable Device DC 35 (–5 for 10 minutes by knock)"
+    }
+   ]
+  }
+ },
+ "Watchful Tankard": {
+  "data": {
+   "features": [
+    {
+     "name": "Watchful Tankard",
+     "description": "Images of a dwarf and human drinking together decorate the sides of this 1-foot-tall granite stein, which is capped off with a rough-hewn orb of the same material. When the user speaks the command word and places a watchful tankard on a solid surface, such as a cavern ceiling or wooden table, the stein adheres to the surface (with the equivalent of an 18 Strength score). The last creature to drink from the stein can attempt Perception checks from the stein’s location, as well as from its own, as long as it is within 60 feet of the watchful tankard. Any permanent vision-based bonuses (such as darkvision, low-light vision, or permanent arcane sight) are also usable through the watchful tankard but are limited to a range of 30 feet. It is possible to attempt Perception checks from the stein’s point of view only while it is adhered to a solid surface in this way. Grabbing the handle and repeating the command word frees the watchful tankard from this location.",
+     "adjustments": {},
+     "descriptionOnly": "no path: Perception checks from it within 60 feet, vision through it to 30 feet; Strength 18"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "id": "item/wondrous/masterful-gray-gloves",
+ "kind": "item",
+ "name": "Masterful Gray Gloves",
+ "source": {
+  "book": "inner-sea-intrigue",
+  "page": "55",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Masterful%20Gray%20Gloves"
+ },
+ "schemaVersion": 1,
+ "text": "**Masterful Gray Gloves**\n\n**Source** Inner Sea Intrigue pg. 55\n**Aura** faint illusion; **CL** 3rd\n**Slot** hands; **Price** 5,400 gp; **Weight** 1/2 lb.\n**Description**\nThese dark-gray leather gloves are extremely supple and are popular among the worshipers of Norgorber. They grant a +10 bonus on Sleight of Hands checks to take something from a creature unnoticed.\n\nAdditionally, three times per day, when a creature notices the wearer’s Sleight of Hand check to take something from it, the wearer can cause the object to become invisible as an immediate action, allowing the wearer to disavow the theft.\n**Construction**\n**Requirements** Craft Wondrous Item, invisibility; **Cost** 2,700 gp\n",
+ "facts": {
+  "price": "5,400 gp",
+  "weight": "1/2 lb.",
+  "aura": "faint illusion",
+  "cl": "3rd",
+  "slot": "hands",
+  "requirements": "Craft Wondrous Item, invisibility",
+  "cost": "2,700 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Masterful Gray Gloves",
+   "price": 5400.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 5400,
+  "weight": 0.5,
+  "slot": "hands",
+  "casterLevel": 3,
+  "aura": "faint illusion",
+  "features": [
+   {
+    "name": "Masterful Gray Gloves",
+    "description": "These dark-gray leather gloves are extremely supple and are popular among the worshipers of Norgorber. They grant a +10 bonus on Sleight of Hands checks to take something from a creature unnoticed.\n\nAdditionally, three times per day, when a creature notices the wearer’s Sleight of Hand check to take something from it, the wearer can cause the object to become invisible as an immediate action, allowing the wearer to disavow the theft.",
+    "adjustments": {
+     "skills.sleight of hand.value[take something unnoticed]": 10,
+     "specialQuality": {
+      "name": "Masterful Gray Gloves (invisible theft)",
+      "description": "an object taken becomes invisible as an immediate action when a creature notices the theft",
+      "charges": {
+       "total": 3,
+       "current": 3,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    },
+    "descriptionOnly": "no path: the stolen object made invisible three times a day"
+   }
+  ]
+ }
+}

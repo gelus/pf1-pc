@@ -1,0 +1,66 @@
+{
+ "id": "item/wondrous/bounteous-bath-suffusion",
+ "kind": "item",
+ "name": "Bounteous Bath Suffusion",
+ "source": {
+  "book": "merchants-manifest",
+  "page": "19",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Bounteous%20Bath%20Suffusion"
+ },
+ "schemaVersion": 1,
+ "text": "**Bounteous Bath Suffusion**\n\n**Source** Merchant's Manifest pg. 19\n**Aura** strong conjuration; **CL** 12th\n**Slot** none; **Price** 1,200 gp; **Weight** —\n**Description**\nThe Kalistocracy maintains harsh strictures against physical contact with other creatures, but in the thick of battle or by the winds of fate, sometimes contact cannot be avoided. To alleviate the soul taint associated with such contact, the wealthiest Kalistocrats employ magically imbued bathing additives to remove the uncleanliness of outside contact. A single bounteous bath suffusion can be used to fill a bath with enough water for a single Medium or Large creature. A living creature that spends 20 minutes in such a treated bath receives the benefits of both neutralize poison (only the option to neutralize poison affecting the suffusion’s user) and remove disease. The bathing creature also gains a +2 circumstance bonus on saving throws against diseases and poisons for the next 24 hours.\n**Construction**\n**Requirements** Craft Wondrous Item, neutralize poison, remove disease; **Cost** 600 gp\n",
+ "facts": {
+  "price": "1,200 gp",
+  "weight": "—",
+  "aura": "strong conjuration",
+  "cl": "12th",
+  "slot": "none",
+  "requirements": "Craft Wondrous Item, neutralize poison, remove disease",
+  "cost": "600 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Bounteous Bath Suffusion",
+   "price": 1200.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 1200,
+  "weight": 0,
+  "slot": "slotless",
+  "casterLevel": 12,
+  "aura": "strong conjuration",
+  "features": [
+   {
+    "name": "Bounteous Bath Suffusion",
+    "description": "The Kalistocracy maintains harsh strictures against physical contact with other creatures, but in the thick of battle or by the winds of fate, sometimes contact cannot be avoided. To alleviate the soul taint associated with such contact, the wealthiest Kalistocrats employ magically imbued bathing additives to remove the uncleanliness of outside contact. A single bounteous bath suffusion can be used to fill a bath with enough water for a single Medium or Large creature. A living creature that spends 20 minutes in such a treated bath receives the benefits of both neutralize poison (only the option to neutralize poison affecting the suffusion’s user) and remove disease. The bathing creature also gains a +2 circumstance bonus on saving throws against diseases and poisons for the next 24 hours.",
+    "adjustments": {
+     "specialQuality": {
+      "name": "Bounteous Bath Suffusion",
+      "description": "after 20 minutes in its bath: neutralize poison, remove disease, +2 circumstance on saves against disease and poison for 24 hours",
+      "active": false,
+      "adjustments": {
+       "savingThrowBonus[disease]": {
+        "value": 2,
+        "type": "circumstance"
+       },
+       "savingThrowBonus[poison]": {
+        "value": 2,
+        "type": "circumstance"
+       }
+      },
+      "charges": {
+       "total": 1,
+       "current": 1,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    }
+   }
+  ],
+  "consumable": true
+ }
+}

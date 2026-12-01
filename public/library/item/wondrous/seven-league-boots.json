@@ -1,0 +1,80 @@
+{
+ "id": "item/wondrous/seven-league-boots",
+ "kind": "item",
+ "name": "Seven-League Boots",
+ "source": {
+  "book": "mythic-adventures",
+  "page": "156",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Seven-League%20Boots"
+ },
+ "schemaVersion": 1,
+ "text": "**Seven-League Boots**\n\n**Source** Mythic Adventures pg. 156\n**Aura** moderate transmutation; **CL** 10th\n**Slot** feet; **Price** 80,000 gp; **Weight** 1 lb.\n**Description**\nThese well-worn boots act as boots of speed combined with boots of striding and springing. The wearer can expend one use of mythic power as a move action to take a 7-league step. The steps functions as teleportation with a 21-mile range, except the wearer must have an uninterrupted path to her intended destination, though this path doesn’t have to follow a straight line. Harmful environments between the wearer and the destination cause her no harm.\n\nIf the wearer’s path is blocked, her travel ends just short of the obstacle blocking her. If she tries to step too far, she appears in the closest available space to her destination without going beyond 21 miles of where she started.\n**Construction**\n**Requirements** Craft Wondrous Item, Mythic Crafter, expeditious retreat, haste; **Cost** 40,000 gp\n",
+ "facts": {
+  "price": "80,000 gp",
+  "weight": "1 lb.",
+  "aura": "moderate transmutation",
+  "cl": "10th",
+  "slot": "feet",
+  "requirements": "Craft Wondrous Item, Mythic Crafter, expeditious retreat, haste",
+  "cost": "40,000 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Seven-League Boots",
+   "price": 80000.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 80000,
+  "weight": 1,
+  "slot": "feet",
+  "casterLevel": 10,
+  "aura": "moderate transmutation",
+  "features": [
+   {
+    "name": "Seven-League Boots",
+    "description": "These well-worn boots act as boots of speed combined with boots of striding and springing. The wearer can expend one use of mythic power as a move action to take a 7-league step. The steps functions as teleportation with a 21-mile range, except the wearer must have an uninterrupted path to her intended destination, though this path doesn’t have to follow a straight line. Harmful environments between the wearer and the destination cause her no harm.\n\nIf the wearer’s path is blocked, her travel ends just short of the obstacle blocking her. If she tries to step too far, she appears in the closest available space to her destination without going beyond 21 miles of where she started.",
+    "adjustments": {
+     "speed.land": {
+      "value": 10,
+      "type": "enhancement"
+     },
+     "skills.acrobatics.value[jump]": {
+      "value": 5,
+      "type": "competence"
+     },
+     "specialQuality": {
+      "name": "Seven-League Boots (speed)",
+      "description": "boots of speed's haste, 10 rounds a day",
+      "active": false,
+      "adjustments": {
+       "melee.*.toHitBonus": 1,
+       "ranged.*.toHitBonus": 1,
+       "ac": {
+        "value": 1,
+        "type": "dodge"
+       },
+       "saves.ref": {
+        "value": 1,
+        "type": "dodge"
+       },
+       "speed.land": {
+        "value": 30,
+        "type": "enhancement"
+       }
+      },
+      "charges": {
+       "total": 10,
+       "current": 10,
+       "per": "day",
+       "label": "rounds"
+      }
+     }
+    },
+    "descriptionOnly": "boots of striding and springing's +10 feet and +5 competence on Acrobatics to jump; boots of speed's haste (+1 on attacks, +1 dodge to AC and Reflex, +30 feet) for 10 rounds a day; no path: a 21-mile step for mythic power"
+   }
+  ]
+ }
+}

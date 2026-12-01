@@ -1,0 +1,65 @@
+{
+ "id": "item/wondrous/neili-robes",
+ "kind": "item",
+ "name": "Neili Robes",
+ "source": {
+  "book": "merchants-manifest",
+  "page": "10",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Neili%20Robes"
+ },
+ "schemaVersion": 1,
+ "text": "**Neili Robes**\n\n**Source** Merchant's Manifest pg. 10\n**Aura** moderate abjuration; **CL** 11th\n**Slot** body; **Price** 10,000 gp; **Weight** 1 lb.\n**Description**\nThis black-and-white robe is specially crafted to help the wearer regulate the flow of ki in his body, allowing for the generation of internal strength. Once per round when the wearer spends a ki point, he gains a +1 natural armor bonus to AC and a +1 enhancement bonus to Strength for 1 round. If the wearer spends another ki point before the end of his next turn, the duration is extended by 1 round and the natural armor and enhancement bonuses are increased by 1 (to a maximum of +4). The bonuses to AC and Strength last for only 1 round following the expenditure of the last ki point.\n**Construction**\n**Requirements** Craft Wondrous Item, creator must have a ki pool; **Cost** 5,000 gp\n",
+ "facts": {
+  "price": "10,000 gp",
+  "weight": "1 lb.",
+  "aura": "moderate abjuration",
+  "cl": "11th",
+  "slot": "body",
+  "requirements": "Craft Wondrous Item, creator must have a ki pool",
+  "cost": "5,000 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Neili Robes",
+   "price": 10000.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 10000,
+  "weight": 1,
+  "slot": "body",
+  "casterLevel": 11,
+  "aura": "moderate abjuration",
+  "features": [
+   {
+    "name": "Neili Robes",
+    "description": "This black-and-white robe is specially crafted to help the wearer regulate the flow of ki in his body, allowing for the generation of internal strength. Once per round when the wearer spends a ki point, he gains a +1 natural armor bonus to AC and a +1 enhancement bonus to Strength for 1 round. If the wearer spends another ki point before the end of his next turn, the duration is extended by 1 round and the natural armor and enhancement bonuses are increased by 1 (to a maximum of +4). The bonuses to AC and Strength last for only 1 round following the expenditure of the last ki point.",
+    "adjustments": {
+     "specialQuality": {
+      "name": "Neili Robes",
+      "description": "after spending a ki point: +1 natural armor and +1 enhancement to Str for 1 round, +1 more a ki point spent the next turn (+4 at most)",
+      "active": false,
+      "stacks": {
+       "current": 1,
+       "max": 4,
+       "label": "ki"
+      },
+      "adjustments": {
+       "ac": {
+        "value": "{stacks}",
+        "type": "natural armor"
+       },
+       "abilityScores.str": {
+        "value": "{stacks}",
+        "type": "enhancement"
+       }
+      }
+     }
+    },
+    "descriptionOnly": "+1 to +4 by the ki points spent"
+   }
+  ]
+ }
+}

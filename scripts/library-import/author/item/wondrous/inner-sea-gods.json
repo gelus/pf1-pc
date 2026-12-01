@@ -1,0 +1,1373 @@
+{
+ "Barbed Pentacle of Asmodeus": {
+  "data": {
+   "features": [
+    {
+     "name": "Barbed Pentacle of Asmodeus",
+     "description": "This iron disk hangs from an iron chain, and is inscribed with an inverted pentagram and decorated around its outer edge with tiny metal barbs. When worn, it provides a +1 deflection bonus to AC.\n\nIf Asmodeus is the wearer’s patron, the pentacle counts as an unholy symbol. By holding it and speaking a command word, the wearer can use charm person once per day. If the wearer squeezes the pentacle so its barbs draw her blood (dealing 1 point of damage), the wearer can use that blood as ink, writing with a quill or even a finger for up to 1 hour. The blood-ink dries instantly on writing surfaces so it never smudges, and if it’s used as part of a magical spell the wearer casts that requires or is augmented by writing (such as magic circle against evil or sepia snake sigil), the DC of that spell increases by 1.",
+     "adjustments": {
+      "ac": {
+       "value": 1,
+       "type": "deflection"
+      }
+     },
+     "descriptionOnly": "no path: +1 to the DC of a spell written in its blood-ink (1 point of damage to draw it); an unholy symbol to a worshipper of Asmodeus",
+     "sla": {
+      "spells": [
+       {
+        "name": "Charm Person",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 1
+     }
+    }
+   ]
+  }
+ },
+ "Bear Pelt of the Bonebreaker": {
+  "data": {
+   "features": [
+    {
+     "name": "Bear Pelt of the Bonebreaker",
+     "description": "This large bearskin cloak is almost too big for a human to wear comfortably. The wearer gains a +2 competence bonus on Intimidate checks. Once per day, the wearer can use bless; using this ability causes the hair on the cloak to bristle menacingly.\n\nIf the stone giant deity Urazra is the wearer’s patron, the wearer can use beast shape II once per day to transform into a black or brown bear for up to 7 minutes. Some champions of Urazra claim to have more powerful pelts that allow them to take the form of polar bears or even dire bears.",
+     "adjustments": {
+      "skills.intimidate.value": {
+       "value": 2,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "no path: beast shape II once a day for 7 minutes, for a worshipper of Urazra",
+     "sla": {
+      "spells": [
+       {
+        "name": "Bless",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 7
+     }
+    }
+   ]
+  }
+ },
+ "Beautiful War Paint": {
+  "data": {
+   "features": [
+    {
+     "name": "Beautiful War Paint",
+     "description": "This pot of multicolored makeup was created by warpriests of Shelyn who wanted to be beautiful as well as deadly in battle. It can be used as conventional makeup, stage makeup, or war paint. It can be applied quickly for a lesser effect, but its true power is revealed when it’s applied with great care. If the wearer applies the makeup as a full-round action, she gains the effects of bless and expeditious retreat. If the wearer applies the makeup over the course of 10 minutes, she gains the effects of good hope and haste. Applying the makeup provokes attacks of opportunity. The finished makeup has no effect until the wearer activates it as a swift action, at which time its magic lasts either 5 minutes or 5 rounds, depending on the duration of the activated spells (thereafter, the makeup lasts as long as high-quality nonmagical makeup). The magic of the makeup fades after 24 hours if not activated.\n\nThe makeup uses only the head magic item slot when applied (the pot does not use a magic item slot). The pot contains enough makeup for three uses.",
+     "adjustments": {
+      "specialQuality": [
+       {
+        "name": "Beautiful War Paint (quick)",
+        "description": "applied as a full-round action, activated as a swift action: bless and expeditious retreat",
+        "active": false,
+        "adjustments": {
+         "attackRollBonus": {
+          "value": 1,
+          "type": "morale"
+         },
+         "savingThrowBonus[fear]": {
+          "value": 1,
+          "type": "morale"
+         },
+         "speed.land": {
+          "value": 30,
+          "type": "enhancement"
+         }
+        }
+       },
+       {
+        "name": "Beautiful War Paint (careful)",
+        "description": "applied over 10 minutes, activated as a swift action: good hope and haste",
+        "active": false,
+        "adjustments": {
+         "attackRollBonus": {
+          "value": 2,
+          "type": "morale"
+         },
+         "melee.*.toHitBonus": 1,
+         "ranged.*.toHitBonus": 1,
+         "savingThrowBonus": {
+          "value": 2,
+          "type": "morale"
+         },
+         "skillCheckBonus": {
+          "value": 2,
+          "type": "morale"
+         },
+         "abilityCheckBonus": {
+          "value": 2,
+          "type": "morale"
+         },
+         "melee.*.damageBonus": {
+          "value": 2,
+          "type": "morale"
+         },
+         "ranged.*.damageBonus": {
+          "value": 2,
+          "type": "morale"
+         },
+         "ac": {
+          "value": 1,
+          "type": "dodge"
+         },
+         "saves.ref": {
+          "value": 1,
+          "type": "dodge"
+         },
+         "speed.land": {
+          "value": 30,
+          "type": "enhancement"
+         }
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "bless's +1 morale on attacks and saves against fear; expeditious retreat's +30 feet; good hope's +2 morale on attacks, damage, saves, skill and ability checks; haste's +1 on attacks, +1 dodge to AC and Reflex, +30 feet. no path: 5 minutes or 5 rounds; three uses in the pot"
+    }
+   ]
+  }
+ },
+ "Belt of the Snake King": {
+  "data": {
+   "features": [
+    {
+     "name": "Belt of the Snake King",
+     "description": "This belt writhes like a living snake, and even hisses and blinks its red eyes. It clasps by holding its tail in its mouth. The wearer gains a +1 enhancement bonus to natural armor.\n\nIf the serpentfolk god Ydersius is the wearer’s patron, once per day, the wearer can use magic fang on one of his own natural weapons.",
+     "adjustments": {
+      "ac": {
+       "value": 1,
+       "type": "natural armor increase"
+      }
+     },
+     "descriptionOnly": "no path: magic fang once a day, for a worshipper of Ydersius"
+    }
+   ]
+  }
+ },
+ "Besmara's Bicorne": {
+  "data": {
+   "features": [
+    {
+     "name": "Besmara's Bicorne",
+     "description": "This large pirate hat bears a skull-and-crossbones on the front. The wearer gains a +2 competence bonus on Acrobatics and Climb checks.\n\nIf Besmara is the wearer’s patron, the wearer automatically floats to the surface of any body of water (at a speed of 30 feet) unless she desires otherwise; this does not prevent the wearer from falling safely into water or interacting with water in any other way.",
+     "adjustments": {
+      "skills.acrobatics.value": {
+       "value": 2,
+       "type": "competence"
+      },
+      "skills.climb.value": {
+       "value": 2,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "no path: floats up at 30 feet, for a worshipper of Besmara"
+    }
+   ]
+  }
+ },
+ "Besmara's Tricorne": {
+  "data": {
+   "features": [
+    {
+     "name": "Besmara's Tricorne",
+     "description": "This black leather tricorne hat is weather-beaten and salt-stained. It grants its wearer a +2 competence bonus on Profession (sailor) and Swim checks.\n\nIf Besmara is the wearer’s patron, once per day the wearer can speak a command word to transform the hat into a small ship’s boat such as a cutter, jolly boat, or longboat (Skull & Shackles Player’s Guide 25). The boat is 20 feet long, has two pairs of oars and a single mast with a square sail, and can carry up to 12 passengers and crew. Upon command, or after 8 hours, the boat returns to its hat form, dumping out any occupants.",
+     "adjustments": {
+      "skills.profession.subSkills.sailor.value": {
+       "value": 2,
+       "type": "competence"
+      },
+      "skills.swim.value": {
+       "value": 2,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "no path: becomes a 20-foot boat for 12 passengers once a day for 8 hours, for a worshipper of Besmara"
+    }
+   ]
+  }
+ },
+ "Blessed Keepsake": {
+  "data": {
+   "features": [
+    {
+     "name": "Blessed Keepsake",
+     "description": "The fine chain bears a glass-fronted locket. If a piece of an outsider with an alignment subtype—such as a tooth from a demon or an angel’s wing feather—is held in the locket for 24 hours, the blessed keepsake’s magic activates. If the creature has more than one alignment subtype, one must be chosen when the piece is added to the locket.\n\nThe wearer can detect creatures of the chosen alignment at will, as the corresponding detect chaos/evil/good/law spell. Three times per day, the wearer can use the blessed keepsake to gain protection from creatures of that alignment, as the corresponding protection from chaos/evil/good/law spell. Lastly, if the wearer has the channel energy ability, she can channel energy to affect outsiders with that subtype as if she possessed the Alignment Channel feat.\n\nIf the piece of outsider is removed, the blessed keepsake is inactive until a new piece is attuned.",
+     "adjustments": {},
+     "descriptionOnly": "no path: detect chaos/evil/good/law at will and protection from chaos/evil/good/law three times a day, of the alignment its piece attunes; Alignment Channel against those outsiders"
+    }
+   ]
+  }
+ },
+ "Boots of the Earth": {
+  "data": {
+   "features": [
+    {
+     "name": "Boots of the Earth",
+     "description": "These sturdy leather dwarven boots have soles made of thick gray marble. As a move action, the wearer can plant her feet and draw strength from the earth, gaining fast healing 1 and a +4 bonus to CMD to resist bull rush, reposition, and trip combat maneuver attempts. These effects end if the wearer moves or is moved, knocked prone, or rendered unconscious.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Boots of the Earth",
+       "description": "planted as a move action until moved, knocked prone or unconscious: fast healing 1 and +4 to CMD against bull rush, reposition and trip",
+       "active": false,
+       "adjustments": {
+        "fastHealing": 1,
+        "cmd[bull rush]": 4,
+        "cmd[reposition]": 4,
+        "cmd[trip]": 4
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "Boots of the Eternal Rose": {
+  "data": {
+   "features": [
+    {
+     "name": "Boots of the Eternal Rose",
+     "description": "These leather boots are found in a variety of styles but always have a prominent engraving of a rose. The wearer gains a +2 competence bonus on Perform (dance) and Stealth checks. The wearer may move through areas of flowers (whether wild-growing or a garden) at normal speed and without suffering any impairment or taking damage from thorns, brambles, or similar hazards; areas of flowers that have been magically manipulated to impede motion still affect the wearer.\n\nIf Shelyn is the wearer’s patron, the wearer may use daze monster once per day; if the wearer is dancing, singing, or using some other Perform skill as part of a performance lasting at least 1 minute, he may activate daze monster as a free action during his performance. As a free action once per round, the wearer may conjure a beautiful, nonmagical, common flower (such as a daisy, pansy, rose, sunflower, or the like) that lasts for 1 day before crumbling into perfume and dust.",
+     "adjustments": {
+      "skills.perform.subSkills.dance.value": {
+       "value": 2,
+       "type": "competence"
+      },
+      "skills.stealth.value": {
+       "value": 2,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "no path: daze monster once a day for a worshipper of Shelyn; moving through flowers at normal speed"
+    }
+   ]
+  }
+ },
+ "Broken Chain of the Beast": {
+  "data": {
+   "features": [
+    {
+     "name": "Broken Chain of the Beast",
+     "description": "This 8-foot length of corroded, broken chain is threaded with a leather strap to hold it together; it is worn like a belt and must be tied in place, as it lacks a buckle. Once per day, the wearer can call upon its power to summon an evil creature from the summon monster I list; the creature attacks the wearer’s enemies if any are present, but it is not under the wearer’s control and attacks the wearer or the wearer’s allies if there are no more enemies to kill.\n\nIf Rovagug is the wearer’s patron, the wearer can gain the benefits of a rage spell once per day by speaking the god’s name. If the wearer is ever bound, shackled, or otherwise rendered helpless while still conscious, this rage ability automatically activates if the wearer hasn’t already used it that day.",
+     "adjustments": {},
+     "descriptionOnly": "no path: summon monster I (an uncontrolled evil creature) once a day; rage once a day for a worshipper of Rovagug"
+    }
+   ]
+  }
+ },
+ "Bronze Skinning Knife": {
+  "data": {
+   "features": [
+    {
+     "name": "Bronze Skinning Knife",
+     "description": "This bronze skinning knife bears the symbol of Old Deadeye on its blade. Designed as a hunting tool, it cannot be used as an effective weapon. As long as the bearer carries the knife, he can find enough food and water in the wilderness to satisfy one creature’s hunger and thirst (either the bearer himself or someone traveling with him). In addition, the bearer gains a +1 resistance bonus on Fortitude saving throws.\n\nIf Erastil is the bearer’s patron, once per day the bearer can speak a command word to use true strike. Once per day the bearer can speak a command word to give a touched thrown weapon, arrow, or bolt the returning weapon special ability for 1 minute. A magic arrow or bolt that returns does not keep its magical properties but is still usable as masterwork ammunition.",
+     "adjustments": {
+      "saves.fort": {
+       "value": 1,
+       "type": "resistance"
+      }
+     },
+     "descriptionOnly": "no path: food and water for one creature; true strike and returning on a thrown weapon or ammunition for 1 minute, each once a day, for a worshipper of Erastil"
+    }
+   ]
+  }
+ },
+ "Cloak of the Night Sky": {
+  "data": {
+   "features": [
+    {
+     "name": "Cloak of the Night Sky",
+     "description": "This dark hooded cloak is decorated with embroidered comets, moons, and stars along its edge. If the wearer sleeps while wearing the cloak, it protects him from hot and cold environments, as endure elements, and the wearer can sleep in medium armor without becoming fatigued. The wearer can use know direction once per day.\n\nIf Desna is the wearer’s patron, as a standard action the wearer can cause additional celestial bodies to appear on the cloak so that they match the current configuration in the sky above the wearer. The wearer can use longstrider once per day. Once per day, the wearer can throw a tiny, white-burning meteor that acts as a flare effect. Some priests of Desna claim to have cloaks of this type that also allow them to travel from shadow to shadow when under a starry night sky.",
+     "adjustments": {},
+     "descriptionOnly": "no path: endure elements and sleeping in medium armor; longstrider and a flare once a day each, for a worshipper of Desna",
+     "sla": {
+      "spells": [
+       {
+        "name": "Know Direction",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 5
+     }
+    }
+   ]
+  }
+ },
+ "Dawnflower Lantern": {
+  "data": {
+   "features": [
+    {
+     "name": "Dawnflower Lantern",
+     "description": "On command, this ornate Qadiran hooded lantern lights itself with a continual flame or extinguishes itself. Once per day when holding the lantern, the user can speak a command word to use bless. If placed on a sturdy surface and another command word is spoken, it activates a consecrate effect, though this effect immediately ends if the lantern is moved or its light is extinguished.",
+     "adjustments": {},
+     "descriptionOnly": "no path: continual flame on command; consecrate while it stays put",
+     "sla": {
+      "spells": [
+       {
+        "name": "Bless",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 5
+     }
+    }
+   ]
+  }
+ },
+ "Dawnflower Sash": {
+  "data": {
+   "features": [
+    {
+     "name": "Dawnflower Sash",
+     "description": "This long strip of red Qadiran fabric is wrapped around the wearer’s waist or head several times and held in place by an ankh-shaped clasp of red gold. The wearer is protected as if by endure elements, but only in warm environments. If the wearer unwraps the sash to its full length and holds the clasp in her hand, she can use feather fall once per day, briefly leaving behind a trail of pleasant red-gold light as bright as a torch that lasts for 1 round.\n\nIf Sarenrae is the wearer’s patron, the wearer can use the sash to cast cure light wounds once per day on command. The wearer can trigger this ability as an immediate action if reduced to –1 hit points or fewer, though thereafter the sash must be recharged by placing it in strong sunlight for 8 continuous hours. As a swift action, the wearer can cause the clasp to shine as brightly as a torch or cease this illumination; the light is warm, feels like sunlight, and is bright enough to make sun-fearing creatures slightly uncomfortable but not so bright as to cause them harm.",
+     "adjustments": {},
+     "descriptionOnly": "no path: endure elements in warm environments; cure light wounds once a day (as an immediate action at –1 hit points or fewer), for a worshipper of Sarenrae",
+     "sla": {
+      "spells": [
+       {
+        "name": "Feather Fall",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 5
+     }
+    }
+   ]
+  }
+ },
+ "Deathlurker's Cloak": {
+  "data": {
+   "features": [
+    {
+     "name": "Deathlurker's Cloak",
+     "description": "This drab gray cloak billows about as if blown by an invisible wind. Once per day, the wearer can use doom, which causes a deathlike shadow to fleetingly cross the wearer’s face.\n\nIf Groetus is the wearer’s patron, once per day the wearer can use false life. If the wearer successfully delivers a coup de grace against a dying foe while false life is active, the wearer’s temporary hit points from the false life effect increase by 1 (to a maximum of 20 temporary hit points). The dying creature must have at least as many Hit Dice as the wearer for this effect to occur.",
+     "adjustments": {},
+     "descriptionOnly": "no path: false life once a day for a worshipper of Groetus, +1 temporary hit point a coup de grace (20 at most)",
+     "sla": {
+      "spells": [
+       {
+        "name": "Doom",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 3
+     }
+    }
+   ]
+  }
+ },
+ "Demon Mother's Mask": {
+  "data": {
+   "features": [
+    {
+     "name": "Demon Mother's Mask",
+     "description": "This primitive hyena mask is usually made of leather, but may be made of soft metal like copper or carved from an animal’s skull. The wearer gains a +2 competence bonus on Handle Animal and Heal checks. The wearer can smell when nearby creatures are in heat or otherwise especially fertile (creatures such as humans that can breed at any time of the year always smell fertile unless they are barren).\n\nIf Lamashtu is the wearer’s patron, the mask counts as an unholy symbol and a hole for a third eye appears in its forehead. The wearer can use summon monster II once per day to summon a fiendish hyena, which obeys the wearer as if they shared a common language. The wearer may interbreed with animals within one size category of the wearer’s size. The offspring of such unions are members of the mother’s race with the fiendish simple template and bear monstrous aesthetic features of the father’s race.",
+     "adjustments": {
+      "skills.handle animal.value": {
+       "value": 2,
+       "type": "competence"
+      },
+      "skills.heal.value": {
+       "value": 2,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "no path: summon monster II (a fiendish hyena) once a day, an unholy symbol, for a worshipper of Lamashtu"
+    }
+   ]
+  }
+ },
+ "Diabolical Masquerade Mask": {
+  "data": {
+   "features": [
+    {
+     "name": "Diabolical Masquerade Mask",
+     "description": "This masquerade mask resembles a handsome horned devil with red lenses in place of eyes. It functions as a hat of disguise. The wearer can use charm person and infernal healing each once per day. When infernal healing is active, the mask becomes visible whether or not the wearer is using its disguise abilities (although all other elements of the disguise remain).",
+     "adjustments": {},
+     "descriptionOnly": "a hat of disguise's disguise self at will",
+     "sla": {
+      "spells": [
+       {
+        "name": "Disguise Self",
+        "uses": "at will"
+       },
+       {
+        "name": "Charm Person",
+        "uses": 1
+       },
+       {
+        "name": "Infernal Healing",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 1
+     }
+    }
+   ]
+  }
+ },
+ "Dream Candle": {
+  "data": {
+   "features": [
+    {
+     "name": "Dream Candle",
+     "description": "This heavy pastel candle is carved and painted to look like its outer surface is covered with butterflies. A creature can use the candle to create a dream effect conveying a message of no longer than 10 minutes. Alternatively, the candle can be used to send up to 10 shorter messages, so long as the total time is no longer than 10 minutes. The user must light the candle, identify the intended recipient, speak the message, then snuff the candle; the next time the recipient sleeps, she receives the message.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a dream's message of 10 minutes, or up to 10 shorter ones"
+    }
+   ]
+  }
+ },
+ "Dreamwing Cape": {
+  "data": {
+   "features": [
+    {
+     "name": "Dreamwing Cape",
+     "description": "This knee-length cape is decorated with images of butterflies, moths, and stars. Once per day, the wearer can speak a command word to cause the cape to transform into a cloud of butterflies or moths. This functions as cape of wasps, except the swarm doesn’t deal poison damage and deals full damage to incorporeal creatures. In addition, the wearer can use glitterdust once per day.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a cape of wasps' swarm of butterflies once a day",
+     "sla": {
+      "spells": [
+       {
+        "name": "Glitterdust",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 7
+     }
+    }
+   ]
+  }
+ },
+ "Fate's Shears": {
+  "data": {
+   "features": [
+    {
+     "name": "Fate's Shears",
+     "description": "The blades of these antique scissors are engraved with images of an infant, a child, an adult, and an elder (female images on one blade, male images on the other). The blades are permanently coated with salve of slipperiness and therefore adhesives do not stick to them, making them especially suitable for cutting through sticky things (such as spiderwebs, cave fisher filaments, and so on). If used in combat, the shears function as a masterwork dagger. Once per day as an immediate action, the bearer can point the shears at a creature within 30 feet and force that creature to reroll its most recent attack, check, or save, and use the result of the second roll; the bearer is staggered on her next turn after using this ability. In addition, the bearer can use deathwatch once per day.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a masterwork dagger; once a day a creature within 30 feet rerolls an attack, check or save, the bearer staggered",
+     "sla": {
+      "spells": [
+       {
+        "name": "Deathwatch",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 6
+     }
+    }
+   ]
+  }
+ },
+ "Father's Forgehammer": {
+  "data": {
+   "features": [
+    {
+     "name": "Father's Forgehammer",
+     "description": "This iron blacksmith’s hammer bears designs of Torag’s holy symbol; it is not designed for combat, but the bearer can use it as a Medium light hammer. Once per day, the bearer can strike the hammer hard against a weapon to target that weapon with magic weapon. The owner gains a +2 competence bonus on all smithing (armorsmithing, blacksmithing, weaponsmithing, and so on) skill checks made when crafting with the forgehammer.\n\nIf Torag is the owner’s patron, once per day the owner can strike the hammer against another character’s armor or shield to cast shield other on that character. If the owner can craft magic weapons or armor and uses the forgehammer during the crafting, the total time to craft the item is decreased by 25% (minimum 1 day). This does not reduce the cost to create the item. A particular forgehammer can aid in only one item’s crafting at a time.",
+     "adjustments": {
+      "skills.craft.subSkills.armor.value[the forgehammer]": {
+       "value": 2,
+       "type": "competence"
+      },
+      "skills.craft.subSkills.weapons.value[the forgehammer]": {
+       "value": 2,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "its +2 on smithing Craft checks with it; no path: shield other once a day and magic arms crafted in 25% less time, for a worshipper of Torag",
+     "sla": {
+      "spells": [
+       {
+        "name": "Magic Weapon",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 3
+     }
+    }
+   ]
+  }
+ },
+ "Featherscale Cloak": {
+  "data": {
+   "features": [
+    {
+     "name": "Featherscale Cloak",
+     "description": "This heavy linen cloak has a fish-scale pattern that darkens toward the bottom and white feathers on the shoulders. Once per day, the wearer can use beast shape I, but only to transform into a bird or fish. In addition, the wearer can use hide from animals (affecting only the wearer) once per day. The wearer gains a +5 competence bonus on Swim checks. Once per day, the wearer can use feather fall.",
+     "adjustments": {
+      "skills.swim.value": {
+       "value": 5,
+       "type": "competence"
+      }
+     },
+     "sla": {
+      "spells": [
+       {
+        "name": "Beast Shape I",
+        "uses": 1
+       },
+       {
+        "name": "Hide from Animals",
+        "uses": 1
+       },
+       {
+        "name": "Feather Fall",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 5
+     }
+    }
+   ]
+  }
+ },
+ "Flask of the Reaper": {
+  "data": {
+   "features": [
+    {
+     "name": "Flask of the Reaper",
+     "description": "This metal container looks like a hip flask for carrying alcoholic drinks except it is barely larger than a potion vial. The side of the flask may be blank or have a personalized decoration, but the screw-on stopper usually bears a mark like a shield or perhaps a featureless mask. Once per day, the bearer can drink from the flask to gain a +5 alchemical bonus on Fortitude saving throws against poison and a +5 competence bonus on Stealth checks for 1 hour.\n\nIf Norgorber is the bearer’s patron, once per day the bearer can drink from the flask to gain a +5 competence bonus on Perception, Sleight of Hand, or Stealth checks (drinker’s choice) for 1 hour. In addition, the bearer can pour acid from the flask (equivalent in volume to a standard acid flask) once per day.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Flask of the Reaper",
+       "description": "drunk once a day: for 1 hour",
+       "active": false,
+       "adjustments": {
+        "saves.fort[poison]": {
+         "value": 5,
+         "type": "alchemical"
+        },
+        "skills.stealth.value": {
+         "value": 5,
+         "type": "competence"
+        }
+       },
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: for a worshipper of Norgorber, +5 competence on Perception, Sleight of Hand or Stealth for 1 hour and a flask of acid, once a day each"
+    }
+   ]
+  }
+ },
+ "Gloves of Bony Power": {
+  "data": {
+   "features": [
+    {
+     "name": "Gloves of Bony Power",
+     "description": "These black gloves are decorated with images of white bones, as if revealing the bones within the wearer’s hands. The left glove can be used once per day to create a spectral hand, which makes the bony hand image on that glove slide off and manifest as a ghostly skeletal hand for the duration of the effect. The right glove can be used once per day to deliver an inflict moderate wounds spell, which gives that hand’s bones a pale, sickly glow until the touch is delivered or discharged. If the wearer is a living creature, he can also use the right glove on himself to cast cure moderate wounds instead of inflict moderate wounds.",
+     "adjustments": {},
+     "descriptionOnly": "no path: cure moderate wounds on a living wearer in place of inflict moderate wounds",
+     "sla": {
+      "spells": [
+       {
+        "name": "Spectral Hand",
+        "uses": 1
+       },
+       {
+        "name": "Inflict Moderate Wounds",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 3
+     }
+    }
+   ]
+  }
+ },
+ "Gossamer Amberstone": {
+  "data": {
+   "features": [
+    {
+     "name": "Gossamer Amberstone",
+     "description": "This coin-sized piece of cracked amber is glued to a leather strap and contains a large, perfectly preserved bloodsucking insect. Once per day, the wearer can use cure light wounds.\n\nIf Ghlaunder is the wearer’s patron, the wearer can use summon swarm once per day. The swarm can be an advanced spider swarm or a young mosquito swarm.",
+     "adjustments": {},
+     "descriptionOnly": "no path: summon swarm once a day for a worshipper of Ghlaunder",
+     "sla": {
+      "spells": [
+       {
+        "name": "Cure Light Wounds",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 3
+     }
+    }
+   ]
+  }
+ },
+ "Gray Gambler's Hat": {
+  "data": {
+   "features": [
+    {
+     "name": "Gray Gambler's Hat",
+     "description": "This crumpled leather hat has roughly hammered metal studs around its brim, and is often worn by worshipers of Droskar who venerate the dwarf god for his cheating aspect. The wearer can use it as a hat of disguise, but only to disguise herself as a dwarf. Three times per day as a free action, the wearer can manipulate a rolled die within 10 feet (such as in a game of chance), altering the roll by a value of 1 in either direction. The wearer adds 1 to the DC of any enchantment (compulsion) spells she casts.",
+     "adjustments": {
+      "spellSchoolDcBonus.enchantment[compulsion]": 1
+     },
+     "descriptionOnly": "no path: a hat of disguise as a dwarf; a die within 10 feet altered by 1 three times a day"
+    }
+   ]
+  }
+ },
+ "Great Barghest Hero Cloak": {
+  "data": {
+   "features": [
+    {
+     "name": "Great Barghest Hero Cloak",
+     "description": "This cloak looks like the skin of a goblin dog, including legs and tail; the clasp is a goblin dog’s tooth. The wearer gains a +2 competence bonus on Intimidate checks.\n\nIf the wearer’s patron is one of the goblin barghest hero gods (Hadregash, Venkelvore, Zarongel, or Zogmugot), once per day the wearer can use polymorph to transform into a goblin dog for up to 7 minutes.",
+     "adjustments": {
+      "skills.intimidate.value": {
+       "value": 2,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "no path: polymorph into a goblin dog once a day for 7 minutes, for a worshipper of a barghest hero god"
+    }
+   ]
+  }
+ },
+ "Gutbite Belt": {
+  "data": {
+   "features": [
+    {
+     "name": "Gutbite Belt",
+     "description": "This heavy leather belt is reinforced with metal and detailed to resemble a gut wound that has sprouted teeth. In addition to functioning as a belt of mighty constitution +2, the mouth on the belt animates whenever the wearer gains the grappled condition, damaging the wearer’s opponent as if it were armor spikes (1d6 points of damage for a Medium wearer, 1d4 for Small). Similar to armor spikes, the mouth can be made into a magic weapon in its own right; it can also be temporarily enhanced with magic such as magic weapon. The wearer can use the mouth to eat meat, gaining nutrition from it as if he had eaten with his own mouth (the mouth refuses any food other than meat).",
+     "adjustments": {
+      "abilityScores.con": {
+       "value": 2,
+       "type": "enhancement"
+      }
+     },
+     "descriptionOnly": "a belt of mighty constitution +2; no path: the mouth's 1d6 (1d4 Small) armor spikes damage to a grappling foe"
+    }
+   ]
+  }
+ },
+ "Hag's Shabble": {
+  "data": {
+   "features": [
+    {
+     "name": "Hag's Shabble",
+     "description": "This unkempt black smock is loose-fitting and stained from travel. In the River Kingdoms, the wearer is assumed to be a follower of Gyronna because of the garment’s association with her faith. The wearer gains a +2 competence bonus on Diplomacy and Intimidate checks.\n\nIf Gyronna is the wearer’s patron, once per day the wearer can use detect thoughts.",
+     "adjustments": {
+      "skills.diplomacy.value": {
+       "value": 2,
+       "type": "competence"
+      },
+      "skills.intimidate.value": {
+       "value": 2,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "no path: detect thoughts once a day for a worshipper of Gyronna"
+    }
+   ]
+  }
+ },
+ "Hero's Release Pendant": {
+  "data": {
+   "features": [
+    {
+     "name": "Hero's Release Pendant",
+     "description": "This small jeweled pendant looks like a tiny dagger set with handsome blue gems, but it is too small to be used as a weapon in combat. While wearing the pendant, the wearer does not provoke attacks of opportunity when delivering a coup de grace. In addition, the pendant grants its wearer a +2 resistance bonus on Will saves.",
+     "adjustments": {
+      "saves.will": {
+       "value": 2,
+       "type": "resistance"
+      }
+     },
+     "descriptionOnly": "no path: no attacks of opportunity for a coup de grace"
+    }
+   ]
+  }
+ },
+ "Icon of the Midwife": {
+  "data": {
+   "features": [
+    {
+     "name": "Icon of the Midwife",
+     "description": "This gray stone carving of a gaunt older woman is usually painted with black hair and black clothing with red trim. Once per day, the bearer can use it to cast stabilize, resistance, and virtue—this is usually enough to ensure that a mother and newborn both live through a difficult birth.\n\nIf Pharasma is the bearer’s patron, the bearer can use the icon to cast augury once per day. As a standard action, the bearer can touch a pregnant woman and know whether she is carrying a boy or girl and whether it will be a single birth or multiple. Once per day, the bearer can consecrate a corpse so if it is buried within 24 hours it cannot be reanimated as an undead.",
+     "adjustments": {},
+     "descriptionOnly": "no path: augury once a day for a worshipper of Pharasma",
+     "sla": {
+      "spells": [
+       {
+        "name": "Stabilize",
+        "uses": 1
+       },
+       {
+        "name": "Resistance",
+        "uses": 1
+       },
+       {
+        "name": "Virtue",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 3
+     }
+    }
+   ]
+  }
+ },
+ "Inheritor's Gauntlet": {
+  "data": {
+   "features": [
+    {
+     "name": "Inheritor's Gauntlet",
+     "description": "This metal gauntlet is the sort appropriate for wearing with chainmail, though versions suited for leather or full plate exist. Affixed to the wrist is a white cloth with a longsword embroidered in gold thread. Once per day, the wearer can speak a command word to give a weapon the wearer holds in that hand (or the gauntlet itself) a +1 enhancement bonus on attack and damage rolls for 1 minute. An Inheritor’s gauntlet uses up the wearer’s entire hands slot; the wearer can not use another item (even another Inheritor’s gauntlet) that also uses the hands slot, though a matching nonmagical gauntlet is often worn on the other hand.\n\nIf Iomedae is the wearer’s patron, the gauntlet lets the wearer use any sword he holds in that hand as a holy symbol. Once per day, the wearer can speak a command word and give any sword he holds the powers of an evil outsider-bane weapon for 1 minute; this effect ends if the wearer drops the sword or removes the gauntlet. If the wearer uses a finger to draw Iomedae’s symbol on any solid surface, the symbol glows as brightly as a candle for 1 hour or until the wearer draws the symbol elsewhere (whichever comes first).",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Inheritor's Gauntlet",
+       "description": "once a day for 1 minute: +1 enhancement on attack and damage rolls with the weapon in that hand",
+       "active": false,
+       "adjustments": {
+        "melee.*.toHitBonus": {
+         "value": 1,
+         "type": "enhancement"
+        },
+        "melee.*.damageBonus": {
+         "value": 1,
+         "type": "enhancement"
+        },
+        "ranged.*.toHitBonus": {
+         "value": 1,
+         "type": "enhancement"
+        },
+        "ranged.*.damageBonus": {
+         "value": 1,
+         "type": "enhancement"
+        }
+       },
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: an evil outsider-bane sword for 1 minute once a day, for a worshipper of Iomedae"
+    }
+   ]
+  }
+ },
+ "Iron Lord's Transforming Slivers": {
+  "data": {
+   "features": [
+    {
+     "name": "Iron Lord's Transforming Slivers",
+     "description": "The metal filings within this pouch are a mixture of adamantine, cold iron, mithral, and steel. The filings are faintly magnetic and stick to ferrous metal but are easily wiped away. If a metal or partly metal weapon is covered in the entire contents of the pouch and placed in a hot forge overnight, it slowly grows or shrinks by one size category toward the size of the creature who applied the powder. For example, a Small +1 longsword coated with the filings by a Medium creature transforms into a Medium +1 longsword. This transformation is permanent. The pouch contains enough material to transform one weapon, regardless of size.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a weapon grows or shrinks a size category, permanently (a Small +1 longsword made Medium)"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Key of the Second Vault": {
+  "data": {
+   "features": [
+    {
+     "name": "Key of the Second Vault",
+     "description": "This elaborate key on a fine gold chain always glints, even in the dimmest light. The bearer can use it to lock (but not unlock) any nonmagical lock as if it were the proper key. Once per day, the bearer can turn the key clockwise once to activate a shield of faith upon herself (though if the wearer is chaotic it provides only a +1 deflection bonus).\n\nIf Abadar is the bearer’s patron, the key counts as a holy symbol. Once per day, the bearer can speak a command word and summon a two-headed eagle as if using summon monster II (the eagle’s extra head does not grant it an extra attack). This eagle obeys the bearer’s commands as if they shared a common language. While the key is worn as a pendant or held in hand, the bearer gains a +2 bonus on Appraise checks to assess an object’s value.",
+     "adjustments": {
+      "skills.appraise.value[assess an object's value]": 2
+     },
+     "descriptionOnly": "no path: a chaotic bearer's shield of faith gives +1 deflection; summon monster II (a two-headed eagle) once a day for a worshipper of Abadar",
+     "sla": {
+      "spells": [
+       {
+        "name": "Shield of Faith",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 5
+     }
+    }
+   ]
+  }
+ },
+ "Mask of Conflicting Energies": {
+  "data": {
+   "features": [
+    {
+     "name": "Mask of Conflicting Energies",
+     "description": "This mask is white on one side and black on the other, with glittering gem lenses covering the eyes. Up to three times per day, the wearer can change the energy damage of a fire spell she casts to cold, a cold spell to fire, an acid spell to electricity, or an electricity spell to acid. All other effects of the spell are unchanged (for example, an ice storm changed to fire damage still deals bludgeoning damage and bestows a penalty on Perception checks). The mask affects only spells up to 3rd level.",
+     "adjustments": {},
+     "descriptionOnly": "no path: three times a day a spell of up to 3rd level changes its energy (fire and cold, acid and electricity)"
+    }
+   ]
+  }
+ },
+ "Mask of Cutting Flesh": {
+  "data": {
+   "features": [
+    {
+     "name": "Mask of Cutting Flesh",
+     "description": "This black leather mask is studded with bits of bone and metal, with smooth-sewn holes for the wearer’s eyes, mouth, and nostrils. It laces in the back with long straps and covers the entire face, leaving only the ears and back of the head exposed. The wearer gains a +2 resistance bonus on Fortitude saving throws.",
+     "adjustments": {
+      "saves.fort": {
+       "value": 2,
+       "type": "resistance"
+      }
+     }
+    },
+    {
+     "name": "Mask of Cutting Flesh (Zon-Kuthon)",
+     "description": "If Zon-Kuthon is the wearer’s patron, once per day the wearer can whisper a command word to lash out at a target within 100 feet, unerringly slashing the target with an invisible blade of force that deals 2d4+2 points of force damage (spell resistance applies). As a free action, the wearer can will the mask to unlace and reshape itself into a leather cap on top of the wearer’s head, or hide itself within the wearer’s shirt or helm.",
+     "adjustments": {},
+     "descriptionOnly": "no path: once a day a blade of force within 100 feet deals 2d4+2, for a worshipper of Zon-Kuthon"
+    }
+   ]
+  }
+ },
+ "Medal of the Hero's Heart": {
+  "data": {
+   "features": [
+    {
+     "name": "Medal of the Hero's Heart",
+     "description": "The medal of the hero’s heart is an honorary pendant frequently bestowed upon noble crusaders and warriors of goodly churches. The church of Iomedae frequently award these medals to heroes on the front lines of the Worldwound. Though it may take a variety of appearances depending on its crafter and the champion it is awarded to, a medal of the hero’s heart nearly always features some depiction of a human heart. The wearer of a medal of the hero’s heart gains a +4 sacred bonus on saving throws to remove temporary negative levels.\n\nAlternatively, the wearer of the medal of the hero’s heart can expend the medal’s magic as an immediate action to avoid gaining 1 permanent negative level. Doing so causes the medal to shatter, destroying it.",
+     "adjustments": {
+      "savingThrowBonus[remove temporary negative levels]": {
+       "value": 4,
+       "type": "sacred"
+      }
+     },
+     "descriptionOnly": "no path: shattered as an immediate action to avoid 1 permanent negative level"
+    }
+   ]
+  }
+ },
+ "Nightstone of Sorrow": {
+  "data": {
+   "features": [
+    {
+     "name": "Nightstone of Sorrow",
+     "description": "This black rock, usually worn on a heavy chain, looks pitted and partially charred and melted. It gives the impression of reckless evil—more a dangerous scent than any other kind of feeling. The wearer gains fire resistance 1 and a +1 resistance bonus on Will saves against fear. If the wearer takes 10 or more points of fire damage in a single round, a claw-shaped pattern glows faintly on the surface of the stone, similar to an arcane mark.\n\nIf the dragon god Dahak is the wearer’s patron, the wearer can use shatter once per day. At will, the wearer can cause the claw-symbol on the rock to glow; true dragons immediately recognize the symbol as an icon of Dahak.",
+     "adjustments": {
+      "energyResistance.fire": 1,
+      "saves.will[fear]": {
+       "value": 1,
+       "type": "resistance"
+      }
+     },
+     "descriptionOnly": "no path: shatter once a day for a worshipper of Dahak; it glows after 10 fire damage in a round"
+    }
+   ]
+  }
+ },
+ "Orb of the Waybringer": {
+  "data": {
+   "features": [
+    {
+     "name": "Orb of the Waybringer",
+     "description": "This giant pearl is carved with entwined flying dragons and strung on a fine silver chain; the pearl changes size according to the size of the wearer so that its diameter is no greater than the wearer’s thumb. Once per day, the wearer can breathe a cone of searing flame that functions as burning hands, except it deals electricity damage instead of fire.\n\nIf the dragon god Apsu is the wearer’s patron, once per day the wearer can use eagle’s splendor. On command, the orb glows with a light spell or darkens again.",
+     "adjustments": {},
+     "descriptionOnly": "its burning hands deals electricity; no path: eagle's splendor once a day for a worshipper of Apsu, and light",
+     "sla": {
+      "spells": [
+       {
+        "name": "Burning Hands",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 3
+     }
+    }
+   ]
+  }
+ },
+ "Pallid Crystal": {
+  "data": {
+   "features": [
+    {
+     "name": "Pallid Crystal",
+     "description": "This finger-length crystal is a pale, opaque pink color when worn by a living creature, but slowly changes to a deep, translucent violet when carried by an undead. The wearer can consume spoiled food or drink as if it were fresh and wholesome, tasting as good as it did before it spoiled. Any person with the Profession (cook) skill can use the crystal to season a meal with the flavor of salt, sugar, cinnamon, ginger, or pepper (or the equivalent spices for the undead palate—fear’s breath, nightfog, bloodroot, thileu bark, or hatefinger).\n\nIf Urgathoa is the wearer’s patron, the wearer can use death knell once per day. Both cure and inflict spells heal the wearer, whether the wearer is living or undead; the crystal flares with black or white energy when it converts these spells into a form that does not harm the wearer. The crystal does not affect any other uses of positive or negative energy, just cure and inflict spells (and effects that duplicate those spells).",
+     "adjustments": {},
+     "descriptionOnly": "no path: death knell once a day, and cure and inflict spells both heal, for a worshipper of Urgathoa"
+    }
+   ]
+  }
+ },
+ "Perfect Tuning Fork": {
+  "data": {
+   "features": [
+    {
+     "name": "Perfect Tuning Fork",
+     "description": "Shelyn’s association with harmony and music inspires many composers to pen glorious songs in the Eternal Rose’s honor, and numerous tools have been devised by her church to improve the performances of such melodies. The perfect tuning fork provides the ideal pitch to quickly begin an inspirational tune. When holding a perfect tuning fork in the hand, the wielder can strike the fork as part of the action of beginning a bardic performance. If the wielder can start a bardic performance as a standard action, she can do so as a move action instead. If the wielder can start a bardic performance as a move action, she can do so as a swift action instead. A perfect tuning fork loses its magic after one use, but it can be used as an ordinary tuning fork thereafter.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a bardic performance begun one action faster, once"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Poison Gum": {
+  "data": {
+   "features": [
+    {
+     "name": "Poison Gum",
+     "description": "Poison gum is often used by agents of Norgorber, particularly those alchemists and poisoners who venerate the insidious god as Blackfingers. Chewing a piece of poison gum—which resembles nothing so much as a lump of congealed sap—is a move action that provokes attacks of opportunity, though the user can continue to chew the gum as a free action on consecutive rounds. Doing so fills the user’s mouth with three doses of Medium spider venom (Pathfinder RPG Core Rulebook 560). This poison lasts for up to 5 minutes before losing its potency. As a swift action while chewing poison gum, the user can apply the poison to a wielded weapon. If the user lacks the poison use class feature, there is a 5% chance that he exposes herself to the poison while chewing the gum or applying the poison to a weapon, and if he rolls a natural 1 on an attack roll with a poisoned weapon, he also exposes himself to the poison.",
+     "adjustments": {},
+     "descriptionOnly": "no path: three doses of Medium spider venom for 5 minutes; a 5% chance of exposure without poison use"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Preklikin's Book of Cults": {
+  "data": {
+   "features": [
+    {
+     "name": "Preklikin's Book of Cults",
+     "description": "This strange leather-bound book contains erratic handwriting; the words within it appear to have been translated from Gnome into Common (and perhaps some other language before Gnome). It contains notations of strange cult practices, disturbing rants about ancient godlike beings, and confusing diagrams resembling summoning circles, with many parts crossed out or obliterated with ink or fire. The bearer of Preklikin’s Book of Cults gains a +1 resistance bonus on Will saving throws.\n\nIf the bearer’s patron is one of the Great Old Ones, the bearer can hold the book in one hand to use it as a lesser extend metamagic rod, but only for conjuration spells that summon or call an evil outsider.",
+     "adjustments": {
+      "saves.will": {
+       "value": 1,
+       "type": "resistance"
+      }
+     },
+     "descriptionOnly": "no path: a lesser extend metamagic rod for summoning evil outsiders, for a worshipper of a Great Old One"
+    }
+   ]
+  }
+ },
+ "Purification Talisman": {
+  "data": {
+   "features": [
+    {
+     "name": "Purification Talisman",
+     "description": "A hand-sized clay rebus of the Master of Masters (see the sidebar on page 86 for more information on Irori’s rebus), sometimes inlaid with copper or tiny gemstones, hangs from this braided hair necklace. It is normally worn under clothing against the skin, and grants the wearer a +2 resistance bonus on saving throws against disease and poison. Once per day, the wearer can use purify food and drink, cleansing 1 cubic foot of food and water.",
+     "adjustments": {
+      "savingThrowBonus[disease]": {
+       "value": 2,
+       "type": "resistance"
+      },
+      "savingThrowBonus[poison]": {
+       "value": 2,
+       "type": "resistance"
+      }
+     },
+     "sla": {
+      "spells": [
+       {
+        "name": "Purify Food and Drink",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 5
+     }
+    }
+   ]
+  }
+ },
+ "Rhombocrystal": {
+  "data": {
+   "features": [
+    {
+     "name": "Rhombocrystal",
+     "description": "This jewel-like lens slowly changes colors over time, with no discernible pattern. It may appear as a ruby one morning and a sapphire that night, only to become opaline for the entire next day. Most owners set their rhombocrystal in a metal festoon on a chain and carry it as a pendant, monocle, or loupe. A rhombocrystal can be used as a magnifying glass, and grants its bearer a +5 competence bonus on Appraise checks involving gems and crystals.\n\nIf Nivi Rhombodazzle is the bearer’s patron, the bearer gains a +1 luck bonus on Reflex saving throws.",
+     "adjustments": {
+      "skills.appraise.value[gems and crystals]": {
+       "value": 5,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "no path: +1 luck on Reflex saves for a worshipper of Nivi Rhombodazzle"
+    }
+   ]
+  }
+ },
+ "Robe of the Master of Masters": {
+  "data": {
+   "features": [
+    {
+     "name": "Robe of the Master of Masters",
+     "description": "This brightly colored robe is made of fine silk and cut in the Vudrani style. As a full-round action, the wearer can shift the original hue of the garment slightly (from red to pink or crimson, from blue to cyan or sapphire, and so on) or return it to its original color; the robe instantly reverts to its original color if the wearer removes the robe. The wearer gains a +2 competence bonus on Perform (dance) checks.\n\nIf Irori is the wearer’s patron, once per day as a free action the wearer can touch a tiny button on the wrist of the robe, granting her the effects of haste for 1 round. Once per day, the wearer can also perform a healing dance that lasts 5 minutes. When she does so, up to 7 allies within 30 feet heal 1 hit point.",
+     "adjustments": {
+      "skills.perform.subSkills.dance.value": {
+       "value": 2,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "no path: haste for 1 round and a healing dance (7 allies within 30 feet heal 1 hit point, 5 minutes), each once a day, for a worshipper of Irori"
+    }
+   ]
+  }
+ },
+ "Sacrificial Dagger of the Blood Mother": {
+  "data": {
+   "features": [
+    {
+     "name": "Sacrificial Dagger of the Blood Mother",
+     "description": "This dagger is usually made of chiseled stone, though some varieties are made of sharpened mammoth bone. Its hilt is especially long, as if created for a Large creature, and the blade is carved with a symbol of a woman holding meat in one hand and a stone tablet in the other. The dagger is symbolic, and cannot be used as an actual weapon. Once per day, the wielder can use detect animals or plants.\n\nIf the giant goddess Fandarra is the wielder’s patron, once per day the wielder can use death knell if he offers the target’s blood to the goddess.",
+     "adjustments": {},
+     "descriptionOnly": "no path: death knell once a day for a worshipper of Fandarra",
+     "sla": {
+      "spells": [
+       {
+        "name": "Detect Animals or Plants",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 3
+     }
+    }
+   ]
+  }
+ },
+ "Safecamp Wagon": {
+  "data": {
+   "features": [
+    {
+     "name": "Safecamp Wagon",
+     "description": "Abadar’s church created the first safecamp wagons to protect valuable cargo as it traveled between cities. When inactive, a safecamp wagon looks like an elaborately carved wooden toy wagon, 12 inches long, 6 inches wide, and 6 inches tall. On command, the toy transforms in a single round into an open-topped wagon (Core Rulebook 163). A second command word creates a canvas top supported with a sturdy wooden frame over the wagon.\n\nA third command word causes wooden panels to extend down and outward from the wagon, forming a stable wooden platform extending 5 feet in all directions from the wagon’s base, suitable for walking, sitting, standing, or sleeping upon. A sliding wooden door in the back panel allows access to the space under the wagon. Speaking the command word again causes these panels to retract into the wagon. A fourth command word returns the wagon to its toy shape; any items on or in the wagon are carefully placed on the ground around the toy.\n\nA safecamp wagon cannot transform if there isn’t enough open space for it to occupy at full size. In any form, the wooden parts of this item have hardness 8, the canvas parts have hardness 2, and the entire object has fire resistance 5.",
+     "adjustments": {},
+     "descriptionOnly": "no path: the wagon's hardness 8 (canvas 2), fire resistance 5, a platform 5 feet around it"
+    }
+   ]
+  }
+ },
+ "Scabbard of Pain": {
+  "data": {
+   "features": [
+    {
+     "name": "Scabbard of Pain",
+     "description": "This rugged black leather scabbard is wrapped in jet black chains that allow it to easily be hung from one’s belt. A scabbard of pain grants it bearer knowledge of advanced torturing techniques used by depraved cultists of the Midnight Lord. It grows or shrinks to fit any bladed weapon sized for a Medium or Small creature. Three times per day, the bearer can declare that he is attempting to deliver a painful strike with a melee attack. If the attack hits, the opponent must succeed at a DC 11 Fortitude save or be affected by ray of sickening. The bearer can expend one use of the scabbard’s painful strike as an immediate action to affect himself with the ray of sickening effect and voluntarily fail the saving throw. Doing so allows the bearer to reroll a failed saving throw against a mind-affecting effect.",
+     "adjustments": {
+      "specialAttack": {
+       "name": "Painful strike",
+       "description": "a melee attack that hits: ray of sickening (DC 11 Fortitude); or on itself to reroll a failed save against a mind-affecting effect",
+       "charges": {
+        "total": 3,
+        "current": 3,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the DC 11 is the foe's"
+    }
+   ]
+  }
+ },
+ "Shad'gorum Nugget": {
+  "data": {
+   "features": [
+    {
+     "name": "Shad'gorum Nugget",
+     "description": "This impossibly hard, lumpy piece of unforged iron originates from metal that remained cool after smelting—ore that resisted all attempts to forge it into another shape. Worshipers of Gorum believe this metal is a reflection of their god’s unrelenting determination, and often fashion this “stubborn iron” into a pendant, though it is sometimes used as a mace head or as a counterweight to a greatsword or another large weapon instead. The wearer gains fire resistance 1 and a +1 resistance bonus on Will saving throws.\n\nIf Gorum is the wearer’s patron, the wearer can use chill metal once per day. At will, the wearer can mend small metallic items as if using a mending spell.",
+     "adjustments": {
+      "energyResistance.fire": 1,
+      "saves.will": {
+       "value": 1,
+       "type": "resistance"
+      }
+     },
+     "descriptionOnly": "no path: chill metal once a day and mending at will, for a worshipper of Gorum"
+    }
+   ]
+  }
+ },
+ "Silent Blade Vest": {
+  "data": {
+   "features": [
+    {
+     "name": "Silent Blade Vest",
+     "description": "This dapper, halfling-sized gray vest has dull black buttons and several hidden pockets. Concealed under the vest’s lapel is a symbol of a black dagger with a white circle on the blade near the hilt. Followers of Thamir Gixx use this kind of vest or similar garments to discreetly indicate their allegiance to other members of the Silent Blade’s church. The wearer gains a +5 competence bonus on Sleight of Hand checks. When adjacent to an ally using Stealth, the wearer gains a +5 competence bonus on Stealth checks.",
+     "adjustments": {
+      "skills.sleight of hand.value": {
+       "value": 5,
+       "type": "competence"
+      },
+      "skills.stealth.value[adjacent to an ally using Stealth]": {
+       "value": 5,
+       "type": "competence"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "Spellsight Bracer": {
+  "data": {
+   "features": [
+    {
+     "name": "Spellsight Bracer",
+     "description": "Dozens of variants of this bracer exist, but they are usually leather, always ornately patterned, and bear a single spherical polished stone or gem (typically a carbuncle, olivine, or sard) mounted near the wrist. Medium to high-ranking Nethysian priests and priestesses often wear spellsight bracers, which also serve as a quick means of identifying fellow followers of the All-Seeing Eye. The wearer can use detect magic once per day. When she does, the spherical stone or gem in the bracer appears to open like a human eye. The bracer also provides a +1 resistance bonus on Will saving throws. A spellsight bracer uses up the wearer’s entire wrists slot; the wearer may not use another item (even another spellsight bracer) that also uses the wrists slot, though a matching nonmagical bracer is often worn on the other wrist.\n\nIf Nethys is the wearer’s patron, the wearer can use the bracer as if it were a lesser silent metamagic rod once per day. The wearer can spontaneously convert prepared spells or use available spell slots to cast mage hand, even if this spell is not on the wearer’s class spell list or the wearer does not know the spell. Using either of these abilities also causes the eye in the bracer to open.",
+     "adjustments": {
+      "saves.will": {
+       "value": 1,
+       "type": "resistance"
+      }
+     },
+     "descriptionOnly": "no path: a lesser silent metamagic rod once a day and mage hand from any slot, for a worshipper of Nethys",
+     "sla": {
+      "spells": [
+       {
+        "name": "Detect Magic",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 5
+     }
+    }
+   ]
+  }
+ },
+ "Stagger-Proof Boots": {
+  "data": {
+   "features": [
+    {
+     "name": "Stagger-Proof Boots",
+     "description": "These calf-high leather boots are inscribed with Cayden Cailean’s holy symbol. The wearer can stand up from prone without provoking attacks of opportunity and gains a +4 bonus to CMD against bull rush and trip combat maneuvers. Once per day as an immediate action, the wearer can move up to 30 feet; this movement provokes attacks of opportunity as normal.",
+     "adjustments": {
+      "cmd[bull rush]": 4,
+      "cmd[trip]": 4
+     },
+     "descriptionOnly": "no path: standing without attacks of opportunity; a 30-foot move as an immediate action once a day"
+    }
+   ]
+  }
+ },
+ "Starfaring Robes": {
+  "data": {
+   "features": [
+    {
+     "name": "Starfaring Robes",
+     "description": "This simple blue robe appears plain during the day but sparkles in starlight or moonlight. The wearer is constantly protected as if wearing a necklace of adaptation. On command, the robe sprouts pale moth wings, allowing the wearer to fly as if using wings of flying. In the vacuum of space, the wearer can fly at an incredible speed. Although exact travel times vary, a trip within a single solar system normally takes 3d20 months, while a trip beyond should take 3d20 years (or more, at the GM’s discretion), provided the wearer knows the way to its destination. While flying in this fashion, the wearer can enter a state of hibernation (similar to temporal stasis), waking instantly if attacked, upon reaching his destination, or after a set time period (such as a month or year).",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Starfaring Robes (wings)",
+       "description": "on command: wings of flying",
+       "active": false,
+       "adjustments": {
+        "speed.fly": {
+         "value": 60,
+         "type": "enhancement"
+        },
+        "flyManeuverability": "good"
+       }
+      }
+     },
+     "descriptionOnly": "wings of flying's fly speed 60 feet (good); no path: a necklace of adaptation's protection; travel in space (3d20 months or years) in hibernation"
+    }
+   ]
+  }
+ },
+ "Steward's Iron Key": {
+  "data": {
+   "features": [
+    {
+     "name": "Steward's Iron Key",
+     "description": "This simple iron key looks like something a castellan or majordomo would carry on her key ring. When held in hand, the bearer can use open/close at will. Once per day the bearer can speak a command word to use either arcane lock or knock. Though Alseta’s church may use more elaborate keys for important ceremonies, the goddess’s humble nature means most magical keys crafted by her followers are nondescript items such as this one.",
+     "adjustments": {},
+     "descriptionOnly": "arcane lock or knock, one of them once a day",
+     "sla": {
+      "spells": [
+       {
+        "name": "Open/Close",
+        "uses": "at will"
+       },
+       {
+        "name": "Arcane Lock",
+        "uses": 1
+       },
+       {
+        "name": "Knock",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 3
+     }
+    }
+   ]
+  }
+ },
+ "Stinging Stiletto": {
+  "data": {
+   "features": [
+    {
+     "name": "Stinging Stiletto",
+     "description": "This tiny dagger has a black leather hilt and a gold-inlaid pattern of stripes and sharp angles on its steel blade. It can transform into a delicate necklace or ornate finger-ring at the wearer’s command. The wearer gains a +3 competence bonus on Perception checks. The wearer can also use it to cast ghost sound once per day.",
+     "adjustments": {
+      "skills.perception.value": {
+       "value": 3,
+       "type": "competence"
+      }
+     },
+     "sla": {
+      "spells": [
+       {
+        "name": "Ghost Sound",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 3
+     }
+    },
+    {
+     "name": "Stinging Stiletto (Calistria)",
+     "description": "If Calistria is the wearer’s patron, once per day the wearer may speak a command word to use fox’s cunning. As a standard action, the wearer can prick her finger with the dagger and swear an oath on her own blood to avenge herself against a particular named creature; the wearer gains a +1 competence bonus on her next attack roll within 1 minute against that creature. Speaking a new vengeance-oath removes the old one, whether or not the wearer has achieved her vengeance.",
+     "adjustments": {},
+     "descriptionOnly": "no path: fox's cunning once a day and a vengeance-oath's +1 on the next attack roll against its creature within 1 minute, for a worshipper of Calistria"
+    }
+   ]
+  }
+ },
+ "Tankard of the Drunken Hero": {
+  "data": {
+   "features": [
+    {
+     "name": "Tankard of the Drunken Hero",
+     "description": "This simple battered tankard is usually made of copper or tin. Its handle is not attached at the bottom so the bearer can hook it on his belt for easy carrying. The bearer gains a +1 resistance bonus on Fortitude and Will saves. Once per day, the bearer can fill the tankard with wine, ale, or other alcohol and drink from it to gain the benefits of a remove fear spell.\n\nIf Cayden Cailean is the bearer’s patron, the tankard counts as a holy symbol. Once per day, the bearer can drink an alcoholic beverage from the tankard to gain the benefits of heroism. Once per day, the tankard automatically unties ropes that bind the bearer or unlocks locks that hinder him. This occurs about 5 minutes after the tying or unlocking and affects only bindings directly on the bearer’s person (for example, it won’t unlock a door to the bearer’s prison cell, but will unlock the bearer’s manacles). This power is subtle enough that it is unnoticeable unless someone checks the bindings to make sure they are secure—ropes loosen but still appear to be tightly bound, manacles unlock and loosen but do not automatically fall off. The tankard can untie or unlock only bindings with an Escape Artist or Disable Device DC of 25 or lower, though more powerful tankards may exist.",
+     "adjustments": {
+      "saves.fort": {
+       "value": 1,
+       "type": "resistance"
+      },
+      "saves.will": {
+       "value": 1,
+       "type": "resistance"
+      }
+     },
+     "descriptionOnly": "no path: heroism once a day and bindings of DC 25 or lower undone, for a worshipper of Cayden Cailean",
+     "sla": {
+      "spells": [
+       {
+        "name": "Remove Fear",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 3
+     }
+    }
+   ]
+  }
+ },
+ "Veil of Veils": {
+  "data": {
+   "features": [
+    {
+     "name": "Veil of Veils",
+     "description": "This fine silken veil can change color or alter its appearance to a highwayman’s mask or similar cloth face covering. Once per day, the wearer can use disguise self, though the veil remains visible as some kind of garment on the wearer’s head or face.\n\nIf Sivanah is the wearer’s patron, once per day the wearer can use blur. In addition, the wearer gains a +2 competence bonus on Bluff checks.",
+     "adjustments": {},
+     "descriptionOnly": "no path: blur once a day and +2 competence on Bluff, for a worshipper of Sivanah",
+     "sla": {
+      "spells": [
+       {
+        "name": "Disguise Self",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 3
+     }
+    }
+   ]
+  }
+ },
+ "Vurra of the Maker": {
+  "data": {
+   "features": [
+    {
+     "name": "Vurra of the Maker",
+     "description": "A vurra is a carving of a giant’s head, usually a god but sometimes a hero, loved one, or historical figure. This hand-sized gray stone is carved to resemble a bearded, wise-looking man with a squarish skull. It has a leather strap threaded through a hole in the top, and is strangely heavy for its size. The wearer gains a +2 bonus on Craft (sculpting) checks. Once per day, the wearer can use magic stone, and this ability can affect even the small boulders favored by giants. The carved face grows stern and angry when worn by a creature with a chaotic alignment, only returning to its normal expression when removed or in the hands of a nonchaotic creature.\n\nIf the giant god Minderhal is the wearer’s patron, once per day the wearer may use owl’s wisdom.",
+     "adjustments": {
+      "skills.craft.subSkills.sculpting.value": 2
+     },
+     "descriptionOnly": "no path: owl's wisdom once a day for a worshipper of Minderhal",
+     "sla": {
+      "spells": [
+       {
+        "name": "Magic Stone",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 3
+     }
+    }
+   ]
+  }
+ },
+ "Wayfinder of Zephyrs": {
+  "data": {
+   "features": [
+    {
+     "name": "Wayfinder of Zephyrs",
+     "description": "Swirling green and blue patterns bedeck the surface of this fine oak wayfinder, whose compass and needle are made of light polished steel engraved with themes of Gozreh’s oceanic aspect. The needle does not point north as one would expect, but instead indicates the direction the wind is traveling in the area around the wayfinder. A wayfinder of zephyrs grants its bearer a +5 circumstance bonus on Profession (sailor) checks. Once per day, the bearer of a wayfinder of zephyrs can move the needle to change the direction the wind is traveling toward any direction on the compass. Optionally, the wielder may also increase or decrease the wind’s intensity by one step (Core Rulebook 439) while changing its direction. A wayfinder of zephyrs has no effect on magical wind effects other than indicating the direction they are traveling.",
+     "adjustments": {
+      "skills.profession.subSkills.sailor.value": {
+       "value": 5,
+       "type": "circumstance"
+      }
+     },
+     "descriptionOnly": "no path: the wind turned and its intensity changed a step, once a day"
+    }
+   ]
+  }
+ },
+ "Windwave Kilt": {
+  "data": {
+   "features": [
+    {
+     "name": "Windwave Kilt",
+     "description": "This kilt is made of thick woven strips of sea-green and sky-blue cloth decorated with tiny pearls and bits of coral along the beltline. The wearer gains a +3 competence bonus on Swim checks. When not worn, a windwave kilt floats on water like a dry log, automatically buoying upward any creature that weighs 100 pounds or less and aiding in flotation for heavier creatures.\n\nIf Gozreh is the wearer’s patron, once per day the wearer can use gaseous form. In this form, the wearer does not need to breathe and can enter water or other liquid, appearing as a mass of fine bubbles and gaining the ability to swim at a speed of 10 feet. The wearer can also drink salt water as if it were fresh water.",
+     "adjustments": {
+      "skills.swim.value": {
+       "value": 3,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "no path: gaseous form (swim 10 feet in water) once a day for a worshipper of Gozreh; it floats a creature of 100 pounds"
+    }
+   ]
+  }
+ },
+ "Zonzon Doll of Forgiveness": {
+  "data": {
+   "features": [
+    {
+     "name": "Zonzon Doll of Forgiveness",
+     "description": "This rag doll, created in the likeness of a specific creature chosen at the time of crafting, must be loved to activate its powers. This love takes the form of time spent caring for the doll, keeping it on one’s person, and preventing any harm from coming to it.\n\nIn order to use the accumulated power within a Zonzon doll of forgiveness, the owner must give the doll to the creature that it resembles. Depending on how long the doll’s owner took care of it, the doll may bestow up to three cumulative effects. Each benefit lasts 24 hours unless otherwise noted.\n\nIf the doll is gifted after 1 day of care, it grants the owner a +5 sacred bonus on Diplomacy checks against the creature that the doll resembles (hereafter referred to as the target creature). If the doll is gifted after 1 week of care, the owner can use the Diplomacy skill to shift the target creature’s attitude closer to helpful by up to three steps (exceeding the normal two-step limitation) and takes no penalty for failing a Diplomacy check by 5 or more. Finally, if the doll is gifted after 1 month of care, the recipient of the Zonzon doll may activate the doll within 24 hours to gain the benefit of an atonement spell. After the doll has been gifted and the duration of the effect expires, a Zonzon doll reverts to a normal rag doll with no magical powers.",
+     "adjustments": {},
+     "descriptionOnly": "no path: after 1 day of care +5 sacred on Diplomacy with its creature, after 1 week three steps of attitude, after 1 month atonement, for 24 hours"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "id": "item/wondrous/eye-of-brokerage",
+ "kind": "item",
+ "name": "Eye of Brokerage",
+ "source": {
+  "book": "champions-of-balance",
+  "page": "28",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Eye%20of%20Brokerage"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Eye of Brokerage**\n\n**Source** Champions of Balance pg. 28\n**Aura** moderate divination; **CL** 9th\n**Slot** neck; **Price** 16,550 gp; **Weight** 1/2 lb.\n**Description**\nThis golden, eye-shaped amulet is relatively unassuming save for the stunning diamond in the center of the piece. An eye of brokerage grants the wearer additional prowess while bartering with merchants and otherwise making deals. The wearer gains a +5 competence bonus on Appraise checks and on Sense Motive checks to avoid being bluffed. In addition, once per day, the wearer can hold the eye of brokerage to one of her eyes for up to 7 rounds to determine whether up to seven creatures within 40 feet are lying (Will DC 16 negates), as discern lies.\n**Construction**\n**Requirements** Craft Wondrous Item, chaos hammer, order's wrath, creator must be neutral; **Cost** 8,275 gp\n",
+ "facts": {
+  "price": "16,550 gp",
+  "weight": "1/2 lb.",
+  "aura": "moderate divination",
+  "cl": "9th",
+  "slot": "neck",
+  "requirements": "Craft Wondrous Item, chaos hammer, order's wrath, creator must be neutral",
+  "cost": "8,275 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Eye of Brokerage",
+   "price": 16550.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 16550,
+  "weight": 0.5,
+  "slot": "neck",
+  "casterLevel": 9,
+  "aura": "moderate divination",
+  "features": [
+   {
+    "name": "Eye of Brokerage",
+    "description": "This golden, eye-shaped amulet is relatively unassuming save for the stunning diamond in the center of the piece. An eye of brokerage grants the wearer additional prowess while bartering with merchants and otherwise making deals. The wearer gains a +5 competence bonus on Appraise checks and on Sense Motive checks to avoid being bluffed. In addition, once per day, the wearer can hold the eye of brokerage to one of her eyes for up to 7 rounds to determine whether up to seven creatures within 40 feet are lying (Will DC 16 negates), as discern lies.",
+    "adjustments": {
+     "skills.appraise.value": {
+      "value": 5,
+      "type": "competence"
+     },
+     "skills.sense motive.value[avoid being bluffed]": {
+      "value": 5,
+      "type": "competence"
+     },
+     "spellLikeAbilities.eye of brokerage": {
+      "name": "Eye of Brokerage",
+      "ability": "wis",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Discern Lies",
+          "school": "divination",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "DF"
+          ],
+          "range": "close (25 ft. + 5 ft./2 levels)",
+          "target": "",
+          "duration": "concentration, up to 1 round/level",
+          "savingThrow": "Will negates",
+          "spellResistance": false,
+          "description": "Each round, you concentrate on one target, who must be within range. You know if the target deliberately and knowingly speaks a lie by discerning disturbances in its aura caused by lying. The spell does not reveal the truth, uncover unintentional inaccuracies, or necessarily reveal evasions.\n\nEach round, you may concentrate on a different target.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.eye of brokerage.casterLevel": 9
+    },
+    "descriptionOnly": "discern lies for up to 7 rounds on up to seven creatures within 40 feet (Will DC 16)"
+   }
+  ]
+ }
+}

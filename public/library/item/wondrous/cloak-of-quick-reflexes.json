@@ -1,0 +1,136 @@
+{
+ "id": "item/wondrous/cloak-of-quick-reflexes",
+ "kind": "item",
+ "name": "Cloak of Quick Reflexes",
+ "source": {
+  "book": "mythic-adventures",
+  "page": "149",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Cloak%20of%20Quick%20Reflexes1/2%20Reflex"
+ },
+ "schemaVersion": 1,
+ "text": "**Cloak of Quick Reflexes**\n\n**Source** Mythic Adventures pg. 149\n**Aura** moderate abjuration; **CL** 7th\n**Slot** shoulders; **Price** 1,500 gp (+1/+2 Reflex), 6,000 gp (+2/+3 Reflex), 13,500 gp (+3/+4 Reflex), 24,000 gp (+4/+5 Reflex), 37,500 gp (+5/+6 Reflex); **Weight** 1 lb.\n**Description**\nThe wearer of this light, short cloak gains a bonus on all saving throws, as with a cloak of resistance, but the resistance bonus on Reflex saves is one greater. Furthermore, if the wearer fails a Reflex saving throw, she can expend one use of mythic power as an immediate action to reroll that saving throw. If the wearer fails the saving throw on the reroll, she can’t use this ability again for 24 hours.\n**Construction**\n**Requirements** Craft Wondrous Item, Mythic Crafter, resistance, the creator must have the mythic saves ability; **Cost** 750 gp (+1/+2 Reflex), 3,000 gp (+2/+3 Reflex), 6,750 gp (+3/+4 Reflex), 12,000 gp (+4/+5 Reflex), 18,750 gp (+5/+6 Reflex)\n",
+ "facts": {
+  "price": "1,500 gp (+1/+2 Reflex), 6,000 gp (+2/+3 Reflex), 13,500 gp (+3/+4 Reflex), 24,000 gp (+4/+5 Reflex), 37,500 gp (+5/+6 Reflex)",
+  "weight": "1 lb.",
+  "aura": "moderate abjuration",
+  "cl": "7th",
+  "slot": "shoulders",
+  "requirements": "Craft Wondrous Item, Mythic Crafter, resistance, the creator must have the mythic saves ability",
+  "cost": "750 gp (+1/+2 Reflex), 3,000 gp (+2/+3 Reflex), 6,750 gp (+3/+4 Reflex), 12,000 gp (+4/+5 Reflex), 18,750 gp (+5/+6 Reflex)"
+ },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "its bonus",
+   "options": [
+    "+1/+2 Reflex",
+    "+2/+3 Reflex",
+    "+3/+4 Reflex",
+    "+4/+5 Reflex",
+    "+5/+6 Reflex"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "item": {
+    "grade": "+2/+3 Reflex"
+   },
+   "choices": {
+    "grade": "+2/+3 Reflex"
+   },
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "weight": 1,
+  "slot": "shoulders",
+  "casterLevel": 7,
+  "aura": "moderate abjuration",
+  "grades": {
+   "+1/+2 Reflex": {
+    "price": 1500,
+    "weight": 1
+   },
+   "+2/+3 Reflex": {
+    "price": 6000,
+    "weight": 1
+   },
+   "+3/+4 Reflex": {
+    "price": 13500,
+    "weight": 1
+   },
+   "+4/+5 Reflex": {
+    "price": 24000,
+    "weight": 1
+   },
+   "+5/+6 Reflex": {
+    "price": 37500,
+    "weight": 1
+   }
+  },
+  "features": [
+   {
+    "name": "Cloak of Quick Reflexes",
+    "description": "The wearer of this light, short cloak gains a bonus on all saving throws, as with a cloak of resistance, but the resistance bonus on Reflex saves is one greater. Furthermore, if the wearer fails a Reflex saving throw, she can expend one use of mythic power as an immediate action to reroll that saving throw. If the wearer fails the saving throw on the reroll, she can’t use this ability again for 24 hours.",
+    "adjustments": {
+     "{choice:grade}": {
+      "+1/+2 Reflex": {
+       "savingThrowBonus": {
+        "value": 1,
+        "type": "resistance"
+       },
+       "saves.ref": {
+        "value": 2,
+        "type": "resistance"
+       }
+      },
+      "+2/+3 Reflex": {
+       "savingThrowBonus": {
+        "value": 2,
+        "type": "resistance"
+       },
+       "saves.ref": {
+        "value": 3,
+        "type": "resistance"
+       }
+      },
+      "+3/+4 Reflex": {
+       "savingThrowBonus": {
+        "value": 3,
+        "type": "resistance"
+       },
+       "saves.ref": {
+        "value": 4,
+        "type": "resistance"
+       }
+      },
+      "+4/+5 Reflex": {
+       "savingThrowBonus": {
+        "value": 4,
+        "type": "resistance"
+       },
+       "saves.ref": {
+        "value": 5,
+        "type": "resistance"
+       }
+      },
+      "+5/+6 Reflex": {
+       "savingThrowBonus": {
+        "value": 5,
+        "type": "resistance"
+       },
+       "saves.ref": {
+        "value": 6,
+        "type": "resistance"
+       }
+      }
+     }
+    },
+    "descriptionOnly": "a cloak of resistance's +1 to +5 on all saves, +2 to +6 on Reflex; no path: a mythic reroll of a failed Reflex save"
+   }
+  ]
+ }
+}

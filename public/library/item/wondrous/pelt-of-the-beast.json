@@ -1,0 +1,175 @@
+{
+ "id": "item/wondrous/pelt-of-the-beast",
+ "kind": "item",
+ "name": "Pelt of the Beast",
+ "source": {
+  "book": "blood-of-the-moon",
+  "page": "31",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Pelt%20of%20the%20Beast"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Pelt of the Beast**\n\n**Source** Blood of the Moon pg. 31\n**Aura** faint transmutation; **CL** 5th\n**Slot** shoulders; **Price** 15,600 gp; **Weight** 8 lbs.\n**Description**\nThese lustrous animal pelts are particularly treasured among Ulfen barbarians. While any humanoid creature can don and use such pelts, their powers are vastly enhanced for skinwalkers. All pelts of the beast grant the following powers:\n- A bite attack that deals damage appropriate to the wearer’s size. If the wearer already has a bite attack, the critical threat range of this attack doubles. This does not stack with other magical effects that increase the threat range of a natural weapon.\n- Speak with animals 1/day. If the wearer can already use speak with animals as a spell-like ability, she may do so at will.\n- The wearer may take the form of the animal from which the pelt came three times per day as if using beast shape I. In addition, if the wearer is a skinwalker, her change shape ability is enhanced so that she may gain an additional bestial feature when taking her bestial form, selectable from the skinwalker heritage tied to the animal from which the pelt came. For instance, a werewolf-kin wearing a bear pelt of the beast could use her change shape ability to gain a climb speed from the pelt’s bestial features (identical to the set listed for werebear-kin) in addition to darkvision from her set of werewolf-kin bestial features. Feats or abilities that affect how many bestial features the skinwalker may gain at a single time stack with this ability. Each pelt also grants a competence bonus on a check, based on its type. These bonuses increase by 50% for skinwalkers wearing a pelt that matches their lycanthropic heritage.\n- **Bat**: +4 bonus on Perception checks in darkness\n- **Bear**: +2 bonus on combat maneuver checks to grapple\n- **Boar**: +2 bonus on combat maneuver checks to bull rush\n- **Crocodile**: +2 bonus on combat maneuver checks to sunder\n- **Rat**: +2 bonus on saving throws against disease\n- **Shark**: +2 bonus on Perception and Swim checks attempted while completely underwater\n- **Tiger**: +2 bonus on Stealth checks\n- **Wolf**: +2 bonus on combat maneuver checks to trip Other pelts of the beast may be available at the GM’s discretion.\n**Construction**\n**Requirements** Craft Wondrous Item, beast shape I, speak with animals; **Cost** 7,800 gp\n",
+ "facts": {
+  "price": "15,600 gp",
+  "weight": "8 lbs.",
+  "aura": "faint transmutation",
+  "cl": "5th",
+  "slot": "shoulders",
+  "requirements": "Craft Wondrous Item, beast shape I, speak with animals",
+  "cost": "7,800 gp"
+ },
+ "choices": [
+  {
+   "id": "pelt",
+   "kind": "text",
+   "label": "its animal",
+   "options": [
+    "bat",
+    "bear",
+    "boar",
+    "crocodile",
+    "rat",
+    "shark",
+    "tiger",
+    "wolf"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "choices": {
+    "pelt": "tiger"
+   },
+   "expect": {
+    "skills.stealth.value": 2
+   }
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 15600,
+  "weight": 8,
+  "slot": "shoulders",
+  "casterLevel": 5,
+  "aura": "faint transmutation",
+  "features": [
+   {
+    "adjustments": {
+     "melee": [
+      {
+       "name": "Bite",
+       "damage": "1d6",
+       "toHitAbility": "str",
+       "damageAbility": "str"
+      }
+     ],
+     "{choice:pelt}": {
+      "bat": {
+       "skills.perception.value[darkness]": {
+        "value": 4,
+        "type": "competence"
+       }
+      },
+      "bear": {
+       "cmb[grapple]": {
+        "value": 2,
+        "type": "competence"
+       }
+      },
+      "boar": {
+       "cmb[bull rush]": {
+        "value": 2,
+        "type": "competence"
+       }
+      },
+      "crocodile": {
+       "cmb[sunder]": {
+        "value": 2,
+        "type": "competence"
+       }
+      },
+      "rat": {
+       "savingThrowBonus[disease]": {
+        "value": 2,
+        "type": "competence"
+       }
+      },
+      "shark": {
+       "skills.perception.value[underwater]": {
+        "value": 2,
+        "type": "competence"
+       },
+       "skills.swim.value[underwater]": {
+        "value": 2,
+        "type": "competence"
+       }
+      },
+      "tiger": {
+       "skills.stealth.value": {
+        "value": 2,
+        "type": "competence"
+       }
+      },
+      "wolf": {
+       "cmb[trip]": {
+        "value": 2,
+        "type": "competence"
+       }
+      }
+     },
+     "spellLikeAbilities.pelt of the beast": {
+      "name": "Pelt of the Beast",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Speak with Animals",
+          "school": "divination",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S"
+          ],
+          "range": "personal",
+          "target": "you",
+          "duration": "1 min./level",
+          "savingThrow": "none",
+          "spellResistance": false,
+          "description": "You can ask questions of and receive answers from animals, but the spell doesn't make them any more friendly than normal. Wary and cunning animals are likely to be terse and evasive, while the more stupid ones make inane comments. If an animal is friendly toward you, it may do some favor or service for you.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.pelt of the beast.casterLevel": 5
+    },
+    "descriptionOnly": "no path: the bite's dice are by size (a bite it has doubles its threat instead); beast shape I as its animal three times a day; a skinwalker's 50% more and another bestial feature",
+    "name": "Pelt of the Beast",
+    "description": "These lustrous animal pelts are particularly treasured among Ulfen barbarians. While any humanoid creature can don and use such pelts, their powers are vastly enhanced for skinwalkers. All pelts of the beast grant the following powers:\n- A bite attack that deals damage appropriate to the wearer’s size. If the wearer already has a bite attack, the critical threat range of this attack doubles. This does not stack with other magical effects that increase the threat range of a natural weapon.\n- Speak with animals 1/day. If the wearer can already use speak with animals as a spell-like ability, she may do so at will.\n- The wearer may take the form of the animal from which the pelt came three times per day as if using beast shape I. In addition, if the wearer is a skinwalker, her change shape ability is enhanced so that she may gain an additional bestial feature when taking her bestial form, selectable from the skinwalker heritage tied to the animal from which the pelt came. For instance, a werewolf-kin wearing a bear pelt of the beast could use her change shape ability to gain a climb speed from the pelt’s bestial features (identical to the set listed for werebear-kin) in addition to darkvision from her set of werewolf-kin bestial features. Feats or abilities that affect how many bestial features the skinwalker may gain at a single time stack with this ability. Each pelt also grants a competence bonus on a check, based on its type. These bonuses increase by 50% for skinwalkers wearing a pelt that matches their lycanthropic heritage.\n- **Bat**: +4 bonus on Perception checks in darkness\n- **Bear**: +2 bonus on combat maneuver checks to grapple\n- **Boar**: +2 bonus on combat maneuver checks to bull rush\n- **Crocodile**: +2 bonus on combat maneuver checks to sunder\n- **Rat**: +2 bonus on saving throws against disease\n- **Shark**: +2 bonus on Perception and Swim checks attempted while completely underwater\n- **Tiger**: +2 bonus on Stealth checks\n- **Wolf**: +2 bonus on combat maneuver checks to trip Other pelts of the beast may be available at the GM’s discretion."
+   }
+  ]
+ }
+}

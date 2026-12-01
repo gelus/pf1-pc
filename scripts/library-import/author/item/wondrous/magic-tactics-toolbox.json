@@ -1,0 +1,73 @@
+{
+ "Lore Needle": {
+  "data": {
+   "features": [
+    {
+     "name": "Lore Needle",
+     "description": "This thick silver needle is approximately 6 inches long and can be carefully inserted into the brain of a willing or helpless target in order to magically expand the target’s knowledge. Implanting a lore needle takes 10 minutes and requires a successful DC 15 Heal check. A user can insert the needle into her own head with a successful DC 25 Heal check. On a failure, the needle deals 2 points of Constitution damage and 2 points of Intelligence damage to the target and is not implanted. A creature with an implanted lore needle can, up to three times per day when attempting a Knowledge check, apply to that check its bonus on any other single Knowledge skill in which it is trained.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Lore Needle",
+       "description": "a Knowledge check made with its bonus in another trained Knowledge skill",
+       "charges": {
+        "total": 3,
+        "current": 3,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: implanted by DC 15 Heal (25 on oneself), 2 Constitution and 2 Intelligence damage on a failure"
+    }
+   ]
+  }
+ },
+ "Monster Killer's Folio": {
+  "data": {
+   "features": [
+    {
+     "name": "Monster Killer's Folio",
+     "description": "This collection of gruesome anatomical diagrams is bound in leather that shifts slightly under the reader’s fingertips. The book’s many illustrations provide information about how to best wound a variety of creature types, and the book emits light equivalent to that of a candle within 5 feet, allowing it to be read in the dark. The owner can use this folio to gain a +5 bonus on Knowledge checks to identify a creature’s special powers or vulnerabilities. A monster killer’s folio has a tendency to quickly open to the appropriate page when consulted, as though eager to provide information that will lead to violence. Additionally, once per day the book can be used to cast discovery torch.",
+     "adjustments": {
+      "skills.knowledge.subSkills.*.value[identify a creature's powers]": 5
+     },
+     "sla": {
+      "spells": [
+       {
+        "name": "Discovery Torch",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 5
+     }
+    }
+   ]
+  }
+ },
+ "Saccadic Focusing Prism": {
+  "data": {
+   "features": [
+    {
+     "name": "Saccadic Focusing Prism",
+     "description": "When this large, clear prism is held between the user and a text, it allows the user to read that text quickly and still obtain a complete understanding. The time needed to read any nonmagical text with a saccadic focusing prism is reduced to one-tenth the time the user would normally require. The time required to gain a benefit from any magical text (such as a tome of clear thought or a manual of war) is halved. This has no impact on the time required to learn spells or extracts from written sources.",
+     "adjustments": {},
+     "descriptionOnly": "no path: nonmagical text read in a tenth of the time, a magical text's benefit in half"
+    }
+   ]
+  }
+ },
+ "Sigil Chalk": {
+  "data": {
+   "features": [
+    {
+     "name": "Sigil Chalk",
+     "description": "This short stick of grayish chalk is flecked with mithral. When the chalk’s bearer succeeds at a Knowledge check to identify a monster’s special powers or vulnerabilities, he can take a standard action to draw a 1-foot-wide runic shape in the air that represents the monster’s type. This rune floats around the user’s head for 1 hour, moving with the user. The hovering rune provides the user a +1 insight bonus on attack rolls and skill checks against creatures of the type represented by the rune. It doesn’t impair the user’s vision or movement in any way. The rune cannot be harmed by physical attacks, but dispel magic, disintegrate, a sphere of annihilation, or a rod of cancellation affects it. A rune’s Armor Class against touch attacks is equal to 10 + the user’s Dexterity modifier.\n\nIf the user fails an attack roll or skill check against a creature of the type represented by his hovering rune, he can dismiss the rune as an immediate action to gain a +2d4 competence bonus on the attack roll or skill check retroactively, which may turn the failure into a success. Each stick of sigil chalk may be used to draw five runes. A single user can have a number of hovering runes equal to his Intelligence modifier (minimum 1) simultaneously, but each must represent a different creature type.",
+     "adjustments": {},
+     "descriptionOnly": "no path: five runes, each +1 insight on attacks and skill checks against a creature type for 1 hour (Int modifier of them at once), dismissed for +2d4 competence on a failed roll; its AC 10 + Dex"
+    }
+   ],
+   "consumable": true
+  }
+ }
+}

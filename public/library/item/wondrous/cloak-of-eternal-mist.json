@@ -1,0 +1,55 @@
+{
+ "id": "item/wondrous/cloak-of-eternal-mist",
+ "kind": "item",
+ "name": "Cloak of Eternal Mist",
+ "source": {
+  "book": "blood-of-the-sea",
+  "page": "20",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Cloak%20of%20Eternal%20Mist"
+ },
+ "schemaVersion": 1,
+ "text": "**Cloak of Eternal Mist**\n\n**Source** Blood of the Sea pg. 20\n**Aura** faint conjuration; **CL** 3rd\n**Slot** shoulders; **Price** 3,600 gp; **Weight** 1 lb.\n**Description**\nCool, damp mist constantly emanates from beneath this billowing, floor-length cloak. The cloak’s wearer gains a +4 bonus on Stealth checks in fog or mist. Furthermore, the cloak’s wearer is treated as being submerged in water for purposes of racial water dependency. If the cloak’s wearer does not move in a given round (and is not otherwise moved, such as when the wearer is on a moving ship or wagon or subject to a successful bull rush combat maneuver), she gains concealment at the end of her turn. The concealment lasts until the wearer moves from her position.\n**Construction**\n**Requirements** Craft Wondrous Item, create water, obscuring mist; **Cost** 1,800 gp\n",
+ "facts": {
+  "price": "3,600 gp",
+  "weight": "1 lb.",
+  "aura": "faint conjuration",
+  "cl": "3rd",
+  "slot": "shoulders",
+  "requirements": "Craft Wondrous Item, create water, obscuring mist",
+  "cost": "1,800 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Cloak of Eternal Mist",
+   "price": 3600.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 3600,
+  "weight": 1,
+  "slot": "shoulders",
+  "casterLevel": 3,
+  "aura": "faint conjuration",
+  "features": [
+   {
+    "name": "Cloak of Eternal Mist",
+    "description": "Cool, damp mist constantly emanates from beneath this billowing, floor-length cloak. The cloak’s wearer gains a +4 bonus on Stealth checks in fog or mist. Furthermore, the cloak’s wearer is treated as being submerged in water for purposes of racial water dependency. If the cloak’s wearer does not move in a given round (and is not otherwise moved, such as when the wearer is on a moving ship or wagon or subject to a successful bull rush combat maneuver), she gains concealment at the end of her turn. The concealment lasts until the wearer moves from her position.",
+    "adjustments": {
+     "specialQuality": {
+      "name": "Cloak of Eternal Mist (unmoving)",
+      "description": "concealment until it moves, after a round without moving",
+      "active": false,
+      "adjustments": {
+       "concealment": 20
+      }
+     },
+     "skills.stealth.value[fog]": 4,
+     "skills.stealth.value[mist]": 4
+    },
+    "descriptionOnly": "no path: treated as submerged for water dependency"
+   }
+  ]
+ }
+}

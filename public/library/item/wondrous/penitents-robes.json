@@ -1,0 +1,72 @@
+{
+ "id": "item/wondrous/penitents-robes",
+ "kind": "item",
+ "name": "Penitent's Robes",
+ "source": {
+  "book": "mythic-adventures",
+  "page": "155",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Penitent's%20Robes"
+ },
+ "schemaVersion": 1,
+ "text": "**Penitent's Robes**\n\n**Source** Mythic Adventures pg. 155\n**Aura** strong varied; **CL** 16th\n**Slot** body; **Price** 95,000 gp; **Weight** 1 lb.\n**Description**\nThis humble, threadbare robe grants a +1 resistance bonus on all saving throws. A mythic wearer can unlock additional powers by upholding vows. The wearer selects up to five vows, but no more than she has mythic tiers. For each vow taken, the wearer must expend one use of mythic power. This use can’t be regained as long as the vow is kept and the wearer retains the robe. After 24 hours adhering to one or more vows, the wearer gains additional benefits from the robe.\n- 1 vow: +2 resistance bonus on all saving throws, +1 competence bonus on all skill checks\n- 2 vows: +3 resistance bonus on all saving throws, +4 armor bonus to AC\n- 3 vows: +4 resistance bonus on all saving throws, +2 competence bonus on all skill checks\n- 4 vows: +5 resistance bonus on all saving throws, +6 armor bonus to AC\n- 5 vows: +8 armor bonus to AC, and all save DCs for the wearer’s spells increase by 1 The wearer receives the bonuses from lower levels as well. For example, with 3 vows, the wearer receives a +4 resistance bonus on saving throws, a +2 competence bonus on all skill checks, and a +4 armor bonus to AC. The armor bonus provided by the robe can be further improved by magic vestment and similar spells. The wearer can select from the following vows.\n- Abstain from consuming meat and touching dead creatures.\n- Abstain from consuming liquor, drugs, and similar substances, including any magic item that takes effect through eating or drinking.\n- Carry nothing made of metal.\n- Refrain from dealing lethal damage.\n- Refrain from speaking.\n- Refrain from touching others, including touching them with or through clothing.\n- Speak and write only the truth. If a vow is broken, the robe’s benefits immediately drop to those granted by the number of vows still kept. Broken vows can be regained only by way of an atonement spell.\n**Construction**\n**Requirements** Craft Wondrous Item, Mythic Crafter, magic vestment, prayer, resistance; **Cost** 47,500 gp\n",
+ "facts": {
+  "price": "95,000 gp",
+  "weight": "1 lb.",
+  "aura": "strong varied",
+  "cl": "16th",
+  "slot": "body",
+  "requirements": "Craft Wondrous Item, Mythic Crafter, magic vestment, prayer, resistance",
+  "cost": "47,500 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Penitent's Robes",
+   "price": 95000.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 95000,
+  "weight": 1,
+  "slot": "body",
+  "casterLevel": 16,
+  "aura": "strong varied",
+  "features": [
+   {
+    "name": "Penitent's Robes",
+    "description": "This humble, threadbare robe grants a +1 resistance bonus on all saving throws. A mythic wearer can unlock additional powers by upholding vows. The wearer selects up to five vows, but no more than she has mythic tiers. For each vow taken, the wearer must expend one use of mythic power. This use can’t be regained as long as the vow is kept and the wearer retains the robe. After 24 hours adhering to one or more vows, the wearer gains additional benefits from the robe.\n- 1 vow: +2 resistance bonus on all saving throws, +1 competence bonus on all skill checks\n- 2 vows: +3 resistance bonus on all saving throws, +4 armor bonus to AC\n- 3 vows: +4 resistance bonus on all saving throws, +2 competence bonus on all skill checks\n- 4 vows: +5 resistance bonus on all saving throws, +6 armor bonus to AC\n- 5 vows: +8 armor bonus to AC, and all save DCs for the wearer’s spells increase by 1 The wearer receives the bonuses from lower levels as well. For example, with 3 vows, the wearer receives a +4 resistance bonus on saving throws, a +2 competence bonus on all skill checks, and a +4 armor bonus to AC. The armor bonus provided by the robe can be further improved by magic vestment and similar spells. The wearer can select from the following vows.\n- Abstain from consuming meat and touching dead creatures.\n- Abstain from consuming liquor, drugs, and similar substances, including any magic item that takes effect through eating or drinking.\n- Carry nothing made of metal.\n- Refrain from dealing lethal damage.\n- Refrain from speaking.\n- Refrain from touching others, including touching them with or through clothing.\n- Speak and write only the truth. If a vow is broken, the robe’s benefits immediately drop to those granted by the number of vows still kept. Broken vows can be regained only by way of an atonement spell.",
+    "adjustments": {
+     "savingThrowBonus": {
+      "value": 1,
+      "type": "resistance"
+     },
+     "specialQuality": {
+      "name": "Penitent's Robes (vows)",
+      "description": "vows kept 24 hours by a mythic wearer, up to five: 1 vow +2 resistance on saves and +1 competence on skills; 2 +3 and +4 armor; 3 +4 and +2 competence; 4 +5 and +6 armor; 5 +8 armor and +1 to its spells' DCs",
+      "stacks": {
+       "current": 0,
+       "max": 5,
+       "label": "vows"
+      },
+      "adjustments": {
+       "savingThrowBonus": {
+        "value": "min(5, 1 + {stacks})",
+        "type": "resistance"
+       },
+       "skillCheckBonus": {
+        "value": "min(2, ceil({stacks} / 2))",
+        "type": "competence"
+       },
+       "ac": {
+        "value": "4 * min(1, floor({stacks} / 2)) + 2 * min(1, floor({stacks} / 4)) + 2 * min(1, floor({stacks} / 5))",
+        "type": "armor"
+       }
+      }
+     }
+    },
+    "descriptionOnly": "by vows: +2 to +5 on saves, +1 or +2 on skills, +4, +6 or +8 armor; no path: its spells' save DCs increase by 1 at 5 vows"
+   }
+  ]
+ }
+}

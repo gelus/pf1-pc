@@ -1,0 +1,332 @@
+{
+ "Ambush Cauldron": {
+  "data": {
+   "features": [
+    {
+     "name": "Ambush Cauldron",
+     "description": "This huge, sooty cauldron has two sets of rings aligned on opposite sides. Through these rings, large shafts can be inserted in order for two bearers to lift and carry the cauldron. The inside of the oversized pot is caked with baked-on residue that smells foul and is greasy to the touch. Once per day, a horde of up to 100 orcs can consume a thick soup or gruel prepared within the cauldron. This substance makes the orcs uncannily stealthy and difficult to track. For the next 2 hours, any overland movement by the horde leaves few traces. When a creature attempts a Survival check to discover the horde’s tracks, the effect negates the penalty to the DC for the number of orcs in the group.\n\nAny non-orc who consumes even a single spoonful of the soup or gruel immediately become nauseated for 10 minutes and does not gain any benefits.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a horde of 100 orcs leaves few tracks for 2 hours once a day; a non-orc eating it is nauseated 10 minutes"
+    }
+   ]
+  }
+ },
+ "Banner of the Rushing Horde": {
+  "data": {
+   "features": [
+    {
+     "name": "Banner of the Rushing Horde",
+     "description": "The banner of the rushing horde is a tattered cloth flag, typically 3 feet wide and 6 feet long, depicting the device or insignia of an orc tribe or unit. It can be carried on a staff, affixed to a pole that’s planted in the ground, or hung from the harness of a great beast. Allies within 60 feet of the banner gain the benefits of the Improved Bull Rush and Improved Overrun feats. If planted, the flag does not need a bearer, but if it is toppled or touched by an enemy, it loses its effectiveness until reclaimed and replanted by allies of its owner.",
+     "adjustments": {
+      "cmb[bull rush]": 2,
+      "cmd[bull rush]": 2,
+      "cmb[overrun]": 2,
+      "cmd[overrun]": 2
+     },
+     "descriptionOnly": "Improved Bull Rush's and Improved Overrun's +2, for it and allies within 60 feet"
+    }
+   ]
+  }
+ },
+ "Cap of Enervation": {
+  "data": {
+   "features": [
+    {
+     "name": "Cap of Enervation",
+     "description": "This floppy leather hat allows a boggard or other froglike creature to drain the strength of those it strikes with its tongue attack. If the wearer ends its turn with its tongue attached to or grappling another creature, the grappled creature takes a –1 penalty to Strength, and the wearer’s tongue gains 5 temporary hit points. The penalty and temporary hit points last for 1 minute. For each round that the target remains attached, the Strength penalty increases by 1, the tongue gains an additional 5 temporary hit points (maximum 10), and the duration resets.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a grappled creature's –1 Strength a round and the tongue's 5 temporary hit points a round (10 at most), for 1 minute"
+    }
+   ]
+  }
+ },
+ "Caver's Bolt": {
+  "data": {
+   "features": [
+    {
+     "name": "Caver's Bolt",
+     "description": "Unable to use levitate like noble drow, common drow sometimes rely on these magical bolts to keep pace on climbs to the surface world or when delving deep caves.\n\nA caver’s bolt resembles a weighty, iron-banded crossbow bolt with a steel tip, capped with prongs and hooks. It resizes itself to fit any Small or Medium crossbow, and can be used as a nonmagical grappling arrow. The bearer loads the bolt into a crossbow, chooses a solid surface within weapon range, and speaks a command word to launch the bolt and embed it in the surface. The launched bolt trails a ghostly purple chain of force connected to the crossbow. Anyone holding the crossbow can speak a command word to retract the chain at a rate of 30 feet per round, pulling the user toward the embedded bolt. The force chain can support 500 pounds (hardness 10, 10 hp, break DC 28). Once the chain is fully retracted, the bolt can be used again. If the force chain is severed or broken, the caver’s bolt ceases to function for 24 hours.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a chain of force retracted 30 feet a round, holding 500 pounds (hardness 10, 10 hp, break DC 28)"
+    }
+   ]
+  }
+ },
+ "Cloak of the Troll King": {
+  "data": {
+   "features": [
+    {
+     "name": "Cloak of the Troll King",
+     "description": "This long cloak is a patchwork of beast and humanoid hides roughly stitched together. A crude, crown-shaped patch of yellow-dyed fabric is sewn on the back, and a length of knotted hemp rope secures the cloak around the wearer’s neck. The wearer gains a +5 competence bonus on Intimidate checks and the ability to use burning hands as a spell-like ability three times per day.",
+     "adjustments": {
+      "skills.intimidate.value": {
+       "value": 5,
+       "type": "competence"
+      }
+     },
+     "sla": {
+      "spells": [
+       {
+        "name": "Burning Hands",
+        "uses": 3
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 5
+     }
+    }
+   ]
+  }
+ },
+ "Crashing Boots": {
+  "data": {
+   "features": [
+    {
+     "name": "Crashing Boots",
+     "description": "These thick, stout boots, crafted from the hide of a gorthek, grant their wearer a +2 enhancement bonus on attack rolls when charging. In addition, once per day when the wearer hits a Large or smaller creature with an attack, he can send his foe flying 10 feet. The foe must be thrown in a straight line away from the wearer, and lands prone at the end of the movement. If an obstacle prevents the completion of the opponent’s move, the opponent and the obstacle each take 1d6 points of damage, and the opponent is knocked prone in the space adjacent to the obstacle.",
+     "adjustments": {
+      "attackRollBonus[charging]": {
+       "value": 2,
+       "type": "enhancement"
+      }
+     },
+     "descriptionOnly": "no path: a Large or smaller foe hit thrown 10 feet and prone once a day (1d6 to it and an obstacle)"
+    }
+   ]
+  }
+ },
+ "Elixir of Oppression": {
+  "data": {
+   "features": [
+    {
+     "name": "Elixir of Oppression",
+     "description": "This elixir is normally made from the juice of tomb herald brambles, though other formulae have also been discovered. It allows creatures with the scent ability to smell fear, and instills a bloodlust in the imbiber when it’s facing a fearful creature. The imbiber gains a +4 competence bonus on Perception checks made with the scent ability, and a successful DC 15 Perception check allows the imbiber to determine by scent whether a creature is shaken, frightened, or panicked. Once a creature’s condition has been identified, the imbiber gains a +2 morale bonus on attack rolls and opposed skill checks against that opponent.\n\nThese effects last for 1d4+1 hours. If a creature drinks a second elixir of oppression within 24 hours of the first, it is sickened for 24 hours and does not gain the benefits of the second dose.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Elixir of Oppression",
+       "description": "for 1d4+1 hours: +4 competence on Perception with scent; +2 morale on attacks and opposed checks against a fearful creature it smells",
+       "active": false,
+       "adjustments": {
+        "skills.perception.value[scent]": {
+         "value": 4,
+         "type": "competence"
+        },
+        "attackRollBonus[fearful creatures]": {
+         "value": 2,
+         "type": "morale"
+        }
+       },
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: DC 15 Perception to smell fear; sickened 24 hours by a second dose"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Extractor's Gloves": {
+  "data": {
+   "features": [
+    {
+     "name": "Extractor's Gloves",
+     "description": "These black leather fingerless gloves are shot through with strands of giant spider webbing. They allow their wearer to steal the special abilities of an opponent’s weapon and augment the wearer’s unarmed strikes with the abilities instead.\n\nOnce per day, the wearer can activate the gloves by succeeding at an unarmed disarm combat maneuver against an opponent’s magic weapon. Instead of disarming the weapon, the wearer can negate the weapon’s special abilities (bane, flaming, and so on) for 1d4 rounds and apply these abilities to her own unarmed strikes (the weapon’s enhancement bonus is unaffected). Any weapon special abilities that couldn’t be applied to unarmed strikes (such as returning or vorpal) are still suspended on the weapon but are not applied to the wearer’s unarmed attacks.\n\nIf the wearer’s unarmed strikes already have magical weapon special abilities (such as from an amulet of mighty fists), the enhancement bonus and special ability bonus equivalents on the wearer’s unarmed strikes can’t total more than +10; stolen special abilities are discarded at random until the total is +10 or less (discarded abilities are still suspended in the opponent’s weapon for the normal duration).",
+     "adjustments": {},
+     "descriptionOnly": "no path: once a day an unarmed disarm takes a magic weapon's special abilities onto its unarmed strikes for 1d4 rounds, +10 in all at most"
+    }
+   ]
+  }
+ },
+ "Fog-Cutting Lenses": {
+  "data": {
+   "features": [
+    {
+     "name": "Fog-Cutting Lenses",
+     "description": "These goggles are made of polished rock crystal, with frames of polished brass and a simple leather strap and buckle sized for a giant’s head (but easily adjustable for smaller wearers). The goggles allow the wearer to see through magical and normal fogs, mists, and similar obscurement. They do not confer darkvision or low-light vision. Further, the goggles distort and skew vision strangely, imposing a –4 penalty on Perception checks.",
+     "adjustments": {
+      "skills.perception.value": -4
+     },
+     "descriptionOnly": "no path: sees through fog and mist"
+    }
+   ]
+  }
+ },
+ "Gorthek Masks": {
+  "data": {
+   "features": [
+    {
+     "name": "Gorthek Masks",
+     "description": "This set consists of two masks of hammered iron, one sized for a gorthek’s face and the other sized for the face of its orc handler. To bond a gorthek with its handler, orcs permanently nail the gorthek masks to the respective wearers’ faces. The magic functions only when the gorthek masks are affixed to one orc and one gorthek. It doesn’t work with animals other than gortheks. There’s only a 60% chance an orc’s mask will function when affixed to a non-orc humanoid—and it’s impossible to tell whether a mask will work until after it has been permanently attached.\n\nThe orc’s mask is fashioned with horns on the side, resembling those of a gorthek. With its bonded gorthek, the wearer gains the benefits of speak with animals and a +10 competence bonus on Handle Animal checks.\n\nThe gorthek’s mask depicts fearsome tusks, scales, or other features meant to make the creature look more terrifying. A gorthek wearing its mask ignores the first 5 points of hardness of any object it hits with a gore attack when performing a sunder combat maneuver or when smashing an object. Any creature other than its handler takes a –10 penalty on Handle Animal checks against a bonded gorthek.",
+     "adjustments": {
+      "skills.handle animal.value[its bonded gorthek]": {
+       "value": 10,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "no path: speak with its gorthek; the gorthek ignores 5 hardness and others take –10 on Handle Animal with it; 60% for a non-orc"
+    }
+   ]
+  }
+ },
+ "Headband of Vermin Control": {
+  "data": {
+   "features": [
+    {
+     "name": "Headband of Vermin Control",
+     "description": "The wearer of this black leather headband can spend 10 minutes attuning the headband to one touched vermin of Medium or larger size. Once the headband is attuned, any creature wearing it can attempt Handle Animal and Ride checks to influence or control that vermin as if it were an animal and had animal-level intelligence. The attunement lasts until the vermin dies, the headband is destroyed, or the headband is attuned to a different vermin.\n\nDuergar-created items of this type are usually protected by a dust ward spell.",
+     "adjustments": {},
+     "descriptionOnly": "no path: Handle Animal and Ride with an attuned vermin as an animal"
+    }
+   ]
+  }
+ },
+ "Horror Dust": {
+  "data": {
+   "features": [
+    {
+     "name": "Horror Dust",
+     "description": "Horror dust is the compressed stuff of nightmares. It is contained in a glass vial that can be thrown as a splash weapon with a range increment of 10 feet. It shatters on impact, creating a cloud of hallucinogenic magic in a 20-foot radius that causes victims to suffer terrible visions and hear phantom screams. Targets in this area must succeed at a DC 13 Will save or be shaken for 1d6 rounds. If a creature is directly struck with the horror dust and fails its save, it is also confused for 1 round. Goblinoids actually enjoy the visions created by horror dust, and are immune to its fear effect.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a splash weapon (10 feet): shaken 1d6 rounds within 20 feet (DC 13 Will), confused 1 round if struck"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Hunter's Nose Ring": {
+  "data": {
+   "features": [
+    {
+     "name": "Hunter's Nose Ring",
+     "description": "This nose ring seems to be braided from five platinum strands. It grants its wearer the scent ability (Pathfinder RPG Bestiary 304) along with a +4 competence bonus on Perception checks involving smell and on Survival checks to track using scent.",
+     "adjustments": {
+      "senses.scent": 0,
+      "skills.perception.value[smell]": {
+       "value": 4,
+       "type": "competence"
+      },
+      "skills.survival.value[track by scent]": {
+       "value": 4,
+       "type": "competence"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "Hyena Shawl": {
+  "data": {
+   "features": [
+    {
+     "name": "Hyena Shawl",
+     "description": "When wrapped around the neck and jaw, this swath of black cloth lets its wearer see normally in a sandstorm (her vision isn’t reduced, nor does she take the –4 penalty on Perception checks) and avoid taking nonlethal damage from the storm.\n\nOnce per day on command, the shawl’s wearer can emit a strange cackling. Enemies within 30 feet of the shawl’s wearer who can hear the cackling must succeed at a DC 16 Will saving throw or become frightened for 1 round. Those who succeed at the saving throw are shaken for 1d4 rounds instead. Both of the cackle’s effects are sonic mind-affecting fear effects.",
+     "adjustments": {},
+     "descriptionOnly": "no path: normal vision in a sandstorm, no –4 on Perception or nonlethal damage from it; a cackle frightens enemies within 30 feet 1 round (DC 16 Will, shaken 1d4 rounds) once a day"
+    }
+   ]
+  }
+ },
+ "Irongrip Gauntlets": {
+  "data": {
+   "features": [
+    {
+     "name": "Irongrip Gauntlets",
+     "description": "These gloves are made of goatskin reinforced with heavy iron strips. They provide a sure, strengthened grip on large or awkwardly shaped items. When the wearer wields an improvised melee weapon or inappropriately sized weapon, reduce the penalty for doing so by 2 (minimum 0). The gloves don’t change the number of hands required to wield such a weapon.",
+     "adjustments": {},
+     "descriptionOnly": "no path: the penalty with an improvised or wrongly sized weapon reduced by 2"
+    }
+   ]
+  }
+ },
+ "Pugwampi Braid": {
+  "data": {
+   "features": [
+    {
+     "name": "Pugwampi Braid",
+     "description": "This braid, crafted from strips of pugwampi pelts, is 1 inch in diameter and 12 inches long. It can be carried in the hand like a riding crop or worn as an adornment.\n\nOnce per day with a command word, the owner of the braid can create a 5-foot-radius aura around the braid for 1 minute. Creatures other than the owner within the aura must roll twice and use the lower result whenever a situation calls for a d20 roll. This is a mind-affecting effect that does not work on humanoids with the gnoll subtype, animals, or gremlins. A creature under the effect of a luck bonus is immune to the aura.",
+     "adjustments": {},
+     "descriptionOnly": "no path: for 1 minute once a day, others in a 5-foot aura roll twice and take the lower"
+    }
+   ]
+  }
+ },
+ "Serpentine Choker": {
+  "data": {
+   "features": [
+    {
+     "name": "Serpentine Choker",
+     "description": "This finely wrought iron slave collar is embedded with flecks of pyrite and resembles a stylized rendering of a snake eating its own tail. To function, it must be placed around the neck of a helpless living creature of up to Large size. A creature that speaks the command word while touching the collar can hold the wearer accountable to a single service or course of action (as if affected by geas/quest, DC 19) for the next 11 days.\n\nInstead of the penalties associated with that spell, if the wearer deviates from this action or attempts to remove the collar before the service ends—either directly or by encouraging others to—the collar tightens and begins to choke the wearer into submission (as if affected by suffocation). The choking effect ends once the wearer falls unconscious. A serpentine choker can be removed safely if the controlling creature speaks the command word again while touching the collar, or as if it were a cursed item.",
+     "adjustments": {},
+     "descriptionOnly": "no path: geas/quest (DC 19) for 11 days on a helpless wearer, choking it on a breach"
+    }
+   ]
+  }
+ },
+ "Spikebones": {
+  "data": {
+   "features": [
+    {
+     "name": "Spikebones",
+     "description": "Spikebones are a collection of bleached humanoid bones— typically the ribs, vertebrae, and finger bones—carried in a crude pouch made of the humanoid’s skin and connective tissue. Three times per day, the spikebones can be cast upon the ground as a standard action to create an area of dangerous spikes. Bony in color and shape, these sharp protrusions function like a spike growth spell. The spikes fill four contiguous 10-foot-square areas, shaped by the user at the time of deployment. The spikes remain effective for up to 3 hours, after which they vanish and the spikebones magically reappearing in their pouch.",
+     "adjustments": {},
+     "descriptionOnly": "no path: spike growth over four 10-foot squares for 3 hours, three times a day"
+    }
+   ]
+  }
+ },
+ "Stench Spray Amulet": {
+  "data": {
+   "features": [
+    {
+     "name": "Stench Spray Amulet",
+     "description": "This fetish of bone, shed reptilian skin, and small stones can be worn around the neck to convert a creature’s stench into a breath weapon. It has no benefits for a creature that doesn’t have the stench special ability. While a creature wears this amulet, its stench aura is suppressed. Once per hour as a standard action, the creature can spray a brown slime from its mouth in a 30-foot cone. Any creature hit by the slime must succeed at a Fortitude saving throw or become sickened for the same duration. The save DC and duration are the same as those of the wearer’s stench aura.\n\nFurthermore, the floor in the cone becomes coated in the slick slime for 1 minute. This has the same effects as coating a solid surface with a grease spell (DC 11), but doesn’t require creatures to attempt saving throws if they’re in the area when the cone is created—only if they move through the area.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a 30-foot cone of slime once an hour, its stench's DC and duration; grease (DC 11) for 1 minute"
+    }
+   ]
+  }
+ },
+ "Venomsweat Salve": {
+  "data": {
+   "features": [
+    {
+     "name": "Venomsweat Salve",
+     "description": "When applied to a creature’s skin, scales, or carapace, this greasy unguent causes that creature to sweat poison from its pores. During this time, a creature that strikes the user with a natural weapon attack or unarmed strike is exposed to the poison. As a swift action, the user can apply the poison to a weapon. As a standard action, the user can deliver the poison as a touch attack. The salve creates a total of 3 doses of venomsweat poison, and any unused doses of poison harmlessly evaporate after 1 hour.\n\nVenomsweat: Contact or injury; save Fort DC 16; frequency 1/round for 6 rounds; effect 1d3 Dexterity damage; cure 1 save.",
+     "adjustments": {},
+     "descriptionOnly": "no path: 3 doses of venomsweat (Fort DC 16, 1d3 Dexterity damage a round for 6 rounds) for 1 hour"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "War Drums of Savagery": {
+  "data": {
+   "features": [
+    {
+     "name": "War Drums of Savagery",
+     "description": "Orcs turn the bodies of their slain enemies into these kettle-like drums, using the foes’ skins for the drumheads and the femurs as the drumsticks. The drums come with a harness that is worn across the shoulders and back so that the drummer can play and walk simultaneously.\n\nWhen war drums of savagery are beaten rhythmically during battle, all of the drummer’s allies within 60 feet of the drums who can hear the pounding gain the effects of the rage spell. This effect lasts for as long as the drummer continues to play, but once the drumming stops, the effect can’t begin again for 1 day. Allies who move within 60 feet of the drums after the drumming has begun but while they’re still sounding gain the benefits of the effect. Any allies who move out of range of the drums temporarily lose the benefits of effect, but they regain the benefits when they move back within range of the drums.\n\nIf the drummer plays the war drums of savagery as part of a bardic performance, those affected by the rage effect don’t take the penalty to AC as long as the drummer’s bardic performance continues.",
+     "adjustments": {},
+     "descriptionOnly": "no path: rage on allies within 60 feet while drumming, once a day; no AC penalty during a bardic performance"
+    }
+   ]
+  }
+ },
+ "Winter Wolf Runetooth": {
+  "data": {
+   "features": [
+    {
+     "name": "Winter Wolf Runetooth",
+     "description": "When this canine fang is crushed or broken as a full-round action, it summons a winter wolf (Pathfinder RPG Bestiary 280). The wolf is under the control of the creature that broke the fang. The wolf remains for 1 minute or until slain.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a controlled winter wolf for 1 minute"
+    }
+   ],
+   "consumable": true
+  }
+ }
+}

@@ -568,8 +568,11 @@ const situationOf = (whole: string, paths: string[]): RegExpExecArray | undefine
   // Climb skill" is always on)
   // (and not others' clauses: "Anyone who eats a portion within 1 day gains ...")
   // (and an energy resistance "against" its energy names the energy, not a situation: a dragonheir scion's)
-  const parts = whole.replace(/\b(energy )?resistance \d+ (against|to) [\w ]+?(?=[.,;]|$)/gi, '').split(/[.;\n]|,\s*and\s+(?=(the|she|he|they|it|her|his|you)\b)/i).filter((c): c is string => !!c)
-    .filter(c => !/^\s*(anyone|allies|each ally|your allies|an ally|the target|enemies|opponents|other creatures)\b/i.test(c));
+  // (an item's "while worn" or "carried" is when an item's bonus always holds, and a cloak that blends in "against its
+  // surroundings" names no situation)
+  const parts = whole.replace(/\b(energy )?resistance \d+ (against|to) [\w ]+?(?=[.,;]|$)/gi, '')
+    .replace(/\b(while|when) (it is |they are )?(worn|wearing it|carried|held)\b/gi, '').replace(/\bagainst (its|their|the) (surroundings|background)\b/gi, '').split(/[.;\n]|,\s*and\s+(?=(the|she|he|they|it|her|his|you)\b)/i).filter((c): c is string => !!c)
+    .filter(c => !/^\s*(anyone|allies|each ally|your allies|an ally|the target|enemies|opponents|other creatures|(her|his|their|the wearer's|its wearer's) (followers|allies|cohorts?))\b/i.test(c));
   // (a clause adding to a DC is none: "add your bravery bonus to the DCs of checks to ... feint against you")
   const bonuses = parts.filter(c => /(?<!\b(DC|level|modifier)\s*)\+\s?\d|\bbonus\b/i.test(c) && !/\b(to|on) (the |its |their )?DCs?\b/i.test(c));
   const clauses = bonuses.length ? bonuses : parts.filter(c => /[+-]\s?\d|\bpenalt/i.test(c));

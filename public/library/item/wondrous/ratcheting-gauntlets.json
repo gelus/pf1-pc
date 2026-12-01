@@ -1,0 +1,54 @@
+{
+ "id": "item/wondrous/ratcheting-gauntlets",
+ "kind": "item",
+ "name": "Ratcheting Gauntlets",
+ "source": {
+  "book": "melee-tactics-toolbox",
+  "page": "29",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Ratcheting%20Gauntlets"
+ },
+ "schemaVersion": 1,
+ "text": "**Ratcheting Gauntlets**\n\n**Source** Melee Tactics Toolbox pg. 29\n**Aura** faint transmutation; **CL** 5th\n**Slot** hands; **Price** 12,000 gp; **Weight** 5 lbs.\n**Description**\nThis set of cold iron gauntlets has pistons, gears, and hinges connecting all the joints and plates. As a swift action, the wearer can command one or both of the gauntlets to lock into position or unlock and move normally. If a gauntlet locks while holding a weapon, it acts as a locked gauntlet, providing the wearer a +10 bonus to his Combat Maneuver Defense against being disarmed. Locking the gauntlets also grants the wearer a +4 bonus on combat maneuver checks to pin a grappled foe and Climb checks to catch himself while falling. They can also allow other uses at the GM’s discretion, such as hanging from a ledge or similar position without having to attempt a Climb check or becoming fatigued.\n**Construction**\n**Requirements** Craft Wondrous Item, bear's endurance, bull's strength; **Cost** 6,000 gp\n",
+ "facts": {
+  "price": "12,000 gp",
+  "weight": "5 lbs.",
+  "aura": "faint transmutation",
+  "cl": "5th",
+  "slot": "hands",
+  "requirements": "Craft Wondrous Item, bear's endurance, bull's strength",
+  "cost": "6,000 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Ratcheting Gauntlets",
+   "price": 12000.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 12000,
+  "weight": 5,
+  "slot": "hands",
+  "casterLevel": 5,
+  "aura": "faint transmutation",
+  "features": [
+   {
+    "name": "Ratcheting Gauntlets",
+    "description": "This set of cold iron gauntlets has pistons, gears, and hinges connecting all the joints and plates. As a swift action, the wearer can command one or both of the gauntlets to lock into position or unlock and move normally. If a gauntlet locks while holding a weapon, it acts as a locked gauntlet, providing the wearer a +10 bonus to his Combat Maneuver Defense against being disarmed. Locking the gauntlets also grants the wearer a +4 bonus on combat maneuver checks to pin a grappled foe and Climb checks to catch himself while falling. They can also allow other uses at the GM’s discretion, such as hanging from a ledge or similar position without having to attempt a Climb check or becoming fatigued.",
+    "adjustments": {
+     "specialQuality": {
+      "name": "Ratcheting Gauntlets (locked)",
+      "description": "locked as a swift action: +10 to CMD against disarm, +4 to pin and on Climb checks to catch itself falling",
+      "active": false,
+      "adjustments": {
+       "cmd[disarm]": 10,
+       "cmb[pin]": 4,
+       "skills.climb.value[falling]": 4
+      }
+     }
+    }
+   }
+  ]
+ }
+}

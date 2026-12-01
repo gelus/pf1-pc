@@ -1,0 +1,126 @@
+{
+ "Bastion Crown": {
+  "data": {
+   "features": [
+    {
+     "name": "Bastion Crown",
+     "description": "Often worn by paranoid rulers, this simple iron crown is thick and heavy. The wearer is immune to ninja, rogue, and slayer talents that add effects to a sneak attack, such as bleeding attack or crippling strike, though the wearer takes the extra damage from sneak attacks as normal. In addition, the wearer gains a +4 insight bonus on saving throws against death effects and an assassin’s death attack ability. Finally, the wearer can cast neutralize poison on himself once per day, using the caster level of the item for any caster level check required.",
+     "adjustments": {
+      "savingThrowBonus[death effects]": {
+       "value": 4,
+       "type": "insight"
+      },
+      "savingThrowBonus[death attack]": {
+       "value": 4,
+       "type": "insight"
+      }
+     },
+     "descriptionOnly": "immune to talents that add effects to a sneak attack (bleeding attack, crippling strike), which the table judges; neutralize poison only on itself",
+     "sla": {
+      "spells": [
+       {
+        "name": "Neutralize Poison",
+        "uses": 1
+       }
+      ],
+      "casterLevel": 5,
+      "ability": "cha"
+     }
+    }
+   ]
+  }
+ },
+ "Choker of Body Alteration": {
+  "data": {
+   "features": [
+    {
+     "name": "Choker of Body Alteration",
+     "description": "This unobtrusive but fashionable velvet choker allows the wearer to change certain aspects of her physical form. Once per day on command, the choker can alter the wearer’s body in one of the following ways: adopt the physical characteristics of a different gender, appear up to 10 years older or younger, become up to 10% taller or shorter, or become up to 10% thinner or heavier. This is a polymorph effect. This alteration does not change any of the wearer’s statistics, such as size category or ability scores, although it does provide a +2 circumstance bonus on Disguise checks. The choker can provide only one alteration at a time, and its effects last until the choker is removed or 24 hours pass, whichever comes first.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Choker of Body Alteration",
+       "description": "an alteration of gender, age, height or weight for 24 hours: +2 circumstance on Disguise",
+       "active": false,
+       "adjustments": {
+        "skills.disguise.value": {
+         "value": 2,
+         "type": "circumstance"
+        }
+       },
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the alteration is picked in play as it is used"
+    }
+   ]
+  }
+ },
+ "Crown of False Rule": {
+  "data": {
+   "features": [
+    {
+     "name": "Crown of False Rule",
+     "description": "This item appears to be a crown studded with gems, but its valuable metals are only veneers and its gems are clever fakes. The wielder can alter the crown’s appearance at will to that of any crown or circlet she has seen before, but only for as long as she wears the crown. In any form, the crown is detectable as a valueless fake with a successful DC 30 Appraise check. The wearer of a crown of false rule is considered the rightful political ruler of wherever she is for the purposes of magical spells or effects; for example, the wearer can receive the benefits of a magic throne, draw a sword that can be removed only by a king, open a vault that unlocks at the duchess’s touch, and so forth. This ability does not function in areas without a monarch or similar ruler (such as in a democracy), and it is not effective against discern location or the actions of deities or similarly powerful beings. For the purposes of detect spells (and spells with similar capabilities), a crown of false rule does not appear to radiate a magical aura.",
+     "adjustments": {},
+     "descriptionOnly": "no path: DC 30 Appraise to see it as a fake (others')"
+    }
+   ]
+  }
+ },
+ "Headband of Social Competence": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {},
+     "descriptionOnly": "no path: warns of a social misstep before it is made",
+     "name": "Headband of Social Competence",
+     "description": "This simple yet elegant silver headband mentally warns the wearer before she commits a social misstep, which includes any action that would increase the DCs of Diplomacy checks to alter the attitudes of those around her or worsen the attitude of a person that the wearer considers very important. This effect functions similarly to that of a phylactery of faithfulness, except no contemplation is required; the headband simply alerts the wearer of the consequences before she can perform the action."
+    }
+   ]
+  }
+ },
+ "Phantom Entourage": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "defensiveAbilities": {
+       "name": "Phantom Entourage (socialites)",
+       "description": "1d4+2 illusions for 6 hours, once a day: +1 circumstance on Bluff, Diplomacy and Perform (sing) for every two, and –2 on Stealth",
+       "active": false,
+       "adjustments": {
+        "skills.bluff.value": {
+         "value": 1,
+         "type": "circumstance"
+        },
+        "skills.diplomacy.value": {
+         "value": 1,
+         "type": "circumstance"
+        },
+        "skills.perform.subSkills.sing.value": {
+         "value": 1,
+         "type": "circumstance"
+        },
+        "skills.stealth.value": -2
+       },
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the +1 is for every two illusions left (written for two); as mirror image, an attacker ignores them 50% of the time",
+     "name": "Phantom Entourage",
+     "description": "This fashionable silken shawl is incredibly light. Once per day on command, a phantom entourage surrounds its wearer with 1d4+2 illusions of attractive socialites. These illusions cluster closely around the wearer, laugh at his jokes, and generally stroke his ego with fawning flattery. This functions similarly to a mirror image spell, except an attacker has a 50% chance of ignoring the effect (as the illusions don’t match the wearer). In addition, for every two illusory socialites the wearer currently has attending to him, he gains a +1 circumstance bonus on Bluff, Diplomacy, and Perform (sing) checks and takes a –2 penalty on Stealth checks. This effect lasts for 6 hours."
+    }
+   ]
+  }
+ }
+}

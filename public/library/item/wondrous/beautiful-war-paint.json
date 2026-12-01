@@ -1,0 +1,111 @@
+{
+ "id": "item/wondrous/beautiful-war-paint",
+ "kind": "item",
+ "name": "Beautiful War Paint",
+ "source": {
+  "book": "inner-sea-gods",
+  "page": "260",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Beautiful%20War%20Paint"
+ },
+ "schemaVersion": 1,
+ "text": "**Beautiful War Paint**\n\n**Source** Inner Sea Gods pg. 260\n**Aura** faint enchantment and transmutation; **CL** 5th\n**Slot** head; **Price** 6,300 gp; **Weight** 1 lb.\n**Description**\nThis pot of multicolored makeup was created by warpriests of Shelyn who wanted to be beautiful as well as deadly in battle. It can be used as conventional makeup, stage makeup, or war paint. It can be applied quickly for a lesser effect, but its true power is revealed when it’s applied with great care. If the wearer applies the makeup as a full-round action, she gains the effects of bless and expeditious retreat. If the wearer applies the makeup over the course of 10 minutes, she gains the effects of good hope and haste. Applying the makeup provokes attacks of opportunity. The finished makeup has no effect until the wearer activates it as a swift action, at which time its magic lasts either 5 minutes or 5 rounds, depending on the duration of the activated spells (thereafter, the makeup lasts as long as high-quality nonmagical makeup). The magic of the makeup fades after 24 hours if not activated.\n\nThe makeup uses only the head magic item slot when applied (the pot does not use a magic item slot). The pot contains enough makeup for three uses.\n**Construction**\n**Requirements** Craft Wondrous Item, good hope, haste; **Cost** 3,150 gp\n",
+ "facts": {
+  "price": "6,300 gp",
+  "weight": "1 lb.",
+  "aura": "faint enchantment and transmutation",
+  "cl": "5th",
+  "slot": "head",
+  "requirements": "Craft Wondrous Item, good hope, haste",
+  "cost": "3,150 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Beautiful War Paint",
+   "price": 6300.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 6300,
+  "weight": 1,
+  "slot": "head",
+  "casterLevel": 5,
+  "aura": "faint enchantment and transmutation",
+  "features": [
+   {
+    "name": "Beautiful War Paint",
+    "description": "This pot of multicolored makeup was created by warpriests of Shelyn who wanted to be beautiful as well as deadly in battle. It can be used as conventional makeup, stage makeup, or war paint. It can be applied quickly for a lesser effect, but its true power is revealed when it’s applied with great care. If the wearer applies the makeup as a full-round action, she gains the effects of bless and expeditious retreat. If the wearer applies the makeup over the course of 10 minutes, she gains the effects of good hope and haste. Applying the makeup provokes attacks of opportunity. The finished makeup has no effect until the wearer activates it as a swift action, at which time its magic lasts either 5 minutes or 5 rounds, depending on the duration of the activated spells (thereafter, the makeup lasts as long as high-quality nonmagical makeup). The magic of the makeup fades after 24 hours if not activated.\n\nThe makeup uses only the head magic item slot when applied (the pot does not use a magic item slot). The pot contains enough makeup for three uses.",
+    "adjustments": {
+     "specialQuality": [
+      {
+       "name": "Beautiful War Paint (quick)",
+       "description": "applied as a full-round action, activated as a swift action: bless and expeditious retreat",
+       "active": false,
+       "adjustments": {
+        "attackRollBonus": {
+         "value": 1,
+         "type": "morale"
+        },
+        "savingThrowBonus[fear]": {
+         "value": 1,
+         "type": "morale"
+        },
+        "speed.land": {
+         "value": 30,
+         "type": "enhancement"
+        }
+       }
+      },
+      {
+       "name": "Beautiful War Paint (careful)",
+       "description": "applied over 10 minutes, activated as a swift action: good hope and haste",
+       "active": false,
+       "adjustments": {
+        "attackRollBonus": {
+         "value": 2,
+         "type": "morale"
+        },
+        "melee.*.toHitBonus": 1,
+        "ranged.*.toHitBonus": 1,
+        "savingThrowBonus": {
+         "value": 2,
+         "type": "morale"
+        },
+        "skillCheckBonus": {
+         "value": 2,
+         "type": "morale"
+        },
+        "abilityCheckBonus": {
+         "value": 2,
+         "type": "morale"
+        },
+        "melee.*.damageBonus": {
+         "value": 2,
+         "type": "morale"
+        },
+        "ranged.*.damageBonus": {
+         "value": 2,
+         "type": "morale"
+        },
+        "ac": {
+         "value": 1,
+         "type": "dodge"
+        },
+        "saves.ref": {
+         "value": 1,
+         "type": "dodge"
+        },
+        "speed.land": {
+         "value": 30,
+         "type": "enhancement"
+        }
+       }
+      }
+     ]
+    },
+    "descriptionOnly": "bless's +1 morale on attacks and saves against fear; expeditious retreat's +30 feet; good hope's +2 morale on attacks, damage, saves, skill and ability checks; haste's +1 on attacks, +1 dodge to AC and Reflex, +30 feet. no path: 5 minutes or 5 rounds; three uses in the pot"
+   }
+  ]
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "id": "item/wondrous/monster-killers-folio",
+ "kind": "item",
+ "name": "Monster Killer's Folio",
+ "source": {
+  "book": "magic-tactics-toolbox",
+  "page": "17",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Monster%20Killer's%20Folio"
+ },
+ "cites": [
+  "ultimate-combat"
+ ],
+ "schemaVersion": 1,
+ "text": "**Monster Killer's Folio**\n\n**Source** Magic Tactics Toolbox pg. 17\n**Aura** faint divination and evocation; **CL** 5th\n**Slot** none; **Price** 16,000 gp; **Weight** 2 lbs.\n**Description**\nThis collection of gruesome anatomical diagrams is bound in leather that shifts slightly under the reader’s fingertips. The book’s many illustrations provide information about how to best wound a variety of creature types, and the book emits light equivalent to that of a candle within 5 feet, allowing it to be read in the dark. The owner can use this folio to gain a +5 bonus on Knowledge checks to identify a creature’s special powers or vulnerabilities. A monster killer’s folio has a tendency to quickly open to the appropriate page when consulted, as though eager to provide information that will lead to violence. Additionally, once per day the book can be used to cast discovery torch.\n**Construction**\n**Requirements** Craft Wondrous Item, discovery torch, know the enemy; **Cost** 8,000 gp\n",
+ "facts": {
+  "price": "16,000 gp",
+  "weight": "2 lbs.",
+  "aura": "faint divination and evocation",
+  "cl": "5th",
+  "slot": "none",
+  "requirements": "Craft Wondrous Item, discovery torch, know the enemy",
+  "cost": "8,000 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Monster Killer's Folio",
+   "price": 16000.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 16000,
+  "weight": 2,
+  "slot": "slotless",
+  "casterLevel": 5,
+  "aura": "faint divination and evocation",
+  "features": [
+   {
+    "name": "Monster Killer's Folio",
+    "description": "This collection of gruesome anatomical diagrams is bound in leather that shifts slightly under the reader’s fingertips. The book’s many illustrations provide information about how to best wound a variety of creature types, and the book emits light equivalent to that of a candle within 5 feet, allowing it to be read in the dark. The owner can use this folio to gain a +5 bonus on Knowledge checks to identify a creature’s special powers or vulnerabilities. A monster killer’s folio has a tendency to quickly open to the appropriate page when consulted, as though eager to provide information that will lead to violence. Additionally, once per day the book can be used to cast discovery torch.",
+    "adjustments": {
+     "skills.knowledge.subSkills.*.value[identify a creature's powers]": 5,
+     "spellLikeAbilities.monster killer's folio": {
+      "name": "Monster Killer's Folio",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Discovery Torch",
+          "school": "evocation",
+          "descriptors": [
+           "light"
+          ],
+          "castingTime": "1 round",
+          "components": [
+           "V",
+           "S"
+          ],
+          "range": "touch",
+          "target": "object touched",
+          "duration": "10 minutes/level",
+          "savingThrow": "none",
+          "spellResistance": false,
+          "description": "An object you touch emanates a 20-foot radius of bright light. The effect looks like a regular flame but creates no heat and uses no oxygen. Allies within the area of this light gain a +2 enhancement bonus on Perception and Sense Motive checks, as well as on Knowledge checks to identify monsters that are also within the area and their special powers and vulnerabilities.\n\nWhen an inquisitor casts this spell, the light emanation doubles (40-ft.-radius emanation) while that inquisitor has a judgment active.\n\nLight spells counter and dispel darkness spells of an equal or lower level.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.monster killer's folio.casterLevel": 5
+    }
+   }
+  ]
+ }
+}

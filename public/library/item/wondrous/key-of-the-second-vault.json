@@ -1,0 +1,94 @@
+{
+ "id": "item/wondrous/key-of-the-second-vault",
+ "kind": "item",
+ "name": "Key of the Second Vault",
+ "source": {
+  "book": "inner-sea-gods",
+  "page": "266",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Key%20of%20the%20Second%20Vault"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Key of the Second Vault**\n\n**Source** Inner Sea Gods pg. 266, Gods & Magic pg. 58\n**Aura** faint transmutation and conjuration [lawful]; **CL** 5th\n**Slot** none or neck; **Price** 3,000 gp; **Weight** —\n**Description**\nThis elaborate key on a fine gold chain always glints, even in the dimmest light. The bearer can use it to lock (but not unlock) any nonmagical lock as if it were the proper key. Once per day, the bearer can turn the key clockwise once to activate a shield of faith upon herself (though if the wearer is chaotic it provides only a +1 deflection bonus).\n\nIf Abadar is the bearer’s patron, the key counts as a holy symbol. Once per day, the bearer can speak a command word and summon a two-headed eagle as if using summon monster II (the eagle’s extra head does not grant it an extra attack). This eagle obeys the bearer’s commands as if they shared a common language. While the key is worn as a pendant or held in hand, the bearer gains a +2 bonus on Appraise checks to assess an object’s value.\n**Construction**\n**Requirements** Craft Wondrous Item, fox's cunning, shield of faith, summon monster II, creator must have 5 ranks in Appraise; **Cost** 1,500 gp\n",
+ "facts": {
+  "price": "3,000 gp",
+  "weight": "—",
+  "aura": "faint transmutation and conjuration [lawful]",
+  "cl": "5th",
+  "slot": "none or neck",
+  "requirements": "Craft Wondrous Item, fox's cunning, shield of faith, summon monster II, creator must have 5 ranks in Appraise",
+  "cost": "1,500 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Key of the Second Vault",
+   "price": 3000.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 3000,
+  "weight": 0,
+  "casterLevel": 5,
+  "aura": "faint transmutation and conjuration [lawful]",
+  "features": [
+   {
+    "name": "Key of the Second Vault",
+    "description": "This elaborate key on a fine gold chain always glints, even in the dimmest light. The bearer can use it to lock (but not unlock) any nonmagical lock as if it were the proper key. Once per day, the bearer can turn the key clockwise once to activate a shield of faith upon herself (though if the wearer is chaotic it provides only a +1 deflection bonus).\n\nIf Abadar is the bearer’s patron, the key counts as a holy symbol. Once per day, the bearer can speak a command word and summon a two-headed eagle as if using summon monster II (the eagle’s extra head does not grant it an extra attack). This eagle obeys the bearer’s commands as if they shared a common language. While the key is worn as a pendant or held in hand, the bearer gains a +2 bonus on Appraise checks to assess an object’s value.",
+    "adjustments": {
+     "skills.appraise.value[assess an object's value]": 2,
+     "spellLikeAbilities.key of the second vault": {
+      "name": "Key of the Second Vault",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Shield of Faith",
+          "school": "abjuration",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "M"
+          ],
+          "range": "touch",
+          "target": "creature touched",
+          "duration": "1 min./level",
+          "savingThrow": "Will negates (harmless)",
+          "spellResistance": true,
+          "description": "This spell creates a shimmering, magical field around the target that averts and deflects attacks. The spell grants the subject a +2 deflection bonus to AC, with an additional +1 to the bonus for every six levels you have (maximum +5 deflection bonus at 18th level).",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.key of the second vault.casterLevel": 5
+    },
+    "descriptionOnly": "no path: a chaotic bearer's shield of faith gives +1 deflection; summon monster II (a two-headed eagle) once a day for a worshipper of Abadar"
+   }
+  ]
+ }
+}

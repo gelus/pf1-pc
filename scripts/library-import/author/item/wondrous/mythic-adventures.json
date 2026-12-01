@@ -1,0 +1,1175 @@
+{
+ "Ambrosia": {
+  "data": {
+   "features": [
+    {
+     "name": "Ambrosia",
+     "description": "This divine food comes in many forms, from a light and airy honeyed cake to a deep, rich chocolate. A mythic creature that eats this food is restored and replenished. Eating this food takes 1 minute, and when the meal is done, the consumer regains all her uses of mythic power for the day. If a nonmythic creature consumes ambrosia, that creature is subject to neutralize poison, remove curse, and remove disease, each at caster level 10th. A mythic creature can choose to either gain this effect instead of regaining mythic power.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a mythic creature's mythic power restored; else neutralize poison, remove curse and remove disease at caster level 10th"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Anchoring Belt": {
+  "data": {
+   "features": [
+    {
+     "name": "Anchoring Belt",
+     "description": "This belt looks like nothing more than iron chains connecting large pieces of slate. It grants its wearer a +5 inherent bonus to combat maneuver defense against bull rush, drag, grapple, overrun, reposition, and trip combat maneuvers and a +5 inherent bonus on saving throws against any effect that attempts to move the wearer with physical force or energy. Furthermore, if the wearer is a mythic creature and targeted by an effect that would teleport her, she can choose whether or not she wishes to be teleported.\n\nAs a standard action, the wearer can expend one use of mythic power to create a 30-foot-radius aura that affects all enemy creatures within it as though they were subject to a dimensional anchor spell. This aura lasts for a number of rounds equal to the wearer’s mythic tier.",
+     "adjustments": {
+      "cmd[bull rush]": {
+       "value": 5,
+       "type": "inherent"
+      },
+      "cmd[drag]": {
+       "value": 5,
+       "type": "inherent"
+      },
+      "cmd[grapple]": {
+       "value": 5,
+       "type": "inherent"
+      },
+      "cmd[overrun]": {
+       "value": 5,
+       "type": "inherent"
+      },
+      "cmd[reposition]": {
+       "value": 5,
+       "type": "inherent"
+      },
+      "cmd[trip]": {
+       "value": 5,
+       "type": "inherent"
+      },
+      "savingThrowBonus[forced movement]": {
+       "value": 5,
+       "type": "inherent"
+      }
+     },
+     "descriptionOnly": "no path: a mythic wearer refuses teleportation; dimensional anchor on enemies in a 30-foot aura for mythic power"
+    }
+   ]
+  }
+ },
+ "Blind Helm": {
+  "data": {
+   "features": [
+    {
+     "name": "Blind Helm",
+     "description": "This plain steel helm completely covers the face, lacking even eyeholes or a slit to peer out of. Its wearer is blinded by the helm, but gains blindsense with a range of 60 feet. As a swift action, the wearer can expend one use of mythic power to gain blindsight with a range of 60 feet for 1 minute, or instead expend two uses of mythic power to gain blindsight with a range of 120 feet for 1 minute. The wearer can expend three uses of mythic power to gain the effects of truesight for 1 minute.",
+     "adjustments": {
+      "senses.blindsense": 60,
+      "conditions": {
+       "name": "Blinded"
+      }
+     },
+     "descriptionOnly": "no path: blindsight 60 feet (120 for two uses) or true seeing for 1 minute for mythic power"
+    }
+   ]
+  }
+ },
+ "Book of Banishing": {
+  "data": {
+   "features": [
+    {
+     "name": "Book of Banishing",
+     "description": "This immense tome contains dozens of banishing rituals, each written in an ever-changing mix of languages. It can be read only by way of comprehend languages or a similar translating effect. As a full-round action, a mythic creature can flip to and read an appropriate ritual of banishment for a particular category of extraplanar creatures, such as angels or devils. Creatures not of that category are unaffected. The reader’s caster level for this ritual is double her mythic tier.\n\nOnce the ritual is read, the book counts as an object that the chosen creatures hate and fear, granting a +2 bonus on the reader’s caster level check to overcome the chosen creatures’ spell resistance. If other objects and substances that can affect the caster level check to overcome spell resistance are available, the book’s user can apply those objects and substances when using the banishment ritual, further increasing her bonus.\n\nA book of banishing can be safely read once per day. If read additional times during that period (regardless of who reads it), the reader must succeed at a DC 20 Will save or suffer the effects of a feeblemind spell. This save DC increases by 5 each additional time the book is read that day.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a banishment ritual for a mythic reader at double its tier, +2 on caster level checks against the creatures' spell resistance; feeblemind on a second reading (DC 20 Will, +5 each time)"
+    }
+   ]
+  }
+ },
+ "Book of Perfect Jokes": {
+  "data": {
+   "features": [
+    {
+     "name": "Book of Perfect Jokes",
+     "description": "This small, weathered journal contains 10,000 jokes that change to be perfectly suited for particular audiences. The book grants its owner a +5 bonus on any Diplomacy check to influence the attitude of a creature. Additionally, up to three times per day the book can be used to cast hideous laughter (Will DC 13 negates).\n\nBy expending one use of mythic power as a standard action, the book’s reader can make a brutal verbal tirade mocking a creature. The target creature is enraged per the rage spell, and all other enemies within 30 feet of the target begin laughing uncontrollably, as hideous laughter (Will DC 14 negates either effect). The book contains only one perfect joke for any given creature, so attempting to use the book on a creature a second time yields no effect.",
+     "adjustments": {
+      "skills.diplomacy.value[influence attitude]": 5
+     },
+     "descriptionOnly": "its hideous laughter at DC 13; no path: a tirade for mythic power (rage and hideous laughter, DC 14)",
+     "sla": {
+      "spells": [
+       {
+        "name": "Hideous Laughter",
+        "uses": 3
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 8
+     }
+    }
+   ]
+  }
+ },
+ "Boots of Earth and Wind": {
+  "data": {
+   "features": [
+    {
+     "name": "Boots of Earth and Wind",
+     "description": "These strange, heavy, leather-and-steel boots feature a pair of ever-fluttering wings on each side. These boots function like winged boots, but also grant a +5 bonus to CMD against bull rush, overrun, and reposition combat maneuvers as long as the wearer is standing on solid ground. A mythic creature can expend one use of mythic power when commanding the boots to fly to gain the bonus to CMD for as long as she uses the boots to fly.",
+     "adjustments": {
+      "cmd[bull rush]": 5,
+      "cmd[overrun]": 5,
+      "cmd[reposition]": 5,
+      "specialQuality": {
+       "name": "Boots of Earth and Wind (fly)",
+       "description": "winged boots' fly on command",
+       "charges": {
+        "total": 3,
+        "current": 3,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "its +5 is on solid ground (in flight for mythic power); winged boots' fly three times a day, told here"
+    }
+   ]
+  }
+ },
+ "Bountiful Bottle": {
+  "data": {
+   "features": [
+    {
+     "name": "Bountiful Bottle",
+     "description": "This oddly shaped, transparent bottle has one chamber nested inside the other and two separate spouts, one leading into the smaller inner bottle, and the other into the outer bottle. To use the bottle, the inner chamber is filled with a potion and the outer chamber filled with water. When left alone for 24 hours, the water in the outer chamber slowly takes on the properties of the potion in the inner chamber, creating a second dose of the potion (though the bottle is unable to replicate potions with expensive material components). The second dose of created potion must be quaffed from the bountiful bottle to be effective, and loses its potency if transferred to another container. By expending one use of mythic power, the time it takes to transform a potion is shortened to a full-round action.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a second dose of a potion in 24 hours"
+    }
+   ]
+  }
+ },
+ "Bracers of Might": {
+  "data": {
+   "features": [
+    {
+     "name": "Bracers of Might",
+     "description": "These golden bracers are sculpted to depict a pair of mighty stags rearing up in triumph. They grant a +4 bonus on all Strength ability checks and Strength-based skill checks. As a swift action up to three times per day, the wearer can call upon the power of these bracers to gain a +4 sacred bonus to Strength for 1 round. The wearer can expend one use of mythic power to treat one Strength ability check or Strength-based skill check as if he rolled a natural 20.",
+     "adjustments": {
+      "abilityCheckBonus[strength]": 4,
+      "skills.@str.value": 4,
+      "specialQuality": {
+       "name": "Bracers of Might (sacred)",
+       "description": "+4 sacred bonus to Str for 1 round, as a swift action",
+       "active": false,
+       "adjustments": {
+        "abilityScores.str": {
+         "value": 4,
+         "type": "sacred"
+        }
+       },
+       "charges": {
+        "total": 3,
+        "current": 3,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: a mythic natural 20 on a Strength check"
+    }
+   ]
+  }
+ },
+ "Bracers of the Shield Mates": {
+  "data": {
+   "features": [
+    {
+     "name": "Bracers of the Shield Mates",
+     "description": "These heavy, bronze bracers depict scenes of epic battle and heroic sacrifice. When worn together, they provide no benefit. When two individuals each wear a single bracer, each wearer gains a +2 shield bonus to AC as long as the two remain within 100 feet of each other.\n\nBy expending one use of mythic power as a swift action, the wearer of one of the bracers can teleport up to 100 feet per mythic tier to any unoccupied space adjacent to the other wearer. The wearer acts normally for the remainder of her turn, then immediately teleports back to her original space when her turn ends. Effects that prevent dimensional travel either from the wearer’s space or to her destination block this ability.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Bracers of the Shield Mates",
+       "description": "its mate within 100 feet: +2 shield bonus to AC",
+       "active": false,
+       "adjustments": {
+        "ac": {
+         "value": 2,
+         "type": "shield"
+        }
+       }
+      }
+     },
+     "descriptionOnly": "no path: teleporting beside the other wearer for mythic power"
+    }
+   ]
+  }
+ },
+ "Canopic Jar": {
+  "data": {
+   "features": [
+    {
+     "name": "Canopic Jar",
+     "description": "This clay burial jar is designed to hold viscera from a corpse. A creature can spend 10 minutes and make a DC 15 Heal check to harvest the intact intestine, liver, lungs, or stomach from a Tiny to Large corpse and preserve it inside the jar. The corpse must be fresh (dead for no longer than 1 hour) and of the animal, dragon, or humanoid type. A full jar weighs 5 pounds.\n\nUp to three times per day, the bearer can gain any one of the following abilities that the creature possessed in life for 10 minutes at a value no greater than the creature had: climb speed, darkvision (up to 60 feet), resist energy, fly speed, low-light vision, scent, or swim speed. Movement abilities are limited to a speed of no more than 60 feet, and flight can be of no greater than good maneuverability. Energy resistance can be gained in any single energy type the creature was resistant or immune to, to a maximum of 20 points (if the creature had immunity, the user gains resistance 20 to that energy type).\n\nBy expending one use of mythic power, the bearer can instead take the form of the creature for 10 minutes, as if using alter self, beast shape II, form of the dragon II, or giant form I, as appropriate. The bearer resembles the original creature as it appeared in life, as though he were impersonating that creature with a Disguise check result of 20. To use the jar’s abilities, it only has to be carried on the bearer’s person. In addition to these properties, the canopic jar preserves its contents for an indefinite period, similar to gentle repose. The organs are suitable remains for resurrection, but insufficient for raise dead.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Canopic Jar",
+       "description": "for 10 minutes: one of the creature's climb speed, darkvision (60 feet), resist energy (20), fly speed (good), low-light vision, scent or swim speed (60 feet)",
+       "charges": {
+        "total": 3,
+        "current": 3,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the creature's ability, as it had it: climb, fly or swim speed up to 60 feet, darkvision up to 60 feet, resistance up to 20; DC 15 Heal to harvest; alter self and the like for mythic power (Disguise 20); the ability is picked in play, each time"
+    }
+   ]
+  }
+ },
+ "Cape of Free Will": {
+  "data": {
+   "features": [
+    {
+     "name": "Cape of Free Will",
+     "description": "The wearer of this brightly colored patchwork cape gains a bonus on all saving throws, as with a cloak of resistance, but the resistance bonus on Will saves is one greater. Furthermore, if the wearer fails a Will saving throw, he can expend one use of mythic power as an immediate action to reroll that saving throw. If the wearer fails the saving throw on the reroll, he can’t use this ability again for 24 hours.",
+     "adjustments": {
+      "{choice:grade}": {
+       "+1/+2 Will": {
+        "savingThrowBonus": {
+         "value": 1,
+         "type": "resistance"
+        },
+        "saves.will": {
+         "value": 2,
+         "type": "resistance"
+        }
+       },
+       "+2/+3 Will": {
+        "savingThrowBonus": {
+         "value": 2,
+         "type": "resistance"
+        },
+        "saves.will": {
+         "value": 3,
+         "type": "resistance"
+        }
+       },
+       "+3/+4 Will": {
+        "savingThrowBonus": {
+         "value": 3,
+         "type": "resistance"
+        },
+        "saves.will": {
+         "value": 4,
+         "type": "resistance"
+        }
+       },
+       "+4/+5 Will": {
+        "savingThrowBonus": {
+         "value": 4,
+         "type": "resistance"
+        },
+        "saves.will": {
+         "value": 5,
+         "type": "resistance"
+        }
+       },
+       "+5/+6 Will": {
+        "savingThrowBonus": {
+         "value": 5,
+         "type": "resistance"
+        },
+        "saves.will": {
+         "value": 6,
+         "type": "resistance"
+        }
+       }
+      }
+     },
+     "descriptionOnly": "a cloak of resistance's +1 to +5 on all saves, +2 to +6 on Will; no path: a mythic reroll of a failed Will save"
+    }
+   ]
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its bonus",
+    "options": [
+     "+1/+2 Will",
+     "+2/+3 Will",
+     "+3/+4 Will",
+     "+4/+5 Will",
+     "+5/+6 Will"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "item": {
+     "grade": "+2/+3 Will"
+    },
+    "choices": {
+     "grade": "+2/+3 Will"
+    },
+    "expect": {}
+   }
+  ]
+ },
+ "Cayden's Cup": {
+  "data": {
+   "features": [
+    {
+     "name": "Cayden's Cup",
+     "description": "On command, this battered pewter tankard fills with ale perfectly matched to the bearer’s taste and desire. Ale poured out the tankard quickly loses its flavor and virtue, becoming common swill within minutes. The tankard prevents most of the ill effects of excessive drinking, such as hangovers and blackouts, as long as it remains in its owner’s possession. It also provides a +4 bonus on saving throws against poison.\n\nOnce per hour as a move action, by drinking the contents of the tankard and voicing a toast the imbiber gains a +2 morale bonus to Strength and Constitution, but takes a –2 penalty on Dexterity- and Intelligence-based ability and skill checks. These effects last for 10 minutes. If the tankard is empty, it must be filled prior to drinking. If the imbiber expends one use of mythic power while drinking from the cup, the morale bonus increase to +4, the penalties to –4, and the duration of the tankard’s effects to 1 hour.",
+     "adjustments": {
+      "savingThrowBonus[poison]": 4,
+      "specialQuality": {
+       "name": "Cayden's Cup (toast)",
+       "description": "once an hour, for 10 minutes: +2 morale to Str and Con, –2 on Dex- and Int-based ability and skill checks",
+       "active": false,
+       "adjustments": {
+        "abilityScores.str": {
+         "value": 2,
+         "type": "morale"
+        },
+        "abilityScores.con": {
+         "value": 2,
+         "type": "morale"
+        },
+        "skills.@dex.value": -2,
+        "skills.@int.value": -2
+       }
+      }
+     },
+     "descriptionOnly": "no path: –2 on Dex- and Int-based ability checks; +4 and –4 for 1 hour for mythic power"
+    }
+   ]
+  }
+ },
+ "Censer of Sanctuary": {
+  "data": {
+   "features": [
+    {
+     "name": "Censer of Sanctuary",
+     "description": "When a block of incense is placed inside this censer and ignited, the bearer gains the benefits of a heightened 2nd-level sanctuary spell for as long as the incense burns (1 hour per stick of incense) or until the bearer breaks the effect by attacking. Placing the incense is a move action, and igniting it is a standard action. If incense of meditation is burned instead of normal incense, the sanctuary effect is heightened to 7th level.\n\nWhile lighting the censer, the bearer can expend one use of mythic power to grant the benefits of the censer’s sanctuary to all allies within a 20-foot-radius emanation of the censer for 10 minutes. Allies who attack break the sanctuary effect only for themselves. The incense extinguishes 1 round after the bearer ceases to use. If incense of meditation is extinguished before 8 hours of burning, the remainder becomes normal incense.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a heightened sanctuary while its incense burns (1 hour a stick, 7th level with incense of meditation); allies in 20 feet for mythic power"
+    }
+   ]
+  }
+ },
+ "Chime of Disillusionment": {
+  "data": {
+   "features": [
+    {
+     "name": "Chime of Disillusionment",
+     "description": "When struck, this heavy iron tube produces a discordant tone and draws the surrounding light in on itself. Within a 60-footradius burst centered on the point where the chime was struck, the illumination level drops one step, to a minimum of dim light. The echoes of the chime resonate for 1 minute, during which creatures in the area can’t benefit from morale bonuses and gain a +4 bonus on Will saves made to disbelieve. After this period, the suppression of morale bonuses ends and the ambient light level returns to normal. If the bearer expends one use of mythic power while striking the chime, the area increases to a 120-foot-radius burst, and each mythic enemy within it loses one use of mythic power, in addition to the chime’s normal effects. The chime can be struck three times per day. Additional strikes produce no sound or effect.",
+     "adjustments": {},
+     "descriptionOnly": "no path: three times a day, a 60-foot burst for 1 minute: light one step lower, no morale bonuses, +4 on Will saves to disbelieve; 120 feet for mythic power"
+    }
+   ]
+  }
+ },
+ "Cloak of Quick Reflexes": {
+  "data": {
+   "features": [
+    {
+     "name": "Cloak of Quick Reflexes",
+     "description": "The wearer of this light, short cloak gains a bonus on all saving throws, as with a cloak of resistance, but the resistance bonus on Reflex saves is one greater. Furthermore, if the wearer fails a Reflex saving throw, she can expend one use of mythic power as an immediate action to reroll that saving throw. If the wearer fails the saving throw on the reroll, she can’t use this ability again for 24 hours.",
+     "adjustments": {
+      "{choice:grade}": {
+       "+1/+2 Reflex": {
+        "savingThrowBonus": {
+         "value": 1,
+         "type": "resistance"
+        },
+        "saves.ref": {
+         "value": 2,
+         "type": "resistance"
+        }
+       },
+       "+2/+3 Reflex": {
+        "savingThrowBonus": {
+         "value": 2,
+         "type": "resistance"
+        },
+        "saves.ref": {
+         "value": 3,
+         "type": "resistance"
+        }
+       },
+       "+3/+4 Reflex": {
+        "savingThrowBonus": {
+         "value": 3,
+         "type": "resistance"
+        },
+        "saves.ref": {
+         "value": 4,
+         "type": "resistance"
+        }
+       },
+       "+4/+5 Reflex": {
+        "savingThrowBonus": {
+         "value": 4,
+         "type": "resistance"
+        },
+        "saves.ref": {
+         "value": 5,
+         "type": "resistance"
+        }
+       },
+       "+5/+6 Reflex": {
+        "savingThrowBonus": {
+         "value": 5,
+         "type": "resistance"
+        },
+        "saves.ref": {
+         "value": 6,
+         "type": "resistance"
+        }
+       }
+      }
+     },
+     "descriptionOnly": "a cloak of resistance's +1 to +5 on all saves, +2 to +6 on Reflex; no path: a mythic reroll of a failed Reflex save"
+    }
+   ]
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its bonus",
+    "options": [
+     "+1/+2 Reflex",
+     "+2/+3 Reflex",
+     "+3/+4 Reflex",
+     "+4/+5 Reflex",
+     "+5/+6 Reflex"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "item": {
+     "grade": "+2/+3 Reflex"
+    },
+    "choices": {
+     "grade": "+2/+3 Reflex"
+    },
+    "expect": {}
+   }
+  ]
+ },
+ "Cloak of the Hunt": {
+  "data": {
+   "features": [
+    {
+     "name": "Cloak of the Hunt",
+     "description": "This rough-spun green cloak is trimmed in wolf fur and fastened with a silver clasp. With the cloak drawn over his shoulders and the hood pulled up, the wearer becomes one with his surroundings, gaining a +5 bonus on Stealth checks and on Survival skill checks made to follow tracks. The cloak also renders the wearer immune to the scent ability.\n\nIf the wearer expends one use of mythic power, the cloak turns him invisible for 1 hour, as greater invisibility. If the wearer makes an attack, the effects last for 1 minute after the attack, then end. A character made invisible by this cloak can’t be detected with detect magic or other spells or effects that detect magical auras. The greater invisibility can’t be penetrated, revealed, or dispelled by spells of 2nd level or lower (such as see invisibility or glitterdust), though true seeing and dust of appearance can reveal the wearer’s presence.",
+     "adjustments": {
+      "skills.stealth.value": 5,
+      "skills.survival.value[follow tracks]": 5,
+      "immunities": [
+       "scent"
+      ]
+     },
+     "descriptionOnly": "no path: greater invisibility for 1 hour for mythic power"
+    }
+   ]
+  }
+ },
+ "Cornucopia of Plenty": {
+  "data": {
+   "features": [
+    {
+     "name": "Cornucopia of Plenty",
+     "description": "This large container, crafted from an animal horn or woven of wicker, overflows with fruits, nuts, and vegetables. Up to three times per day, it can be inverted to pour forth delicious food equal to a casting of create food and water for up to six people. Though the cornucopia produces no water, the succulent fruits slake normal thirst.\n\nIf the user expends one use of mythic power when inverting the horn, it instead produces a heroes’ feast that also refreshes the partakers as though they had rested for a full 8 hours sleep. Creatures with the recuperation ability (see page 12) who dine on this feast recover as though they had rested for the hour required by the recuperation ability, with no need to expend additional uses of mythic power. Eating more than one such feast within a single day provides no additional benefit.",
+     "adjustments": {},
+     "descriptionOnly": "food for six; a heroes' feast for mythic power",
+     "sla": {
+      "spells": [
+       {
+        "name": "Create Food and Water",
+        "uses": 3
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 11
+     }
+    }
+   ]
+  }
+ },
+ "Death Warden's Bandolier": {
+  "data": {
+   "features": [
+    {
+     "name": "Death Warden's Bandolier",
+     "description": "This black leather bandolier is adorned with three brass bells of various sizes and shapes. Each bell can be rung to produce its own effect, or all can be rung at once to create a death ward. The death warden’s bandolier can be used three times per day. A mythic creature can expend one use mythic power to use the bandolier without expending one of the item’s daily uses.\n\nUndead Ward Bell: This long, thin bell produces a high-pitched, piercing ring. When it is rung as a standard action, it creates a 30-foot-burst aura that keeps out undead creatures. An undead creature can’t enter the aura unless it succeeds at a DC 16 Will save. Undead within the aura take a –2 penalty on all attack rolls, combat maneuver checks, skill checks, and ability checks. The aura lasts for 5 rounds, but can be extended to 1 minute by expending one use of mythic power.\n\nChanneling Bell: This large, bulbous bell creates a rich, reverberating tone. When it’s rung as part of the action to channel positive energy to harm undead, it can take the place of the holy symbol needed for channeling. When it’s used in such a manner, undead creatures within the area take an additional 2 points of damage per each die of the channelled energy. The undead take this extra damage even if they succeed at their Will saving throws.\n\nDirge Bell: The final, largest bell is cone-shaped. It creates a deep, bass chime. When rung, this bell creates an aura in a 30-foot-radius burst that causes incorporeal undead within it to become semi-physical for a period of time. While within the aura, undead take half damage from nonmagical attacks and full damage from magical attacks. The aura last for 5 rounds, but can be extended to 1 minute by expending one use of mythic power.\n\nAll Bells At Once: When all the bells are rung at once, the wearer and all of her allies within 30 feet are protected as if they were subject to a death ward spell (CL 11th). By expending one use of mythic power, the wearer can increase the duration of this effect to 24 hours.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Death Warden's Bandolier",
+       "description": "a bell rung: an undead ward (30 feet, DC 16 Will, –2 to undead), +2 damage a die of channel against undead, a dirge for incorporeal undead, or all three for death ward",
+       "charges": {
+        "total": 3,
+        "current": 3,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the undead's –2 and DC 16; +2 a die of channeled energy; death ward (CL 11th) on allies within 30 feet"
+    }
+   ]
+  }
+ },
+ "Everburning Lantern": {
+  "data": {
+   "features": [
+    {
+     "name": "Everburning Lantern",
+     "description": "This small, brass hooded lantern gives off light as a daylight spell. If the bearer expends one use of mythic power, the lantern gives off light as a mythic daylight spell for 1 hour. While giving off light as mythic daylight, the lantern automatically dispels all non-mythic darkness spells or effects that come within its light.",
+     "adjustments": {},
+     "descriptionOnly": "no path: daylight; mythic daylight for 1 hour for mythic power"
+    }
+   ]
+  }
+ },
+ "Eye Orb": {
+  "data": {
+   "features": [
+    {
+     "name": "Eye Orb",
+     "description": "If a blind creature holds this orb, that creature can see with darkvision with a range of 120 feet, but also gains light sensitivity (Pathfinder RPG Bestiary 301). If a sighted creature holds this orb and holds his eyes shut for 1 minute, he gains the blinded condition until he opens his eyes (as a free action), but can see through the orb as if he were a blind creature.\n\nBy expending one use of mythic power, a creature using the eye orb can see as though using true seeing, and loses light sensitivity. These effects last for 1 minute or until he stops using the orb to see, whichever comes first.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a blind holder's darkvision 120 feet and light sensitivity; true seeing 1 minute for mythic power"
+    }
+   ]
+  }
+ },
+ "Gallows Rope": {
+  "data": {
+   "features": [
+    {
+     "name": "Gallows Rope",
+     "description": "This grisly, knotted rope is tied into a noose, and at first glance appears to be nothing more than a gruesome memento of a hanging. While the noose is worn tightly around the neck, any time the wearer is reduced below 0 hit points he gains DR 10/— and fast healing 5 until he regains consciousness. While the wearer is unconscious, his breathing stops and he appears dead. If the wearer would be killed due to hit point loss while wearing the noose, he can expend any number of uses of mythic power to heal 10 hit points per use spent. This doesn’t require an action. If that healing would bring him above the threshold for death, the wearer doesn’t die.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Gallows Rope",
+       "description": "below 0 hit points until conscious: DR 10/— and fast healing 5",
+       "active": false,
+       "adjustments": {
+        "damageReduction.-": 10,
+        "fastHealing": 5
+       }
+      }
+     },
+     "descriptionOnly": "no path: 10 hit points healed a use of mythic power"
+    }
+   ]
+  }
+ },
+ "Gloves of Distant Action": {
+  "data": {
+   "features": [
+    {
+     "name": "Gloves of Distant Action",
+     "description": "As a move action, the wearer of these fine leather gloves can pick up an unattended object (weighing no more than 20 pounds) that is up to 30 feet away, and move it up to 30 feet. The object falls to the ground at the end of the movement unless the wearer of the gloves moves it into his hand. This action doesn’t provoke attacks of opportunity.\n\nBy expending one use of mythic power as a free action on his turn, the wearer can focus the power of the gloves, allowing him to make unarmed strikes and combat maneuvers to bull rush, disarm, or trip against foes up to 30 feet away until the end of his turn. Treat these attacks as though the wearer had 30 feet of reach. When attacking a non-adjacent target in this manner, the wearer can’t be affected by feats and abilities like Strike Back or fire shield that require touching or coming near the target. The gloves don’t increase the wearer’s threatened area.",
+     "adjustments": {},
+     "descriptionOnly": "no path: an object of 20 pounds moved 30 feet within 30 feet; 30 feet of reach for mythic power"
+    }
+   ]
+  }
+ },
+ "Gloves of Spell Snaring": {
+  "data": {
+   "features": [
+    {
+     "name": "Gloves of Spell Snaring",
+     "description": "These thin gloves are covered in reflective glyphs and sigils, and the palms are slightly tacky. Like gloves of arrow snaring, twice per day the wearer can act as if she had the Snatch Arrow feat, even if she doesn’t meet the prerequisites for that feat. In addition, the wearer can expend one of this item’s uses per day to use the Snatch Arrows feat on a projectile targeting an ally in a space adjacent to her.\n\nAs an immediate action, the wearer can expend one use of mythic power and one of this item’s uses per day to block a spell targeting her or an adjacent ally, as the parry spell guardian path ability (see page 30).",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Gloves of Spell Snaring",
+       "description": "Snatch Arrows, or one for an adjacent ally",
+       "charges": {
+        "total": 2,
+        "current": 2,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: Snatch Arrows twice a day; parry spell for mythic power"
+    }
+   ]
+  }
+ },
+ "Golden Holy Symbol": {
+  "data": {
+   "features": [
+    {
+     "name": "Golden Holy Symbol",
+     "description": "This holy symbol is always warm to the touch, and whenever it strikes metal it rings out with the sound of a choir of angels. When used as a divine focus for a divine spell, the symbol emits a bright light that heals its wearer of a number of points of damage equal to the spell’s level.\n\nIf the wearer expends one use of mythic power when casting a divine spell that uses this holy symbol as its divine focus, the emblem glows for a number of rounds equal to the wearer’s mythic tier, shedding light like a torch. Instead of this item’s normal effect, at the start of each of the wearer’s turns, she and all her allies within 30 feet heal a number of points of damage equal to 1d6 + the wearer’s tier. This effect lasts as long as the light persists.",
+     "adjustments": {},
+     "descriptionOnly": "no path: heals the wearer the spell's level when it is a divine focus; 1d6 + tier a round to allies within 30 feet for mythic power"
+    }
+   ]
+  }
+ },
+ "Headband of Sealed Thoughts": {
+  "data": {
+   "features": [
+    {
+     "name": "Headband of Sealed Thoughts",
+     "description": "Uncomfortably sharp protrusions bristle on the inner edge of this heavy, bronze headband. It grants its wearer a +4 enhancement bonus to Intelligence. Treat this as a temporary ability bonus for the first 24 hours the headband is worn. It also grants skill ranks as a headband of vast intelligence +4. The wearer is protected from all effects that gather information about her via divination, and gains a bonus equal to her mythic tier on saving throws against mind-affecting effects. This protection otherwise functions as mind blank, except the headband provides no protection against limited wish, miracle, and wish, and it doesn’t grant a resistance bonus on saving throws.\n\nWhen the wearer succeeds at a saving throw against a mind-affecting effect, she can rebound the effect onto the caster as an immediate action by expending one use of mythic power. Treat this as the original spell or effect, except the wearer is treated as the caster and the original caster as the target. The rebounded spell affects only the original caster, and rebounding doesn’t prevent the original spell from affecting targets other than the wearer of the headband of sealed thoughts.",
+     "adjustments": {
+      "abilityScores.int": {
+       "value": 4,
+       "type": "enhancement"
+      }
+     },
+     "descriptionOnly": "no path: skill ranks as a headband of vast intelligence +4; mind blank against divinations; its tier on saves against mind-affecting effects; rebounding an effect for mythic power"
+    }
+   ]
+  }
+ },
+ "Helm of the Serpent King": {
+  "data": {
+   "features": [
+    {
+     "name": "Helm of the Serpent King",
+     "description": "This helm is made of large, alchemically hardened snake scales, and is crafted in the shape of a stylized serpent mouth. Its wearer stares out through the serpent’s eyes, and sees all things cast in a yellow tint. When worn, it grants the following spell-like abilities to the wearer:\n- Hypnotism (3/day)\n- Summon nature’s ally III (constrictor snake only, 3/day)\n- Beast shape III (snake form only, 1/day)\n- Poison (1/day) A mythic creature can expend one use of mythic power when using the beast shape III spell-like ability to instead cast it as mythic beast shape III. Alternatively, he can expend two uses of mythic power to instead cast the augmented version of mythic beast shape III.",
+     "adjustments": {},
+     "descriptionOnly": "beast shape III for a snake form; no path: summon nature's ally III (a constrictor snake) three times a day; mythic beast shape III for mythic power",
+     "sla": {
+      "spells": [
+       {
+        "name": "Hypnotism",
+        "uses": 3
+       },
+       {
+        "name": "Beast Shape III",
+        "uses": 1
+       },
+       {
+        "name": "Poison",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 5
+     }
+    }
+   ]
+  }
+ },
+ "Herbs of the Primal Beast": {
+  "data": {
+   "features": [
+    {
+     "name": "Herbs of the Primal Beast",
+     "description": "When a humanoid consumes these bitter herbs, they awaken the animal within him, no matter how civilized the consumer believes himself to be. They grant the partaker low-light vision and the scent ability for 1 hour. If the consumer has the rage class feature, he can expend one use of mythic power as part of entering a rage to take the form of an animal (as beast shape II) while gaining the usual benefits of rage. When the rage ends, any remaining duration of the herbs is lost.\n\nA creature without the humanoid type, including a monstrous humanoid, gains no benefits from the herbs. It instead becomes nauseated for 1 round, then sickened for 1d4 rounds. A successful DC 13 Fortitude save leaves the creature sickened for 1 round and negates the nausea.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Herbs of the Primal Beast",
+       "description": "for 1 hour: low-light vision and scent",
+       "active": false,
+       "adjustments": {
+        "senses.low-light vision": 0,
+        "senses.scent": 0
+       },
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: a non-humanoid nauseated 1 round and sickened 1d4 (DC 13 Fortitude); beast shape II in a rage for mythic power"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Immolation Cloak": {
+  "data": {
+   "features": [
+    {
+     "name": "Immolation Cloak",
+     "description": "An immolation cloak grants its wearer resist fire 20. As a swift action, the wearer can command the cloak to burst into flame, providing the benefits of a fire shield (warm flames only). The wearer can dismiss the flames as a free action. The cloak can be used for a maximum of 10 rounds per day, which don’t have to be consecutive.\n\nBy expending one use of mythic power, the cloak’s wearer can recharge its immolation abilities. In addition, the wearer can expend one use of mythic power to detonate in a fiery explosion, dealing 1d8 points of fire damage per character level in a 30-foot-radius spread. A successful Reflex save (DC 10 + the wearer’s mythic tier + the wearer’s Charisma modifier) halves this damage. Though apparently destroyed in the explosion, the wearer reforms just prior to the start of his next turn in the space he exploded in (or the nearest open space if that space is unavailable).",
+     "adjustments": {
+      "energyResistance.fire": 20,
+      "specialAttack": {
+       "name": "Immolation Cloak (flames)",
+       "description": "warm fire shield, 10 rounds a day",
+       "charges": {
+        "total": 10,
+        "current": 10,
+        "per": "day",
+        "label": "rounds"
+       }
+      }
+     },
+     "descriptionOnly": "no path: 1d8 a level in a 30-foot spread for mythic power (Reflex DC 10 + tier + Cha)"
+    }
+   ]
+  }
+ },
+ "Inescapable Gloves": {
+  "data": {
+   "features": [
+    {
+     "name": "Inescapable Gloves",
+     "description": "The palms of these light doeskin gloves are covered with supple ripples to augment the wearer’s grip. The wearer gains a +4 competence bonus on combat maneuver checks to grapple. The wearer can expend one use of mythic power when a creature subject to freedom of movement or a similar effect attempts to escape the wearer’s grapple with a combat maneuver check or Escape Artist check. That creature must attempt the check as normal instead of automatically succeeding at it. If a creature attempts use a non-mythic teleportation effect to escape the grapple, the wearer can expend two uses of mythic power to negate that effect.",
+     "adjustments": {
+      "cmb[grapple]": {
+       "value": 4,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "no path: mythic power against freedom of movement and teleportation"
+    }
+   ]
+  }
+ },
+ "Laurel Wreath": {
+  "data": {
+   "features": [
+    {
+     "name": "Laurel Wreath",
+     "description": "This crown of laurel leaves inspires its wearer to achieve mighty deeds. She gains a +4 morale bonus on saving throws against mind-affecting effects. If she succeeds at a saving throw against a harmful mind-affecting effect, the surge of confidence gives her a +2 morale bonus on attack rolls, skill checks, and weapon damage rolls for 1 minute. If she fails such a saving throw, she is instead shaken for 1 minute, though this condition doesn’t stack with other fear effects to make her frightened or panicked.\n\nA mythic creature wearing the wreath gains 2 temporary hit points per tier at the start of each day. These temporary hit points are restored whenever the wearer rests 8 hours or otherwise gains the equivalent of doing so.",
+     "adjustments": {
+      "savingThrowBonus[mind-affecting effects]": {
+       "value": 4,
+       "type": "morale"
+      },
+      "specialQuality": {
+       "name": "Laurel Wreath (confidence)",
+       "description": "for 1 minute after a successful save against a harmful mind-affecting effect: +2 morale on attacks, skill checks and weapon damage",
+       "active": false,
+       "adjustments": {
+        "attackRollBonus": {
+         "value": 2,
+         "type": "morale"
+        },
+        "skillCheckBonus": {
+         "value": 2,
+         "type": "morale"
+        },
+        "melee.*.damageBonus": {
+         "value": 2,
+         "type": "morale"
+        },
+        "ranged.*.damageBonus": {
+         "value": 2,
+         "type": "morale"
+        }
+       }
+      }
+     },
+     "descriptionOnly": "no path: shaken 1 minute on a failed save; a mythic wearer's 2 temporary hit points a tier a day"
+    }
+   ]
+  }
+ },
+ "Lyre of Storms": {
+  "data": {
+   "features": [
+    {
+     "name": "Lyre of Storms",
+     "description": "This finely made instrument is crafted of lovingly polished wood inlaid with mystic runes. When the lyre is played, sparks dance along its strings.\n\nBy succeeding at a DC 15 Perform (string instruments) check, the bearer can produce the following spells.\n- Gust of wind (3/day)\n- Call lightning (1/day) By succeeding at a DC 25 Perform (string instruments) check and then expending one use of mythic power, the bearer can produce the mythic version of the spell instead. If the bearer fails her Perform check, her action is wasted, but she doesn’t expend one of the item’s uses per day or any mythic power.\n\nIf bearer has the appropriate mythic tier and the bardic performance ability, she can bring forth one of the following magical effects for as long as she uses the instrument as part of a bardic performance; she also gains the usual benefits of that performance. She must end the performance and start a new one to choose a new effect.\n- 3rd tier or higher: water walk, shared with all the player’s allies within 20 feet\n- 4th tier or higher: control winds centered on the player, used only to decrease wind strength\n- 5th tier or higher: fickle winds, affecting the player only",
+     "adjustments": {},
+     "descriptionOnly": "each on a DC 15 Perform (string instruments) check; no path: mythic versions at DC 25; water walk, control winds and fickle winds in a bardic performance at 3rd, 4th and 5th tier; the bardic performance's effect is picked in play, each performance",
+     "sla": {
+      "spells": [
+       {
+        "name": "Gust of Wind",
+        "uses": 3
+       },
+       {
+        "name": "Call Lightning",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 7
+     }
+    }
+   ]
+  }
+ },
+ "Mantle of the Faithful Vessel": {
+  "data": {
+   "features": [
+    {
+     "name": "Mantle of the Faithful Vessel",
+     "description": "This simple robe automatically shifts color and style to match the signature colors, fabrics, and symbols of the wearer’s faith (if any) when she dons it.\n\nWhen the wearer channels energy, any creatures healed by the energy gain the benefits of bless for 1 minute, and any creatures harmed by the energy are subjected to bane (Will DC 11 negates) for 1 minute. The wearer adds her mythic tier to the damage dealt or healed when she channels energy.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its channel energy blesses those healed and banes those harmed (Will DC 11) for 1 minute, plus its tier"
+    }
+   ]
+  }
+ },
+ "Mirroring Belt": {
+  "data": {
+   "features": [
+    {
+     "name": "Mirroring Belt",
+     "description": "This broad belt is constructed of steel plates polished to a gleaming finish. The belt grants its wearer a +2 enhancement bonus to Dexterity. Treat this as a temporary ability bonus for the first 24 hours the belt is worn.\n\nThree times per day, the wearer can use mirror image to bring forth illusory duplicates that persist for 6 minutes or until destroyed. These function as normal images from that spell, except any ranged attack (including ranged touch spells) that strikes and destroys an image rebounds onto the attacker, using the attacker’s original result to determine whether the attack hits.\n\nIf the wearer expends one use of mythic power to activate the belt, the mirror images replenish when the wearer is hit. This functions as above, except each time an attack hits the wearer instead of an image, the belt creates a new image, up to the spell’s limit of eight images. Unlike mirror image, the effect doesn’t end when the images are gone. If there are no more images, the belt continues to create new images for the effect’s full duration.",
+     "adjustments": {
+      "abilityScores.dex": {
+       "value": 2,
+       "type": "enhancement"
+      }
+     },
+     "descriptionOnly": "its images last 6 minutes and rebound ranged attacks; no path: images replenished for mythic power",
+     "sla": {
+      "spells": [
+       {
+        "name": "Mirror Image",
+        "uses": 3
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 6
+     }
+    }
+   ]
+  }
+ },
+ "Mithral Rose": {
+  "data": {
+   "features": [
+    {
+     "name": "Mithral Rose",
+     "description": "This seemingly delicate silver rose is rigid and nearly unbreakable. When wearing the rose openly on his chest, the wearer treats all of his natural attacks, unarmed attacks, and weapon attacks as if they were made using silver weapons. The wearer can expend one use of mythic power when making a melee attack against an enemy that possesses DR/silver to negate that DR for a number of rounds equal to the wearer’s mythic tier.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its attacks count as silver; DR/silver negated for its tier in rounds for mythic power"
+    }
+   ]
+  }
+ },
+ "Monocle of Unveiled Auras": {
+  "data": {
+   "features": [
+    {
+     "name": "Monocle of Unveiled Auras",
+     "description": "The wearer of this crystal monocle gains the ability to use detect chaos, detect evil, detect good, detect magic, or detect law, each at will for as long as he concentrates, but only one at a time. Any caster level checks to penetrate magical protections receive a +5 bonus, and use the higher of the item’s caster level or the wearer’s character level. The wearer can expend one use of mythic power to gain the benefits of arcane sight and see invisibility for 1 hour, or until the monocle is removed.",
+     "adjustments": {},
+     "descriptionOnly": "one at a time; no path: +5 on caster level checks against protections; arcane sight and see invisibility for 1 hour for mythic power",
+     "sla": {
+      "spells": [
+       {
+        "name": "Detect Chaos",
+        "uses": "at will"
+       },
+       {
+        "name": "Detect Evil",
+        "uses": "at will"
+       },
+       {
+        "name": "Detect Good",
+        "uses": "at will"
+       },
+       {
+        "name": "Detect Magic",
+        "uses": "at will"
+       },
+       {
+        "name": "Detect Law",
+        "uses": "at will"
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 5
+     }
+    }
+   ]
+  }
+ },
+ "Moonstone Cat": {
+  "data": {
+   "features": [
+    {
+     "name": "Moonstone Cat",
+     "description": "This fist-sized statue of a curled-up cat is crafted from gleaming moonstone. When the statue is placed upon the chest of a helpless creature, it briefly animates and stretches like a real cat waking up from a fitful sleep, then curls up again. When this happens, the helpless creature is lulled into a deep sleep, and doesn’t awaken until the cat is removed from its chest.\n\nIf the creature placing the cat expends three uses of mythic power while doing so, the helpless creature can’t be awoken for a week, even if the cat is removed. If the user instead expends six uses of mythic power, the helpless creature can’t be awoken for a month. If the user expends 10 uses, the helpless creature can’t be awoken for a year. If the user expends 20 uses, the helpless creature can’t be awoken for an entire century.\n\nWhile in this sleep, the helpless creature’s heart rate and breathing slow to a barely perceptible rate. It doesn’t need to eat or drink, though it must still breathe and it ages normally while in this magical sleep. A wish, miracle, or mythic break enchantment can end this magical sleep.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a helpless creature sleeps; a week, month, year or century for 3, 6, 10 or 20 uses of mythic power"
+    }
+   ]
+  }
+ },
+ "Necklace of Spectral Strikes": {
+  "data": {
+   "features": [
+    {
+     "name": "Necklace of Spectral Strikes",
+     "description": "When worn, this silver-and-turquoise necklace melds with the skin, turning into an intricately patterned tattoo on the wearer’s chest. It ignores any wearer with an Intelligence score lower than 3, failing to meld or function. The necklace can be removed as a full-round action by concentrating on the tattoo to call the necklace back into existence. While in tattoo form, the amulet grants a +1 bonus on attack and damage rolls with unarmed strikes (but not natural weapons) and provides the benefits of the ghost touch weapon special ability on unarmed strikes. As a swift action, the wearer can spend a ki point to make one unarmed strike-whether as a single attack or part of a full attack-an incorporeal touch attack.\n\nAs an immediate action, the wearer can expend one use of mythic power to become incorporeal for 1 round. This lasts until either just before his next turn (if used during his turn) or at the end of his next turn (if used outside his turn). While incorporeal, the wearer has no Strength score, so his Dexterity modifier applies to his melee attacks, ranged attacks, and combat maneuver checks. Since the necklace provides the ghost touch ability, the wearer can make unarmed strikes against corporeal creatures while incorporeal. The wearer can remain inside solid objects as long as he continues expending mythic power to remain incorporeal. If he fails to do so, he materializes inside the object and instantly dies.",
+     "adjustments": {
+      "melee.@unarmed strike.toHitBonus": 1,
+      "melee.@unarmed strike.damageBonus": 1
+     },
+     "descriptionOnly": "its +1 and ghost touch in tattoo form; no path: an incorporeal touch for a ki point; incorporeal 1 round for mythic power"
+    }
+   ]
+  }
+ },
+ "Nectar of the Gods": {
+  "data": {
+   "features": [
+    {
+     "name": "Nectar of the Gods",
+     "description": "This fragrant mead is made from the purest honey gathered from sunny meadows, mixed with rare herbs in the moonlight, and fermented in earthen jars. Consuming nectar of the gods is a standard action that restores 1d4+1 uses of mythic power to a mythic creature (up to the creature’s maximum). If a non-mythic creature consumes this drink, it works like the heroism spell, lasting for 1 day. A jar contains only a single draft of this potent beverage.",
+     "adjustments": {},
+     "descriptionOnly": "no path: 1d4+1 uses of mythic power; a non-mythic creature's heroism for 1 day"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Pauldrons of Unflinching Fortitude": {
+  "data": {
+   "features": [
+    {
+     "name": "Pauldrons of Unflinching Fortitude",
+     "description": "The wearer of these elegant, polished steel pauldrons gains a bonus on all saving throws, as with a cloak of resistance, but the resistance bonus on Fortitude saves is one greater. Furthermore, if the wearer fails a Fortitude saving throw, he can expend one use of mythic power as an immediate action to reroll that saving throw. If the wearer fails the saving throw on the reroll, he can’t use this ability again for 24 hours.",
+     "adjustments": {
+      "{choice:grade}": {
+       "+1/+2 Fortitude": {
+        "savingThrowBonus": {
+         "value": 1,
+         "type": "resistance"
+        },
+        "saves.fort": {
+         "value": 2,
+         "type": "resistance"
+        }
+       },
+       "+2/+3 Fortitude": {
+        "savingThrowBonus": {
+         "value": 2,
+         "type": "resistance"
+        },
+        "saves.fort": {
+         "value": 3,
+         "type": "resistance"
+        }
+       },
+       "+3/+4 Fortitude": {
+        "savingThrowBonus": {
+         "value": 3,
+         "type": "resistance"
+        },
+        "saves.fort": {
+         "value": 4,
+         "type": "resistance"
+        }
+       },
+       "+4/+5 Fortitude": {
+        "savingThrowBonus": {
+         "value": 4,
+         "type": "resistance"
+        },
+        "saves.fort": {
+         "value": 5,
+         "type": "resistance"
+        }
+       },
+       "+5/+6 Fortitude": {
+        "savingThrowBonus": {
+         "value": 5,
+         "type": "resistance"
+        },
+        "saves.fort": {
+         "value": 6,
+         "type": "resistance"
+        }
+       }
+      }
+     },
+     "descriptionOnly": "a cloak of resistance's +1 to +5 on all saves, +2 to +6 on Fortitude; no path: a mythic reroll of a failed Fortitude save"
+    }
+   ]
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its bonus",
+    "options": [
+     "+1/+2 Fortitude",
+     "+2/+3 Fortitude",
+     "+3/+4 Fortitude",
+     "+4/+5 Fortitude",
+     "+5/+6 Fortitude"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "item": {
+     "grade": "+2/+3 Fortitude"
+    },
+    "choices": {
+     "grade": "+2/+3 Fortitude"
+    },
+    "expect": {}
+   }
+  ]
+ },
+ "Penitent's Robes": {
+  "data": {
+   "features": [
+    {
+     "name": "Penitent's Robes",
+     "description": "This humble, threadbare robe grants a +1 resistance bonus on all saving throws. A mythic wearer can unlock additional powers by upholding vows. The wearer selects up to five vows, but no more than she has mythic tiers. For each vow taken, the wearer must expend one use of mythic power. This use can’t be regained as long as the vow is kept and the wearer retains the robe. After 24 hours adhering to one or more vows, the wearer gains additional benefits from the robe.\n- 1 vow: +2 resistance bonus on all saving throws, +1 competence bonus on all skill checks\n- 2 vows: +3 resistance bonus on all saving throws, +4 armor bonus to AC\n- 3 vows: +4 resistance bonus on all saving throws, +2 competence bonus on all skill checks\n- 4 vows: +5 resistance bonus on all saving throws, +6 armor bonus to AC\n- 5 vows: +8 armor bonus to AC, and all save DCs for the wearer’s spells increase by 1 The wearer receives the bonuses from lower levels as well. For example, with 3 vows, the wearer receives a +4 resistance bonus on saving throws, a +2 competence bonus on all skill checks, and a +4 armor bonus to AC. The armor bonus provided by the robe can be further improved by magic vestment and similar spells. The wearer can select from the following vows.\n- Abstain from consuming meat and touching dead creatures.\n- Abstain from consuming liquor, drugs, and similar substances, including any magic item that takes effect through eating or drinking.\n- Carry nothing made of metal.\n- Refrain from dealing lethal damage.\n- Refrain from speaking.\n- Refrain from touching others, including touching them with or through clothing.\n- Speak and write only the truth. If a vow is broken, the robe’s benefits immediately drop to those granted by the number of vows still kept. Broken vows can be regained only by way of an atonement spell.",
+     "adjustments": {
+      "savingThrowBonus": {
+       "value": 1,
+       "type": "resistance"
+      },
+      "specialQuality": {
+       "name": "Penitent's Robes (vows)",
+       "description": "vows kept 24 hours by a mythic wearer, up to five: 1 vow +2 resistance on saves and +1 competence on skills; 2 +3 and +4 armor; 3 +4 and +2 competence; 4 +5 and +6 armor; 5 +8 armor and +1 to its spells' DCs",
+       "stacks": {
+        "current": 0,
+        "max": 5,
+        "label": "vows"
+       },
+       "adjustments": {
+        "savingThrowBonus": {
+         "value": "min(5, 1 + {stacks})",
+         "type": "resistance"
+        },
+        "skillCheckBonus": {
+         "value": "min(2, ceil({stacks} / 2))",
+         "type": "competence"
+        },
+        "ac": {
+         "value": "4 * min(1, floor({stacks} / 2)) + 2 * min(1, floor({stacks} / 4)) + 2 * min(1, floor({stacks} / 5))",
+         "type": "armor"
+        }
+       }
+      }
+     },
+     "descriptionOnly": "by vows: +2 to +5 on saves, +1 or +2 on skills, +4, +6 or +8 armor; no path: its spells' save DCs increase by 1 at 5 vows"
+    }
+   ]
+  }
+ },
+ "Phoenix Cloak": {
+  "data": {
+   "features": [
+    {
+     "name": "Phoenix Cloak",
+     "description": "This cloak is made of tough leather, and is decorated with brilliant red and orange feathers. As a free action, the wearer can rub her hands together, setting them alight—thus granting her natural attacks and unarmed strikes the burn special ability (Bestiary 298; 1d6, Reflex DC 14). The wearer can use this ability for up to 10 rounds per day, which don’t need to be consecutive.\n\nIf the wearer takes damage that would reduce her below 0 hit points, she can expend one use of mythic power to transform into a phoenix-like being. This doesn’t require an action. When this happens, she is immediately affected as though targeted with a breath of life spell (CL 9th) and polymorphs into a birdlike creature made of flames (as elemental body II, CL 9; fire elemental only). While in this form, the wearer also gains a fly speed of 50 feet with good maneuverability, as well as a +4 bonus on Fly skill checks due to this maneuverability.",
+     "adjustments": {
+      "specialAttack": {
+       "name": "Phoenix Cloak (burn)",
+       "description": "natural attacks and unarmed strikes burn (1d6, Reflex DC 14), 10 rounds a day",
+       "charges": {
+        "total": 10,
+        "current": 10,
+        "per": "day",
+        "label": "rounds"
+       }
+      }
+     },
+     "descriptionOnly": "no path: burn 1d6 (DC 14); below 0 hit points for mythic power, breath of life and elemental body II with fly 50 feet (good, +4 Fly)"
+    }
+   ]
+  }
+ },
+ "Root of the World Tree": {
+  "data": {
+   "features": [
+    {
+     "name": "Root of the World Tree",
+     "description": "This fibrous powder is ground from bark harvested from the roots of trees growing across planar boundaries. When thrown in the air as part of casting a conjuration (summoning) spell, it grants the creatures summoned the advanced simple template. If the caster also expends one use of mythic power, the summoned creatures gain DR 5/epic, or DR 10/epic if they have at least 11 HD. Lesser root affects conjuration (summoning) spells up to 3rd level, normal root conjuration (summoning) spells up to 6th level, and greater root any conjuration (summoning) spell.",
+     "adjustments": {},
+     "descriptionOnly": "no path: the advanced template on creatures it summons (up to 3rd, 6th or any level by its grade); DR 5/epic (10 at 11 HD) for mythic power"
+    }
+   ],
+   "consumable": true
+  },
+  "examples": [
+   {
+    "item": {
+     "grade": "Lesser"
+    },
+    "expect": {}
+   }
+  ]
+ },
+ "Seven-League Boots": {
+  "data": {
+   "features": [
+    {
+     "name": "Seven-League Boots",
+     "description": "These well-worn boots act as boots of speed combined with boots of striding and springing. The wearer can expend one use of mythic power as a move action to take a 7-league step. The steps functions as teleportation with a 21-mile range, except the wearer must have an uninterrupted path to her intended destination, though this path doesn’t have to follow a straight line. Harmful environments between the wearer and the destination cause her no harm.\n\nIf the wearer’s path is blocked, her travel ends just short of the obstacle blocking her. If she tries to step too far, she appears in the closest available space to her destination without going beyond 21 miles of where she started.",
+     "adjustments": {
+      "speed.land": {
+       "value": 10,
+       "type": "enhancement"
+      },
+      "skills.acrobatics.value[jump]": {
+       "value": 5,
+       "type": "competence"
+      },
+      "specialQuality": {
+       "name": "Seven-League Boots (speed)",
+       "description": "boots of speed's haste, 10 rounds a day",
+       "active": false,
+       "adjustments": {
+        "melee.*.toHitBonus": 1,
+        "ranged.*.toHitBonus": 1,
+        "ac": {
+         "value": 1,
+         "type": "dodge"
+        },
+        "saves.ref": {
+         "value": 1,
+         "type": "dodge"
+        },
+        "speed.land": {
+         "value": 30,
+         "type": "enhancement"
+        }
+       },
+       "charges": {
+        "total": 10,
+        "current": 10,
+        "per": "day",
+        "label": "rounds"
+       }
+      }
+     },
+     "descriptionOnly": "boots of striding and springing's +10 feet and +5 competence on Acrobatics to jump; boots of speed's haste (+1 on attacks, +1 dodge to AC and Reflex, +30 feet) for 10 rounds a day; no path: a 21-mile step for mythic power"
+    }
+   ]
+  }
+ },
+ "Stonefist Gloves": {
+  "data": {
+   "features": [
+    {
+     "name": "Stonefist Gloves",
+     "description": "These heavy, stone gloves feel surprisingly supple to anyone who puts them on. While a creature wears stonefist gloves, his unarmed strike damage is treated as if he were one size category larger, and bypasses hardness of 8 or lower. When a mythic creature uses these gloves to make a sunder combat maneuver, he adds half his tier as a bonus on the combat maneuver check.",
+     "adjustments": {},
+     "descriptionOnly": "no path: unarmed strikes deal damage one size larger and bypass hardness 8; half its tier on sunder for a mythic creature"
+    }
+   ]
+  }
+ },
+ "Torc of Truespeech": {
+  "data": {
+   "features": [
+    {
+     "name": "Torc of Truespeech",
+     "description": "This heavy gold torc allows its wearer’s words to be understood by any creature that speaks a language, as though his words were spoken in that creature’s native tongue. Each creature listening hears the words in a language appropriate to itself. The wearer can understand all spoken languages as though using the tongues spell. A wearer who is at least 3rd tier can speak to and be understood by animals (as if using speak with animals), and one who is at least 6th tier can also speak to and be understood by plants (as if using speak with plants).",
+     "adjustments": {},
+     "descriptionOnly": "no path: tongues; speak with animals at 3rd tier and plants at 6th"
+    }
+   ]
+  }
+ }
+}

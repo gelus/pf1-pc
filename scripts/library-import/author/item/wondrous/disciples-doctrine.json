@@ -1,0 +1,249 @@
+{
+ "Charlatan's Cope": {
+  "data": {
+   "features": [
+    {
+     "name": "Charlatan's Cope",
+     "description": "This plush hooded robe is finely trimmed with gold accents. When the wearer casts a spell, the robe scintillates with color and produces ostentatious magical effects, such as bright lights and loud hums, increasing the DC of Spellcraft checks to identify the spell by 10. In addition, once per day as a move action, the wearer can trigger these effects with a dramatic flourish; each creature within 30 feet that can see the wearer must succeed at a DC 13 Will save or be blinded for 1d4+1 rounds.",
+     "adjustments": {
+      "specialAttack": {
+       "name": "Charlatan's Cope",
+       "description": "creatures within 30 feet that see the wearer are blinded 1d4+1 rounds (Will DC 13 negates)",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the DC of Spellcraft to identify its wearer's spells is 10 higher (others' checks)"
+    }
+   ]
+  }
+ },
+ "Cloak of Good Fortune": {
+  "data": {
+   "features": [
+    {
+     "name": "Cloak of Good Fortune",
+     "description": "This elegant cloak has simple prayers to kami stitched into its lining. The wearer gains a +1 luck bonus on attack rolls, and once per day, the wearer can spend 10 minutes reciting prayers from the cloak’s lining to pose a single question to a nearby spirit, as per commune.",
+     "adjustments": {
+      "attackRollBonus": {
+       "value": 1,
+       "type": "luck"
+      }
+     },
+     "descriptionOnly": "commune poses a single question to a nearby spirit",
+     "sla": {
+      "spells": [
+       {
+        "name": "Commune",
+        "uses": 1
+       }
+      ],
+      "casterLevel": 9,
+      "ability": "wis"
+     }
+    }
+   ]
+  }
+ },
+ "Echo of Divinity's Promise": {
+  "data": {
+   "features": [
+    {
+     "name": "Echo of Divinity's Promise",
+     "description": "This stone tablet bears inscriptions detailing a notable being who fell short of achieving godhood in the Test of the Starstone. As a move action, the tablet’s holder can break it to release a remnant of latent divinity. The resultant burst of power imbues the user, granting a +1 morale bonus on attack rolls, weapon damage rolls, ability checks, skill checks, and saving throws for 1 minute. In addition, the user can attempt a new saving throw against one ongoing effect, such as a disease.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Echo of Divinity's Promise",
+       "description": "+1 morale on attack rolls, weapon damage rolls, ability checks, skill checks and saves for 1 minute",
+       "active": false,
+       "adjustments": {
+        "attackRollBonus": {
+         "value": 1,
+         "type": "morale"
+        },
+        "melee.*.damageBonus": {
+         "value": 1,
+         "type": "morale"
+        },
+        "ranged.*.damageBonus": {
+         "value": 1,
+         "type": "morale"
+        },
+        "abilityCheckBonus": {
+         "value": 1,
+         "type": "morale"
+        },
+        "skillCheckBonus": {
+         "value": 1,
+         "type": "morale"
+        },
+        "savingThrowBonus": {
+         "value": 1,
+         "type": "morale"
+        }
+       }
+      }
+     },
+     "descriptionOnly": "no path: a new save against one ongoing effect"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Emblem of Lost Lives": {
+  "data": {
+   "features": [
+    {
+     "name": "Emblem of Lost Lives",
+     "description": "This unassuming pendant whispers a constant discordant chorus of voices into the mind of its wearer. As a standard action, the wearer can focus on these voices and pick out one from a past life. The voice whispers information related to a particular subject, granting the wearer a +2 insight bonus on one type of Knowledge check for 1 minute. The wearer can use this ability once per day for each type of Knowledge in which she is trained, choosing a different type of Knowledge each time. Additionally, once per day, the wearer can spend 1 minute consulting with the voices for aid with a future task, as per augury.",
+     "adjustments": {
+      "specialQuality": [
+       {
+        "name": "Emblem of Lost Lives (voices)",
+        "description": "+2 insight on one type of Knowledge for 1 minute, once a day for each Knowledge it is trained in",
+        "active": false,
+        "adjustments": {}
+       },
+       {
+        "name": "Emblem of Lost Lives (augury)",
+        "description": "augury",
+        "active": false,
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "no path: the Knowledge is picked in play as it is used, its +2 on that one"
+    }
+   ]
+  }
+ },
+ "Foresight Quill": {},
+ "Godstar": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "defensiveAbilities": {
+       "name": "Godstar (Asmodeus)",
+       "description": "fire resistance 5 and flaming weapon attacks for 1 minute, once",
+       "active": false,
+       "adjustments": {
+        "energyResistance.fire": 5
+       },
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "none",
+        "label": "uses"
+       }
+      },
+      "specialAttack": {
+       "name": "Godstar (Torag)",
+       "description": "a +1 warhammer the wielder is proficient with for 1 minute, once",
+       "active": false,
+       "adjustments": {
+        "proficiencies.weapons": [
+         "warhammer"
+        ]
+       },
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "none",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: each point once: Abadar's zone of truth for 10 minutes (DC 13 Will), Iomedae's new save against fear with +4 sacred, Irori's Knowledge check untrained with +8, Asmodeus's flaming weapons, picked in play",
+     "name": "Godstar",
+     "description": "This small star is made of a brittle metal alloy and attaches easily to armor or a gauntlet. Each of the star’s points is keyed to a specific god and can serve as a holy symbol for that god. As a standard action, the wearer can break off one of the star’s points to activate an effect unique to that point. Once a point has been broken off, it can’t be activated again and can no longer be used as a holy symbol for the deity to which it is keyed.\n\nWhen broken off, each of the godstar’s points provide effects as follows.\n\nAbadar: The point emanates truth-telling magic in a 5-foot radius, as per zone of truth, for 10 minutes. Any creature that succeeds at a DC 13 Will save ignores this effect.\n\nAsmodeus: The wearer gains fire resistance 5 and her weapon attacks gain the flaming weapon special ability for 1 minute.\n\nIomedae: If the wearer is under the effects of a fear effect, she can attempt a new saving throw against it with a +4 sacred bonus. The wearer can use this ability even if a fear effect would normally prevent her from doing so.\n\nIrori: The wearer can attempt a Knowledge check to identify a creature, even if she is untrained in the relevant Knowledge skill. She gains a +8 bonus on this check.\n\nTorag: The point transforms into a +1 warhammer when wielded by the owner of the godstar until it leaves her possession or after 1 minute. The wielder is considered proficient with this weapon for the duration of this effect, after which the weapon becomes a nonmagical masterwork warhammer."
+    }
+   ]
+  }
+ },
+ "Lantern of the Four Elements": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "skills.spellcraft.value[identify elemental spells]": {
+       "value": 2,
+       "type": "competence"
+      },
+      "skills.knowledge.subSkills.planes.value[identify elementals]": {
+       "value": 2,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "no path: light and endure elements; a greater lantern's levitate, resist energy (fire), air bubble and spider climb once a day each",
+     "name": "Lantern of the Four Elements",
+     "description": "This bronze lantern has a square base and four glass panels, each of which represents one of the fundamental elements in the color, shape, and quality of the light that passes through it. The lantern shines light as per the light spell, and as long as the bearer carries it the lantern protects her from heat and cold as per endure elements. (The bearer can turn the lantern’s light off or on as a standard action.)\n\nIn addition, while carrying the lantern, the bearer gains a +2 competence bonus on Spellcraft checks to identify spells with the air, earth, fire, or water descriptor and a +2 competence bonus on Knowledge (planes) checks to identify creatures that are native to the Elemental Planes.\n\nThe greater version of this item also allows the bearer to use certain spell-like abilities. As a standard action, the bearer of a greater lantern of the four elements can press one of the lantern’s four panels to produce an effect: levitate for the air panel, resist energy (fire only) for the fire panel, air bubble for the water panel, and spider climb for the earth panel. Each panel can grant its effect only once per day."
+    }
+   ]
+  }
+ },
+ "Malleable Monument": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {},
+     "descriptionOnly": "no path: its deity's followers within 100 feet get +2 morale on saves against fear for 24 hours; a channel's origin; hallow or unhallow once; it has hardness 8 and 25 hit points",
+     "name": "Malleable Monument",
+     "description": "This stone statuette is shaped like a humanoid, but it lacks a face and fine detail. A character holding the statue can call upon her deity as a full-round action, imbuing the statue within divine energy and reshaping it in the image of her deity for 24 hours, after which it reverts to its original appearance. For this duration, followers of that deity who are within 100 feet of the statue gain a +2 morale bonus on saving throws against fear effects. Additionally, followers of the wielder’s deity can use the statue as the origin point for channel energy effects as long as the statue is within 100 feet. A follower of the deity can drive the statue into the ground and spend 10 minutes praying to cast hallow or unhallow centered on the statue. This functions as the chosen spell except all effects end after 24 hours or when the statue is destroyed. The statue loses all abilities after using this effect, but it retains its reshaped image. A malleable monument has hardness 8 and 25 hit points."
+    }
+   ]
+  }
+ },
+ "Numerology Cylinder": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "specialQuality": {
+       "name": "Numerology Cylinder (combination)",
+       "description": "+2 insight bonus on caster level checks for 24 hours after a DC 25 Knowledge (arcana) or DC 20 Intelligence check",
+       "active": false,
+       "adjustments": {
+        "spells.*.casterLevel[caster level checks]": {
+         "value": 2,
+         "type": "insight"
+        }
+       }
+      }
+     },
+     "name": "Numerology Cylinder",
+     "description": "This cylindrical puzzle has eight faces and a dozen rings along its length that can be spun individually, each with different numbers on each face. The user of a numerology cylinder can twist and turn these rings into a multitude of combinations. As a full-round action, the user can try to find a new combination with particular numeric significance by attempting a DC 25 Knowledge (arcana) or DC 20 Intelligence check. If she finds one, she gains a +2 insight bonus on caster level checks (such as to overcome spell resistance) for 24 hours. On a failed check, the faces lock and the cylinder can’t be used again for 24 hours."
+    }
+   ]
+  }
+ },
+ "Spectacles of Comprehension": {
+  "data": {
+   "features": [
+    {
+     "adjustments": {
+      "skills.linguistics.value[decipher writing]": 5,
+      "skills.linguistics.value[detect forgeries]": 5,
+      "skills.linguistics.value[research]": 5
+     },
+     "descriptionOnly": "no path: aware of a contract's loopholes",
+     "name": "Spectacles of Comprehension",
+     "description": "These spectacles bear no markings or decoration, but they are obviously sturdy and of high quality. The wearer of these spectacles gains the ability to better understand written material and unravel the language of contracts. The wearer gains a +5 bonus on Linguistics checks to decipher writing, detect forgeries, research in a library (Pathfinder RPG Ultimate Intrigue 148), research an infernal contract (Pathfinder RPG Book of the Damned 203), or attempt similar types of examinations. Additionally, he is automatically aware if a contract he’s examining has any deliberate obfuscations or loopholes, though he might not know exactly what they are."
+    }
+   ]
+  }
+ },
+ "Tome of Forgotten Epithets": {}
+}

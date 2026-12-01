@@ -1,0 +1,74 @@
+{
+ "id": "item/wondrous/slayers-robe",
+ "kind": "item",
+ "name": "Slayer's Robe",
+ "source": {
+  "book": "advanced-class-guide",
+  "page": "235",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Slayer's%20Robe"
+ },
+ "schemaVersion": 1,
+ "text": "**Slayer's Robe**\n\n**Source** Advanced Class Guide pg. 235\n**Aura** moderate divination; **CL** 9th\n**Slot** body; **Price** 15,000 gp; **Weight** 5 lbs.\n**Description**\nThis ragged, brown robe could be mistaken for a monk’s cassock, but the devotees who wear it are dedicated only to the art of killing. This robe grants the wearer a +5 competence bonus on Stealth checks and Sleight of Hand checks to conceal a weapon, and a +1 resistance bonus on all saving throws. If worn by a slayer, the resistance bonus on saving throws increases to match the slayer’s studied target bonus when he is facing a studied target.\n\nOn command, the robe’s wearer is able to turn into a brown mist (as the gaseous form spell) for up to 5 minutes per day. This duration doesn’t need to be continuous, but must be used in 1-minute increments. While the wearer is in this form, the bonus on Stealth checks increases to +10. The wearer can end this effect as a standard action.\n**Construction**\n**Requirements** Craft Wondrous Item, gaseous form, guidance; **Cost** 7,500 gp\n",
+ "facts": {
+  "price": "15,000 gp",
+  "weight": "5 lbs.",
+  "aura": "moderate divination",
+  "cl": "9th",
+  "slot": "body",
+  "requirements": "Craft Wondrous Item, gaseous form, guidance",
+  "cost": "7,500 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Slayer's Robe",
+   "price": 15000.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 15000,
+  "weight": 5,
+  "slot": "body",
+  "casterLevel": 9,
+  "aura": "moderate divination",
+  "features": [
+   {
+    "adjustments": {
+     "skills.stealth.value": {
+      "value": 5,
+      "type": "competence"
+     },
+     "skills.sleight of hand.value[conceal a weapon]": {
+      "value": 5,
+      "type": "competence"
+     },
+     "savingThrowBonus": {
+      "value": 1,
+      "type": "resistance"
+     },
+     "specialQuality": {
+      "name": "Slayer's Robe (brown mist)",
+      "description": "gaseous form for 5 minutes a day, with +10 on Stealth",
+      "active": false,
+      "adjustments": {
+       "skills.stealth.value": {
+        "value": 10,
+        "type": "competence"
+       }
+      },
+      "charges": {
+       "total": 5,
+       "current": 5,
+       "per": "day",
+       "label": "minutes"
+      }
+     }
+    },
+    "descriptionOnly": "no path: a slayer's resistance bonus is its studied target bonus against a studied target",
+    "name": "Slayer's Robe",
+    "description": "This ragged, brown robe could be mistaken for a monk’s cassock, but the devotees who wear it are dedicated only to the art of killing. This robe grants the wearer a +5 competence bonus on Stealth checks and Sleight of Hand checks to conceal a weapon, and a +1 resistance bonus on all saving throws. If worn by a slayer, the resistance bonus on saving throws increases to match the slayer’s studied target bonus when he is facing a studied target.\n\nOn command, the robe’s wearer is able to turn into a brown mist (as the gaseous form spell) for up to 5 minutes per day. This duration doesn’t need to be continuous, but must be used in 1-minute increments. While the wearer is in this form, the bonus on Stealth checks increases to +10. The wearer can end this effect as a standard action."
+   }
+  ]
+ }
+}

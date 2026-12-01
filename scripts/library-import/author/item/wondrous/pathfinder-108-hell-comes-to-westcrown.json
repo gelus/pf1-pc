@@ -1,0 +1,98 @@
+{
+ "Glorious Tabard": {
+  "data": {
+   "features": [
+    {
+     "name": "Glorious Tabard",
+     "description": "This sleeveless white tabard, worn over armor or other clothing, prominently bears the symbol of the Glorious Reclamation and can be used as a divine focus by members of the Glorious Reclamation who are followers of Iomedae. Once per day, the wearer of a lesser glorious tabard can activate the tabard to gain a +2 sacred bonus to her AC and on saving throws for 10 minutes. Both bonuses apply only against attacks made or effects created by outsiders with the evil subtype or creatures with an evil aura.\n\nA greater glorious tabard bears the symbol of the Glorious Reclamation in gold. It has all the powers of a lesser glorious tabard but can be used twice per day. In addition, whenever a greater glorious tabard is activated, all longswords within 20 feet shed light as per a torch and ignore the DR of evil creatures (except DR/epic) for 3 rounds. When a greater glorious tabard is used as a divine focus to cast a spell, the wearer does not need any material components that cost more than 5 gp.\n\nA glorious tabard functions only for wearers who are both members of the Glorious Reclamation and followers of Iomedae.",
+     "adjustments": {
+      "{choice:grade}": {
+       "Lesser": {
+        "specialQuality": {
+         "name": "Glorious Tabard",
+         "description": "for 10 minutes: +2 sacred to AC and on saves against evil outsiders and evil creatures",
+         "active": false,
+         "adjustments": {
+          "ac[evil creatures]": {
+           "value": 2,
+           "type": "sacred"
+          },
+          "savingThrowBonus[evil creatures]": {
+           "value": 2,
+           "type": "sacred"
+          }
+         },
+         "charges": {
+          "total": 1,
+          "current": 1,
+          "per": "day",
+          "label": "uses"
+         }
+        }
+       },
+       "Greater": {
+        "specialQuality": {
+         "name": "Glorious Tabard",
+         "description": "for 10 minutes: +2 sacred to AC and on saves against evil outsiders and evil creatures; longswords within 20 feet ignore evil creatures' DR for 3 rounds",
+         "active": false,
+         "adjustments": {
+          "ac[evil creatures]": {
+           "value": 2,
+           "type": "sacred"
+          },
+          "savingThrowBonus[evil creatures]": {
+           "value": 2,
+           "type": "sacred"
+          }
+         },
+         "charges": {
+          "total": 2,
+          "current": 2,
+          "per": "day",
+          "label": "uses"
+         }
+        }
+       }
+      }
+     },
+     "descriptionOnly": "for a follower of Iomedae of the Glorious Reclamation; no path: no material components up to 5 gp for the greater"
+    }
+   ]
+  },
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its kind",
+    "options": [
+     "Lesser",
+     "Greater"
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "item": {
+     "grade": "Greater"
+    },
+    "choices": {
+     "grade": "Greater"
+    },
+    "expect": {}
+   }
+  ]
+ },
+ "Pentacle Token": {
+  "data": {
+   "features": [
+    {
+     "name": "Pentacle Token",
+     "description": "Roughly the size of a saucer, this thin ceramic disc is painted red and marked with an inverted pentagram, the unholy symbol of Asmodeus. A pentacle token must first be attuned to a devil by touching the token to a devil as a standard action. A single pentacle token can be attuned to one devil of CR 9 or higher, or up to five devils of CR 8 or lower. An individual devil can be attuned to only one pentacle token at a time. Attuning a pentacle token to additional devils beyond these limits replaces earlier attunements, starting with the earliest attunement.\n\nAn attuned pentacle token can be broken as a standard action, immediately alerting all devils attuned to that token of the owner’s location and the distance and direction to it. If the devil has the greater teleport spell-like ability, it can use that ability as an immediate action to transport itself to a square adjacent to the broken pentacle token. Teleporting to the token’s location in this way increases the devil’s damage reduction by 5 (for example, from DR 10/good to DR 15/good) for 1 hour (if the devil does not already have damage reduction, it gains DR 5/good for 1 hour). The creature breaking a pentacle token has no control over or command of any devils attuned to that token. Once a pentacle token is broken, it loses its magic and cannot be used again.",
+     "adjustments": {},
+     "descriptionOnly": "no path: devils attuned to it (one of CR 9 or more, or five of CR 8 or less) learn where it broke, may teleport to it, DR +5 for 1 hour"
+    }
+   ],
+   "consumable": true
+  }
+ }
+}

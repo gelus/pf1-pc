@@ -1,0 +1,113 @@
+{
+ "id": "item/wondrous/mossy-disk-ioun-stone",
+ "kind": "item",
+ "name": "Mossy Disk Ioun Stone",
+ "source": {
+  "book": "pathfinder-122-into-the-shattered-continent",
+  "page": "20",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Ioun%20Stone%20Mossy%20Disk"
+ },
+ "schemaVersion": 1,
+ "text": "**Mossy Disk (Normal) Ioun Stone**\n\n**Source** Pathfinder #122: Into the Shattered Continent pg. 20, Seekers of Secrets pg. 45\n**Aura** strong divination and evocation; **CL** 12th\n**Slot** none; **Price** 5,000 gp; **Weight** —\n**Description**\nThis stone grants you a +5 competence bonus on checks with one Knowledge skill (chosen by the stone’s creator).\n**Resonance**\nThis stone grants a +1 competence bonus on Appraise checks.\n\n**Construction**\n**Requirements** Craft Wondrous Item, fox’s cunning, creator must be 12th level; **Cost** 2,500 gp\n\n**Mossy Disk (Flawed) Ioun Stone**\n\n**Source** Pathfinder #122: Into the Shattered Continent pg. 20, Seekers of Secrets pg. 47\n**Aura** strong divination and evocation; **CL**\n**Price** 1,600 gp; **Weight** —\n**Description**\nThis stone grants a +5 competence bonus on checks with one Knowledge skill (chosen by the stone’s creator) and imparts a –2 penalty to Constitution.\n**Resonance**\nThis stone grants a +1 competence bonus on Appraise checks.\n\n**Construction**\n**Requirements** Craft Wondrous Item, fox’s cunning, creator must be 12th level; **Cost** 800 gp\n\n**Mossy Disk (Cracked) Ioun Stone**\n\n**Source** Pathfinder #122: Into the Shattered Continent pg. 20, Seekers of Secrets pg. 47\n**Aura** strong divination and evocation; **CL**\n**Price** 200 gp; **Weight** —\n**Description**\nThis stone grants a +1 competence bonus on checks with one Knowledge skill (chosen by the stone’s creator).\n**Resonance**\nThis stone grants a +1 competence bonus on Appraise checks.\n\n**Construction**\n**Requirements** Craft Wondrous Item, fox’s cunning, creator must be 12th level; **Cost** 100 gp\n",
+ "facts": {
+  "price": "5,000 gp",
+  "weight": "—",
+  "aura": "strong divination and evocation",
+  "cl": "12th",
+  "slot": "none",
+  "requirements": "Craft Wondrous Item, fox’s cunning, creator must be 12th level",
+  "cost": "2,500 gp"
+ },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "its kind",
+   "options": [
+    "normal",
+    "flawed",
+    "cracked"
+   ]
+  },
+  {
+   "id": "skill",
+   "kind": "skill",
+   "label": "its Knowledge skill",
+   "options": [
+    "knowledge (arcana)",
+    "knowledge (dungeoneering)",
+    "knowledge (engineering)",
+    "knowledge (geography)",
+    "knowledge (history)",
+    "knowledge (local)",
+    "knowledge (nature)",
+    "knowledge (nobility)",
+    "knowledge (planes)",
+    "knowledge (religion)"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "item": {
+    "grade": "normal"
+   },
+   "choices": {
+    "grade": "normal",
+    "skill": "knowledge (arcana)"
+   },
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "weight": 0,
+  "slot": "slotless",
+  "casterLevel": 12,
+  "aura": "strong divination and evocation",
+  "grades": {
+   "normal": {
+    "price": 5000,
+    "weight": 0
+   },
+   "flawed": {
+    "price": 1600,
+    "weight": 0
+   },
+   "cracked": {
+    "price": 200,
+    "weight": 0
+   }
+  },
+  "features": [
+   {
+    "name": "Mossy Disk",
+    "description": "This stone grants you a +5 competence bonus on checks with one Knowledge skill (chosen by the stone’s creator).\n**Resonance**\nThis stone grants a +1 competence bonus on Appraise checks.\n\nThis stone grants a +5 competence bonus on checks with one Knowledge skill (chosen by the stone’s creator) and imparts a –2 penalty to Constitution.\n**Resonance**\nThis stone grants a +1 competence bonus on Appraise checks.\n\nThis stone grants a +1 competence bonus on checks with one Knowledge skill (chosen by the stone’s creator).\n**Resonance**\nThis stone grants a +1 competence bonus on Appraise checks.",
+    "adjustments": {
+     "{choice:grade}": {
+      "normal": {
+       "skills.{choice:skill}.value": {
+        "value": 5,
+        "type": "competence"
+       }
+      },
+      "flawed": {
+       "skills.{choice:skill}.value": {
+        "value": 5,
+        "type": "competence"
+       },
+       "abilityScores.con": -2
+      },
+      "cracked": {
+       "skills.{choice:skill}.value": {
+        "value": 1,
+        "type": "competence"
+       }
+      }
+     }
+    },
+    "descriptionOnly": "no path: its resonance in a wayfinder, +1 competence on Appraise"
+   }
+  ]
+ }
+}

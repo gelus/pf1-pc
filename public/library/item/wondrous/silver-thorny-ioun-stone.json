@@ -1,0 +1,95 @@
+{
+ "id": "item/wondrous/silver-thorny-ioun-stone",
+ "kind": "item",
+ "name": "Silver Thorny Ioun Stone",
+ "source": {
+  "book": "inner-sea-combat",
+  "page": "60",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Ioun%20Stone%20Silver%20Thorny"
+ },
+ "schemaVersion": 1,
+ "text": "**Silver Thorny (Normal) Ioun Stone**\n\n**Source** Inner Sea Combat pg. 60\n**Aura** strong varies; **CL** 12th\n**Slot** none; **Price** 8,000 gp; **Weight** —\n**Description**\nUsed by warriors of ancient Azlant, these strangely shaped ioun stones are popular with combat-savvy members of the Pathfinder Society. These variant ioun stones resemble a thorny sphere—each possesses a circular shape with dozens of needle-like points jutting out. Each type of stone is a different color and grants its wearer a +2 competence bonus on checks for a specific combat maneuver. All varieties of thorny ioun stone have the same price and cost.\n\nThis ioun stone grants a +2 competence bonus on overrun attempts.\n**Resonance**\nGrants the bearer the benefit of either the Acrobatic or the Athletic feat. The feat varies by individual ioun stone, and each is equally likely (50% chance).\n**Construction**\n**Requirements** Craft Wondrous Item, creator must be 12th level; **Cost** 4,000 gp\n\n**Silver Thorny (Flawed) Ioun Stone**\n\n**Source** Inner Sea Combat pg. 61\n**Aura** strong varies; **CL** 12th\n**Slot** none; **Price** 6,900 gp; **Weight** —\n**Description**\nThe flawed version of a thorny ioun stone of any type functions as the normal version, but the wearer also takes a -2 penalty to CMD against the corresponding type of combat maneuver check.\n**Resonance**\nGrants the bearer the benefit of either the Acrobatic or the Athletic feat. The feat varies by individual ioun stone, and each is equally likely (50% chance).\n**Construction**\n**Requirements** Craft Wondrous Item, creator must be 12th level; **Cost** 3,450 gp\n\n**Silver Thorny (Cracked) Ioun Stone**\n\n**Source** Inner Sea Combat pg. 61\n**Aura** strong varies; **CL** 12th\n**Slot** none; **Price** 3,200 gp; **Weight** —\n**Description**\nA cracked thorny ioun stone provides a +1 competence bonus on its corresponding type of combat maneuver check.\n**Resonance**\nGrants the bearer the benefit of either the Acrobatic or the Athletic feat. The feat varies by individual ioun stone, and each is equally likely (50% chance).\n**Construction**\n**Requirements** Craft Wondrous Item, creator must be 12th level; **Cost** 1,600 gp\n",
+ "facts": {
+  "price": "8,000 gp",
+  "weight": "—",
+  "aura": "strong varies",
+  "cl": "12th",
+  "slot": "none",
+  "requirements": "Craft Wondrous Item, creator must be 12th level",
+  "cost": "4,000 gp"
+ },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "its kind",
+   "options": [
+    "normal",
+    "flawed",
+    "cracked"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "item": {
+    "grade": "flawed"
+   },
+   "choices": {
+    "grade": "flawed"
+   },
+   "expect": {}
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "weight": 0,
+  "slot": "slotless",
+  "casterLevel": 12,
+  "aura": "strong varies",
+  "grades": {
+   "normal": {
+    "price": 8000,
+    "weight": 0
+   },
+   "flawed": {
+    "price": 6900,
+    "weight": 0
+   },
+   "cracked": {
+    "price": 3200,
+    "weight": 0
+   }
+  },
+  "features": [
+   {
+    "name": "Thorny Ioun Stone",
+    "description": "Used by warriors of ancient Azlant, these strangely shaped ioun stones are popular with combat-savvy members of the Pathfinder Society. These variant ioun stones resemble a thorny sphere—each possesses a circular shape with dozens of needle-like points jutting out. Each type of stone is a different color and grants its wearer a +2 competence bonus on checks for a specific combat maneuver. All varieties of thorny ioun stone have the same price and cost.\n\nThis ioun stone grants a +2 competence bonus on overrun attempts.\n**Resonance**\nGrants the bearer the benefit of either the Acrobatic or the Athletic feat. The feat varies by individual ioun stone, and each is equally likely (50% chance).\n\nThe flawed version of a thorny ioun stone of any type functions as the normal version, but the wearer also takes a -2 penalty to CMD against the corresponding type of combat maneuver check.\n**Resonance**\nGrants the bearer the benefit of either the Acrobatic or the Athletic feat. The feat varies by individual ioun stone, and each is equally likely (50% chance).\n\nA cracked thorny ioun stone provides a +1 competence bonus on its corresponding type of combat maneuver check.\n**Resonance**\nGrants the bearer the benefit of either the Acrobatic or the Athletic feat. The feat varies by individual ioun stone, and each is equally likely (50% chance).",
+    "adjustments": {
+     "{choice:grade}": {
+      "normal": {
+       "cmb[overrun]": {
+        "value": 2,
+        "type": "competence"
+       }
+      },
+      "flawed": {
+       "cmb[overrun]": {
+        "value": 2,
+        "type": "competence"
+       },
+       "cmd[overrun]": -2
+      },
+      "cracked": {
+       "cmb[overrun]": {
+        "value": 1,
+        "type": "competence"
+       }
+      }
+     }
+    },
+    "descriptionOnly": "no path: its resonance in a wayfinder (Acrobatic or Athletic, 50% chance each) is the stone's own, told here"
+   }
+  ]
+ }
+}

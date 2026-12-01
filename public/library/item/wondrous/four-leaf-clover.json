@@ -1,0 +1,70 @@
+{
+ "id": "item/wondrous/four-leaf-clover",
+ "kind": "item",
+ "name": "Four-leaf Clover",
+ "source": {
+  "book": "occult-adventures",
+  "page": "258",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Four-leaf%20Clover"
+ },
+ "schemaVersion": 1,
+ "text": "**Four-leaf Clover**\n\n**Source** Occult Adventures pg. 258\n**Aura** faint evocation; **CL** 5th\n**Slot** none; **Price** 3,750 gp; **Weight** —\n**Description**\nThis curio is a four-leaf clover that was harvested from the wild and preserved. Typically encased in glass or crystal, four-leaf clovers are sometimes pressed, bronzed, or protected through other means. A creature with a four-leaf clover in her possession can call upon an extra boost of luck before attempting a single ability check, saving throw, or skill check. She gains a +2 luck bonus on that check. This ability functions three times per day, and requires a free action that the owner can perform even when it’s not her turn.\n**Construction**\n**Requirements** Craft Wondrous Item, divine favor; **Cost** 1,875 gp\n",
+ "facts": {
+  "price": "3,750 gp",
+  "weight": "—",
+  "aura": "faint evocation",
+  "cl": "5th",
+  "slot": "none",
+  "requirements": "Craft Wondrous Item, divine favor",
+  "cost": "1,875 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Four-leaf Clover",
+   "price": 3750.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 3750,
+  "weight": 0,
+  "slot": "slotless",
+  "casterLevel": 5,
+  "aura": "faint evocation",
+  "features": [
+   {
+    "name": "Four-leaf Clover",
+    "description": "This curio is a four-leaf clover that was harvested from the wild and preserved. Typically encased in glass or crystal, four-leaf clovers are sometimes pressed, bronzed, or protected through other means. A creature with a four-leaf clover in her possession can call upon an extra boost of luck before attempting a single ability check, saving throw, or skill check. She gains a +2 luck bonus on that check. This ability functions three times per day, and requires a free action that the owner can perform even when it’s not her turn.",
+    "adjustments": {
+     "specialQuality": {
+      "name": "Four-leaf Clover",
+      "description": "+2 luck on one ability check, saving throw or skill check",
+      "active": false,
+      "adjustments": {
+       "abilityCheckBonus": {
+        "value": 2,
+        "type": "luck"
+       },
+       "savingThrowBonus": {
+        "value": 2,
+        "type": "luck"
+       },
+       "skillCheckBonus": {
+        "value": 2,
+        "type": "luck"
+       }
+      },
+      "charges": {
+       "total": 3,
+       "current": 3,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    },
+    "descriptionOnly": "the +2 is on a single check"
+   }
+  ]
+ }
+}

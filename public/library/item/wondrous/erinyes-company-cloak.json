@@ -1,0 +1,67 @@
+{
+ "id": "item/wondrous/erinyes-company-cloak",
+ "kind": "item",
+ "name": "Erinyes Company Cloak",
+ "source": {
+  "book": "adventurers-guide",
+  "page": "86",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Erinyes%20Company%20Cloak"
+ },
+ "schemaVersion": 1,
+ "text": "**Erinyes Company Cloak**\n\n**Source** Adventurer's Guide pg. 86\n**Aura** moderate transmutation; **CL** 10th\n**Slot** shoulders; **Price** 22,000 gp; **Weight** 3 lbs.\n**Description**\nThis crimson cloak is trimmed with feathers taken from erinyes devils. Three times per day on command, the cloak transforms into a pair of black-feathered wings that grant the wearer a fly speed of 30 feet (average maneuverability) for 10 minutes. If the wearer is wearing Gray Maiden plate, its armor check penalty does not apply to the wearer’s Fly checks. In addition, the wearer gains a +2 resistance bonus on all saving throws.\n**Construction**\n**Requirements** Craft Wondrous Item, fly, resistance; **Cost** 11,000 gp\n",
+ "facts": {
+  "price": "22,000 gp",
+  "weight": "3 lbs.",
+  "aura": "moderate transmutation",
+  "cl": "10th",
+  "slot": "shoulders",
+  "requirements": "Craft Wondrous Item, fly, resistance",
+  "cost": "11,000 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Erinyes Company Cloak",
+   "price": 22000.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 22000,
+  "weight": 3,
+  "slot": "shoulders",
+  "casterLevel": 10,
+  "aura": "moderate transmutation",
+  "features": [
+   {
+    "name": "Erinyes Company Cloak",
+    "description": "This crimson cloak is trimmed with feathers taken from erinyes devils. Three times per day on command, the cloak transforms into a pair of black-feathered wings that grant the wearer a fly speed of 30 feet (average maneuverability) for 10 minutes. If the wearer is wearing Gray Maiden plate, its armor check penalty does not apply to the wearer’s Fly checks. In addition, the wearer gains a +2 resistance bonus on all saving throws.",
+    "adjustments": {
+     "savingThrowBonus": {
+      "value": 2,
+      "type": "resistance"
+     },
+     "specialQuality": {
+      "name": "Erinyes Company Cloak (wings)",
+      "description": "fly 30 feet (average) for 10 minutes",
+      "active": false,
+      "adjustments": {
+       "speed.fly": {
+        "value": 30,
+        "mode": "set"
+       },
+       "flyManeuverability": "average"
+      },
+      "charges": {
+       "total": 3,
+       "current": 3,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    },
+    "descriptionOnly": "no path: Gray Maiden plate's check penalty does not apply to Fly"
+   }
+  ]
+ }
+}

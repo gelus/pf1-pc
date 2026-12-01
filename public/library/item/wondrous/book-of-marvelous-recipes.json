@@ -1,0 +1,61 @@
+{
+ "id": "item/wondrous/book-of-marvelous-recipes",
+ "kind": "item",
+ "name": "Book of Marvelous Recipes",
+ "source": {
+  "book": "advanced-race-guide",
+  "page": "67",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Book%20of%20Marvelous%20Recipes"
+ },
+ "schemaVersion": 1,
+ "text": "**Book of Marvelous Recipes**\n\n**Source** Advanced Race Guide pg. 67\n**Aura** moderate conjuration; **CL** 11th\n**Slot** none; **Price** 28,800 gp; **Weight** 3 lbs.\n**Description**\nThe pages of this thick and travel-worn leather book visibly rewrite themselves as a reader flips through them, creating a number of delicious recipes that seem to anticipate the current craving or culinary desires of the reader. The recipes can aid the reader in creating such dishes, allowing him to use the Profession (cook) skill untrained, or granting a +4 competence bonus on such checks if the reader is trained in that skill.\n\nFurthermore, once per day, this book can be used to enhance a meal the reader is cooking. When used in this way, it grants the meal being cooked the effects of a heroes’ feast spell (caster level 11th).\n**Construction**\n**Requirements** Craft Wondrous Item, heroes’ feast, the creator must have at least 4 ranks in Profession (cook); **Cost** 14,400 gp\n",
+ "facts": {
+  "price": "28,800 gp",
+  "weight": "3 lbs.",
+  "aura": "moderate conjuration",
+  "cl": "11th",
+  "slot": "none",
+  "requirements": "Craft Wondrous Item, heroes’ feast, the creator must have at least 4 ranks in Profession (cook)",
+  "cost": "14,400 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Book of Marvelous Recipes",
+   "price": 28800.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 28800,
+  "weight": 3,
+  "slot": "slotless",
+  "casterLevel": 11,
+  "aura": "moderate conjuration",
+  "features": [
+   {
+    "name": "Book of Marvelous Recipes",
+    "description": "The pages of this thick and travel-worn leather book visibly rewrite themselves as a reader flips through them, creating a number of delicious recipes that seem to anticipate the current craving or culinary desires of the reader. The recipes can aid the reader in creating such dishes, allowing him to use the Profession (cook) skill untrained, or granting a +4 competence bonus on such checks if the reader is trained in that skill.\n\nFurthermore, once per day, this book can be used to enhance a meal the reader is cooking. When used in this way, it grants the meal being cooked the effects of a heroes’ feast spell (caster level 11th).",
+    "adjustments": {
+     "skills.profession.subSkills.cook.value": {
+      "value": 4,
+      "type": "competence"
+     },
+     "specialQuality": {
+      "name": "Book of Marvelous Recipes",
+      "description": "a meal cooked with heroes' feast (caster level 11th)",
+      "active": false,
+      "adjustments": {},
+      "charges": {
+       "total": 1,
+       "current": 1,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    },
+    "descriptionOnly": "no path: Profession (cook) used untrained, the +4 only when trained, judged at the table"
+   }
+  ]
+ }
+}

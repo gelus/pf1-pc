@@ -1,0 +1,67 @@
+{
+ "id": "item/wondrous/elixir-of-oppression",
+ "kind": "item",
+ "name": "Elixir of Oppression",
+ "source": {
+  "book": "monster-codex",
+  "page": "21",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Elixir%20of%20Oppression"
+ },
+ "schemaVersion": 1,
+ "text": "**Elixir of Oppression**\n\n**Source** Monster Codex pg. 21\n**Aura** faint transmutation; **CL** 3rd\n**Slot** none; **Price** 600 gp; **Weight** —\n**Description**\nThis elixir is normally made from the juice of tomb herald brambles, though other formulae have also been discovered. It allows creatures with the scent ability to smell fear, and instills a bloodlust in the imbiber when it’s facing a fearful creature. The imbiber gains a +4 competence bonus on Perception checks made with the scent ability, and a successful DC 15 Perception check allows the imbiber to determine by scent whether a creature is shaken, frightened, or panicked. Once a creature’s condition has been identified, the imbiber gains a +2 morale bonus on attack rolls and opposed skill checks against that opponent.\n\nThese effects last for 1d4+1 hours. If a creature drinks a second elixir of oppression within 24 hours of the first, it is sickened for 24 hours and does not gain the benefits of the second dose.\n**Construction**\n**Requirements** Craft Wondrous Item, scare; **Cost** 300 gp\n",
+ "facts": {
+  "price": "600 gp",
+  "weight": "—",
+  "aura": "faint transmutation",
+  "cl": "3rd",
+  "slot": "none",
+  "requirements": "Craft Wondrous Item, scare",
+  "cost": "300 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Elixir of Oppression",
+   "price": 600.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 600,
+  "weight": 0,
+  "slot": "slotless",
+  "casterLevel": 3,
+  "aura": "faint transmutation",
+  "features": [
+   {
+    "name": "Elixir of Oppression",
+    "description": "This elixir is normally made from the juice of tomb herald brambles, though other formulae have also been discovered. It allows creatures with the scent ability to smell fear, and instills a bloodlust in the imbiber when it’s facing a fearful creature. The imbiber gains a +4 competence bonus on Perception checks made with the scent ability, and a successful DC 15 Perception check allows the imbiber to determine by scent whether a creature is shaken, frightened, or panicked. Once a creature’s condition has been identified, the imbiber gains a +2 morale bonus on attack rolls and opposed skill checks against that opponent.\n\nThese effects last for 1d4+1 hours. If a creature drinks a second elixir of oppression within 24 hours of the first, it is sickened for 24 hours and does not gain the benefits of the second dose.",
+    "adjustments": {
+     "specialQuality": {
+      "name": "Elixir of Oppression",
+      "description": "for 1d4+1 hours: +4 competence on Perception with scent; +2 morale on attacks and opposed checks against a fearful creature it smells",
+      "active": false,
+      "adjustments": {
+       "skills.perception.value[scent]": {
+        "value": 4,
+        "type": "competence"
+       },
+       "attackRollBonus[fearful creatures]": {
+        "value": 2,
+        "type": "morale"
+       }
+      },
+      "charges": {
+       "total": 1,
+       "current": 1,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    },
+    "descriptionOnly": "no path: DC 15 Perception to smell fear; sickened 24 hours by a second dose"
+   }
+  ],
+  "consumable": true
+ }
+}
