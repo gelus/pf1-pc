@@ -1,0 +1,75 @@
+{
+ "id": "item/wondrous/snipers-helmet",
+ "kind": "item",
+ "name": "Sniper's Helmet",
+ "source": {
+  "book": "pathfinder-71-rasputin-must-die",
+  "page": "61",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Sniper's%20Helmet"
+ },
+ "schemaVersion": 1,
+ "text": "**Sniper's Helmet**\n\n**Source** Pathfinder #71: Rasputin Must Die! pg. 61\n**Aura** faint divination; **CL** 5th\n**Slot** head; **Price** 9,000 gp; **Weight** 3 lbs.\n**Description**\nA sniper’s helmet looks like the\nsimple steel soldier’s helmet\ncommon to the European trenches\nof the First World War, with the\naddition of a steel eye shield. Once\nper day, the wearer of a sniper’s helmet can, as a standard action, denote one creature within\nher line of sight as her target. The wearer can perceive the\ntarget when it is invisible or ethereal as though using the\nsee invisibility spell, and gains a +20 competence bonus on\nPerception checks to locate the target. The wearer ignores\nconcealment provided by fog or mist, blur, displacement,\ninvisibility, and similar effects affecting the target, but not\nconcealment provided by darkness. These bonuses last for\n5 minutes or until the target creature is dead. The sniper’s\nhelmet provides no benefits to the wearer’s allies, and the\nwearer gains no benefits against creatures other than her\nchosen target.\n\nIn addition, once per day, the wearer of a sniper’s helmet\ncan create a magical sensor up to 600 feet above her that\ngives her a full 360-degree viewpoint as if she were actually\nthere. The wearer perceives with her normal visual senses,\nand though the sensor cannot penetrate solid surfaces, it is\nunaffected by foliage and the like.\n**Construction**\n**Requirements** Craft Wondrous Item, eagle eye, hunter's eye; **Cost** 4,500 gp\n",
+ "facts": {
+  "price": "9,000 gp",
+  "weight": "3 lbs.",
+  "aura": "faint divination",
+  "cl": "5th",
+  "slot": "head",
+  "requirements": "Craft Wondrous Item, eagle eye, hunter's eye",
+  "cost": "4,500 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Sniper's Helmet",
+   "price": 9000.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 9000,
+  "weight": 3,
+  "slot": "head",
+  "casterLevel": 5,
+  "aura": "faint divination",
+  "features": [
+   {
+    "name": "Sniper's Helmet",
+    "description": "A sniper’s helmet looks like the\nsimple steel soldier’s helmet\ncommon to the European trenches\nof the First World War, with the\naddition of a steel eye shield. Once\nper day, the wearer of a sniper’s helmet can, as a standard action, denote one creature within\nher line of sight as her target. The wearer can perceive the\ntarget when it is invisible or ethereal as though using the\nsee invisibility spell, and gains a +20 competence bonus on\nPerception checks to locate the target. The wearer ignores\nconcealment provided by fog or mist, blur, displacement,\ninvisibility, and similar effects affecting the target, but not\nconcealment provided by darkness. These bonuses last for\n5 minutes or until the target creature is dead. The sniper’s\nhelmet provides no benefits to the wearer’s allies, and the\nwearer gains no benefits against creatures other than her\nchosen target.\n\nIn addition, once per day, the wearer of a sniper’s helmet\ncan create a magical sensor up to 600 feet above her that\ngives her a full 360-degree viewpoint as if she were actually\nthere. The wearer perceives with her normal visual senses,\nand though the sensor cannot penetrate solid surfaces, it is\nunaffected by foliage and the like.",
+    "adjustments": {
+     "specialQuality": [
+      {
+       "name": "Sniper's Helmet (target)",
+       "description": "a target for 5 minutes: +20 competence on Perception to locate it, sees it invisible, ignores its concealment but darkness",
+       "active": false,
+       "adjustments": {
+        "skills.perception.value[locate its target]": {
+         "value": 20,
+         "type": "competence"
+        }
+       },
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      },
+      {
+       "name": "Sniper's Helmet (sensor)",
+       "description": "a sensor 600 feet above it",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

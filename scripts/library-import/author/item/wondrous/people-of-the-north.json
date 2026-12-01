@@ -1,0 +1,109 @@
+{
+ "Cloak of the Saga Keeper": {
+  "data": {
+   "features": [
+    {
+     "name": "Cloak of the Saga Keeper",
+     "description": "Not all who board Ulfen longships or travel the paths of Kellid mammoth hunters are capable warriors, even though they may be just as brave. A cloak of the saga keeper is made from layers of fox fur and leather cut in strips reminiscent of fluttering lengths of scroll. Seven of these strips are dyed vibrant red. The wearer of the cloak constantly benefits from the effects of endure elements while in cold conditions, and gains resist energy 2 against cold damage. Additionally, the wearer of the cloak can, as an immediate action, pluck one of the cloak’s seven dyed strips to gain a +6 bonus to a Climb, Handle Animal, Ride, Survival, or Swim check made that round. These strips dissolve immediately upon being plucked. Once all seven of the cloak’s strips have been torn off, the wearer can no longer maker use of the cloak’s skill-improving effects, but continues to benefit from the endure elements and resistance abilities.",
+     "adjustments": {
+      "energyResistance.cold": 2,
+      "specialQuality": {
+       "name": "Cloak of the Saga Keeper (strip)",
+       "description": "+6 on one Climb, Handle Animal, Ride, Survival or Swim check that round",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 7,
+        "current": 7,
+        "per": "none",
+        "label": "strips"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the +6 is on the one check picked in play as a strip is plucked; endure elements in the cold"
+    }
+   ]
+  }
+ },
+ "Helm of the Mammoth Lord": {
+  "data": {
+   "features": [
+    {
+     "name": "Helm of the Mammoth Lord",
+     "description": "This hide helm is set with plates of ivory carved with primitive runes, with a pair of tusks curving down on either side of the wearer’s face for cheek guards. The tusks of the helm provide a gore attack dealing 1d6 points of damage for a Medium wearer (or 1d4 points of damage for a Small wearer) and count as a magic weapon for the purposes of overcoming damage reduction.\n\nThe helm of the Mammoth Lord also protects the wearer from cold environments as the endure elements spell. Furthermore, it provides a +5 competence bonus on Handle Animal, Ride, and wild empathy checks with elephants, mammoths, mastodons, and other elephant-like creatures.\n\nOn command, the wearer may use detect animals or plants or speak with animals, but only to detect or communicate with elephant-like creatures. This helm originally appeared in Pathfinder RPG Ultimate Equipment.",
+     "adjustments": {
+      "melee": {
+       "name": "Gore (Helm of the Mammoth Lord)",
+       "type": "natural",
+       "damage": "1d6",
+       "toHitAbility": "str",
+       "damageAbility": "str"
+      },
+      "skills.handle animal.value[elephant-like creatures]": {
+       "value": 5,
+       "type": "competence"
+      },
+      "skills.ride.value[elephant-like creatures]": {
+       "value": 5,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "no path: its gore is magic against DR, 1d4 for a Small wearer; +5 on wild empathy with elephant-like creatures; endure elements in the cold; detect animals or plants and speak with animals with elephant-like creatures"
+    }
+   ]
+  }
+ },
+ "Pelt of Primal Power": {
+  "data": {
+   "features": [
+    {
+     "name": "Pelt of Primal Power",
+     "description": "A prized item among Ulfen berserkers and vikings, a pelt of primal power is a large bearskin worn as a cloak, with the bear’s head sitting atop the wearer’s head. When donned, a pelt of primal power grants its wearer a +4 armor bonus to AC. In addition, once per day the wearer can transform into a grizzly bear (as beast shape II) for up to 10 minutes.",
+     "adjustments": {
+      "ac": {
+       "value": 4,
+       "type": "armor"
+      }
+     },
+     "descriptionOnly": "beast shape II only as a grizzly bear, for up to 10 minutes",
+     "sla": {
+      "spells": [
+       {
+        "name": "Beast Shape II",
+        "uses": 1
+       }
+      ],
+      "casterLevel": 7,
+      "ability": "cha"
+     }
+    }
+   ]
+  }
+ },
+ "Saga of the Linnorm Kings": {
+  "data": {
+   "features": [
+    {
+     "name": "Saga of the Linnorm Kings",
+     "description": "This heavy book contains a collection of epic tales of mighty Ulfen heroes and the wondrous deeds they performed—and entwined within the words is a powerful magical effect. If anyone reads this book, which takes a total of 48 hours over a minimum of 6 days, she gains a +5 competence bonus on Diplomacy and Intimidate checks and a +4 morale bonus on saves against fear. This is a permanent magical effect that can be dispelled as normal. Once the book is read, the magic disappears from the pages and it becomes a normal book.",
+     "adjustments": {
+      "skills.diplomacy.value": {
+       "value": 5,
+       "type": "competence"
+      },
+      "skills.intimidate.value": {
+       "value": 5,
+       "type": "competence"
+      },
+      "savingThrowBonus[fear]": {
+       "value": 4,
+       "type": "morale"
+      }
+     },
+     "descriptionOnly": "no path: its reader's for good once read, the book then mundane"
+    }
+   ],
+   "consumable": true
+  }
+ }
+}

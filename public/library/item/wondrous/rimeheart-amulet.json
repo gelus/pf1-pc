@@ -1,0 +1,114 @@
+{
+ "id": "item/wondrous/rimeheart-amulet",
+ "kind": "item",
+ "name": "Rimeheart Amulet",
+ "source": {
+  "book": "ships-of-the-inner-sea",
+  "page": "45",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Rimeheart%20Amulet"
+ },
+ "cites": [
+  "ultimate-magic"
+ ],
+ "schemaVersion": 1,
+ "text": "**Rimeheart Amulet**\n\n**Source** Ships of the Inner Sea pg. 45\n**Aura** strong abjuration; **CL** 9th\n**Slot** neck; **Price** 40,000 gp; **Weight** —\n**Description**\nThese talismans are crafted by evil spellcasters on the first steps of the path of the wendigo. The amulet, a tiny human figure formed from unmelting ice, rests on the wearer’s chest. When worn, it freezes the wearer’s heart solid, chilling body and soul. The wearer immediately develops hypothermia, becoming permanently fatigued for as long as he wears the amulet, but is otherwise protected against cold weather by a constant endure elements effect. The amulet also grants 10 points of cold resistance, immunity to bleed effects, and a +4 resistance bonus on saving throws against spells with the emotion descriptor. Once per day as a standard action, the wearer can use frigid touch (Pathfinder RPG Ultimate Magic 221) as a spell-like ability. Removing the amulet thaws the wearer’s heart but leaves him fatigued until he spends 8 hours warming up.\n**Construction**\n**Requirements** Craft Wondrous Item, calm emotions, endure elements, frigid touch; **Cost** 21,600 gp\n",
+ "facts": {
+  "price": "40,000 gp",
+  "weight": "—",
+  "aura": "strong abjuration",
+  "cl": "9th",
+  "slot": "neck",
+  "requirements": "Craft Wondrous Item, calm emotions, endure elements, frigid touch",
+  "cost": "21,600 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Rimeheart Amulet",
+   "price": 40000.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 40000,
+  "weight": 0,
+  "slot": "neck",
+  "casterLevel": 9,
+  "aura": "strong abjuration",
+  "features": [
+   {
+    "name": "Rimeheart Amulet",
+    "description": "These talismans are crafted by evil spellcasters on the first steps of the path of the wendigo. The amulet, a tiny human figure formed from unmelting ice, rests on the wearer’s chest. When worn, it freezes the wearer’s heart solid, chilling body and soul. The wearer immediately develops hypothermia, becoming permanently fatigued for as long as he wears the amulet, but is otherwise protected against cold weather by a constant endure elements effect. The amulet also grants 10 points of cold resistance, immunity to bleed effects, and a +4 resistance bonus on saving throws against spells with the emotion descriptor. Once per day as a standard action, the wearer can use frigid touch (Pathfinder RPG Ultimate Magic 221) as a spell-like ability. Removing the amulet thaws the wearer’s heart but leaves him fatigued until he spends 8 hours warming up.",
+    "adjustments": {
+     "energyResistance.cold": 10,
+     "immunities": [
+      "bleed"
+     ],
+     "savingThrowBonus[emotion]": {
+      "value": 4,
+      "type": "resistance"
+     },
+     "conditions": {
+      "name": "Fatigued"
+     },
+     "spellLikeAbilities.rimeheart amulet": {
+      "name": "Rimeheart Amulet",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Frigid Touch",
+          "school": "evocation",
+          "descriptors": [
+           "cold"
+          ],
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S"
+          ],
+          "range": "touch",
+          "target": "creature touched",
+          "duration": "instantaneous",
+          "savingThrow": "none",
+          "spellResistance": true,
+          "description": "This spell causes your hand to glow with a pale blue radiance. Your melee touch attack deals 4d6 points of cold damage and causes the target to be staggered for 1 round. If the attack is a critical hit, the target is staggered for 1 minute instead.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.rimeheart amulet.casterLevel": 9
+    },
+    "descriptionOnly": "endure elements in cold weather; fatigued until 8 hours' warming after removal"
+   }
+  ]
+ }
+}

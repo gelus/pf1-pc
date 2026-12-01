@@ -1,0 +1,65 @@
+{
+ "id": "item/wondrous/elixir-of-the-peaks",
+ "kind": "item",
+ "name": "Elixir of the Peaks",
+ "source": {
+  "book": "rise-of-the-runelords-anniversary-edition",
+  "page": "421",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Elixir%20of%20the%20Peaks"
+ },
+ "schemaVersion": 1,
+ "text": "**Elixir of the Peaks**\n\n**Source** Rise of the Runelords Anniversary Edition pg. 421, Pathfinder #6: Spires of Xin-Shalast pg. 13\n**Aura** moderate transmutation; **CL** 7th\n**Slot** none; **Price** 2,450 gp; **Weight** —\n**Description**\nWhen imbibed, an elixir of the peaks gives the user the ability to scale and survive in mountainous terrain with great skill. The imbiber is treated as if acclimated to all high altitudes lower than a death zone, and gains a +2 competence bonus on all Survival checks made at elevations of above 5,000 feet. She also gains a +10 competence bonus on Climb checks and Survival checks in mountainous terrain (these bonuses stack with the altitude-based bonus above). Finally, the imbiber gains the benefits of an endure elements spell. The effects of this elixir wear off after 8 hours.\n**Construction**\n**Requirements** Craft Wondrous Item, endure elements, spider climb; **Cost** 1,225 gp\n",
+ "facts": {
+  "price": "2,450 gp",
+  "weight": "—",
+  "aura": "moderate transmutation",
+  "cl": "7th",
+  "slot": "none",
+  "requirements": "Craft Wondrous Item, endure elements, spider climb",
+  "cost": "1,225 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Elixir of the Peaks",
+   "price": 2450.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 2450,
+  "weight": 0,
+  "slot": "slotless",
+  "casterLevel": 7,
+  "aura": "moderate transmutation",
+  "features": [
+   {
+    "name": "Elixir of the Peaks",
+    "description": "When imbibed, an elixir of the peaks gives the user the ability to scale and survive in mountainous terrain with great skill. The imbiber is treated as if acclimated to all high altitudes lower than a death zone, and gains a +2 competence bonus on all Survival checks made at elevations of above 5,000 feet. She also gains a +10 competence bonus on Climb checks and Survival checks in mountainous terrain (these bonuses stack with the altitude-based bonus above). Finally, the imbiber gains the benefits of an endure elements spell. The effects of this elixir wear off after 8 hours.",
+    "adjustments": {
+     "specialQuality": {
+      "name": "Elixir of the Peaks",
+      "description": "for 8 hours: +2 competence on Survival above 5,000 feet; +10 competence on Climb and Survival in mountains",
+      "active": false,
+      "adjustments": {
+       "skills.survival.value[high altitude]": {
+        "value": 2,
+        "type": "competence"
+       },
+       "skills.climb.value[mountainous terrain]": {
+        "value": 10,
+        "type": "competence"
+       },
+       "skills.survival.value[mountainous terrain]": {
+        "value": 10,
+        "type": "competence"
+       }
+      }
+     }
+    },
+    "descriptionOnly": "no path: acclimated to high altitude; endure elements"
+   }
+  ],
+  "consumable": true
+ }
+}

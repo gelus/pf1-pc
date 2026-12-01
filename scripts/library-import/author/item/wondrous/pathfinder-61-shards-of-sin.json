@@ -1,0 +1,106 @@
+{
+ "Cat Burglar's Boots": {
+  "data": {
+   "features": [
+    {
+     "name": "Cat Burglar's Boots",
+     "description": "These soft-soled boots provide their wearer with a +2 competence bonus on Acrobatics, Climb, and Stealth checks. Once per day as an immediate action, the wearer of cat burglar’s boots can reroll any one failed Acrobatics, Climb, or Stealth check, taking the result of that check in place of the first failed check (even if the second result is worse). In addition, a secret pocket in the boots is built to hold a fully functional set of masterwork thieves’ tools. A DC 22 Perception check is required to notice this pocket. Any other object in the pocket causes it to bulge and become obvious to even casual observation.",
+     "adjustments": {
+      "skills.acrobatics.value": {
+       "value": 2,
+       "type": "competence"
+      },
+      "skills.climb.value": {
+       "value": 2,
+       "type": "competence"
+      },
+      "skills.stealth.value": {
+       "value": 2,
+       "type": "competence"
+      },
+      "specialQuality": {
+       "name": "Cat Burglar's Boots (reroll)",
+       "description": "reroll a failed Acrobatics, Climb or Stealth check",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: a hidden pocket for thieves' tools (DC 22 Perception for others)"
+    }
+   ]
+  }
+ },
+ "Extraction Scarificator": {
+  "data": {
+   "features": [
+    {
+     "name": "Extraction Scarificator",
+     "description": "An extraction scarificator is a horrid variant of the more common bloodletting device used by healers and doctors. An extraction scarificator can be used only on a willing or helpless target. When placed against exposed flesh, the extraction scarificator’s blades deal 1d4 points of damage plus 1d4 bleed.\n\nOnce per day, an extraction scarificator can be used to extract and concentrate one of the four bodily humors from its target as well. The humor to be extracted can be adjusted as needed, and must be immediately poured into a potion vial or the extracted humor is lost. Extracting a humor takes a variable number of rounds—as soon as the victim has taken a total of 6 points of damage in all from the bleed effect, the extraction is complete. For 24 hours after extraction, this purified humor has an additional effect, functioning as one of four potions as listed below (all function at caster level 3rd).\n\n**Black Bile**: potion of lesser restoration\n**Blood**: potion of cure moderate wounds\n**Phlegm**: potion of calm emotions\n**Yellow Bile**: potion of rage",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Extraction Scarificator",
+       "description": "extract a humor from a willing or helpless target as a potion (lesser restoration, cure moderate wounds, calm emotions or rage)",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: 1d4 damage and 1d4 bleed to its target; the humor picked in play"
+    }
+   ]
+  }
+ },
+ "Paradox Box": {
+  "data": {
+   "features": [
+    {
+     "name": "Paradox Box",
+     "description": "A paradox box resembles a small stone chest of ornate design that measures approximately 1-1/2 feet by 1-1/2 feet by 1 foot. Closer inspection reveals the paradox box to be a solid piece of stone that’s been carved to resemble a box—it has no seam for a lid or hinges to allow opening. It is a secure storage device that can be accessed only by use of the proper command word or combination. Until the command word is intoned or the combination is correctly entered (the box’s creator decides which method of opening works for the box—most boxes have combination locks that function similarly to the one detailed on page 9), the box is effectively a solid piece of stone with no lid or aperture or even an interior, and as such, attempts to open the box by bypassing a lock (with Disable Device or knock) do not work. Some creators also build magical traps into paradox boxes (summon monster traps are particularly popular), but these traps are not included in the standard model.\n\nOnce the proper command is given, a seam appears around the chest, and nested hinges within allow this lid to open, revealing an extradimensional space 1 cubic foot in size. Anything that will fit completely within that space (regardless of weight) can be successfully stored within, and the chest can be sealed again simply by closing it. The contents of the storage space do not change the weight of the chest, since they actually stay in an otherwise inaccessible extradimensional space. If the chest is destroyed (hardness 8, hp 90), the extradimensional space collapses and any contents are jettisoned randomly into the Ethereal Plane.\n\nParadox boxes were especially popular in Thassilon for their relative inexpensiveness as well as their superior security and durability. Many Thassilonian creators, burdened with arrogance and hubris, constructed their paradox boxes such that their surfaces were decorated with elaborate and carefully constructed riddles or wordplays that gave clues to their command words. These items are prize finds for organizations such as the Pathfinder Society, because a particularly clever investigator can often still open them, revealing their time-lost secrets even though the command word might have been lost millennia ago.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a 1-cubic-foot extradimensional space; hardness 8, 90 hit points"
+    }
+   ]
+  }
+ },
+ "Pendant of the Souk": {
+  "data": {
+   "features": [
+    {
+     "name": "Pendant of the Souk",
+     "description": "This golden pendant is of Qadiran make. Crafted from gold beaten into the image of a lanner falcon and suspended upon a gold chain, it’s the traditional badge of office for the Prince or Princess of the Market in Magnimar’s Bazaar of Sails— although they are often given as rewards to those who are particularly helpful or well-liked by the Prince or Princess.\n\nThe wearer of a pendant of the souk gains a +5 competence bonus on Appraise checks. By holding the pendant to her brow, the wearer can gain the effects of an identify spell once per day. Finally, the pendant grows warm in the presence of illusions, granting a +2 insight bonus on saving throws made to disbelieve existing illusion effects.",
+     "adjustments": {
+      "skills.appraise.value": {
+       "value": 5,
+       "type": "competence"
+      },
+      "savingThrowBonus[disbelieve illusions]": {
+       "value": 2,
+       "type": "insight"
+      }
+     },
+     "sla": {
+      "spells": [
+       {
+        "name": "Identify",
+        "uses": 1
+       }
+      ],
+      "casterLevel": 3,
+      "ability": "int"
+     }
+    }
+   ]
+  }
+ }
+}

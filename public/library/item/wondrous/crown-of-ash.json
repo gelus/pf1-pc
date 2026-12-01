@@ -1,0 +1,63 @@
+{
+ "id": "item/wondrous/crown-of-ash",
+ "kind": "item",
+ "name": "Crown of Ash",
+ "source": {
+  "book": "pathfinder-34-blood-for-blood",
+  "page": "66",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Crown%20of%20Ash"
+ },
+ "schemaVersion": 1,
+ "text": "**Crown of Ash**\n\n**Source** Pathfinder #34: Blood for Blood pg. 66\n**Aura** strong divination and transmutation; **CL** 12th\n**Slot** head; **Price** 29,900 gp; **Weight** 2 lbs.\n**Description**\nThis crown gives a +4 competence bonus on Charisma checks and Charisma-based skill checks when dealing with creatures of the fey type. When dealing with creatures associated with fey but not fey themselves, such as gnomes, the wearer gains a +2 competence bonus on these checks.\n\nThe wearer can speak, read, and understand Sylvan, If the wearer of the crown of ash is not a fey, he gains low-light vision, a +4 bonus on saves against enchantment spells, and DR 5/cold iron.\n**Construction**\n**Requirements** Craft Wondrous Item, comprehend languages, eagle's splendor; **Cost** 14,950 gp\n",
+ "facts": {
+  "price": "29,900 gp",
+  "weight": "2 lbs.",
+  "aura": "strong divination and transmutation",
+  "cl": "12th",
+  "slot": "head",
+  "requirements": "Craft Wondrous Item, comprehend languages, eagle's splendor",
+  "cost": "14,950 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Crown of Ash",
+   "price": 29900.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 29900,
+  "weight": 2,
+  "slot": "head",
+  "casterLevel": 12,
+  "aura": "strong divination and transmutation",
+  "features": [
+   {
+    "name": "Crown of Ash",
+    "description": "This crown gives a +4 competence bonus on Charisma checks and Charisma-based skill checks when dealing with creatures of the fey type. When dealing with creatures associated with fey but not fey themselves, such as gnomes, the wearer gains a +2 competence bonus on these checks.\n\nThe wearer can speak, read, and understand Sylvan, If the wearer of the crown of ash is not a fey, he gains low-light vision, a +4 bonus on saves against enchantment spells, and DR 5/cold iron.",
+    "adjustments": {
+     "skills.@cha.value[fey]": {
+      "value": 4,
+      "type": "competence"
+     },
+     "skills.@cha.value[creatures associated with fey]": {
+      "value": 2,
+      "type": "competence"
+     },
+     "abilityCheckBonus[charisma with fey]": {
+      "value": 4,
+      "type": "competence"
+     },
+     "languages": [
+      "Sylvan"
+     ],
+     "senses.low-light vision": 0,
+     "savingThrowBonus[enchantment]": 4,
+     "damageReduction.cold iron": 5
+    },
+    "descriptionOnly": "no path: its low-light vision, +4 against enchantment and DR 5/cold iron only for a wearer who is not fey, judged at the table"
+   }
+  ]
+ }
+}

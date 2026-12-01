@@ -1,0 +1,99 @@
+{
+ "id": "item/wondrous/blackwick-cauldron",
+ "kind": "item",
+ "name": "Blackwick Cauldron",
+ "source": {
+  "book": "pathfinder-34-blood-for-blood",
+  "page": "65",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Blackwick%20Cauldron"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Blackwick Cauldron**\n\n**Source** Pathfinder #34: Blood for Blood pg. 65\n**Aura** moderate divination and transmutation; **CL** 7th\n**Slot** none; **Price** 8,850 gp; **Weight** 3 lbs.\n**Description**\nCrafted from cattail wicker, rendered magically immune to fire, and blackened by years of use, blackwick cauldrons are but one variety of a number of similar items. Designed to aid in the crafting of potions and admixtures, a blackwick cauldron grants a +5 competence bonus on Craft (alchemy) checks and a +5 bonus on Spellcraft checks to create magic potions with the Brew Potion feat. Additionally, a cauldron allows a user to craft multiple potions at a faster rate than normal. The user can craft a single potion with a value of 300 gp or less in 2 hours and can make any combination of potions totaling 1,200 gp or less in value in a single day.\n\nIn addition to its crafting uses, a blackwick cauldron can cast identify once per day on an item placed inside of it.\n\nA blackwick cauldron can also be used as a focus or inexpensive material component for spells of the divination school, such as clairaudience/clairvoyance or prying eyes, as long as such focus or material component has a cost of 5 gp or less.\n**Construction**\n**Requirements** Craft Wondrous Item, identify, scrying; **Cost** 4,425 gp\n",
+ "facts": {
+  "price": "8,850 gp",
+  "weight": "3 lbs.",
+  "aura": "moderate divination and transmutation",
+  "cl": "7th",
+  "slot": "none",
+  "requirements": "Craft Wondrous Item, identify, scrying",
+  "cost": "4,425 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Blackwick Cauldron",
+   "price": 8850.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 8850,
+  "weight": 3,
+  "slot": "slotless",
+  "casterLevel": 7,
+  "aura": "moderate divination and transmutation",
+  "features": [
+   {
+    "name": "Blackwick Cauldron",
+    "description": "Crafted from cattail wicker, rendered magically immune to fire, and blackened by years of use, blackwick cauldrons are but one variety of a number of similar items. Designed to aid in the crafting of potions and admixtures, a blackwick cauldron grants a +5 competence bonus on Craft (alchemy) checks and a +5 bonus on Spellcraft checks to create magic potions with the Brew Potion feat. Additionally, a cauldron allows a user to craft multiple potions at a faster rate than normal. The user can craft a single potion with a value of 300 gp or less in 2 hours and can make any combination of potions totaling 1,200 gp or less in value in a single day.\n\nIn addition to its crafting uses, a blackwick cauldron can cast identify once per day on an item placed inside of it.\n\nA blackwick cauldron can also be used as a focus or inexpensive material component for spells of the divination school, such as clairaudience/clairvoyance or prying eyes, as long as such focus or material component has a cost of 5 gp or less.",
+    "adjustments": {
+     "skills.craft.subSkills.alchemy.value": {
+      "value": 5,
+      "type": "competence"
+     },
+     "skills.spellcraft.value[create potions]": 5,
+     "spellLikeAbilities.blackwick cauldron": {
+      "name": "Blackwick Cauldron",
+      "ability": "int",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Identify",
+          "school": "divination",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "M"
+          ],
+          "range": "60 ft.",
+          "target": "cone-shaped emanation",
+          "duration": "3 rounds/level (D)",
+          "savingThrow": "none",
+          "spellResistance": false,
+          "description": "This spell functions as detect magic, except that it gives you a +10 enhancement bonus on Spellcraft checks made to identify the properties and command words of magic items in your possession. This spell does not allow you to identify artifacts.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.blackwick cauldron.casterLevel": 7
+    },
+    "descriptionOnly": "identify only on an item inside it; potions of 300 gp or less in 2 hours, 1,200 gp a day"
+   }
+  ]
+ }
+}

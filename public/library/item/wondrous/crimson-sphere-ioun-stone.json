@@ -1,0 +1,76 @@
+{
+ "id": "item/wondrous/crimson-sphere-ioun-stone",
+ "kind": "item",
+ "name": "Crimson Sphere Ioun Stone",
+ "source": {
+  "book": "seekers-of-secrets",
+  "page": "44",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Ioun%20Stone%20Crimson%20Sphere"
+ },
+ "schemaVersion": 1,
+ "text": "**Crimson Sphere (Normal) Ioun Stone**\n\n**Source** Seekers of Secrets pg. 44\n**Aura** moderate transmutation; **CL** 12th\n**Slot** none; **Price** 24,000 gp; **Weight** —\n**Description**\nThis stone grants you a +2 enhancement bonus to Intelligence. The bonuses from multiple crimson spheres stack (up to a maximum of a +6 enhancement bonus to Intelligence).\n**Resonance**\n+1 competence bonus on single Knowledge\nskill (chosen by the stone’s creator).\n**Construction**\n**Requirements** Craft Wondrous Item, fox’s cunning, creator must be 12th level; **Cost** 12,000 gp\n\n**Crimson Sphere (Flawed) Ioun Stone**\n\n**Source** Seekers of Secrets pg. 47\n**Aura** moderate transmutation; **CL** 12th\n**Slot** none; **Price** 16,000 gp; **Weight** —\n**Description**\nThis stone grants a +2 enhancement bonus to Intelligence per stone, stacking up to +4 total. These stones do not stack with non-flawed crimson sphere ioun stones.\n**Resonance**\n+1 competence bonus on single Knowledge\nskill (chosen by the stone’s creator).\n**Construction**\n**Requirements** Craft Wondrous Item, fox’s cunning, creator must be 12th level; **Cost** 8,000 gp\n\n**Crimson Sphere (Cracked) Ioun Stone**\n\n**Source** Seekers of Secrets pg. 46\n**Aura** moderate transmutation; **CL** 12th\n**Slot** none; **Price** 12,000 gp; **Weight** —\n**Description**\nIndividually these have no effect; when used in pairs, each pair grants a +2 enhancement bonus to Intelligence. The bonuses from multiple crimson spheres (cracked or otherwise) stack, up to a maximum of a +6 enhancement bonus.\n**Resonance**\n+1 competence bonus on single Knowledge\nskill (chosen by the stone’s creator).\n**Construction**\n**Requirements** Craft Wondrous Item, fox’s cunning, creator must be 12th level; **Cost** 6,000 gp\n",
+ "facts": {
+  "price": "24,000 gp",
+  "weight": "—",
+  "aura": "moderate transmutation",
+  "cl": "12th",
+  "slot": "none",
+  "requirements": "Craft Wondrous Item, fox’s cunning, creator must be 12th level",
+  "cost": "12,000 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "item": {
+    "grade": "normal"
+   },
+   "name": "Crimson Sphere Ioun Stone (normal)",
+   "price": 24000
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "weight": 0,
+  "slot": "slotless",
+  "casterLevel": 12,
+  "aura": "moderate transmutation",
+  "grades": {
+   "normal": {
+    "price": 24000,
+    "weight": 0
+   },
+   "flawed": {
+    "price": 16000,
+    "weight": 0
+   },
+   "cracked": {
+    "price": 12000,
+    "weight": 0
+   }
+  },
+  "features": [
+   {
+    "name": "Crimson Sphere Ioun Stone",
+    "description": "This stone grants you a +2 enhancement bonus to Intelligence. The bonuses from multiple crimson spheres stack (up to a maximum of a +6 enhancement bonus to Intelligence).\n**Resonance**\n+1 competence bonus on single Knowledge\nskill (chosen by the stone’s creator).",
+    "adjustments": {
+     "abilityScores.int": {
+      "value": 2,
+      "type": "enhancement"
+     },
+     "specialQuality": {
+      "name": "Resonance",
+      "description": "in a wayfinder: +1 competence on its Knowledge",
+      "active": false,
+      "adjustments": {
+       "skills.{choice:knowledge}.value": {
+        "value": 1,
+        "type": "competence"
+       }
+      }
+     }
+    },
+    "descriptionOnly": "no path: several stack up to +6, which the sheet does not add (one bonus of a type)"
+   }
+  ]
+ }
+}

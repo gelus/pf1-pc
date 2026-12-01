@@ -1,0 +1,54 @@
+{
+ "Ohalia's Horn": {
+  "data": {
+   "features": [
+    {
+     "name": "Ohalia's Horn",
+     "description": "The bell of this slightly curved horn resembles the head of a roaring lioness. The horn functions in many ways like a horn of valhalla, but while held in one hand, the wielder gains the benefits of deathwatch. Once per year when the wielder sounds the horn, she can summon one sleipnir with a saddle for 1 hour in place of summoning the barbarians. The sleipnir willingly serves as a mount or combatant.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a horn of valhalla; deathwatch while held; a sleipnir once a year"
+    }
+   ]
+  }
+ },
+ "Seeking Lens": {
+  "data": {
+   "features": [
+    {
+     "name": "Seeking Lens",
+     "description": "This telescope is adjustable as a full-round action, allowing magnifications anywhere from ×2 to ×250. The user gains a +5 competence bonus on Knowledge (geography) and Perception checks when using the device to study planets, stars, and other celestial bodies.\n\nAs a full-round action, the user can press the two lenses together, compressing the device to a small assayer’s lens small enough to occupy the eyes slot. In this form, the lens grants a +5 competence bonus on Appraise checks, Perception checks, and Survival checks to follow tracks. Once per week, after studying the possessions or tracks of a creature, the wearer may designate that creature as his quarry. This functions as the ranger’s quarry ability. If the wearer already has the quarry ability, the lens instead allows him to designate a creature as his quarry even if it is not one of his favored enemies.",
+     "adjustments": {
+      "skills.knowledge.subSkills.geography.value[celestial bodies]": {
+       "value": 5,
+       "type": "competence"
+      },
+      "skills.perception.value[celestial bodies]": {
+       "value": 5,
+       "type": "competence"
+      },
+      "specialQuality": {
+       "name": "Seeking Lens (lens)",
+       "description": "compressed as a lens: +5 competence on Appraise, Perception and Survival to follow tracks",
+       "active": false,
+       "adjustments": {
+        "skills.appraise.value": {
+         "value": 5,
+         "type": "competence"
+        },
+        "skills.perception.value": {
+         "value": 5,
+         "type": "competence"
+        },
+        "skills.survival.value[follow tracks]": {
+         "value": 5,
+         "type": "competence"
+        }
+       }
+      }
+     },
+     "descriptionOnly": "no path: quarry once a week"
+    }
+   ]
+  }
+ }
+}

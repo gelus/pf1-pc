@@ -1,0 +1,110 @@
+{
+ "Elixir of the Peaks": {
+  "data": {
+   "features": [
+    {
+     "name": "Elixir of the Peaks",
+     "description": "When imbibed, an elixir of the peaks gives the user the ability to scale and survive in mountainous terrain with great skill. The imbiber is treated as if acclimated to all high altitudes lower than a death zone, and gains a +2 competence bonus on all Survival checks made at elevations of above 5,000 feet. She also gains a +10 competence bonus on Climb checks and Survival checks in mountainous terrain (these bonuses stack with the altitude-based bonus above). Finally, the imbiber gains the benefits of an endure elements spell. The effects of this elixir wear off after 8 hours.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Elixir of the Peaks",
+       "description": "for 8 hours: +2 competence on Survival above 5,000 feet; +10 competence on Climb and Survival in mountains",
+       "active": false,
+       "adjustments": {
+        "skills.survival.value[high altitude]": {
+         "value": 2,
+         "type": "competence"
+        },
+        "skills.climb.value[mountainous terrain]": {
+         "value": 10,
+         "type": "competence"
+        },
+        "skills.survival.value[mountainous terrain]": {
+         "value": 10,
+         "type": "competence"
+        }
+       }
+      }
+     },
+     "descriptionOnly": "no path: acclimated to high altitude; endure elements"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Robe of Runes": {
+  "data": {
+   "features": [
+    {
+     "name": "Robe of Runes",
+     "description": "This robe is made of crimson silk and emblazoned with dozens of spindly Thassilonian runes, each symbolizing a different type of magical effect or syllable of power. Though favored by wizards, this robe can provide some benefit to any spellcasting creature. While worn, it grants a +4 enhancement bonus to Intelligence and allows the wearer to recall, as a free action, up to four levels of spells per day that he had prepared and then cast. Each time a spell is recalled and prepared again in this manner, the sudden rush of magical energy infuses the wearer with power. For 1 round after recalling a spell, the wearer’s spell save DCs and attack rolls made with spells gain a +2 enhancement bonus.",
+     "adjustments": {
+      "abilityScores.int": {
+       "value": 4,
+       "type": "enhancement"
+      },
+      "specialQuality": {
+       "name": "Robe of Runes (recall)",
+       "description": "recall a cast spell; for 1 round, +2 enhancement to its spell DCs and spell attack rolls",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 4,
+        "current": 4,
+        "per": "day",
+        "label": "spell levels"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the +2 to spell DCs and attack rolls with spells for the round after a recall"
+    }
+   ]
+  }
+ },
+ "Robes of Xin-Shalast": {
+  "data": {
+   "features": [
+    {
+     "name": "Robes of Xin-Shalast",
+     "description": "The traditional robes of the runelord of greed are known as the robes of Xin-Shalast. Rarely, a runelord would grant a favored apprentice a set of these robes. Woven of the finest of silks and accented with precious gemstones and gold, the robes are surprisingly light and easy to move in. Robes of Xin-Shalast aid and accentuate their wearer’s spellcasting ability. They grant a +6 armor bonus and spell resistance 24, but also cause the wearer to cast all spells at +1 caster level. Two of the robe’s pockets function as handy haversacks. The wearer of these robes is immune to the effects of the occluding field that surrounds the Spires of Xin-Shalast, and can exist comfortably in all high altitudes, including within the death zone at altitudes of 26,000 feet and higher.",
+     "adjustments": {
+      "ac": {
+       "value": 6,
+       "type": "armor"
+      },
+      "spellResistance": 24,
+      "spells.*.casterLevel": 1
+     },
+     "descriptionOnly": "no path: two handy haversack pockets; immune to the occluding field of Xin-Shalast and comfortable at any altitude"
+    }
+   ]
+  }
+ },
+ "Sihedron Medallion": {
+  "data": {
+   "features": [
+    {
+     "name": "Sihedron Medallion",
+     "description": "This medallion hangs on a leather cord, a silver disc inscribed with the Sihedron. These medallions were given to favored agents of the runelords; the medallions granted some minor benefits to the wearers, but also allowed the runelords to use the wearer as proxies. By concentrating on a scrying device (such as a runewell), a runelord can sense the world through the Sihedron medallion wearer’s senses, and could speak through her voice—provided the runelord knows of the existence of the medallion and the fact that it is being worn. Thus, Karzoug cannot use the medallion while it’s worn by Nualia in Chapter One, as she is unknown to him, but once the PCs come to his attention later in the campaign, that may well change. See page 324 for more details on the ramifications of wearing a Sihedron medallion in Xin-Shalast.\n\nWhile worn, a Sihedron medallion grants its wearer a +1 resistance bonus on all saving throws. Once per day, as a free action, it may be commanded to bestow the effects of false life on the wearer. Placed on the neck of a dead body, a Sihedron medallion preserves the body indefinitely via a gentle repose effect.",
+     "adjustments": {
+      "savingThrowBonus": {
+       "value": 1,
+       "type": "resistance"
+      }
+     },
+     "descriptionOnly": "gentle repose on a dead body wearing it; a runelord may see through its wearer",
+     "sla": {
+      "spells": [
+       {
+        "name": "False Life",
+        "uses": 1
+       }
+      ],
+      "casterLevel": 5,
+      "ability": "cha"
+     }
+    }
+   ]
+  }
+ }
+}

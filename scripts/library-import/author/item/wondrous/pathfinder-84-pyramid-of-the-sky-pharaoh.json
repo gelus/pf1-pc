@@ -1,0 +1,127 @@
+{
+ "Canopic Jar of Unlife": {},
+ "Cartouche of Distinctive Warding": {
+  "data": {
+   "features": [
+    {
+     "name": "Cartouche of Distinctive Warding",
+     "description": "This winged, golden cartouche hangs on a leather thong beaded with semiprecious stones. Normally, a cartouche of distinctive warding functions as a ring of protection +1 and allows the wearer to use shield two times per day. Once per day, the wearer can write the name of a specific individual in Ancient Osiriani hieroglyphs on the cartouche (the name must be the person’s true name, not an alias, nickname, or title). This causes the cartouche’s regular powers to go dormant, but for the next hour the wearer is protected against the inscribed individual in three ways:\n- The wearer gains a +2 deflection bonus to AC against all attacks made by the inscribed individual (including physical attacks, and magic items and spells that require attack rolls).\n- The wearer gains a +2 bonus on all saving throws against spells and effects cast or created by the inscribed individual.\n- The wearer gains a +2 bonus on opposed skill checks against the inscribed individual. At the end of 1 hour, the inscribed name fades, and the cartouche loses all its powers for 23 hours. Note that the actions of the inscribed individual’s allies (including minions or summoned creatures) are not subject to the cartouche’s power.",
+     "adjustments": {
+      "ac": {
+       "value": 1,
+       "type": "deflection"
+      },
+      "specialQuality": {
+       "name": "Cartouche of Distinctive Warding (inscribed)",
+       "description": "an inscribed name: for 1 hour, +2 deflection to AC, +2 on saves and +2 on opposed skill checks against that individual",
+       "active": false,
+       "adjustments": {
+        "ac[the inscribed individual]": {
+         "value": 2,
+         "type": "deflection"
+        },
+        "savingThrowBonus[the inscribed individual]": 2
+       },
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "its +2 on opposed skill checks against the inscribed individual; as a ring of protection +1; dormant for an hour and powerless 23 hours more after a name is inscribed",
+     "sla": {
+      "spells": [
+       {
+        "name": "Shield",
+        "uses": 2
+       }
+      ],
+      "casterLevel": 11,
+      "ability": "cha"
+     }
+    }
+   ]
+  }
+ },
+ "Chariot of the Conqueror": {
+  "data": {
+   "features": [
+    {
+     "name": "Chariot of the Conqueror",
+     "description": "This fantastic vehicle was fashioned specifically for General Tawaret, who rode it into battle throughout her military career. The chariot of the conqueror is a light chariot pulled by a team of two ghostly manticores controlled by beaded reigns. The manticores can only draw the chariot; they cannot attack or otherwise act. The chariot’s statistics are **Hardness** 10, **hp** 180, **Base Save** +2, **Maximum Speed** 200 ft., fly 200 ft. (perfect); **Acceleration** 100 ft., fly 100 ft.; all other statistics conform to those of a standard light chariot (Pathfinder RPG Ultimate Combat 181).\n\nThe chariot of the conqueror treats all terrain as normal, including water—the vehicle glides smoothly over liquid as though it were pavement—and can even fly. On command, the chariot can drive itself for up to 1 hour with a +20 bonus on drive checks, following the driver’s verbal orders. Otherwise, the driver must attempt driving checks to control the ghostly steeds drawing the chariot as normal (Ultimate Combat 170).\n\nThe chariot of the conqueror can carry up to two Medium creatures: one driver and one passenger. Creatures riding in the chariot gain a +4 cover bonus to AC. Passengers balance perfectly while riding in the vehicle, even if it’s moving sideways or upside down, making it a perfect platform for archers or others making ranged attacks. Damage to the chariot can be magically repaired, but if reduced to 0 hit points, it’s destroyed.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a vehicle of its own: hardness 10, 180 hit points, base save +2, speed and fly 200 feet, drives itself with +20 for an hour, +4 cover to AC for its riders"
+    }
+   ]
+  }
+ },
+ "Khepresh of Refuge": {
+  "data": {
+   "features": [
+    {
+     "name": "Khepresh of Refuge",
+     "description": "This traditional Osirian crown—known as a khepresh, or “war crown”—made of hardened blue leather and adorned with discs of blue-tinted electrum and a rearing, hooded cobra of gold, was crafted specifically for the Sky Pharaoh Hakotep I. The khepresh of refuge grants its wearer a +3 deflection bonus to AC and fire resistance 10. In addition, the crown has 3 charges per day. When struck by a critical hit or sneak attack, the wearer can spend 1 charge as an immediate action to negate the critical hit or sneak attack (as the fortification armor special ability, but without requiring a roll). The damage is instead rolled normally. Alternatively, the wearer can spend 1 charge as an immediate action to reroll a failed saving throw. He must take the result of the reroll, even if it’s worse.",
+     "adjustments": {
+      "ac": {
+       "value": 3,
+       "type": "deflection"
+      },
+      "energyResistance.fire": 10,
+      "specialQuality": {
+       "name": "Khepresh of Refuge (charges)",
+       "description": "negate a critical hit or sneak attack, or reroll a failed save",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 3,
+        "current": 3,
+        "per": "day",
+        "label": "charges"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "Scarab of Khepri": {
+  "data": {
+   "features": [
+    {
+     "name": "Scarab of Khepri",
+     "description": "This small, blue figurine is fashioned in the likeness of a scarab beetle, the sacred animal of Khepri, the Ancient Osirian god of freedom, the rising sun, and work. Once per day, the bearer of the scarab can speak with vermin as if using speak with animals, though the information obtained is very limited. If the bearer has the wild empathy class feature, she may use it to influence vermin as easily as she influences animals. Once per day, the bearer can cast summon swarm to summon a swarm of scarab beetles (treat as a spider swarm, but instead of poison, the swarm causes filth fever).",
+     "adjustments": {},
+     "descriptionOnly": "speak with animals only with vermin; summon swarm only of scarabs; wild empathy with vermin",
+     "sla": {
+      "spells": [
+       {
+        "name": "Speak with Animals",
+        "uses": 1
+       },
+       {
+        "name": "Summon Swarm",
+        "uses": 1
+       }
+      ],
+      "casterLevel": 5,
+      "ability": "wis"
+     }
+    }
+   ]
+  }
+ },
+ "Sovereign Shabti": {
+  "data": {
+   "features": [
+    {
+     "name": "Sovereign Shabti",
+     "description": "During its creation, a sovereign shabti is bound to a single member of royalty who willingly donates 3 drops of her blood and writes her own name upon a strip of parchment. These are placed within a hollow figurine typically made of gold, jade, or gemstone that, when completed, has hardness 5 and 5 hit points.\n\nIf the sovereign shabti still exists when the bound individual dies, its magic takes effect. The figurine’s power speeds the spirit along the River of Souls, assuring it safely reaches the Boneyard. The soul is judged 2d12 hours after dying, at which point the figurine expels its power to create a new being, a living 1st-level shabti duplicate of the bound individual. If the soul was condemned to torment or labor, the shabti goes in its place—the bound individual’s spirit traveling to some favorable corner of a plane matching her alignment. If the soul was to be rewarded, the shabti appears on to the fringes of Axis. Once the shabti has been created, the bound individual cannot be returned to life by any means short of divine intervention. The sovereign shabti—which does not travel with the bound soul—crumbles as soon as it creates a shabti.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a shabti made at its royal's death; hardness 5, 5 hit points"
+    }
+   ]
+  }
+ }
+}

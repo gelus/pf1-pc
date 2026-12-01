@@ -1,0 +1,85 @@
+{
+ "Hyperboreal Robe": {
+  "data": {
+   "features": [
+    {
+     "name": "Hyperboreal Robe",
+     "description": "This beautiful robe is fashioned from fine blue silk embroidered with silver thread, and trimmed with owl feathers and tiny shards of crystal. The robe grants its wearer a +2 resistance bonus on all saving throws. In addition, the flesh of the robe’s wearer becomes searing cold to the touch. Anyone who strikes the wearer with an unarmed strike, a touch attack, or a natural weapon takes 1d6 points of cold damage. The wearer can activate or deactivate this ability as a free action.",
+     "adjustments": {
+      "savingThrowBonus": {
+       "value": 2,
+       "type": "resistance"
+      }
+     },
+     "descriptionOnly": "no path: 1d6 cold to creatures striking it unarmed, by touch or with natural weapons"
+    }
+   ]
+  }
+ },
+ "Insidious Bear Trap": {
+  "data": {
+   "features": [
+    {
+     "name": "Insidious Bear Trap",
+     "description": "This bear trap looks no different from any other ordinary bear trap (Pathfinder RPG Ultimate Equipment 76), but it has several additional magical abilities. On command, an insidious bear trap snaps shut, opens to release a trapped creature, or resets itself. The trap can also be set to ignore a creature that speaks a password (designated by the person setting the trap), thus preventing the trap from triggering when the creature enters the trap’s location. In addition, the person setting the trap can effortlessly insert and withdraw the spike designed to secure the trap into the ground or even stone.\n\nOnce per day, an insidious bear trap can be commanded to turn invisible for up to 5 hours or until triggered. While invisible, the insidious bear trap is virtually impossible to spot or disable (+40 to the DCs for Perception and Disable Device checks), though the person who set the trap can still see it. The trap receives no bonus on its melee attack roll. If a target of the trap has the trap sense class ability, it retains those bonuses to avoid the trap’s attack. Additionally, once per day, an insidious bear trap can also be set to emit an audible alarm or mental ping, as per the alarm spell, when it is triggered.",
+     "adjustments": {},
+     "descriptionOnly": "no path: invisible for 5 hours once a day (+40 to the DCs to find and disable it); alarm once a day"
+    }
+   ]
+  }
+ },
+ "Rimepelt": {
+  "data": {
+   "features": [
+    {
+     "name": "Rimepelt",
+     "description": "This snow-white fur pelt of a winter wolf can be worn over the shoulders as a cloak. The pelt functions as furs, granting its wearer a +2 bonus on Fortitude saves to resist cold weather. The wearer can, as a standard action, transform into a Large winter wolf as if using beast shape IV. In certain special locations where winter wolves have the ability to take human form, such as the Howlings district of Whitethrone or the town of Redtooth, the wearer of a rimepelt in wolf form can take human form as winter wolves do, appearing as a whitehaired, blue-eyed human. In either wolf or human form, the wearer of a rimepelt smells like a winter wolf to other winter wolves and creatures with the scent ability. When the wearer returns to his normal form, or after 2 hours have elapsed, the rimepelt becomes a mundane winter wolf pelt.\n\nVery rarely, a properly skinned winter wolf pelt manifests the properties of a rimepelt without requiring additional enchantment. A winter wolf whose pelt has such potential usually manifests some telltale physical attribute, such as heterochromatic eyes. Creating a rimepelt from such a rare creature requires a successful DC 25 Profession (hunter) or Survival check. Taking 20 is not allowed in this situation, and a failed check results in the pelt being utterly ruined for any use.",
+     "adjustments": {
+      "saves.fort[cold weather]": 2,
+      "specialQuality": {
+       "name": "Rimepelt",
+       "description": "beast shape IV as a Large winter wolf, up to 2 hours, after which it is mundane",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "none",
+        "label": "uses"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "Ushanka of the Northlands": {
+  "data": {
+   "features": [
+    {
+     "name": "Ushanka of the Northlands",
+     "description": "This large, furry hat is sewn from the thick pelt of an animal native to the frozen north, and has earflaps that can be pulled down or folded up over the crown of the hat. When worn, an ushanka of the northlands grants its wearer a +2 resistance bonus on saving throws against cold effects and a +5 competence bonus on Survival checks. When the earflaps are pulled down, the wearer gains a +2 bonus on saving throws against sonic effects, but also takes a –2 penalty on Perception checks made to hear. Pulling the earflaps down is a move action.",
+     "adjustments": {
+      "savingThrowBonus[cold]": {
+       "value": 2,
+       "type": "resistance"
+      },
+      "skills.survival.value": {
+       "value": 5,
+       "type": "competence"
+      },
+      "specialQuality": {
+       "name": "Ushanka of the Northlands (earflaps down)",
+       "description": "+2 on saves against sonic effects, -2 on Perception to hear",
+       "active": false,
+       "adjustments": {
+        "savingThrowBonus[sonic]": 2,
+        "skills.perception.value[hearing]": -2
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "id": "item/wondrous/plumed-mantle",
+ "kind": "item",
+ "name": "Plumed Mantle",
+ "source": {
+  "book": "pathfinder-34-blood-for-blood",
+  "page": "69",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Plumed%20Mantle"
+ },
+ "schemaVersion": 1,
+ "text": "**Plumed Mantle**\n\n**Source** Pathfinder #34: Blood for Blood pg. 69\n**Aura** moderate transmutation; **CL** 6th\n**Slot** shoulders; **Price** 39,550 gp; **Weight** —\n**Description**\nThis simple woolen cloak is trimmed across the shoulders with the feathers of eagles and other raptors, and permits the user to fly (as the spell) for a total of 30 minutes each day. These 30 minutes need not be consecutive, but each use of this ability that lasts for fewer than 5 minutes reduces the daily limit by 5 minutes. While flying under the power of the plumed mantle, the wearer has a +2 bonus on Fly checks, in addition to any bonuses from speed or maneuverability.\n\nIn addition to its powers of flight, the plumed mantle protects its wearer with a continuous feather fall effect, and makes him appear as a golden eagle to viewers on the ground. The wearer can suppress either effect by force of will as a free action.\n\nWhile at a height greater than 40 feet, the wearer of the plumed mantle receives a +2 competence bonus on Perception checks involving vision or sight.\n**Construction**\n**Requirements** Craft Wondrous Item, feather fall, fly, minor image; **Cost** 19,775 gp\n",
+ "facts": {
+  "price": "39,550 gp",
+  "weight": "—",
+  "aura": "moderate transmutation",
+  "cl": "6th",
+  "slot": "shoulders",
+  "requirements": "Craft Wondrous Item, feather fall, fly, minor image",
+  "cost": "19,775 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Plumed Mantle",
+   "price": 39550.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 39550,
+  "weight": 0,
+  "slot": "shoulders",
+  "casterLevel": 6,
+  "aura": "moderate transmutation",
+  "features": [
+   {
+    "name": "Plumed Mantle",
+    "description": "This simple woolen cloak is trimmed across the shoulders with the feathers of eagles and other raptors, and permits the user to fly (as the spell) for a total of 30 minutes each day. These 30 minutes need not be consecutive, but each use of this ability that lasts for fewer than 5 minutes reduces the daily limit by 5 minutes. While flying under the power of the plumed mantle, the wearer has a +2 bonus on Fly checks, in addition to any bonuses from speed or maneuverability.\n\nIn addition to its powers of flight, the plumed mantle protects its wearer with a continuous feather fall effect, and makes him appear as a golden eagle to viewers on the ground. The wearer can suppress either effect by force of will as a free action.\n\nWhile at a height greater than 40 feet, the wearer of the plumed mantle receives a +2 competence bonus on Perception checks involving vision or sight.",
+    "adjustments": {
+     "skills.perception.value[sight from high above]": {
+      "value": 2,
+      "type": "competence"
+     },
+     "specialQuality": {
+      "name": "Plumed Mantle (fly)",
+      "description": "fly, with +2 on Fly checks",
+      "active": false,
+      "adjustments": {
+       "skills.fly.value": 2
+      },
+      "charges": {
+       "total": 30,
+       "current": 30,
+       "per": "day",
+       "label": "minutes"
+      }
+     }
+    },
+    "descriptionOnly": "no path: the fly spell's speed and maneuverability are the spell's; feather fall; its Perception bonus only above 40 feet"
+   }
+  ]
+ }
+}

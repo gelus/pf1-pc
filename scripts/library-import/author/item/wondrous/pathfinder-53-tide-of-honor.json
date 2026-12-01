@@ -1,0 +1,69 @@
+{
+ "Chon Chon Elixir": {
+  "data": {
+   "features": [
+    {
+     "name": "Chon Chon Elixir",
+     "description": "When a humanoid imbibes this foul-tasting green fluid, its ears grow to 10 times their size, and its head separates from its body. This effect is similar to beast shape II, shifting the drinker’s consciousness into a Tiny form cosmetically similar to that of a chon chon, with the same powers of flight, constant detect magic sight, and +4 racial bonus on Perception checks made to listen, but lacking the creature’s acid spit or jabber abilities. The duration of this transformation proves highly unpredictable, though. The GM should roll on the following chart to determine how long the effect lasts.\n\n| **d%** | **Duration of Transformation**\n| 1 | 1 minute\n| 2–25 | 1d10 minutes\n| 26–50 | 6d10 minutes\n| 51–75 | 1 hour\n| 76–80 | 1d10 hours\n| 81–85 | 6d10 hours\n| 86–90 | 1 day\n| 91–95 | 1d6 days\n| 96–99 | 1 week\n| 100 | Permanent\n\nThe transformation can be ended prematurely by remove curse—dispel magic has no effect. However, when the effect ends, the drinker’s head immediately returns to normal. If the head is not within 5 feet of its body when the elixir’s duration expires, the creature is slain immediately. The drinker knows when the elixir’s effects will end 1 minute before they do so (no earlier). If the drinker’s body is harmed or destroyed while its head is elsewhere, it takes that damage as soon as it reunites with its body, or is slain if its body has been destroyed. Until the elixir’s duration ends, the drinker can only reattach its head to its body through the use of remove curse. The drinker’s body is considered helpless while the head is unattached.",
+     "adjustments": {},
+     "descriptionOnly": "no path: beast shape II as a chon chon's head (+4 racial on Perception to listen), for a duration rolled at the table"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Karyukai Tea Set": {
+  "data": {
+   "features": [
+    {
+     "name": "Karyukai Tea Set",
+     "description": "This tea set includes an array of utensils, painted with pictures of willows and flowers, used in traditional tea ceremonies: a small teapot, three bowls of various sizes and shapes, six cups, bamboo utensils (a ladle, a scoop, and a whisk), and several smaller containers, all stored in a wooden box. Once per day, a user can spend 1 hour performing a tea ceremony with the tea set. At the end of this time, the user must make a Diplomacy check. The tea used in the ceremony must be green tea of exceptional quality (worth a minimum of 10 gp per dose) or the user takes a –4 penalty on her Diplomacy roll to perform the ceremony. Up to six creatures (including the user) can drink the tea brewed during the ceremony. The tea’s aroma arouses a sense of serenity in those who drink it, as they receive an impression of the sights, sounds, and smells of a blooming willow grove at sunset. The result of the user’s Diplomacy check determines the effects of the tea on those who drink it.\n- 10 or less: No effect.\n- 11–15: The drinker gains a +4 morale bonus on saving throws against poison and fear effects for 12 hours.\n- 16–20: As above, and the drinker receives the benefits of neutralize poison and remove disease.\n- 21–25: As above, and the drinker receives the benefits of heroism.\n- 26 or more: As above, but the drinker receives the benefits of greater heroism instead of heroism.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Karyukai Tea Set",
+       "description": "a tea ceremony by Diplomacy for up to six drinkers: +4 morale on saves against poison and fear for 12 hours, with more at higher results",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the tea's effects by the Diplomacy result (11-15, 16-20, 21-25, 26 or more); -4 without fine tea"
+    }
+   ]
+  }
+ },
+ "Samisen of Oracular Vision": {
+  "data": {
+   "features": [
+    {
+     "name": "Samisen of Oracular Vision",
+     "description": "This elegant, long-necked samisen is crafted of cat skin stretched over a wooden frame. The samisen’s three silken strings are magically keyed to the past, present, and future. A user must succeed at a DC 20 Perform (string instruments) check to play the correct tune and cast one of the following spell effects: legend lore (using the string of the past), scrying (using the string of the present), or divination (using the string of the future). Each tune can be performed once per day, and the user must play the samisen for the required casting time of the spell effect. In the case of legend lore, if the required casting time is 1 or more days, the user needs to play for just 1 hour. As a masterwork samisen, the samisen of oracular vision provides a +2 circumstance bonus on all Perform checks using the instrument (including Perform checks to use its abilities).",
+     "adjustments": {
+      "skills.perform.subSkills.string instruments.value[played on the samisen]": {
+       "value": 2,
+       "type": "circumstance"
+      },
+      "specialQuality": {
+       "name": "Samisen of Oracular Vision",
+       "description": "legend lore, scrying or divination with DC 20 Perform (string instruments), each once a day",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 3,
+        "current": 3,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the tune is picked in play as it is played"
+    }
+   ]
+  }
+ }
+}

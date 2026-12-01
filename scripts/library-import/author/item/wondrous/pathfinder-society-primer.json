@@ -1,0 +1,412 @@
+{
+ "Agate Ellipsoid Ioun Stone": {
+  "data": {
+   "features": [
+    {
+     "name": "Agate Ellipsoid Ioun Stone",
+     "description": "This stone grants you a single use of the\naugury spell with a 100% success rate. The\nstone must have been orbiting your head for\nat least 24 hours before it can be activated in\nsuch a way, which you can do with a thought\nas a free action. The stone instantly returns an\nanswer of “weal,” “woe,” “weal and woe,” or “nothing.” After\nbeing used in this manner, the stone loses all magical power\nand becomes a dull gray ioun stone.\n**Resonance**\nIncreases the caster level of divination\nspells by 1.",
+     "adjustments": {
+      "specialQuality": [
+       {
+        "name": "Agate Ellipsoid Ioun Stone",
+        "description": "augury with a 100% success rate, after which it is dull gray",
+        "active": false,
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "none",
+         "label": "uses"
+        }
+       },
+       {
+        "name": "Resonance",
+        "description": "+1 caster level for divination spells in a wayfinder",
+        "active": false,
+        "adjustments": {}
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its resonance's +1 caster level is for divination spells alone"
+    }
+   ]
+  }
+ },
+ "Amethyst Pyramid Ioun Stone": {
+  "data": {
+   "features": [
+    {
+     "name": "Amethyst Pyramid Ioun Stone",
+     "description": "This stone grants you the ability to pass\nundetected before undead as if under\nthe effects of a hide from undead spell.\nUnintelligent undead automatically can’t see\nyou, and intelligent undead receive a single DC\n12 Will save to notice you despite the stone’s effects. If you attempt\nto channel positive energy, turn or command undead, touch an\nundead creature, or attack any creature (even with a spell), the\nstone’s effects are negated for 1 hour.\n**Resonance**\n+2 circumstance bonus on Stealth\nchecks against undead.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Resonance",
+       "description": "+2 circumstance on Stealth against undead in a wayfinder",
+       "active": false,
+       "adjustments": {
+        "skills.stealth.value[undead]": {
+         "value": 2,
+         "type": "circumstance"
+        }
+       }
+      }
+     },
+     "descriptionOnly": "no path: hide from undead (DC 12 Will for intelligent undead)"
+    }
+   ]
+  }
+ },
+ "Book Thief's Satchel": {},
+ "Contingent Wayfinder": {
+  "data": {
+   "features": [
+    {
+     "name": "Contingent Wayfinder",
+     "description": "This wayfinder is constructed of\ndelicate ivory. Its face constantly\nreshapes to form a relief of its bearer,\nand is capable of changing as quickly as\ntwo creatures can pass the wayfinder\nback and forth. The socket in which an\nioun stone could normally be placed is\ninstead filled with a permanently fixed\ngem that functions as a ring of minor\nspell storing. After wielding this wayfinder for 24 hours,\nits wielder can designate a series of conditions upon which\nthe wayfinder will cast the highest-level spell stored in the\ngem with the wearer as the spell’s target, as though it were\nusing the contingency spell. For example, the wielder of a\ncontingent wayfinder could place a cure moderate wounds\nspell in the wayfinder’s gem, then specify that if she ever\nfalls unconscious because of lethal damage, the spell must\nbe cast on her.\n\nOnce used in such a manner, the wayfinder requires 1 month to\nrecharge its contingency effect, though a new spell can be cast into\nthe enclosed gem at any time during this period. If the conditions\nof the contingency effect are not met within 1 week of when they\nwere assigned, the user can change the conditions, though the\nspell stored in the gem can’t be changed until it has been cast.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a ring of minor spell storing in its gem; its highest stored spell cast on its wielder as contingency, then a month to recharge"
+    }
+   ]
+  }
+ },
+ "Gold Nodule Ioun Stone": {
+  "data": {
+   "features": [
+    {
+     "name": "Ioun Stone (Gold Nodule)",
+     "description": "This stone grants you the ability to comprehend, speak, read,\nand write a single language (chosen by the ioun stone’s creator).\n**Resonance**\n+1 bonus on saves against languagedependent\neffects.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Resonance",
+       "description": "in a wayfinder: +1 on saves against language-dependent effects",
+       "active": false,
+       "adjustments": {
+        "savingThrowBonus[language-dependent]": 1
+       }
+      }
+     },
+     "descriptionOnly": "no path: a language its creator picked, asked at the table"
+    }
+   ]
+  }
+ },
+ "Headhunter Wayfinder": {},
+ "Honeytongue Elixir": {
+  "data": {
+   "features": [
+    {
+     "name": "Honeytongue Elixir",
+     "description": "Drinking this elixir grants the imbiber a +10 bonus on Bluff checks\nmade to convince another that her words are the truth. This\nbonus lasts for 10 minutes, and doesn’t apply to any other use of the Bluff skill, such as feinting in combat, creating a diversion to\nhide, or communicating a secret message via innuendo.\n\nIf a magical effect is used against the honeytongue elixir’s\nimbiber that would detect her lies or force her to speak the\ntruth, the user of the effect must succeed at a DC 16 caster\nlevel check to compel the elixir’s imbiber to tell the truth. Failure\nmeans the effect doesn’t detect the imbiber’s lies or force her\nto tell the truth.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Honeytongue Elixir",
+       "description": "for 10 minutes, +10 on Bluff to be believed",
+       "active": false,
+       "adjustments": {
+        "skills.bluff.value[convince another her words are the truth]": 10
+       }
+      }
+     },
+     "descriptionOnly": "no path: a DC 16 caster level check for magic to detect its lies"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Hypnotic Wayfinder": {
+  "data": {
+   "features": [
+    {
+     "name": "Hypnotic Wayfinder",
+     "description": "This wayfinder has a mother-of-pearl casing with perfect swirls\nof pink and green patterns covering the face of the device. It\nhangs on an 8-inch-long silver fob chain that makes it twirl\nslightly when held aloft.\n\nIn addition to the standard functions of a wayfinder (including\nthe ability to create light), a hypnotic wayfinder can be used\nonce per day to mesmerize weak-minded creatures that can see\nit. When dangled by its fob and swung gently in a pendulumlike\nmotion, the hypnotic wayfinder seems to change colors\nas light plays off its pearlescent exterior. This replicates the\neffects of hypnotic pattern (Will DC 13 negates), centered on\nthe hypnotic wayfinder, but creates no visible light aside from\nthe illusory color-shifts on the wayfinder itself. The wayfinder’s\nwielder is immune to this effect, as are sightless creatures.\n\nWhile the effect is active, the wielder must remain stationary\nor the effect immediately ends. Otherwise, the effect lasts as\nlong as the wielder swings the wayfinder at the end of its fob\n(a standard action) and for 2 rounds thereafter.",
+     "adjustments": {
+      "specialAttack": {
+       "name": "Hypnotic Wayfinder",
+       "description": "hypnotic pattern from it (Will DC 13)",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: a wayfinder's light"
+    }
+   ]
+  }
+ },
+ "Lenses of Situational Sight": {
+  "data": {
+   "features": [
+    {
+     "name": "Lenses of Situational Sight",
+     "description": "These wire spectacles are\nfitted with several groundcrystal\nfilters on hinged arms,\nany combination of which can\nbe moved in front of or away\nfrom the lenses as a standard action (one, two, or all three lenses\nmay be positioned at the same time with one action). Each filter\ngrants a specific sense to the wearer when it is placed before\none of the lenses. Each set of filters can be used for 10 minutes\nin 1-minute increments before losing its magical properties. The\nthree sets of lenses are as follows.\n\nGreen Lenses: Grant the wearer the benefits of detect magic.\nThe wearer doesn’t need to concentrate to gain the benefits of\nthe spell as long as a source of magic remains in her line of sight\nfor the appropriate number of rounds.\n\nPink Lenses: Grant the wearer the benefits of see invisibility.\n\nPurple Lenses: Grant the wearer darkvision out to a distance\nof 60 feet. If the wearer already has darkvision, the range of\nher darkvision increases by 60 feet while she uses these filters.",
+     "adjustments": {
+      "specialQuality": [
+       {
+        "name": "Lenses of Situational Sight (green)",
+        "description": "detect magic",
+        "active": false,
+        "adjustments": {},
+        "charges": {
+         "total": 10,
+         "current": 10,
+         "per": "none",
+         "label": "minutes"
+        }
+       },
+       {
+        "name": "Lenses of Situational Sight (pink)",
+        "description": "see invisibility",
+        "active": false,
+        "adjustments": {},
+        "charges": {
+         "total": 10,
+         "current": 10,
+         "per": "none",
+         "label": "minutes"
+        }
+       },
+       {
+        "name": "Lenses of Situational Sight (purple)",
+        "description": "darkvision 60 feet (60 more for one who has it)",
+        "active": false,
+        "adjustments": {
+         "senses.darkvision": 60
+        },
+        "charges": {
+         "total": 10,
+         "current": 10,
+         "per": "none",
+         "label": "minutes"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "Magenta Prism Ioun Stone": {
+  "data": {
+   "features": [
+    {
+     "name": "Magenta Prism Ioun Stone",
+     "description": "This stone grants you a +2 enhancement bonus\nto any one ability score of your choosing. The\nselected ability score can be changed only\nonce per day at a time unique to each stone\n(typically sunrise or sunset). A stone attuned\nto a specific ability score maintains that attunement until\nchanged at the specified time of day, regardless of how long\nit has remained unused or how many times it changes hands.\n**Resonance**\n+1 bonus on one saving throw not\nmodified by the ability score the stone is currently\nattuned to (chosen at the same time as the ability score).",
+     "adjustments": {
+      "abilityScores.{choice:ability}": {
+       "value": 2,
+       "type": "enhancement"
+      },
+      "specialQuality": {
+       "name": "Resonance",
+       "description": "in a wayfinder: +1 on one save its ability does not modify",
+       "active": false,
+       "adjustments": {
+        "saves.{choice:save}": 1
+       }
+      }
+     },
+     "descriptionOnly": "no path: the ability (and its resonance's save) changed once a day at its own hour"
+    }
+   ]
+  }
+ },
+ "Noisemaker Wayfinder": {
+  "data": {
+   "features": [
+    {
+     "name": "Noisemaker Wayfinder",
+     "description": "This decorative wayfinder appears to be made of gold, and\nits face is marked with white and silver motifs of roosters.\nWhenever the wielder of a noisemaker wayfinder falls asleep,\nthe roosters decorating the wayfinder change to crescent moons.\nWhenever a Tiny or larger creature comes within 20 feet of the\nwayfinder’s bearer while she is asleep and this magic item is\non her person, the noisemaker wayfinder immediately begins\nvibrating, buzzing, and ringing loudly as long as there is a clear\nline of effect between the wayfinder’s bearer and the triggering\ncreature. The sound from this effect easily travels 60 feet, as the\naudible alarm version of the alarm spell. A creature that speaks\nthe password (determined by the wielder and assigned to the\nwayfinder before she falls asleep) does not set off the alarm.\n\nWhen the wayfinder’s alarm is triggered, the violent motion of\nthe noisemaker wayfinder continues until the wielder presses a\nbutton on the side of the device. If the wielder of a noisemaker\nwayfinder is affected by a magical sleep effect (such as that\ncaused by a sleep spell) and the alarm is triggered, the constant\nbuzzing and vibration of the wayfinder allows the wielder to\nattempt a saving throw each round at the end of her turn to\nend the sleep effect and gives her a +2 circumstance bonus on\nsuch saves. Other sleeping creatures within hearing range of the\nwayfinder wake up from normal sleep, but not magical sleep. The\nbearer of a noisemaker wayfinder may disable its audible alarm\nfunction at will by pressing down on the compass needle.",
+     "adjustments": {
+      "savingThrowBonus[magical sleep when its alarm sounds]": {
+       "value": 2,
+       "type": "circumstance"
+      }
+     },
+     "descriptionOnly": "no path: an alarm while it sleeps"
+    }
+   ]
+  }
+ },
+ "Pale Orange Rhomboid Ioun Stone": {
+  "data": {
+   "features": [
+    {
+     "name": "Ioun Stone (Pale Orange Rhomboid)",
+     "description": "This stone absorbs your soul as the magic jar spell immediately\nprior to your death. You can’t transfer your soul from the ioun stone\nreceptacle to another creature’s body, and are, for all intents and\npurposes, dead. While your soul is in the ioun stone, you can sense\nany life forces within 120 feet as though you were placed in a\nmagic jar. At any point within 12 hours of your soul’s transfer into\nthe pale orange rhombus ioun stone, you can return to your body\nas long as it is within 120 feet of the ioun stone. Upon returning\nto your body, you are unconscious and dying with a number of\nnegative hit points equal to your Constitution score minus 1. If you\nfail to stabilize and aren’t healed after 1 turn, you die and your soul\nis not absorbed by the ioun stone. Your soul can be absorbed into\na pale orange rhombus ioun stone only once per 24-hour period.\n**Resonance**\nA soul held within the stone\ncan remain there indefinitely as long as the wayfinder\nremains on the soul’s original body. If the wayfinder is\nremoved from the body, the ioun stone’s resonant power is\nsuppressed until the wayfinder is replaced.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its soul held as magic jar at death, back to its body within 12 hours at negative hit points of its Con minus 1"
+    }
+   ]
+  }
+ },
+ "Pathfinder Greatcoat": {
+  "data": {
+   "features": [
+    {
+     "name": "Pathfinder Greatcoat",
+     "description": "This long, double-breasted jacket is sewn from durable, dun-colored\ncanvas with a removable liner to keep its wearer comfortable in\na wide range of temperatures. Anyone wearing the coat notes\nmany small cloth patches of various shapes. Only the wearer of\nthe robe can see these patches, recognize them for the items they\nbecome, and detach them. One patch can be detached each round.\nDetaching a patch causes it to become an actual item, as indicated\nbelow. A Pathfinder greatcoat has each of the following patches\n(unless noted otherwise, the coat has only one of each patch):\n\n- 10 days of trail rations and five full waterskins\n\n- A case containing five adamantine bolts, five cold iron bolts,\nand two silver bolts\n\n- A large scroll case containing a 2-foot-by-10-foot roll of paper\nand two sticks of charcoal\n\n- A quiver containing five adamantine arrows, five cold iron\narrows, and two silver arrows\n\n- A 10-square-yard roll of canvas containing 10 pitons and a\nsmall hammer\n\n- A silver Aspis Consortium badge and three bronze Aspis\nConsortium badges\n\n- Bullseye lanterns (2; full and lit)\n\n- Daggers (2)\n\n- Disguise kit\n\n- Healer’s kit\n\n- Hemp ropes (2; 50-foot coil)\n\n- Light combat-trained horse with a military saddle\n\n- Mirrors (2; highly polished 2-foot-by-4-foot steel mirrors)\n\n- Noble’s outfit with jewelry worth 200 gold pieces\n\n- Oil of bless weapon\n\n- Oil of daylight\n\n- Poles (2; 10-foot length)\n\n- Potion of cure moderate wounds\n\n- Sacks (2)\n\n- Universal solvent\n\n- Wand of prestidigitation (CL 1st, 5 charges)",
+     "adjustments": {},
+     "descriptionOnly": "no path: its patches become their items, once each: rations, bolts, arrows, lanterns, two daggers, kits, a horse, potions and a wand"
+    }
+   ]
+  }
+ },
+ "Silver Spindle Ioun Stone": {
+  "data": {
+   "features": [
+    {
+     "name": "Silver Spindle Ioun Stone",
+     "description": "This stone grants you the ability to use a 1st-level\nspell from the cleric, druid, or sorcerer/wizard spell list as a spell-like ability three\ntimes per day, using your character level as\nyour caster level. The spell keyed to the ioun\nstone is selected by the stone’s creator. In order for you to use this\nspell-like ability, you must have a Charisma score of 11 or higher.\nThe save DCs of the chosen spell are Charisma-based, if any.\n**Resonance**\nAll spell-like abilities granted by race\nare treated as 1 caster level higher.",
+     "adjustments": {
+      "specialQuality": [
+       {
+        "name": "Silver Spindle Ioun Stone",
+        "description": "its 1st-level spell as a spell-like ability at its character level (Charisma 11 or higher)",
+        "active": false,
+        "adjustments": {},
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "uses"
+        }
+       },
+       {
+        "name": "Resonance",
+        "description": "in a wayfinder: racial spell-like abilities at 1 caster level higher",
+        "active": false,
+        "adjustments": {}
+       }
+      ]
+     },
+     "descriptionOnly": "no path: the spell is its creator's pick, asked at the table"
+    }
+   ]
+  }
+ },
+ "Smuggler's Wayfinder": {
+  "data": {
+   "features": [
+    {
+     "name": "Smuggler's Wayfinder",
+     "description": "This time-weathered wayfinder lacks any notable features. Despite its routine appearance, a smuggler’s wayfinder has an additional ability generally known only to the person using it. When a command word is spoken, the compass’s interior is replaced with a small extradimensional space that can hold up to 10 pounds of material occupying no more than 1 cubic foot of space. This material must be able to fit through the 3-inch-diameter opening in the compass’s face (such as a thin glass vial, coins, small jewelry, or a rolled-up piece of paper). While the extradimensional space is accessible, all other properties of the wayfinder cease to function, including any resonant ioun stone powers. While the extradimensional space is hidden, the smuggler’s wayfinder emits an aura of faint evocation, as a standard wayfinder.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a hidden 10-pound, 1-cubic-foot space"
+    }
+   ]
+  }
+ },
+ "Tightfit Belt": {
+  "data": {
+   "features": [
+    {
+     "name": "Tightfit Belt",
+     "description": "As a free action, the wearer of this\nbrown leather belt can compress\nhimself to fit through tight spaces\nas though affected by a squeeze\nspell for up to 10 rounds per day.\nWhen using the belt’s squeezing\nability, the wearer gains a +5 circumstance bonus on Escape\nArtist checks. Once per day as a move action, the wearer can\nreduce his size by one step, as the reduce person spell, for 1\nround. These effects can be used simultaneously.",
+     "adjustments": {
+      "specialQuality": [
+       {
+        "name": "Tightfit Belt (squeeze)",
+        "description": "squeeze, with +5 circumstance on Escape Artist",
+        "active": false,
+        "adjustments": {
+         "skills.escape artist.value": {
+          "value": 5,
+          "type": "circumstance"
+         }
+        },
+        "charges": {
+         "total": 10,
+         "current": 10,
+         "per": "day",
+         "label": "rounds"
+        }
+       },
+       {
+        "name": "Tightfit Belt (reduce person)",
+        "description": "reduce person for 1 round",
+        "active": false,
+        "adjustments": {
+         "size": -1
+        },
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "Truthseeker Wayfinder": {
+  "data": {
+   "features": [
+    {
+     "name": "Truthseeker Wayfinder",
+     "description": "This wayfinder is crafted from\npolished gold and when viewed\nin bright light is highly reflective—\nresembling a mirror more than it\ndoes simple metal. A truthseeker\nwayfinder allows the wielder to cast\nzone of truth for up to 7 minutes per day (Will DC 14 negates).\nThis duration doesn’t need to be continuous, but must be used\nin 1-minute increments. If a creature saves against this effect\nonce, it is immune to the effect for 24 hours. Creatures that\nfail their saves are granted a new save each time the effect\nis activated anew. Once per day, the wielder of a truthseeker\nwayfinder can gain the benefits of discern lies for up to 7\nrounds (Will DC 16 negates). When the truthseeker wayfinder\nsenses the target creature issue an intentional falsehood, it\nvibrates just enough to be perceptible to the wielder but no\none else.",
+     "adjustments": {
+      "specialQuality": [
+       {
+        "name": "Truthseeker Wayfinder (zone of truth)",
+        "description": "zone of truth (Will DC 14)",
+        "active": false,
+        "adjustments": {},
+        "charges": {
+         "total": 7,
+         "current": 7,
+         "per": "day",
+         "label": "minutes"
+        }
+       },
+       {
+        "name": "Truthseeker Wayfinder (discern lies)",
+        "description": "discern lies for 7 rounds (Will DC 16)",
+        "active": false,
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "Wayfinder of the Planes": {
+  "data": {
+   "features": [
+    {
+     "name": "Wayfinder of the Planes",
+     "description": "This wayfinder is made of magically\nhardened glass, through which the\ncomplex inner matrix of the compass\ncan be seen. Once per day, the\nwielder of a wayfinder of the planes\ncan choose one of the following\nalignments: chaotic, evil, good, or\nlawful. For 1 hour thereafter, the wayfinder of the planes creates\na magic circle effect against the chosen alignment, centered on\nthe wayfinder. Once selected, the alignment of the magic circle\neffect can’t be changed until the effect recharges the next day.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Wayfinder of the Planes",
+       "description": "magic circle against an alignment for 1 hour",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the alignment is picked in play"
+    }
+   ]
+  }
+ }
+}

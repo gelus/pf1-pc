@@ -1,0 +1,77 @@
+{
+ "Clockwork Arm": {
+  "data": {
+   "features": [
+    {
+     "name": "Clockwork Arm",
+     "description": "The claw can be attached in place of the missing arm of any Medium humanoid to function as a replacement arm. This requires an hour-long installation surgery that must be performed by a character with 8 ranks in both Craft (clockwork) and Heal. The recipient must succeed at a DC 18 Fortitude save for the arm to properly attach, and takes 2 points of Constitution damage from the surgery in any case. If the arm is properly attached, the recipient can lift up to 1-1/2 his maximum load over his head, and gains a claw attack as a secondary attack that deals 1d6 points of damage (if nothing is held in that arm).",
+     "adjustments": {
+      "melee": {
+       "name": "Claw (Clockwork Arm)",
+       "type": "natural",
+       "damage": "1d6",
+       "toHitAbility": "str",
+       "damageAbility": "str",
+       "secondary": true
+      }
+     },
+     "descriptionOnly": "no path: attached with surgery (DC 18 Fortitude, 2 Con damage); a secondary attack only with nothing held in that arm; lifts 1-1/2 its maximum load"
+    }
+   ]
+  }
+ },
+ "Lesser Horn of the Tritons": {
+  "data": {
+   "features": [
+    {
+     "name": "Lesser Horn of the Tritons",
+     "description": "This iridescent spiraling shell can be blown once per day as a standard action to activate any one of these functions:\n- Calm rough waters in a 40-foot radius. This reduces the DCs of Swim checks in the area by 5 (to a minimum of 10). This effect lasts for 5 minutes.\n- Summon up to six hippocampi. The creatures appear with bit, bridle, and a riding saddle crafted for aquatic use. They serve willingly and well, entering combat and risking attack unflinchingly if a rider directs them to do so (treat them as combat-trained mounts), though they don’t make attacks of their own. These hippocampi serve the PCs for up to 2 hours.\n- Create a soothing effect in a 40-foot radius that affects only animals and magical beasts with Intelligence scores of 1 or 2 that also have the aquatic or amphibious subtype. This otherwise functions as calm animals (Will DC 12 negates). The sounding of this magical horn can be heard by all tritons within a 1-mile radius.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Lesser Horn of the Tritons",
+       "description": "calm waters (Swim DCs 5 lower), six hippocampi for 2 hours, or calm aquatic animals (Will DC 12)",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "Three Reasons to Live": {
+  "data": {
+   "features": [
+    {
+     "name": "Three Reasons to Live",
+     "description": "The horns of three disparate creatures (chimera, dire ram, and satyr) make up this magical instrument, interlocking into one shofar about 2 feet long. Once per day the horn can be blown to affect all allies within 30 feet that can hear it. Affected creatures gain sonic resistance 10 and a +2 bonus on saves against spells and effects that deal sonic damage, are language-dependent, or must be heard to be effective. This protection lasts for 10 minutes. If a bard uses the horn to start a bardic performance, all effects of that performance are calculated as if the bard were 6 levels higher. This doesn’t grant the bard access to new bardic performances; it only enhances those to which the bard already has access.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Three Reasons to Live",
+       "description": "allies within 30 feet: sonic resistance 10 and +2 on saves against sonic, language-dependent and heard effects for 10 minutes",
+       "active": false,
+       "adjustments": {
+        "energyResistance.sonic": 10,
+        "savingThrowBonus[sonic]": 2,
+        "savingThrowBonus[language-dependent]": 2,
+        "savingThrowBonus[effects that must be heard]": 2
+       },
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: a bardic performance begun with it as 6 levels higher"
+    }
+   ]
+  }
+ }
+}

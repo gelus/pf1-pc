@@ -1,0 +1,118 @@
+{
+ "id": "item/wondrous/cartouche-of-distinctive-warding",
+ "kind": "item",
+ "name": "Cartouche of Distinctive Warding",
+ "source": {
+  "book": "pathfinder-84-pyramid-of-the-sky-pharaoh",
+  "page": "60",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Cartouche%20of%20Distinctive%20Warding"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Cartouche of Distinctive Warding**\n\n**Source** Pathfinder #84: Pyramid of the Sky Pharaoh pg. 60\n**Aura** moderate abjuration; **CL** 11th\n**Slot** neck; **Price** 24,000 gp; **Weight** —\n**Description**\nThis winged, golden cartouche hangs on a leather thong beaded with semiprecious stones. Normally, a cartouche of distinctive warding functions as a ring of protection +1 and allows the wearer to use shield two times per day. Once per day, the wearer can write the name of a specific individual in Ancient Osiriani hieroglyphs on the cartouche (the name must be the person’s true name, not an alias, nickname, or title). This causes the cartouche’s regular powers to go dormant, but for the next hour the wearer is protected against the inscribed individual in three ways:\n- The wearer gains a +2 deflection bonus to AC against all attacks made by the inscribed individual (including physical attacks, and magic items and spells that require attack rolls).\n- The wearer gains a +2 bonus on all saving throws against spells and effects cast or created by the inscribed individual.\n- The wearer gains a +2 bonus on opposed skill checks against the inscribed individual. At the end of 1 hour, the inscribed name fades, and the cartouche loses all its powers for 23 hours. Note that the actions of the inscribed individual’s allies (including minions or summoned creatures) are not subject to the cartouche’s power.\n**Construction**\n**Requirements** Craft Wondrous Item, lesser glober of invulnerability, magic circle against chaos, evil, good, or law, shield; **Cost** 12,000 gp\n",
+ "facts": {
+  "price": "24,000 gp",
+  "weight": "—",
+  "aura": "moderate abjuration",
+  "cl": "11th",
+  "slot": "neck",
+  "requirements": "Craft Wondrous Item, lesser glober of invulnerability, magic circle against chaos, evil, good, or law, shield",
+  "cost": "12,000 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Cartouche of Distinctive Warding",
+   "price": 24000.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 24000,
+  "weight": 0,
+  "slot": "neck",
+  "casterLevel": 11,
+  "aura": "moderate abjuration",
+  "features": [
+   {
+    "name": "Cartouche of Distinctive Warding",
+    "description": "This winged, golden cartouche hangs on a leather thong beaded with semiprecious stones. Normally, a cartouche of distinctive warding functions as a ring of protection +1 and allows the wearer to use shield two times per day. Once per day, the wearer can write the name of a specific individual in Ancient Osiriani hieroglyphs on the cartouche (the name must be the person’s true name, not an alias, nickname, or title). This causes the cartouche’s regular powers to go dormant, but for the next hour the wearer is protected against the inscribed individual in three ways:\n- The wearer gains a +2 deflection bonus to AC against all attacks made by the inscribed individual (including physical attacks, and magic items and spells that require attack rolls).\n- The wearer gains a +2 bonus on all saving throws against spells and effects cast or created by the inscribed individual.\n- The wearer gains a +2 bonus on opposed skill checks against the inscribed individual. At the end of 1 hour, the inscribed name fades, and the cartouche loses all its powers for 23 hours. Note that the actions of the inscribed individual’s allies (including minions or summoned creatures) are not subject to the cartouche’s power.",
+    "adjustments": {
+     "ac": {
+      "value": 1,
+      "type": "deflection"
+     },
+     "specialQuality": {
+      "name": "Cartouche of Distinctive Warding (inscribed)",
+      "description": "an inscribed name: for 1 hour, +2 deflection to AC, +2 on saves and +2 on opposed skill checks against that individual",
+      "active": false,
+      "adjustments": {
+       "ac[the inscribed individual]": {
+        "value": 2,
+        "type": "deflection"
+       },
+       "savingThrowBonus[the inscribed individual]": 2
+      },
+      "charges": {
+       "total": 1,
+       "current": 1,
+       "per": "day",
+       "label": "uses"
+      }
+     },
+     "spellLikeAbilities.cartouche of distinctive warding": {
+      "name": "Cartouche of Distinctive Warding",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Shield",
+          "school": "abjuration",
+          "descriptors": [
+           "force"
+          ],
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S"
+          ],
+          "range": "personal",
+          "target": "you",
+          "duration": "1 min./level (D)",
+          "savingThrow": "none",
+          "spellResistance": false,
+          "description": "Shield creates an invisible shield of force that hovers in front of you. It negates magic missile attacks directed at you. The disk also provides a +4 shield bonus to AC. This bonus applies against incorporeal touch attacks, since it is a force effect. The shield has no armor check penalty or arcane spell failure chance.",
+          "uses": {
+           "total": 2,
+           "current": 2,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.cartouche of distinctive warding.casterLevel": 11
+    },
+    "descriptionOnly": "its +2 on opposed skill checks against the inscribed individual; as a ring of protection +1; dormant for an hour and powerless 23 hours more after a name is inscribed"
+   }
+  ]
+ }
+}

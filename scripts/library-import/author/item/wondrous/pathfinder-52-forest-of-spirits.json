@@ -1,0 +1,65 @@
+{
+ "Flask of Endless Sake": {
+  "data": {
+   "features": [
+    {
+     "name": "Flask of Endless Sake",
+     "description": "This simple ceramic flask looks like any other normal container for serving sake, or rice wine. If the flask’s silver stopper is removed and the command word spoken, up to 1 gallon of sake can be poured from the flask per round. In addition, once per day, a character can drink directly from the flask to gain the effects of a potion, determined randomly. Roll 1d6 on the following table to determine the type of potion.\n\n| **d6** | **Roll Potion type**\n| 1 | heroism\n| 2 | cure moderate wounds\n| 3 | enlarge person\n| 4 | reduce person\n| 5 | lesser restoration\n| 6 | rage\n\nThis potion cannot be poured out or saved for later use; it must be drunk, and the potion’s effects take place immediately.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Flask of Endless Sake",
+       "description": "a random potion: heroism, cure moderate wounds, enlarge person, reduce person, lesser restoration or rage",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "Kikuya's Sensu": {
+  "data": {
+   "features": [
+    {
+     "name": "Kikuya's Sensu",
+     "description": "This folding fan made from cypress wood and lacquered paper is said to have belonged to Kikuya, a legendary Minkai oiran, or courtesan. When held in the hand, Kikuya’s sensu grants a +2 competence bonus on the bearer’s Charisma-based checks. While held, the fan provides the somatic component for spells cast by the bearer. Once per day on command, the bearer can use one face of the fan to cast calm emotions. Also once per day, the fan’s other face can create a forceful hand. In addition, the bearer can whisper behind Kikuya’s sensu and send the words up to 3 miles away, as the whispering wind spell, once per day.",
+     "adjustments": {
+      "skills.@cha.value": {
+       "value": 2,
+       "type": "competence"
+      },
+      "abilityCheckBonus[charisma]": {
+       "value": 2,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "the somatic component of its bearer's spells while held",
+     "sla": {
+      "spells": [
+       {
+        "name": "Calm Emotions",
+        "uses": 1
+       },
+       {
+        "name": "Forceful Hand",
+        "uses": 1
+       },
+       {
+        "name": "Whispering Wind",
+        "uses": 1
+       }
+      ],
+      "casterLevel": 11,
+      "ability": "cha"
+     }
+    }
+   ]
+  }
+ }
+}

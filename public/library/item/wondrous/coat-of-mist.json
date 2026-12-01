@@ -1,0 +1,76 @@
+{
+ "id": "item/wondrous/coat-of-mist",
+ "kind": "item",
+ "name": "Coat of Mist",
+ "source": {
+  "book": "ultimate-wilderness",
+  "page": "251",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Coat%20of%20Mist"
+ },
+ "schemaVersion": 1,
+ "text": "**Coat of Mist**\n\n**Source** Ultimate Wilderness pg. 251\n**Aura** faint transmutation; **CL** 5th\n**Slot** chest; **Price** 8,400 gp; **Weight** 3 lbs.\n**Description**\nThis gossamer jacket of gray-and-white silk allows the wearer to blend into mist and become almost invisible. She gains a +5 bonus on Stealth checks in areas of fog, mist, smoke, or even heavy spray (such as from a waterfall or crashing surf). As a standard action, the wearer can gain total concealment in such conditions, regardless of the distance between her and observers. Attacking does not end this total concealment, though the wearer must remain within or adjacent to the misty area to retain total concealment. The wearer can use the total concealment ability for a total of 5 rounds per day; these rounds need not be continuous.\n\nOnce per day, the wearer of a coat of mist can turn into mist, as per gaseous form, for up to 5 rounds.\n**Construction**\n**Requirements** Craft Wondrous Item, gaseous form, obscuring mist; **Cost** 4,200 gp\n",
+ "facts": {
+  "price": "8,400 gp",
+  "weight": "3 lbs.",
+  "aura": "faint transmutation",
+  "cl": "5th",
+  "slot": "chest",
+  "requirements": "Craft Wondrous Item, gaseous form, obscuring mist",
+  "cost": "4,200 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Coat of Mist",
+   "price": 8400.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 8400,
+  "weight": 3,
+  "slot": "chest",
+  "casterLevel": 5,
+  "aura": "faint transmutation",
+  "features": [
+   {
+    "name": "Coat of Mist",
+    "description": "This gossamer jacket of gray-and-white silk allows the wearer to blend into mist and become almost invisible. She gains a +5 bonus on Stealth checks in areas of fog, mist, smoke, or even heavy spray (such as from a waterfall or crashing surf). As a standard action, the wearer can gain total concealment in such conditions, regardless of the distance between her and observers. Attacking does not end this total concealment, though the wearer must remain within or adjacent to the misty area to retain total concealment. The wearer can use the total concealment ability for a total of 5 rounds per day; these rounds need not be continuous.\n\nOnce per day, the wearer of a coat of mist can turn into mist, as per gaseous form, for up to 5 rounds.",
+    "adjustments": {
+     "skills.stealth.value[fog]": 5,
+     "skills.stealth.value[mist]": 5,
+     "skills.stealth.value[smoke]": 5,
+     "skills.stealth.value[heavy spray]": 5,
+     "specialQuality": [
+      {
+       "name": "Coat of Mist (total concealment)",
+       "description": "total concealment in fog, mist, smoke or spray",
+       "active": false,
+       "adjustments": {
+        "concealment": 50
+       },
+       "charges": {
+        "total": 5,
+        "current": 5,
+        "per": "day",
+        "label": "rounds"
+       }
+      },
+      {
+       "name": "Coat of Mist (gaseous form)",
+       "description": "gaseous form for up to 5 rounds",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

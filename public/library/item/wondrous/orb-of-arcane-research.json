@@ -1,0 +1,77 @@
+{
+ "id": "item/wondrous/orb-of-arcane-research",
+ "kind": "item",
+ "name": "Orb of Arcane Research",
+ "source": {
+  "book": "quests-campaigns",
+  "page": "31",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Orb%20of%20Arcane%20Research"
+ },
+ "schemaVersion": 1,
+ "text": "**Orb of Arcane Research**\n\n**Source** Quests & Campaigns pg. 31\n**Aura** moderate divination; **CL** 5th\n**Slot** none; **Price** 7,000 gp; **Weight** 6 lbs.\n**Description**\nMade of a glassy, translucent substance, this orb swirls with the\neldritch energy of spellcasters long departed. When the bearer\nresearches a spell to create a new spell or learn an existing\none from another source (see Chapter 9 of the Pathfinder RPG\nCore Rulebook), this orb provides a +2 competence bonus on\nSpellcraft checks.\n\nAdditionally, when the command word is spoken, an orb\nof arcane research allows its bearer to gain a +5 insight\nbonus on a Craft (alchemy), Knowledge (arcana), Knowledge\n(nature), or Spellcraft check made to research a spell or\nextract formula (see page 86 of Ultimate Campaign). The orb\ncan be used five times in this way before the item cracks,\nlosing all of its magical properties and reverting to a piece of\nmundane glass.\n**Construction**\n**Requirements** Craft Wondrous Item, Scribe Scroll, read magic; **Cost** 3,500 gp\n",
+ "facts": {
+  "price": "7,000 gp",
+  "weight": "6 lbs.",
+  "aura": "moderate divination",
+  "cl": "5th",
+  "slot": "none",
+  "requirements": "Craft Wondrous Item, Scribe Scroll, read magic",
+  "cost": "3,500 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Orb of Arcane Research",
+   "price": 7000.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 7000,
+  "weight": 6,
+  "slot": "slotless",
+  "casterLevel": 5,
+  "aura": "moderate divination",
+  "features": [
+   {
+    "name": "Orb of Arcane Research",
+    "description": "Made of a glassy, translucent substance, this orb swirls with the\neldritch energy of spellcasters long departed. When the bearer\nresearches a spell to create a new spell or learn an existing\none from another source (see Chapter 9 of the Pathfinder RPG\nCore Rulebook), this orb provides a +2 competence bonus on\nSpellcraft checks.\n\nAdditionally, when the command word is spoken, an orb\nof arcane research allows its bearer to gain a +5 insight\nbonus on a Craft (alchemy), Knowledge (arcana), Knowledge\n(nature), or Spellcraft check made to research a spell or\nextract formula (see page 86 of Ultimate Campaign). The orb\ncan be used five times in this way before the item cracks,\nlosing all of its magical properties and reverting to a piece of\nmundane glass.",
+    "adjustments": {
+     "skills.spellcraft.value[research a spell]": {
+      "value": 2,
+      "type": "competence"
+     },
+     "specialQuality": {
+      "name": "Orb of Arcane Research (insight)",
+      "description": "+5 insight on a Craft (alchemy), Knowledge (arcana), Knowledge (nature) or Spellcraft check to research a spell or formula",
+      "active": false,
+      "adjustments": {
+       "skills.craft.subSkills.alchemy.value[research]": {
+        "value": 5,
+        "type": "insight"
+       },
+       "skills.knowledge.subSkills.arcana.value[research]": {
+        "value": 5,
+        "type": "insight"
+       },
+       "skills.knowledge.subSkills.nature.value[research]": {
+        "value": 5,
+        "type": "insight"
+       },
+       "skills.spellcraft.value[research]": {
+        "value": 5,
+        "type": "insight"
+       }
+      },
+      "charges": {
+       "total": 5,
+       "current": 5,
+       "per": "none",
+       "label": "uses"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

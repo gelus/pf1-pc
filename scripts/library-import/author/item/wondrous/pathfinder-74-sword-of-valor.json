@@ -1,0 +1,267 @@
+{
+ "Blood of Baphomet": {
+  "data": {
+   "features": [
+    {
+     "name": "Blood of Baphomet",
+     "description": "This red elixir is always the temperature of freshly spilled blood. A creature can consume a gobbet of flesh and drink this liquid as a single standard action.\n\nIf the drinker is an animal, it is stunned for 1 round, and must succeed at a DC 17 Will save or permanently acquire the maneating animal template. If the blood of Baphomet is consumed with humanoid flesh, the animal receives no saving throw.\n\nIf the drinker is not an animal, it enters a frenzy, as the rage spell. The drinker must succeed at a DC 17 Will save or be confused for as long as it rages. If the blood of Baphomet is consumed with humanoid flesh (a chaotic evil act), the drinker receives no saving throw.",
+     "adjustments": {},
+     "descriptionOnly": "no path: rage for the drinker (confused unless it saves, DC 17 Will); an animal stunned and maneating"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Horn of Assured Victory": {
+  "data": {
+   "features": [
+    {
+     "name": "Horn of Assured Victory",
+     "description": "This coiled battle horn is crafted from fine brass. When blown, its clarion call can be heard clearly up to a range of 2 miles, cutting through any weather condition short of a windstorm. Once per day, the commander of an army can blow the horn to bolster the troops. This grants the army a +2 bonus on OM checks and Morale checks. The army also gains an additional number of hit points equal to its ACR for that battle.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Horn of Assured Victory",
+       "description": "an army gains +2 on OM and Morale checks and its ACR in hit points",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: its numbers are an army's in mass combat"
+    }
+   ]
+  }
+ },
+ "Righteous Medal": {
+  "data": {
+   "features": [
+    {
+     "name": "Righteous Medal",
+     "description": "These ornate military medals are awarded to crusaders and adventurers who excel and deserve commendation in the war against the Worldwound. A medal must be affixed to a worn article of clothing to function, but doesn’t have to be worn visibly. Any number of righteous medals can be worn, but the effects of multiple medals of a single type don’t stack. A righteous medal functions only if the wearer has legitimately achieved the feat for which she received the medal. As a swift action, the wearer can gain a +2 sacred bonus to the medal’s associated ability score for 1 minute. In addition, each righteous medal grants a constant sacred bonus on one type of roll, as detailed below.\n\nRighteous Medal of Agility: This triangular iron medal shows a demonic face surrounded by three swords. It is awarded to a hero who delivers a death blow to a demon in combat before that demon gets a chance to act in the combat. This medal is associated with Dexterity and grants a +1 sacred bonus on Initiative checks.\n\nRighteous Medal of Clarity: This circular blue medal depicts a pair of feminine gray eyes surrounded by a circular silver lightning bolt. It is awarded to a hero who recovers vital information of great use against the Worldwound and delivers this intelligence to the crusaders. This medal is associated with Intelligence and grants a +2 sacred bonus on saves against insanity or confusion effects.\n\nRighteous Medal of Command: This circular medal depicts a leering demon head before two crossed swords. It is awarded to a hero who redeems one of the enemy and convinces the redeemed character to join the crusade. This medal is associated with Charisma and grants a +2 sacred bonus on saves against emotion-based effects (including fear effects).\n\nRighteous Medal of Spirit: This rectangular medal depicts the symbol of Iomedae on a field of red. It is awarded to a hero who becomes possessed or mentally controlled by a demon but escapes from that control before he is forced to do evil. This medal is associated with Wisdom and grants a +2 sacred bonus on saves against charm and possession effects (including dominate effects).\n\nRighteous Medal of Valor: This medal looks like a demonic skull, the top of which has been pierced by four red-hilted swords. It is awarded to a hero who delivers a death blow to a demon whose CR is at least 1 higher than the hero’s character level. This medal is associated with Strength and grants a +2 sacred bonus to CMD.\n\nRighteous Medal of Vigor: This hexagonal medal depicts a white castle on a field of red with gold trim. It is awarded to a hero who is reduced to negative hit points by a demon but survives (or alternately, is restored to life) and rejoins the battle before that demon is defeated. This medal is associated with Constitution and grants a +2 sacred bonus on saves against death effects.\n\nA mythic character who wears all six righteous medals gains one additional use of mythic power per day.",
+     "adjustments": {
+      "{choice:medal}": {
+       "Agility": {
+        "init": {
+         "value": 1,
+         "type": "sacred"
+        },
+        "specialQuality": {
+         "name": "Righteous Medal (Dexterity)",
+         "description": "+2 sacred to Dexterity for 1 minute",
+         "active": false,
+         "adjustments": {
+          "abilityScores.dex": {
+           "value": 2,
+           "type": "sacred"
+          }
+         }
+        }
+       },
+       "Clarity": {
+        "savingThrowBonus[insanity]": {
+         "value": 2,
+         "type": "sacred"
+        },
+        "savingThrowBonus[confusion]": {
+         "value": 2,
+         "type": "sacred"
+        },
+        "specialQuality": {
+         "name": "Righteous Medal (Intelligence)",
+         "description": "+2 sacred to Intelligence for 1 minute",
+         "active": false,
+         "adjustments": {
+          "abilityScores.int": {
+           "value": 2,
+           "type": "sacred"
+          }
+         }
+        }
+       },
+       "Command": {
+        "savingThrowBonus[emotion]": {
+         "value": 2,
+         "type": "sacred"
+        },
+        "savingThrowBonus[fear]": {
+         "value": 2,
+         "type": "sacred"
+        },
+        "specialQuality": {
+         "name": "Righteous Medal (Charisma)",
+         "description": "+2 sacred to Charisma for 1 minute",
+         "active": false,
+         "adjustments": {
+          "abilityScores.cha": {
+           "value": 2,
+           "type": "sacred"
+          }
+         }
+        }
+       },
+       "Spirit": {
+        "savingThrowBonus[charm]": {
+         "value": 2,
+         "type": "sacred"
+        },
+        "savingThrowBonus[possession]": {
+         "value": 2,
+         "type": "sacred"
+        },
+        "specialQuality": {
+         "name": "Righteous Medal (Wisdom)",
+         "description": "+2 sacred to Wisdom for 1 minute",
+         "active": false,
+         "adjustments": {
+          "abilityScores.wis": {
+           "value": 2,
+           "type": "sacred"
+          }
+         }
+        }
+       },
+       "Valor": {
+        "cmd": {
+         "value": 2,
+         "type": "sacred"
+        },
+        "specialQuality": {
+         "name": "Righteous Medal (Strength)",
+         "description": "+2 sacred to Strength for 1 minute",
+         "active": false,
+         "adjustments": {
+          "abilityScores.str": {
+           "value": 2,
+           "type": "sacred"
+          }
+         }
+        }
+       },
+       "Vigor": {
+        "savingThrowBonus[death effects]": {
+         "value": 2,
+         "type": "sacred"
+        },
+        "specialQuality": {
+         "name": "Righteous Medal (Constitution)",
+         "description": "+2 sacred to Constitution for 1 minute",
+         "active": false,
+         "adjustments": {
+          "abilityScores.con": {
+           "value": 2,
+           "type": "sacred"
+          }
+         }
+        }
+       }
+      }
+     },
+     "descriptionOnly": "no path: only for one who earned it; a mythic wearer of all six gains a use of mythic power"
+    }
+   ]
+  }
+ },
+ "Shadowblood": {
+  "data": {
+   "features": [
+    {
+     "name": "Shadowblood",
+     "description": "Shadowblood is among the most notorious of drugs—a fluid infused with a shadow demon’s essence. Anyone who drinks this substance must succeed at a DC 20 Fortitude save or take 1d6 points of cold damage and 1d4 points of Wisdom damage, and become nauseated for 1d6 rounds. Thereafter, the target gains 1d10+5 temporary hit points, cold resistance 5, and darkvision 60 feet. These effects persist for 1 hour, during which demons take a –4 penalty on saving throws against the drinker’s spells and spell-like abilities of the shadow subschool.\n\nShadowblood is exceedingly addictive and carries some significant disadvantages. Each time a creature takes a dose of shadowblood, it must succeed at a DC 20 Fortitude save or become addicted—shadowblood addiction is a severe addiction (see page 236 of the Pathfinder RPG GameMastery Guide). A creature under the influence of shadowblood or suffering from shadowblood addiction takes a –4 penalty on all saving throws against possession type effects made by demons, and can never gain the benefits of protection from evil or similar spells against such effects.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a drug: 1d6 cold, 1d4 Wis damage and nauseated (Fortitude DC 20), then 1d10+5 temporary hit points, cold resistance 5 and darkvision 60 feet for 1 hour; -4 against demons' possession"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "The Lymirin Discourses": {
+  "data": {
+   "features": [
+    {
+     "name": "The Lymirin Discourses",
+     "description": "This tome contains an extensive series of moral instructions based on the 11 heroic deeds performed by Iomedae before her ascension to divinity, known as the 11 Acts of Iomedae. These instructions are metaphysical but with a decidedly martial focus. A reader who studies and meditates over one of the acts set forth in the Lymirin Discourses for 1 hour gains a benefit that lasts for the next 12 hours. Only one reader can benefit from the Lymirin Discourses in any 24-hour period. The Lymirin Discourses cannot provide the same benefit twice in a row.\n\nFirst Act: Iomedae recovered her allies from the gullets of the beast Nakorshor’mond. Study of this act grants the reader +2 sacred bonus to CMD when resisting a grapple attempt and a +2 sacred bonus on concentration checks to cast a spell or use a spell-like ability when grappled.\n\nSecond Act: Iomedae defeated a coven of witches. Study of this act grants the reader a +1 sacred bonus on caster level checks to overcome SR and a +1 sacred bonus on Will saves.\n\nThird Act: Iomedae battled Segruchen the Iron Gargoyle in midair. Study of this act grants the reader a +1 sacred bonus on damage rolls with longswords. This bonus increases to +2 when the reader is not standing on the ground.\n\nFourth Act: Iomedae inspired a regiment of wounded knights to fight on. Study of this act grants the reader +1 bonus to caster level for the purpose of casting cure spells.\n\nFifth Act: Iomedae smote Erum-Hel, Lord of the Morghs. Study of this act grants the reader a +4 sacred bonus on attack rolls made to confirm critical hits with longswords.\n\nSixth Act: Iomedae reforged her shattered sword with a prayer and an oath. Study of this act grants the reader a +2 sacred bonus to CMD to resist sunder or disarm attempts.\n\nSeventh Act: Iomedae appeared as an image to heal the virtuous and burn the wicked. If the reader has the channel positive energy ability, study of this act increases the amount of damage dealt or healed by positive energy channeled by the reader by 2.\n\nEighth Act: Iomedae redeemed a graveknight known as the Black Prince. Study of this act grants the reader a +2 sacred bonus to the DC of the reader’s positive channeled energy.\n\nNinth Act: Iomedae provided nine drops of blood to free her righteous allies from a vampire mage. Study of this act allows the reader to shield his allies. As a swift action up to nine times within the next 12 hours, the reader may take 1d4 points of nonlethal damage in order to add a +2 sacred bonus to an adjacent ally’s AC.\n\nTenth Act: Iomedae defended and ruled the besieged city of Kantaria for a year and a day. Study of this act grants the reader a +4 sacred bonus to AC against attacks from opponents that flank him.\n\nEleventh Act: Iomedae cast her cloak across the gap to the Starstone to create a firm bridge. Study of this act allows the reader to jump as if he always had a running start.",
+     "adjustments": {
+      "specialQuality": [
+       {
+        "name": "The Lymirin Discourses (First Act)",
+        "description": "+2 sacred to CMD against grapple and on concentration while grappled",
+        "active": false,
+        "adjustments": {
+         "cmd[grapple]": {
+          "value": 2,
+          "type": "sacred"
+         }
+        }
+       },
+       {
+        "name": "The Lymirin Discourses (Second Act)",
+        "description": "+1 sacred on caster level checks against SR and on Will saves",
+        "active": false,
+        "adjustments": {
+         "saves.will": {
+          "value": 1,
+          "type": "sacred"
+         }
+        }
+       },
+       {
+        "name": "The Lymirin Discourses (Third Act)",
+        "description": "+1 sacred on damage with longswords (+2 off the ground)",
+        "active": false,
+        "adjustments": {
+         "melee.@longsword.damageBonus": {
+          "value": 1,
+          "type": "sacred"
+         }
+        }
+       },
+       {
+        "name": "The Lymirin Discourses (Fifth Act)",
+        "description": "+4 sacred to confirm critical hits with longswords",
+        "active": false,
+        "adjustments": {
+         "melee.@longsword.toHitBonus[confirm critical hits]": {
+          "value": 4,
+          "type": "sacred"
+         }
+        }
+       },
+       {
+        "name": "The Lymirin Discourses (Sixth Act)",
+        "description": "+2 sacred to CMD against sunder and disarm",
+        "active": false,
+        "adjustments": {
+         "cmd[sunder]": {
+          "value": 2,
+          "type": "sacred"
+         },
+         "cmd[disarm]": {
+          "value": 2,
+          "type": "sacred"
+         }
+        }
+       },
+       {
+        "name": "The Lymirin Discourses (Tenth Act)",
+        "description": "+4 sacred to AC against flanking opponents",
+        "active": false,
+        "adjustments": {
+         "ac[flanking opponents]": {
+          "value": 4,
+          "type": "sacred"
+         }
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "no path: one act a day for 12 hours, picked in play; the others (concentration +2 grappled, +1 on caster level checks against SR, +2 off the ground, +1 caster level for cure spells, +2 channel damage or DC, a +2 sacred to an adjacent ally's AC nine times, a running start on jumps) judged at the table"
+    }
+   ]
+  }
+ }
+}

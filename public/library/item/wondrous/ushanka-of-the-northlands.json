@@ -1,0 +1,61 @@
+{
+ "id": "item/wondrous/ushanka-of-the-northlands",
+ "kind": "item",
+ "name": "Ushanka of the Northlands",
+ "source": {
+  "book": "pathfinder-68-the-shackled-hut",
+  "page": "61",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Ushanka%20of%20the%20Northlands"
+ },
+ "schemaVersion": 1,
+ "text": "**Ushanka of the Northlands**\n\n**Source** Pathfinder #68: The Shackled Hut pg. 61\n**Aura** faint abjuration; **CL** 5th\n**Slot** head; **Price** 4,500 gp; **Weight** —\n**Description**\nThis large, furry hat is sewn from the thick pelt of an animal native to the frozen north, and has earflaps that can be pulled down or folded up over the crown of the hat. When worn, an ushanka of the northlands grants its wearer a +2 resistance bonus on saving throws against cold effects and a +5 competence bonus on Survival checks. When the earflaps are pulled down, the wearer gains a +2 bonus on saving throws against sonic effects, but also takes a –2 penalty on Perception checks made to hear. Pulling the earflaps down is a move action.\n**Construction**\n**Requirements** Craft Wondrous Item, resistance, creator must have 5 ranks in Survival; **Cost** 2,250 gp\n",
+ "facts": {
+  "price": "4,500 gp",
+  "weight": "—",
+  "aura": "faint abjuration",
+  "cl": "5th",
+  "slot": "head",
+  "requirements": "Craft Wondrous Item, resistance, creator must have 5 ranks in Survival",
+  "cost": "2,250 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Ushanka of the Northlands",
+   "price": 4500.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 4500,
+  "weight": 0,
+  "slot": "head",
+  "casterLevel": 5,
+  "aura": "faint abjuration",
+  "features": [
+   {
+    "name": "Ushanka of the Northlands",
+    "description": "This large, furry hat is sewn from the thick pelt of an animal native to the frozen north, and has earflaps that can be pulled down or folded up over the crown of the hat. When worn, an ushanka of the northlands grants its wearer a +2 resistance bonus on saving throws against cold effects and a +5 competence bonus on Survival checks. When the earflaps are pulled down, the wearer gains a +2 bonus on saving throws against sonic effects, but also takes a –2 penalty on Perception checks made to hear. Pulling the earflaps down is a move action.",
+    "adjustments": {
+     "savingThrowBonus[cold]": {
+      "value": 2,
+      "type": "resistance"
+     },
+     "skills.survival.value": {
+      "value": 5,
+      "type": "competence"
+     },
+     "specialQuality": {
+      "name": "Ushanka of the Northlands (earflaps down)",
+      "description": "+2 on saves against sonic effects, -2 on Perception to hear",
+      "active": false,
+      "adjustments": {
+       "savingThrowBonus[sonic]": 2,
+       "skills.perception.value[hearing]": -2
+      }
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,238 @@
+{
+ "Belt of Spirit Vines": {},
+ "Bestial Rags": {
+  "data": {
+   "features": [
+    {
+     "name": "Bestial Rags",
+     "description": "These tattered and ragged garments extend the duration of a shifter’s bestial transformations, allowing her to shift into her aspects’ minor forms for 5 additional minutes per day. Each set of bestial rags is also tied to a specific aspect, typically being made of the hide of that creature and embossed with crude pictograms of it, allowing a shifter to assume that aspect’s minor and major form, as appropriate for her level. If the shifter already has the ability to shift into that form, that aspect’s major form functions as if she were 2 levels higher.",
+     "adjustments": {},
+     "descriptionOnly": "no path: 5 more minutes a day of a shifter's minor forms; its aspect's major form as 2 levels higher"
+    }
+   ]
+  }
+ },
+ "Bottled Sunlight": {
+  "data": {
+   "features": [
+    {
+     "name": "Bottled Sunlight",
+     "description": "This opaque orb contains the distilled essence of sunlight. On command up to once per day, it releases a small vial of sunlight that produces a bright light in its square for 1 hour, during which time it provides enough energy to satisfy a single plant creature’s daily nourishment requirements. The light counts as natural sunlight in the square containing the vial. If the vial enters the square of an undead creature with a weakness to sunlight, the creature can attempt a DC 11 Will save; if it succeeds, the vial is instantly extinguished. The creature can attempt this saving throw each round the vial remains in its square, but the sunlight isn’t strong enough to actually damage creatures susceptible to sunlight. Shattering the vial extinguishes its light. A vial has hardness 2 and 5 hit points. After the orb has released 50 vials of sunlight, it loses its magical properties.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Bottled Sunlight",
+       "description": "a vial of sunlight for 1 hour",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 50,
+        "current": 50,
+        "per": "none",
+        "label": "vials"
+       }
+      }
+     },
+     "descriptionOnly": "no path: a vial has hardness 2 and 5 hit points; undead resist it with DC 11 Will"
+    }
+   ]
+  }
+ },
+ "Coat of Mist": {
+  "data": {
+   "features": [
+    {
+     "name": "Coat of Mist",
+     "description": "This gossamer jacket of gray-and-white silk allows the wearer to blend into mist and become almost invisible. She gains a +5 bonus on Stealth checks in areas of fog, mist, smoke, or even heavy spray (such as from a waterfall or crashing surf). As a standard action, the wearer can gain total concealment in such conditions, regardless of the distance between her and observers. Attacking does not end this total concealment, though the wearer must remain within or adjacent to the misty area to retain total concealment. The wearer can use the total concealment ability for a total of 5 rounds per day; these rounds need not be continuous.\n\nOnce per day, the wearer of a coat of mist can turn into mist, as per gaseous form, for up to 5 rounds.",
+     "adjustments": {
+      "skills.stealth.value[fog]": 5,
+      "skills.stealth.value[mist]": 5,
+      "skills.stealth.value[smoke]": 5,
+      "skills.stealth.value[heavy spray]": 5,
+      "specialQuality": [
+       {
+        "name": "Coat of Mist (total concealment)",
+        "description": "total concealment in fog, mist, smoke or spray",
+        "active": false,
+        "adjustments": {
+         "concealment": 50
+        },
+        "charges": {
+         "total": 5,
+         "current": 5,
+         "per": "day",
+         "label": "rounds"
+        }
+       },
+       {
+        "name": "Coat of Mist (gaseous form)",
+        "description": "gaseous form for up to 5 rounds",
+        "active": false,
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "Greensurge Bomb": {
+  "data": {
+   "features": [
+    {
+     "name": "Greensurge Bomb",
+     "description": "A greensurge bomb is a small, magically and alchemically treated plant bulb with a root growth that forms a handle. The bomb can be thrown like a splash weapon with a range increment of 10 feet. When the bomb strikes the ground, it bursts open, scattering weeds in a 10-foot radius. At the beginning of the thrower’s next turn, the weeds rapidly grow into thick undergrowth, creating an area of difficult terrain. The weeds flourish regardless of the surrounding natural terrain (even in urban settings or on hard rock floors) but don’t grow on damaging surfaces, such as pools of lava or acid. The new vegetation lasts for 5 minutes before it turns brown and crumbles to dust.",
+     "adjustments": {}
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Guiding Scarab": {
+  "data": {
+   "features": [
+    {
+     "name": "Guiding Scarab",
+     "description": "This golden scarab beetle is a boon to wilderness travelers and those seeking long-lost places. The wearer gains a +5 competence bonus on Knowledge (geography) checks and on Survival checks to avoid getting lost, and she can always correctly read the labels and legend of any map she examines, as well as signposts and similar way markers, as if using comprehend languages. Once per week, the wearer can concentrate for 10 minutes to gain insight about her overland travels to come within the next week, as if casting divination.\n\nAs a full-round action, the wearer can visualize or name a specific location and release the guiding scarab to fly ahead of her like a glowing golden beacon, showing its owner the direction to the destination as if she had cast find the path. While following the guiding scarab, its owner (and any mount she rides) and up to four other allies she designates when releasing the scarab gain the benefits of tireless pursuit. When the find the path effect ends, the guiding scarab crumbles to dust.",
+     "adjustments": {
+      "skills.knowledge.subSkills.geography.value": {
+       "value": 5,
+       "type": "competence"
+      },
+      "skills.survival.value[avoid getting lost]": {
+       "value": 5,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "no path: divination once a week; find the path once, with tireless pursuit, after which it crumbles"
+    }
+   ]
+  }
+ },
+ "Harness of Grabbing Vines": {
+  "data": {
+   "features": [
+    {
+     "name": "Harness of Grabbing Vines",
+     "description": "This ivy harness allows the wearer’s wings to manipulate objects or grab on to handholds, as if they were extra arms, as long as the wearer isn’t flying. They do not grant additional attacks, but they can be used to hold items or perform combat maneuvers without requiring the wearer’s hands. On command, the harness grows roots that anchor the wearer in place much like anchored step. When thus anchored, the wearer can climb using only legs and wings with a climb speed equal to the wearer’s reduced base speed. The benefits of anchored step apply while the wearer is climbing with the roots.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its wings used as arms while not flying; anchored step and a climb speed of its reduced base speed, judged at the table"
+    }
+   ]
+  }
+ },
+ "Harness of Hovering": {
+  "data": {
+   "features": [
+    {
+     "name": "Harness of Hovering",
+     "description": "This harness of leather with silver fixtures allows the wearer to hang in midair without the use of wings. Pulling on the harness as a swift action activates or dismisses a levitate effect on the wearer. The levitate effect cannot move the wearer upward or downward.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Harness of Hovering",
+       "description": "levitate in place, neither up nor down",
+       "active": false,
+       "adjustments": {}
+      }
+     }
+    }
+   ]
+  }
+ },
+ "Herald Seed": {
+  "data": {
+   "features": [
+    {
+     "name": "Herald Seed",
+     "description": "Twice per day, when thrown into the air as a standard action, this palm-sized, tufted, purple seed drifts at a rate of 60 feet per round toward a spot clearly visualized by the thrower. It can be grabbed out of the air with a successful combat maneuver check against a CMD of 20, which ends its flight. The seed flies for up to 12 miles (taking 2 hours) before it settles to the ground. A gathlain thrower can choose to speak a message of up to 25 words when throwing the seed; in this case, the seed repeats the message in the thrower’s voice when its flight ends.\n\nIf the thrower speaks a command word as part of the action to throw it, the herald seed flies back to where it was last thrown, even if the thrower can’t visualize the location.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Herald Seed",
+       "description": "it drifts 60 feet a round to a place visualized, up to 12 miles",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 2,
+        "current": 2,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: grabbed against CMD 20"
+    }
+   ]
+  }
+ },
+ "Propagation Pod": {},
+ "Rootsense Boots": {
+  "data": {
+   "features": [
+    {
+     "name": "Rootsense Boots",
+     "description": "Twigs sprout from these tall brown boots. On command, while the wearer is on the ground, ghostly roots grow from the boots’ soles into the ground, granting their wearer tremorsense 30 feet for as long the wearer remains on the ground in the same space.\n\nWhile the roots are active, the boots provide two additional benefits. When the wearer is the target of a bull rush or trip attempt, living roots momentarily sprout from the boots into the earth, granting the wearer a +4 bonus to CMD to resist the attempt. The wearer also benefits from the flexibility of a living willow branch, gaining a +4 circumstance bonus on combat maneuver or Escape Artist checks to escape a grapple or slip bonds.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Rootsense Boots (roots)",
+       "description": "rooted: tremorsense 30 feet, +4 to CMD against bull rush and trip, +4 circumstance to escape a grapple or bonds",
+       "active": false,
+       "adjustments": {
+        "senses.tremorsense": 30,
+        "cmd[bull rush]": 4,
+        "cmd[trip]": 4,
+        "skills.escape artist.value": {
+         "value": 4,
+         "type": "circumstance"
+        }
+       }
+      }
+     },
+     "descriptionOnly": "no path: its +4 also on combat maneuver checks to escape a grapple"
+    }
+   ]
+  }
+ },
+ "Shrinking Berries": {
+  "data": {
+   "features": [
+    {
+     "name": "Shrinking Berries",
+     "description": "These berries cause animals that eat them to transform into smaller and far less dangerous versions of themselves, as per the spell pup shape (Fortitude DC 14 negates), except other creatures do not need to attempt Will saves to attack the transformed animal and the effect lasts for 24 hours. These berries can be concealed in meat or other typical foods of an animal’s diet.",
+     "adjustments": {},
+     "descriptionOnly": "no path: pup shape on an animal eating them for 24 hours (Fortitude DC 14)"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Slippers of the Primordial Wilds": {
+  "data": {
+   "features": [
+    {
+     "name": "Slippers of the Primordial Wilds",
+     "description": "These fine, supple slippers are made from giant cowslip petals. The wearer cannot be tracked or otherwise detected by scent. When standing with one foot in one terrain and the other in another terrain (such as at a cave mouth, a shore, or a forest’s edge), a gathlain wearer can speak a command word to move to either the Material Plane or the First World, as per plane shift, twice per day.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Slippers of the Primordial Wilds",
+       "description": "a gathlain plane shifts between the Material Plane and the First World",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 2,
+        "current": 2,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: not tracked by scent"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,130 @@
+{
+ "Cassock of the Black Monk": {
+  "data": {
+   "features": [
+    {
+     "name": "Cassock of the Black Monk",
+     "description": "This ankle-length black robe, cut in the style favored by\nOrthodox priests, bears little outward ornamentation beyond\nits gold buttons, though subtle occult symbols embroidered\nin black thread decorate the skirt’s hem. The cassock of the\nBlack Monk grants a +4 luck bonus to the wearer’s touch AC.\nIn addition, while wearing the cassock, an oracle of the occult\nmystery (see page 68) gains access to the spectral spells\nrevelation (see page 69) and may use it as if he had it as a\nnormal class feature. If the wearer already has that revelation,\nhe can use that ability one additional time per day. This ability\nhas no effect if worn by a non-oracle. If the wearer is an oracle\nbut does not have the occult mystery, once per day he can\ncast a spell with the Ectoplasmic Spell feat (Pathfinder RPG\nAdvanced Player’s Guide 158) as a standard action that does\nnot increase the level of the spell. This ability has no effect if\nthe wearer is a non-oracle.",
+     "adjustments": {
+      "touchAc": {
+       "value": 4,
+       "type": "luck"
+      }
+     },
+     "descriptionOnly": "no path: an oracle's spectral spells revelation (or a use more), or an Ectoplasmic Spell once a day"
+    }
+   ]
+  }
+ },
+ "Frontovik's Gas Mask": {
+  "data": {
+   "features": [
+    {
+     "name": "Frontovik's Gas Mask",
+     "description": "A frontovik’s gas mask has the\nappearance of a typical Zelinsky-\nKummant gas mask used by the\nRussian army: a rubberized cloth bag\nworn over the face, with two thick\nglass eyepieces and a rectangular\nfilter canister (see page 67). Named\nfor the frontovik, the typical combat-hardened\nveteran of the front\nline, a frontovik’s gas mask allows its wearer to breathe\nfreely, even underwater or in a vacuum, as well as making\nits wearer immune to harmful gases and vapors, including\ninhaled diseases, poisons, and magic spells such as cloudkill\nand stinking cloud. In addition, the wearer can see through\nmagical and normal clouds, fogs, mists, and similar effects\nthat grant concealment, but only so long as the wearer is\nwithin the area of such concealment. A frontovik’s gas mask\ndoes not grant any other kind of vision (such as darkvision or\nlow-light vision). Wearing a gas mask imposes a –2 penalty on\nhearing- and sight-based Perception checks.",
+     "adjustments": {
+      "immunities": [
+       "harmful gases and vapors",
+       "inhaled diseases",
+       "inhaled poisons"
+      ],
+      "skills.perception.value[hearing]": -2,
+      "skills.perception.value[sight]": -2
+     },
+     "descriptionOnly": "no path: breathes freely underwater or in a vacuum; sees through fog it is in"
+    }
+   ]
+  }
+ },
+ "Gas-Trap Cylinder": {
+  "data": {
+   "features": [
+    {
+     "name": "Gas-Trap Cylinder",
+     "description": "This tarnished canister appears to be\na normal gas cylinder for releasing\npoisonous gases (see page 66), but it\nis actually a strange combination of\narcane magic and modern technology\ndesigned to trap free-roaming vaporous\ncreatures. A gas-trap cylinder can\nbe armed as a standard action, and\nthe device activates 1 round later. Once a gas-trap cylinder\nis activated, it remains so for 10 minutes, and any creature\ncomposed primarily of air, fog, mist, or other vapor (including air\nelementals, hungry fogs, mihstus, trench mists, vampiric mists,\nand creatures in gaseous form) within 30 feet of the cylinder\nmust succeed at a DC 22 Fortitude save or be sucked into the\ndevice, becoming trapped within. Once trapped, a creature is\nheld in stasis until released. A gas-trap cylinder can hold one\nGargantuan or Huge creature, or up to two Large creatures, four\nMedium creatures, or eight Small or smaller creatures.\n\nReleasing creatures trapped in a gas-trap cylinder follows\nthe same process as arming the cylinder. Arming the device\nrequires a standard action, and the trapped creatures are\nreleased 1 round later. A gas-trap cylinder can also be perforated\n(hardness 10, hp 30) to release those trapped within. All of the\ncreatures trapped within the cylinder are released at one time.\nFreed creatures are not under the control of the device’s user\nand are free to act as they wish—often violently.\n\nA gas-trap cylinder can hold a creature or creatures\nindefinitely, but once the trapped creatures are released, the\ncylinder becomes nonmagical.",
+     "adjustments": {},
+     "descriptionOnly": "no path: vaporous creatures within 30 feet are trapped (Fortitude DC 22); hardness 10, 30 hit points"
+    }
+   ]
+  }
+ },
+ "Sniper's Helmet": {
+  "data": {
+   "features": [
+    {
+     "name": "Sniper's Helmet",
+     "description": "A sniper’s helmet looks like the\nsimple steel soldier’s helmet\ncommon to the European trenches\nof the First World War, with the\naddition of a steel eye shield. Once\nper day, the wearer of a sniper’s helmet can, as a standard action, denote one creature within\nher line of sight as her target. The wearer can perceive the\ntarget when it is invisible or ethereal as though using the\nsee invisibility spell, and gains a +20 competence bonus on\nPerception checks to locate the target. The wearer ignores\nconcealment provided by fog or mist, blur, displacement,\ninvisibility, and similar effects affecting the target, but not\nconcealment provided by darkness. These bonuses last for\n5 minutes or until the target creature is dead. The sniper’s\nhelmet provides no benefits to the wearer’s allies, and the\nwearer gains no benefits against creatures other than her\nchosen target.\n\nIn addition, once per day, the wearer of a sniper’s helmet\ncan create a magical sensor up to 600 feet above her that\ngives her a full 360-degree viewpoint as if she were actually\nthere. The wearer perceives with her normal visual senses,\nand though the sensor cannot penetrate solid surfaces, it is\nunaffected by foliage and the like.",
+     "adjustments": {
+      "specialQuality": [
+       {
+        "name": "Sniper's Helmet (target)",
+        "description": "a target for 5 minutes: +20 competence on Perception to locate it, sees it invisible, ignores its concealment but darkness",
+        "active": false,
+        "adjustments": {
+         "skills.perception.value[locate its target]": {
+          "value": 20,
+          "type": "competence"
+         }
+        },
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       },
+       {
+        "name": "Sniper's Helmet (sensor)",
+        "description": "a sensor 600 feet above it",
+        "active": false,
+        "adjustments": {},
+        "charges": {
+         "total": 1,
+         "current": 1,
+         "per": "day",
+         "label": "uses"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "Spectral Searchlight": {
+  "data": {
+   "features": [
+    {
+     "name": "Spectral Searchlight",
+     "description": "Created by Rasputin and the Russian inventor Viktor Miloslav,\nthis carbon-arc spotlight provides normal light in a 360-\nfoot line and increases the light level by one step in the\narea beyond that, out to a 720-foot line (darkness becomes\ndim light and dim light becomes normal light). A spectral\nsearchlight also reveals ethereal or invisible creatures\nor objects in its area of effect. Spectral searchlights are\nnormally mounted in watchtowers or atop two-wheeled\ncarts for easier transport.",
+     "adjustments": {},
+     "descriptionOnly": "no path: light in a 360-foot line, dim to 720 feet, revealing ethereal and invisible creatures"
+    }
+   ]
+  }
+ },
+ "Trumpet of Spirit Speaking": {
+  "data": {
+   "features": [
+    {
+     "name": "Trumpet of Spirit Speaking",
+     "description": "This long, segmented cone is made of a lightweight metal and collapses into three sections. Although nonmagical spirit trumpets are most often used by fraudulent mediums and manipulated with sleight of hand and ventriloquism, a trumpet of spirit speaking allows actual communication with the spirits of the deceased. Once per day, when its mouthpiece is placed to the lips of a mostly intact corpse, the user can ask up to three questions of the dead creature, as if the corpse were subject to a speak with dead spell. The corpse’s replies to the questions issue forth from the horn in quiet, ghostly whispers.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Trumpet of Spirit Speaking",
+       "description": "three questions to a corpse, as speak with dead",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

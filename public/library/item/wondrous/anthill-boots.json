@@ -1,0 +1,60 @@
+{
+ "id": "item/wondrous/anthill-boots",
+ "kind": "item",
+ "name": "Anthill Boots",
+ "source": {
+  "book": "people-of-the-wastes",
+  "page": "30",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Anthill%20Boots"
+ },
+ "schemaVersion": 1,
+ "text": "**Anthill Boots**\n\n**Source** People of the Wastes pg. 30\n**Aura** moderate conjuration; **CL** 13th\n**Slot** feet; **Price** 12,500 gp; **Weight** 2 lbs.\n**Description**\nAnts occasionally crawl in and out of the numerous tiny holes dotting these sturdy, thick-soled boots. The boots’ wearer receives a +4 competence bonus on Fortitude saving throws against swarms’ distraction ability. Additionally, once per day, the wearer can call forth a swarm of army ants as a standard action. This functions as the spell vomit swarm, except the swarm crawls out from the boots instead of being vomited forth. The swarm lasts for 13 rounds before dissipating.\n**Construction**\n**Requirements** Craft Wondrous Item, vomit swarm; **Cost** 6,250 gp\n",
+ "facts": {
+  "price": "12,500 gp",
+  "weight": "2 lbs.",
+  "aura": "moderate conjuration",
+  "cl": "13th",
+  "slot": "feet",
+  "requirements": "Craft Wondrous Item, vomit swarm",
+  "cost": "6,250 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Anthill Boots",
+   "price": 12500.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 12500,
+  "weight": 2,
+  "slot": "feet",
+  "casterLevel": 13,
+  "aura": "moderate conjuration",
+  "features": [
+   {
+    "name": "Anthill Boots",
+    "description": "Ants occasionally crawl in and out of the numerous tiny holes dotting these sturdy, thick-soled boots. The boots’ wearer receives a +4 competence bonus on Fortitude saving throws against swarms’ distraction ability. Additionally, once per day, the wearer can call forth a swarm of army ants as a standard action. This functions as the spell vomit swarm, except the swarm crawls out from the boots instead of being vomited forth. The swarm lasts for 13 rounds before dissipating.",
+    "adjustments": {
+     "saves.fort[swarm distraction]": {
+      "value": 4,
+      "type": "competence"
+     },
+     "specialAttack": {
+      "name": "Anthill Boots (army ants)",
+      "description": "an army ant swarm for 13 rounds, as vomit swarm",
+      "active": false,
+      "adjustments": {},
+      "charges": {
+       "total": 1,
+       "current": 1,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

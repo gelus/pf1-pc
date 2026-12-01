@@ -1,0 +1,79 @@
+{
+ "id": "item/wondrous/mulberry-pentacle-ioun-stone",
+ "kind": "item",
+ "name": "Mulberry Pentacle Ioun Stone",
+ "source": {
+  "book": "seekers-of-secrets",
+  "page": "45",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Ioun%20Stone%20Mulberry%20Pentacle"
+ },
+ "schemaVersion": 1,
+ "text": "**Mulberry Pentacle (Normal) Ioun Stone**\n\n**Source** Seekers of Secrets pg. 45\n**Aura** moderate transmutation; **CL** 12th\n**Slot** none; **Price** 10,000 gp; **Weight** —\n**Description**\nThis stone grants you a +5 competence bonus on Bluff and Diplomacy checks.\n**Resonance**\n+2 competence bonus on Sense\nMotive checks.\n**Construction**\n**Requirements** Craft Wondrous Item, eagle’s splendor, creator must be 12th level; **Cost** 5,000 gp\n\n**Mulberry Pentacle (Flawed) Ioun Stone**\n\n**Source** Seekers of Secrets pg. 48\n**Aura** moderate transmutation; **CL** 12th\n**Slot** none; **Price** 8,700 gp; **Weight** —\n**Description**\nThis stone grants a +5 competence bonus on Bluff and Diplomacy checks and a –2 penalty on Will saving throws.\n**Resonance**\n+2 competence bonus on Sense\nMotive checks.\n**Construction**\n**Requirements** Craft Wondrous Item, eagle’s splendor, creator must be 12th level; **Cost** 4,350 gp\n\n**Mulberry Pentacle (Cracked) Ioun Stone**\n\n**Source** Seekers of Secrets pg. 47\n**Aura** moderate transmutation; **CL** 12th\n**Slot** none; **Price** 400 gp; **Weight** —\n**Description**\nThis stone grants a +1 competence bonus on Bluff and Diplomacy checks.\n**Resonance**\n+2 competence bonus on Sense\nMotive checks.\n**Construction**\n**Requirements** Craft Wondrous Item, eagle’s splendor, creator must be 12th level; **Cost** 200 gp\n",
+ "facts": {
+  "price": "10,000 gp",
+  "weight": "—",
+  "aura": "moderate transmutation",
+  "cl": "12th",
+  "slot": "none",
+  "requirements": "Craft Wondrous Item, eagle’s splendor, creator must be 12th level",
+  "cost": "5,000 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "item": {
+    "grade": "normal"
+   },
+   "name": "Mulberry Pentacle Ioun Stone (normal)",
+   "price": 10000
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "weight": 0,
+  "slot": "slotless",
+  "casterLevel": 12,
+  "aura": "moderate transmutation",
+  "grades": {
+   "normal": {
+    "price": 10000,
+    "weight": 0
+   },
+   "flawed": {
+    "price": 8700,
+    "weight": 0
+   },
+   "cracked": {
+    "price": 400,
+    "weight": 0
+   }
+  },
+  "features": [
+   {
+    "name": "Ioun Stone (Mulberry Pentacle)",
+    "description": "This stone grants you a +5 competence bonus on Bluff and Diplomacy checks.\n**Resonance**\n+2 competence bonus on Sense\nMotive checks.",
+    "adjustments": {
+     "skills.bluff.value": {
+      "value": 5,
+      "type": "competence"
+     },
+     "skills.diplomacy.value": {
+      "value": 5,
+      "type": "competence"
+     },
+     "specialQuality": {
+      "name": "Resonance",
+      "description": "in a wayfinder: +2 competence on Sense Motive",
+      "active": false,
+      "adjustments": {
+       "skills.sense motive.value": {
+        "value": 2,
+        "type": "competence"
+       }
+      }
+     }
+    }
+   }
+  ]
+ }
+}

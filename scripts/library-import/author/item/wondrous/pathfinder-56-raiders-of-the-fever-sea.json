@@ -1,0 +1,97 @@
+{
+ "Besmara's Bones": {
+  "data": {
+   "features": [
+    {
+     "name": "Besmara's Bones",
+     "description": "Named for the goddess of piracy, strife, and sea monsters, this figurehead must be mounted on the prow of a ship function. Once per day, a ship carrying Besmara’s Bones can inflict a curse on an enemy ship struck with a successful ramming attack. The target ship must succeed at a DC 14 Will save or its pilot takes a –4 penalty on Profession (sailor) checks to control the ship. In addition, the cursed ship can never gain the upper hand in ship-to-ship combat (Skull & Shackles Player’s Guide 9). The curse inflicted by the figurehead cannot be dispelled, but it can be removed with a break enchantment, limited wish, miracle, remove curse, or wish spell. In addition, once per day, Besmara’s Bones can be used to cast false life (CL 5th) on the captain of the ship carrying the figurehead. A ship may not have more than one figurehead, magical or otherwise, mounted on it at one time.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a ship's: a rammed ship's pilot takes -4 on Profession (sailor) (Will DC 14); false life on its captain once a day"
+    }
+   ]
+  }
+ },
+ "Captain's Locker": {
+  "data": {
+   "features": [
+    {
+     "name": "Captain's Locker",
+     "description": "This iron-banded sea chest is 2-1/2 feet by 3 feet by 4 feet in size and is decorated with chains and brass skulls. The chest has no lock, but any standard lock can be easily attached to its hasp. The interior of a captain’s locker functions similarly to a type IV bag of holding, and can hold up to 2,500 pounds or a volume of 250 cubic feet. The chest’s weight remains the same, regardless of what it is holding. A captain’s locker does not rot or take any other damage from immersion in water and is watertight, even if opened underwater.\n\nWhen a captain’s locker is placed within the hold of a ship or some other enclosed cargo-carrying vehicle (such as a freight wagon with a cargo box), the chest warps the dimensions of the cargo hold so that the area’s cargo capacity increases by 50% without changing the weight of the vehicle. The cargo area remains attached to the vehicle, however, so outside conditions that affect the vehicle can also affect the cargo hold. If the captain’s locker is removed from the cargo area while the hold contains more cargo than it could contain on its own, any excess cargo is forcibly expelled through hatches or other means of egress, dealing 3d6 points of damage to anyone standing within 5 feet of the means of egress.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a type IV bag of holding (2,500 pounds); a ship's hold 50% larger; 3d6 damage when its excess cargo is expelled"
+    }
+   ]
+  }
+ },
+ "Farglass": {
+  "data": {
+   "features": [
+    {
+     "name": "Farglass",
+     "description": "This telescoping brass spyglass functions as a normal spyglass and allows clear vision to the horizon 3 miles away at sea level. From atop a typical crow’s nest or 70-foot-tall tower like Tidewater Rock, this vision extends to over 10 miles. Once per day, the user of a farglass can activate a clairaudience/ clairvoyance effect upon any location seen through the farglass’s lens. As long as the location is kept in sight through the lens, the clairaudience/clairvoyance sensor can move with the location. This effect lasts for up to 5 minutes.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Farglass",
+       "description": "clairaudience/clairvoyance on a place seen through it, 5 minutes",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: sees 3 miles to the horizon, 10 from a 70-foot tower"
+    }
+   ]
+  }
+ },
+ "Svingli's Eye": {
+  "data": {
+   "features": [
+    {
+     "name": "Svingli's Eye",
+     "description": "Unlike the heavy cast-brass mariner’s astrolabes normally used at sea, this astrolabe is of the more common type found on land (Pathfinder RPG Advanced Player’s Guide 185), made of flat discs of brass. The famed navigator-astrologer Svingli of Morm, a drowned settlement of old Lirgen, was said to have sacrificed her eye to the instrument to grant her knowledge of things beyond mortal sight, thus giving the astrolabe its name.\n\nIn addition to an astrolabe’s normal +2 circumstance bonus, Svingli’s Eye grants a further +2 competence bonus on Knowledge (geography), Profession (sailor), and Survival checks when used to navigate on land or sea. Once per day, the user can make a DC 20 Perception check while using Svingli’s Eye as a move action to catch a glimpse of how things really are for 1 round, as if with a true seeing spell. While using the astrolabe’s true seeing ability, the user can also see through concealment caused by smoke or fog and gains a +10 competence bonus on Perception checks to spot hidden or disguised creatures or objects.",
+     "adjustments": {
+      "skills.knowledge.subSkills.geography.value[navigate]": {
+       "value": 2,
+       "type": "competence"
+      },
+      "skills.profession.subSkills.sailor.value[navigate]": {
+       "value": 2,
+       "type": "competence"
+      },
+      "skills.survival.value[navigate]": {
+       "value": 2,
+       "type": "competence"
+      },
+      "specialQuality": {
+       "name": "Svingli's Eye (true seeing)",
+       "description": "true seeing for a round with DC 20 Perception; +10 competence on Perception to spot the hidden or disguised",
+       "active": false,
+       "adjustments": {
+        "skills.perception.value[hidden creatures]": {
+         "value": 10,
+         "type": "competence"
+        },
+        "skills.perception.value[disguised creatures]": {
+         "value": 10,
+         "type": "competence"
+        }
+       },
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: an astrolabe's +2 circumstance besides"
+    }
+   ]
+  }
+ }
+}

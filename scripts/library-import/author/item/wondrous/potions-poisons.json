@@ -1,0 +1,432 @@
+{
+ "Aegis of Recovery, Greater": {
+  "data": {
+   "features": [
+    {
+     "name": "Aegis of Recovery, Greater",
+     "description": "This aegis has a thick medallion that is typically carved with the image of bared fangs or a poisoned dagger. It functions as an aegis of recovery, except it grants the wearer a +5 resistance bonus on all saving throws to recover from a continuing effect, such as ongoing poison damage, daily saving throws against a disease, a hold person spell, or lingering damage from an attack. Should the wearer drop below 0 hit points, the greater aegis of recovery heals the wearer for 5d8+7 points of damage and then crumbles to dust.",
+     "adjustments": {
+      "savingThrowBonus[continuing effects]": {
+       "value": 5,
+       "type": "resistance"
+      }
+     },
+     "descriptionOnly": "no path: below 0 hit points it heals 5d8+7 and crumbles"
+    }
+   ]
+  }
+ },
+ "Apron of the Careful Chemist": {
+  "data": {
+   "features": [
+    {
+     "name": "Apron of the Careful Chemist",
+     "description": "This leather apron is made from several layers of thick hide from common beasts of burden and is reinforced with steel rivets. The apron grants its wearer a +2 enhancement bonus to Dexterity. Treat this as a temporary ability bonus for the first 24 hours the apron is worn. In addition, the wearer gains a +2 competence bonus on Craft (alchemy) checks. When the wearer uses an item on himself or another character that grants an alchemical bonus on saving throws, that bonus increases by 1.",
+     "adjustments": {
+      "abilityScores.dex": {
+       "value": 2,
+       "type": "enhancement"
+      },
+      "skills.craft.subSkills.alchemy.value": {
+       "value": 2,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "no path: a temporary bonus for its first 24 hours; alchemical bonuses on saves from items it uses 1 higher"
+    }
+   ]
+  }
+ },
+ "Blight Kickers": {
+  "data": {
+   "features": [
+    {
+     "name": "Blight Kickers",
+     "description": "These leather combat boots have brown or black laces and several rows of pouches near their tops. These magical boots can hide up to 5 doses of poison in the attached pouches. These boots grant a cumulative +1 competence bonus on Sleight of Hand and Stealth checks for each dose of poison hidden in the boots, to a maximum of +5. Once per day, when drawing a poison from the blight kickers, the wearer can speak the command word to augment a single dose of poison in order to hasten the onset of the poison, causing its effects to begin immediately.",
+     "adjustments": {},
+     "descriptionOnly": "no path: +1 competence on Sleight of Hand and Stealth for each dose of poison it hides, up to +5, which the table counts; a dose's onset hastened once a day"
+    }
+   ]
+  }
+ },
+ "Death's Will": {
+  "data": {
+   "features": [
+    {
+     "name": "Death's Will",
+     "description": "This black leather fingerless glove is etched with delicate patterns and extends up to the wearer’s midforearm, fitting snugly without being so tight as to keep the skin from breathing. Situated subtly in the underside of the glove is a hidden needle. Wearing this glove grants the wearer a +4 competence bonus on Sleight of Hand checks to conceal poisons or toxins on her body. As a swift action, the wearer can fire poison from the needle in the glove, delivering a stream of poison to a target within 30 feet as a ranged touch attack. The needle can hold a single dose of poison at any time. Refilling the glove requires a full-round action that provokes attacks of opportunity.",
+     "adjustments": {
+      "skills.sleight of hand.value[conceal poisons]": {
+       "value": 4,
+       "type": "competence"
+      },
+      "specialAttack": {
+       "name": "Death's Will (needle)",
+       "description": "a dose of poison at a target within 30 feet, ranged touch",
+       "active": false,
+       "adjustments": {}
+      }
+     }
+    }
+   ]
+  }
+ },
+ "Elixir of Agility": {
+  "data": {
+   "features": [
+    {
+     "name": "Elixir of Agility",
+     "description": "This square flask contains an effervescent green liquid that causes the imbiber to become extremely nimble, albeit a bit jittery, for the next 30 minutes. During this time, the imbiber’s base speed increases by 5 feet and she gains a +2 competence bonus on Acrobatics checks and initiative checks.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Elixir of Agility",
+       "description": "for 30 minutes: +5 feet of speed, +2 competence on Acrobatics and initiative",
+       "active": false,
+       "adjustments": {
+        "speed.land": 5,
+        "skills.acrobatics.value": {
+         "value": 2,
+         "type": "competence"
+        },
+        "init": {
+         "value": 2,
+         "type": "competence"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Elixir of Countless Eyes": {
+  "data": {
+   "features": [
+    {
+     "name": "Elixir of Countless Eyes",
+     "description": "This bubbling green liquid causes eyes to sprout all over the imbiber’s body. These vigilant eyes prevent the imbiber from being flanked. In addition, the imbiber has a greater awareness of her surroundings, which grants a +2 competence bonus on initiative checks for 1 hour.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Elixir of Countless Eyes",
+       "description": "for 1 hour: can't be flanked, +2 competence on initiative",
+       "active": false,
+       "adjustments": {
+        "init": {
+         "value": 2,
+         "type": "competence"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Elixir of Vicious Magic": {
+  "data": {
+   "features": [
+    {
+     "name": "Elixir of Vicious Magic",
+     "description": "This pear-shaped flask contains a metallic-green liquid suffused with small pulsing globules. This elixir fuses with the magical essence flowing through the imbiber’s veins, enhancing the potency of spells at the cost of his health. For the next minute, any spells the imbiber casts that deal hit point damage deal an additional amount of damage of the same type equal to the spell level to both the target and the imbiber.",
+     "adjustments": {},
+     "descriptionOnly": "no path: for 1 minute, its damaging spells deal damage equal to their level more to the target and to itself"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Elixir of the Infernal Familiar": {
+  "data": {
+   "features": [
+    {
+     "name": "Elixir of the Infernal Familiar",
+     "description": "This slender tube contains an acrid black sludge that feels warm to the touch. When she consumes this elixir, the imbiber is transformed into a gray cat for 1 hour (as beast shape II), leaving behind any worn belongings on the ground. While under the effects of the elixir, the imbiber gains darkvision with a range of 30 feet, and her paw prints leave a trail of scorch marks that smell faintly of sulfur. If the imbiber’s original form already has darkvision, the range increases by 30 feet. When the effect ends, the imbiber transforms back into her original form.",
+     "adjustments": {},
+     "descriptionOnly": "no path: beast shape II as a gray cat for 1 hour, with darkvision 30 feet (30 more if it has it), the form's"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Eye of Crystalized Venom": {
+  "data": {
+   "features": [
+    {
+     "name": "Eye of Crystalized Venom",
+     "description": "This thick, smooth leather collar is made from delicate but sturdy panels of calfskin and has a dainty green gem dangling from its center in an elaborate golden setting. The gem glows when poisons or toxins are within 10 feet of the wearer. Additionally, as a swift action after failing a saving throw against a poison, the wearer can pull the gem from the collar and crush it, which allows her to reroll the saving throw against the poison with a +2 competence bonus. The wearer must take the second roll, even if it is worse. Activating this ability destroys the collar.",
+     "adjustments": {},
+     "descriptionOnly": "no path: crushed after failing a save against poison: a reroll with +2 competence, which ends it"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Fiery Maw Elixir": {
+  "data": {
+   "features": [
+    {
+     "name": "Fiery Maw Elixir",
+     "description": "Inside this crystalline bottle swirls a smoky orange liquid that hisses when uncorked. As a standard action, a creature that drinks this elixir can breathe out a 15-foot cone of fiery teeth. This blast deals 2d4 points of fire damage, 2d4 points of bludgeoning, piercing, and slashing damage, and 1d4 points of bleed damage. Creatures in the area can each attempt a DC 13 Reflex save for half damage. The magic of the elixir ends after 1 hour or one use, whichever comes first.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a 15-foot cone of 2d4 fire, 2d4 physical and 1d4 bleed (Reflex DC 13 half), once within 1 hour"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Forbearer's Grace": {
+  "data": {
+   "features": [
+    {
+     "name": "Forbearer's Grace",
+     "description": "This circular amulet is formed from three elegantly curved golden rods and has a deep yellow topaz in its center. When worn, the amulet provides a +2 resistance bonus on Fortitude saves against poisons and ongoing effects from poisons. If at any point any of the wearer’s ability scores would be reduced to 1 due to ability score damage from poison, the amulet immediately shatters and the wearer benefits from a casting of restoration. This effect does not cure any poisons still affecting the wearer, but it destroys the amulet.",
+     "adjustments": {
+      "saves.fort[poison]": {
+       "value": 2,
+       "type": "resistance"
+      }
+     },
+     "descriptionOnly": "no path: restoration once, breaking it, when poison would leave an ability at 1"
+    }
+   ]
+  }
+ },
+ "Gloves of Restrained Death": {
+  "data": {
+   "features": [
+    {
+     "name": "Gloves of Restrained Death",
+     "description": "These supple black leather gloves have dramatic white stitching running along their seams. Four small sapphires, two sewn onto the thumb of each hand, pulse gently when the gloves are worn. The wearer gains a +2 competence bonus on Stealth checks. Anytime the wearer becomes poisoned while wearing the gloves, she can tap on any number of the sapphires to reduce the frequency of the poison by 1 increment per sapphire. The poison’s frequency cannot be reduced to lower than 1 increment. For example, if a poison’s frequency was 1/round for 6 rounds and three sapphires were tapped, the frequency would be reduced to 1/round for 3 rounds. Tapping each sapphire is a free action that causes the touched gem to become inert for 24 hours.",
+     "adjustments": {
+      "skills.stealth.value": {
+       "value": 2,
+       "type": "competence"
+      },
+      "specialQuality": {
+       "name": "Gloves of Restrained Death (sapphires)",
+       "description": "a poison's frequency 1 shorter a sapphire",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 4,
+        "current": 4,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "Harvester's Bindings": {
+  "data": {
+   "features": [
+    {
+     "name": "Harvester's Bindings",
+     "description": "These bronze bracers are etched with an elaborate crisscross pattern on their exterior and are lined with a set of six small barbs that are anchored into the interior. When worn, the bracers provide the wearer with a +2 circumstance bonus on Fortitude saves against poisons from venomous creatures. Anytime the wearer fails a saving throw against a poison from a venomous creature, he can say the bindings’ command word as a standard action and cause the barbs in the bindings to pierce his skin and begin siphoning the poison from his body, preventing the poison from taking effect. After the poison has been siphoned off, the bracers glow faintly for 1 minute. While the bracers are glowing, the wearer can touch an empty vial to the bracers to deposit the stored venom into the vial. This extracted venom lasts up to 1 hour before becoming inert. The bindings cannot hold more than 1 dose of a poison from a venomous creature at a time. If the wearer attempts to siphon poison from himself while the bindings already hold a dose of poison, the stored poison immediately affects him and the other poison is instead siphoned and stored in the bindings.",
+     "adjustments": {
+      "saves.fort[poison from venomous creatures]": {
+       "value": 2,
+       "type": "circumstance"
+      }
+     },
+     "descriptionOnly": "no path: it siphons a failed poison, one dose held"
+    }
+   ]
+  }
+ },
+ "Headband of the Tainted Ouroboros": {},
+ "Healer's Aid": {
+  "data": {
+   "features": [
+    {
+     "name": "Healer's Aid",
+     "description": "This squat glass jar contains a golden liquid that constantly swirls. This elixir causes the next potion or elixir that restores hit points that the imbiber consumes to be treated as if it were empowered. Increase all variable numeric effects of the potion or elixir by 50%. The effects of this elixir last for 5 minutes or until all of the imbiber’s hit points are restored via an affected potion or elixir, whichever comes first.",
+     "adjustments": {},
+     "descriptionOnly": "no path: the next healing potion it drinks within 5 minutes is empowered (50% more)"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Miasmatic Mask": {
+  "data": {
+   "features": [
+    {
+     "name": "Miasmatic Mask",
+     "description": "This dark purple mask is contorted and twisted, and it covers the top half of the wearer’s face in swirls of thick brocade and lace. Dappled across the mask’s swaths are dozens of twinkling amethysts. This mask grants the wearer the ability to transform into a poisonous gaseous form once per day, as per the spell miasmatic form. This transformation lasts for 5 minutes, at which point the wearer immediately turns back into her original form. If the wearer reverts to her original form in a space that would not normally accommodate her body, she is shunted to the nearest such open space. Activating this mask is a standard action that provokes attacks of opportunity.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Miasmatic Mask",
+       "description": "miasmatic form for 5 minutes",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "Periapt of Proof Against Paralysis": {
+  "data": {
+   "features": [
+    {
+     "name": "Periapt of Proof Against Paralysis",
+     "description": "This pewter chain necklace is formed from alternating sizes of metal links, creating a delicate but imposing look. Short enough to be a choker, it is set in the middle with a brilliant jasper stone that is finely cut and shines even when light is scarce. Whenever the wearer fails a saving throw against an effect that results in paralysis, the periapt instead causes the wearer to be fatigued for 1d4 rounds. If an effect would paralyze the wearer without a saving throw, he is instead fatigued until he removes the condition. If the wearer fails a saving throw against a paralyzing effect while fatigued, he becomes exhausted. Characters with the exhausted condition gain no benefits from a periapt of proof against paralysis.",
+     "adjustments": {},
+     "descriptionOnly": "no path: paralysis becomes fatigue for 1d4 rounds (exhausted if already fatigued)"
+    }
+   ]
+  }
+ },
+ "Reaper's Wisdom": {
+  "data": {
+   "features": [
+    {
+     "name": "Reaper's Wisdom",
+     "description": "This single, jade-encrusted ironwood pauldron glistens slightly, as if it were the reflective surface of a still pool, even in complete darkness. This pauldron increases the virulence of all poisons used by the wearer. Once per day, when attempting to poison a target, the wearer can speak a command word to magically enhance a single dose of poison, making it immune to the effects of delay poison. The poison’s DC is unaffected and the poison can still be affected by a neutralize poison spell and similar magical effects.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Reaper's Wisdom",
+       "description": "a dose of its poison immune to delay poison",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "Shroud of Venom": {
+  "data": {
+   "features": [
+    {
+     "name": "Shroud of Venom",
+     "description": "This green leather cloak has blue hues and flows gently in the wind when worn, giving the wearer the appearance of donning a cresting wave on her shoulders. This cloak causes any liquid poisons poured onto it to immediately crystallize and blend into the leather, providing the wearer a +5 competence bonus on Sleight of Hand checks to conceal poisons on her person. In addition, as a full-round action, the wearer can pour up to 3 doses of poison onto the cloak, which requires a successful DC 15 Craft (alchemy) check. A natural 1 on this check exposes the wearer to the poison. Any poisons poured onto the cloak last for 1 hour before becoming inert. As a standard action that provokes attacks of opportunity, the wearer can scrape off the crystallized poison onto her weapon and use it as if she had applied the poison to it normally. Doing this does not put the wearer at risk for being poisoned.",
+     "adjustments": {
+      "skills.sleight of hand.value[conceal poisons]": {
+       "value": 5,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "no path: up to 3 doses of poison held (DC 15 Craft (alchemy)) for 1 hour"
+    }
+   ]
+  }
+ },
+ "Spirit Rush": {
+  "data": {
+   "features": [
+    {
+     "name": "Spirit Rush",
+     "description": "Inside this elegantly styled bottle is a purple liquid that sparkles. For 1 hour after the imbiber drinks this elixir, anytime she would be reduced to 0 hit points or below, the elixir immediately restores 3d8 + 5 hit points. Additionally, the imbiber becomes ethereal for 1 round and is immediately shunted 30 feet away from the source of the damage. While ethereal, the imbiber can move through walls, objects, or barriers in her path; this movement does not provoke attacks of opportunity. She must end the bonus movement in an unoccupied square. If no such space is available along the trajectory, the elixir heals the imbiber but does not move her away from the source of the damage.",
+     "adjustments": {},
+     "descriptionOnly": "no path: for 1 hour, 3d8+5 hit points restored when brought to 0 or below, ethereal for a round and moved 30 feet"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Steelsheen Elixir": {
+  "data": {
+   "features": [
+    {
+     "name": "Steelsheen Elixir",
+     "description": "This round-bellied bottle contains a deep indigo liquid. Drinking this liquid causes the imbiber’s skin and organs to harden as a metallic sheen encases her body. This imparts a +2 competence bonus to her natural armor and 5 temporary hit points. This effect lasts 10 minutes. The first time the imbiber is in melee combat during the duration, he can increase the competence bonus to +4 and gain an additional 5 temporary hit points, but all of her movement speeds are halved for the remainder of the duration.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Steelsheen Elixir",
+       "description": "for 10 minutes: +2 competence to natural armor, 5 temporary hit points",
+       "active": false,
+       "adjustments": {
+        "ac": {
+         "value": 2,
+         "type": "competence"
+        }
+       }
+      }
+     },
+     "descriptionOnly": "no path: +4 and 5 more temporary hit points in its first melee, its speeds halved"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Swarmform Elixir": {
+  "data": {
+   "features": [
+    {
+     "name": "Swarmform Elixir",
+     "description": "This squarish jar holds dead insects suspended in bright pink liquid. When the imbiber drinks this concoction, his body dissolves into a swarm of stinging wasps, causing his equipment to fall to the ground. During this transformation, the imbiber retains all his mental statistics but gains the physical statistics of a wasp swarm. The imbiber can take only actions to control the movement of the swarm form or purely mental actions. If at any point during the duration the swarm reaches 0 hit points, the effect immediately ends and the imbiber transforms back to his original form. This effect otherwise lasts 1 hour.",
+     "adjustments": {}
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Vest of Resonating Foritude": {
+  "data": {
+   "features": [
+    {
+     "name": "Vest of Resonating Foritude",
+     "description": "This magical cloth vest is made from rich green cloth that is typically a blend of silk and cotton. It has a high collar that is stitched with gold thread forming elaborate, overlapping geometric patterns. This vest reduces the potency of poisons that affect the wearer. As a swift action when the wearer is exposed to a poison, she can tap the vest, expending 1 charge, to gain a +2 bonus on her next Fortitude saving throw against the poison. Additionally, if the wearer is affected with a poison that requires two saves to cure, she can tap the vest a second time, expending another charge, to use her next successful saving throw result as the result for the second save as well. The vest contains 5 charges that recharge daily.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Vest of Resonating Foritude",
+       "description": "+2 on its next Fortitude save against a poison it is exposed to; or a second charge for the second save",
+       "active": false,
+       "adjustments": {
+        "saves.fort[poison]": 2
+       },
+       "charges": {
+        "total": 5,
+        "current": 5,
+        "per": "day",
+        "label": "charges"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "Wraith's Sight Elixir": {
+  "data": {
+   "features": [
+    {
+     "name": "Wraith's Sight Elixir",
+     "description": "This rectangular glass flask with a gemstone for a cork contains a pale blue liquid. When the imbiber drinks this elixir, her eyes glow with a golden energy and she gains lifesense with a range of 30 feet. This effect lasts 30 minutes. During this duration, the imbiber gains the blind condition. If this condition is healed or removed in any way, the effect of the elixir immediately ends.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Wraith's Sight Elixir",
+       "description": "for 30 minutes: lifesense 30 feet, blinded",
+       "active": false,
+       "adjustments": {
+        "senses.lifesense": 30,
+        "conditions": {
+         "name": "Blinded"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "consumable": true
+  }
+ }
+}

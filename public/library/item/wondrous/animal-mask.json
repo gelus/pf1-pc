@@ -1,0 +1,67 @@
+{
+ "id": "item/wondrous/animal-mask",
+ "kind": "item",
+ "name": "Animal Mask",
+ "source": {
+  "book": "villain-codex",
+  "page": "201",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Animal%20Mask"
+ },
+ "schemaVersion": 1,
+ "text": "**Animal Mask**\n\n**Source** Villain Codex pg. 201\n**Aura** faint transmutation; **CL** 5th\n**Slot** head; **Price** 2,700 gp; **Weight** —\n**Description**\nThis finely constructed mask of colored cloth and carved bone incorporates parts of the animal it represents, such as its hair, hide, horn, fur, and teeth. Depicting the head of an ape, bear, boar, cat, fox, horse, pig, rat, or wolf, the mask completely covers the wearer’s face, but the wearer can see through the mask’s eyes as though they were her own.\n\nAs a swift action, the wearer can transform her head into the form of the animal depicted by the mask for up to 5 minutes per day, absorbing the mask into her body in the process but leaving in place any other item she wears on her head. While so transformed, the wearer retains the ability to speak normally and can complete verbal spell components, utter command words, and activate spell-completion and spell-trigger items. She also gains low-light vision, scent, and either a bite or gore attack (as appropriate to the animal) that deals 1d4 points of damage for a Medium wearer (1d3 if Small).\n\nThis duration does not need to be consecutive, but it must be used in 1-minute increments.\n**Construction**\n**Requirements** Craft Wondrous Item, beast shape I; **Cost** 1,350 gp\n",
+ "facts": {
+  "price": "2,700 gp",
+  "weight": "—",
+  "aura": "faint transmutation",
+  "cl": "5th",
+  "slot": "head",
+  "requirements": "Craft Wondrous Item, beast shape I",
+  "cost": "1,350 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Animal Mask",
+   "price": 2700.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 2700,
+  "weight": 0,
+  "slot": "head",
+  "casterLevel": 5,
+  "aura": "faint transmutation",
+  "features": [
+   {
+    "name": "Animal Mask",
+    "description": "This finely constructed mask of colored cloth and carved bone incorporates parts of the animal it represents, such as its hair, hide, horn, fur, and teeth. Depicting the head of an ape, bear, boar, cat, fox, horse, pig, rat, or wolf, the mask completely covers the wearer’s face, but the wearer can see through the mask’s eyes as though they were her own.\n\nAs a swift action, the wearer can transform her head into the form of the animal depicted by the mask for up to 5 minutes per day, absorbing the mask into her body in the process but leaving in place any other item she wears on her head. While so transformed, the wearer retains the ability to speak normally and can complete verbal spell components, utter command words, and activate spell-completion and spell-trigger items. She also gains low-light vision, scent, and either a bite or gore attack (as appropriate to the animal) that deals 1d4 points of damage for a Medium wearer (1d3 if Small).\n\nThis duration does not need to be consecutive, but it must be used in 1-minute increments.",
+    "adjustments": {
+     "specialQuality": {
+      "name": "Animal Mask",
+      "description": "an animal's head: low-light vision, scent and a bite or gore of 1d4 (1d3 Small)",
+      "active": false,
+      "adjustments": {
+       "senses.low-light vision": 0,
+       "senses.scent": 30,
+       "melee": {
+        "name": "Bite or gore (Animal Mask)",
+        "type": "natural",
+        "damage": "1d4",
+        "toHitAbility": "str",
+        "damageAbility": "str"
+       }
+      },
+      "charges": {
+       "total": 5,
+       "current": 5,
+       "per": "day",
+       "label": "minutes"
+      }
+     }
+    },
+    "descriptionOnly": "no path: its animal is the mask's; scent at its usual 30 feet"
+   }
+  ]
+ }
+}

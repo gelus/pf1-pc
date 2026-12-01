@@ -1,0 +1,59 @@
+{
+ "id": "item/wondrous/rootsense-boots",
+ "kind": "item",
+ "name": "Rootsense Boots",
+ "source": {
+  "book": "ultimate-wilderness",
+  "page": "251",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Rootsense%20Boots"
+ },
+ "schemaVersion": 1,
+ "text": "**Rootsense Boots**\n\n**Source** Ultimate Wilderness pg. 251\n**Aura** faint transmutation; **CL** 5th\n**Slot** feet; **Price** 9,000 gp; **Weight** 1 lb.\n**Description**\nTwigs sprout from these tall brown boots. On command, while the wearer is on the ground, ghostly roots grow from the boots’ soles into the ground, granting their wearer tremorsense 30 feet for as long the wearer remains on the ground in the same space.\n\nWhile the roots are active, the boots provide two additional benefits. When the wearer is the target of a bull rush or trip attempt, living roots momentarily sprout from the boots into the earth, granting the wearer a +4 bonus to CMD to resist the attempt. The wearer also benefits from the flexibility of a living willow branch, gaining a +4 circumstance bonus on combat maneuver or Escape Artist checks to escape a grapple or slip bonds.\n**Construction**\n**Requirements** Craft Wondrous Item, entangle; **Cost** 4,500 gp\n",
+ "facts": {
+  "price": "9,000 gp",
+  "weight": "1 lb.",
+  "aura": "faint transmutation",
+  "cl": "5th",
+  "slot": "feet",
+  "requirements": "Craft Wondrous Item, entangle",
+  "cost": "4,500 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Rootsense Boots",
+   "price": 9000.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 9000,
+  "weight": 1,
+  "slot": "feet",
+  "casterLevel": 5,
+  "aura": "faint transmutation",
+  "features": [
+   {
+    "name": "Rootsense Boots",
+    "description": "Twigs sprout from these tall brown boots. On command, while the wearer is on the ground, ghostly roots grow from the boots’ soles into the ground, granting their wearer tremorsense 30 feet for as long the wearer remains on the ground in the same space.\n\nWhile the roots are active, the boots provide two additional benefits. When the wearer is the target of a bull rush or trip attempt, living roots momentarily sprout from the boots into the earth, granting the wearer a +4 bonus to CMD to resist the attempt. The wearer also benefits from the flexibility of a living willow branch, gaining a +4 circumstance bonus on combat maneuver or Escape Artist checks to escape a grapple or slip bonds.",
+    "adjustments": {
+     "specialQuality": {
+      "name": "Rootsense Boots (roots)",
+      "description": "rooted: tremorsense 30 feet, +4 to CMD against bull rush and trip, +4 circumstance to escape a grapple or bonds",
+      "active": false,
+      "adjustments": {
+       "senses.tremorsense": 30,
+       "cmd[bull rush]": 4,
+       "cmd[trip]": 4,
+       "skills.escape artist.value": {
+        "value": 4,
+        "type": "circumstance"
+       }
+      }
+     }
+    },
+    "descriptionOnly": "no path: its +4 also on combat maneuver checks to escape a grapple"
+   }
+  ]
+ }
+}

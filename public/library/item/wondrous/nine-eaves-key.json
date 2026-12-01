@@ -1,0 +1,62 @@
+{
+ "id": "item/wondrous/nine-eaves-key",
+ "kind": "item",
+ "name": "Nine-Eaves Key",
+ "source": {
+  "book": "pathfinder-139-the-dead-roads",
+  "page": "37",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Nine-Eaves%20Key"
+ },
+ "schemaVersion": 1,
+ "text": "**Nine-Eaves Key**\n\n**Source** Pathfinder #139: The Dead Roads pg. 37\n**Aura** faint transmutation; **CL** 3rd\n**Slot** none; **Price** 1,500 gp; **Weight** —\n**Description**\nThis small iron key has the number 9 and a right triangle engraved upon it. While the Nine-Eaves key is held, the bearer can use open/close at will, but only to open, not to close. Once per day as a standard action, the bearer can touch the Nine-Eaves key to a magic item. For the following 24 hours, all Use Magic Device skill checks to use or activate the touched magic item gain a +4 insight bonus.\n**Construction**\n**Requirements** Craft Wondrous Item, identify, open/close; **Cost** 750 gp\n",
+ "facts": {
+  "price": "1,500 gp",
+  "weight": "—",
+  "aura": "faint transmutation",
+  "cl": "3rd",
+  "slot": "none",
+  "requirements": "Craft Wondrous Item, identify, open/close",
+  "cost": "750 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Nine-Eaves Key",
+   "price": 1500.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 1500,
+  "weight": 0,
+  "slot": "slotless",
+  "casterLevel": 3,
+  "aura": "faint transmutation",
+  "features": [
+   {
+    "name": "Nine-Eaves Key",
+    "description": "This small iron key has the number 9 and a right triangle engraved upon it. While the Nine-Eaves key is held, the bearer can use open/close at will, but only to open, not to close. Once per day as a standard action, the bearer can touch the Nine-Eaves key to a magic item. For the following 24 hours, all Use Magic Device skill checks to use or activate the touched magic item gain a +4 insight bonus.",
+    "adjustments": {
+     "specialQuality": {
+      "name": "Nine-Eaves Key",
+      "description": "a magic item touched: +4 insight on Use Magic Device with it for 24 hours",
+      "active": false,
+      "adjustments": {
+       "skills.use magic device.value[the touched item]": {
+        "value": 4,
+        "type": "insight"
+       }
+      },
+      "charges": {
+       "total": 1,
+       "current": 1,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    },
+    "descriptionOnly": "no path: open/close at will, opening only"
+   }
+  ]
+ }
+}

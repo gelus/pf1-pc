@@ -1,0 +1,85 @@
+{
+ "Kohl of Uncanny Discernment": {
+  "data": {
+   "features": [
+    {
+     "name": "Kohl of Uncanny Discernment",
+     "description": "The dark cosmetic in this small decorative tube is made from finely ground minerals. Favored by Osirian men and women alike, nonmagical kohl is applied around the eyes and is used to reduce the glare from the desert sun, and cosmetically to cause the whites of the wearer’s eyes to stand out distinctly.\n\nWhen applied to the eyes, kohl of uncanny discernment grants its wearer low-light vision and a +2 competence bonus on Perception checks. If the wearer already has low-light vision, the kohl doubles the distance the wearer can see. The wearer also gains a +2 resistance bonus on saving throws against gaze attacks, patterns, visual effects, and sightbased attacks. These effects last for 1 hour. Applying the kohl is a full-round action, and it must be applied to both eyes to function. An unopened tube of kohl of uncanny discernment contains 5 applications.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Kohl of Uncanny Discernment",
+       "description": "for 1 hour: low-light vision, +2 competence on Perception, +2 resistance on saves against gaze attacks, patterns and visual effects",
+       "active": false,
+       "adjustments": {
+        "senses.low-light vision": 0,
+        "skills.perception.value": {
+         "value": 2,
+         "type": "competence"
+        },
+        "savingThrowBonus[gaze attacks]": {
+         "value": 2,
+         "type": "resistance"
+        },
+        "savingThrowBonus[patterns]": {
+         "value": 2,
+         "type": "resistance"
+        },
+        "savingThrowBonus[visual effects]": {
+         "value": 2,
+         "type": "resistance"
+        }
+       },
+       "charges": {
+        "total": 5,
+        "current": 5,
+        "per": "none",
+        "label": "applications"
+       }
+      }
+     },
+     "descriptionOnly": "no path: low-light vision's distance doubled for one who has it"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Mummified Guardian": {
+  "data": {
+   "features": [
+    {
+     "name": "Mummified Guardian",
+     "description": "This mummified house cat—dried, filled with sand, and bound in linen wrappings— appears to be nothing more than a family pet buried alongside its deceased master. Far more than a mere pet, however, a mummified guardian protects and preserves the corpse it is interred with and acts as a guardian against grave robbers and looters, potentially driving such trespassers toward more dangerous defenders or traps. When placed inside a sarcophagus or coffin alongside a dead body and activated, a mummified guardian also infuses the corpse with positive energy, preventing the body from being turned into an undead creature, as sanctify corpse.\n\nIn addition, the mummified guardian also creates a magical ward around the sarcophagus containing it. If the sarcophagus is opened after the mummified guardian is placed inside, any creature with 5 Hit Dice or fewer within 20 feet of the open sarcophagus is overcome by a feeling of dread and must succeed at a DC 13 Will save or be frightened for 3 rounds. On a successful save, a creature is instead shaken for 1 round. This ability functions only once. Once triggered, the mummified guardian retains only its sanctify corpse ability (this reduces the price of the mummified guardian to 3,000 gp).\n\nIf the sarcophagus containing the mummified guardian is placed in an area or room with multiple paths of egress, the owner may designate one general direction an affected target must take if it flees, as long as the chosen direction does not require the target to move any closer to the mummified guardian. After moving in the designated direction for 1 round, the target behaves as normal for the frightened condition for the remainder of the effect’s duration.\n\nA mummified guardian must be placed inside a sarcophagus, coffin, or other enclosed container with a dead body to function. Although cats are most common, mummified guardians can be created from the mummified remains of other small animals as well.",
+     "adjustments": {},
+     "descriptionOnly": "no path: sanctify corpse; once, creatures of 5 HD or less within 20 feet frightened 3 rounds (Will DC 13)"
+    }
+   ]
+  }
+ },
+ "Tablet of Languages Lost": {
+  "data": {
+   "features": [
+    {
+     "name": "Tablet of Languages Lost",
+     "description": "Fashioned from granite, this stone tablet is approximately 2 feet long, 1 foot wide, and just over an inch thick. Dating to the period of the Keleshite Interregnum in Osirion over 2,000 years ago, the tablet was once part of a larger stone stele that was publicly displayed for all to see. Now known as the tablet of languages lost, the broken slab is inscribed with a vow of fealty to the Padishah Emperor of Kelesh in three different languages: Ancient Osiriani, Kelish, and contemporary Osiriani. The characters and hieroglyphs of the three languages correspond to one another and serve as a translation key between the languages.\n\nOnce per day, upon speaking the command word, the owner of the tablet can read and understand any written texts as if using comprehend languages for a period of 30 minutes. This does not allow the owner to speak or write unknown languages, or read magical writings (though the tablet reveals that such texts are magical). In addition, if the tablet is readily available and at hand, the owner gains a +3 competence bonus on all Linguistics checks. Finally, if the owner knows at least one of the three languages inscribed on the tablet, he can attempt Linguistics checks to translate the other two languages even if untrained in the Linguistics skill.\n\nPossession of the tablet of languages lost serves as an acceptable rationale for the owner to learn one of the three languages inscribed upon it (by putting a rank in Linguistics during character advancement) without the need of a teacher or library.\n\nAlthough the tablet of languages lost was created to ease the transition of native Osirians from pharaonic rule to that of a foreign monarch, other tablets could exist bearing different messages in other languages.",
+     "adjustments": {
+      "skills.linguistics.value": {
+       "value": 3,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "comprehend languages for 30 minutes, reading only",
+     "sla": {
+      "spells": [
+       {
+        "name": "Comprehend Languages",
+        "uses": 1
+       }
+      ],
+      "casterLevel": 3,
+      "ability": "int"
+     }
+    }
+   ]
+  }
+ }
+}

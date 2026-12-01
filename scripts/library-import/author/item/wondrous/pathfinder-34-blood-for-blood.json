@@ -1,0 +1,92 @@
+{
+ "Blackwick Cauldron": {
+  "data": {
+   "features": [
+    {
+     "name": "Blackwick Cauldron",
+     "description": "Crafted from cattail wicker, rendered magically immune to fire, and blackened by years of use, blackwick cauldrons are but one variety of a number of similar items. Designed to aid in the crafting of potions and admixtures, a blackwick cauldron grants a +5 competence bonus on Craft (alchemy) checks and a +5 bonus on Spellcraft checks to create magic potions with the Brew Potion feat. Additionally, a cauldron allows a user to craft multiple potions at a faster rate than normal. The user can craft a single potion with a value of 300 gp or less in 2 hours and can make any combination of potions totaling 1,200 gp or less in value in a single day.\n\nIn addition to its crafting uses, a blackwick cauldron can cast identify once per day on an item placed inside of it.\n\nA blackwick cauldron can also be used as a focus or inexpensive material component for spells of the divination school, such as clairaudience/clairvoyance or prying eyes, as long as such focus or material component has a cost of 5 gp or less.",
+     "adjustments": {
+      "skills.craft.subSkills.alchemy.value": {
+       "value": 5,
+       "type": "competence"
+      },
+      "skills.spellcraft.value[create potions]": 5
+     },
+     "descriptionOnly": "identify only on an item inside it; potions of 300 gp or less in 2 hours, 1,200 gp a day",
+     "sla": {
+      "spells": [
+       {
+        "name": "Identify",
+        "uses": 1
+       }
+      ],
+      "casterLevel": 7,
+      "ability": "int"
+     }
+    }
+   ]
+  }
+ },
+ "Crown of Ash": {
+  "data": {
+   "features": [
+    {
+     "name": "Crown of Ash",
+     "description": "This crown gives a +4 competence bonus on Charisma checks and Charisma-based skill checks when dealing with creatures of the fey type. When dealing with creatures associated with fey but not fey themselves, such as gnomes, the wearer gains a +2 competence bonus on these checks.\n\nThe wearer can speak, read, and understand Sylvan, If the wearer of the crown of ash is not a fey, he gains low-light vision, a +4 bonus on saves against enchantment spells, and DR 5/cold iron.",
+     "adjustments": {
+      "skills.@cha.value[fey]": {
+       "value": 4,
+       "type": "competence"
+      },
+      "skills.@cha.value[creatures associated with fey]": {
+       "value": 2,
+       "type": "competence"
+      },
+      "abilityCheckBonus[charisma with fey]": {
+       "value": 4,
+       "type": "competence"
+      },
+      "languages": [
+       "Sylvan"
+      ],
+      "senses.low-light vision": 0,
+      "savingThrowBonus[enchantment]": 4,
+      "damageReduction.cold iron": 5
+     },
+     "descriptionOnly": "no path: its low-light vision, +4 against enchantment and DR 5/cold iron only for a wearer who is not fey, judged at the table"
+    }
+   ]
+  }
+ },
+ "Plumed Mantle": {
+  "data": {
+   "features": [
+    {
+     "name": "Plumed Mantle",
+     "description": "This simple woolen cloak is trimmed across the shoulders with the feathers of eagles and other raptors, and permits the user to fly (as the spell) for a total of 30 minutes each day. These 30 minutes need not be consecutive, but each use of this ability that lasts for fewer than 5 minutes reduces the daily limit by 5 minutes. While flying under the power of the plumed mantle, the wearer has a +2 bonus on Fly checks, in addition to any bonuses from speed or maneuverability.\n\nIn addition to its powers of flight, the plumed mantle protects its wearer with a continuous feather fall effect, and makes him appear as a golden eagle to viewers on the ground. The wearer can suppress either effect by force of will as a free action.\n\nWhile at a height greater than 40 feet, the wearer of the plumed mantle receives a +2 competence bonus on Perception checks involving vision or sight.",
+     "adjustments": {
+      "skills.perception.value[sight from high above]": {
+       "value": 2,
+       "type": "competence"
+      },
+      "specialQuality": {
+       "name": "Plumed Mantle (fly)",
+       "description": "fly, with +2 on Fly checks",
+       "active": false,
+       "adjustments": {
+        "skills.fly.value": 2
+       },
+       "charges": {
+        "total": 30,
+        "current": 30,
+        "per": "day",
+        "label": "minutes"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the fly spell's speed and maneuverability are the spell's; feather fall; its Perception bonus only above 40 feet"
+    }
+   ]
+  }
+ }
+}

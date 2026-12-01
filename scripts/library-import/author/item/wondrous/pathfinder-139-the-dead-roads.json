@@ -1,0 +1,98 @@
+{
+ "Blasphemous Chalice": {
+  "data": {
+   "features": [
+    {
+     "name": "Blasphemous Chalice",
+     "description": "Contrary to the name, a blasphemous chalice takes the form of an enchanted box, usually sumptuously decorated, with a lump of unidentifiable tissue inside. This tissue seems to somehow be alive and bleeds a watery, greenish-black blood.\n\nTo benefit from the chalice's power, a character must bite the tissue and drink the blood as a full-round action. The alien blood twists and rearranges the character's organs. For the next hour, when the affected creature is hit by a critical hit or a sneak attack, there is a 50% chance that the critical hit or sneak attack is negated and damage is instead rolled normally. A blasphemous chalice produces enough blood for a single use per day.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Blasphemous Chalice",
+       "description": "for 1 hour, a 50% chance to negate a critical hit or sneak attack",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "Grim Helm": {
+  "data": {
+   "features": [
+    {
+     "name": "Grim Helm",
+     "description": "The matte surface of this pitted gray helm seems to absorb light, rather than reflect it. The skull mask that serves as its visor is a constant reminder of the fate that awaits all mortals. The wearer of the helm is immune to fear effects but cannot gain the benefit of any morale bonuses.\n\nA creature that comes within 20 feet of the wearer must succeed at a Will save (DC 14) or lose the benefit of morale bonuses while it remains in that area. A creature that succeeds at this saving throw is immune to this ability for 24 hours.",
+     "adjustments": {
+      "immunities": [
+       "fear"
+      ]
+     },
+     "descriptionOnly": "no path: no morale bonuses for the wearer, nor for creatures within 20 feet (Will DC 14)"
+    }
+   ]
+  }
+ },
+ "Lady's Mercy": {
+  "data": {
+   "features": [
+    {
+     "name": "Lady's Mercy",
+     "description": "This coin-sized black disk is engraved with a spiral on one side and a whippoorwill on the other. When the bearer of the disk succeeds at a Constitution check to stabilize, the disk heals the wearer, restoring her to 1 hit point regardless of her previous hit point total. The disk then crumbles to dust. Should a character have multiple lady’s mercies, only one disk triggers at a time.",
+     "adjustments": {},
+     "descriptionOnly": "no path: restores the bearer to 1 hit point when it stabilizes"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Monument's Truth": {
+  "data": {
+   "features": [
+    {
+     "name": "Monument's Truth",
+     "description": "After standing above the remains of a creature for many years, a headstone or grave marker often develops a psychic resonance for the spirit of the creature as it was in life. When this aromatic salve is applied to the surface of a gravestone or similar monument, the user can ask six questions of the monument and receive answers as if she had successfully cast speak with dead on the creature that was buried beneath. The user of the monument's truth need not have shared a language with the creature interred beneath the stone for the item to function, but the monument can speak only about what the creature knew in life. It cannot answer any questions that pertain to events that occurred after the creature's death.\n\nA creature with an Intelligence score of at least 3 while it was alive must have been buried beneath the monument for at least 1 year for monument's truth to function. If more than one such creature is buried beneath the monument, the effect fails, the psychic impressions having become too tangled to transmit comprehensible information.",
+     "adjustments": {},
+     "descriptionOnly": "no path: speak with dead through a gravestone, six questions"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Nine-Eaves Key": {
+  "data": {
+   "features": [
+    {
+     "name": "Nine-Eaves Key",
+     "description": "This small iron key has the number 9 and a right triangle engraved upon it. While the Nine-Eaves key is held, the bearer can use open/close at will, but only to open, not to close. Once per day as a standard action, the bearer can touch the Nine-Eaves key to a magic item. For the following 24 hours, all Use Magic Device skill checks to use or activate the touched magic item gain a +4 insight bonus.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Nine-Eaves Key",
+       "description": "a magic item touched: +4 insight on Use Magic Device with it for 24 hours",
+       "active": false,
+       "adjustments": {
+        "skills.use magic device.value[the touched item]": {
+         "value": 4,
+         "type": "insight"
+        }
+       },
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: open/close at will, opening only"
+    }
+   ]
+  }
+ }
+}

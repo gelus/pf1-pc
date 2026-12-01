@@ -1,0 +1,90 @@
+{
+ "Bottle of Shifting Sand": {
+  "data": {
+   "features": [
+    {
+     "name": "Bottle of Shifting Sand",
+     "description": "This ornate glass bottle is filled with loose sand. A bottle of shifting sand can be thrown as a splash weapon targeting a specific grid intersection (Pathfinder RPG Core Rulebook 202). Treat this attack as a ranged touch attack with a range increment of 10 feet. If thrown on an earthen or sandy surface, the bottle breaks, creating an area of churning, shifting sand in a 20-foot spread that obliterates tracks and is considered difficult terrain. Acrobatics checks in the area take a –5 penalty. Creatures entering or beginning their turn in the affected area must succeed at a DC 14 Reflex save each round or become entangled until the beginning of their next turn. If they attempt to move while entangled, they must succeed at a second Reflex save or fall prone. At the end of 5 rounds, the sand disappears, leaving no aftereffects.\n\nIf a bottle of shifting sand is thrown at a creature, a direct hit instead throws up a cloud of whirling sand that surrounds the creature. This cloud of sand provides concealment to the target and any creatures in adjacent squares for 1 round, but has no effect on the surrounding terrain.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its -5 on Acrobatics and DC 14 Reflex are the creatures' in its area"
+    }
+   ],
+   "consumable": true
+  }
+ },
+ "Effigy of Anubis": {
+  "data": {
+   "features": [
+    {
+     "name": "Effigy of Anubis",
+     "description": "This figurine stands several inches tall and is carved of black stone with gold highlights, resembling a man with the head of a jackal. With a successful DC 20 Knowledge (religion) check, a character identifies the figure as Anubis, the Ancient Osirian god of burial, funeral rites, mummification, and a protector of the dead and their tombs. Once per week, an effigy of Anubis enables its possessor to use speak with dead and ask up to six questions. The effigy must be placed within the rib cage of a corpse, and the corpse’s answers come through the effigy— the jackal’s mouth moves with the words. The corpse must still be mostly intact and have a mouth for the spell to work.\n\nIn addition, an effigy of Anubis can be used to bring a dead creature back to life, though Anubis, as god of the dead, is willing to grant only a temporary reprieve from oblivion. Breaking the figurine reveals a hollow interior filled with diamond dust. If this diamond dust is sprinkled on a corpse that has been dead for less than 48 hours, the creature comes back to life as with temporary resurrection (Pathfinder RPG Ultimate Magic 243). This effect lasts for 24 hours, at which point the creature dies again. Once used in this way, an effigy of Anubis loses all of its magic and is destroyed.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Effigy of Anubis",
+       "description": "speak with dead, up to six questions, once a week",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "none",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: broken, temporary resurrection for 24 hours; DC 20 Knowledge (religion) to know it"
+    }
+   ]
+  }
+ },
+ "Scarab of Mummy Defense": {
+  "data": {
+   "features": [
+    {
+     "name": "Scarab of Mummy Defense",
+     "description": "This gold amulet is fashioned in the shape of a winged scarab beetle holding a large ruby that represents the solar disk. The scarab grants its wearer a +4 bonus on saving throws against fear effects, and enables its wearer to detect any mummy within 60 feet, although he must concentrate as a standard action to use this ability. In addition, anytime the wearer would be affected by a curse or disease effect, the scarab of mummy defense can absorb the effect with no harm to the wearer. Upon absorbing 12 such effects, the scarab turns to dust and is destroyed. An effect that’s both a curse and a disease, such as mummy rot, is considered a single effect for these purposes.",
+     "adjustments": {
+      "savingThrowBonus[fear]": 4,
+      "specialQuality": {
+       "name": "Scarab of Mummy Defense (absorb)",
+       "description": "absorb a curse or disease effect",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 12,
+        "current": 12,
+        "per": "none",
+        "label": "effects"
+       }
+      }
+     },
+     "descriptionOnly": "no path: detects mummies within 60 feet"
+    }
+   ]
+  }
+ },
+ "Sun Falcon Pectoral": {
+  "data": {
+   "features": [
+    {
+     "name": "Sun Falcon Pectoral",
+     "description": "This ornate pectoral necklace is crafted out of articulated gold plates arranged in the shape of a falcon—the sacred animal of Horus, the Ancient Osirion god of the sun and the sky.\n\nWhen outdoors and in an area with direct, natural sunlight, the wearer of a sun falcon pectoral can call down dazzling beams of sunlight from the sky once per day. As a standard action each round for 5 rounds, the wearer can call down a 5-foot-wide, 30-foot-long vertical sunbeam anywhere within 100 feet. A creature struck by a beam takes 3d6 points of damage and is blinded (a successful DC 14 Reflex save halves the damage and negates the blindness). The wearer does not need to call down a sunbeam each round, but once 5 rounds have passed, no more beams can be called down.\n\nIndoors, underground, or in areas of darkness, the wearer can instead create a daylight effect from the necklace once per day. The daylight effect lasts up to 2 hours. Whether used to create daylight or sunbeams, a sun falcon pectoral can only be used once per day.",
+     "adjustments": {
+      "specialAttack": {
+       "name": "Sun Falcon Pectoral",
+       "description": "sunbeams for 5 rounds: 3d6 and blinded (Reflex DC 14 half), or daylight for 2 hours",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

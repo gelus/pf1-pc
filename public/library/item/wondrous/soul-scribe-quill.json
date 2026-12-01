@@ -1,0 +1,74 @@
+{
+ "id": "item/wondrous/soul-scribe-quill",
+ "kind": "item",
+ "name": "Soul Scribe Quill",
+ "source": {
+  "book": "planar-adventures",
+  "page": "55",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Soul%20Scribe%20Quill"
+ },
+ "schemaVersion": 1,
+ "text": "**Soul Scribe Quill**\n\n**Source** Planar Adventures pg. 55\n**Aura** faint necromancy; **CL** 5th\n**Slot** none; **Price** 4,500 gp; **Weight** —\n**Description**\nThis elaborate red and black quill contains an endless reservoir of red ink that resembles fresh blood. Once per day, when within 5 feet of a living creature with –1 or fewer hit points, the bearer can activate this quill as a standard action by scribing a short sentence in the air with it describing the dying creature’s death. If the victim fails a DC 15 Will save, it dies, and the bearer gains a +5 profane bonus on Bluff, Diplomacy, and Sense Motive checks, a +1 profane bonus to caster level for spell-like abilities, and a +2 enhancement bonus to Charisma for 10 minutes per Hit Die of the victim.\n**Construction**\n**Requirements** Craft Wondrous Item, death knell, honeyed tongue; **Cost** 2,250 gp\n",
+ "facts": {
+  "price": "4,500 gp",
+  "weight": "—",
+  "aura": "faint necromancy",
+  "cl": "5th",
+  "slot": "none",
+  "requirements": "Craft Wondrous Item, death knell, honeyed tongue",
+  "cost": "2,250 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Soul Scribe Quill",
+   "price": 4500.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 4500,
+  "weight": 0,
+  "slot": "slotless",
+  "casterLevel": 5,
+  "aura": "faint necromancy",
+  "features": [
+   {
+    "name": "Soul Scribe Quill",
+    "description": "This elaborate red and black quill contains an endless reservoir of red ink that resembles fresh blood. Once per day, when within 5 feet of a living creature with –1 or fewer hit points, the bearer can activate this quill as a standard action by scribing a short sentence in the air with it describing the dying creature’s death. If the victim fails a DC 15 Will save, it dies, and the bearer gains a +5 profane bonus on Bluff, Diplomacy, and Sense Motive checks, a +1 profane bonus to caster level for spell-like abilities, and a +2 enhancement bonus to Charisma for 10 minutes per Hit Die of the victim.",
+    "adjustments": {
+     "specialQuality": {
+      "name": "Soul Scribe Quill",
+      "description": "a dying creature within 5 feet dies (Will DC 15): +5 profane on Bluff, Diplomacy and Sense Motive, +2 enhancement to Charisma, for 10 minutes a HD",
+      "active": false,
+      "adjustments": {
+       "skills.bluff.value": {
+        "value": 5,
+        "type": "profane"
+       },
+       "skills.diplomacy.value": {
+        "value": 5,
+        "type": "profane"
+       },
+       "skills.sense motive.value": {
+        "value": 5,
+        "type": "profane"
+       },
+       "abilityScores.cha": {
+        "value": 2,
+        "type": "enhancement"
+       }
+      },
+      "charges": {
+       "total": 1,
+       "current": 1,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    },
+    "descriptionOnly": "no path: its +1 profane to the caster level of its spell-like abilities; a target at -1 or fewer hit points"
+   }
+  ]
+ }
+}

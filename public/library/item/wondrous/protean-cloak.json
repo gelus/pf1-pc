@@ -1,0 +1,73 @@
+{
+ "id": "item/wondrous/protean-cloak",
+ "kind": "item",
+ "name": "Protean Cloak",
+ "source": {
+  "book": "planar-adventures",
+  "page": "55",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Protean%20Cloak1%20bonus"
+ },
+ "schemaVersion": 1,
+ "text": "**Protean Cloak**\n\n**Source** Planar Adventures pg. 55\n**Aura** faint abjuration; **CL** 5th\n**Slot** shoulders; **Price** 500 gp ( +1 bonus), 2,000 gp ( +2 bonus), 4,500 gp ( +3 bonus), 8,000 gp ( +4 bonus), 12,500 gp ( +5 bonus); **Weight** 1 lb.\n**Description**\nThese multihued cloaks are as mutable as the proteans that inspired them. The typical protean cloak appears to be crafted from the hide of a naunet protean, but regardless of their apparent source, all protean cloaks shimmer and flicker with a riot of color. While the material feels scaly and rugose to the touch, a protean cloak flows like silk and does not hinder mobility.\n\nA protean cloak provides a +1 to +5 resistance bonus on a single type of saving throw (typically Will saving throws). Once per day as a standard action, the wearer can change the type of saving throw that receives this bonus; the cloak then provides its bonus on the new type of saving throw until its type is changed again. If a protean cloak is unattended for more than 24 hours, the resistance bonus it applies automatically reverts back to Will saves.\n**Construction**\n**Requirements** Craft Wondrous Item, entropic shield, resistance, creator must be chaotic, creator’s caster level must be at least three times the cloak’s bonus; **Cost** 250 gp (+1 bonus), 1,000 gp (+2 bonus), 2,250 gp (+3 bonus), 4,000 gp (+4 bonus), 6,250 gp (+5 bonus)\n",
+ "facts": {
+  "price": "500 gp ( +1 bonus), 2,000 gp ( +2 bonus), 4,500 gp ( +3 bonus), 8,000 gp ( +4 bonus), 12,500 gp ( +5 bonus)",
+  "weight": "1 lb.",
+  "aura": "faint abjuration",
+  "cl": "5th",
+  "slot": "shoulders",
+  "requirements": "Craft Wondrous Item, entropic shield, resistance, creator must be chaotic, creator’s caster level must be at least three times the cloak’s bonus",
+  "cost": "250 gp (+1 bonus), 1,000 gp (+2 bonus), 2,250 gp (+3 bonus), 4,000 gp (+4 bonus), 6,250 gp (+5 bonus)"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "item": {
+    "grade": "1"
+   },
+   "name": "Protean Cloak +1",
+   "price": 500
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "weight": 1,
+  "slot": "shoulders",
+  "casterLevel": 5,
+  "aura": "faint abjuration",
+  "grades": {
+   "1": {
+    "price": 500,
+    "weight": 1
+   },
+   "2": {
+    "price": 2000,
+    "weight": 1
+   },
+   "3": {
+    "price": 4500,
+    "weight": 1
+   },
+   "4": {
+    "price": 8000,
+    "weight": 1
+   },
+   "5": {
+    "price": 12500,
+    "weight": 1
+   }
+  },
+  "features": [
+   {
+    "name": "Protean Cloak",
+    "description": "These multihued cloaks are as mutable as the proteans that inspired them. The typical protean cloak appears to be crafted from the hide of a naunet protean, but regardless of their apparent source, all protean cloaks shimmer and flicker with a riot of color. While the material feels scaly and rugose to the touch, a protean cloak flows like silk and does not hinder mobility.\n\nA protean cloak provides a +1 to +5 resistance bonus on a single type of saving throw (typically Will saving throws). Once per day as a standard action, the wearer can change the type of saving throw that receives this bonus; the cloak then provides its bonus on the new type of saving throw until its type is changed again. If a protean cloak is unattended for more than 24 hours, the resistance bonus it applies automatically reverts back to Will saves.",
+    "adjustments": {
+     "saves.{choice:save}": {
+      "value": "{choice:grade}",
+      "type": "resistance"
+     }
+    },
+    "descriptionOnly": "no path: the save is changed once a day, picked in play (Will by default)"
+   }
+  ]
+ }
+}

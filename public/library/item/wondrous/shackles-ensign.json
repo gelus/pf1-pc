@@ -1,0 +1,78 @@
+{
+ "id": "item/wondrous/shackles-ensign",
+ "kind": "item",
+ "name": "Shackles Ensign",
+ "source": {
+  "book": "pathfinder-57-tempest-rising",
+  "page": "58",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Shackles%20Ensign"
+ },
+ "schemaVersion": 1,
+ "text": "**Shackles Ensign**\n\n**Source** Pathfinder #57: Tempest Rising pg. 58\n**Aura** moderate enchantment; **CL** 10th\n**Slot** none; **Price** 10,800 gp; **Weight** 3 lbs.\n**Description**\nThis red-and-black naval ensign displays the grinning skull and crossed manacles of the Shackles. While the flag feels as sleek as silk, the material is stronger than the toughest sail canvas. Openly flying a Shackles ensign improves the initial attitude of most hostile or unfriendly pirates by one step, and worsens the starting attitude of those opposed to piracy by one step. The ensign has no effect when not properly mounted on a ship.\n\nOnce per day, a Shackles ensign can be hoisted and unfurled on a ship to impose a sinister sense of doom upon an opposing ship’s crew. It takes two full-round actions to raise the flag. All non-pirate creatures (defined at the GM’s discretion) within 300 feet who are able to see the flag take a –1 penalty on attack rolls, weapon damage rolls, saving throws, and skill checks for 1 minute. This is a visual mindaffecting effect. In addition, all allied creatures aboard the ship flying the Shackles ensign gain a +1 luck bonus on attack rolls, weapon damage rolls, saving throws, and skill checks for 1 minute.\n**Construction**\n**Requirements** Craft Wondrous Item, prayer; **Cost** 5,400 gp\n",
+ "facts": {
+  "price": "10,800 gp",
+  "weight": "3 lbs.",
+  "aura": "moderate enchantment",
+  "cl": "10th",
+  "slot": "none",
+  "requirements": "Craft Wondrous Item, prayer",
+  "cost": "5,400 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Shackles Ensign",
+   "price": 10800.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 10800,
+  "weight": 3,
+  "slot": "slotless",
+  "casterLevel": 10,
+  "aura": "moderate enchantment",
+  "features": [
+   {
+    "name": "Shackles Ensign",
+    "description": "This red-and-black naval ensign displays the grinning skull and crossed manacles of the Shackles. While the flag feels as sleek as silk, the material is stronger than the toughest sail canvas. Openly flying a Shackles ensign improves the initial attitude of most hostile or unfriendly pirates by one step, and worsens the starting attitude of those opposed to piracy by one step. The ensign has no effect when not properly mounted on a ship.\n\nOnce per day, a Shackles ensign can be hoisted and unfurled on a ship to impose a sinister sense of doom upon an opposing ship’s crew. It takes two full-round actions to raise the flag. All non-pirate creatures (defined at the GM’s discretion) within 300 feet who are able to see the flag take a –1 penalty on attack rolls, weapon damage rolls, saving throws, and skill checks for 1 minute. This is a visual mindaffecting effect. In addition, all allied creatures aboard the ship flying the Shackles ensign gain a +1 luck bonus on attack rolls, weapon damage rolls, saving throws, and skill checks for 1 minute.",
+    "adjustments": {
+     "specialQuality": {
+      "name": "Shackles Ensign",
+      "description": "for 1 minute: non-pirates within 300 feet take -1 on attack, weapon damage, saves and skill checks; allies aboard +1 luck",
+      "active": false,
+      "adjustments": {
+       "attackRollBonus": {
+        "value": 1,
+        "type": "luck"
+       },
+       "melee.*.damageBonus": {
+        "value": 1,
+        "type": "luck"
+       },
+       "ranged.*.damageBonus": {
+        "value": 1,
+        "type": "luck"
+       },
+       "savingThrowBonus": {
+        "value": 1,
+        "type": "luck"
+       },
+       "skillCheckBonus": {
+        "value": 1,
+        "type": "luck"
+       }
+      },
+      "charges": {
+       "total": 1,
+       "current": 1,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    },
+    "descriptionOnly": "no path: the -1 is the enemies'"
+   }
+  ]
+ }
+}

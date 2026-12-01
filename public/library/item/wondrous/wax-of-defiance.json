@@ -1,0 +1,67 @@
+{
+ "id": "item/wondrous/wax-of-defiance",
+ "kind": "item",
+ "name": "Wax of Defiance",
+ "source": {
+  "book": "pathfinder-62-curse-of-the-ladys-light",
+  "page": "63",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Wax%20of%20Defiance"
+ },
+ "schemaVersion": 1,
+ "text": "**Wax of Defiance**\n\n**Source** Pathfinder #62: Curse of the Lady's Light pg. 63\n**Aura** faint abjuration; **CL** 5th\n**Slot** none; **Price** 1,200 gp; **Weight** —\n**Description**\nThis waxy amber substance is typically stored in a lidded container that holds 10 applications. One application is enough to plug both of a creature’s ears—applying the wax is a standard action. Once applied, the wax imparts a –2 penalty on Perception checks, but imparts a +4 resistance bonus on all saving throws against charm or language-dependant compulsion effects, like charm monster, command, and suggestion. If placed in the ears of a willing or helpless creature currently under a charm or language-dependant compulsion effect, the dose immediately allows the creature to make a new saving throw against the original effect to throw off the charm or compulsion effect (although without the normal +4 bonus granted by the wax if used when a creature is first targeted by such an effect). A single dose of wax of defiance lasts for 1 hour once applied.\n**Construction**\n**Requirements** Craft Wondrous Item, break enchantment, silence; **Cost** 600 gp\n",
+ "facts": {
+  "price": "1,200 gp",
+  "weight": "—",
+  "aura": "faint abjuration",
+  "cl": "5th",
+  "slot": "none",
+  "requirements": "Craft Wondrous Item, break enchantment, silence",
+  "cost": "600 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "name": "Wax of Defiance",
+   "price": 1200.0
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "price": 1200,
+  "weight": 0,
+  "slot": "slotless",
+  "casterLevel": 5,
+  "aura": "faint abjuration",
+  "features": [
+   {
+    "name": "Wax of Defiance",
+    "description": "This waxy amber substance is typically stored in a lidded container that holds 10 applications. One application is enough to plug both of a creature’s ears—applying the wax is a standard action. Once applied, the wax imparts a –2 penalty on Perception checks, but imparts a +4 resistance bonus on all saving throws against charm or language-dependant compulsion effects, like charm monster, command, and suggestion. If placed in the ears of a willing or helpless creature currently under a charm or language-dependant compulsion effect, the dose immediately allows the creature to make a new saving throw against the original effect to throw off the charm or compulsion effect (although without the normal +4 bonus granted by the wax if used when a creature is first targeted by such an effect). A single dose of wax of defiance lasts for 1 hour once applied.",
+    "adjustments": {
+     "specialQuality": {
+      "name": "Wax of Defiance",
+      "description": "for 1 hour: -2 on Perception, +4 resistance on saves against charm and language-dependent compulsions",
+      "active": false,
+      "adjustments": {
+       "skills.perception.value": -2,
+       "savingThrowBonus[charm]": {
+        "value": 4,
+        "type": "resistance"
+       },
+       "savingThrowBonus[language-dependent compulsion]": {
+        "value": 4,
+        "type": "resistance"
+       }
+      },
+      "charges": {
+       "total": 10,
+       "current": 10,
+       "per": "none",
+       "label": "applications"
+      }
+     }
+    }
+   }
+  ],
+  "consumable": true
+ }
+}

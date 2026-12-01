@@ -1,0 +1,72 @@
+{
+ "id": "item/wondrous/amethyst-pyramid-ioun-stone",
+ "kind": "item",
+ "name": "Amethyst Pyramid Ioun Stone",
+ "source": {
+  "book": "pathfinder-society-primer",
+  "page": "22",
+  "url": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Ioun%20Stone%20Amethyst%20Pyramid"
+ },
+ "schemaVersion": 1,
+ "text": "**Amethyst Pyramid (Normal) Ioun Stone**\n\n**Source** Pathfinder Society Primer pg. 22\n**Aura** strong abjuration; **CL** 12th\n**Slot** none; **Price** 8,000 gp; **Weight** —\n**Description**\nThis stone grants you the ability to pass\nundetected before undead as if under\nthe effects of a hide from undead spell.\nUnintelligent undead automatically can’t see\nyou, and intelligent undead receive a single DC\n12 Will save to notice you despite the stone’s effects. If you attempt\nto channel positive energy, turn or command undead, touch an\nundead creature, or attack any creature (even with a spell), the\nstone’s effects are negated for 1 hour.\n**Resonance**\n+2 circumstance bonus on Stealth\nchecks against undead.\n**Construction**\n**Requirements** Craft Wondrous Item, hide from undead, creator must be 12th level; **Cost** 4,000 gp\n\n**Amethyst Pyramid (Flawed) Ioun Stone**\n\n**Source** Pathfinder Society Primer pg. 23\n**Aura** strong abjuration; **CL** 12th\n**Slot** none; **Price** 6,000 gp; **Weight** —\n**Description**\nThis stone functions as a normal\namethyst pyramid ioun stone, but against undead you take a\n–1 penalty to AC and on saves.\n**Resonance**\n+2 circumstance bonus on Stealth\nchecks against undead.\n**Construction**\n**Requirements** Craft Wondrous Item, hide from undead, creator must be 12th level; **Cost** 3,000 gp\n\n**Amethyst Pyramid (Cracked) Ioun Stone**\n\n**Source** Pathfinder Society Primer pg. 23\n**Aura** strong abjuration; **CL** 12th\n**Slot** none; **Price** 150 gp; **Weight** —\n**Description**\nThis stone grants a +2 competence\nbonus on Knowledge (religion) checks to identify undead\nand their special abilities.\n**Resonance**\n+2 circumstance bonus on Stealth\nchecks against undead.\n**Construction**\n**Requirements** Craft Wondrous Item, hide from undead, creator must be 12th level; **Cost** 75 gp\n",
+ "facts": {
+  "price": "8,000 gp",
+  "weight": "—",
+  "aura": "strong abjuration",
+  "cl": "12th",
+  "slot": "none",
+  "requirements": "Craft Wondrous Item, hide from undead, creator must be 12th level",
+  "cost": "4,000 gp"
+ },
+ "examples": [
+  {
+   "expect": {},
+   "item": {
+    "grade": "normal"
+   },
+   "name": "Amethyst Pyramid Ioun Stone (normal)",
+   "price": 8000
+  }
+ ],
+ "data": {
+  "category": "wondrous",
+  "weight": 0,
+  "slot": "slotless",
+  "casterLevel": 12,
+  "aura": "strong abjuration",
+  "grades": {
+   "normal": {
+    "price": 8000,
+    "weight": 0
+   },
+   "flawed": {
+    "price": 6000,
+    "weight": 0
+   },
+   "cracked": {
+    "price": 150,
+    "weight": 0
+   }
+  },
+  "features": [
+   {
+    "name": "Amethyst Pyramid Ioun Stone",
+    "description": "This stone grants you the ability to pass\nundetected before undead as if under\nthe effects of a hide from undead spell.\nUnintelligent undead automatically can’t see\nyou, and intelligent undead receive a single DC\n12 Will save to notice you despite the stone’s effects. If you attempt\nto channel positive energy, turn or command undead, touch an\nundead creature, or attack any creature (even with a spell), the\nstone’s effects are negated for 1 hour.\n**Resonance**\n+2 circumstance bonus on Stealth\nchecks against undead.",
+    "adjustments": {
+     "specialQuality": {
+      "name": "Resonance",
+      "description": "+2 circumstance on Stealth against undead in a wayfinder",
+      "active": false,
+      "adjustments": {
+       "skills.stealth.value[undead]": {
+        "value": 2,
+        "type": "circumstance"
+       }
+      }
+     }
+    },
+    "descriptionOnly": "no path: hide from undead (DC 12 Will for intelligent undead)"
+   }
+  ]
+ }
+}

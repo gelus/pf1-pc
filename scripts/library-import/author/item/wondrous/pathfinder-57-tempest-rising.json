@@ -1,0 +1,101 @@
+{
+ "Charts of the Fair Winds": {
+  "data": {
+   "features": [
+    {
+     "name": "Charts of the Fair Winds",
+     "description": "These aged charts of thick, yellowed parchment display rough representations of the Shackles’ major islands and the sea lanes between them. The detailed markings on these charts grant a +2 circumstance bonus on Profession (sailor) or Survival checks to navigate within the Shackles.\n\nIn addition, a multitude of wrinkles, stains, and blemishes mar the charts’ surfaces. Anyone meticulously studying the charts notices that these markings shift over time. The creases, smudges, and blotches on the map represent real weather conditions (such as clouds, rain, and wind) in the region, allowing an informed observer to determine the current weather patterns over the islands of the Shackles. The charts grant a +4 competence bonus on Survival checks made to predict future weather conditions and a +2 competence bonus on Survival checks to gain a bonus on Fortitude saves against severe weather.\n\nFinally, the pilot of a wind-propelled ship can make a DC 20 Profession (sailor) check to plot a course within the Shackles using the charts. If the check is successful, the charts grant the ship a +10% enhancement bonus to its waterborne speed as long as it follows the plotted course.\n\nAll of the charts’ benefits only apply within the geographic region of the Shackles. GMs with access to the Pathfinder Campaign Setting: Skull & Shackles Map Folio might use the elaborate player map of the Shackles included therein to represent this item.",
+     "adjustments": {
+      "skills.profession.subSkills.sailor.value[navigate within the Shackles]": {
+       "value": 2,
+       "type": "circumstance"
+      },
+      "skills.survival.value[navigate within the Shackles]": {
+       "value": 2,
+       "type": "circumstance"
+      },
+      "skills.survival.value[predict weather]": {
+       "value": 4,
+       "type": "competence"
+      },
+      "skills.survival.value[severe weather]": {
+       "value": 2,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "no path: a ship's waterborne speed +10% on a plotted course (DC 20 Profession (sailor)), only in the Shackles"
+    }
+   ]
+  }
+ },
+ "Jalhazar's Wheel": {
+  "data": {
+   "features": [
+    {
+     "name": "Jalhazar's Wheel",
+     "description": "Handles of polished bone and grim skulls decorate this ornately carved ship’s wheel. When grasped, the wheel’s handles feel comfortably smooth. Those who stand watch at the wheel claim to hear the whispered guidance of Captain Xiribal Jalhazar, and occasionally feel ghostly hands holding the ship’s course true. When fitted to the helm of a ship, Jalhazar’s wheel grants a +5 competence bonus on sailing checks to turn the ship with the hard to port or hard to starboard actions (Skull & Shackles Player’s Guide 13). The wheel also halves the penalty on sailing checks made when turning the ship while traveling at three or more times the ship’s acceleration. In addition, the ship’s pilot can combine a hard to port or hard to starboard action with a full ahead or heave to action as a full-round action up to three times per day.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a ship's pilot gains +5 competence on sailing checks to turn hard to port or starboard; combined actions three times a day"
+    }
+   ]
+  }
+ },
+ "Shackles Ensign": {
+  "data": {
+   "features": [
+    {
+     "name": "Shackles Ensign",
+     "description": "This red-and-black naval ensign displays the grinning skull and crossed manacles of the Shackles. While the flag feels as sleek as silk, the material is stronger than the toughest sail canvas. Openly flying a Shackles ensign improves the initial attitude of most hostile or unfriendly pirates by one step, and worsens the starting attitude of those opposed to piracy by one step. The ensign has no effect when not properly mounted on a ship.\n\nOnce per day, a Shackles ensign can be hoisted and unfurled on a ship to impose a sinister sense of doom upon an opposing ship’s crew. It takes two full-round actions to raise the flag. All non-pirate creatures (defined at the GM’s discretion) within 300 feet who are able to see the flag take a –1 penalty on attack rolls, weapon damage rolls, saving throws, and skill checks for 1 minute. This is a visual mindaffecting effect. In addition, all allied creatures aboard the ship flying the Shackles ensign gain a +1 luck bonus on attack rolls, weapon damage rolls, saving throws, and skill checks for 1 minute.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Shackles Ensign",
+       "description": "for 1 minute: non-pirates within 300 feet take -1 on attack, weapon damage, saves and skill checks; allies aboard +1 luck",
+       "active": false,
+       "adjustments": {
+        "attackRollBonus": {
+         "value": 1,
+         "type": "luck"
+        },
+        "melee.*.damageBonus": {
+         "value": 1,
+         "type": "luck"
+        },
+        "ranged.*.damageBonus": {
+         "value": 1,
+         "type": "luck"
+        },
+        "savingThrowBonus": {
+         "value": 1,
+         "type": "luck"
+        },
+        "skillCheckBonus": {
+         "value": 1,
+         "type": "luck"
+        }
+       },
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the -1 is the enemies'"
+    }
+   ]
+  }
+ },
+ "Voidstick": {
+  "data": {
+   "features": [
+    {
+     "name": "Voidstick",
+     "description": "Each voidstick is 6 to 10 inches long, with a diameter of about an inch. Carved from single pieces of polished darkwood, they often display markings or symbols sacred to the deity of their creator, but can just as easily be plain and smooth. Planting a voidstick into the ground with an appropriate prayer is a full-round action that provokes attacks of opportunity. The device floods the area with negative energy, producing an effect identical to the desecrate spell in a 20- foot radius. In addition, any evil divine caster within 20 feet of the voidstick may cast her spells without the need for any material component with a value of 10 gp or less, or any focus item with a value of 50 gp or less. This ability functions only for the individual planting the voidstick and persists until the stick is uprooted.\n\nWhile this is a useful tool for shamans in locations poorly serviced by trade in magical goods, it pales in comparison to the voidstick’s most potent function: the creation of undead. Creating a voidstick zombie requires an hour-long ritual during which foul symbols are drawn across a corpse’s flesh. At the end of the hour, the creator must make a DC 25 Knowledge (religion) check before driving the first voidstick into the victim’s heart. If this check succeeds, the victim is transformed into a voidstick zombie. To fully animate the creature, one voidstick must be used for each Hit Die the base creature has. In 12 rounds, the creature rises under its own power, eager to spread its negative energy and snuff out life nearby. Undead created using voidsticks are not under the control of their creator but can be commanded using channeled negative energy, spells, or similar effects.\n\nVoidsticks can also be driven into a living body to slay the creature and transition it to undeath. If a living body is used, the creature must be pinned or otherwise helpless for the duration of the entire ritual. When the ritual is complete and the first voidstick is inserted, the creature must make a DC 18 Fortitude save. If this save succeeds, the creature is reduced to 0 hit points and is dying, but the magic of the voidstick and the ritual are wasted and the ritual must be performed again, using another voidstick. If the save fails, the creature dies and the ritual is successful, transforming the base creature into a voidstick zombie.\n\nUndead that contain such an item benefit from the +2 bonus hit points per Hit Die for having been created in the area of an enhanced desecrate spell.",
+     "adjustments": {},
+     "descriptionOnly": "no path: desecrate in 20 feet; voidstick zombies (DC 25 Knowledge (religion), DC 18 Fortitude for the living)"
+    }
+   ]
+  }
+ }
+}
