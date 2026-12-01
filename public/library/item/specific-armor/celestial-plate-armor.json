@@ -1,0 +1,121 @@
+{
+ "id": "item/specific-armor/celestial-plate-armor",
+ "kind": "item",
+ "name": "Celestial Plate Armor",
+ "source": {
+  "book": "pathfinder-11-skeletons-of-scarwall",
+  "page": "29",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Celestial%20Plate%20Armor"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Celestial Plate Armor**\n\n**Source** Pathfinder #11: Skeletons of Scarwall pg. 29\n**Aura** faint transmutation (good) **CL** 8th\n**Slot** armor; **Price** 28,650 gp; **Weight** 25 lbs.\n**Description**\nCelestial plate armor is a sturdier version of the standard celestial armor. This bright silver suit of +3 full plate is remarkably light, and is treated as medium armor. It has a maximum Dexterity bonus of +6, an armor check penalty of –3, and an arcane spell failure chance of 20%. It allows the wearer to use fly on command (as the spell) once per day.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, creator must be good, fly; **Price** 15,150 gp, 1,080 XP\n",
+ "facts": {
+  "aura": "faint transmutation (good)",
+  "cl": "8th",
+  "slot": "armor",
+  "price": "28,650 gp",
+  "weight": "25 lbs.",
+  "requirements": "Craft Magic Arms and Armor, creator must be good, fly",
+  "cost": "15,150 gp, 1,080 XP"
+ },
+ "examples": [
+  {
+   "name": "Celestial Plate Armor",
+   "price": 28650,
+   "expect": {
+    "ac": 22,
+    "maxDexBonus": 6,
+    "armorCheckPenalty": -3,
+    "arcaneSpellFailureChance": 20
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 28650,
+  "weight": 25,
+  "slot": "armor",
+  "casterLevel": 8,
+  "aura": "faint transmutation (good)",
+  "base": "item/armor/full-plate",
+  "enhancement": 3,
+  "features": [
+   {
+    "name": "Celestial Plate Armor",
+    "description": "Celestial plate armor is a sturdier version of the standard celestial armor. This bright silver suit of +3 full plate is remarkably light, and is treated as medium armor. It has a maximum Dexterity bonus of +6, an armor check penalty of –3, and an arcane spell failure chance of 20%. It allows the wearer to use fly on command (as the spell) once per day.",
+    "adjustments": {
+     "maxDexBonus": {
+      "value": 5,
+      "mode": "raise"
+     },
+     "armorCheckPenalty": 2,
+     "arcaneSpellFailureChance": -15,
+     "spellLikeAbilities.celestial plate armor": {
+      "name": "Celestial Plate Armor",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Fly",
+          "school": "transmutation",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "F"
+          ],
+          "range": "touch",
+          "target": "creature touched",
+          "duration": "1 min./level",
+          "savingThrow": "Will negates (harmless)",
+          "spellResistance": true,
+          "description": "The subject can fly at a speed of 60 feet (or 40 feet if it wears medium or heavy armor, or if it carries a medium or heavy load). It can ascend at half speed and descend at double speed, and its maneuverability is good. Using a fly spell requires only as much concentration as walking, so the subject can attack or cast spells normally. The subject of a fly spell can charge but not run, and it cannot carry aloft more weight than its maximum load, plus any armor it wears. The subject gains a bonus on Fly skill checks equal to 1/2 your caster level.\n\nShould the spell duration expire while the subject is still aloft, the magic fails slowly. The subject floats downward 60 feet per round for 1d6 rounds. If it reaches the ground in that amount of time, it lands safely. If not, it falls the rest of the distance, taking 1d6 points of damage per 10 feet of fall. Since dispelling a spell effectively ends it, the subject also descends safely in this way if the fly spell is dispelled, but not if it is negated by an antimagic field.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.celestial plate armor.casterLevel": 8
+    },
+    "descriptionOnly": "max Dex +6 (full plate's +1 raised by 5), armor check penalty –3 (–6 with masterwork's +1, +2 more), arcane spell failure 20% (35% less 15); treated as medium armor, which no path holds; its +3 is its enhancement bonus"
+   }
+  ]
+ }
+}

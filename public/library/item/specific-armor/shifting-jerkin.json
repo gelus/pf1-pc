@@ -1,0 +1,92 @@
+{
+ "id": "item/specific-armor/shifting-jerkin",
+ "kind": "item",
+ "name": "Shifting Jerkin",
+ "source": {
+  "book": "armor-masters-handbook",
+  "page": "25",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Shifting%20Jerkin"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Shifting Jerkin**\n\n**Source** Armor Master's Handbook pg. 25\n**Aura** faint illusion and transmutation **CL** 3rd\n**Slot** armor; **Price** 5,965 gp; **Weight** 8 lbs.\n**Description**\nThis +1 lamellar cuirass grants its wearer shapeshifting. On command, the wearer of a shifting jerkin can change her appearance at will as per disguise self. If the wearer has a talents class feature (investigator talents, ninja tricks, rogue talents, or slayer talents), once per day she can spend 1 hour to swap out one talent for another for which she qualifies. She can’t swap a talent that is a prerequisites for other talents or feats she has.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, disguise self, fox's cunning; **Price** 3,065 gp\n",
+ "facts": {
+  "aura": "faint illusion and transmutation",
+  "cl": "3rd",
+  "slot": "armor",
+  "price": "5,965 gp",
+  "weight": "8 lbs.",
+  "requirements": "Craft Magic Arms and Armor, disguise self, fox's cunning",
+  "cost": "3,065 gp"
+ },
+ "examples": [
+  {
+   "name": "Shifting Jerkin",
+   "price": 5965,
+   "expect": {
+    "ac": 13
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 5965,
+  "weight": 8,
+  "slot": "armor",
+  "casterLevel": 3,
+  "aura": "faint illusion and transmutation",
+  "base": "item/armor/lamellar-cuirass",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Shifting Jerkin",
+    "description": "This +1 lamellar cuirass grants its wearer shapeshifting. On command, the wearer of a shifting jerkin can change her appearance at will as per disguise self. If the wearer has a talents class feature (investigator talents, ninja tricks, rogue talents, or slayer talents), once per day she can spend 1 hour to swap out one talent for another for which she qualifies. She can’t swap a talent that is a prerequisites for other talents or feats she has.",
+    "adjustments": {
+     "spellLikeAbilities.shifting jerkin": {
+      "name": "Shifting Jerkin",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Disguise Self",
+          "school": "illusion",
+          "subSchool": "glamer",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S"
+          ],
+          "range": "personal",
+          "target": "you",
+          "duration": "10 min./level (D)",
+          "savingThrow": "none",
+          "spellResistance": false,
+          "description": "You make yourself—including clothing, armor, weapons, and equipment—look different. You can seem 1 foot shorter or taller, thin, fat, or in between. You cannot change your creature type (although you can appear as another subtype). Otherwise, the extent of the apparent change is up to you. You could add or obscure a minor feature or look like an entirely different person or gender.\n\nThe spell does not provide the abilities or mannerisms of the chosen form, nor does it alter the perceived tactile (touch) or audible (sound) properties of you or your equipment. If you use this spell to create a disguise, you get a +10 bonus on the Disguise check. A creature that interacts with the glamer gets a Will save to recognize it as an illusion.\n# Disguise Other\n**Source** Ultimate Magic pg. 217\n**School** illusion (glamer); **Level** arcanist 2, bard 2, inquisitor 2, medium 2, occultist 2, psychic 2, redmantisassassin 2, skald 2, sorcerer 2, wizard 2\n### Casting\n**Casting Time** 1 standard action\n**Components** V, S\n### Effect\n**Range** touch\n**Target** creature touched\n**Duration** 10 minute/level (D)\n### Description\nThis spell functions as disguise self, except you can disguise either yourself or another creature."
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.shifting jerkin.casterLevel": 3
+    },
+    "descriptionOnly": "no path: a talent swapped once a day, at the table; its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

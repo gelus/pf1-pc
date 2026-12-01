@@ -1,0 +1,54 @@
+{
+ "id": "item/specific-armor/wyrmslayers-shield",
+ "kind": "item",
+ "name": "Wyrmslayer's Shield",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "133",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Wyrmslayer's%20Shield"
+ },
+ "schemaVersion": 1,
+ "text": "**Wyrmslayer's Shield**\n\n**Source** Ultimate Equipment pg. 133\n**Aura** moderate abjuration **CL** 9th\n**Slot** shield; **Price** 20,170 gp; **Weight** 15 lbs.\n**Description**\nThis +4 heavy steel shield acts in all ways as a dragonslayer’s shield, except it grants a +6 morale bonus on Will saves against the frightful presence ability instead of a +2 morale bonus.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, remove fear, shield of faith; **Price** 10,170 gp\n",
+ "facts": {
+  "aura": "moderate abjuration",
+  "cl": "9th",
+  "slot": "shield",
+  "price": "20,170 gp",
+  "weight": "15 lbs.",
+  "requirements": "Craft Magic Arms and Armor, remove fear, shield of faith",
+  "cost": "10,170 gp"
+ },
+ "examples": [
+  {
+   "name": "Wyrmslayer's Shield",
+   "price": 20170,
+   "expect": {
+    "ac": 16
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 20170,
+  "weight": 15,
+  "slot": "shield",
+  "casterLevel": 9,
+  "aura": "moderate abjuration",
+  "base": "item/shield/heavy-steel",
+  "enhancement": 4,
+  "features": [
+   {
+    "name": "Wyrmslayer's Shield",
+    "description": "This +4 heavy steel shield acts in all ways as a dragonslayer’s shield, except it grants a +6 morale bonus on Will saves against the frightful presence ability instead of a +2 morale bonus.",
+    "adjustments": {
+     "saves.ref[bursts]": 2,
+     "saves.will[frightful presence]": {
+      "value": 6,
+      "type": "morale"
+     }
+    },
+    "descriptionOnly": "as a dragonslayer's shield (+2 on Reflex against effects from outside its square); its +4 is its enhancement bonus"
+   }
+  ]
+ }
+}

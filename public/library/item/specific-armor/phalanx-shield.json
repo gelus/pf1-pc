@@ -1,0 +1,122 @@
+{
+ "id": "item/specific-armor/phalanx-shield",
+ "kind": "item",
+ "name": "Phalanx Shield",
+ "source": {
+  "book": "armor-masters-handbook",
+  "page": "31",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Phalanx%20Shield"
+ },
+ "cites": [
+  "advanced-players-guide"
+ ],
+ "schemaVersion": 1,
+ "text": "**Phalanx Shield**\n\n**Source** Armor Master's Handbook pg. 31\n**Aura** moderate evocation **CL** 7th\n**Slot** shield; **Price** 14,080 gp; **Weight** 30 lbs.\n**Description**\nOnce per day as a standard action, the wielder of this +2 adamantine tower shield can conjure two spiritual allies (as per the spell). These conjured allies last for 1 minute and can neither attack nor move beyond spaces that are adjacent to the wielder of the phalanx shield. Both allies gain a +4 enhancement bonus to AC and have the Shield Wall teamwork feat.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, spiritual ally; **Price** 9,580 gp\n",
+ "facts": {
+  "aura": "moderate evocation",
+  "cl": "7th",
+  "slot": "shield",
+  "price": "14,080 gp",
+  "weight": "30 lbs.",
+  "requirements": "Craft Magic Arms and Armor, spiritual ally",
+  "cost": "9,580 gp"
+ },
+ "examples": [
+  {
+   "name": "Phalanx Shield",
+   "price": 14080,
+   "expect": {
+    "ac": 16
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 14080,
+  "weight": 30,
+  "slot": "shield",
+  "casterLevel": 7,
+  "aura": "moderate evocation",
+  "base": "item/shield/tower",
+  "enhancement": 2,
+  "features": [
+   {
+    "name": "Phalanx Shield",
+    "description": "Once per day as a standard action, the wielder of this +2 adamantine tower shield can conjure two spiritual allies (as per the spell). These conjured allies last for 1 minute and can neither attack nor move beyond spaces that are adjacent to the wielder of the phalanx shield. Both allies gain a +4 enhancement bonus to AC and have the Shield Wall teamwork feat.",
+    "adjustments": {
+     "spellLikeAbilities.phalanx shield": {
+      "name": "Phalanx Shield",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Spiritual Ally",
+          "school": "evocation",
+          "descriptors": [
+           "force"
+          ],
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "DF"
+          ],
+          "range": "medium (100 ft. + 10 ft./level)",
+          "target": "spiritual ally of force",
+          "duration": "1 round/level (D)",
+          "savingThrow": "none",
+          "spellResistance": true,
+          "description": "An ally made of pure force appears in a single 5-foot square within range. The ally takes the form of a servant of your god. The spiritual ally occupies its space, though you and your allies can move through it, since it is your ally. The spiritual ally carries a single weapon, one favored by your deity (as for spiritual weapon), which has the same threat range and critical modifiers as a real weapon of its form. Each round on your turn, starting with the turn that you cast this spell, your spiritual ally can make an attack against a foe within its reach that you designate. The spiritual ally threatens adjacent squares and can flank and make attacks of opportunity as if it were a normal creature. The spiritual ally uses your base attack bonus (gaining extra attacks if your base attack bonus is high enough) plus your Wisdom bonus when it makes a melee attack. When the spiritual ally hits, it deals 1d10 points of force damage + 1 point of damage per 3 caster levels (maximum +5 at 15th level). It strikes as a spell, not a weapon, so it bypasses DR and can affect incorporeal creatures.\n\nEach round after the first, you can move the spiritual ally as a swift action. It has a speed of 30 feet, and a fly speed of 30 feet (perfect maneuverability). Being a construct of force, the spiritual ally cannot be harmed by any physical attacks, but dispel magic, disintegrate, a sphere of annihilation, or a rod of cancellation affects it. A spiritual ally’s AC against touch attacks is 10. \n\nIf an attacked creature has spell resistance, you make a caster level check (1d20 + caster level) against that spell resistance the first time the spiritual ally strikes it. If the ally is successfully resisted, the spell is dispelled. If not, the weapon has its normal full effect on that creature for the duration of the spell.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.phalanx shield.casterLevel": 7
+    },
+    "descriptionOnly": "no path: two spiritual allies, each +4 to AC with Shield Wall, the allies'; adamantine, which the library's material makes into no shield; its +2 is its enhancement bonus"
+   }
+  ]
+ }
+}

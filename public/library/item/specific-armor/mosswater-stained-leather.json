@@ -1,0 +1,65 @@
+{
+ "id": "item/specific-armor/mosswater-stained-leather",
+ "kind": "item",
+ "name": "Mosswater Stained Leather",
+ "source": {
+  "book": "inner-sea-combat",
+  "page": "52",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Mosswater%20Stained%20Leather"
+ },
+ "schemaVersion": 1,
+ "text": "**Mosswater Stained Leather**\n\n**Source** Inner Sea Combat pg. 52\n**Aura** strong transmutation **CL** 14th\n**Slot** armor; **Price** 11,575 gp; **Weight** 20 lbs.\n**Description**\nThis set of +2 studded leather glows eerily in darkness. Tinted using rare dyes from the lost town of Mosswater in the River Kingdoms, this leather suit gives its wearer a ghostly appearance in areas of dim light or darker. While in such areas, the wearer gains a +4 circumstance bonus on Bluff checks to pretend to be undead.\n\nOn command, the armor makes its wearer ethereal (as the ethereal jaunt spell). The effect is dismissible. The armor can be used in this manner for a total of up to 10 rounds per day. This duration doesn’t need to be continuous, but must be used in 1-round increments.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, ethereal jaunt; **Price** 5,875 gp\n",
+ "facts": {
+  "aura": "strong transmutation",
+  "cl": "14th",
+  "slot": "armor",
+  "price": "11,575 gp",
+  "weight": "20 lbs.",
+  "requirements": "Craft Magic Arms and Armor, ethereal jaunt",
+  "cost": "5,875 gp"
+ },
+ "examples": [
+  {
+   "name": "Mosswater Stained Leather",
+   "price": 11575,
+   "expect": {
+    "ac": 15
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 11575,
+  "weight": 20,
+  "slot": "armor",
+  "casterLevel": 14,
+  "aura": "strong transmutation",
+  "base": "item/armor/studded-leather",
+  "enhancement": 2,
+  "features": [
+   {
+    "name": "Mosswater Stained Leather",
+    "description": "This set of +2 studded leather glows eerily in darkness. Tinted using rare dyes from the lost town of Mosswater in the River Kingdoms, this leather suit gives its wearer a ghostly appearance in areas of dim light or darker. While in such areas, the wearer gains a +4 circumstance bonus on Bluff checks to pretend to be undead.\n\nOn command, the armor makes its wearer ethereal (as the ethereal jaunt spell). The effect is dismissible. The armor can be used in this manner for a total of up to 10 rounds per day. This duration doesn’t need to be continuous, but must be used in 1-round increments.",
+    "adjustments": {
+     "skills.bluff.value[pretending to be undead]": {
+      "value": 4,
+      "type": "circumstance"
+     },
+     "specialQuality": {
+      "name": "Mosswater Stained Leather (ethereal)",
+      "description": "ethereal jaunt",
+      "active": false,
+      "adjustments": {},
+      "charges": {
+       "total": 10,
+       "current": 10,
+       "per": "day",
+       "label": "rounds"
+      }
+     }
+    },
+    "descriptionOnly": "ethereal jaunt for 10 rounds a day; its +2 is its enhancement bonus"
+   }
+  ]
+ }
+}

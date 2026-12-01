@@ -1,0 +1,98 @@
+{
+ "id": "item/specific-armor/toilers-armor",
+ "kind": "item",
+ "name": "Toiler's Armor",
+ "source": {
+  "book": "inner-sea-gods",
+  "page": "253",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Toiler's%20Armor"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Toiler's Armor**\n\n**Source** Inner Sea Gods pg. 253\n**Aura** faint transmutation **CL** 3rd\n**Slot** armor; **Price** 3,920 gp; **Weight** 40 lbs.\n**Description**\nThis +1 chainmail looks like something a talentless dwarven apprentice would make—ugly, asymmetrical, and finished quickly rather than with care. The wearer gains a luck bonus or penalty equal to 1d6–3 on Craft checks to make armor or weapons while wearing it. This bonus or penalty is determined the first time the wearer attempts such a Craft check to determine a day’s progress. If the wearer removes the armor, this bonus or penalty persists for an additional 24 hours. Once per day, the wearer can use magic weapon.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, crafter's curse, crafter's fortune, magic weapon; **Price** 2,110 gp\n",
+ "facts": {
+  "aura": "faint transmutation",
+  "cl": "3rd",
+  "slot": "armor",
+  "price": "3,920 gp",
+  "weight": "40 lbs.",
+  "requirements": "Craft Magic Arms and Armor, crafter's curse, crafter's fortune, magic weapon",
+  "cost": "2,110 gp"
+ },
+ "examples": [
+  {
+   "name": "Toiler's Armor",
+   "price": 3920,
+   "expect": {
+    "ac": 17
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 3920,
+  "weight": 40,
+  "slot": "armor",
+  "casterLevel": 3,
+  "aura": "faint transmutation",
+  "base": "item/armor/chainmail",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Toiler's Armor",
+    "description": "This +1 chainmail looks like something a talentless dwarven apprentice would make—ugly, asymmetrical, and finished quickly rather than with care. The wearer gains a luck bonus or penalty equal to 1d6–3 on Craft checks to make armor or weapons while wearing it. This bonus or penalty is determined the first time the wearer attempts such a Craft check to determine a day’s progress. If the wearer removes the armor, this bonus or penalty persists for an additional 24 hours. Once per day, the wearer can use magic weapon.",
+    "adjustments": {
+     "spellLikeAbilities.toiler's armor": {
+      "name": "Toiler's Armor",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Magic Weapon",
+          "school": "transmutation",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "DF"
+          ],
+          "range": "touch",
+          "target": "weapon touched",
+          "duration": "1 min./level",
+          "savingThrow": "Will negates (harmless, object)",
+          "spellResistance": true,
+          "description": "Magic weapon gives a weapon a +1 enhancement bonus on attack and damage rolls. An enhancement bonus does not stack with a masterwork weapon's +1 bonus on attack rolls.\n\nYou can't cast this spell on a natural weapon, such as an unarmed strike (instead, see magic fang). A monk's unarmed strike is considered a weapon, and thus it can be enhanced by this spell.\n# Magic Weapon, Greater\n**Source** PRPG Core Rulebook pg. 310\n**School** transmutation; **Level** antipaladin 3, arcanist 3, bloodrager 3, cleric 4, inquisitor 3, magus 3, occultist 3, oracle 4, paladin 3, redmantisassassin 3, shaman 4, sorcerer 3, warpriest 4, wizard 3\n### Casting\n**Casting Time** 1 standard action\n**Components** V, S, M/DF (powdered lime and carbon)\n### Effect\n**Range** close (25 ft. + 5 ft./2 levels)\n**Target** one weapon or 50 projectiles (all of which must be together at the time of casting)\n**Duration** 1 hour/level\n**Saving Throw** Will negates (harmless, object); **Spell Resistance** yes (harmless, object)\n### Description\nThis spell functions like magic weapon, except that it gives a weapon an enhancement bonus on attack and damage rolls of +1 per four caster levels (maximum +5). This bonus does not allow a weapon to bypass damage reduction aside from magic.\n\nAlternatively, you can affect as many as 50 arrows, bolts, or bullets. The projectiles must be of the same kind, and they have to be together (in the same quiver or other container). Projectiles, but not thrown weapons, lose their transmutation after they are used. Treat shuriken as projectiles, rather than as thrown weapons, for the purpose of this spell.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.toiler's armor.casterLevel": 3
+    },
+    "descriptionOnly": "no path: a luck bonus or penalty of 1d6–3 on Craft checks to make armor or weapons; its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

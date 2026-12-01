@@ -1,0 +1,77 @@
+{
+ "id": "item/specific-armor/empyreal-armor",
+ "kind": "item",
+ "name": "Empyreal Armor",
+ "source": {
+  "book": "chronicle-of-the-righteous",
+  "page": "52",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Empyreal%20Armor"
+ },
+ "schemaVersion": 1,
+ "text": "**Empyreal Armor**\n\n**Source** Chronicle of the Righteous pg. 52\n**Aura** strong evocation [fire] **CL** 13th\n**Slot** armor; **Price** 100,050 gp; **Weight** 50 lbs.\n**Description**\nLegend tells that the first suits of empyreal armor were forged\nfrom the battered, cast-off breastplates worn by solars in battle.\nThese suits were gifted to powerful mortal heroes and have\nsince changed hands many times.\n\nEmpyreal armor is made of steel forged so that it reflects a\ngolden sheen in the sunlight. This armor functions as a suit of\n+3 moderate fortification full plate. In addition, three times per\nday, its wearer can activate a fire shield (warm shield only) that\nlasts for 13 rounds. Any creature attacking the wearer with its\nbody or a handheld weapon while the fire shield effect is active\ndeals normal damage but takes 1d6+13 points of damage in\nreturn. Half this damage is fire damage, but the other half\nresults directly from divine power and is therefore not subject\nto energy resistance.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, fire shield, limited wish or miracle; **Price** 50,850 gp\n",
+ "facts": {
+  "aura": "strong evocation [fire]",
+  "cl": "13th",
+  "slot": "armor",
+  "price": "100,050 gp",
+  "weight": "50 lbs.",
+  "requirements": "Craft Magic Arms and Armor, fire shield, limited wish or miracle",
+  "cost": "50,850 gp"
+ },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "its grade, as its page fixes it",
+   "options": [
+    "moderate"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "name": "Empyreal Armor",
+   "price": 100050,
+   "choices": {
+    "grade": "moderate"
+   },
+   "expect": {
+    "ac": 22
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 100050,
+  "weight": 50,
+  "slot": "armor",
+  "casterLevel": 13,
+  "aura": "strong evocation [fire]",
+  "base": "item/armor/full-plate",
+  "enhancement": 3,
+  "abilities": [
+   "item/armor-ability/fortification"
+  ],
+  "features": [
+   {
+    "name": "Empyreal Armor",
+    "description": "Legend tells that the first suits of empyreal armor were forged\nfrom the battered, cast-off breastplates worn by solars in battle.\nThese suits were gifted to powerful mortal heroes and have\nsince changed hands many times.\n\nEmpyreal armor is made of steel forged so that it reflects a\ngolden sheen in the sunlight. This armor functions as a suit of\n+3 moderate fortification full plate. In addition, three times per\nday, its wearer can activate a fire shield (warm shield only) that\nlasts for 13 rounds. Any creature attacking the wearer with its\nbody or a handheld weapon while the fire shield effect is active\ndeals normal damage but takes 1d6+13 points of damage in\nreturn. Half this damage is fire damage, but the other half\nresults directly from divine power and is therefore not subject\nto energy resistance.",
+    "adjustments": {
+     "defensiveAbilities": {
+      "name": "Empyreal Armor (fire shield)",
+      "description": "warm fire shield for 13 rounds",
+      "active": false,
+      "adjustments": {},
+      "charges": {
+       "total": 3,
+       "current": 3,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    },
+    "descriptionOnly": "no path: its warm fire shield three times a day, 1d6+13 damage to an attacker; its +3 is its enhancement bonus; its quality's grade as its page fixes it: {choice:grade}"
+   }
+  ]
+ }
+}

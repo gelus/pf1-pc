@@ -1,0 +1,61 @@
+{
+ "id": "item/specific-armor/hamatula-hide",
+ "kind": "item",
+ "name": "Hamatula Hide",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "127",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Hamatula%20Hide"
+ },
+ "schemaVersion": 1,
+ "text": "**Hamatula Hide**\n\n**Source** Ultimate Equipment pg. 127\n**Aura** moderate transmutation **CL** 9th\n**Slot** armor; **Price** 44,215 gp; **Weight** 12 lbs.\n**Description**\nCrafted from the flayed skin of a barbed devil, this imposing +2 spiked hide armor weighs half the normal weight. When its wearer rages, the armor’s spikes elongate and the hide bonds to her skin, providing fire resistance 10. Any creature that strikes the wearer with a melee weapon, unarmed strike, or a natural weapon while the spikes are elongated takes 1d8+6 points of piercing damage from the armor’s barbs (unless using a weapon with reach). While the wearer is enraged, spells that cause additional damage to evil outsiders deal that increased damage to her.\n\nA barbarian with fiend totem rage powers gains additional benefits from hamatula hide. If she has the lesser fiend totem rage power, she gains a +1 profane bonus to Armor Class while raging. If she has the fiend totem rage power, the damage caused by her barbs increases to 2d8+6 and stacks with the barbed defense granted by the armor. If she has the greater fiend totem ability, she gains fire resistance 20 when raging.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, polymorph, resist fire; **Price** 22,215 gp\n",
+ "facts": {
+  "aura": "moderate transmutation",
+  "cl": "9th",
+  "slot": "armor",
+  "price": "44,215 gp",
+  "weight": "12 lbs.",
+  "requirements": "Craft Magic Arms and Armor, polymorph, resist fire",
+  "cost": "22,215 gp"
+ },
+ "examples": [
+  {
+   "name": "Hamatula Hide",
+   "price": 44215,
+   "expect": {
+    "ac": 16
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 44215,
+  "weight": 12,
+  "slot": "armor",
+  "casterLevel": 9,
+  "aura": "moderate transmutation",
+  "base": "item/armor/hide",
+  "enhancement": 2,
+  "features": [
+   {
+    "name": "Hamatula Hide",
+    "description": "Crafted from the flayed skin of a barbed devil, this imposing +2 spiked hide armor weighs half the normal weight. When its wearer rages, the armor’s spikes elongate and the hide bonds to her skin, providing fire resistance 10. Any creature that strikes the wearer with a melee weapon, unarmed strike, or a natural weapon while the spikes are elongated takes 1d8+6 points of piercing damage from the armor’s barbs (unless using a weapon with reach). While the wearer is enraged, spells that cause additional damage to evil outsiders deal that increased damage to her.\n\nA barbarian with fiend totem rage powers gains additional benefits from hamatula hide. If she has the lesser fiend totem rage power, she gains a +1 profane bonus to Armor Class while raging. If she has the fiend totem rage power, the damage caused by her barbs increases to 2d8+6 and stacks with the barbed defense granted by the armor. If she has the greater fiend totem ability, she gains fire resistance 20 when raging.",
+    "adjustments": {
+     "energyResistance.fire": {
+      "value": 10,
+      "if": "Rage"
+     },
+     "ac": {
+      "value": 1,
+      "type": "profane",
+      "if": [
+       "Rage",
+       "Lesser Fiend Totem"
+      ]
+     }
+    },
+    "descriptionOnly": "no path: its barbs (1d8+6, 2d8+6 with fiend totem); fire resistance 20 with greater fiend totem; its spikes (a specific armor takes no add-on); its +2 is its enhancement bonus"
+   }
+  ]
+ }
+}

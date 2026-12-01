@@ -1,0 +1,52 @@
+{
+ "id": "item/specific-armor/mammoth-hide",
+ "kind": "item",
+ "name": "Mammoth Hide",
+ "source": {
+  "book": "adventurers-guide",
+  "page": "134",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Mammoth%20Hide"
+ },
+ "schemaVersion": 1,
+ "text": "**Mammoth Hide**\n\n**Source** Adventurer's Guide pg. 134, Inner Sea Combat pg. 52, Melee Tactics Toolbox pg. 23\n**Aura** moderate transmutation **CL** 11th\n**Slot** armor; **Price** 14,665 gp; **Weight** 25 lbs.\n**Description**\nMade of tattered mammoth hide and bone, this +3 hide armor is similar to rhino hide, but is fashioned in the harsh lands of the Realm of the Mammoth Lords using beasts common to that region. In addition to granting a +3 enhancement bonus to AC, it has a –1 armor check penalty and grants the wearer 4d6 additional points of damage on the first successful charge attack she makes in a round, including a mounted charge.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, bull’s strength; **Price** 7,415 gp\n",
+ "facts": {
+  "aura": "moderate transmutation",
+  "cl": "11th",
+  "slot": "armor",
+  "price": "14,665 gp",
+  "weight": "25 lbs.",
+  "requirements": "Craft Magic Arms and Armor, bull’s strength",
+  "cost": "7,415 gp"
+ },
+ "examples": [
+  {
+   "name": "Mammoth Hide",
+   "price": 14665,
+   "expect": {
+    "ac": 17,
+    "armorCheckPenalty": -1
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 14665,
+  "weight": 25,
+  "slot": "armor",
+  "casterLevel": 11,
+  "aura": "moderate transmutation",
+  "base": "item/armor/hide",
+  "enhancement": 3,
+  "features": [
+   {
+    "name": "Mammoth Hide",
+    "description": "Made of tattered mammoth hide and bone, this +3 hide armor is similar to rhino hide, but is fashioned in the harsh lands of the Realm of the Mammoth Lords using beasts common to that region. In addition to granting a +3 enhancement bonus to AC, it has a –1 armor check penalty and grants the wearer 4d6 additional points of damage on the first successful charge attack she makes in a round, including a mounted charge.",
+    "adjustments": {
+     "armorCheckPenalty": 1,
+     "melee.*.damageDice[charge]": "4d6"
+    },
+    "descriptionOnly": "its armor check penalty of –1 (hide armor's –3, +1 masterwork, +1 more); 4d6 on its first charge attack in a round; its +3 is its enhancement bonus"
+   }
+  ]
+ }
+}

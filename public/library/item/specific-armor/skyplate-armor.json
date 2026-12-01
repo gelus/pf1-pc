@@ -1,0 +1,148 @@
+{
+ "id": "item/specific-armor/skyplate-armor",
+ "kind": "item",
+ "name": "Skyplate Armor",
+ "source": {
+  "book": "pathfinder-83-the-slave-trenches-of-hakotep",
+  "page": "63",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Skyplate%20Armor"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Skyplate Armor**\n\n**Source** Pathfinder #83: The Slave Trenches of Hakotep pg. 63\n**Aura** moderate transmutation **CL** 11th\n**Slot** armor; **Price** 30,300 gp; **Weight** 20 lbs.\n**Description**\nThis suit of +1 steel lamellar weighs less than normal steel lamellar (though it is still considered medium armor). Skyplate armor grants its wearer the ability to use wind walk once per day. Furthermore, while clad in skyplate armor, the wearer gains a +4 resistance bonus on all saving throws against electricity effects, wind effects, and all effects associated with magical or mundane weather.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, resist energy, wind walk; **Price** 15,300 gp\n",
+ "facts": {
+  "aura": "moderate transmutation",
+  "cl": "11th",
+  "slot": "armor",
+  "price": "30,300 gp",
+  "weight": "20 lbs.",
+  "requirements": "Craft Magic Arms and Armor, resist energy, wind walk",
+  "cost": "15,300 gp"
+ },
+ "examples": [
+  {
+   "name": "Skyplate Armor",
+   "price": 30300,
+   "expect": {
+    "ac": 17
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 30300,
+  "weight": 20,
+  "slot": "armor",
+  "casterLevel": 11,
+  "aura": "moderate transmutation",
+  "base": "item/armor/lamellar-steel",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Skyplate Armor",
+    "description": "This suit of +1 steel lamellar weighs less than normal steel lamellar (though it is still considered medium armor). Skyplate armor grants its wearer the ability to use wind walk once per day. Furthermore, while clad in skyplate armor, the wearer gains a +4 resistance bonus on all saving throws against electricity effects, wind effects, and all effects associated with magical or mundane weather.",
+    "adjustments": {
+     "savingThrowBonus[electricity]": {
+      "value": 4,
+      "type": "resistance"
+     },
+     "savingThrowBonus[wind]": {
+      "value": 4,
+      "type": "resistance"
+     },
+     "savingThrowBonus[weather]": {
+      "value": 4,
+      "type": "resistance"
+     },
+     "spellLikeAbilities.skyplate armor": {
+      "name": "Skyplate Armor",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Wind Walk",
+          "school": "transmutation",
+          "descriptors": [
+           "air"
+          ],
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "DF"
+          ],
+          "range": "touch",
+          "target": "",
+          "duration": "1 hour/level (D)",
+          "savingThrow": "no and Will negates (harmless)",
+          "spellResistance": false,
+          "description": "You alter the substance of your body to a cloudlike vapor (as the gaseous form spell) and move through the air, possibly at great speed. You can take other creatures with you, each of which acts independently.\n\nNormally, a wind walker flies at a speed of 10 feet with perfect maneuverability. If desired by the subject, a magical wind wafts a wind walker along at up to 600 feet per round (60 mph) with poor maneuverability. Wind walkers are not invisible but rather appear misty and translucent. If fully clothed in white, they are 80% likely to be mistaken for clouds, fog, vapors, or the like.\n\nA wind walker can regain its physical form as desired and later resume the cloud form. Each change to and from vaporous form takes 5 rounds, which counts toward the duration of the spell (as does any time spent in physical form). As noted above, you can dismiss the spell, and you can even dismiss it for individual wind walkers and not others.\n\nFor the last minute of the spell's duration, a wind walker in cloud form automatically descends 60 feet per round (for a total of 600 feet), though it may descend faster if it wishes. This descent serves as a warning that the spell is about to end.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.skyplate armor.casterLevel": 11
+    },
+    "descriptionOnly": "its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

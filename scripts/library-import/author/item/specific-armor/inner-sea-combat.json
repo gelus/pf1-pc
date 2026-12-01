@@ -1,0 +1,521 @@
+{
+ "Backbreaker Mail": {
+  "data": {
+   "base": "item/armor/splint-mail",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Backbreaker Mail",
+     "description": "This +2 spiked splint mail is fashioned from hacked-off chunks of tanned hide and held together by humanoid spines. Used by orcs of the Broken Spine clan in Belkzen, these sets of armor are seen as a status symbol, and are adorned with trophies from slain foes, such as wayfinders. This armor grants its wearer the constrict ability (Pathfinder RPG Bestiary 298), dealing an amount of damage equal to 1d6 + the wearer’s Strength modifier.\n\nThe vertebrae of the spines adorning the backbreaker mail are sharpened, acting as +1 human bane armor spikes.",
+     "adjustments": {},
+     "descriptionOnly": "no path: constrict (1d6 + Strength); its spikes +1 human bane armor spikes (a specific armor takes no add-on); its +2 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Backbreaker Mail",
+    "price": 17650,
+    "expect": {
+     "ac": 19
+    }
+   }
+  ]
+ },
+ "Blackjacket": {
+  "data": {
+   "base": "item/armor/armored-coat",
+   "enhancement": 3,
+   "features": [
+    {
+     "name": "Blackjacket",
+     "description": "This jet-black uniform is assigned to top agents in Druma’s military—the Mercenary League. Wearers of this +3 armored coat continually benefit from the spell undetectable alignment. When following the orders of a member of the Kalistocracy, the wearer receives a +2 morale bonus on all attack rolls, saves, and skill checks related to completion of her mission.\n\nAnytime the wearer tries to disregard an order given by a member of the Kalistocracy, she must attempt a Will save with a DC equal to 10 + 1/2 the total Hit Dice of the creature giving the order. If she fails, she must follow the order to the best of her ability. If she succeeds, she can remove the armor as a move action to ignore the command.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Blackjacket (orders)",
+       "description": "+2 morale on attack rolls, saves and skill checks of a Kalistocrat's mission",
+       "active": false,
+       "adjustments": {
+        "attackRollBonus": {
+         "value": 2,
+         "type": "morale"
+        },
+        "savingThrowBonus": {
+         "value": 2,
+         "type": "morale"
+        },
+        "skillCheckBonus": {
+         "value": 2,
+         "type": "morale"
+        }
+       }
+      }
+     },
+     "descriptionOnly": "no path: undetectable alignment always; a Will save to disregard an order (DC 10 + 1/2 the orderer's Hit Dice); its +3 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Blackjacket",
+    "price": 28700,
+    "expect": {
+     "ac": 17
+    }
+   }
+  ]
+ },
+ "Broadside Bulwark": {
+  "data": {
+   "base": "item/shield/heavy-wooden",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Broadside Bulwark",
+     "description": "The front of this +2 heavy wooden shield has several small holes that resemble the gun ports on a naval ship. There are seven such holes in total on the front of shield, each varying in size, with an equal number of thin hemp strings on the reverse side. As a standard action, the wielder of the broadside bulwark can pull one of the strings, causing a small red bead to fly out from the associated gun port. This bead travels 30 feet forward and detonates as a fireball spell (Reflex DC 14 half), leaving the wielder outside the blast radius unless it contacts something before reaching 30 feet. After a string is pulled, its associated gun port is permanently closes and can no longer be used.\n\nThe gun ports are different sizes, and include three small ports that deal 3d6 points of fire damage, three larger ports that deal 6d6 points of fire damage, and one massive port in the center of the shield that deals 9d6 points of fire damage.\n\nOnce all the gun ports have been fired, the shield takes on a blackened, charred look and grants the wielder fire resistance 5.",
+     "adjustments": {
+      "defensiveAbilities": {
+       "name": "Broadside Bulwark (spent)",
+       "description": "fire resistance 5 once every port is fired",
+       "active": false,
+       "adjustments": {
+        "energyResistance.fire": 5
+       }
+      }
+     },
+     "descriptionOnly": "no path: seven fireballs (Reflex DC 14), three of 3d6, three of 6d6, one of 9d6; its +2 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Broadside Bulwark",
+    "price": 19007,
+    "expect": {
+     "ac": 14
+    }
+   }
+  ]
+ },
+ "Crag Linnorm Plate": {
+  "data": {
+   "base": "item/armor/full-plate",
+   "madeOf": "item/material/dragonhide",
+   "enhancement": 4,
+   "features": [
+    {
+     "name": "Crag Linnorm Plate",
+     "description": "This specialized suit of full plate is made from the tanned hide of a linnorm and acts as +4 dragonhide plate. If a creature is slain while wearing such armor, its killer is subject to a curse. The cursed creature must succeed at a DC 17 Will save or gain vulnerability to fire until the curse is removed. This curse can be removed only by a break enchantment, miracle, or wish spell. This particular suit of armor is made from the hide of a crag linnorm, though others exist, each with a different curse effect similar to the curse of the associated linnorm.\n\nOnce per day as a swift action, the wear of this armor can summon forth the uncanny movement powers of a linnorm, gaining the benefits of freedom of movement for 10 minutes.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its killer's curse (Will DC 17); its +4 is its enhancement bonus",
+     "sla": {
+      "spells": [
+       {
+        "name": "Freedom of Movement",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 11
+     }
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Crag Linnorm Plate",
+    "price": 41300,
+    "expect": {
+     "ac": 23
+    }
+   }
+  ]
+ },
+ "Ekujae Jungle Armor": {
+  "data": {
+   "base": "item/armor/leaf-armor",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Ekujae Jungle Armor",
+     "description": "Made of densely compacted jungle leaves by the Ekujae jungle elves of the Mwangi, this +1 leaf armor has been delicately inscribed with elven script. Prized by druids who venture out of the jungle, this armor counts as a plant for the purposes of an entangle spell, allowing the spell to originate from the position of the wearer.\n\nEkujae jungle armor is uniquely suited to jungle terrain, keeping out the elements and granting the wearer a +5 competence bonus on Stealth checks in such terrain. This armor also allows the wearer to ignore the effects of a hot climate as if under the effects of endure elements.",
+     "adjustments": {
+      "skills.stealth.value[jungle]": {
+       "value": 5,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "no path: endure elements against heat; entangle from its square; its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Ekujae Jungle Armor",
+    "price": 3900,
+    "expect": {
+     "ac": 14
+    }
+   }
+  ]
+ },
+ "Ghoul Hide": {
+  "data": {
+   "base": "item/armor/hide",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Ghoul Hide",
+     "description": "Typically crafted in the nation of Geb, this morbid +1 hide armor is stitched from the flesh torn from the bodies of ghoul servants as a punishment for failing their masters in some manner. The wearer of this armor is immune to the paralytic touch of ghouls, ghasts, and lacedons.\n\nIf the wearer is the subject of a bite attack or is swallowed whole, the attacker must succeed at a DC 13 Fortitude save or contract ghoul fever (Bestiary 146).",
+     "adjustments": {
+      "immunities": [
+       "paralysis of ghouls"
+      ]
+     },
+     "descriptionOnly": "no path: ghoul fever on a creature biting or swallowing the wearer (Fortitude DC 13); its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Ghoul Hide",
+    "price": 2865,
+    "expect": {
+     "ac": 15
+    }
+   }
+  ]
+ },
+ "Guard of Man": {
+  "data": {
+   "base": "item/shield/tower",
+   "enhancement": 2,
+   "abilities": [
+    "item/armor-ability/spell-resistance"
+   ],
+   "features": [
+    {
+     "name": "Guard of Man",
+     "description": "This massive, imposing +2 spell resistance (13) tower shield is a metal bulwark engraved with the main edicts of the Laws of Man. The spell resistance special ability of this shield works only against divine spells and does not ward the bearer against arcane magic. While held, the shield grants a +4 resistance bonus on Fortitude saving throws against divine spells and spell-like abilities.\n\nThree times per day as a swift action, when the wielder of a guard of man is in the area of channeled energy (regardless of whether she is excluded by an effect such as Selective Channeling), she can rebuke the god powering the ability. Using this ability causes the text on the guard of man to glow and decreases the amount of channeled energy by half (minimum 1). This reduction affects the channeled energy itself, and thus reduces the effect on all targets within its area. The power of the channeled energy can be further reduced with a successful Will saving throw, as normal.",
+     "adjustments": {
+      "saves.fort[divine spells]": {
+       "value": 4,
+       "type": "resistance"
+      }
+     },
+     "descriptionOnly": "no path: its spell resistance 13 works only against divine spells (the quality's holds against all); channeled energy halved three times a day; its +2 is its enhancement bonus; its quality's grade as its page fixes it: {choice:grade}"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Guard of Man",
+    "price": 17180,
+    "choices": {
+     "grade": "13"
+    },
+    "expect": {
+     "ac": 16
+    }
+   }
+  ],
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its grade, as its page fixes it",
+    "options": [
+     "13"
+    ]
+   }
+  ]
+ },
+ "Lyrune-Quah Klar": {
+  "data": {
+   "base": "item/shield/klar",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Lyrune-Quah Klar",
+     "description": "Considered the greatest archers among the Shoanti people, the folk of the Lyrune-Quah tribe treasure this +2 klar shaped from the skull of a lion. The specific shape of the skull allows the wielder to properly hold and shoot a shortbow (though not a longbow) while still benefiting from the Lyrune-Quah klar’s shield bonus.\n\nUp to three times per day as a free action, the wielder of a Lyrune-Quah klar can utter praise to the nature totem of the moon. The next arrow fired after the prayer trails a line of shimmering stars in its wake. If a creature is struck by this arrow, the stars orbit it for the next 8 rounds, negating any concealment for the target and causing it to emit light as if it were holding a sunrod.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a shortbow shot while holding it; a star-trailed arrow three times a day; its +2 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Lyrune-Quah Klar",
+    "price": 19912,
+    "expect": {
+     "ac": 13
+    }
+   }
+  ]
+ },
+ "Mosswater Stained Leather": {
+  "data": {
+   "base": "item/armor/studded-leather",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Mosswater Stained Leather",
+     "description": "This set of +2 studded leather glows eerily in darkness. Tinted using rare dyes from the lost town of Mosswater in the River Kingdoms, this leather suit gives its wearer a ghostly appearance in areas of dim light or darker. While in such areas, the wearer gains a +4 circumstance bonus on Bluff checks to pretend to be undead.\n\nOn command, the armor makes its wearer ethereal (as the ethereal jaunt spell). The effect is dismissible. The armor can be used in this manner for a total of up to 10 rounds per day. This duration doesn’t need to be continuous, but must be used in 1-round increments.",
+     "adjustments": {
+      "skills.bluff.value[pretending to be undead]": {
+       "value": 4,
+       "type": "circumstance"
+      },
+      "specialQuality": {
+       "name": "Mosswater Stained Leather (ethereal)",
+       "description": "ethereal jaunt",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 10,
+        "current": 10,
+        "per": "day",
+        "label": "rounds"
+       }
+      }
+     },
+     "descriptionOnly": "ethereal jaunt for 10 rounds a day; its +2 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Mosswater Stained Leather",
+    "price": 11575,
+    "expect": {
+     "ac": 15
+    }
+   }
+  ]
+ },
+ "Numerian Resistance Plate": {
+  "data": {
+   "base": "item/armor/breastplate",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Numerian Resistance Plate",
+     "description": "Numerians who oppose the Technic League have developed many forms of protection from the tyrannical organization’s technology-infused weaponry. This +2 breastplate is made of scrap metal from one of the alien ruins that pepper the landscape, remnants of the crashed spaceship now known as Silver Mount. Specifically designed to provide additional defense against beam weapons, Numerian resistance plate grants its wearer a +4 bonus to touch AC against ray attacks.\n\nThree times per day, when a ray attack targeting the plate’s wearer misses by 4 or less, the wearer can deflect the ray back at its source as an immediate action. The ray uses the original attack roll to determine whether it hits its new target.",
+     "adjustments": {
+      "touchAc[rays]": 4
+     },
+     "descriptionOnly": "a ray that misses by 4 or less deflected three times a day; its +2 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Numerian Resistance Plate",
+    "price": 16350,
+    "expect": {
+     "ac": 18
+    }
+   }
+  ]
+ },
+ "Okeno Madu": {
+  "data": {
+   "base": "item/shield/madu-leather",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Okeno Madu",
+     "description": "A common sight among the more deplorable slavers of Katapesh, this +1 leather madu is adorned with body parts— ranging from fingers and toes to severed heads— each one crudely affixed to the shield’s spikes. The wielder of the shield gains a +4 competence bonus on Intimidate checks while the shield is visible. The wearer and any associated companions take a –4 penalty on all Diplomacy checks made against good-aligned creatures while the shield is visible.\n\nOnce per day as a standard action, the wielder of an Okeno madu can shake the shield, causing the fetishes to rattle uncontrollably for 3 rounds. When he shakes the shield, the wielder can choose one creature within 35 feet to suffer the effects of the spell castigate (Pathfinder RPG Advanced Player’s Guide 210) as long as the fetishes continue shaking.",
+     "adjustments": {
+      "skills.intimidate.value": {
+       "value": 4,
+       "type": "competence"
+      },
+      "skills.diplomacy.value[good creatures]": -4
+     },
+     "sla": {
+      "spells": [
+       {
+        "name": "Castigate",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 3
+     },
+     "descriptionOnly": "its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Okeno Madu",
+    "price": 5590,
+    "expect": {
+     "ac": 12
+    }
+   }
+  ]
+ },
+ "Scouting Leather": {
+  "data": {
+   "base": "item/armor/leather",
+   "enhancement": 1,
+   "abilities": [
+    "item/armor-ability/expeditious",
+    "item/armor-ability/glamered"
+   ],
+   "features": [
+    {
+     "name": "Scouting Leather",
+     "description": "The Sargavan government often issues this armor to scouts traveling through the jungle. This +1 expeditious glamered leather armor is colored a deep brown and painted with jungle camouflage. Scouts transform the armor to match the armor style and symbology of communities they visit, and use the expeditious special ability if they find they’re unwelcome. In its true form, the armor grants a +3 competence bonus on Stealth checks. When transformed to fit a culture’s style of dress, it instead grants a +3 competence bonus on Diplomacy checks against people of that culture.",
+     "adjustments": {
+      "skills.stealth.value": {
+       "value": 3,
+       "type": "competence"
+      },
+      "skills.diplomacy.value[its culture]": {
+       "value": 3,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "+3 on Stealth in its true form, +3 on Diplomacy against the culture it is changed to fit instead; its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Scouting Leather",
+    "price": 8750,
+    "expect": {
+     "ac": 13
+    }
+   }
+  ]
+ },
+ "Truefaith Vestments": {
+  "data": {
+   "base": "item/armor/chain-shirt",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Truefaith Vestments",
+     "description": "Worn by enforcers and acolytes of the living god Razmir, this +1 chain shirt appears as a fine hooded robe made of silk of a color appropriate to the wearer’s rank within the church as if it had the glamered special ability (it appears white when worn by anyone who doesn’t follow Razmir). Used primarily as a means of appearing to be protected by the false god’s power, the armor is treated as a +3 breastplate against attacks made by any enemy who has not seen through the illusion. Unlike with standard glamered armor, any creature that successfully hits the target with a melee weapon is considered to have interacted with the illusion, and can see the armor’s true form with a successful DC 16 Will save.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a +3 breastplate against enemies who haven't seen through its illusion (Will DC 16); its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Truefaith Vestments",
+    "price": 6950,
+    "expect": {
+     "ac": 15
+    }
+   }
+  ]
+ },
+ "Tunnel Defender Stoneplate": {
+  "data": {
+   "base": "item/armor/stoneplate",
+   "enhancement": 3,
+   "features": [
+    {
+     "name": "Tunnel Defender Stoneplate",
+     "description": "Even bulkier than its nonmagical cousins, this set of +3 stoneplate is crafted from stones of widely differing colors, and is often allocated to Ninth Battalion soldiers assigned to the deepest and most dangerous of the Darklands’ tunnels.\n\nOnce per day, the wearer can call forth a wall of stone that fills up to nine contiguous 5-foot squares. Unlike with the standard spell, the wall must be a straight line, and the wielder must choose to occupy one 5-foot section of the wall, as the armor merges with the wall around it. While the wall of stone is in effect, the wearer gains a +2 circumstance bonus to AC, but can move only within the wall. The wearer can dismiss the wall as a standard action; otherwise, it dissipates in 10 rounds.\n\nAs a full-round action, the wielder can make the wall permanent by allowing himself to be consumed by the stone. In this case, the wearer can be restored to life only by a miracle or wish.",
+     "adjustments": {
+      "defensiveAbilities": {
+       "name": "Tunnel Defender Stoneplate (wall)",
+       "description": "wall of stone, +2 circumstance to AC",
+       "active": false,
+       "adjustments": {
+        "ac": {
+         "value": 2,
+         "type": "circumstance"
+        }
+       },
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "its +3 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Tunnel Defender Stoneplate",
+    "price": 26700,
+    "expect": {
+     "ac": 22
+    }
+   }
+  ]
+ },
+ "War Commander's Field Plate": {
+  "data": {
+   "base": "item/armor/field-plate",
+   "enhancement": 2,
+   "abilities": [
+    "item/armor-ability/champion"
+   ],
+   "features": [
+    {
+     "name": "War Commander's Field Plate",
+     "description": "This immaculate +2 champion field plate is commonly used by military commanders in Lastwall, Mendev, and Taldor. A sturdy metal bracket is built onto the back of the armor, located just under the shoulder blades; if the wielder has personal heraldry, this slot can hold a banner or flag bearing that heraldry (such as a cavalier’s banner).\n\nIf the wearer of the war commander’s field plate takes to the battlefield as an army commander (Pathfinder RPG Ultimate Campaign 234), he gains the Hold the Line boon if he prominently displays his heraldry. If the wearer already possesses this boon, he instead gains an additional +1 bonus on Morale checks as army commander.",
+     "adjustments": {},
+     "descriptionOnly": "no path: an army commander's Hold the Line boon, or +1 on Morale checks; its +2 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "War Commander's Field Plate",
+    "price": 21600,
+    "expect": {
+     "ac": 19
+    }
+   }
+  ]
+ },
+ "Xill Carapace Armor": {
+  "data": {
+   "base": "item/armor/half-plate",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Xill Carapace Armor",
+     "description": "This suit of +1 spiked half-plate armor is crafted from the hide and carapace of a xill (Bestiary 283) and includes a xill-skull helmet complete with insectlike mandibles, giving the wearer an otherworldly, buglike appearance. Once per day, the wearer can shift from the Material Plane to the Ethereal Plane and back again, as the etherealness magic armor special ability. Unlike with standard etherealness armor, however, the transitions to and from planes function exactly like a xill’s planewalk ability, save that the wearer cannot take any creatures with it when it switches planes.\n\nAdditionally, the spikes along the armor’s back, torso, arms, and upper legs are laced with a natural paralytic. The target of a successful critical hit made with these armor spikes is paralyzed for 1d4 rounds (Fortitude DC 16 negates).",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Xill Carapace Armor (planewalk)",
+       "description": "Xill Carapace Armor (planewalk)",
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: its spikes (a specific armor takes no add-on), paralyzing on a critical hit (Fortitude DC 16); its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Xill Carapace Armor",
+    "price": 83050,
+    "expect": {
+     "ac": 19
+    }
+   }
+  ]
+ }
+}

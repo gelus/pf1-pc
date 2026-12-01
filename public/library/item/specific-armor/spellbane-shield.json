@@ -1,0 +1,61 @@
+{
+ "id": "item/specific-armor/spellbane-shield",
+ "kind": "item",
+ "name": "Spellbane Shield",
+ "source": {
+  "book": "melee-tactics-toolbox",
+  "page": "23",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Spellbane%20Shield"
+ },
+ "schemaVersion": 1,
+ "text": "**Spellbane Shield**\n\n**Source** Melee Tactics Toolbox pg. 23\n**Aura** strong abjuration **CL** 15th\n**Slot** shield; **Price** 79,180 gp; **Weight** 45 lbs.\n**Description**\nThis massive iron-covered +2 tower shield grants the wielder a +3 resistance bonus on saving throws against spells, spelllike abilities and supernatural abilities, and reduces hit point damage taken from such sources by 10 points.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, spell resistance; **Price** 39,680 gp\n",
+ "facts": {
+  "aura": "strong abjuration",
+  "cl": "15th",
+  "slot": "shield",
+  "price": "79,180 gp",
+  "weight": "45 lbs.",
+  "requirements": "Craft Magic Arms and Armor, spell resistance",
+  "cost": "39,680 gp"
+ },
+ "examples": [
+  {
+   "name": "Spellbane Shield",
+   "price": 79180,
+   "expect": {
+    "ac": 16
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 79180,
+  "weight": 45,
+  "slot": "shield",
+  "casterLevel": 15,
+  "aura": "strong abjuration",
+  "base": "item/shield/tower",
+  "enhancement": 2,
+  "features": [
+   {
+    "name": "Spellbane Shield",
+    "description": "This massive iron-covered +2 tower shield grants the wielder a +3 resistance bonus on saving throws against spells, spelllike abilities and supernatural abilities, and reduces hit point damage taken from such sources by 10 points.",
+    "adjustments": {
+     "savingThrowBonus[spells]": {
+      "value": 3,
+      "type": "resistance"
+     },
+     "savingThrowBonus[spell-like abilities]": {
+      "value": 3,
+      "type": "resistance"
+     },
+     "savingThrowBonus[supernatural abilities]": {
+      "value": 3,
+      "type": "resistance"
+     }
+    },
+    "descriptionOnly": "no path: 10 points less hit point damage from spells, spell-like and supernatural abilities; its +2 is its enhancement bonus"
+   }
+  ]
+ }
+}

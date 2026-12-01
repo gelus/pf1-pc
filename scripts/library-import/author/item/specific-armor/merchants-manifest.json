@@ -1,0 +1,69 @@
+{
+ "Bilgewater Coat": {
+  "data": {
+   "base": "item/armor/padded",
+   "enhancement": 1,
+   "abilities": [
+    "item/armor-ability/putrid"
+   ],
+   "features": [
+    {
+     "name": "Bilgewater Coat",
+     "description": "This +1 putrid padded armor is made up of colorful silks, complete with a ruffled collar that is accented with a brass button. Whenever a creature that is adjacent to the wearer confirms a critical hit against her, slimy bilgewater gushes from inside the coat onto the ground, landing in the attacking creature’s space. Each creature touching the ground in this space when this effect activates must succeed at a DC 13 Reflex saving throw or fall prone. For the next 5 minutes, the bilgewater replicates the effects of grease in that square, and any creatures that move through it, including the wearer of the coat, must attempt Acrobatics checks as the grease spell requires.",
+     "adjustments": {},
+     "descriptionOnly": "no path: bilgewater under a critical-hitting creature (Reflex DC 13), as grease for 5 minutes; its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Bilgewater Coat",
+    "price": 11655,
+    "expect": {
+     "ac": 12
+    }
+   }
+  ]
+ },
+ "Iadaran Dress Uniform": {
+  "data": {
+   "base": "item/armor/parade",
+   "madeOf": "item/material/mithral",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Iadaran Dress Uniform",
+     "description": "This finely crafted +1 mithral parade armor from Kyonin is as light and comfortable as regular clothing. An Iadaran dress uniform counts as a courtier’s outfit (including appropriate jewelry) when the wearer is interacting with nobles or courtiers, in addition to providing a +2 circumstance bonus on Diplomacy and Intimidate checks to influence people from the elven home nation. Further, the wearer also gains a +2 competence bonus on Perception and Sense Motive checks to intuit that a creature is concealing its true beliefs, feelings, or motives.",
+     "adjustments": {
+      "skills.diplomacy.value[Kyonin]": {
+       "value": 2,
+       "type": "circumstance"
+      },
+      "skills.intimidate.value[Kyonin]": {
+       "value": 2,
+       "type": "circumstance"
+      },
+      "skills.perception.value[concealed motives]": {
+       "value": 2,
+       "type": "competence"
+      },
+      "skills.sense motive.value[concealed motives]": {
+       "value": 2,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "a courtier's outfit among nobles; its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Iadaran Dress Uniform",
+    "price": 2625,
+    "expect": {
+     "ac": 14
+    }
+   }
+  ]
+ }
+}

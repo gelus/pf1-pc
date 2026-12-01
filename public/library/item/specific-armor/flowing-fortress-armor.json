@@ -1,0 +1,77 @@
+{
+ "id": "item/specific-armor/flowing-fortress-armor",
+ "kind": "item",
+ "name": "Flowing Fortress Armor",
+ "source": {
+  "book": "down-the-blighted-path",
+  "page": "61",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Flowing%20Fortress%20Armor"
+ },
+ "schemaVersion": 1,
+ "text": "**Flowing Fortress Armor**\n\n**Source** Down the Blighted Path pg. 61\n**Aura** moderate evocation **CL** 10th\n**Slot** armor; **Price** 30,350 gp; **Weight** 30 lbs.\n**Description**\nThis pale-blue +2 breastplate is made from flowing ocean water enchanted to retain its shape. The armor check penalty of a suit of flowing fortress armor doesn’t apply to Swim checks. When the wearer speaks a command word, the armor flows on or off the wearer, allowing it to be donned or removed with a single move action from up to 10 feet away.\n\nA suit of flowing fortress armor has 3 charges, which refresh automatically every day at sunrise. By spending 1 charge as a standard action, the wearer transforms into water for one of two effects.\n\n**Gush**: The wearer transforms into water and bursts forward like a geyser up to 40 feet in any direction, then returns to her normal form, allowing her to cross chasms or vault obstacles. The wearer may attempt bull rush combat maneuvers against any creatures and moveable objects along her path, regardless of size. The wearer rolls a single combat maneuver check and applies the result to each creature within the area. This bull rush does not provoke an attack of opportunity. If the wearer encounters an immovable object, she may attempt a Strength check to destroy that object as a free action. On a failed bull rush combat maneuver check or Strength check, the wearer’s progress is stopped and she reforms next to the obstacle that blocked her path.\n\n**Melt**: The wearer melts into a puddle, gaining a swim speed of 60 feet, the ability to flow through any space a Tiny creature could squeeze through, and a +8 circumstance bonus on Stealth checks. The wearer can see and hear normally, but can’t speak, attack, or cast spells in this form. This transformation lasts up to 10 minutes, but may be dismissed as a free action.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, control water, elemental body I; **Price** 15,350 gp\n",
+ "facts": {
+  "aura": "moderate evocation",
+  "cl": "10th",
+  "slot": "armor",
+  "price": "30,350 gp",
+  "weight": "30 lbs.",
+  "requirements": "Craft Magic Arms and Armor, control water, elemental body I",
+  "cost": "15,350 gp"
+ },
+ "examples": [
+  {
+   "name": "Flowing Fortress Armor",
+   "price": 30350,
+   "expect": {
+    "ac": 18
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 30350,
+  "weight": 30,
+  "slot": "armor",
+  "casterLevel": 10,
+  "aura": "moderate evocation",
+  "base": "item/armor/breastplate",
+  "enhancement": 2,
+  "features": [
+   {
+    "name": "Flowing Fortress Armor",
+    "description": "This pale-blue +2 breastplate is made from flowing ocean water enchanted to retain its shape. The armor check penalty of a suit of flowing fortress armor doesn’t apply to Swim checks. When the wearer speaks a command word, the armor flows on or off the wearer, allowing it to be donned or removed with a single move action from up to 10 feet away.\n\nA suit of flowing fortress armor has 3 charges, which refresh automatically every day at sunrise. By spending 1 charge as a standard action, the wearer transforms into water for one of two effects.\n\n**Gush**: The wearer transforms into water and bursts forward like a geyser up to 40 feet in any direction, then returns to her normal form, allowing her to cross chasms or vault obstacles. The wearer may attempt bull rush combat maneuvers against any creatures and moveable objects along her path, regardless of size. The wearer rolls a single combat maneuver check and applies the result to each creature within the area. This bull rush does not provoke an attack of opportunity. If the wearer encounters an immovable object, she may attempt a Strength check to destroy that object as a free action. On a failed bull rush combat maneuver check or Strength check, the wearer’s progress is stopped and she reforms next to the obstacle that blocked her path.\n\n**Melt**: The wearer melts into a puddle, gaining a swim speed of 60 feet, the ability to flow through any space a Tiny creature could squeeze through, and a +8 circumstance bonus on Stealth checks. The wearer can see and hear normally, but can’t speak, attack, or cast spells in this form. This transformation lasts up to 10 minutes, but may be dismissed as a free action.",
+    "adjustments": {
+     "specialQuality": [
+      {
+       "name": "Flowing Fortress Armor (charges)",
+       "description": "Flowing Fortress Armor (charges)",
+       "adjustments": {},
+       "charges": {
+        "total": 3,
+        "current": 3,
+        "per": "day",
+        "label": "charges"
+       }
+      },
+      {
+       "name": "Melt",
+       "description": "a puddle: swim 60 feet, +8 on Stealth",
+       "active": false,
+       "adjustments": {
+        "speed.swim": {
+         "value": 60,
+         "mode": "set"
+        },
+        "skills.stealth.value": {
+         "value": 8,
+         "type": "circumstance"
+        }
+       }
+      }
+     ]
+    },
+    "descriptionOnly": "no path: its check penalty waived on Swim (no path waives it for one skill); Gush's 40 feet and bull rush; its +2 is its enhancement bonus"
+   }
+  ]
+ }
+}

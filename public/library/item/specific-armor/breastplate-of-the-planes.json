@@ -1,0 +1,65 @@
+{
+ "id": "item/specific-armor/breastplate-of-the-planes",
+ "kind": "item",
+ "name": "Breastplate of the Planes",
+ "source": {
+  "book": "planar-adventures",
+  "page": "47",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Breastplate%20of%20the%20Planes"
+ },
+ "schemaVersion": 1,
+ "text": "**Breastplate of the Planes**\n\n**Source** Planar Adventures pg. 47\n**Aura** strong evocation **CL** 15th\n**Slot** armor; **Price** 11,350 gp; **Weight** 30 lbs.\n**Description**\nThis sturdy, unadorned breastplate has a +1 enhancement bonus on the Material Plane. On any Elemental Plane, or against attacks made by creatures native to any Elemental Plane, its enhancement bonus increases to +2. On the Astral Plane or the Ethereal Plane, or against attacks made by creatures native to either of those planes, its enhancement bonus increases to +3. On any other plane, or against attacks made by any outsider, its enhancement bonus increases to +4.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, plane shift; **Price** 5,580 gp\n",
+ "facts": {
+  "aura": "strong evocation",
+  "cl": "15th",
+  "slot": "armor",
+  "price": "11,350 gp",
+  "weight": "30 lbs.",
+  "requirements": "Craft Magic Arms and Armor, plane shift",
+  "cost": "5,580 gp"
+ },
+ "examples": [
+  {
+   "name": "Breastplate of the Planes",
+   "price": 11350,
+   "expect": {
+    "ac": 17
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 11350,
+  "weight": 30,
+  "slot": "armor",
+  "casterLevel": 15,
+  "aura": "strong evocation",
+  "base": "item/armor/breastplate",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Breastplate of the Planes",
+    "description": "This sturdy, unadorned breastplate has a +1 enhancement bonus on the Material Plane. On any Elemental Plane, or against attacks made by creatures native to any Elemental Plane, its enhancement bonus increases to +2. On the Astral Plane or the Ethereal Plane, or against attacks made by creatures native to either of those planes, its enhancement bonus increases to +3. On any other plane, or against attacks made by any outsider, its enhancement bonus increases to +4.",
+    "adjustments": {
+     "armorEnhancement[Elemental Planes]": {
+      "value": 2,
+      "type": "enhancement"
+     },
+     "armorEnhancement[Astral and Ethereal Planes]": {
+      "value": 3,
+      "type": "enhancement"
+     },
+     "armorEnhancement[other planes]": {
+      "value": 4,
+      "type": "enhancement"
+     },
+     "armorEnhancement[outsiders]": {
+      "value": 4,
+      "type": "enhancement"
+     }
+    },
+    "descriptionOnly": "against creatures native to a plane as on it; its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

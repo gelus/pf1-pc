@@ -1,0 +1,106 @@
+{
+ "id": "item/specific-armor/lucky-drunks-mail",
+ "kind": "item",
+ "name": "Lucky Drunk's Mail",
+ "source": {
+  "book": "inner-sea-gods",
+  "page": "252",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Lucky%20Drunk's%20Mail"
+ },
+ "cites": [
+  "ultimate-combat"
+ ],
+ "schemaVersion": 1,
+ "text": "**Lucky Drunk's Mail**\n\n**Source** Inner Sea Gods pg. 252\n**Aura** faint enchantment and evocation **CL** 3rd\n**Slot** armor; **Price** 4,840 gp; **Weight** 40 lbs.\n**Description**\nThis +1 chainmail is decorated with a row of small metal disks, each stamped with a tankard symbol. The wearer gains a +1 luck bonus on all saving throws and can use moment of greatness once per day.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, divine favor, moment of greatness; **Price** 2,570 gp\n",
+ "facts": {
+  "aura": "faint enchantment and evocation",
+  "cl": "3rd",
+  "slot": "armor",
+  "price": "4,840 gp",
+  "weight": "40 lbs.",
+  "requirements": "Craft Magic Arms and Armor, divine favor, moment of greatness",
+  "cost": "2,570 gp"
+ },
+ "examples": [
+  {
+   "name": "Lucky Drunk's Mail",
+   "price": 4840,
+   "expect": {
+    "ac": 17
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 4840,
+  "weight": 40,
+  "slot": "armor",
+  "casterLevel": 3,
+  "aura": "faint enchantment and evocation",
+  "base": "item/armor/chainmail",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Lucky Drunk's Mail",
+    "description": "This +1 chainmail is decorated with a row of small metal disks, each stamped with a tankard symbol. The wearer gains a +1 luck bonus on all saving throws and can use moment of greatness once per day.",
+    "adjustments": {
+     "savingThrowBonus": {
+      "value": 1,
+      "type": "luck"
+     },
+     "spellLikeAbilities.lucky drunk's mail": {
+      "name": "Lucky Drunk's Mail",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Moment of Greatness",
+          "school": "enchantment",
+          "subSchool": "compulsion",
+          "descriptors": [
+           "mind-affecting"
+          ],
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "M/DF"
+          ],
+          "range": "50 ft.",
+          "target": "The caster and allies within a 50-ft. burst centered on the caster",
+          "duration": "1 minute/level or until discharged",
+          "savingThrow": "none",
+          "spellResistance": true,
+          "description": "Each creature affected by this spell is given the potential for greater success and glory. If the affected creature is benefiting from a morale bonus of any type, it can double that morale bonus on one roll or check, before making the roll. Once an affected creature uses this spell’s effect, the spell is discharged for that subject.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.lucky drunk's mail.casterLevel": 3
+    },
+    "descriptionOnly": "its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

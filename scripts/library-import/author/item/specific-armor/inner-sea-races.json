@@ -1,0 +1,269 @@
+{
+ "Armor of Grim Triumph (Orc)": {
+  "data": {
+   "base": "item/armor/breastplate",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Armor of Grim Triumph (Orc)",
+     "description": "The following suit of armor is generally available only to members of the indicated race or ethnicity.\n\nSpikes of impractical length adorn this +1 spiked breastplate. The armor’s enhancement bonus applies on attack rolls and damage rolls for attacks made with the armor spikes, as well as to its armor bonus to AC.\n\nAs a full-round action, the wearer can claim a trophy from a slain foe and mount it on the armor’s spikes, gaining a +1 competence bonus on Intimidate checks and a +1 morale bonus on Will saves against fear. Each additional trophy mounted on the armor’s spikes increases these bonuses by 1. As an immediate action before rolling to confirm a critical hit, the wearer can call upon the armor to gain a morale bonus on the attack roll to confirm the critical hit equal to the total number of trophies on the armor. Doing so consumes one of the trophies.\n\nThe armor can hold up to four trophies. To provide any benefit, trophies must be from creatures that were slain by the wearer and whose Hit Dice were equal to at least half of the wearer’s total Hit Dice. The armor’s magic keeps the trophies from rotting away completely, but does nothing to keep them fresh or hide the stench of rotting flesh.\n\nSuits of armor of grim triumph find use mainly among the orcs of Belkzen and the Darklands. In the Mwangi Expanse, orcs use the similar hide of grim triumph, which is +1 spiked hide armor crafted from tanned animal hides and foot-long thorns. Reduce the cost and price of a hide of grim triumph by 185 gp and the weight by 10 pounds.",
+     "adjustments": {
+      "skills.intimidate.value": {
+       "value": "{stacks}",
+       "type": "competence"
+      },
+      "saves.will[fear]": {
+       "value": "{stacks}",
+       "type": "morale"
+      }
+     },
+     "descriptionOnly": "no path: its spikes (a specific armor takes no add-on); a trophy spent for its count on confirming a critical hit; hide of grim triumph 185 gp and 10 pounds less; its +1 is its enhancement bonus",
+     "stacks": {
+      "current": 0,
+      "max": 4,
+      "label": "trophies"
+     }
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Armor of Grim Triumph (Orc)",
+    "price": 14300,
+    "expect": {
+     "ac": 17
+    }
+   }
+  ]
+ },
+ "Coat of Shells (Gillmen, Merfolk)": {
+  "data": {
+   "base": "item/armor/scale-mail",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Coat of Shells (Gillmen, Merfolk)",
+     "description": "The following suit of armor is generally available only to members of the indicated race or ethnicity.\n\nOverlapping scallop shells form this suit of +2 scale mail. While the wearer is swimming in water, the coat of shells restricts her movement speed as light armor instead of as medium armor. Whether worn in or out of water, a coat of shells requires medium armor proficiency.\n\nWhen out of the water, a coat of shells keeps its wearer’s skin wet and cool. This provides the wearer resist fire 5 and the benefits of the endure elements spell against hot temperatures only, and it doubles the amount of time a wearer with the water dependent racial trait or water dependency can spend out of water without harm. None of these benefits apply in water.",
+     "adjustments": {
+      "energyResistance.fire[out of water]": 5
+     },
+     "descriptionOnly": "endure elements against heat out of water; moves as light armor while swimming; doubles the time out of water; its +2 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Coat of Shells (Gillmen, Merfolk)",
+    "price": 15350,
+    "expect": {
+     "ac": 17
+    }
+   }
+  ]
+ },
+ "Gnome Scrap Armor (Gnome)": {
+  "data": {
+   "base": "item/armor/studded-leather",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Gnome Scrap Armor (Gnome)",
+     "description": "The following suit of armor is generally available only to members of the indicated race or ethnicity.\n\nA suit of gnome scrap armor protects its wearer as +2 studded leather armor, but myriad metal trinkets festoon it in place of studs. A number of these badges bear a special dweomer; each such badge can be removed as a move action, at which point it turns into a full-sized version of the trinket. The wearer automatically recognizes which badges have this property, and only the wearer can detach them.\n\nA fully stocked suit of gnome scrap armor holds 20 badges representing the following gear: a flask of acid, two flasks of alchemist’s fire, a block and tackle, a buckler, a crowbar, a heavy pick, a folded net, a potion of invisibility, a potion of lesser restoration, a shovel, two lit sunrods, two tanglefoot bags, a throwing axe, a thunderstone, a warhammer, a bottle of fine wine, and a winter blanket. When the armor has 10 or fewer badges remaining, it is reduced to +1 studded leather armor until sufficient badges are returned. If all the patches are removed, the armor becomes nonmagical masterwork studded leather armor.\n\nWhile the armor retains any magic, the wearer can return badges to the armor by casting shrink item on the appropriate object while wearing the armor and touching the object to the armor. This can even convert appropriate potions into badges, despite shrink item not normally working on magic items. Only items exactly corresponding to missing badges can be merged with the armor. Merging a potion reduces the potion’s caster level to the minimum caster level for that spell. Items produced by gnome scrap armor match the size of the armor, so the typical gnome-sized version of the suit produces items sized for Small creatures.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its 20 badges turned into gear; +1 at 10 or fewer, masterwork with none; its +2 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Gnome Scrap Armor (Gnome)",
+    "price": 11175,
+    "expect": {
+     "ac": 15
+    }
+   }
+  ]
+ },
+ "Goblin Plate (Goblin)": {
+  "data": {
+   "base": "item/armor/full-plate",
+   "enhancement": 1,
+   "abilities": [
+    "item/armor-ability/energy-resistance"
+   ],
+   "features": [
+    {
+     "name": "Goblin Plate (Goblin)",
+     "description": "The following suit of armor is generally available only to members of the indicated race or ethnicity.\n\nNormally found sized for Small humanoids, this battered and rusted suit of +1 fire resistance full plate resists any attempts to polish out its blemishes. When a critical hit is confirmed against the wearer with a manufactured weapon, natural weapon, or unarmed strike, there is a 50% chance that the armor negates the critical hit. Such a blow knocks the armor out of alignment, giving it the broken condition until the wearer spends 1d4+1 minutes refitting the pieces (or 1 minute if another person assists in the process). This does not otherwise harm the armor. While out of alignment, the goblin plate cannot negate critical hits. Broken armor provides only half the usual AC bonus (rounded down), and any armor check penalty is doubled.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a 50% chance to negate a critical hit, then broken until refitted; its +1 is its enhancement bonus; its quality's energy as its page fixes it: {choice:energy}"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Goblin Plate (Goblin)",
+    "price": 23650,
+    "choices": {
+     "energy": "fire"
+    },
+    "expect": {
+     "ac": 20,
+     "energyResistance.fire": 10
+    }
+   }
+  ],
+  "choices": [
+   {
+    "id": "energy",
+    "kind": "energy",
+    "label": "its energy, as its page fixes it",
+    "options": [
+     "fire"
+    ]
+   }
+  ]
+ },
+ "Hallowed Chain (Varisian)": {
+  "data": {
+   "base": "item/armor/chainmail",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Hallowed Chain (Varisian)",
+     "description": "The following suit of armor is generally available only to members of the indicated race or ethnicity.\n\nMost often forged in Ustalav and Varisia as protection against the unquiet dead, this suit of +2 chainmail amplifies the effect of channeled positive energy. When its wearer is healed by positive energy (even if not currently wounded) or is in the area of positive energy channeled to harm undead, the armor absorbs 1 point of positive energy per 2 dice of healing, with a minimum of 1 point and a maximum of 5 points. This does not reduce the effect of the positive energy on any of its targets. Until the end of the wearer’s next turn, any creature that would be harmed by positive energy (such as an undead) that strikes the wearer with a natural weapon or an unarmed strike or that succeeds at a grapple combat maneuver check against the wearer takes an amount of damage equal to the amount of positive energy stored in the armor.\n\nIf multiple effects charge the armor, only the strongest effect applies. Fixed amounts of healing (such as that granted by the heal spell) have no effect on the armor.",
+     "adjustments": {},
+     "descriptionOnly": "no path: positive energy stored (1 point per 2 dice, at most 5) and dealt to undead striking the wearer; its +2 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Hallowed Chain (Varisian)",
+    "price": 12800,
+    "expect": {
+     "ac": 18
+    }
+   }
+  ]
+ },
+ "Hallowed Chain, Greater (Varisian)": {
+  "data": {
+   "base": "item/armor/chainmail",
+   "enhancement": 3,
+   "abilities": [
+    "item/armor-ability/martyring"
+   ],
+   "features": [
+    {
+     "name": "Hallowed Chain, Greater (Varisian)",
+     "description": "The following suit of armor is generally available only to members of the indicated race or ethnicity.\n\nThis armor functions as hallowed chain, except that it protects as a suit of +3 martyring chainmail and can absorb up to 10 points of positive energy.",
+     "adjustments": {},
+     "descriptionOnly": "no path: up to 10 points of positive energy stored; its +3 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Hallowed Chain, Greater (Varisian)",
+    "price": 43300,
+    "expect": {
+     "ac": 19
+    }
+   }
+  ]
+ },
+ "Mail of Sly Steps (Halfling)": {
+  "data": {
+   "base": "item/armor/chain-shirt",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Mail of Sly Steps (Halfling)",
+     "description": "The following suit of armor is generally available only to members of the indicated race or ethnicity.\n\nThanks to the unusually light and fine links of this halfling-made +2 chain shirt, it imposes no armor check penalty and the wearer’s maximum Dexterity bonus is +5. After a melee attack hits the wearer, he can take a 5-foot step as an immediate action, even if he already took a 5-foot step during his turn. Taking such a step does not interfere with the wearer’s movement during his next turn. A suit of mail of sly steps is usually sized for Small creatures.",
+     "adjustments": {
+      "armorCheckPenalty": 1,
+      "maxDexBonus": {
+       "value": 1,
+       "mode": "raise"
+      }
+     },
+     "descriptionOnly": "no armor check penalty (a chain shirt's –2 with masterwork's +1, +1 more); max Dex +5 (+4 raised by 1); a 5-foot step as an immediate action after a melee hit; its +2 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Mail of Sly Steps (Halfling)",
+    "price": 25900,
+    "expect": {
+     "ac": 16,
+     "armorCheckPenalty": 0,
+     "maxDexBonus": 5
+    }
+   }
+  ]
+ },
+ "Panoply of the Fierani Knight (Elf)": {
+  "data": {
+   "base": "item/armor/full-plate",
+   "madeOf": "item/material/mithral",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Panoply of the Fierani Knight (Elf)",
+     "description": "The following suit of armor is generally available only to members of the indicated race or ethnicity.\n\nThe sigils etched into this +2 mithral full plate ward against the manipulations of chaos. Its wearer receives a +2 sacred bonus on saves against the spells and abilities of outsiders with the chaotic subtype and against chaotic spells and spell-like abilities. The armor provides the same protection against environmental effects caused by the taint of chaos, such as the taints found in Tanglebriar and the Worldwound, or even in the Abyss and the Maelstrom.",
+     "adjustments": {
+      "savingThrowBonus[chaotic]": {
+       "value": 2,
+       "type": "sacred"
+      }
+     },
+     "descriptionOnly": "its +2 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Panoply of the Fierani Knight (Elf)",
+    "price": 26500,
+    "expect": {
+     "ac": 21
+    }
+   }
+  ]
+ },
+ "Stalker's Fang (Shoanti)": {
+  "data": {
+   "base": "item/shield/klar",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Stalker's Fang (Shoanti)",
+     "description": "The following suit of armor is generally available only to members of the indicated race or ethnicity.\n\nThe Shoanti craft this +1 keen klar from the skull of a horned spirestalker. Its enhancement bonus applies to attack rolls and damage rolls for attacks made with the blade, as well as to its shield bonus to AC. If the wielder confirms a critical hit against a creature that is denied its Dexterity bonus to AC, the target takes an additional 1d6 points of bleed damage.",
+     "adjustments": {
+      "melee.@this.toHitBonus": {
+       "value": 1,
+       "type": "enhancement"
+      },
+      "melee.@this.damageBonus": {
+       "value": 1,
+       "type": "enhancement"
+      },
+      "melee.@this.threatRangeDoubled": true
+     },
+     "descriptionOnly": "no path: 1d6 bleed on a critical hit against a creature denied its Dex bonus; its blade keen; its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Stalker's Fang (Shoanti)",
+    "price": 11462,
+    "expect": {
+     "ac": 12
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,192 @@
+{
+ "id": "item/specific-armor/thanatotic-plate",
+ "kind": "item",
+ "name": "Thanatotic Plate",
+ "source": {
+  "book": "book-of-the-damned",
+  "page": "197",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Thanatotic%20Plate"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Thanatotic Plate**\n\n**Source** Book of the Damned pg. 197\n**Aura** strong abjuration [evil] **CL** 15th\n**Slot** armor; **Price** 141,240 gp; **Weight** 50 lbs.\n**Description**\nThis jet-black +3 unrighteous full plate is made in the image of the armor worn by thanatotic titans and grants the wearer a fragment of their immense power. The wearer of thanatotic plate gains SR 21 against divine spells. In addition, the wearer can speak a command word to gain the benefits of air walk, break enchantment, or spell turning once per day each. Once per week, the wearer can use greater planar ally to call upon a tarry demodand.\n\nA newly created set of thanatotic plate always includes a thanatotic visage; this is included in the price and weight. A set of thanatotic plate missing its visage has its price reduced by that of the visage.\n\nA nonevil character who dons thanatotic plate immediately gains 4 negative levels; these negative levels can’t be removed or ignored, but they disappear when the armor is removed.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, air walk, break enchantment, breath of life, greater planar ally, heal, spell turning, unholy aura; **Price** 71,445 gp\n",
+ "facts": {
+  "aura": "strong abjuration [evil]",
+  "cl": "15th",
+  "slot": "armor",
+  "price": "141,240 gp",
+  "weight": "50 lbs.",
+  "requirements": "Craft Magic Arms and Armor, air walk, break enchantment, breath of life, greater planar ally, heal, spell turning, unholy aura",
+  "cost": "71,445 gp"
+ },
+ "examples": [
+  {
+   "name": "Thanatotic Plate",
+   "price": 141240,
+   "expect": {
+    "ac": 22
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 141240,
+  "weight": 50,
+  "slot": "armor",
+  "casterLevel": 15,
+  "aura": "strong abjuration [evil]",
+  "base": "item/armor/full-plate",
+  "enhancement": 3,
+  "abilities": [
+   "item/armor-ability/unrighteous"
+  ],
+  "features": [
+   {
+    "name": "Thanatotic Plate",
+    "description": "This jet-black +3 unrighteous full plate is made in the image of the armor worn by thanatotic titans and grants the wearer a fragment of their immense power. The wearer of thanatotic plate gains SR 21 against divine spells. In addition, the wearer can speak a command word to gain the benefits of air walk, break enchantment, or spell turning once per day each. Once per week, the wearer can use greater planar ally to call upon a tarry demodand.\n\nA newly created set of thanatotic plate always includes a thanatotic visage; this is included in the price and weight. A set of thanatotic plate missing its visage has its price reduced by that of the visage.\n\nA nonevil character who dons thanatotic plate immediately gains 4 negative levels; these negative levels can’t be removed or ignored, but they disappear when the armor is removed.",
+    "adjustments": {
+     "spellResistance[divine spells]": 21,
+     "spellLikeAbilities.thanatotic plate": {
+      "name": "Thanatotic Plate",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Air Walk",
+          "school": "transmutation",
+          "descriptors": [
+           "air"
+          ],
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "DF"
+          ],
+          "range": "touch",
+          "target": "creature (Gargantuan or smaller) touched",
+          "duration": "10 min./level",
+          "savingThrow": "none",
+          "spellResistance": true,
+          "description": "The subject can tread on air as if walking on solid ground. Moving upward is similar to walking up a hill. The maximum upward or downward angle possible is 45 degrees, at a rate equal to half the air walker's normal speed.\n\nA strong wind (21+ miles per hour) can push the subject along or hold it back. At the end of a creature's turn each round, the wind blows the air walker 5 feet for each 5 miles per hour of wind speed. The creature may be subject to additional penalties in exceptionally strong or turbulent winds, such as loss of control over movement or physical damage from being buffeted about.\n\nShould the spell duration expire while the subject is still aloft, the magic fails slowly. The subject floats downward 60 feet per round for 1d6 rounds. If it reaches the ground in that amount of time, it lands safely. If not, it falls the rest of the distance, taking 1d6 points of damage per 10 feet of fall. Since dispelling a spell effectively ends it, the subject also descends in this way if the air walk spell is dispelled, but not if it is negated by an antimagic field.\n\nYou can cast air walk on a specially trained mount so it can be ridden through the air. You can train a mount to move with the aid of air walk (counts as a trick; see Handle Animal skill) with 1 week of work and a DC 25 Handle Animal check.\n# Air Walk, Communal\n**Source** Ultimate Combat pg. 222\n**School** transmutation [air]; **Level** alchemist 5, cleric 5, druid 5, hunter 5, investigator 5, occultist 5, oracle 5, warpriest 5\n### Casting\n**Casting Time** 1 standard action\n**Components** V, S, DF\n### Effect\n**Range** touch\n**Targets** creatures touched\n**Duration** 10 min./level\n**Saving Throw** none; **Spell Resistance** yes (harmless)\n### Description\nThis spell functions like air walk, except divide the duration in 10-minute intervals among the creatures touched.\n\n |",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Break Enchantment",
+          "school": "abjuration",
+          "castingTime": "1 minute",
+          "components": [
+           "V",
+           "S"
+          ],
+          "range": "close (25 ft. + 5 ft./2 levels)",
+          "target": "",
+          "duration": "instantaneous",
+          "savingThrow": "see text",
+          "spellResistance": false,
+          "description": "This spell frees victims from enchantments, transmutations, and curses. Break enchantment can reverse even an instantaneous effect. For each such effect, you make a caster level check (1d20 + caster level, maximum +15) against a DC of 11 + caster level of the effect. Success means that the creature is free of the spell, curse, or effect. For a cursed magic item, the DC is equal to the DC of the curse.\n\nIf the spell is one that cannot be dispelled by dispel magic or stone to flesh, break enchantment works only if that spell is 5th level or lower.\n\nIf the effect comes from a permanent magic item, break enchantment does not remove the curse from the item, but it does free the victim from the item's effects.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Spell Turning",
+          "school": "abjuration",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "M/DF"
+          ],
+          "range": "personal",
+          "target": "you",
+          "duration": "until expended or 10 min./level",
+          "savingThrow": "none",
+          "spellResistance": false,
+          "description": "Spells and spell-like effects targeted on you are turned back upon the original caster. The abjuration turns only spells that have you as a target. Effect and area spells are not affected. Spell turning also fails to stop touch range spells. From seven to ten (1d4+6) spell levels are affected by the turning. The exact number is rolled secretly.\n\nWhen you are targeted by a spell of higher level than the amount of spell turning you have left, that spell is partially turned. Subtract the amount of spell turning left from the spell level of the incoming spell, then divide the result by the spell level of the incoming spell to see what fraction of the effect gets through. For damaging spells, you and the caster each take a fraction of the damage. For nondamaging spells, each of you has a proportional chance to be the one who is affected. If you and a spellcasting attacker are both warded by spell turning effects in operation, a resonating field is created. Roll randomly to determine the result.\n\n | **d%** | **Effect**\n | 01-70 | Spell drains away without effect.\n | 71-80 | Spell affects both of you equally at full effect.\n | 81-97 | Both turning effects are rendered nonfunctional for 1d4 minutes.\n | 98-100 | Both of you go through a rift into another plane.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.thanatotic plate.casterLevel": 15
+    },
+    "descriptionOnly": "no path: greater planar ally once a week; 4 negative levels on a nonevil wearer; its visage's price; its +3 is its enhancement bonus"
+   }
+  ]
+ }
+}

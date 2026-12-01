@@ -1,0 +1,124 @@
+{
+ "id": "item/specific-armor/gelugon-plate",
+ "kind": "item",
+ "name": "Gelugon Plate",
+ "source": {
+  "book": "adventurers-guide",
+  "page": "97",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Gelugon%20Plate"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Gelugon Plate**\n\n**Source** Adventurer's Guide pg. 97, Inner Sea Combat pg. 51\n**Aura** moderate conjuration and transmutation **CL** 7th\n**Slot** armor; **Price** 60,950 gp; **Weight** 50 lbs.\n**Description**\nThis iridescent +3 Hellknight plate is cold to the touch, and the fiendish features that swirl across the plates shed gouts of cold mist. The wearer of this armor gains cold resistance 10. Any creature that ends its movement within 5 feet of the wearer must succeed at a DC 16 Fortitude saving throw or be staggered for 1 round, numbed by the cold emitted by the armor. A creature that succeeds at its saving throw is immune to the effects of that gelugon plate for 24 hours. The wearer of a suit of gelugon plate can suppress or reactivate this effect as a standard action.\n\nA Hellknight (or Hellknight signifer with heavy armor proficiency) wearing this armor can cast wall of ice three times per day.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, slow, wall of ice; **Price** 31,550 gp\n",
+ "facts": {
+  "aura": "moderate conjuration and transmutation",
+  "cl": "7th",
+  "slot": "armor",
+  "price": "60,950 gp",
+  "weight": "50 lbs.",
+  "requirements": "Craft Magic Arms and Armor, slow, wall of ice",
+  "cost": "31,550 gp"
+ },
+ "examples": [
+  {
+   "name": "Gelugon Plate",
+   "price": 60950,
+   "expect": {
+    "ac": 22,
+    "energyResistance.cold": 10
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 60950,
+  "weight": 50,
+  "slot": "armor",
+  "casterLevel": 7,
+  "aura": "moderate conjuration and transmutation",
+  "base": "item/armor/hellknight-plate",
+  "enhancement": 3,
+  "features": [
+   {
+    "name": "Gelugon Plate",
+    "description": "This iridescent +3 Hellknight plate is cold to the touch, and the fiendish features that swirl across the plates shed gouts of cold mist. The wearer of this armor gains cold resistance 10. Any creature that ends its movement within 5 feet of the wearer must succeed at a DC 16 Fortitude saving throw or be staggered for 1 round, numbed by the cold emitted by the armor. A creature that succeeds at its saving throw is immune to the effects of that gelugon plate for 24 hours. The wearer of a suit of gelugon plate can suppress or reactivate this effect as a standard action.\n\nA Hellknight (or Hellknight signifer with heavy armor proficiency) wearing this armor can cast wall of ice three times per day.",
+    "adjustments": {
+     "energyResistance.cold": 10,
+     "spellLikeAbilities.gelugon plate": {
+      "name": "Gelugon Plate",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Wall of Ice",
+          "school": "evocation",
+          "descriptors": [
+           "cold"
+          ],
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "M"
+          ],
+          "range": "medium (100 ft. + 10 ft./level)",
+          "target": "anchored plane of ice, up to one 10-ft. square/level, or hemisphere of ice with a radius of up to 3 ft. + 1 ft./level",
+          "duration": "1 min./level",
+          "savingThrow": "Reflex negates",
+          "spellResistance": true,
+          "description": "This spell creates an anchored plane of ice or a hemisphere of ice, depending on the version selected. A wall of ice cannot form in an area occupied by physical objects or creatures. Its surface must be smooth and unbroken when created. Any creature adjacent to the wall when it is created may attempt a Reflex save to disrupt the wall as it is being formed. A successful save indicates that the spell automatically fails. Fire can melt a wall of ice, and it deals full damage to the wall (instead of the normal half damage taken by objects). Suddenly melting a wall of ice creates a great cloud of steamy fog that lasts for 10 minutes.\n\nIce Plane: A sheet of strong, hard ice appears. The wall is 1 inch thick per caster level. It covers up to a 10-foot-square area per caster level (so a 10th-level wizard can create a wall of ice 100 feet long and 10 feet high, a wall 50 feet long and 20 feet high, or any other combination of length and height that does not exceed 1,000 square feet). The plane can be oriented in any fashion as long as it is anchored. A vertical wall need only be anchored on the floor, while a horizontal or slanting wall must be anchored on two opposite sides.\n\nEach 10-foot square of wall has 3 hit points per inch of thickness. Creatures can hit the wall automatically. A section of wall whose hit points drop to 0 is breached. If a creature tries to break through the wall with a single attack, the DC for the Strength check is 15 + caster level.\n\nEven when the ice has been broken through, a sheet of frigid air remains. Any creature stepping through it (including the one who broke through the wall) takes 1d6 points of cold damage + 1 point per caster level (no save).\n\nHemisphere: The wall takes the form of a hemisphere whose maximum radius is 3 feet + 1 foot per caster level. The hemisphere is as hard to break through as the ice plane form, but it does not deal damage to those who go through a breach.",
+          "uses": {
+           "total": 3,
+           "current": 3,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.gelugon plate.casterLevel": 7
+    },
+    "descriptionOnly": "no path: its aura's Fortitude DC 16 against creatures ending their move within 5 feet; wall of ice only for a Hellknight or Hellknight signifer; its +3 is its enhancement bonus"
+   }
+  ]
+ }
+}

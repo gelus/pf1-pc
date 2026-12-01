@@ -1,0 +1,120 @@
+{
+ "id": "item/specific-armor/starsong-mail",
+ "kind": "item",
+ "name": "Starsong Mail",
+ "source": {
+  "book": "inner-sea-gods",
+  "page": "253",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Starsong%20Mail"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Starsong Mail**\n\n**Source** Inner Sea Gods pg. 253\n**Aura** faint conjuration and transmutation **CL** 3rd\n**Slot** armor; **Price** 3,460 gp; **Weight** 40 lbs.\n**Description**\nThis +1 chainmail is usually a metallic midnight blue and may sport a badge in the shape of a butterfly, moth, or starknife. Once per day, the wearer can use expeditious retreat. If the armor’s wearer sleeps in or next to the armor, the armor automatically casts dream feast once per night on the wearer or the last creature who wore it.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, dream feast, expeditious retreat; **Price** 1,880 gp\n",
+ "facts": {
+  "aura": "faint conjuration and transmutation",
+  "cl": "3rd",
+  "slot": "armor",
+  "price": "3,460 gp",
+  "weight": "40 lbs.",
+  "requirements": "Craft Magic Arms and Armor, dream feast, expeditious retreat",
+  "cost": "1,880 gp"
+ },
+ "examples": [
+  {
+   "name": "Starsong Mail",
+   "price": 3460,
+   "expect": {
+    "ac": 17
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 3460,
+  "weight": 40,
+  "slot": "armor",
+  "casterLevel": 3,
+  "aura": "faint conjuration and transmutation",
+  "base": "item/armor/chainmail",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Starsong Mail",
+    "description": "This +1 chainmail is usually a metallic midnight blue and may sport a badge in the shape of a butterfly, moth, or starknife. Once per day, the wearer can use expeditious retreat. If the armor’s wearer sleeps in or next to the armor, the armor automatically casts dream feast once per night on the wearer or the last creature who wore it.",
+    "adjustments": {
+     "spellLikeAbilities.starsong mail": {
+      "name": "Starsong Mail",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Expeditious Retreat",
+          "school": "transmutation",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S"
+          ],
+          "range": "personal",
+          "target": "you",
+          "duration": "1 min./level (D)",
+          "savingThrow": "none",
+          "spellResistance": false,
+          "description": "This spell increases your base land speed by 30 feet. This adjustment is treated as an enhancement bonus. There is no effect on other modes of movement, such as burrow, climb, fly, or swim. As with any effect that increases your speed, this spell affects your jumping distance (see the Acrobatics skill).",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         },
+         {
+          "name": "Dream Feast",
+          "school": "conjuration",
+          "subSchool": "creation",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "DF"
+          ],
+          "range": "touch",
+          "target": "creature touched",
+          "duration": "instantaneous",
+          "savingThrow": "Will negates (harmless)",
+          "spellResistance": true,
+          "description": "The next time the target sleeps (within the next 8 hours), she dreams of a rich feast with her favorite foods and drinks. When she awakens, she is sated as if she had eaten a nutritious meal, regardless of what she dreamed she ate. The target must sleep for at least 1 hour to gain the benefits of this spell. Being awakened during this period interrupts the spell and cancels its effects.\n\n If you sleep with this spell prepared, you may automatically expend it while you sleep to gain the spell’s benefit. This expenditure does not count as spellcasting for the purpose of determining available spell slots (you could go to sleep at midnight, expend this spell during an 8-hour period of sleep, and still prepare your full allotment of spells in the morning).",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.starsong mail.casterLevel": 3
+    },
+    "descriptionOnly": "its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

@@ -1,0 +1,103 @@
+{
+ "id": "item/specific-armor/waverider-breastplate",
+ "kind": "item",
+ "name": "Waverider Breastplate",
+ "source": {
+  "book": "inner-sea-monster-codex",
+  "page": "29",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Waverider%20Breastplate"
+ },
+ "cites": [
+  "advanced-class-guide"
+ ],
+ "schemaVersion": 1,
+ "text": "**Waverider Breastplate**\n\n**Source** Inner Sea Monster Codex pg. 29\n**Aura** faint transmutation **CL** 5th\n**Slot** armor; **Price** 5,000 gp; **Weight** 30 lbs.\n**Description**\nThis flat, gray +1 breastplate is embossed with the iron fin symbol of the Wave Riders (Absalom’s sea cavalry), and is enchanted to make it lighter in water. The armor imposes no armor check penalty on Swim checks, but still contributes to the wearer’s encumbrance and applies all other armor check penalties as normal. Once per day, the wearer can speak a command word even if submerged to cause the armor—and the wearer if the armor is worn—to float as per the buoyancy spell (Pathfinder RPG Advanced Class Guide 177).\n**Construction**\n**Requirements** Craft Magic Arms and Armor, buoyancy, water walk; **Price** 2,500 gp\n",
+ "facts": {
+  "aura": "faint transmutation",
+  "cl": "5th",
+  "slot": "armor",
+  "price": "5,000 gp",
+  "weight": "30 lbs.",
+  "requirements": "Craft Magic Arms and Armor, buoyancy, water walk",
+  "cost": "2,500 gp"
+ },
+ "examples": [
+  {
+   "name": "Waverider Breastplate",
+   "price": 5000,
+   "expect": {
+    "ac": 17
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 5000,
+  "weight": 30,
+  "slot": "armor",
+  "casterLevel": 5,
+  "aura": "faint transmutation",
+  "base": "item/armor/breastplate",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Waverider Breastplate",
+    "description": "This flat, gray +1 breastplate is embossed with the iron fin symbol of the Wave Riders (Absalom’s sea cavalry), and is enchanted to make it lighter in water. The armor imposes no armor check penalty on Swim checks, but still contributes to the wearer’s encumbrance and applies all other armor check penalties as normal. Once per day, the wearer can speak a command word even if submerged to cause the armor—and the wearer if the armor is worn—to float as per the buoyancy spell (Pathfinder RPG Advanced Class Guide 177).",
+    "adjustments": {
+     "spellLikeAbilities.waverider breastplate": {
+      "name": "Waverider Breastplate",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Buoyancy",
+          "school": "transmutation",
+          "castingTime": "1 immediate action",
+          "components": [
+           "V"
+          ],
+          "range": "close (25 ft. + 5 ft./2 levels)",
+          "target": "",
+          "duration": "up to 1 round/level (see text)",
+          "savingThrow": "Will negates (harmless) or Will negates (object)",
+          "spellResistance": true,
+          "description": "The affected targets become incredibly buoyant, floating naturally on any water at least 1 foot deep. An affected creature that deliberately tries to submerge must succeed at a DC 20 Swim check every round to stay underwater. If a target spends at least 1 round on dry land, the spell ends for that creature only.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.waverider breastplate.casterLevel": 5
+    },
+    "descriptionOnly": "no path: its check penalty waived on Swim (no path waives it for one skill); its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

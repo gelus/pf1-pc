@@ -1,0 +1,103 @@
+{
+ "id": "item/specific-armor/maelstrom-shield",
+ "kind": "item",
+ "name": "Maelstrom Shield",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "132",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Maelstrom%20Shield"
+ },
+ "cites": [
+  "advanced-players-guide"
+ ],
+ "schemaVersion": 1,
+ "text": "**Maelstrom Shield**\n\n**Source** Ultimate Equipment pg. 132\n**Aura** faint evocation **CL** 5th\n**Slot** shield; **Price** 14,170 gp; **Weight** 10 lbs.\n**Description**\nThe device of this +1 bashing heavy steel shield features a magical image of the trackless seas, complete with rolling waves and crashing whitecaps. When used to make a shield bash attack, the shield’s wielder can make a trip attack as a free action against the same target without provoking an attack of opportunity from the creature being tripped. On command, the wielder can make the shield produce a gallon of fresh drinkable water. Once per day on command, the wielder can use the maelstrom shield to emit a stream of water as the hydraulic push spell.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, bull’s strength, control water, hydraulic push (Advanced Player’s Guide); **Price** 7,170 gp\n",
+ "facts": {
+  "aura": "faint evocation",
+  "cl": "5th",
+  "slot": "shield",
+  "price": "14,170 gp",
+  "weight": "10 lbs.",
+  "requirements": "Craft Magic Arms and Armor, bull’s strength, control water, hydraulic push (Advanced Player’s Guide)",
+  "cost": "7,170 gp"
+ },
+ "examples": [
+  {
+   "name": "Maelstrom Shield",
+   "price": 14170,
+   "expect": {
+    "ac": 13
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 14170,
+  "weight": 10,
+  "slot": "shield",
+  "casterLevel": 5,
+  "aura": "faint evocation",
+  "base": "item/shield/heavy-steel",
+  "enhancement": 1,
+  "abilities": [
+   "item/armor-ability/bashing"
+  ],
+  "features": [
+   {
+    "name": "Maelstrom Shield",
+    "description": "The device of this +1 bashing heavy steel shield features a magical image of the trackless seas, complete with rolling waves and crashing whitecaps. When used to make a shield bash attack, the shield’s wielder can make a trip attack as a free action against the same target without provoking an attack of opportunity from the creature being tripped. On command, the wielder can make the shield produce a gallon of fresh drinkable water. Once per day on command, the wielder can use the maelstrom shield to emit a stream of water as the hydraulic push spell.",
+    "adjustments": {
+     "spellLikeAbilities.maelstrom shield": {
+      "name": "Maelstrom Shield",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Hydraulic Push",
+          "school": "evocation",
+          "descriptors": [
+           "water"
+          ],
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S"
+          ],
+          "range": "close (25 ft. + 5 ft./2 levels)",
+          "target": "one creature or object",
+          "duration": "instantaneous",
+          "savingThrow": "none",
+          "spellResistance": true,
+          "description": "You call forth a quick blast of water that knocks over and soaks one creature or square. You can use this blast of water to make a bull rush against any one creature or object. Your CMB for this bull rush is equal to your caster level plus your Intelligence, Wisdom, or Charisma modifier, whichever is highest. This bull rush does not provoke an attack of opportunity. Hydraulic push extinguishes any normal fires on a creature, object, or in a single 5-foot square which it is targeted against. Magical fires are unaffected.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.maelstrom shield.casterLevel": 5
+    },
+    "descriptionOnly": "a free trip on a shield bash; a gallon of water on command; its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

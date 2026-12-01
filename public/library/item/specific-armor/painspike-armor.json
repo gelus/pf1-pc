@@ -1,0 +1,118 @@
+{
+ "id": "item/specific-armor/painspike-armor",
+ "kind": "item",
+ "name": "Painspike Armor",
+ "source": {
+  "book": "inner-sea-gods",
+  "page": "252",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Painspike%20Armor"
+ },
+ "cites": [
+  "core-rulebook",
+  "ultimate-magic"
+ ],
+ "schemaVersion": 1,
+ "text": "**Painspike Armor**\n\n**Source** Inner Sea Gods pg. 252\n**Aura** faint necromancy [evil] **CL** 5th\n**Slot** armor; **Price** 4,145 gp; **Weight** 20 lbs.\n**Description**\nThis black +1 spiked studded leather armor is outfitted with dozens of intimidating barbs, wicked chains, and leather straps that look to have been soaked in blood. Often worn by Kuthite torturers, painspike armor allows the wearer to use bleed at will and interrogation once per day.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, bleed, interrogation; **Price** 2,160 gp\n",
+ "facts": {
+  "aura": "faint necromancy [evil]",
+  "cl": "5th",
+  "slot": "armor",
+  "price": "4,145 gp",
+  "weight": "20 lbs.",
+  "requirements": "Craft Magic Arms and Armor, bleed, interrogation",
+  "cost": "2,160 gp"
+ },
+ "examples": [
+  {
+   "name": "Painspike Armor",
+   "price": 4145,
+   "expect": {
+    "ac": 14
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 4145,
+  "weight": 20,
+  "slot": "armor",
+  "casterLevel": 5,
+  "aura": "faint necromancy [evil]",
+  "base": "item/armor/studded-leather",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Painspike Armor",
+    "description": "This black +1 spiked studded leather armor is outfitted with dozens of intimidating barbs, wicked chains, and leather straps that look to have been soaked in blood. Often worn by Kuthite torturers, painspike armor allows the wearer to use bleed at will and interrogation once per day.",
+    "adjustments": {
+     "spellLikeAbilities.painspike armor": {
+      "name": "Painspike Armor",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Bleed",
+          "school": "necromancy",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S"
+          ],
+          "range": "close (25 ft. + 5 ft./2 levels)",
+          "target": "one living creature",
+          "duration": "instantaneous",
+          "savingThrow": "Will negates",
+          "spellResistance": true,
+          "description": "You cause a living creature that is below 0 hit points but stabilized to resume dying. Upon casting this spell, you target a living creature that has –1 or fewer hit points. That creature begins dying, taking 1 point of damage per round. The creature can be stabilized later normally. This spell causes a creature that is dying to take 1 point of damage."
+         }
+        ]
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Interrogation",
+          "school": "necromancy",
+          "descriptors": [
+           "evil",
+           "pain"
+          ],
+          "castingTime": "1 round",
+          "components": [
+           "V",
+           "S"
+          ],
+          "range": "touch",
+          "target": "living creature touched",
+          "duration": "1 minute/level",
+          "savingThrow": "Fortitude negates",
+          "spellResistance": true,
+          "description": "You question the target, backed up by the threat of magical pain. You may ask one question per two caster levels. The target can either answer the question or take 1d4 points of damage plus your Wisdom bonus. The target is not compelled to answer truthfully, but the threat of pain gives it a –4 penalty on Bluff checks to convince you when it is lying.\n# Interrogation, Greater\n**Source** Ultimate Magic pg. 225\n**School** necromancy [evil, pain]; **Level** inquisitor 4, psychic 4\n### Casting\n**Casting Time** 1 round\n**Components** V, S\n### Effect\n**Range** touch\n**Target** living creature touched\n**Duration** 1 minute/level\n**Saving Throw** Fortitude negates; **Spell Resistance** yes\n### Description\nThis spell functions as interrogation, except you may ask one question per caster level and the spell deals damage equal to 1d8 points plus your Wisdom bonus if the target doesn’t answer a question.\n\n |",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.painspike armor.casterLevel": 5
+    },
+    "descriptionOnly": "its spikes: a specific armor takes no add-on; its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "id": "item/specific-armor/golden-judges-breastplate",
+ "kind": "item",
+ "name": "Golden Judge's Breastplate",
+ "source": {
+  "book": "inner-sea-gods",
+  "page": "251",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Golden%20Judge's%20Breastplate"
+ },
+ "cites": [
+  "core-rulebook",
+  "ultimate-combat"
+ ],
+ "schemaVersion": 1,
+ "text": "**Golden Judge's Breastplate**\n\n**Source** Inner Sea Gods pg. 251\n**Aura** faint abjuration, enchantment, and transmutation **CL** 3rd\n**Slot** armor; **Price** 5,110 gp; **Weight** 30 lbs.\n**Description**\nThis gold-colored +1 breastplate has a large, ornate symbol of a vault key on one side of the chest. The wearer gains a +4 competence bonus on Sense Motive checks. The wearer can use command and peacebond each once per day.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, command, owl's wisdom, peacebond; **Price** 2,730 gp\n",
+ "facts": {
+  "aura": "faint abjuration, enchantment, and transmutation",
+  "cl": "3rd",
+  "slot": "armor",
+  "price": "5,110 gp",
+  "weight": "30 lbs.",
+  "requirements": "Craft Magic Arms and Armor, command, owl's wisdom, peacebond",
+  "cost": "2,730 gp"
+ },
+ "examples": [
+  {
+   "name": "Golden Judge's Breastplate",
+   "price": 5110,
+   "expect": {
+    "ac": 17
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 5110,
+  "weight": 30,
+  "slot": "armor",
+  "casterLevel": 3,
+  "aura": "faint abjuration, enchantment, and transmutation",
+  "base": "item/armor/breastplate",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Golden Judge's Breastplate",
+    "description": "This gold-colored +1 breastplate has a large, ornate symbol of a vault key on one side of the chest. The wearer gains a +4 competence bonus on Sense Motive checks. The wearer can use command and peacebond each once per day.",
+    "adjustments": {
+     "skills.sense motive.value": {
+      "value": 4,
+      "type": "competence"
+     },
+     "spellLikeAbilities.golden judge's breastplate": {
+      "name": "Golden Judge's Breastplate",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Command",
+          "school": "enchantment",
+          "subSchool": "compulsion",
+          "descriptors": [
+           "language-dependent",
+           "mind-affecting"
+          ],
+          "castingTime": "1 standard action",
+          "components": [
+           "V"
+          ],
+          "range": "close (25 ft. + 5 ft./2 levels)",
+          "target": "one living creature",
+          "duration": "1 round",
+          "savingThrow": "Will negates",
+          "spellResistance": true,
+          "description": "You give the subject a single command, which it obeys to the best of its ability at its earliest opportunity. You may select from the following options.\n\nApproach: On its turn, the subject moves toward you as quickly and directly as possible for 1 round. The creature may do nothing but move during its turn, and it provokes attacks of opportunity for this movement as normal.\n\nDrop: On its turn, the subject drops whatever it is holding. It can't pick up any dropped item until its next turn.\n\nFall: On its turn, the subject falls to the ground and remains prone for 1 round. It may act normally while prone but takes any appropriate penalties.\n\nFlee: On its turn, the subject moves away from you as quickly as possible for 1 round. It may do nothing but move during its turn, and it provokes attacks of opportunity for this movement as normal.\n\nHalt: The subject stands in place for 1 round. It may not take any actions but is not considered helpless.\n\nIf the subject can't carry out your command on its next turn, the spell automatically fails.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         },
+         {
+          "name": "Peacebond",
+          "school": "abjuration",
+          "castingTime": "1 standard action",
+          "components": [
+           "S"
+          ],
+          "range": "close (25 ft. + 5 ft./2 levels)",
+          "target": "one sheathed or slung weapon",
+          "duration": "1 minute/level",
+          "savingThrow": "Will negates (object)",
+          "spellResistance": true,
+          "description": "You lock a weapon in place on its owner’s body, or within the weapon’s sheath or holster. Anyone who then tries to draw the weapon must spend a standard action and succeed at a Strength check (DC equal to the saving throw DC) to do so, provoking attacks of opportunity whether the attempt succeeds or fails.\n# Peacebond, Greater\n**Source** Ultimate Intrigue pg. 221\n**School** abjuration; **Level** arcanist 5, inquisitor 4, occultist 4, psychic 5, sorcerer 5, witch 5, wizard 5\n### Casting\n**Casting Time** 1 standard action\n**Components** S\n### Effect\n**Range** medium (100 ft. + 10 ft./level)\n**Target** up to one weapon/level, no two of which can be more than 30 ft. apart\n**Duration** 1 minute/level\n**Saving Throw** Will negates (object); **Spell Resistance** yes (object)\n### Description\nIf a target weapon is sheathed or slung as the spell is cast, this functions as peacebondUC, locking the target’s weapon in place on its owner’s body or within the weapon’s sheath or holster. Anyone who then tries to draw the weapon must spend a standard action and succeed at a Strength check to do so, provoking attacks of opportunity whether the attempt succeeds or fails. The DC for Strength checks required by this spell is equal to the spell’s save DC.\n\n If a target weapon is not currently sheathed or slung as the spell is cast, the weapon immediately attempts to sheathe itself, and its wielder must succeed at a Strength check to prevent it from doing so. Once sheathed or slung in this way, the weapon is difficult to draw, as previously noted above. Unattended weapons that are not currently sheathed or slung are anchored in place by the spell, and require a successful Strength check to pick up; each attempt requires a standard action. If the wielder doesn’t have a sheath or sling available for the weapon, failure on the Strength check causes the weapon to fall to the ground, at which point it requires a Strength check to pick up, as with unattended weapons.\n\n |",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.golden judge's breastplate.casterLevel": 3
+    },
+    "descriptionOnly": "its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

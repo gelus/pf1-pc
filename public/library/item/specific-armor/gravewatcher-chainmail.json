@@ -1,0 +1,147 @@
+{
+ "id": "item/specific-armor/gravewatcher-chainmail",
+ "kind": "item",
+ "name": "Gravewatcher Chainmail",
+ "source": {
+  "book": "inner-sea-gods",
+  "page": "251",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Gravewatcher%20Chainmail"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Gravewatcher Chainmail**\n\n**Source** Inner Sea Gods pg. 251\n**Aura** moderate divination, evocation, and necromancy **CL** 7th\n**Slot** armor; **Price** 5,380 gp; **Weight** 40 lbs.\n**Description**\nThis blue-white +1 deathless chainmail is made of an intricate pattern of light and dark links that form the shape of Pharasma’s spiral on the armor’s chest. The wearer can use detect undead, disrupt undead, and light each once per day.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, death ward, detect undead, disrupt undead, light; **Price** 2,840 gp\n",
+ "facts": {
+  "aura": "moderate divination, evocation, and necromancy",
+  "cl": "7th",
+  "slot": "armor",
+  "price": "5,380 gp",
+  "weight": "40 lbs.",
+  "requirements": "Craft Magic Arms and Armor, death ward, detect undead, disrupt undead, light",
+  "cost": "2,840 gp"
+ },
+ "examples": [
+  {
+   "name": "Gravewatcher Chainmail",
+   "price": 5380,
+   "expect": {
+    "ac": 17
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 5380,
+  "weight": 40,
+  "slot": "armor",
+  "casterLevel": 7,
+  "aura": "moderate divination, evocation, and necromancy",
+  "base": "item/armor/chainmail",
+  "enhancement": 1,
+  "abilities": [
+   "item/armor-ability/deathless"
+  ],
+  "features": [
+   {
+    "name": "Gravewatcher Chainmail",
+    "description": "This blue-white +1 deathless chainmail is made of an intricate pattern of light and dark links that form the shape of Pharasma’s spiral on the armor’s chest. The wearer can use detect undead, disrupt undead, and light each once per day.",
+    "adjustments": {
+     "spellLikeAbilities.gravewatcher chainmail": {
+      "name": "Gravewatcher Chainmail",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Disrupt Undead",
+          "school": "necromancy",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S"
+          ],
+          "range": "close (25 ft. + 5 ft./2 levels)",
+          "target": "ray",
+          "duration": "instantaneous",
+          "savingThrow": "none",
+          "spellResistance": true,
+          "description": "You direct a ray of positive energy. You must make a ranged touch attack to hit, and if the ray hits an undead creature, it deals 1d6 points of damage to it.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         },
+         {
+          "name": "Light",
+          "school": "evocation",
+          "descriptors": [
+           "light"
+          ],
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "M/DF"
+          ],
+          "range": "touch",
+          "target": "object touched",
+          "duration": "10 min./level",
+          "savingThrow": "none",
+          "spellResistance": false,
+          "description": "This spell causes a touched object to glow like a torch, shedding normal light in a 20-foot radius, and increasing the light level for an additional 20 feet by one step, up to normal light (darkness becomes dim light, and dim light becomes normal light). In an area of normal or bright light, this spell has no effect. The effect is immobile, but it can be cast on a movable object.\n\nYou can only have one light spell active at any one time. If you cast this spell while another casting is still in effect, the previous casting is dispelled. If you make this spell permanent (through permanency or a similar effect), it does not count against this limit. Light can be used to counter or dispel any darkness spell of equal or lower spell level.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Detect Undead",
+          "school": "divination",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "M/DF"
+          ],
+          "range": "60 ft.",
+          "target": "creature touched",
+          "duration": "concentration, up to 1 min./level",
+          "savingThrow": "none",
+          "spellResistance": false,
+          "description": "You can detect the aura that surrounds undead creatures. The amount of information revealed depends on how long you study a particular area.\n\n1st Round: Presence or absence of undead auras.\n\n2nd Round: Number of undead auras in the area and the strength of the strongest undead aura present. If you are of good alignment, and the strongest undead aura's strength is overwhelming (see below), and the creature has HD of at least twice your character level, you are stunned for 1 round and the spell ends.\n\n3rd Round: The strength and location of each undead aura. If an aura is outside your line of sight, then you discern its direction but not its exact location.\n\nAura Strength: The strength of an undead aura is determined by the HD of the undead creature, as given on the table below.\n\nLingering Aura: An undead aura lingers after its original source is destroyed. If detect undead is cast and directed at such a location, the spell indicates an aura strength of dim (even weaker than a faint aura). How long the aura lingers at this dim level depends on its original power, as given on the table below.\n\n | **HD** | **Strength** | **Lingering Aura Duration**\n | 1 or lower | Faint | 1d6 rounds\n | 2-4 | Moderate | 1d6 minutes\n | 5-10 | Strong | 1d6 x 10 minutes\n | 11 or higher | Overwhelming | 1d6 days\n\nEach round, you can turn to detect undead in a new area. The spell can penetrate barriers, but 1 foot of stone, 1 inch of common metal, a thin sheet of lead, or 3 feet of wood or dirt blocks it.\n# Undeath Sense\n**Source** Potions and Poisons pg. 18\n**School** divination; **Level** alchemist 2, arcanist 2, cleric 2, inquisitor 2, investigator 2, oracle 2, paladin 2, shaman 2, sorcerer 2, warpriest 2, wizard 2\n### Casting\n**Casting Time** 1 standard action\n**Components** V, S, M/DF (ashes from an urn)\n### Effect\n**Range** touch\n**Target** creature touched\n**Duration** 10 minutes/level (D)\n**Saving Throw** none; **Spell Resistance** no\n### Description\nYou grant the target the ability to pick up on the subtle scents and disturbances to the natural order that are specific to the living dead, granting the target the ability to sense the presence of undead creatures. The target is constantly aware of whether there are any undead auras within 60 feet of her in any direction. If at least one undead aura is present, the target can concentrate on the spell’s effects in order to gain more information on the auras present. This functions similarly to detect undead, except the number of rounds of concentration needed to learn about the undead auras is reduced by 1 (1 round to learn the number of auras, and 2 rounds to learn the strength and location of each aura).\n\n |",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.gravewatcher chainmail.casterLevel": 7
+    },
+    "descriptionOnly": "its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

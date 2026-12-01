@@ -1,0 +1,98 @@
+{
+ "id": "item/specific-armor/invincible-armor",
+ "kind": "item",
+ "name": "Invincible Armor",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "127",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Invincible%20Armor"
+ },
+ "schemaVersion": 1,
+ "text": "**Invincible Armor**\n\n**Source** Ultimate Equipment pg. 127\n**Aura** strong abjuration **CL** 13th\n**Slot** armor; **Price** 137,650 gp; **Weight** 50 lbs.\n**Description**\nInvincible armor shifts between three different appearances, but always weighs the same and protects as +2 impervious moderate fortification full plate. As an immediate action, the wearer can change the armor into heavy plate that blocks slashing attacks (DR 10/bludgeoning or piercing), thickly layered chainmail that blocks piercing attacks (DR 10/ bludgeoning or slashing), or overlapping metal scales that block bludgeoning attacks (DR 10/piercing or slashing). In addition, invincible armor provides the wearer with 5 points of resistance to acid, cold, electricity, fire, and sonic, and is itself unharmed by damage from any of these energy types.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, fabricate, make whole, resist energy, and limited wish or miracle; **Price** 69,650 gp\n",
+ "facts": {
+  "aura": "strong abjuration",
+  "cl": "13th",
+  "slot": "armor",
+  "price": "137,650 gp",
+  "weight": "50 lbs.",
+  "requirements": "Craft Magic Arms and Armor, fabricate, make whole, resist energy, and limited wish or miracle",
+  "cost": "69,650 gp"
+ },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "its grade, as its page fixes it",
+   "options": [
+    "moderate"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "name": "Invincible Armor",
+   "price": 137650,
+   "choices": {
+    "grade": "moderate"
+   },
+   "expect": {
+    "ac": 21,
+    "energyResistance.fire": 5
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 137650,
+  "weight": 50,
+  "slot": "armor",
+  "casterLevel": 13,
+  "aura": "strong abjuration",
+  "base": "item/armor/full-plate",
+  "enhancement": 2,
+  "abilities": [
+   "item/armor-ability/impervious",
+   "item/armor-ability/fortification"
+  ],
+  "features": [
+   {
+    "name": "Invincible Armor",
+    "description": "Invincible armor shifts between three different appearances, but always weighs the same and protects as +2 impervious moderate fortification full plate. As an immediate action, the wearer can change the armor into heavy plate that blocks slashing attacks (DR 10/bludgeoning or piercing), thickly layered chainmail that blocks piercing attacks (DR 10/ bludgeoning or slashing), or overlapping metal scales that block bludgeoning attacks (DR 10/piercing or slashing). In addition, invincible armor provides the wearer with 5 points of resistance to acid, cold, electricity, fire, and sonic, and is itself unharmed by damage from any of these energy types.",
+    "adjustments": {
+     "energyResistance.acid": 5,
+     "energyResistance.cold": 5,
+     "energyResistance.electricity": 5,
+     "energyResistance.fire": 5,
+     "energyResistance.sonic": 5,
+     "defensiveAbilities": [
+      {
+       "name": "Invincible Armor (heavy plate)",
+       "description": "Invincible Armor (heavy plate)",
+       "active": false,
+       "adjustments": {
+        "damageReduction.bludgeoning or piercing": 10
+       }
+      },
+      {
+       "name": "Invincible Armor (chainmail)",
+       "description": "Invincible Armor (chainmail)",
+       "active": false,
+       "adjustments": {
+        "damageReduction.bludgeoning or slashing": 10
+       }
+      },
+      {
+       "name": "Invincible Armor (scales)",
+       "description": "Invincible Armor (scales)",
+       "active": false,
+       "adjustments": {
+        "damageReduction.piercing or slashing": 10
+       }
+      }
+     ]
+    },
+    "descriptionOnly": "its +2 is its enhancement bonus; its quality's grade as its page fixes it: {choice:grade}"
+   }
+  ]
+ }
+}

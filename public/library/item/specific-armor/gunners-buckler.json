@@ -1,0 +1,51 @@
+{
+ "id": "item/specific-armor/gunners-buckler",
+ "kind": "item",
+ "name": "Gunner's Buckler",
+ "source": {
+  "book": "armor-masters-handbook",
+  "page": "31",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Gunner's%20Buckler"
+ },
+ "schemaVersion": 1,
+ "text": "**Gunner's Buckler**\n\n**Source** Armor Master's Handbook pg. 31\n**Aura** faint abjuration **CL** 3rd\n**Slot** shield; **Price** 10,155 gp; **Weight** 2 lbs.\n**Description**\nThe top edge of this +1 mithral buckler features a notched gun rest. A character wearing a gunner’s buckler who uses a firearm while threatened by an opponent in melee does not provoke attacks of opportunity, but takes a –4 penalty on all ranged attack rolls in any round in which he makes a ranged attack while threatened in melee.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, cat's grace, shield; **Price** 5,155 gp\n",
+ "facts": {
+  "aura": "faint abjuration",
+  "cl": "3rd",
+  "slot": "shield",
+  "price": "10,155 gp",
+  "weight": "2 lbs.",
+  "requirements": "Craft Magic Arms and Armor, cat's grace, shield",
+  "cost": "5,155 gp"
+ },
+ "examples": [
+  {
+   "name": "Gunner's Buckler",
+   "price": 10155,
+   "expect": {
+    "ac": 12
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 10155,
+  "weight": 2,
+  "slot": "shield",
+  "casterLevel": 3,
+  "aura": "faint abjuration",
+  "base": "item/shield/buckler",
+  "madeOf": "item/material/mithral",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Gunner's Buckler",
+    "description": "The top edge of this +1 mithral buckler features a notched gun rest. A character wearing a gunner’s buckler who uses a firearm while threatened by an opponent in melee does not provoke attacks of opportunity, but takes a –4 penalty on all ranged attack rolls in any round in which he makes a ranged attack while threatened in melee.",
+    "adjustments": {
+     "rangedAttackRollBonus[threatened in melee]": -4
+    },
+    "descriptionOnly": "a firearm used while threatened provokes no attacks of opportunity; its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

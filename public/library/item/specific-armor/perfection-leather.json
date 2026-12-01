@@ -1,0 +1,146 @@
+{
+ "id": "item/specific-armor/perfection-leather",
+ "kind": "item",
+ "name": "Perfection Leather",
+ "source": {
+  "book": "inner-sea-gods",
+  "page": "253",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Perfection%20Leather"
+ },
+ "cites": [
+  "advanced-players-guide",
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Perfection Leather**\n\n**Source** Inner Sea Gods pg. 253\n**Aura** faint divination, necromancy, and transmutation **CL** 3rd\n**Slot** armor; **Price** 3,860 gp; **Weight** 15 lbs.\n**Description**\nThis +1 leather armor is usually inscribed with Irori’s open-hand symbol at the neck, and with meditative mantras along the sleeves. The wearer can use guidance, stone fist, and touch of fatigue each once per day.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, guidance, stone fist, touch of fatigue; **Price** 2,010 gp\n",
+ "facts": {
+  "aura": "faint divination, necromancy, and transmutation",
+  "cl": "3rd",
+  "slot": "armor",
+  "price": "3,860 gp",
+  "weight": "15 lbs.",
+  "requirements": "Craft Magic Arms and Armor, guidance, stone fist, touch of fatigue",
+  "cost": "2,010 gp"
+ },
+ "examples": [
+  {
+   "name": "Perfection Leather",
+   "price": 3860,
+   "expect": {
+    "ac": 13
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 3860,
+  "weight": 15,
+  "slot": "armor",
+  "casterLevel": 3,
+  "aura": "faint divination, necromancy, and transmutation",
+  "base": "item/armor/leather",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Perfection Leather",
+    "description": "This +1 leather armor is usually inscribed with Irori’s open-hand symbol at the neck, and with meditative mantras along the sleeves. The wearer can use guidance, stone fist, and touch of fatigue each once per day.",
+    "adjustments": {
+     "spellLikeAbilities.perfection leather": {
+      "name": "Perfection Leather",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Guidance",
+          "school": "divination",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S"
+          ],
+          "range": "touch",
+          "target": "creature touched",
+          "duration": "1 minute or until discharged",
+          "savingThrow": "Will negates (harmless)",
+          "spellResistance": true,
+          "description": "This spell imbues the subject with a touch of divine guidance. The creature gets a +1 competence bonus on a single attack roll, saving throw, or skill check. It must choose to use the bonus before making the roll to which it applies.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         },
+         {
+          "name": "Touch of Fatigue",
+          "school": "necromancy",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "M"
+          ],
+          "range": "touch",
+          "target": "creature touched",
+          "duration": "1 round/level",
+          "savingThrow": "Fortitude negates",
+          "spellResistance": true,
+          "description": "You channel negative energy through your touch, fatiguing the target. You must succeed on a touch attack to strike a target. The subject is immediately fatigued for the spell's duration.\n\nThis spell has no effect on a creature that is already fatigued. Unlike with normal fatigue, the effect ends as soon as the spell's duration expires.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Stone Fist",
+          "school": "transmutation",
+          "descriptors": [
+           "earth"
+          ],
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "M"
+          ],
+          "range": "personal",
+          "target": "you",
+          "duration": "1 minute/level (D)",
+          "savingThrow": "none",
+          "spellResistance": false,
+          "description": "This spell transforms your hands into living stone. While this spell is in effect, your unarmed strikes do not provoke attacks of opportunity and deal 1d6 points of lethal bludgeoning damage (1d4 if you are Small). In addition, your unarmed strikes ignore the hardness of any object with a hardness less than 8.\n\nStone to flesh immediately dispels stone fist. Should you be the target of transmute rock to mud, this spell immediately ends and you take 4d6 points of damage.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.perfection leather.casterLevel": 3
+    },
+    "descriptionOnly": "its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

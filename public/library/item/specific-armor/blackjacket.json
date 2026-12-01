@@ -1,0 +1,68 @@
+{
+ "id": "item/specific-armor/blackjacket",
+ "kind": "item",
+ "name": "Blackjacket",
+ "source": {
+  "book": "inner-sea-combat",
+  "page": "50",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Blackjacket"
+ },
+ "schemaVersion": 1,
+ "text": "**Blackjacket**\n\n**Source** Inner Sea Combat pg. 50\n**Aura** moderate enchantment **CL** 6th\n**Slot** armor; **Price** 28,700 gp; **Weight** 20 lbs.\n**Description**\nThis jet-black uniform is assigned to top agents in Druma’s military—the Mercenary League. Wearers of this +3 armored coat continually benefit from the spell undetectable alignment. When following the orders of a member of the Kalistocracy, the wearer receives a +2 morale bonus on all attack rolls, saves, and skill checks related to completion of her mission.\n\nAnytime the wearer tries to disregard an order given by a member of the Kalistocracy, she must attempt a Will save with a DC equal to 10 + 1/2 the total Hit Dice of the creature giving the order. If she fails, she must follow the order to the best of her ability. If she succeeds, she can remove the armor as a move action to ignore the command.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, charm person, heroism; **Price** 14,450 gp\n",
+ "facts": {
+  "aura": "moderate enchantment",
+  "cl": "6th",
+  "slot": "armor",
+  "price": "28,700 gp",
+  "weight": "20 lbs.",
+  "requirements": "Craft Magic Arms and Armor, charm person, heroism",
+  "cost": "14,450 gp"
+ },
+ "examples": [
+  {
+   "name": "Blackjacket",
+   "price": 28700,
+   "expect": {
+    "ac": 17
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 28700,
+  "weight": 20,
+  "slot": "armor",
+  "casterLevel": 6,
+  "aura": "moderate enchantment",
+  "base": "item/armor/armored-coat",
+  "enhancement": 3,
+  "features": [
+   {
+    "name": "Blackjacket",
+    "description": "This jet-black uniform is assigned to top agents in Druma’s military—the Mercenary League. Wearers of this +3 armored coat continually benefit from the spell undetectable alignment. When following the orders of a member of the Kalistocracy, the wearer receives a +2 morale bonus on all attack rolls, saves, and skill checks related to completion of her mission.\n\nAnytime the wearer tries to disregard an order given by a member of the Kalistocracy, she must attempt a Will save with a DC equal to 10 + 1/2 the total Hit Dice of the creature giving the order. If she fails, she must follow the order to the best of her ability. If she succeeds, she can remove the armor as a move action to ignore the command.",
+    "adjustments": {
+     "specialQuality": {
+      "name": "Blackjacket (orders)",
+      "description": "+2 morale on attack rolls, saves and skill checks of a Kalistocrat's mission",
+      "active": false,
+      "adjustments": {
+       "attackRollBonus": {
+        "value": 2,
+        "type": "morale"
+       },
+       "savingThrowBonus": {
+        "value": 2,
+        "type": "morale"
+       },
+       "skillCheckBonus": {
+        "value": 2,
+        "type": "morale"
+       }
+      }
+     }
+    },
+    "descriptionOnly": "no path: undetectable alignment always; a Will save to disregard an order (DC 10 + 1/2 the orderer's Hit Dice); its +3 is its enhancement bonus"
+   }
+  ]
+ }
+}

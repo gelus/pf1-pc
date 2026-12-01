@@ -1,0 +1,105 @@
+{
+ "id": "item/specific-armor/icon-of-order",
+ "kind": "item",
+ "name": "Icon of Order",
+ "source": {
+  "book": "divine-anthology",
+  "page": "6",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Icon%20of%20Order"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Icon of Order**\n\n**Source** Divine Anthology pg. 6\n**Aura** moderate abjuration **CL** 9th\n**Slot** shield; **Price** 26,170 gp; **Weight** 15 lbs.\n**Description**\nAn icon of order is a +2 heavy steel shield that typically displays the sword-and-sunburst holy symbol of Iomedae on a white field. The wielder of an icon of order gains a +2 sacred bonus on saves against spells and effects with the chaotic descriptor. Once per day, the wielder can cast protection from chaos as a swift action.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, Quicken Spell, protection from chaos; **Price** 13,170 gp\n",
+ "facts": {
+  "aura": "moderate abjuration",
+  "cl": "9th",
+  "slot": "shield",
+  "price": "26,170 gp",
+  "weight": "15 lbs.",
+  "requirements": "Craft Magic Arms and Armor, Quicken Spell, protection from chaos",
+  "cost": "13,170 gp"
+ },
+ "examples": [
+  {
+   "name": "Icon of Order",
+   "price": 26170,
+   "expect": {
+    "ac": 14
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 26170,
+  "weight": 15,
+  "slot": "shield",
+  "casterLevel": 9,
+  "aura": "moderate abjuration",
+  "base": "item/shield/heavy-steel",
+  "enhancement": 2,
+  "features": [
+   {
+    "name": "Icon of Order",
+    "description": "An icon of order is a +2 heavy steel shield that typically displays the sword-and-sunburst holy symbol of Iomedae on a white field. The wielder of an icon of order gains a +2 sacred bonus on saves against spells and effects with the chaotic descriptor. Once per day, the wielder can cast protection from chaos as a swift action.",
+    "adjustments": {
+     "savingThrowBonus[chaotic]": {
+      "value": 2,
+      "type": "sacred"
+     },
+     "spellLikeAbilities.icon of order": {
+      "name": "Icon of Order",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Protection from Chaos",
+          "school": "abjuration",
+          "descriptors": [
+           "lawful"
+          ],
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "M/DF"
+          ],
+          "range": "touch",
+          "target": "creature touched",
+          "duration": "1 min./level (D)",
+          "savingThrow": "Will negates (harmless)",
+          "spellResistance": false,
+          "description": "This spell functions like protection from evil, except that the deflection and resistance bonuses apply to attacks made by chaotic creatures. The target receives a new saving throw against control by chaotic creatures and chaotic summoned creatures cannot touch the target.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.icon of order.casterLevel": 9
+    },
+    "descriptionOnly": "its +2 is its enhancement bonus"
+   }
+  ]
+ }
+}

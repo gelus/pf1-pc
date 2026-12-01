@@ -1,0 +1,133 @@
+{
+ "Equalizer Shield": {
+  "data": {
+   "base": "item/shield/tower",
+   "madeOf": "item/material/mithral",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Equalizer Shield",
+     "description": "Shined to a mirror finish and fitted with supple leather\nstraps, this +1 mithral tower shield displays no decoration or\nmarkings on its highly reflective surface. Once per day, the\nbearer of this shield can issue a challenge to a foe and ring\nthe shield like a gong, resulting in a resonating blast that\nnegates all magic in a 10-foot radius, as per antimagic field.\nThis effect lasts for 1 minute.",
+     "adjustments": {},
+     "sla": {
+      "spells": [
+       {
+        "name": "Antimagic Field",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 12
+     },
+     "descriptionOnly": "its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Equalizer Shield",
+    "price": 120830,
+    "expect": {
+     "ac": 15
+    }
+   }
+  ]
+ },
+ "Field Medic's Breastplate": {
+  "data": {
+   "base": "item/armor/breastplate",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Field Medic's Breastplate",
+     "description": "This battered yet lovingly polished +1 breastplate is marked\nby three chipped glass circles set over the heart, each of a\ndifferent color. Three times per day, the wearer may tap a\ncircle to activate it, enveloping her in a shimmering aura\nthat protects her from harm. The wearer gains DR 10/—\nand is protected if she were under the effects of a globe of\ninvulnerability spell. The effect ends as soon as the wearer\nmakes an offensive action or casts an offensive spell, or after\n1 minute. In addition, whenever the wearer casts a cure spell\nor administers a cure potion while under this effect, she may\nadd one additional die to the total amount of damage healed.",
+     "adjustments": {
+      "defensiveAbilities": {
+       "name": "Field Medic's Breastplate (aura)",
+       "description": "DR 10/— and globe of invulnerability for 1 minute",
+       "active": false,
+       "adjustments": {
+        "damageReduction.-": 10
+       },
+       "charges": {
+        "total": 3,
+        "current": 3,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: globe of invulnerability while on; one additional die healed by its cure spells and potions; its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Field Medic's Breastplate",
+    "price": 52900,
+    "expect": {
+     "ac": 17
+    }
+   }
+  ]
+ },
+ "Phoenix Armor": {
+  "data": {
+   "base": "item/armor/full-plate",
+   "enhancement": 2,
+   "abilities": [
+    "item/armor-ability/energy-resistance"
+   ],
+   "features": [
+    {
+     "name": "Phoenix Armor",
+     "description": "This brilliant golden +2 fire resistant full plate is decorated\nwith an ornate feather motif curling across its surface and\nseems to radiate warmth. Once per day, the wearer can\ninvoke the name of the phoenix that blessed the armor and\nbring the might of that phoenix against the wearer’s foe.\nActivating the armor causes it to ignite, wreathing the wearer\nin red-gold flames as if under the effects of fire shield. In\naddition, great golden wings unfold out of the back of the\narmor, allowing the wearer to fly as per the spell. Both of\nthese effects last for 9 rounds.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Phoenix Armor (wings)",
+       "description": "fire shield and fly for 9 rounds",
+       "active": false,
+       "adjustments": {
+        "speed.fly": {
+         "value": 60,
+         "mode": "set"
+        },
+        "flyManeuverability": "good"
+       },
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "its fire shield and fly (as the spell: fly 60 feet, good maneuverability) once a day for 9 rounds; fire shield's damage to attackers has no path; its +2 is its enhancement bonus; its quality's energy as its page fixes it: {choice:energy}"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Phoenix Armor",
+    "price": 36130,
+    "choices": {
+     "energy": "fire"
+    },
+    "expect": {
+     "ac": 21,
+     "energyResistance.fire": 10
+    }
+   }
+  ],
+  "choices": [
+   {
+    "id": "energy",
+    "kind": "energy",
+    "label": "its energy, as its page fixes it",
+    "options": [
+     "fire"
+    ]
+   }
+  ]
+ }
+}

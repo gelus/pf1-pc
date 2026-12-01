@@ -1,0 +1,63 @@
+{
+ "id": "item/specific-armor/spiteful-shield",
+ "kind": "item",
+ "name": "Spiteful Shield",
+ "source": {
+  "book": "book-of-the-damned",
+  "page": "197",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Spiteful%20Shield"
+ },
+ "schemaVersion": 1,
+ "text": "**Spiteful Shield**\n\n**Source** Book of the Damned pg. 197\n**Aura** moderate illusion **CL** 8th\n**Slot** shield; **Price** 14,170 gp; **Weight** 15 lbs.\n**Description**\nThis +2 mirrored heavy steel shield is infused with the spite of divs, allowing its bearer to terrify and disgust foes with twisted reflections of themselves. As a move action up to three times per day, the wielder can show an adjacent creature its reflection in the shield’s mirrored surface. As the creature looks at its mirror image, the image changes to show the creature hideously warped, covered with plague sores, or otherwise twisted. The creature must succeed at a DC 16 Will save or become shaken and sickened for 2d4 rounds. This is a mind-affecting fear effect, and it can be avoided as though it were a gaze attack.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, phantasmal killer, spell turning; **Price** 7,170 gp\n",
+ "facts": {
+  "aura": "moderate illusion",
+  "cl": "8th",
+  "slot": "shield",
+  "price": "14,170 gp",
+  "weight": "15 lbs.",
+  "requirements": "Craft Magic Arms and Armor, phantasmal killer, spell turning",
+  "cost": "7,170 gp"
+ },
+ "examples": [
+  {
+   "name": "Spiteful Shield",
+   "price": 14170,
+   "expect": {
+    "ac": 14
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 14170,
+  "weight": 15,
+  "slot": "shield",
+  "casterLevel": 8,
+  "aura": "moderate illusion",
+  "base": "item/shield/heavy-steel",
+  "enhancement": 2,
+  "abilities": [
+   "item/armor-ability/mirrored"
+  ],
+  "features": [
+   {
+    "name": "Spiteful Shield",
+    "description": "This +2 mirrored heavy steel shield is infused with the spite of divs, allowing its bearer to terrify and disgust foes with twisted reflections of themselves. As a move action up to three times per day, the wielder can show an adjacent creature its reflection in the shield’s mirrored surface. As the creature looks at its mirror image, the image changes to show the creature hideously warped, covered with plague sores, or otherwise twisted. The creature must succeed at a DC 16 Will save or become shaken and sickened for 2d4 rounds. This is a mind-affecting fear effect, and it can be avoided as though it were a gaze attack.",
+    "adjustments": {
+     "specialAttack": {
+      "name": "Spiteful Shield (reflection)",
+      "description": "Spiteful Shield (reflection)",
+      "adjustments": {},
+      "charges": {
+       "total": 3,
+       "current": 3,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    },
+    "descriptionOnly": "no path: a creature shown its reflection is shaken and sickened (Will DC 16); its +2 is its enhancement bonus"
+   }
+  ]
+ }
+}

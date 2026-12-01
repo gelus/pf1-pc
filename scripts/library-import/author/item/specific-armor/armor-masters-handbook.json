@@ -1,0 +1,504 @@
+{
+ "Aldori Dueling Armor": {
+  "data": {
+   "base": "item/armor/armored-coat",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Aldori Dueling Armor",
+     "description": "These +2 armored coats are traditionally worn by the Aldori swordlords of Brevoy. The wearer of this armor gains a +2 enhancement bonus on initiative checks and a +2 circumstance bonus on attacks of opportunity if the attacks are made with an Aldori dueling sword. Once per day when the wearer of Aldori dueling armor is the target of a melee attack, she can make an attack with an Aldori dueling sword as an immediate action. If the result of her attack roll is higher than that of her attacker, the wearer of Aldori dueling armor parries the attack and takes no damage.",
+     "adjustments": {
+      "init": {
+       "value": 2,
+       "type": "enhancement"
+      },
+      "melee.@aldori dueling sword.toHitBonus[attacks of opportunity]": {
+       "value": 2,
+       "type": "circumstance"
+      },
+      "defensiveAbilities": {
+       "name": "Aldori Dueling Armor (parry)",
+       "description": "Aldori Dueling Armor (parry)",
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "its parry once a day, at the table; its +2 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Aldori Dueling Armor",
+    "price": 24200,
+    "expect": {
+     "ac": 16
+    }
+   }
+  ]
+ },
+ "Arachnid Harness": {
+  "data": {
+   "base": "item/armor/leather",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Arachnid Harness",
+     "description": "This formfitting black +1 leather features eight ridged support ribs along the back. On command, the arachnid harness sprouts eight enormous spidery legs from these ribs. These legs allow the armor’s wearer to attempt Climb checks at full speed without needing to use her hands or feet. Additionally, while the legs are deployed, the armor’s wearer doesn’t lose her Dexterity bonus to AC while climbing, and need not succeed at a Climb check to avoid falling if she takes damage while climbing.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its spider legs climb at full speed without hands, keep the Dex bonus while climbing and need no Climb check to keep hold, at the table; its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Arachnid Harness",
+    "price": 6160,
+    "expect": {
+     "ac": 13
+    }
+   }
+  ]
+ },
+ "Armor of the Pure Legion": {
+  "data": {
+   "base": "item/armor/lamellar-steel",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Armor of the Pure Legion",
+     "description": "The plates of this suit of +1 steel lamellar armor are etched with the complete Laws of Man from the secular nation of Rahadoum. Suits of armor of the Pure Legion are created for high-ranking members in the eponymous organization and grant protection against the two most common scourges of Rahadoum: divine magic and desert heat. Such armor grants its wearer spell resistance against divine spells equal to 5 + the wearer’s base attack bonus. It also protects the wearer from heat dangers as if she were affected by a continuous endure elements spell. Additionally, once per day when the wearer of a suit of armor of the Pure Legion fails a Will save against a mindeffecting spell cast by a divine spellcaster, she can attempt another save as a free action on the following round to end the spell.",
+     "adjustments": {
+      "spellResistance[divine spells]": "5 + {bab}"
+     },
+     "descriptionOnly": "no path: endure elements against heat, and a second save against a divine mind-affecting spell once a day, at the table; its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Armor of the Pure Legion",
+    "price": 18300,
+    "expect": {
+     "ac": 17
+    }
+   }
+  ]
+ },
+ "Challenging Shield": {
+  "data": {
+   "base": "item/shield/heavy-steel",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Challenging Shield",
+     "description": "This +1 heavy steel shield bears the symbol of Gorum, the Lord in Iron, on its face. In the hands of a character with the challenge class feature, this shield grants additional abilities. By spending one use of her challenge class feature as an immediate action, the wearer of a challenging shield can apply her Charisma bonus to her shield bonus to AC against a target of her challenge for 1 minute.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its Charisma bonus added to the shield bonus against its challenge target for a use of challenge; its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Challenging Shield",
+    "price": 5170,
+    "expect": {
+     "ac": 13
+    }
+   }
+  ]
+ },
+ "Clockwork Armor": {
+  "data": {
+   "base": "item/armor/field-plate",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Clockwork Armor",
+     "description": "This suit of +2 field plate is composed of durable plates of steel layered over an intricate framework of gears, springs, and pistons that move with mechanical precision. A suit of clockwork armor requires a special winding key to function; this key is created as part of making a suit of clockwork armor.\n\nIn order to function, a suit of clockwork armor must be fully wound as a full-round action. Once fully wound, a suit of clockwork armor functions for 4 hours. If a suit of clockwork armor is not fully wound, its gears grind to a halt and it imposes double its normal armor check penalty and a –2 penalty to its wearer’s Strength and Dexterity scores. Donning or removing a suit of unwound clockwork armor requires 10 minutes.\n\nWhen fully wound, a suit of clockwork armor can be donned or removed as a full-round action that provokes attacks of opportunity. It grants the wearer a +4 temporary enhancement bonus to Strength and Constitution, and its weight does not count against the wearer’s total encumbrance. A single crossbow or firearm sized appropriately for the wearer can be added to the armor with a successful DC 20 Craft (armorer) check. Such a weapon can be fired once as a standard action by the wearer, then automatically reloads itself in 2d4 rounds, as long as the wearer has the appropriate ammunition in his gear.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Clockwork Armor (wound)",
+       "description": "+4 enhancement bonus to Strength and Constitution for 4 hours",
+       "active": false,
+       "adjustments": {
+        "abilityScores.str": {
+         "value": 4,
+         "type": "enhancement"
+        },
+        "abilityScores.con": {
+         "value": 4,
+         "type": "enhancement"
+        }
+       }
+      }
+     },
+     "descriptionOnly": "no path: unwound, double its armor check penalty and –2 to Strength and Dexterity; its weight not counted while wound; a crossbow or firearm added with a DC 20 Craft (armorer) check, at the table; its +2 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Clockwork Armor",
+    "price": 33350,
+    "expect": {
+     "ac": 19
+    }
+   }
+  ]
+ },
+ "Djezet Skin": {
+  "data": {
+   "base": "item/armor/leather",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Djezet Skin",
+     "description": "When unattended, djezet skin appears as a curiously smooth sphere of rust-red metal. When it’s held and a command word is spoken, the armor oozes across the wearer’s body like a second skin. The armor can be removed as a free action by stepping out of it, causing it to pool on the floor. Djezet skin acts as a suit of +1 leather, except it is made of metal (and thus druids cannot wear it) and has no armor check penalty and a 0% chance of arcane spell failure. Additionally, the wearer of djezet skin gains a +5 circumstance bonus on Diplomacy checks to make requests of creatures with an attitude of friendly or helpful.",
+     "adjustments": {
+      "arcaneSpellFailureChance": -10,
+      "skills.diplomacy.value[requests]": {
+       "value": 5,
+       "type": "circumstance"
+      }
+     },
+     "descriptionOnly": "its arcane spell failure 0% (leather's 10% taken off); +5 on Diplomacy checks to make requests of friendly or helpful creatures; made of metal, so druids can't wear it; its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Djezet Skin",
+    "price": 3410,
+    "expect": {
+     "ac": 13,
+     "arcaneSpellFailureChance": 0
+    }
+   }
+  ]
+ },
+ "Elemental Bulwark": {
+  "data": {
+   "base": "item/armor/chainmail",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Elemental Bulwark",
+     "description": "This +2 chainmail is attuned to a specific kind of element when created (acid, cold, electricity, or fire) and takes on a colored sheen based on the elemental type (green for acid, blue for cold, silver for electricity, or red for fire.) On command, the wearer of an elemental bulwark can create an effect identical to fire shield, except its effects apply to the type of elemental damage chosen when the armor was crafted. This effect lasts for up to 10 rounds per day, but these rounds need not be used consecutively. Ending this effect is a free action.",
+     "adjustments": {
+      "defensiveAbilities": {
+       "name": "Elemental Bulwark ({choice:energy} shield)",
+       "description": "fire shield of its energy",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 10,
+        "current": 10,
+        "per": "day",
+        "label": "rounds"
+       }
+      }
+     },
+     "descriptionOnly": "no path: its fire shield of the chosen energy for 10 rounds a day, its damage to attackers; its +2 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Elemental Bulwark",
+    "price": 12300,
+    "choices": {
+     "energy": "fire"
+    },
+    "expect": {
+     "ac": 18
+    }
+   }
+  ],
+  "choices": [
+   {
+    "id": "energy",
+    "kind": "energy",
+    "label": "its element",
+    "options": [
+     "acid",
+     "cold",
+     "electricity",
+     "fire"
+    ]
+   }
+  ]
+ },
+ "Gale Armor": {
+  "data": {
+   "base": "item/armor/silken-ceremonial",
+   "enhancement": 3,
+   "weight": 0,
+   "features": [
+    {
+     "name": "Gale Armor",
+     "description": "Gale armor is a suit of +3 silken ceremonial armor that floats weightlessly when not worn. Gale armor has no weight of its own and confers limited weightlessness on its wearer. The wearer of a suit of gale armor can use air walk up to 10 rounds per day. Activating or deactivating this ability is a free action, and these rounds need not be consecutive. Additionally, the wearer of a suit of gale armor is permanently under the effect of glide, and if he’s capable of flying, the armor increases his maneuverability by one category.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Gale Armor (air walk)",
+       "description": "air walk",
+       "active": false,
+       "adjustments": {},
+       "charges": {
+        "total": 10,
+        "current": 10,
+        "per": "day",
+        "label": "rounds"
+       }
+      }
+     },
+     "descriptionOnly": "no path: air walk for 10 rounds a day, glide always, a fly speed's maneuverability one category better; its +3 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Gale Armor",
+    "price": 15180,
+    "expect": {
+     "ac": 14
+    }
+   }
+  ]
+ },
+ "Gunner's Buckler": {
+  "data": {
+   "base": "item/shield/buckler",
+   "madeOf": "item/material/mithral",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Gunner's Buckler",
+     "description": "The top edge of this +1 mithral buckler features a notched gun rest. A character wearing a gunner’s buckler who uses a firearm while threatened by an opponent in melee does not provoke attacks of opportunity, but takes a –4 penalty on all ranged attack rolls in any round in which he makes a ranged attack while threatened in melee.",
+     "adjustments": {
+      "rangedAttackRollBonus[threatened in melee]": -4
+     },
+     "descriptionOnly": "a firearm used while threatened provokes no attacks of opportunity; its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Gunner's Buckler",
+    "price": 10155,
+    "expect": {
+     "ac": 12
+    }
+   }
+  ]
+ },
+ "Legion Armor": {
+  "data": {
+   "base": "item/armor/banded-mail",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Legion Armor",
+     "description": "This gilded suit of +2 banded mail is decorated with images of celestial beings holding their weapons high. Legion armor is typically worn by high-ranking angels and archons directly combating the forces of evil on the Material Plane.\n\nOnce per day as a standard action, the wearer of a suit of legion armor can cast the spell spiritual ally with a duration of 1 minute. This ally typically takes on the appearance of an imposing angelic warrior. At any time while the armor’s spiritual ally is conjured, the wearer of a suit of legion armor can dismiss the effect as a standard action, causing the spiritual ally to explode with a thunderous choir of voices and blaring trumpets. This effect causes each evil-aligned creatures within 100 feet to become shaken unless it succeeds at a DC 20 Will save.",
+     "adjustments": {},
+     "descriptionOnly": "no path: the ally's dismissal shakes evil creatures within 100 feet (Will DC 20); its +2 is its enhancement bonus",
+     "sla": {
+      "spells": [
+       {
+        "name": "Spiritual Ally",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 7
+     }
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Legion Armor",
+    "price": 13400,
+    "expect": {
+     "ac": 19
+    }
+   }
+  ]
+ },
+ "Lens of the Dark Tapestry": {
+  "data": {
+   "base": "item/shield/heavy-steel",
+   "madeOf": "item/material/voidglass",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Lens of the Dark Tapestry",
+     "description": "The matte surface of this +1 voidglass heavy shield is cold to the touch. The shield’s face contains a disorienting field of flickering stars. On command, the wearer of this shield can take 1 point of Wisdom drain to banish a single creature within 30 feet into the Dark Tapestry. The target of this ability must succeed at a DC 16 Will save or be teleported into the airless void of space. The target can attempt a new saving throw as a full-round action each round to return. While banished in this way, the target takes 3d6 points of cold damage per round and must hold its breath or begin to suffocate. If the Wisdom damage is negated or does not occur, the ability does not function. If the Wisdom drain is healed, any banished creature returns, and the shield becomes permanently nonmagical.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a creature banished into space (Will DC 16, 3d6 cold a round) for 1 point of Wisdom drain; its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Lens of the Dark Tapestry",
+    "price": 29170,
+    "expect": {
+     "ac": 13
+    }
+   }
+  ]
+ },
+ "Phalanx Shield": {
+  "data": {
+   "base": "item/shield/tower",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Phalanx Shield",
+     "description": "Once per day as a standard action, the wielder of this +2 adamantine tower shield can conjure two spiritual allies (as per the spell). These conjured allies last for 1 minute and can neither attack nor move beyond spaces that are adjacent to the wielder of the phalanx shield. Both allies gain a +4 enhancement bonus to AC and have the Shield Wall teamwork feat.",
+     "adjustments": {},
+     "descriptionOnly": "no path: two spiritual allies, each +4 to AC with Shield Wall, the allies'; adamantine, which the library's material makes into no shield; its +2 is its enhancement bonus",
+     "sla": {
+      "spells": [
+       {
+        "name": "Spiritual Ally",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 7
+     }
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Phalanx Shield",
+    "price": 14080,
+    "expect": {
+     "ac": 16
+    }
+   }
+  ]
+ },
+ "Raiment of the Shining Crusade": {
+  "data": {
+   "base": "item/armor/half-plate",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Raiment of the Shining Crusade",
+     "description": "This +1 half-plate is emblazoned with holy script and religious iconography. Raiment of the shining crusade was first crafted by the holy warriors serving under General Arnisant. The wearer of raiment of the shining crusade gains a +2 sacred bonus on saving throws against channeled negative energy and to resist negative levels. When worn by a character with the smite evil class feature, the armor sheds light like a torch at all times.\n\nA wearer with the smite evil class feature can expend one use of this ability as an immediate action to create a defensive ward around an adjacent creature, granting the target a deflection bonus to AC and a resistance bonus on saves equal to the wearer’s Charisma bonus against attacks and effects originating from creatures with an evil alignment. This effect lasts for 1 round.",
+     "adjustments": {
+      "savingThrowBonus[channeled negative energy]": {
+       "value": 2,
+       "type": "sacred"
+      },
+      "savingThrowBonus[negative levels]": {
+       "value": 2,
+       "type": "sacred"
+      }
+     },
+     "descriptionOnly": "its defensive ward for a use of smite evil is an adjacent creature's, at the table; its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Raiment of the Shining Crusade",
+    "price": 20750,
+    "expect": {
+     "ac": 19
+    }
+   }
+  ]
+ },
+ "Shifting Jerkin": {
+  "data": {
+   "base": "item/armor/lamellar-cuirass",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Shifting Jerkin",
+     "description": "This +1 lamellar cuirass grants its wearer shapeshifting. On command, the wearer of a shifting jerkin can change her appearance at will as per disguise self. If the wearer has a talents class feature (investigator talents, ninja tricks, rogue talents, or slayer talents), once per day she can spend 1 hour to swap out one talent for another for which she qualifies. She can’t swap a talent that is a prerequisites for other talents or feats she has.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a talent swapped once a day, at the table; its +1 is its enhancement bonus",
+     "sla": {
+      "spells": [
+       {
+        "name": "Disguise Self"
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 3
+     }
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Shifting Jerkin",
+    "price": 5965,
+    "expect": {
+     "ac": 13
+    }
+   }
+  ]
+ },
+ "Stone-eater Armor": {
+  "data": {
+   "base": "item/armor/stoneplate",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Stone-eater Armor",
+     "description": "This suit of +1 stoneplate bears a horned gorgon’s head on each shoulder and the screaming face of a medusa on its breastplate. The first suits of stone-eater armor found in the Inner Sea region were brought by explorers from faraway Casmaron, along with wild tales of a lost city destroyed by a powerful medusa.\n\nWhenever the wearer of stone-eater armor is subject to a petrifying effect, such as that caused by a flesh to stone spell, the effect is negated and the stone-eater armor's enhancement bonus increases by 1 for 1 minute as the armor grows thicker and bulkier, covering more of the wearer’s body without hindering her movement.",
+     "adjustments": {
+      "immunities": [
+       "petrification"
+      ]
+     },
+     "descriptionOnly": "its enhancement bonus 1 higher for 1 minute after a petrifying effect is negated; its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Stone-eater Armor",
+    "price": 8950,
+    "expect": {
+     "ac": 20
+    }
+   }
+  ]
+ },
+ "Trained Barding": {
+  "data": {
+   "base": "item/armor/scale-mail",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Trained Barding",
+     "description": "This suit of Large +2 scale mail barding is equipped with leather straps and loops suitable for attaching harnesses and leashes. It can fit any Large animal or magical beast, though not creatures of any other type. When worn by an animal, this armor grants the animal two additional tricks or one general purpose (as defined by the Handle Animal skill), determined at the time the armor is created.",
+     "adjustments": {},
+     "descriptionOnly": "no path: Large barding giving an animal two tricks or a purpose, the animal's; its +2 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Trained Barding",
+    "price": 8350,
+    "expect": {
+     "ac": 17
+    }
+   }
+  ]
+ }
+}

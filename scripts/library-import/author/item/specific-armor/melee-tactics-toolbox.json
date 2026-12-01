@@ -1,0 +1,318 @@
+{
+ "Advocate's Armor": {
+  "data": {
+   "base": "item/armor/leather",
+   "enhancement": 3,
+   "features": [
+    {
+     "name": "Advocate's Armor",
+     "description": "The papery layers of this robe barely constitute what would be traditionally called armor, yet act as +3 leather armor. Once per day, when the wearer is struck by a critical hit or sneak attack, he can choose to have his blood splatter across one of the paper layers and form the words of a binding deal between the attacker and the wearer. The wearer can put the opponent under a specific restriction for 24 hours, such as “I will not attack elves,” or “I will attack only those who attacked me first.” The terms of the contract must be simple enough for the creature to comprehend and spoken in a language it understands. This acts as a lesser geas spell, except without a limit to how many Hit Dice the target can have. A successful DC 19 Will save negates this effect.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a lesser geas on an attacker after a critical hit or sneak attack (Will DC 19); its +3 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Advocate's Armor",
+    "price": 33160,
+    "expect": {
+     "ac": 15
+    }
+   }
+  ]
+ },
+ "Alchemist's Suit": {
+  "data": {
+   "base": "item/armor/quilted-cloth",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Alchemist's Suit",
+     "description": "This bizarre +1 quilted cloth armor holds eight small vials that can be filled with potions, poisons, or other alchemical substances, plus numerous decoys. If the wearer is struck by a bludgeoning attack or critical hit, is grappled, takes constrict damage, or is swallowed whole, the wearer can choose one vial to break as an immediate action that does not provoke an attack of opportunity. The wearer must choose himself or his attacker as the target of the vial’s contents, which immediately produce their effect. If the wearer is the target, the effect functions at half strength and for half the normal duration (minimum 1 round). For example, a potion of cure moderate wounds broken in this manner cures half as many hit points as normal. If the wearer’s opponent is the target, the wearer must attempt a touch attack against the opponent to apply the effect. If the attack is successful, the opponent is affected as if struck by the vial’s contents. If the vial contains a substance that would harm the opponent only upon ingestion, the opponent can avoid being affected if she succeeds at a DC 15 Reflex save.",
+     "adjustments": {},
+     "descriptionOnly": "no path: eight vials broken on itself or its attacker (Reflex DC 15 against ingested ones); its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Alchemist's Suit",
+    "price": 30250,
+    "expect": {
+     "ac": 12
+    }
+   }
+  ]
+ },
+ "Armiger's Armor": {
+  "data": {
+   "base": "item/armor/full-plate",
+   "madeOf": "item/material/adamantine",
+   "enhancement": 1,
+   "abilities": [
+    "item/armor-ability/fortification"
+   ],
+   "features": [
+    {
+     "name": "Armiger's Armor",
+     "description": "This +1 adamantine light fortification full plate is crafted from tightly fitted smooth, dull plates trimmed in gold. As adamantine heavy armor, it grants its wearer DR 3/—. When the armor is not worn, a creature can touch the armor and speak a command word to cause the armor to leap up and fit itself to that creature. The armor is considered properly donned when put on in this way. The wearer can speak the command word to have the armor remove itself and, if not restrained, stack itself neatly nearby or arrange itself on an appropriate armor rack, if one is adjacent.",
+     "adjustments": {
+      "damageReduction.-": 3
+     },
+     "descriptionOnly": "donned and removed on command; its +1 is its enhancement bonus; its quality's grade as its page fixes it: {choice:grade}"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Armiger's Armor",
+    "price": 22500,
+    "choices": {
+     "grade": "light"
+    },
+    "expect": {
+     "ac": 20
+    }
+   }
+  ],
+  "choices": [
+   {
+    "id": "grade",
+    "kind": "text",
+    "label": "its grade, as its page fixes it",
+    "options": [
+     "light"
+    ]
+   }
+  ]
+ },
+ "Armor of the Sands": {
+  "data": {
+   "base": "item/armor/leather",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Armor of the Sands",
+     "description": "This +2 leather armor is made of camel hide and has been worn smooth as if blasted by sand. The wearer is protected from mundane extremes of cold and heat (as the endure elements spell), and can see normally in sandstorms, dust storms, and similar conditions. Once per day as a swift or immediate action, the wearer can briefly turn to sand when hit by an attack but before damage is determined. For the purposes of resolving the damage, the wearer is treated as an incorporeal creature. Only a single attack is affected by each use of this ability.",
+     "adjustments": {},
+     "descriptionOnly": "no path: endure elements; sees in sandstorms; incorporeal against one attack a day; its +2 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Armor of the Sands",
+    "price": 14160,
+    "expect": {
+     "ac": 14
+    }
+   }
+  ]
+ },
+ "Elephant Shield": {
+  "data": {
+   "base": "item/shield/madu-leather",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Elephant Shield",
+     "description": "This +2 leather madu is designed in the form of a bull elephant’s head, complete with imposing ivory tusks. The shield provides a +3 circumstance bonus on combat maneuver checks made to bull rush opponents. If used as a weapon, the elephant shield grants a +1 enhancement bonus on attack rolls and damage rolls and deals damage as if it were one size category larger than it is. Once per day, the bearer of the elephant shield can have the trunk of the shield lash out, allowing the wielder to attempt a grapple combat maneuver check against a foe as a swift action. This combat maneuver doesn’t provoke attacks of opportunity.",
+     "adjustments": {
+      "cmb[bull rush]": {
+       "value": 3,
+       "type": "circumstance"
+      },
+      "melee.@this.toHitBonus": {
+       "value": 1,
+       "type": "enhancement"
+      },
+      "melee.@this.damageBonus": {
+       "value": 1,
+       "type": "enhancement"
+      }
+     },
+     "descriptionOnly": "no path: its bash deals damage one size larger; a grapple as a swift action once a day; its +2 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Elephant Shield",
+    "price": 21340,
+    "expect": {
+     "ac": 13
+    }
+   }
+  ]
+ },
+ "Gelugon Armor": {
+  "data": {
+   "base": "item/armor/full-plate",
+   "enhancement": 4,
+   "features": [
+    {
+     "name": "Gelugon Armor",
+     "description": "This +4 full plate is fashioned to make the wearer appear to be an ice devil, complete with insectile eyes. Frosty blue energy emanates from the armor’s joints, and the helm’s eyes intermittently surge with diabolical power. The armor has a long, spearlike tail that can be used to make a single primary natural attack per round as a standard action if the wearer makes no other attacks. This tail attack deals 1d10 points of damage plus 2d6 points of cold damage for a Medium wearer. The tail can also be used to make attacks of opportunity that count against the wearer’s maximum number of attacks of opportunity per round.",
+     "adjustments": {
+      "melee": [
+       {
+        "type": "natural",
+        "name": "Tail",
+        "damage": "1d10",
+        "damageType": [
+         "P"
+        ],
+        "toHitAbility": "str",
+        "damageAbility": "str",
+        "damageDice": "2d6 cold"
+       }
+      ]
+     },
+     "descriptionOnly": "its tail a single primary attack as a standard action with no other attacks, or attacks of opportunity; its +4 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Gelugon Armor",
+    "price": 117650,
+    "expect": {
+     "ac": 23
+    }
+   }
+  ]
+ },
+ "Shield of the Mazeborn": {
+  "data": {
+   "base": "item/shield/heavy-steel",
+   "enhancement": 1,
+   "abilities": [
+    "item/armor-ability/bashing"
+   ],
+   "features": [
+    {
+     "name": "Shield of the Mazeborn",
+     "description": "This +1 bashing heavy steel shield resembles a bull’s head with a complex, maze-like rune inscribed on the creature’s forehead. In addition to the shield’s bashing ability, the shield allows the wielder to use know direction at will and find the path once per week. As long as the shield is equipped, it also grants the wearer immunity to the maze spell.",
+     "adjustments": {
+      "immunities": [
+       "maze"
+      ]
+     },
+     "descriptionOnly": "find the path once a week; its +1 is its enhancement bonus",
+     "sla": {
+      "spells": [
+       {
+        "name": "Know Direction"
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 5
+     }
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Shield of the Mazeborn",
+    "price": 18170,
+    "expect": {
+     "ac": 13
+    }
+   }
+  ]
+ },
+ "Spellbane Shield": {
+  "data": {
+   "base": "item/shield/tower",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Spellbane Shield",
+     "description": "This massive iron-covered +2 tower shield grants the wielder a +3 resistance bonus on saving throws against spells, spelllike abilities and supernatural abilities, and reduces hit point damage taken from such sources by 10 points.",
+     "adjustments": {
+      "savingThrowBonus[spells]": {
+       "value": 3,
+       "type": "resistance"
+      },
+      "savingThrowBonus[spell-like abilities]": {
+       "value": 3,
+       "type": "resistance"
+      },
+      "savingThrowBonus[supernatural abilities]": {
+       "value": 3,
+       "type": "resistance"
+      }
+     },
+     "descriptionOnly": "no path: 10 points less hit point damage from spells, spell-like and supernatural abilities; its +2 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Spellbane Shield",
+    "price": 79180,
+    "expect": {
+     "ac": 16
+    }
+   }
+  ]
+ },
+ "Wizard's Mail": {
+  "data": {
+   "base": "item/armor/leather",
+   "enhancement": 4,
+   "abilities": [
+    "item/armor-ability/slick-greater"
+   ],
+   "features": [
+    {
+     "name": "Wizard's Mail",
+     "description": "This chain armor is so fine it offers protection only because it’s enchanted and made of mithral. It acts as a suit of +4 greater slick leather armor. It has a maximum Dexterity bonus to AC of +8 and imposes no chance of arcane spell failure.",
+     "adjustments": {
+      "maxDexBonus": {
+       "value": 2,
+       "mode": "raise"
+      },
+      "arcaneSpellFailureChance": -10
+     },
+     "descriptionOnly": "max Dex +8 (leather's +6 raised by 2), no arcane spell failure (leather's 10% taken off); fine mithral chain; its +4 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Wizard's Mail",
+    "price": 52100,
+    "expect": {
+     "ac": 16,
+     "maxDexBonus": 8,
+     "arcaneSpellFailureChance": 0
+    }
+   }
+  ]
+ },
+ "Writhing Armor": {
+  "data": {
+   "base": "item/armor/silken-ceremonial",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Writhing Armor",
+     "description": "This elaborate +2 silken ceremonial armor is made of layers of silken braids and is often worn by diplomats and royalty when more drab or utilitarian armor is socially inappropriate. The wearer of writhing armor can cause it to unravel long braids of silk that twist and lash out of their own accord. The wearer can use one such braid to make attacks as a +1 whip. The constant writhing of the braids also grants the wearer a +4 dodge bonus to AC for 1 round when taking the withdraw action as a full-round action.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a braid attacks as a +1 whip; +4 dodge bonus for 1 round on a withdraw; its +2 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Writhing Armor",
+    "price": 9480,
+    "expect": {
+     "ac": 13
+    }
+   }
+  ]
+ }
+}

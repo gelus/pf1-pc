@@ -1,0 +1,148 @@
+{
+ "id": "item/specific-armor/forgefathers-half-plate",
+ "kind": "item",
+ "name": "Forgefather's Half-Plate",
+ "source": {
+  "book": "inner-sea-gods",
+  "page": "251",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Forgefather's%20Half-Plate"
+ },
+ "cites": [
+  "advanced-players-guide",
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Forgefather's Half-Plate**\n\n**Source** Inner Sea Gods pg. 251\n**Aura** faint abjuration, divination, evocation, and transmutation **CL** 3rd\n**Slot** armor; **Price** 4,180 gp; **Weight** 50 lbs.\n**Description**\nThis +1 half-plate is usually sized for a dwarf and decorated with one or more sacred hammer symbols of Torag. Once per day, the wearer may use mending, protection from evil, and spark. Once per day as a full-round action, the wearer can attempt a Knowledge check (with a +10 bonus) to identify a creature he is currently in combat with, even if he possesses no ranks in the appropriate Knowledge skill.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, know the enemy, mending, protection from evil, spark; **Price** 2,465 gp\n",
+ "facts": {
+  "aura": "faint abjuration, divination, evocation, and transmutation",
+  "cl": "3rd",
+  "slot": "armor",
+  "price": "4,180 gp",
+  "weight": "50 lbs.",
+  "requirements": "Craft Magic Arms and Armor, know the enemy, mending, protection from evil, spark",
+  "cost": "2,465 gp"
+ },
+ "examples": [
+  {
+   "name": "Forgefather's Half-Plate",
+   "price": 4180,
+   "expect": {
+    "ac": 19
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 4180,
+  "weight": 50,
+  "slot": "armor",
+  "casterLevel": 3,
+  "aura": "faint abjuration, divination, evocation, and transmutation",
+  "base": "item/armor/half-plate",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Forgefather's Half-Plate",
+    "description": "This +1 half-plate is usually sized for a dwarf and decorated with one or more sacred hammer symbols of Torag. Once per day, the wearer may use mending, protection from evil, and spark. Once per day as a full-round action, the wearer can attempt a Knowledge check (with a +10 bonus) to identify a creature he is currently in combat with, even if he possesses no ranks in the appropriate Knowledge skill.",
+    "adjustments": {
+     "spellLikeAbilities.forgefather's half-plate": {
+      "name": "Forgefather's Half-Plate",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Mending",
+          "school": "transmutation",
+          "castingTime": "10 minutes",
+          "components": [
+           "V",
+           "S"
+          ],
+          "range": "10 ft.",
+          "target": "one object up to 1 lb./level",
+          "duration": "instantaneous",
+          "savingThrow": "Will negates (harmless, object)",
+          "spellResistance": true,
+          "description": "This spell repairs damaged objects, restoring 1d4 hit points to the object. If the object has the broken condition, this condition is removed if the object is restored to at least half its original hit points. All of the pieces of an object must be present for this spell to function. Magic items can be repaired by this spell, but you must have a caster level equal to or higher than that of the object. Magic items that are destroyed (at 0 hit points or less) can be repaired with this spell, but this spell does not restore their magic abilities. This spell does not affect creatures (including constructs). This spell has no effect on objects that have been warped or otherwise transmuted, but it can still repair damage done to such items.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         },
+         {
+          "name": "Spark",
+          "school": "evocation",
+          "descriptors": [
+           "fire"
+          ],
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S"
+          ],
+          "range": "close (25 ft. + 5 ft./2 levels)",
+          "target": "one Fine object",
+          "duration": "instantaneous",
+          "savingThrow": "Fortitude negates (object)",
+          "spellResistance": true,
+          "description": "You can make an unattended Fine flammable object catch on fire. This works as if you were using flint and steel except that you can use spark in any sort of weather and it takes much less time to actually ignite an object.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Protection from Evil",
+          "school": "abjuration",
+          "descriptors": [
+           "good"
+          ],
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "M/DF"
+          ],
+          "range": "touch",
+          "target": "creature touched",
+          "duration": "1 min./level (D)",
+          "savingThrow": "Will negates (harmless)",
+          "spellResistance": false,
+          "description": "This spell wards a creature from attacks by evil creatures, from mental control, and from summoned creatures. It creates a magical barrier around the subject at a distance of 1 foot. The barrier moves with the subject and has three major effects.\n\nFirst, the subject gains a +2 deflection bonus to AC and a +2 resistance bonus on saves. Both these bonuses apply against attacks made or effects created by evil creatures.\n\nSecond, the subject immediately receives another saving throw (if one was allowed to begin with) against any spells or effects that possess or exercise mental control over the creature (including enchantment [charm] effects and enchantment [compulsion] effects, such as charm person, command, and dominate person). This saving throw is made with a +2 morale bonus, using the same DC as the original effect. If successful, such effects are suppressed for the duration of this spell. The effects resume when the duration of this spell expires. While under the effects of this spell, the target is immune to any new attempts to possess or exercise mental control over the target. This spell does not expel a controlling life force (such as a ghost or spellcaster using magic jar), but it does prevent them from controlling the target. This second effect only functions against spells and effects created by evil creatures or objects, subject to GM discretion.\n\nThird, the spell prevents bodily contact by evil summoned creatures. This causes the natural weapon attacks of such creatures to fail and the creatures to recoil if such attacks require touching the warded creature. Summoned creatures that are not evil are immune to this effect. The protection against contact by summoned creatures ends if the warded creature makes an attack against or tries to force the barrier against the blocked creature. Spell resistance can allow a creature to overcome this protection and touch the warded creature.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.forgefather's half-plate.casterLevel": 3
+    },
+    "descriptionOnly": "no path: a Knowledge check at +10 to identify a creature once a day; its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

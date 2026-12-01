@@ -1,0 +1,89 @@
+{
+ "Spiteful Shield": {
+  "data": {
+   "base": "item/shield/heavy-steel",
+   "enhancement": 2,
+   "abilities": [
+    "item/armor-ability/mirrored"
+   ],
+   "features": [
+    {
+     "name": "Spiteful Shield",
+     "description": "This +2 mirrored heavy steel shield is infused with the spite of divs, allowing its bearer to terrify and disgust foes with twisted reflections of themselves. As a move action up to three times per day, the wielder can show an adjacent creature its reflection in the shield’s mirrored surface. As the creature looks at its mirror image, the image changes to show the creature hideously warped, covered with plague sores, or otherwise twisted. The creature must succeed at a DC 16 Will save or become shaken and sickened for 2d4 rounds. This is a mind-affecting fear effect, and it can be avoided as though it were a gaze attack.",
+     "adjustments": {
+      "specialAttack": {
+       "name": "Spiteful Shield (reflection)",
+       "description": "Spiteful Shield (reflection)",
+       "adjustments": {},
+       "charges": {
+        "total": 3,
+        "current": 3,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: a creature shown its reflection is shaken and sickened (Will DC 16); its +2 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Spiteful Shield",
+    "price": 14170,
+    "expect": {
+     "ac": 14
+    }
+   }
+  ]
+ },
+ "Thanatotic Plate": {
+  "data": {
+   "base": "item/armor/full-plate",
+   "enhancement": 3,
+   "abilities": [
+    "item/armor-ability/unrighteous"
+   ],
+   "features": [
+    {
+     "name": "Thanatotic Plate",
+     "description": "This jet-black +3 unrighteous full plate is made in the image of the armor worn by thanatotic titans and grants the wearer a fragment of their immense power. The wearer of thanatotic plate gains SR 21 against divine spells. In addition, the wearer can speak a command word to gain the benefits of air walk, break enchantment, or spell turning once per day each. Once per week, the wearer can use greater planar ally to call upon a tarry demodand.\n\nA newly created set of thanatotic plate always includes a thanatotic visage; this is included in the price and weight. A set of thanatotic plate missing its visage has its price reduced by that of the visage.\n\nA nonevil character who dons thanatotic plate immediately gains 4 negative levels; these negative levels can’t be removed or ignored, but they disappear when the armor is removed.",
+     "adjustments": {
+      "spellResistance[divine spells]": 21
+     },
+     "descriptionOnly": "no path: greater planar ally once a week; 4 negative levels on a nonevil wearer; its visage's price; its +3 is its enhancement bonus",
+     "sla": {
+      "spells": [
+       {
+        "name": "Air Walk",
+        "uses": 1
+       },
+       {
+        "name": "Break Enchantment",
+        "uses": 1
+       },
+       {
+        "name": "Spell Turning",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 15
+     }
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Thanatotic Plate",
+    "price": 141240,
+    "expect": {
+     "ac": 22
+    }
+   }
+  ]
+ },
+ "Thanatotic Visage": {
+  "skip": "a helm worn with thanatotic plate (head slot), no armor or shield a specific armor is built on"
+ }
+}

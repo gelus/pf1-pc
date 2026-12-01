@@ -1,0 +1,84 @@
+{
+ "id": "item/specific-armor/phoenix-armor",
+ "kind": "item",
+ "name": "Phoenix Armor",
+ "source": {
+  "book": "champions-of-purity",
+  "page": "31",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Phoenix%20Armor"
+ },
+ "schemaVersion": 1,
+ "text": "**Phoenix Armor**\n\n**Source** Champions of Purity pg. 31\n**Aura** moderate evocation and transmutation **CL** 9th\n**Slot** armor; **Price** 36,130 gp; **Weight** 50 lbs.\n**Description**\nThis brilliant golden +2 fire resistant full plate is decorated\nwith an ornate feather motif curling across its surface and\nseems to radiate warmth. Once per day, the wearer can\ninvoke the name of the phoenix that blessed the armor and\nbring the might of that phoenix against the wearer’s foe.\nActivating the armor causes it to ignite, wreathing the wearer\nin red-gold flames as if under the effects of fire shield. In\naddition, great golden wings unfold out of the back of the\narmor, allowing the wearer to fly as per the spell. Both of\nthese effects last for 9 rounds.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, fire shield, fly; **Price** 18,890 gp\n",
+ "facts": {
+  "aura": "moderate evocation and transmutation",
+  "cl": "9th",
+  "slot": "armor",
+  "price": "36,130 gp",
+  "weight": "50 lbs.",
+  "requirements": "Craft Magic Arms and Armor, fire shield, fly",
+  "cost": "18,890 gp"
+ },
+ "choices": [
+  {
+   "id": "energy",
+   "kind": "energy",
+   "label": "its energy, as its page fixes it",
+   "options": [
+    "fire"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "name": "Phoenix Armor",
+   "price": 36130,
+   "choices": {
+    "energy": "fire"
+   },
+   "expect": {
+    "ac": 21,
+    "energyResistance.fire": 10
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 36130,
+  "weight": 50,
+  "slot": "armor",
+  "casterLevel": 9,
+  "aura": "moderate evocation and transmutation",
+  "base": "item/armor/full-plate",
+  "enhancement": 2,
+  "abilities": [
+   "item/armor-ability/energy-resistance"
+  ],
+  "features": [
+   {
+    "name": "Phoenix Armor",
+    "description": "This brilliant golden +2 fire resistant full plate is decorated\nwith an ornate feather motif curling across its surface and\nseems to radiate warmth. Once per day, the wearer can\ninvoke the name of the phoenix that blessed the armor and\nbring the might of that phoenix against the wearer’s foe.\nActivating the armor causes it to ignite, wreathing the wearer\nin red-gold flames as if under the effects of fire shield. In\naddition, great golden wings unfold out of the back of the\narmor, allowing the wearer to fly as per the spell. Both of\nthese effects last for 9 rounds.",
+    "adjustments": {
+     "specialQuality": {
+      "name": "Phoenix Armor (wings)",
+      "description": "fire shield and fly for 9 rounds",
+      "active": false,
+      "adjustments": {
+       "speed.fly": {
+        "value": 60,
+        "mode": "set"
+       },
+       "flyManeuverability": "good"
+      },
+      "charges": {
+       "total": 1,
+       "current": 1,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    },
+    "descriptionOnly": "its fire shield and fly (as the spell: fly 60 feet, good maneuverability) once a day for 9 rounds; fire shield's damage to attackers has no path; its +2 is its enhancement bonus; its quality's energy as its page fixes it: {choice:energy}"
+   }
+  ]
+ }
+}

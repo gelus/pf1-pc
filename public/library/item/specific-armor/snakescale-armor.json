@@ -1,0 +1,66 @@
+{
+ "id": "item/specific-armor/snakescale-armor",
+ "kind": "item",
+ "name": "Snakescale Armor",
+ "source": {
+  "book": "pathfinder-42-sanctum-of-the-serpent-god",
+  "page": "39",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Snakescale%20Armor"
+ },
+ "schemaVersion": 1,
+ "text": "**Snakescale Armor**\n\n**Source** Pathfinder #42: Sanctum of the Serpent God pg. 39\n**Aura** faint illusion **CL** 5th\n**Slot** armor; **Price** 8,900 gp; **Weight** 20 lbs.\n**Description**\nThis +1 scale mail is made from hardened, reinforced snakeskin scales. The armor has an arcane spell failure chance of 15%, a maximum Dexterity bonus of +5, and a –2 armor check penalty. It also grants its wearer a +5 competence bonus on Climb and Stealth checks. Snakescale armor is considered light armor.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, invisibility, silence, spider climb; **Price** 4,450 gp\n",
+ "facts": {
+  "aura": "faint illusion",
+  "cl": "5th",
+  "slot": "armor",
+  "price": "8,900 gp",
+  "weight": "20 lbs.",
+  "requirements": "Craft Magic Arms and Armor, invisibility, silence, spider climb",
+  "cost": "4,450 gp"
+ },
+ "examples": [
+  {
+   "name": "Snakescale Armor",
+   "price": 8900,
+   "expect": {
+    "ac": 16,
+    "arcaneSpellFailureChance": 15,
+    "maxDexBonus": 5,
+    "armorCheckPenalty": -2
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 8900,
+  "weight": 20,
+  "slot": "armor",
+  "casterLevel": 5,
+  "aura": "faint illusion",
+  "base": "item/armor/scale-mail",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Snakescale Armor",
+    "description": "This +1 scale mail is made from hardened, reinforced snakeskin scales. The armor has an arcane spell failure chance of 15%, a maximum Dexterity bonus of +5, and a –2 armor check penalty. It also grants its wearer a +5 competence bonus on Climb and Stealth checks. Snakescale armor is considered light armor.",
+    "adjustments": {
+     "arcaneSpellFailureChance": -10,
+     "maxDexBonus": {
+      "value": 2,
+      "mode": "raise"
+     },
+     "armorCheckPenalty": 1,
+     "skills.climb.value": {
+      "value": 5,
+      "type": "competence"
+     },
+     "skills.stealth.value": {
+      "value": 5,
+      "type": "competence"
+     }
+    },
+    "descriptionOnly": "arcane spell failure 15% (25% less 10), max Dex +5 (+3 raised by 2), armor check penalty –2 (–4 with masterwork's +1, +1 more); treated as light armor, which no path holds; its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

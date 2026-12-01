@@ -1,0 +1,115 @@
+{
+ "id": "item/specific-armor/pallid-chain",
+ "kind": "item",
+ "name": "Pallid Chain",
+ "source": {
+  "book": "inner-sea-gods",
+  "page": "252",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Pallid%20Chain"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Pallid Chain**\n\n**Source** Inner Sea Gods pg. 252\n**Aura** faint necromancy **CL** 3rd\n**Slot** armor; **Price** 3,300 gp; **Weight** 40 lbs.\n**Description**\nThe links of this +1 chainmail are a dull, sickly white color that resembles old bone, and the suit’s gauntlets are tipped with silver-black finger spikes. Once per day as a standard action, the wearer can ask one question of an undead creature or a destroyed undead creature’s corpse, as if using speak with dead, except the target can only answer questions that pertain to events that occurred after it became undead.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, speak with dead; **Price** 1,800 gp\n",
+ "facts": {
+  "aura": "faint necromancy",
+  "cl": "3rd",
+  "slot": "armor",
+  "price": "3,300 gp",
+  "weight": "40 lbs.",
+  "requirements": "Craft Magic Arms and Armor, speak with dead",
+  "cost": "1,800 gp"
+ },
+ "examples": [
+  {
+   "name": "Pallid Chain",
+   "price": 3300,
+   "expect": {
+    "ac": 17
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 3300,
+  "weight": 40,
+  "slot": "armor",
+  "casterLevel": 3,
+  "aura": "faint necromancy",
+  "base": "item/armor/chainmail",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Pallid Chain",
+    "description": "The links of this +1 chainmail are a dull, sickly white color that resembles old bone, and the suit’s gauntlets are tipped with silver-black finger spikes. Once per day as a standard action, the wearer can ask one question of an undead creature or a destroyed undead creature’s corpse, as if using speak with dead, except the target can only answer questions that pertain to events that occurred after it became undead.",
+    "adjustments": {
+     "spellLikeAbilities.pallid chain": {
+      "name": "Pallid Chain",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Speak with Dead",
+          "school": "necromancy",
+          "descriptors": [
+           "language-dependent"
+          ],
+          "castingTime": "10 minutes",
+          "components": [
+           "V",
+           "S",
+           "DF"
+          ],
+          "range": "10 ft.",
+          "target": "one dead creature",
+          "duration": "1 min./level",
+          "savingThrow": "Will negates",
+          "spellResistance": false,
+          "description": "You grant the semblance of life to a corpse, allowing it to answer questions. You may ask one question per two caster levels. The corpse's knowledge is limited to what it knew during life, including the languages it spoke. Answers are brief, cryptic, or repetitive, especially if the creature would have opposed you in life.\n\nIf the dead creature's alignment was different from yours, the corpse gets a Will save to resist the spell as if it were alive. If successful, the corpse can refuse to answer your questions or attempt to deceive you, using Bluff. The soul can only speak about what it knew in life. It cannot answer any questions that pertain to events that occurred after its death.\n\nIf the corpse has been subject to speak with dead within the past week, the new spell fails. You can cast this spell on a corpse that has been deceased for any amount of time, but the body must be mostly intact to be able to respond. A damaged corpse may be able to give partial answers or partially correct answers, but it must at least have a mouth in order to speak at all. This spell does not affect a corpse that has been turned into an undead creature.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.pallid chain.casterLevel": 3
+    },
+    "descriptionOnly": "one question of an undead or its corpse, of what happened since it became undead; its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

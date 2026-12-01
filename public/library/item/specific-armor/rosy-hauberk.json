@@ -1,0 +1,122 @@
+{
+ "id": "item/specific-armor/rosy-hauberk",
+ "kind": "item",
+ "name": "Rosy Hauberk",
+ "source": {
+  "book": "inner-sea-gods",
+  "page": "253",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Rosy%20Hauberk"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Rosy Hauberk**\n\n**Source** Inner Sea Gods pg. 253\n**Aura** faint conjuration and transmutation **CL** 3rd\n**Slot** armor; **Price** 3,035 gp; **Weight** 25 lbs.\n**Description**\nThis metallic +1 chain shirt is woven with the petals, buds, and stalks of numerous kinds of beautiful flowers, and the garment is so finely cut that it makes even unsightly wearers appear to have flattering proportions. The wearer can use aspect of the nightingale and summon instrument each once per day.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, aspect of the nightingale, summon instrument; **Price** 1,965 gp\n",
+ "facts": {
+  "aura": "faint conjuration and transmutation",
+  "cl": "3rd",
+  "slot": "armor",
+  "price": "3,035 gp",
+  "weight": "25 lbs.",
+  "requirements": "Craft Magic Arms and Armor, aspect of the nightingale, summon instrument",
+  "cost": "1,965 gp"
+ },
+ "examples": [
+  {
+   "name": "Rosy Hauberk",
+   "price": 3035,
+   "expect": {
+    "ac": 15
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 3035,
+  "weight": 25,
+  "slot": "armor",
+  "casterLevel": 3,
+  "aura": "faint conjuration and transmutation",
+  "base": "item/armor/chain-shirt",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Rosy Hauberk",
+    "description": "This metallic +1 chain shirt is woven with the petals, buds, and stalks of numerous kinds of beautiful flowers, and the garment is so finely cut that it makes even unsightly wearers appear to have flattering proportions. The wearer can use aspect of the nightingale and summon instrument each once per day.",
+    "adjustments": {
+     "spellLikeAbilities.rosy hauberk": {
+      "name": "Rosy Hauberk",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Summon Instrument",
+          "school": "conjuration",
+          "subSchool": "summoning",
+          "castingTime": "1 round",
+          "components": [
+           "V",
+           "S"
+          ],
+          "range": "0 ft.",
+          "target": "one summoned handheld musical instrument",
+          "duration": "1 min./level (D)",
+          "savingThrow": "none",
+          "spellResistance": false,
+          "description": "This spell summons one handheld musical instrument of your choice. This instrument appears in your hands or at your feet (your choice). The instrument is typical for its type. Only one instrument appears per casting, and it will play only for you. You can't summon an instrument too large to be held in two hands. The summoned instrument disappears at the end of this spell.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Aspect of the Nightingale",
+          "school": "transmutation",
+          "subSchool": "polymorph",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "DF"
+          ],
+          "range": "personal",
+          "target": "you",
+          "duration": "1 minute/level",
+          "savingThrow": "none",
+          "spellResistance": false,
+          "description": "You take on an aspect of a nightingale. Your voice becomes clear and pleasant. You gain a +2 competence bonus on Perform (sing) checks and a +2 competence bonus on Diplomacy checks. Once per minute, if you are subject to a charm effect that allows a saving throw, you may roll twice and take the more favorable result.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.rosy hauberk.casterLevel": 3
+    },
+    "descriptionOnly": "its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

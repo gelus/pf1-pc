@@ -1,0 +1,61 @@
+{
+ "id": "item/specific-armor/howling-skull-armor",
+ "kind": "item",
+ "name": "Howling Skull Armor",
+ "source": {
+  "book": "pathfinder-59-the-price-of-infamy",
+  "page": "60",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Howling%20Skull%20Armor"
+ },
+ "schemaVersion": 1,
+ "text": "**Howling Skull Armor**\n\n**Source** Pathfinder #59: The Price of Infamy pg. 60\n**Aura** moderate necromancy **CL** 7th\n**Slot** armor; **Price** 20,375 gp; **Weight** 20 lbs.\n**Description**\nThis suit of +3 studded leather armor is decorated with metal skulls. Once per day as a standard action, the wearer can command the skulls to unleash a cacophonous chorus of howls, causing all creatures within a 30-foot spread to make a DC 16 Will save to avoid becoming frightened for 1d4 rounds. The wearer can choose up to three targets (plus himself) in the area of effect to be exempt from the effect. The wearer of a suit of howling skull armor gains a +4 bonus on all saving throws against fear effects. Each time the wearer of howling skull armor succeeds at a saving throw against a fear effect created by someone other than himself, he gains a +2 bonus on Will saves for 1 round.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, fear; **Price** 10,275 gp\n",
+ "facts": {
+  "aura": "moderate necromancy",
+  "cl": "7th",
+  "slot": "armor",
+  "price": "20,375 gp",
+  "weight": "20 lbs.",
+  "requirements": "Craft Magic Arms and Armor, fear",
+  "cost": "10,275 gp"
+ },
+ "examples": [
+  {
+   "name": "Howling Skull Armor",
+   "price": 20375,
+   "expect": {
+    "ac": 16
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 20375,
+  "weight": 20,
+  "slot": "armor",
+  "casterLevel": 7,
+  "aura": "moderate necromancy",
+  "base": "item/armor/studded-leather",
+  "enhancement": 3,
+  "features": [
+   {
+    "name": "Howling Skull Armor",
+    "description": "This suit of +3 studded leather armor is decorated with metal skulls. Once per day as a standard action, the wearer can command the skulls to unleash a cacophonous chorus of howls, causing all creatures within a 30-foot spread to make a DC 16 Will save to avoid becoming frightened for 1d4 rounds. The wearer can choose up to three targets (plus himself) in the area of effect to be exempt from the effect. The wearer of a suit of howling skull armor gains a +4 bonus on all saving throws against fear effects. Each time the wearer of howling skull armor succeeds at a saving throw against a fear effect created by someone other than himself, he gains a +2 bonus on Will saves for 1 round.",
+    "adjustments": {
+     "savingThrowBonus[fear]": 4,
+     "specialAttack": {
+      "name": "Howling Skull Armor (howl)",
+      "description": "Howling Skull Armor (howl)",
+      "adjustments": {},
+      "charges": {
+       "total": 1,
+       "current": 1,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    },
+    "descriptionOnly": "no path: its howl frightens (Will DC 16); +2 on Will saves for 1 round after a save against another's fear; its +3 is its enhancement bonus"
+   }
+  ]
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "Akhentepi's Armor": {
+  "data": {
+   "base": "item/armor/padded",
+   "enhancement": 1,
+   "abilities": [
+    "item/armor-ability/stanching"
+   ],
+   "features": [
+    {
+     "name": "Akhentepi's Armor",
+     "description": "This suit of +1 stanching padded armor is of traditional Osirian design, consisting of a quilted cuirass of lightweight, breathable linen; a linen kilt; and a teardrop-shaped groin guard of stiffened linen. Besides its anti-bleeding properties, Akhentepi’s armor grants its wearer a sense of impending danger. Once per day as a free action when the wearer attempts an initiative check, the wearer can add a +3 insight bonus on that initiative check.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Akhentepi's Armor (danger sense)",
+       "description": "+3 insight on an initiative check",
+       "active": false,
+       "adjustments": {
+        "init": {
+         "value": 3,
+         "type": "insight"
+        }
+       },
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Akhentepi's Armor",
+    "price": 5235,
+    "expect": {
+     "ac": 12
+    }
+   }
+  ]
+ },
+ "Scarab Shield": {
+  "data": {
+   "base": "item/shield/light-steel",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Scarab Shield",
+     "description": "This +1 light steel shield is fashioned in the shape of a scarab beetle—a creature that functions as a psychopomp for Pharasma, guiding the souls of the departed into the afterlife. Scarab shields are especially favored by archaeologists and tomb raiders for the protection they grant against guardians and vermin frequently found in ancient ruins and forgotten tombs.\n\nOnce per day on command, a scarab shield grants its wielder a +2 sacred bonus on saving throws against fear and death effects for 3 minutes. At any time while this bonus is in effect, the wielder can end the effect as a swift action for a burst of healing energy. The wielder loses the saving throw bonus, but is healed of 1d8+3 points of damage.\n\nIn addition, a scarab shield can protect its wielder from swarms. If a mindless swarm attempts to enter the wielder’s space, the swarm must attempt a DC 11 Will save. If the save succeeds, the swarm can enter the wielder’s space and attack the wielder normally. If the save fails, the swarm instinctively avoids the space occupied by the wielder, completely ignoring the wielder for 3 rounds. This effect ends if the wielder makes any attacks, but the wielder may use non-attack spells or otherwise act without ending the effect. This ability functions once per day.",
+     "adjustments": {
+      "defensiveAbilities": {
+       "name": "Scarab Shield (ward)",
+       "description": "+2 sacred on saves against fear and death effects for 3 minutes",
+       "active": false,
+       "adjustments": {
+        "savingThrowBonus[fear]": {
+         "value": 2,
+         "type": "sacred"
+        },
+        "savingThrowBonus[death effects]": {
+         "value": 2,
+         "type": "sacred"
+        }
+       },
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: 1d8+3 healing on ending it; a mindless swarm avoids the wielder (Will DC 11); its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Scarab Shield",
+    "price": 4399,
+    "expect": {
+     "ac": 12
+    }
+   }
+  ]
+ }
+}

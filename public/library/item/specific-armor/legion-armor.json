@@ -1,0 +1,122 @@
+{
+ "id": "item/specific-armor/legion-armor",
+ "kind": "item",
+ "name": "Legion Armor",
+ "source": {
+  "book": "armor-masters-handbook",
+  "page": "29",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Legion%20Armor"
+ },
+ "cites": [
+  "advanced-players-guide"
+ ],
+ "schemaVersion": 1,
+ "text": "**Legion Armor**\n\n**Source** Armor Master's Handbook pg. 29\n**Aura** moderate evocation **CL** 7th\n**Slot** armor; **Price** 13,400 gp; **Weight** 35 lbs.\n**Description**\nThis gilded suit of +2 banded mail is decorated with images of celestial beings holding their weapons high. Legion armor is typically worn by high-ranking angels and archons directly combating the forces of evil on the Material Plane.\n\nOnce per day as a standard action, the wearer of a suit of legion armor can cast the spell spiritual ally with a duration of 1 minute. This ally typically takes on the appearance of an imposing angelic warrior. At any time while the armor’s spiritual ally is conjured, the wearer of a suit of legion armor can dismiss the effect as a standard action, causing the spiritual ally to explode with a thunderous choir of voices and blaring trumpets. This effect causes each evil-aligned creatures within 100 feet to become shaken unless it succeeds at a DC 20 Will save.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, cause fear, spiritual ally; **Price** 6,900 gp\n",
+ "facts": {
+  "aura": "moderate evocation",
+  "cl": "7th",
+  "slot": "armor",
+  "price": "13,400 gp",
+  "weight": "35 lbs.",
+  "requirements": "Craft Magic Arms and Armor, cause fear, spiritual ally",
+  "cost": "6,900 gp"
+ },
+ "examples": [
+  {
+   "name": "Legion Armor",
+   "price": 13400,
+   "expect": {
+    "ac": 19
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 13400,
+  "weight": 35,
+  "slot": "armor",
+  "casterLevel": 7,
+  "aura": "moderate evocation",
+  "base": "item/armor/banded-mail",
+  "enhancement": 2,
+  "features": [
+   {
+    "name": "Legion Armor",
+    "description": "This gilded suit of +2 banded mail is decorated with images of celestial beings holding their weapons high. Legion armor is typically worn by high-ranking angels and archons directly combating the forces of evil on the Material Plane.\n\nOnce per day as a standard action, the wearer of a suit of legion armor can cast the spell spiritual ally with a duration of 1 minute. This ally typically takes on the appearance of an imposing angelic warrior. At any time while the armor’s spiritual ally is conjured, the wearer of a suit of legion armor can dismiss the effect as a standard action, causing the spiritual ally to explode with a thunderous choir of voices and blaring trumpets. This effect causes each evil-aligned creatures within 100 feet to become shaken unless it succeeds at a DC 20 Will save.",
+    "adjustments": {
+     "spellLikeAbilities.legion armor": {
+      "name": "Legion Armor",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Spiritual Ally",
+          "school": "evocation",
+          "descriptors": [
+           "force"
+          ],
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "DF"
+          ],
+          "range": "medium (100 ft. + 10 ft./level)",
+          "target": "spiritual ally of force",
+          "duration": "1 round/level (D)",
+          "savingThrow": "none",
+          "spellResistance": true,
+          "description": "An ally made of pure force appears in a single 5-foot square within range. The ally takes the form of a servant of your god. The spiritual ally occupies its space, though you and your allies can move through it, since it is your ally. The spiritual ally carries a single weapon, one favored by your deity (as for spiritual weapon), which has the same threat range and critical modifiers as a real weapon of its form. Each round on your turn, starting with the turn that you cast this spell, your spiritual ally can make an attack against a foe within its reach that you designate. The spiritual ally threatens adjacent squares and can flank and make attacks of opportunity as if it were a normal creature. The spiritual ally uses your base attack bonus (gaining extra attacks if your base attack bonus is high enough) plus your Wisdom bonus when it makes a melee attack. When the spiritual ally hits, it deals 1d10 points of force damage + 1 point of damage per 3 caster levels (maximum +5 at 15th level). It strikes as a spell, not a weapon, so it bypasses DR and can affect incorporeal creatures.\n\nEach round after the first, you can move the spiritual ally as a swift action. It has a speed of 30 feet, and a fly speed of 30 feet (perfect maneuverability). Being a construct of force, the spiritual ally cannot be harmed by any physical attacks, but dispel magic, disintegrate, a sphere of annihilation, or a rod of cancellation affects it. A spiritual ally’s AC against touch attacks is 10. \n\nIf an attacked creature has spell resistance, you make a caster level check (1d20 + caster level) against that spell resistance the first time the spiritual ally strikes it. If the ally is successfully resisted, the spell is dispelled. If not, the weapon has its normal full effect on that creature for the duration of the spell.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.legion armor.casterLevel": 7
+    },
+    "descriptionOnly": "no path: the ally's dismissal shakes evil creatures within 100 feet (Will DC 20); its +2 is its enhancement bonus"
+   }
+  ]
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "id": "item/specific-armor/hide-of-the-dragonrider",
+ "kind": "item",
+ "name": "Hide of the Dragonrider",
+ "source": {
+  "book": "pathfinder-70-the-frozen-stars",
+  "page": "63",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Hide%20of%20the%20Dragonrider"
+ },
+ "schemaVersion": 1,
+ "text": "**Hide of the Dragonrider**\n\n**Source** Pathfinder #70: The Frozen Stars pg. 63\n**Aura** moderate abjuration and enchantment **CL** 8th\n**Slot** armor; **Price** 18,480 gp; **Weight** 25 lbs.\n**Description**\nCrafted from the scaled hide of a black dragon and lined with wolliped fur for warmth, this suit of +1 bolstering (Ultimate Equipment) black dragonhide armor was designed to protect and aid dragonriders of the Dragon Legion in their battles against the evil dragons of the Drakelands. Hide of the dragonrider grants its wearer a +5 competence bonus on Ride checks, and the wearer does not take an armor penalty from the armor on Ride checks. In addition, when mounted, the wearer can transfer some or all of the armor’s armor bonus (including its enhancement bonus) to his mount as a bonus that stacks with all others. As a free action at the start of his turn, the wearer chooses how to allocate the armor’s armor bonus, and that allocation lasts until the wearer’s next turn. Once per day, the wearer can imbue hide of the dragonrider with resistance against one type of energy, as the energy resistance armor special ability. This resistance lasts for 10 minutes. Hide of the dragonrider functions as a cold weather outfit, granting its wearer a +5 circumstance bonus on Fortitude saves against the effects of cold weather.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, heroism, resist energy, shield or shield of faith, creator must have 5 ranks in the Ride skill; **Price** 9,405 gp\n",
+ "facts": {
+  "aura": "moderate abjuration and enchantment",
+  "cl": "8th",
+  "slot": "armor",
+  "price": "18,480 gp",
+  "weight": "25 lbs.",
+  "requirements": "Craft Magic Arms and Armor, heroism, resist energy, shield or shield of faith, creator must have 5 ranks in the Ride skill",
+  "cost": "9,405 gp"
+ },
+ "examples": [
+  {
+   "name": "Hide of the Dragonrider",
+   "price": 18480,
+   "expect": {
+    "ac": 15
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 18480,
+  "weight": 25,
+  "slot": "armor",
+  "casterLevel": 8,
+  "aura": "moderate abjuration and enchantment",
+  "base": "item/armor/hide",
+  "madeOf": "item/material/dragonhide",
+  "enhancement": 1,
+  "abilities": [
+   "item/armor-ability/bolstering"
+  ],
+  "features": [
+   {
+    "name": "Hide of the Dragonrider",
+    "description": "Crafted from the scaled hide of a black dragon and lined with wolliped fur for warmth, this suit of +1 bolstering (Ultimate Equipment) black dragonhide armor was designed to protect and aid dragonriders of the Dragon Legion in their battles against the evil dragons of the Drakelands. Hide of the dragonrider grants its wearer a +5 competence bonus on Ride checks, and the wearer does not take an armor penalty from the armor on Ride checks. In addition, when mounted, the wearer can transfer some or all of the armor’s armor bonus (including its enhancement bonus) to his mount as a bonus that stacks with all others. As a free action at the start of his turn, the wearer chooses how to allocate the armor’s armor bonus, and that allocation lasts until the wearer’s next turn. Once per day, the wearer can imbue hide of the dragonrider with resistance against one type of energy, as the energy resistance armor special ability. This resistance lasts for 10 minutes. Hide of the dragonrider functions as a cold weather outfit, granting its wearer a +5 circumstance bonus on Fortitude saves against the effects of cold weather.",
+    "adjustments": {
+     "skills.ride.value": {
+      "value": 5,
+      "type": "competence"
+     },
+     "saves.fort[cold weather]": {
+      "value": 5,
+      "type": "circumstance"
+     }
+    },
+    "descriptionOnly": "no path: its check penalty waived on Ride (no path waives it for one skill); its armor bonus shared with a mount; energy resistance for 10 minutes once a day; its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

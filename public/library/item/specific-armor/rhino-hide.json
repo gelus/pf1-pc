@@ -1,0 +1,52 @@
+{
+ "id": "item/specific-armor/rhino-hide",
+ "kind": "item",
+ "name": "Rhino Hide",
+ "source": {
+  "book": "core-rulebook",
+  "page": "464",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Rhino%20Hide"
+ },
+ "schemaVersion": 1,
+ "text": "**Rhino Hide**\n\n**Source** Ultimate Equipment pg. 129, PRPG Core Rulebook pg. 464\n**Aura** moderate transmutation **CL** 9th\n**Slot** armor; **Price** 5,165 gp; **Weight** 25 lbs.\n**Description**\nThis +2 hide armor is made from rhinoceros hide. In addition to granting a +2 enhancement bonus to AC, it has a –1 armor check penalty and deals an additional 2d6 points of damage on any successful charge attack made by the wearer, including a mounted charge.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, bull’s strength; **Price** 2,665 gp\n",
+ "facts": {
+  "aura": "moderate transmutation",
+  "cl": "9th",
+  "slot": "armor",
+  "price": "5,165 gp",
+  "weight": "25 lbs.",
+  "requirements": "Craft Magic Arms and Armor, bull’s strength",
+  "cost": "2,665 gp"
+ },
+ "examples": [
+  {
+   "name": "Rhino Hide",
+   "price": 5165,
+   "expect": {
+    "ac": 16,
+    "armorCheckPenalty": -1
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 5165,
+  "weight": 25,
+  "slot": "armor",
+  "casterLevel": 9,
+  "aura": "moderate transmutation",
+  "base": "item/armor/hide",
+  "enhancement": 2,
+  "features": [
+   {
+    "name": "Rhino Hide",
+    "description": "This +2 hide armor is made from rhinoceros hide. In addition to granting a +2 enhancement bonus to AC, it has a –1 armor check penalty and deals an additional 2d6 points of damage on any successful charge attack made by the wearer, including a mounted charge.",
+    "adjustments": {
+     "armorCheckPenalty": 1,
+     "melee.*.damageDice[charge]": "2d6"
+    },
+    "descriptionOnly": "its armor check penalty of –1 (hide armor's –3, +1 masterwork, +1 more); 2d6 on a charge attack; its +2 is its enhancement bonus"
+   }
+  ]
+ }
+}

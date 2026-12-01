@@ -1,0 +1,64 @@
+{
+ "id": "item/specific-armor/clockwork-armor",
+ "kind": "item",
+ "name": "Clockwork Armor",
+ "source": {
+  "book": "armor-masters-handbook",
+  "page": "28",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Clockwork%20Armor"
+ },
+ "schemaVersion": 1,
+ "text": "**Clockwork Armor**\n\n**Source** Armor Master's Handbook pg. 28\n**Aura** moderate transmutation **CL** 11th\n**Slot** armor; **Price** 33,350 gp; **Weight** 60 lbs.\n**Description**\nThis suit of +2 field plate is composed of durable plates of steel layered over an intricate framework of gears, springs, and pistons that move with mechanical precision. A suit of clockwork armor requires a special winding key to function; this key is created as part of making a suit of clockwork armor.\n\nIn order to function, a suit of clockwork armor must be fully wound as a full-round action. Once fully wound, a suit of clockwork armor functions for 4 hours. If a suit of clockwork armor is not fully wound, its gears grind to a halt and it imposes double its normal armor check penalty and a –2 penalty to its wearer’s Strength and Dexterity scores. Donning or removing a suit of unwound clockwork armor requires 10 minutes.\n\nWhen fully wound, a suit of clockwork armor can be donned or removed as a full-round action that provokes attacks of opportunity. It grants the wearer a +4 temporary enhancement bonus to Strength and Constitution, and its weight does not count against the wearer’s total encumbrance. A single crossbow or firearm sized appropriately for the wearer can be added to the armor with a successful DC 20 Craft (armorer) check. Such a weapon can be fired once as a standard action by the wearer, then automatically reloads itself in 2d4 rounds, as long as the wearer has the appropriate ammunition in his gear.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, animate objects; **Price** 17,350 gp\n",
+ "facts": {
+  "aura": "moderate transmutation",
+  "cl": "11th",
+  "slot": "armor",
+  "price": "33,350 gp",
+  "weight": "60 lbs.",
+  "requirements": "Craft Magic Arms and Armor, animate objects",
+  "cost": "17,350 gp"
+ },
+ "examples": [
+  {
+   "name": "Clockwork Armor",
+   "price": 33350,
+   "expect": {
+    "ac": 19
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 33350,
+  "weight": 60,
+  "slot": "armor",
+  "casterLevel": 11,
+  "aura": "moderate transmutation",
+  "base": "item/armor/field-plate",
+  "enhancement": 2,
+  "features": [
+   {
+    "name": "Clockwork Armor",
+    "description": "This suit of +2 field plate is composed of durable plates of steel layered over an intricate framework of gears, springs, and pistons that move with mechanical precision. A suit of clockwork armor requires a special winding key to function; this key is created as part of making a suit of clockwork armor.\n\nIn order to function, a suit of clockwork armor must be fully wound as a full-round action. Once fully wound, a suit of clockwork armor functions for 4 hours. If a suit of clockwork armor is not fully wound, its gears grind to a halt and it imposes double its normal armor check penalty and a –2 penalty to its wearer’s Strength and Dexterity scores. Donning or removing a suit of unwound clockwork armor requires 10 minutes.\n\nWhen fully wound, a suit of clockwork armor can be donned or removed as a full-round action that provokes attacks of opportunity. It grants the wearer a +4 temporary enhancement bonus to Strength and Constitution, and its weight does not count against the wearer’s total encumbrance. A single crossbow or firearm sized appropriately for the wearer can be added to the armor with a successful DC 20 Craft (armorer) check. Such a weapon can be fired once as a standard action by the wearer, then automatically reloads itself in 2d4 rounds, as long as the wearer has the appropriate ammunition in his gear.",
+    "adjustments": {
+     "specialQuality": {
+      "name": "Clockwork Armor (wound)",
+      "description": "+4 enhancement bonus to Strength and Constitution for 4 hours",
+      "active": false,
+      "adjustments": {
+       "abilityScores.str": {
+        "value": 4,
+        "type": "enhancement"
+       },
+       "abilityScores.con": {
+        "value": 4,
+        "type": "enhancement"
+       }
+      }
+     }
+    },
+    "descriptionOnly": "no path: unwound, double its armor check penalty and –2 to Strength and Dexterity; its weight not counted while wound; a crossbow or firearm added with a DC 20 Craft (armorer) check, at the table; its +2 is its enhancement bonus"
+   }
+  ]
+ }
+}

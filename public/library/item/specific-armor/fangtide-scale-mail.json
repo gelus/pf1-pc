@@ -1,0 +1,126 @@
+{
+ "id": "item/specific-armor/fangtide-scale-mail",
+ "kind": "item",
+ "name": "Fangtide Scale Mail",
+ "source": {
+  "book": "inner-sea-gods",
+  "page": "251",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Fangtide%20Scale%20Mail"
+ },
+ "cites": [
+  "advanced-players-guide"
+ ],
+ "schemaVersion": 1,
+ "text": "**Fangtide Scale Mail**\n\n**Source** Inner Sea Gods pg. 251\n**Aura** moderate enchantment, evocation, and illusion **CL** 10th\n**Slot** armor; **Price** 4,890 gp; **Weight** 30 lbs.\n**Description**\nThis +1 glamered scale mail is decorated with fangs and is usually made from the hide of a reptilian beast such as a basilisk. The wearer can use burst bonds and wrath each once per day; as a full-round action, the wearer can activate both of these abilities at the same time.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, burst bonds, disguise self, wrath; **Price** 2,590 gp\n",
+ "facts": {
+  "aura": "moderate enchantment, evocation, and illusion",
+  "cl": "10th",
+  "slot": "armor",
+  "price": "4,890 gp",
+  "weight": "30 lbs.",
+  "requirements": "Craft Magic Arms and Armor, burst bonds, disguise self, wrath",
+  "cost": "2,590 gp"
+ },
+ "examples": [
+  {
+   "name": "Fangtide Scale Mail",
+   "price": 4890,
+   "expect": {
+    "ac": 16
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 4890,
+  "weight": 30,
+  "slot": "armor",
+  "casterLevel": 10,
+  "aura": "moderate enchantment, evocation, and illusion",
+  "base": "item/armor/scale-mail",
+  "enhancement": 1,
+  "abilities": [
+   "item/armor-ability/glamered"
+  ],
+  "features": [
+   {
+    "name": "Fangtide Scale Mail",
+    "description": "This +1 glamered scale mail is decorated with fangs and is usually made from the hide of a reptilian beast such as a basilisk. The wearer can use burst bonds and wrath each once per day; as a full-round action, the wearer can activate both of these abilities at the same time.",
+    "adjustments": {
+     "spellLikeAbilities.fangtide scale mail": {
+      "name": "Fangtide Scale Mail",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Burst Bonds",
+          "school": "evocation",
+          "castingTime": "1 standard action",
+          "components": [
+           "V"
+          ],
+          "range": "touch",
+          "target": "one object or creature restraining you",
+          "duration": "instantaneous",
+          "savingThrow": "Fortitude half (object)",
+          "spellResistance": true,
+          "description": "You blast your restraints with divine wrath, dealing 1d6 points of damage per caster level to the target object (maximum 5d6), ignoring hardness of 10 or less. A Fortitude save halves the damage, although only magical restraints receive a saving throw.\n\nYou can also target a creature that is grappling or otherwise restraining you (such as by adhesive or the swallow whole ability) with the spell. You don’t need to make a touch attack to use burst bonds against a creature, and you can cast this spell without making a concentration check while grappled or pinned. The creature does not take damage as above. If you are grappled and your target fails its save, you may make an immediate attempt to break the grapple (but not reverse it) as a free action, with a +1 luck bonus to your CMB per caster level (maximum +5). If the target creature fails its save and you are restrained by an ability that originally allowed a saving throw, burst bonds allows a new saving throw with a +1 luck bonus per two caster levels (maximum +5).",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         },
+         {
+          "name": "Wrath",
+          "school": "enchantment",
+          "subSchool": "compulsion",
+          "descriptors": [
+           "emotion",
+           "mind-affecting"
+          ],
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "M"
+          ],
+          "range": "personal",
+          "target": "you",
+          "duration": "1 minute",
+          "savingThrow": "Will negates (harmless)",
+          "spellResistance": true,
+          "description": "You focus your anger against an enemy. Choose one enemy creature that you can see. You gain a +1 morale bonus on attack rolls and weapon damage rolls against that designated creature for every three caster levels you have (at least +1, maximum +3). You also receive this bonus on caster level checks made to overcome the creature’s spell resistance, if any. At 12th level, you gain the benefits of the Improved Critical feat on attack rolls made against the designated creature. This effect doesn’t stack with any other effect that expands the threat range of a weapon.\n# Shared Wrath\n**Source** Advanced Player's Guide pg. 243\n**School** enchantment (compulsion) [emotion, mind-affecting]; **Level** inquisitor 4\n### Casting\n**Casting Time** 1 standard action\n**Components** V, S, M (a thorny vine)\n### Effect\n**Range** close (25 ft. + 5 ft./2 levels)\n**Targets** up to one creature/level, no two of which can be more than 30 ft. apart\n**Duration** 1 minute\n**Saving Throw** Will negates (harmless); **Spell Resistance** yes (harmless)\n### Description\nThis spell functions as wrath, except that you grant multiple creatures the bonuses against your designated foe. All subjects of shared wrath receive their bonuses against the same creature.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.fangtide scale mail.casterLevel": 10
+    },
+    "descriptionOnly": "its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "Spelunker's Mail": {
+  "data": {
+   "base": "item/armor/chain-shirt",
+   "enhancement": 1,
+   "abilities": [
+    "item/armor-ability/slick"
+   ],
+   "features": [
+    {
+     "name": "Spelunker's Mail",
+     "description": "Spelunker’s mail allows a creature to more easily navigate narrow underground tunnels by granting the wearer the option of reducing his size when a passageway grows too narrow.\n\nSpelunker’s mail is a +1 slick chain shirt and has a dark, lustrous sheen to its blue-black links. Ten times per day, by speaking a command word, you can activate the armor’s power to reduce your size. Your size category decreases by one step and you gain the relevant bonuses and penalties of your new size. Your abilities and speed remain unchanged, and all equipment you wear or carry reduces appropriately in size. This transformation lasts for up to a minute, and you can dismiss its effects as a free action.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Spelunker's Mail (shrink)",
+       "description": "one size smaller for up to a minute",
+       "active": false,
+       "adjustments": {
+        "size": -1
+       },
+       "charges": {
+        "total": 10,
+        "current": 10,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Spelunker's Mail",
+    "price": 10000,
+    "expect": {
+     "ac": 15
+    }
+   }
+  ]
+ }
+}

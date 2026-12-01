@@ -1,0 +1,79 @@
+{
+ "id": "item/specific-armor/mithral-full-plate-of-speed",
+ "kind": "item",
+ "name": "Mithral Full Plate of Speed",
+ "source": {
+  "book": "core-rulebook",
+  "page": "464",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Mithral%20Full%20Plate%20of%20Speed"
+ },
+ "schemaVersion": 1,
+ "text": "**Mithral Full Plate of Speed**\n\n**Source** Ultimate Equipment pg. 128, PRPG Core Rulebook pg. 464\n**Aura** faint transmutation **CL** 5th\n**Slot** armor; **Price** 26,500 gp; **Weight** 25 lbs.\n**Description**\nAs a free action, the wearer of this fine set of +1 mithral full plate can activate it, enabling him to act as though affected by a haste spell for up to 10 rounds each day. The duration of the haste effect need not be consecutive rounds. The armor has an arcane spell failure chance of 25%, a maximum Dexterity bonus of +3, and an armor check penalty of –3. It is considered medium armor, except that you must be proficient in heavy armor to avoid taking nonproficiency penalties.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, haste; **Price** 18,500 gp\n",
+ "facts": {
+  "aura": "faint transmutation",
+  "cl": "5th",
+  "slot": "armor",
+  "price": "26,500 gp",
+  "weight": "25 lbs.",
+  "requirements": "Craft Magic Arms and Armor, haste",
+  "cost": "18,500 gp"
+ },
+ "examples": [
+  {
+   "name": "Mithral Full Plate of Speed",
+   "price": 26500,
+   "expect": {
+    "ac": 20,
+    "arcaneSpellFailureChance": 25,
+    "maxDexBonus": 3,
+    "armorCheckPenalty": -3
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 26500,
+  "weight": 25,
+  "slot": "armor",
+  "casterLevel": 5,
+  "aura": "faint transmutation",
+  "base": "item/armor/full-plate",
+  "madeOf": "item/material/mithral",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Mithral Full Plate of Speed",
+    "description": "As a free action, the wearer of this fine set of +1 mithral full plate can activate it, enabling him to act as though affected by a haste spell for up to 10 rounds each day. The duration of the haste effect need not be consecutive rounds. The armor has an arcane spell failure chance of 25%, a maximum Dexterity bonus of +3, and an armor check penalty of –3. It is considered medium armor, except that you must be proficient in heavy armor to avoid taking nonproficiency penalties.",
+    "adjustments": {
+     "specialQuality": {
+      "name": "Mithral Full Plate of Speed (haste)",
+      "description": "haste",
+      "active": false,
+      "adjustments": {
+       "attackRollBonus": 1,
+       "ac": {
+        "value": 1,
+        "type": "dodge"
+       },
+       "saves.ref": {
+        "value": 1,
+        "type": "dodge"
+       },
+       "speed.land": {
+        "value": 30,
+        "type": "enhancement"
+       }
+      },
+      "charges": {
+       "total": 10,
+       "current": 10,
+       "per": "day",
+       "label": "rounds"
+      }
+     }
+    },
+    "descriptionOnly": "haste's +1 on attack rolls, +1 dodge bonus to AC and Reflex and +30 feet for 10 rounds a day (its extra attack has no path); its 25%, +3 and –3 are mithral full plate's; its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

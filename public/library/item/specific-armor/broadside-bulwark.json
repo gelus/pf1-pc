@@ -1,0 +1,57 @@
+{
+ "id": "item/specific-armor/broadside-bulwark",
+ "kind": "item",
+ "name": "Broadside Bulwark",
+ "source": {
+  "book": "inner-sea-combat",
+  "page": "50",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Broadside%20Bulwark"
+ },
+ "schemaVersion": 1,
+ "text": "**Broadside Bulwark**\n\n**Source** Inner Sea Combat pg. 50\n**Aura** moderate evocation **CL** 10th\n**Slot** shield; **Price** 19,007 gp; **Weight** 10 lbs.\n**Description**\nThe front of this +2 heavy wooden shield has several small holes that resemble the gun ports on a naval ship. There are seven such holes in total on the front of shield, each varying in size, with an equal number of thin hemp strings on the reverse side. As a standard action, the wielder of the broadside bulwark can pull one of the strings, causing a small red bead to fly out from the associated gun port. This bead travels 30 feet forward and detonates as a fireball spell (Reflex DC 14 half), leaving the wielder outside the blast radius unless it contacts something before reaching 30 feet. After a string is pulled, its associated gun port is permanently closes and can no longer be used.\n\nThe gun ports are different sizes, and include three small ports that deal 3d6 points of fire damage, three larger ports that deal 6d6 points of fire damage, and one massive port in the center of the shield that deals 9d6 points of fire damage.\n\nOnce all the gun ports have been fired, the shield takes on a blackened, charred look and grants the wielder fire resistance 5.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, fireball, resist energy; **Price** 9,582 gp\n",
+ "facts": {
+  "aura": "moderate evocation",
+  "cl": "10th",
+  "slot": "shield",
+  "price": "19,007 gp",
+  "weight": "10 lbs.",
+  "requirements": "Craft Magic Arms and Armor, fireball, resist energy",
+  "cost": "9,582 gp"
+ },
+ "examples": [
+  {
+   "name": "Broadside Bulwark",
+   "price": 19007,
+   "expect": {
+    "ac": 14
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 19007,
+  "weight": 10,
+  "slot": "shield",
+  "casterLevel": 10,
+  "aura": "moderate evocation",
+  "base": "item/shield/heavy-wooden",
+  "enhancement": 2,
+  "features": [
+   {
+    "name": "Broadside Bulwark",
+    "description": "The front of this +2 heavy wooden shield has several small holes that resemble the gun ports on a naval ship. There are seven such holes in total on the front of shield, each varying in size, with an equal number of thin hemp strings on the reverse side. As a standard action, the wielder of the broadside bulwark can pull one of the strings, causing a small red bead to fly out from the associated gun port. This bead travels 30 feet forward and detonates as a fireball spell (Reflex DC 14 half), leaving the wielder outside the blast radius unless it contacts something before reaching 30 feet. After a string is pulled, its associated gun port is permanently closes and can no longer be used.\n\nThe gun ports are different sizes, and include three small ports that deal 3d6 points of fire damage, three larger ports that deal 6d6 points of fire damage, and one massive port in the center of the shield that deals 9d6 points of fire damage.\n\nOnce all the gun ports have been fired, the shield takes on a blackened, charred look and grants the wielder fire resistance 5.",
+    "adjustments": {
+     "defensiveAbilities": {
+      "name": "Broadside Bulwark (spent)",
+      "description": "fire resistance 5 once every port is fired",
+      "active": false,
+      "adjustments": {
+       "energyResistance.fire": 5
+      }
+     }
+    },
+    "descriptionOnly": "no path: seven fireballs (Reflex DC 14), three of 3d6, three of 6d6, one of 9d6; its +2 is its enhancement bonus"
+   }
+  ]
+ }
+}

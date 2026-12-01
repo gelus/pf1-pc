@@ -1,0 +1,73 @@
+{
+ "id": "item/specific-armor/spell-ward-tower-shield",
+ "kind": "item",
+ "name": "Spell Ward Tower Shield",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "133",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Spell%20Ward%20Tower%20Shield"
+ },
+ "schemaVersion": 1,
+ "text": "**Spell Ward Tower Shield**\n\n**Source** Ultimate Equipment pg. 133\n**Aura** strong abjuration **CL** 15th\n**Slot** shield; **Price** 25,180 gp; **Weight** 15 lbs.\n**Description**\nThis +2 spell resistance (13) tower shield grants a +4 resistance bonus on Reflex saving throws against spells and spell-like abilities. Once per day, when the wearer succeeds at a saving throw against a spell or spell-like ability that allows a Reflex saving throw for half damage, she may spend an immediate action to instead take no damage from that spell or spell-like ability.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, cat’s grace, spell resistance; **Price** 12,680 gp\n",
+ "facts": {
+  "aura": "strong abjuration",
+  "cl": "15th",
+  "slot": "shield",
+  "price": "25,180 gp",
+  "weight": "15 lbs.",
+  "requirements": "Craft Magic Arms and Armor, cat’s grace, spell resistance",
+  "cost": "12,680 gp"
+ },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "its grade, as its page fixes it",
+   "options": [
+    "13"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "name": "Spell Ward Tower Shield",
+   "price": 25180,
+   "choices": {
+    "grade": "13"
+   },
+   "expect": {
+    "ac": 16
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 25180,
+  "weight": 15,
+  "slot": "shield",
+  "casterLevel": 15,
+  "aura": "strong abjuration",
+  "base": "item/shield/tower",
+  "enhancement": 2,
+  "abilities": [
+   "item/armor-ability/spell-resistance"
+  ],
+  "features": [
+   {
+    "name": "Spell Ward Tower Shield",
+    "description": "This +2 spell resistance (13) tower shield grants a +4 resistance bonus on Reflex saving throws against spells and spell-like abilities. Once per day, when the wearer succeeds at a saving throw against a spell or spell-like ability that allows a Reflex saving throw for half damage, she may spend an immediate action to instead take no damage from that spell or spell-like ability.",
+    "adjustments": {
+     "saves.ref[spells]": {
+      "value": 4,
+      "type": "resistance"
+     },
+     "saves.ref[spell-like abilities]": {
+      "value": 4,
+      "type": "resistance"
+     }
+    },
+    "descriptionOnly": "no damage on a successful save once a day; its +2 is its enhancement bonus; its quality's grade as its page fixes it: {choice:grade}"
+   }
+  ]
+ }
+}

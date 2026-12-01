@@ -1,0 +1,121 @@
+{
+ "id": "item/specific-armor/veiled-chain",
+ "kind": "item",
+ "name": "Veiled Chain",
+ "source": {
+  "book": "inner-sea-gods",
+  "page": "253",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Veiled%20Chain"
+ },
+ "cites": [
+  "advanced-players-guide",
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Veiled Chain**\n\n**Source** Inner Sea Gods pg. 253\n**Aura** faint illusion **CL** 3rd\n**Slot** armor; **Price** 4,490 gp; **Weight** 25 lbs.\n**Description**\nNarrow strips of brilliant silk cloth are woven through the rings of this +1 chain shirt that cause the armor’s colors to shift and shimmer as its wearer moves. The wearer can use disguise self and vanish each once per day.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, disguise self, vanish; **Price** 2,370 gp\n",
+ "facts": {
+  "aura": "faint illusion",
+  "cl": "3rd",
+  "slot": "armor",
+  "price": "4,490 gp",
+  "weight": "25 lbs.",
+  "requirements": "Craft Magic Arms and Armor, disguise self, vanish",
+  "cost": "2,370 gp"
+ },
+ "examples": [
+  {
+   "name": "Veiled Chain",
+   "price": 4490,
+   "expect": {
+    "ac": 15
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 4490,
+  "weight": 25,
+  "slot": "armor",
+  "casterLevel": 3,
+  "aura": "faint illusion",
+  "base": "item/armor/chain-shirt",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Veiled Chain",
+    "description": "Narrow strips of brilliant silk cloth are woven through the rings of this +1 chain shirt that cause the armor’s colors to shift and shimmer as its wearer moves. The wearer can use disguise self and vanish each once per day.",
+    "adjustments": {
+     "spellLikeAbilities.veiled chain": {
+      "name": "Veiled Chain",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Disguise Self",
+          "school": "illusion",
+          "subSchool": "glamer",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S"
+          ],
+          "range": "personal",
+          "target": "you",
+          "duration": "10 min./level (D)",
+          "savingThrow": "none",
+          "spellResistance": false,
+          "description": "You make yourself—including clothing, armor, weapons, and equipment—look different. You can seem 1 foot shorter or taller, thin, fat, or in between. You cannot change your creature type (although you can appear as another subtype). Otherwise, the extent of the apparent change is up to you. You could add or obscure a minor feature or look like an entirely different person or gender.\n\nThe spell does not provide the abilities or mannerisms of the chosen form, nor does it alter the perceived tactile (touch) or audible (sound) properties of you or your equipment. If you use this spell to create a disguise, you get a +10 bonus on the Disguise check. A creature that interacts with the glamer gets a Will save to recognize it as an illusion.\n# Disguise Other\n**Source** Ultimate Magic pg. 217\n**School** illusion (glamer); **Level** arcanist 2, bard 2, inquisitor 2, medium 2, occultist 2, psychic 2, redmantisassassin 2, skald 2, sorcerer 2, wizard 2\n### Casting\n**Casting Time** 1 standard action\n**Components** V, S\n### Effect\n**Range** touch\n**Target** creature touched\n**Duration** 10 minute/level (D)\n### Description\nThis spell functions as disguise self, except you can disguise either yourself or another creature.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         },
+         {
+          "name": "Vanish",
+          "school": "illusion",
+          "subSchool": "glamer",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S"
+          ],
+          "range": "touch",
+          "target": "creature touched",
+          "duration": "1 round/level (up to 5 rounds) (D)",
+          "savingThrow": "Will negates (harmless)",
+          "spellResistance": true,
+          "description": "This spell functions like invisibility, except the effect only lasts for 1 round per caster level (maximum of 5 rounds). Like invisibility, the spell immediately ends if the subject attacks any creature.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.veiled chain.casterLevel": 3
+    },
+    "descriptionOnly": "its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "id": "item/specific-armor/stalking",
+ "kind": "item",
+ "name": "Stalking",
+ "source": {
+  "book": "advanced-class-guide",
+  "page": "211",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Stalking"
+ },
+ "schemaVersion": 1,
+ "text": "**Stalking**\n\n**Source** Advanced Class Guide pg. 211\n**Aura** moderate transmutation **CL** 6th\n**Slot** armor; **Price** 8,575 gp; **Weight** 20 lbs.\n**Description**\nThis +2 studded leather armor comes in a number of varieties, each corresponding to a specific type of terrain from the ranger’s favored terrain list. The armor takes on visual characteristics related to that type of terrain (cold stalking armor might be gray and white with a white fur trim, jungle stalking armor could be lush green with vine patterns, and so on) and makes the wearer blend in more naturally with his surroundings. The stalking armor grants the wearer a +5 competence bonus on Stealth and Perception checks attempted while in that specific terrain.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, chameleon stride, perceive cues; **Price** 4,375 gp\n",
+ "facts": {
+  "aura": "moderate transmutation",
+  "cl": "6th",
+  "slot": "armor",
+  "price": "8,575 gp",
+  "weight": "20 lbs.",
+  "requirements": "Craft Magic Arms and Armor, chameleon stride, perceive cues",
+  "cost": "4,375 gp"
+ },
+ "choices": [
+  {
+   "id": "terrain",
+   "kind": "terrain",
+   "label": "its terrain"
+  }
+ ],
+ "examples": [
+  {
+   "name": "Stalking",
+   "price": 8575,
+   "choices": {
+    "terrain": "forest"
+   },
+   "expect": {
+    "ac": 15
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 8575,
+  "weight": 20,
+  "slot": "armor",
+  "casterLevel": 6,
+  "aura": "moderate transmutation",
+  "base": "item/armor/studded-leather",
+  "enhancement": 2,
+  "features": [
+   {
+    "name": "Stalking",
+    "description": "This +2 studded leather armor comes in a number of varieties, each corresponding to a specific type of terrain from the ranger’s favored terrain list. The armor takes on visual characteristics related to that type of terrain (cold stalking armor might be gray and white with a white fur trim, jungle stalking armor could be lush green with vine patterns, and so on) and makes the wearer blend in more naturally with his surroundings. The stalking armor grants the wearer a +5 competence bonus on Stealth and Perception checks attempted while in that specific terrain.",
+    "adjustments": {
+     "skills.stealth.value[{choice:terrain}]": {
+      "value": 5,
+      "type": "competence"
+     },
+     "skills.perception.value[{choice:terrain}]": {
+      "value": 5,
+      "type": "competence"
+     }
+    },
+    "descriptionOnly": "its +2 is its enhancement bonus"
+   }
+  ]
+ }
+}

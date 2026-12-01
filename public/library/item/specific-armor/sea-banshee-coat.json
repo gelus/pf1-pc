@@ -1,0 +1,122 @@
+{
+ "id": "item/specific-armor/sea-banshee-coat",
+ "kind": "item",
+ "name": "Sea Banshee Coat",
+ "source": {
+  "book": "inner-sea-gods",
+  "page": "253",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Sea%20Banshee%20Coat"
+ },
+ "cites": [
+  "core-rulebook",
+  "ultimate-combat"
+ ],
+ "schemaVersion": 1,
+ "text": "**Sea Banshee Coat**\n\n**Source** Inner Sea Gods pg. 253\n**Aura** faint conjuration and transmutation **CL** 3rd\n**Slot** armor; **Price** 3,605 gp; **Weight** 20 lbs.\n**Description**\nThis +1 studded leather is styled like a captain’s jacket with long, sturdy leather tails that cover the wearer’s thighs, and it is festooned with steel studs crafted to look like gold coins. The wearer can use abundant ammunition and purify food and drink each once per day.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, abundant ammunition, purify food and drink; **Price** 1,890 gp\n",
+ "facts": {
+  "aura": "faint conjuration and transmutation",
+  "cl": "3rd",
+  "slot": "armor",
+  "price": "3,605 gp",
+  "weight": "20 lbs.",
+  "requirements": "Craft Magic Arms and Armor, abundant ammunition, purify food and drink",
+  "cost": "1,890 gp"
+ },
+ "examples": [
+  {
+   "name": "Sea Banshee Coat",
+   "price": 3605,
+   "expect": {
+    "ac": 14
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 3605,
+  "weight": 20,
+  "slot": "armor",
+  "casterLevel": 3,
+  "aura": "faint conjuration and transmutation",
+  "base": "item/armor/studded-leather",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Sea Banshee Coat",
+    "description": "This +1 studded leather is styled like a captain’s jacket with long, sturdy leather tails that cover the wearer’s thighs, and it is festooned with steel studs crafted to look like gold coins. The wearer can use abundant ammunition and purify food and drink each once per day.",
+    "adjustments": {
+     "spellLikeAbilities.sea banshee coat": {
+      "name": "Sea Banshee Coat",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Purify Food and Drink",
+          "school": "transmutation",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S"
+          ],
+          "range": "10 ft.",
+          "target": "1 cu. ft./level of contaminated food and water",
+          "duration": "instantaneous",
+          "savingThrow": "Will negates (object)",
+          "spellResistance": true,
+          "description": "This spell makes spoiled, rotten, diseased, poisonous, or otherwise contaminated food and water pure and suitable for eating and drinking. This spell does not prevent subsequent natural decay or spoilage. Unholy water and similar food and drink of significance is spoiled by purify food and drink, but the spell has no effect on creatures of any type nor upon magic potions. Water weighs about 8 pounds per gallon. One cubic foot of water contains roughly 8 gallons and weighs about 60 pounds.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Abundant Ammunition",
+          "school": "conjuration",
+          "subSchool": "summoning",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "M/DF"
+          ],
+          "range": "**Target** one container touched",
+          "target": "one container touched",
+          "duration": "1 minute/level",
+          "savingThrow": "none",
+          "spellResistance": false,
+          "description": "When cast on a container such as a quiver or a pouch that contains nonmagical ammunition or shuriken (including masterwork ammunition or shuriken, but not special materials, achemical attributes, or nonmagical treatments on the ammunition), at the start of each round this spell replaces any ammunition taken from the container the round before. The ammunition taken from the container the round before vanishes. If, after casting this spell, you cast a spell that enhances projectiles, such as align weapon or greater magic weapon, on the same container, all projectiles this spell conjures are affected by that spell.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.sea banshee coat.casterLevel": 3
+    },
+    "descriptionOnly": "its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

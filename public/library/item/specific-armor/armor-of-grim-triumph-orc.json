@@ -1,0 +1,62 @@
+{
+ "id": "item/specific-armor/armor-of-grim-triumph-orc",
+ "kind": "item",
+ "name": "Armor of Grim Triumph (Orc)",
+ "source": {
+  "book": "inner-sea-races",
+  "page": "224",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Armor%20of%20Grim%20Triumph%20(Orc)"
+ },
+ "schemaVersion": 1,
+ "text": "**Armor of Grim Triumph (Orc)**\n\n**Source** Inner Sea Races pg. 224\n**Aura** moderate necromancy **CL** 7th\n**Slot** armor; **Price** 14,300 gp; **Weight** 40 lbs.\n**Description**\nThe following suit of armor is generally available only to members of the indicated race or ethnicity.\n\nSpikes of impractical length adorn this +1 spiked breastplate. The armor’s enhancement bonus applies on attack rolls and damage rolls for attacks made with the armor spikes, as well as to its armor bonus to AC.\n\nAs a full-round action, the wearer can claim a trophy from a slain foe and mount it on the armor’s spikes, gaining a +1 competence bonus on Intimidate checks and a +1 morale bonus on Will saves against fear. Each additional trophy mounted on the armor’s spikes increases these bonuses by 1. As an immediate action before rolling to confirm a critical hit, the wearer can call upon the armor to gain a morale bonus on the attack roll to confirm the critical hit equal to the total number of trophies on the armor. Doing so consumes one of the trophies.\n\nThe armor can hold up to four trophies. To provide any benefit, trophies must be from creatures that were slain by the wearer and whose Hit Dice were equal to at least half of the wearer’s total Hit Dice. The armor’s magic keeps the trophies from rotting away completely, but does nothing to keep them fresh or hide the stench of rotting flesh.\n\nSuits of armor of grim triumph find use mainly among the orcs of Belkzen and the Darklands. In the Mwangi Expanse, orcs use the similar hide of grim triumph, which is +1 spiked hide armor crafted from tanned animal hides and foot-long thorns. Reduce the cost and price of a hide of grim triumph by 185 gp and the weight by 10 pounds.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, fear, gentle repose, creator must be an orc; **Price** 7,500 gp\n",
+ "facts": {
+  "aura": "moderate necromancy",
+  "cl": "7th",
+  "slot": "armor",
+  "price": "14,300 gp",
+  "weight": "40 lbs.",
+  "requirements": "Craft Magic Arms and Armor, fear, gentle repose, creator must be an orc",
+  "cost": "7,500 gp"
+ },
+ "examples": [
+  {
+   "name": "Armor of Grim Triumph (Orc)",
+   "price": 14300,
+   "expect": {
+    "ac": 17
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 14300,
+  "weight": 40,
+  "slot": "armor",
+  "casterLevel": 7,
+  "aura": "moderate necromancy",
+  "base": "item/armor/breastplate",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Armor of Grim Triumph (Orc)",
+    "description": "The following suit of armor is generally available only to members of the indicated race or ethnicity.\n\nSpikes of impractical length adorn this +1 spiked breastplate. The armor’s enhancement bonus applies on attack rolls and damage rolls for attacks made with the armor spikes, as well as to its armor bonus to AC.\n\nAs a full-round action, the wearer can claim a trophy from a slain foe and mount it on the armor’s spikes, gaining a +1 competence bonus on Intimidate checks and a +1 morale bonus on Will saves against fear. Each additional trophy mounted on the armor’s spikes increases these bonuses by 1. As an immediate action before rolling to confirm a critical hit, the wearer can call upon the armor to gain a morale bonus on the attack roll to confirm the critical hit equal to the total number of trophies on the armor. Doing so consumes one of the trophies.\n\nThe armor can hold up to four trophies. To provide any benefit, trophies must be from creatures that were slain by the wearer and whose Hit Dice were equal to at least half of the wearer’s total Hit Dice. The armor’s magic keeps the trophies from rotting away completely, but does nothing to keep them fresh or hide the stench of rotting flesh.\n\nSuits of armor of grim triumph find use mainly among the orcs of Belkzen and the Darklands. In the Mwangi Expanse, orcs use the similar hide of grim triumph, which is +1 spiked hide armor crafted from tanned animal hides and foot-long thorns. Reduce the cost and price of a hide of grim triumph by 185 gp and the weight by 10 pounds.",
+    "adjustments": {
+     "skills.intimidate.value": {
+      "value": "{stacks}",
+      "type": "competence"
+     },
+     "saves.will[fear]": {
+      "value": "{stacks}",
+      "type": "morale"
+     }
+    },
+    "descriptionOnly": "no path: its spikes (a specific armor takes no add-on); a trophy spent for its count on confirming a critical hit; hide of grim triumph 185 gp and 10 pounds less; its +1 is its enhancement bonus",
+    "stacks": {
+     "current": 0,
+     "max": 4,
+     "label": "trophies"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,103 @@
+{
+ "id": "item/specific-armor/celestial-shield",
+ "kind": "item",
+ "name": "Celestial Shield",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "131",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Celestial%20Shield"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Celestial Shield**\n\n**Source** Ultimate Equipment pg. 131, Advanced Race Guide pg. 88\n**Aura** moderate evocation **CL** 7th\n**Slot** shield; **Price** 13,170 gp; **Weight** 7 lbs.\n**Description**\nThis gold-edged +2 blinding heavy steel shield is impossibly light and handy despite its size. It has no armor check penalty or arcane spell failure chance, and it allows the wielder to use feather fall on himself once per day. A creature wearing celestial armor while wielding a celestial shield may command the armor to provide overland flight rather than fly once per day.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, feather fall, overland flight; **Price** 6,670 gp\n",
+ "facts": {
+  "aura": "moderate evocation",
+  "cl": "7th",
+  "slot": "shield",
+  "price": "13,170 gp",
+  "weight": "7 lbs.",
+  "requirements": "Craft Magic Arms and Armor, feather fall, overland flight",
+  "cost": "6,670 gp"
+ },
+ "examples": [
+  {
+   "name": "Celestial Shield",
+   "price": 13170,
+   "expect": {
+    "ac": 14,
+    "armorCheckPenalty": 0,
+    "arcaneSpellFailureChance": 0
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 13170,
+  "weight": 7,
+  "slot": "shield",
+  "casterLevel": 7,
+  "aura": "moderate evocation",
+  "base": "item/shield/heavy-steel",
+  "enhancement": 2,
+  "abilities": [
+   "item/armor-ability/blinding"
+  ],
+  "features": [
+   {
+    "name": "Celestial Shield",
+    "description": "This gold-edged +2 blinding heavy steel shield is impossibly light and handy despite its size. It has no armor check penalty or arcane spell failure chance, and it allows the wielder to use feather fall on himself once per day. A creature wearing celestial armor while wielding a celestial shield may command the armor to provide overland flight rather than fly once per day.",
+    "adjustments": {
+     "armorCheckPenalty": 1,
+     "arcaneSpellFailureChance": -15,
+     "spellLikeAbilities.celestial shield": {
+      "name": "Celestial Shield",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Feather Fall",
+          "school": "transmutation",
+          "castingTime": "1 immediate action",
+          "components": [
+           "V"
+          ],
+          "range": "close (25 ft. + 5 ft./2 levels)",
+          "target": "",
+          "duration": "until landing or 1 round/level",
+          "savingThrow": "Will negates (harmless) or Will negates (object)",
+          "spellResistance": true,
+          "description": "The affected creatures or objects fall slowly. Feather fall instantly changes the rate at which the targets fall to a mere 60 feet per round (equivalent to the end of a fall from a few feet), and the subjects take no damage upon landing while the spell is in effect. When the spell duration expires, a normal rate of falling resumes.\n\nThe spell affects one or more Medium or smaller creatures (including gear and carried objects up to each creature's maximum load) or objects, or the equivalent in larger creatures: a Large creature or object counts as two Medium creatures or objects, a Huge creature or object counts as four Medium creatures or objects, and so forth.\n\nThis spell has no special effect on ranged weapons unless they are falling quite a distance. If the spell is cast on a falling item, the object does half normal damage based on its weight, with no bonus for the height of the drop.\n\nFeather fall works only upon free-falling objects. It does not affect a sword blow or a charging or flying creature.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.celestial shield.casterLevel": 7
+    },
+    "descriptionOnly": "no armor check penalty (a heavy steel shield's –2 with masterwork's +1, +1 more) or arcane spell failure (15% taken off); its +2 is its enhancement bonus"
+   }
+  ]
+ }
+}

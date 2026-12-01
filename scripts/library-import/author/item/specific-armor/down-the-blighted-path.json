@@ -1,0 +1,158 @@
+{
+ "Breach Barrier": {
+  "data": {
+   "base": "item/shield/heavy-steel",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Breach Barrier",
+     "description": "This +1 heavy steel shield is often stylized by its dwarven crafters to look like a door or archway. Once per day after uttering a command word, the wielder can press this shield against a portal to secure it as per the hold portal spell. The shield remains adhered to the portal for 3 minutes, after which the shield comes free. The wielder can remove the shield from her arm as a move action, leaving the shield attached to the portal for the remainder of the duration. Before the end of the duration, the wielder can pull the shield from the portal, automatically ending the effect.",
+     "adjustments": {},
+     "sla": {
+      "spells": [
+       {
+        "name": "Hold Portal",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 3
+     },
+     "descriptionOnly": "its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Breach Barrier",
+    "price": 2370,
+    "expect": {
+     "ac": 13
+    }
+   }
+  ]
+ },
+ "Flowing Fortress Armor": {
+  "data": {
+   "base": "item/armor/breastplate",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Flowing Fortress Armor",
+     "description": "This pale-blue +2 breastplate is made from flowing ocean water enchanted to retain its shape. The armor check penalty of a suit of flowing fortress armor doesn’t apply to Swim checks. When the wearer speaks a command word, the armor flows on or off the wearer, allowing it to be donned or removed with a single move action from up to 10 feet away.\n\nA suit of flowing fortress armor has 3 charges, which refresh automatically every day at sunrise. By spending 1 charge as a standard action, the wearer transforms into water for one of two effects.\n\n**Gush**: The wearer transforms into water and bursts forward like a geyser up to 40 feet in any direction, then returns to her normal form, allowing her to cross chasms or vault obstacles. The wearer may attempt bull rush combat maneuvers against any creatures and moveable objects along her path, regardless of size. The wearer rolls a single combat maneuver check and applies the result to each creature within the area. This bull rush does not provoke an attack of opportunity. If the wearer encounters an immovable object, she may attempt a Strength check to destroy that object as a free action. On a failed bull rush combat maneuver check or Strength check, the wearer’s progress is stopped and she reforms next to the obstacle that blocked her path.\n\n**Melt**: The wearer melts into a puddle, gaining a swim speed of 60 feet, the ability to flow through any space a Tiny creature could squeeze through, and a +8 circumstance bonus on Stealth checks. The wearer can see and hear normally, but can’t speak, attack, or cast spells in this form. This transformation lasts up to 10 minutes, but may be dismissed as a free action.",
+     "adjustments": {
+      "specialQuality": [
+       {
+        "name": "Flowing Fortress Armor (charges)",
+        "description": "Flowing Fortress Armor (charges)",
+        "adjustments": {},
+        "charges": {
+         "total": 3,
+         "current": 3,
+         "per": "day",
+         "label": "charges"
+        }
+       },
+       {
+        "name": "Melt",
+        "description": "a puddle: swim 60 feet, +8 on Stealth",
+        "active": false,
+        "adjustments": {
+         "speed.swim": {
+          "value": 60,
+          "mode": "set"
+         },
+         "skills.stealth.value": {
+          "value": 8,
+          "type": "circumstance"
+         }
+        }
+       }
+      ]
+     },
+     "descriptionOnly": "no path: its check penalty waived on Swim (no path waives it for one skill); Gush's 40 feet and bull rush; its +2 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Flowing Fortress Armor",
+    "price": 30350,
+    "expect": {
+     "ac": 18
+    }
+   }
+  ]
+ },
+ "Vibrant Frog Hide": {
+  "data": {
+   "base": "item/armor/hide",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Vibrant Frog Hide",
+     "description": "Cut from the colorful flesh of an enormous frog, this +1 hide armor squishes thickly and tightly around the body as it is donned. Light sheens brightly off the slippery skin, revealing vivid patterns in myriad hues.\n\nFive times per day as a swift action, the wearer of a vibrant frog hide can cause the armor to ooze a virulent toxin. The next creature that touches the wearer must succeed at a DC 16 Fortitude save or take 1d3 points of Wisdom damage every round for 4 rounds. A poisoned creature can attempt the save again at the beginning of each of its turns, and is cured after one successful save. Successful unarmed strikes and natural weapon attacks made by or against the wearer count as touching. The wearer is immune to his own vibrant frog hide’s poison.\n\nAfter being worn for 24 hours, a suit of vibrant frog hide armor causes the wearer to grow a froglike tongue. The tongue acts as a whip for the purposes of damage, reach, and special features, except that it is a natural weapon with which the wearer is automatically proficient. In addition to its normal trip and disarm weapon features, the tongue may also be used to perform a drag combat maneuver with a +2 circumstance bonus, but only to pull a creature closer to the wearer (the wearer cannot step back as part of this attack). The wearer cannot speak or cast spells with verbal components for 1 round after he uses his new tongue to attack (including any attacks of opportunity).",
+     "adjustments": {
+      "specialAttack": {
+       "name": "Vibrant Frog Hide (toxin)",
+       "description": "Vibrant Frog Hide (toxin)",
+       "adjustments": {},
+       "charges": {
+        "total": 5,
+        "current": 5,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: its toxin (Fortitude DC 16, 1d3 Wisdom a round for 4 rounds); its tongue a natural whip with a +2 on drag; its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Vibrant Frog Hide",
+    "price": 28165,
+    "expect": {
+     "ac": 15
+    }
+   }
+  ]
+ },
+ "Windstrider Mail": {
+  "data": {
+   "base": "item/armor/chain-shirt",
+   "madeOf": "item/material/mithral",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Windstrider Mail",
+     "description": "Sleek dull gray stripes line the sides of this +1 mithral chain shirt, slightly marring the otherwise shining metal. When worn, the wearer’s clothing and hair dance about as though caught in a faint breeze, no matter the prevailing weather conditions.\n\nThree times per day as a standard action, the wearer can momentarily transform into a surge of living wind, moving up to 60 feet in a straight line. This line need not be horizontal; the effect can be used to traverse hazards or reach elevated platforms. All creatures in the line between the wearer’s starting point and destination are blasted by the squall. The wearer attempts a trip combat maneuver against every creature in the area, with a +5 circumstance bonus on those checks. Failed trip attempts do not stop the wearer’s movement, and these maneuvers and movement do not provoke any attacks of opportunity. Any flying creature in the area must succeed at a DC 15 Fly check or fall 20 feet, taking appropriate damage and falling prone if it reaches a solid surface.\n\nCreatures more than one size category larger than the wearer are not affected by a wearer taking advantage of a suit of windstrider mail’s living wind effect, but they do not inhibit the wearer’s movement. If the wearer’s path is blocked by an object, such as a door, she may continue moving forward with a successful Strength check to break the obstacle as a free action. If this check fails, her movement is halted and she takes damage as if she had fallen the distance that she traveled. If the wearer’s movement does not end on a surface that can support her weight, she falls to the ground upon transforming back.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Windstrider Mail (living wind)",
+       "description": "Windstrider Mail (living wind)",
+       "adjustments": {},
+       "charges": {
+        "total": 3,
+        "current": 3,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: 60 feet of living wind with trip attempts at +5 and flying creatures' Fly DC 15; its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Windstrider Mail",
+    "price": 10100,
+    "expect": {
+     "ac": 15
+    }
+   }
+  ]
+ }
+}

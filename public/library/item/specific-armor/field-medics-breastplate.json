@@ -1,0 +1,63 @@
+{
+ "id": "item/specific-armor/field-medics-breastplate",
+ "kind": "item",
+ "name": "Field Medic's Breastplate",
+ "source": {
+  "book": "champions-of-purity",
+  "page": "31",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Field%20Medic's%20Breastplate"
+ },
+ "schemaVersion": 1,
+ "text": "**Field Medic's Breastplate**\n\n**Source** Champions of Purity pg. 31\n**Aura** moderate abjuration, faint conjuration **CL** 7th\n**Slot** armor; **Price** 52,900 gp; **Weight** 30 lbs.\n**Description**\nThis battered yet lovingly polished +1 breastplate is marked\nby three chipped glass circles set over the heart, each of a\ndifferent color. Three times per day, the wearer may tap a\ncircle to activate it, enveloping her in a shimmering aura\nthat protects her from harm. The wearer gains DR 10/—\nand is protected if she were under the effects of a globe of\ninvulnerability spell. The effect ends as soon as the wearer\nmakes an offensive action or casts an offensive spell, or after\n1 minute. In addition, whenever the wearer casts a cure spell\nor administers a cure potion while under this effect, she may\nadd one additional die to the total amount of damage healed.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, cure light wounds, sanctuary; **Price** 26,450 gp\n",
+ "facts": {
+  "aura": "moderate abjuration, faint conjuration",
+  "cl": "7th",
+  "slot": "armor",
+  "price": "52,900 gp",
+  "weight": "30 lbs.",
+  "requirements": "Craft Magic Arms and Armor, cure light wounds, sanctuary",
+  "cost": "26,450 gp"
+ },
+ "examples": [
+  {
+   "name": "Field Medic's Breastplate",
+   "price": 52900,
+   "expect": {
+    "ac": 17
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 52900,
+  "weight": 30,
+  "slot": "armor",
+  "casterLevel": 7,
+  "aura": "moderate abjuration, faint conjuration",
+  "base": "item/armor/breastplate",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Field Medic's Breastplate",
+    "description": "This battered yet lovingly polished +1 breastplate is marked\nby three chipped glass circles set over the heart, each of a\ndifferent color. Three times per day, the wearer may tap a\ncircle to activate it, enveloping her in a shimmering aura\nthat protects her from harm. The wearer gains DR 10/—\nand is protected if she were under the effects of a globe of\ninvulnerability spell. The effect ends as soon as the wearer\nmakes an offensive action or casts an offensive spell, or after\n1 minute. In addition, whenever the wearer casts a cure spell\nor administers a cure potion while under this effect, she may\nadd one additional die to the total amount of damage healed.",
+    "adjustments": {
+     "defensiveAbilities": {
+      "name": "Field Medic's Breastplate (aura)",
+      "description": "DR 10/— and globe of invulnerability for 1 minute",
+      "active": false,
+      "adjustments": {
+       "damageReduction.-": 10
+      },
+      "charges": {
+       "total": 3,
+       "current": 3,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    },
+    "descriptionOnly": "no path: globe of invulnerability while on; one additional die healed by its cure spells and potions; its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

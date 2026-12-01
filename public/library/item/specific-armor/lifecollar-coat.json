@@ -1,0 +1,58 @@
+{
+ "id": "item/specific-armor/lifecollar-coat",
+ "kind": "item",
+ "name": "Lifecollar Coat",
+ "source": {
+  "book": "undead-slayers-handbook",
+  "page": "29",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Lifecollar%20Coat"
+ },
+ "schemaVersion": 1,
+ "text": "**Lifecollar Coat**\n\n**Source** Undead Slayer's Handbook pg. 29\n**Aura** moderate abjuration and necromancy **CL** 7th\n**Slot** chest and neck (see text); **Price** 18,200 gp; **Weight** 10 lbs.\n**Description**\nThe tall, silver collar on this +2 mithral armored coat is attractively set off by the coat’s deep navy hues and ivory silk trim. A lifecollar coat occupies both the chest and the neck magic item slots. The wearer receives a +2 circumstance bonus to AC and CMD against attacks or maneuvers that specifically target the wearer’s neck or throat (such as a vampire’s check to establish or maintain a pin or the roll to confirm a critical hit with a vorpal weapon).\n\nAdditionally, when struck by an attack that would bestow a negative level, the wearer has a 50% chance of avoiding the negative level. The wearer may not avoid more than 1 negative level per round in this fashion. This effect does not mitigate any other damage or remove negative levels previously gained.\n\nThe silver collar can be collapsed and lowered as a full-round action. Doing so frees up the wearer’s neck slot for other items, but the wearer loses the circumstance bonus to AC and CMD against attacks and maneuvers targeting the neck or throat.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, death ward, shield of faith; **Price** 9,200 gp\n",
+ "facts": {
+  "aura": "moderate abjuration and necromancy",
+  "cl": "7th",
+  "slot": "chest and neck (see text)",
+  "price": "18,200 gp",
+  "weight": "10 lbs.",
+  "requirements": "Craft Magic Arms and Armor, death ward, shield of faith",
+  "cost": "9,200 gp"
+ },
+ "examples": [
+  {
+   "name": "Lifecollar Coat",
+   "price": 18200,
+   "expect": {
+    "ac": 16
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 18200,
+  "weight": 10,
+  "slot": "armor",
+  "casterLevel": 7,
+  "aura": "moderate abjuration and necromancy",
+  "base": "item/armor/armored-coat",
+  "madeOf": "item/material/mithral",
+  "enhancement": 2,
+  "features": [
+   {
+    "name": "Lifecollar Coat",
+    "description": "The tall, silver collar on this +2 mithral armored coat is attractively set off by the coat’s deep navy hues and ivory silk trim. A lifecollar coat occupies both the chest and the neck magic item slots. The wearer receives a +2 circumstance bonus to AC and CMD against attacks or maneuvers that specifically target the wearer’s neck or throat (such as a vampire’s check to establish or maintain a pin or the roll to confirm a critical hit with a vorpal weapon).\n\nAdditionally, when struck by an attack that would bestow a negative level, the wearer has a 50% chance of avoiding the negative level. The wearer may not avoid more than 1 negative level per round in this fashion. This effect does not mitigate any other damage or remove negative levels previously gained.\n\nThe silver collar can be collapsed and lowered as a full-round action. Doing so frees up the wearer’s neck slot for other items, but the wearer loses the circumstance bonus to AC and CMD against attacks and maneuvers targeting the neck or throat.",
+    "adjustments": {
+     "ac[attacks on its neck]": {
+      "value": 2,
+      "type": "circumstance"
+     },
+     "cmd[attacks on its neck]": {
+      "value": 2,
+      "type": "circumstance"
+     }
+    },
+    "descriptionOnly": "no path: a 50% chance to avoid a negative level; occupies the neck slot too; its +2 is its enhancement bonus"
+   }
+  ]
+ }
+}

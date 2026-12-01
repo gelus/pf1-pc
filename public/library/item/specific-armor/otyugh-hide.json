@@ -1,0 +1,65 @@
+{
+ "id": "item/specific-armor/otyugh-hide",
+ "kind": "item",
+ "name": "Otyugh Hide",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "128",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Otyugh%20Hide"
+ },
+ "schemaVersion": 1,
+ "text": "**Otyugh Hide**\n\n**Source** Ultimate Equipment pg. 128\n**Aura** faint evocation **CL** 5th\n**Slot** armor; **Price** 2,565 gp; **Weight** 25 lbs.\n**Description**\nThis muddy brown +1 hide armor carries a fetid stench like raw sewage, and occasionally sprouts angry and uncomfortable-looking blisters. Creatures other than the wearer are repulsed by the otyugh armor’s vile putridity.\n\nAny creature ending its turn adjacent to the wearer becomes sickened (Fortitude DC 13 negates) for as long as it remains adjacent to the wearer and for 1 round thereafter. A creature that strikes the wearer with a bite attack is affected the same way, even if it possesses exceptional reach and attacks while not adjacent to the wearer. If the wearer is swallowed whole, the attacker is automatically sickened and must succeed at a DC 13 Fortitude save at the beginning of its turn or be forced to regurgitate and drop the wearer harmlessly in an adjacent square (though the wearer is knocked prone during the regurgitation). Creatures with the scent ability suffer a –2 penalty to their saving throw against the stench of the otyugh armor. These abilities are poison effects; creatures immune to poison are immune to these effects as well. The wearer is immune to this effect.\n\nThe wearer gains a +2 competence bonus on saves against disease, poison, and any effect that would cause her to become nauseated or sickened.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, contagion, stinking cloud; **Price** 1,365 gp\n",
+ "facts": {
+  "aura": "faint evocation",
+  "cl": "5th",
+  "slot": "armor",
+  "price": "2,565 gp",
+  "weight": "25 lbs.",
+  "requirements": "Craft Magic Arms and Armor, contagion, stinking cloud",
+  "cost": "1,365 gp"
+ },
+ "examples": [
+  {
+   "name": "Otyugh Hide",
+   "price": 2565,
+   "expect": {
+    "ac": 15
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 2565,
+  "weight": 25,
+  "slot": "armor",
+  "casterLevel": 5,
+  "aura": "faint evocation",
+  "base": "item/armor/hide",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Otyugh Hide",
+    "description": "This muddy brown +1 hide armor carries a fetid stench like raw sewage, and occasionally sprouts angry and uncomfortable-looking blisters. Creatures other than the wearer are repulsed by the otyugh armor’s vile putridity.\n\nAny creature ending its turn adjacent to the wearer becomes sickened (Fortitude DC 13 negates) for as long as it remains adjacent to the wearer and for 1 round thereafter. A creature that strikes the wearer with a bite attack is affected the same way, even if it possesses exceptional reach and attacks while not adjacent to the wearer. If the wearer is swallowed whole, the attacker is automatically sickened and must succeed at a DC 13 Fortitude save at the beginning of its turn or be forced to regurgitate and drop the wearer harmlessly in an adjacent square (though the wearer is knocked prone during the regurgitation). Creatures with the scent ability suffer a –2 penalty to their saving throw against the stench of the otyugh armor. These abilities are poison effects; creatures immune to poison are immune to these effects as well. The wearer is immune to this effect.\n\nThe wearer gains a +2 competence bonus on saves against disease, poison, and any effect that would cause her to become nauseated or sickened.",
+    "adjustments": {
+     "savingThrowBonus[disease]": {
+      "value": 2,
+      "type": "competence"
+     },
+     "savingThrowBonus[poison]": {
+      "value": 2,
+      "type": "competence"
+     },
+     "savingThrowBonus[nauseated]": {
+      "value": 2,
+      "type": "competence"
+     },
+     "savingThrowBonus[sickened]": {
+      "value": 2,
+      "type": "competence"
+     }
+    },
+    "descriptionOnly": "no path: its stench sickens adjacent creatures (Fortitude DC 13, –2 with scent); its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

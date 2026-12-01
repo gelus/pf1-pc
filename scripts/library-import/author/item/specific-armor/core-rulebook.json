@@ -1,0 +1,595 @@
+{
+ "Absorbing Shield": {
+  "data": {
+   "base": "item/shield/heavy-steel",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Absorbing Shield",
+     "description": "This +1 heavy steel shield is made of metal, but i ts color is a flat black that seems to absorb light. Once every 2 days, on command, it can disintegrate an object that it touches, as the spell but requiring a melee touch attack. This effect only functions as an attack—it can’t be activated to target a creature or weapon as it strikes the shield.",
+     "adjustments": {},
+     "descriptionOnly": "no path: disintegrate on an object it touches once every 2 days; its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Absorbing Shield",
+    "price": 50170,
+    "expect": {
+     "ac": 13
+    }
+   }
+  ]
+ },
+ "Adamantine Breastplate": {
+  "data": {
+   "base": "item/armor/breastplate",
+   "madeOf": "item/material/adamantine",
+   "features": [
+    {
+     "name": "Adamantine Breastplate",
+     "description": "This nonmagical breastplate is made of adamantine, giving its wearer damage reduction 2/—.",
+     "adjustments": {
+      "damageReduction.-": 2
+     }
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Adamantine Breastplate",
+    "price": 10200,
+    "expect": {
+     "ac": 16,
+     "damageReduction.-": 2
+    }
+   }
+  ]
+ },
+ "Banded Mail of Luck": {
+  "data": {
+   "base": "item/armor/banded-mail",
+   "enhancement": 3,
+   "features": [
+    {
+     "name": "Banded Mail of Luck",
+     "description": "Ten 100-gp gems adorn this +3 banded mail. Once per week, the armor allows its wearer to require that an attack roll made against him be rerolled. He must take whatever consequences come from the second roll. The wearer’s player must decide whether to have the attack roll rerolled before damage is rolled.",
+     "adjustments": {},
+     "descriptionOnly": "no path: an attack roll against the wearer rerolled once a week; its +3 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Banded Mail of Luck",
+    "price": 18900,
+    "expect": {
+     "ac": 20
+    }
+   }
+  ]
+ },
+ "Breastplate of Command": {
+  "data": {
+   "base": "item/armor/breastplate",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Breastplate of Command",
+     "description": "This +2 breastplate typically bears the image of a rampant grizzly bear or other impressive predator. It bestows a commanding aura upon its wearer. The wearer gains a +2 competence bonus on all Charisma checks, including Charisma-based skill checks. The wearer also gains a +2 competence bonus to his Leadership score. Friendly troops within 360 feet of the user become braver than normal, gaining a +2 resistance bonus on saving throws against fear. Since the effect arises in great part from the distinctiveness of the armor, it does not function if the wearer hides or conceals herself in any way.",
+     "adjustments": {
+      "skills.@cha.value": {
+       "value": 2,
+       "type": "competence"
+      }
+     },
+     "descriptionOnly": "no path: its +2 on Charisma checks, +2 to Leadership and troops' +2 on saves against fear (no path for one ability's checks, Leadership or others' saves); its +2 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Breastplate of Command",
+    "price": 25400,
+    "expect": {
+     "ac": 18
+    }
+   }
+  ]
+ },
+ "Caster's Shield": {
+  "data": {
+   "base": "item/shield/light-wooden",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Caster's Shield",
+     "description": "This +1 light wooden shield has a leather strip on the back on which a spellcaster can scribe a single spell as on a scroll. A spell so scribed requires half the normal cost in raw materials. The strip cannot accommodate spells of higher than 3rd level. The strip is reusable.\n\nA random caster’s shield has a 50% chance of having a single medium scroll spell on it. The spell is divine (01–80 on d%) or arcane (81–100). A caster’s shield has a 5% arcane spell failure chance. The price of the shield is modified by the value of the scroll spell if one is currently scribed.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a scroll spell of 3rd level at most scribed on its strip, half the cost; its 5% arcane spell failure is a light wooden shield's; its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Caster's Shield",
+    "price": 3153,
+    "expect": {
+     "ac": 12
+    }
+   }
+  ]
+ },
+ "Celestial Armor": {
+  "data": {
+   "base": "item/armor/chainmail",
+   "enhancement": 3,
+   "features": [
+    {
+     "name": "Celestial Armor",
+     "description": "This +3 chainmail is so fine and light that it can be worn under normal clothing without betraying its presence. It has a maximum Dexterity bonus of +8, an armor check penalty of –2, and an arcane spell failure chance of 15%. It is considered light armor and allows the wearer to use fly on command (as the spell) once per day.",
+     "adjustments": {
+      "maxDexBonus": {
+       "value": 6,
+       "mode": "raise"
+      },
+      "armorCheckPenalty": 2,
+      "arcaneSpellFailureChance": -15
+     },
+     "descriptionOnly": "its max Dex +8 (chainmail's +2 raised by 6), armor check penalty –2 (–5 with masterwork's +1, +2 more), arcane spell failure 15% (30% less 15); treated as light armor, which no path holds; its +3 is its enhancement bonus",
+     "sla": {
+      "spells": [
+       {
+        "name": "Fly",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 5
+     }
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Celestial Armor",
+    "price": 22400,
+    "expect": {
+     "ac": 19,
+     "maxDexBonus": 8,
+     "armorCheckPenalty": -2,
+     "arcaneSpellFailureChance": 15
+    }
+   }
+  ]
+ },
+ "Darkwood Buckler": {
+  "data": {
+   "base": "item/shield/light-wooden",
+   "madeOf": "item/material/darkwood",
+   "masterwork": true,
+   "features": [
+    {
+     "name": "Darkwood Buckler",
+     "description": "This nonmagical masterwork light wooden shield is made out of darkwood. It has no enhancement bonus, but its construction material makes it lighter than a normal wooden shield. It has no armor check penalty.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its lightness and no armor check penalty are darkwood's, its material's"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Darkwood Buckler",
+    "price": 203,
+    "expect": {
+     "ac": 11,
+     "armorCheckPenalty": 0
+    }
+   }
+  ]
+ },
+ "Darkwood Shield": {
+  "data": {
+   "base": "item/shield/heavy-wooden",
+   "madeOf": "item/material/darkwood",
+   "masterwork": true,
+   "features": [
+    {
+     "name": "Darkwood Shield",
+     "description": "This nonmagical masterwork heavy wooden shield is made out of darkwood. It has no enhancement bonus, but its construction material makes it lighter than a normal wooden shield. It has no armor check penalty.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its lightness and no armor check penalty are darkwood's, its material's"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Darkwood Shield",
+    "price": 257,
+    "expect": {
+     "ac": 12,
+     "armorCheckPenalty": 0
+    }
+   }
+  ]
+ },
+ "Demon Armor": {
+  "data": {
+   "base": "item/armor/full-plate",
+   "enhancement": 4,
+   "features": [
+    {
+     "name": "Demon Armor",
+     "description": "This plate armor is fashioned to make the wearer appear to be a demon. Glowing red energy emanates from sigils engraved on the armor’s key plates and joints, and the runes intermittently surge with fiendish power. This +4 full plate allows the wearer to make claw attacks that deal 1d10 points of damage, strike as +1 weapons, and afflict the target as if she had been struck by a contagion spell (Fortitude DC 14 negates). Use of contagion requires a normal melee attack with the claws. The “claws” are built into the armor’s vambraces and gauntlets, and cannot be disarmed.\n\nA suit of demon armor is infused with evil, and as a result it bestows one negative level on any nonevil creature wearing it. This negative level persists as long as the armor is worn and disappears when the armor is removed. The negative level cannot be overcome in any way (including restoration spells) while the armor is worn.",
+     "adjustments": {
+      "melee": [
+       {
+        "type": "natural",
+        "name": "Claw",
+        "damage": "1d10",
+        "damageType": [
+         "S"
+        ],
+        "toHitAbility": "str",
+        "damageAbility": "str",
+        "enhancement": 1
+       }
+      ]
+     },
+     "descriptionOnly": "no path: contagion on a claw's hit (Fortitude DC 14); one negative level on a nonevil wearer; its +4 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Demon Armor",
+    "price": 52260,
+    "expect": {
+     "ac": 23
+    }
+   }
+  ]
+ },
+ "Dragonhide Plate": {
+  "data": {
+   "base": "item/armor/full-plate",
+   "madeOf": "item/material/dragonhide",
+   "masterwork": true,
+   "features": [
+    {
+     "name": "Dragonhide Plate",
+     "description": "This suit of full plate is made of dragonhide, rather than metal, so druids can wear it. It is otherwise identical to masterwork full plate.\n\nThe wearer of dragonhide plate tends to draw the ire of dragons of the same type as that used in the armor’s creation.",
+     "adjustments": {},
+     "descriptionOnly": "no path: dragons' ire, at the table; druids can wear it"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Dragonhide Plate",
+    "price": 3300,
+    "expect": {
+     "ac": 19
+    }
+   }
+  ]
+ },
+ "Dwarven Plate": {
+  "data": {
+   "base": "item/armor/full-plate",
+   "madeOf": "item/material/adamantine",
+   "features": [
+    {
+     "name": "Dwarven Plate",
+     "description": "This full plate is made of adamantine, giving its wearer damage reduction 3/—.",
+     "adjustments": {
+      "damageReduction.-": 3
+     }
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Dwarven Plate",
+    "price": 16500,
+    "expect": {
+     "ac": 19,
+     "damageReduction.-": 3
+    }
+   }
+  ]
+ },
+ "Elven Chain": {
+  "data": {
+   "base": "item/armor/chainmail",
+   "madeOf": "item/material/mithral",
+   "features": [
+    {
+     "name": "Elven Chain",
+     "description": "This extremely light chainmail is made of very fine mithral links. This armor is treated, in all ways, like light armor, including when determining proficiency. The armor has an arcane spell failure chance of 20%, a maximum Dexterity bonus of +4, and an armor check penalty of –2.",
+     "adjustments": {},
+     "descriptionOnly": "no path: treated as light armor, including for proficiency; its 20%, +4 and –2 are mithral chainmail's, its material's"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Elven Chain",
+    "price": 5150,
+    "expect": {
+     "ac": 16,
+     "maxDexBonus": 4,
+     "armorCheckPenalty": -2,
+     "arcaneSpellFailureChance": 20
+    }
+   }
+  ]
+ },
+ "Lion's Shield": {
+  "data": {
+   "base": "item/shield/heavy-steel",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Lion's Shield",
+     "description": "This +2 heavy steel shield is fashioned to appear to be a roaring lion’s head. Three times per day as a free action, the lion’s head can be commanded to attack (independently of the shield wearer), biting with the wielder’s base attack bonus (including multiple attacks, if the wielder has them) and dealing 2d6 points of damage. This attack is in addition to any actions performed by the wielder.",
+     "adjustments": {
+      "specialAttack": {
+       "name": "Lion's Shield (bite)",
+       "description": "Lion's Shield (bite)",
+       "adjustments": {},
+       "charges": {
+        "total": 3,
+        "current": 3,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: the lion's head bites at the wielder's base attack bonus for 2d6, its own attack; its +2 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Lion's Shield",
+    "price": 9170,
+    "expect": {
+     "ac": 14
+    }
+   }
+  ]
+ },
+ "Mithral Full Plate of Speed": {
+  "data": {
+   "base": "item/armor/full-plate",
+   "madeOf": "item/material/mithral",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Mithral Full Plate of Speed",
+     "description": "As a free action, the wearer of this fine set of +1 mithral full plate can activate it, enabling him to act as though affected by a haste spell for up to 10 rounds each day. The duration of the haste effect need not be consecutive rounds. The armor has an arcane spell failure chance of 25%, a maximum Dexterity bonus of +3, and an armor check penalty of –3. It is considered medium armor, except that you must be proficient in heavy armor to avoid taking nonproficiency penalties.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Mithral Full Plate of Speed (haste)",
+       "description": "haste",
+       "active": false,
+       "adjustments": {
+        "attackRollBonus": 1,
+        "ac": {
+         "value": 1,
+         "type": "dodge"
+        },
+        "saves.ref": {
+         "value": 1,
+         "type": "dodge"
+        },
+        "speed.land": {
+         "value": 30,
+         "type": "enhancement"
+        }
+       },
+       "charges": {
+        "total": 10,
+        "current": 10,
+        "per": "day",
+        "label": "rounds"
+       }
+      }
+     },
+     "descriptionOnly": "haste's +1 on attack rolls, +1 dodge bonus to AC and Reflex and +30 feet for 10 rounds a day (its extra attack has no path); its 25%, +3 and –3 are mithral full plate's; its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Mithral Full Plate of Speed",
+    "price": 26500,
+    "expect": {
+     "ac": 20,
+     "arcaneSpellFailureChance": 25,
+     "maxDexBonus": 3,
+     "armorCheckPenalty": -3
+    }
+   }
+  ]
+ },
+ "Mithral Heavy Shield": {
+  "data": {
+   "base": "item/shield/heavy-steel",
+   "madeOf": "item/material/mithral",
+   "features": [
+    {
+     "name": "Mithral Heavy Shield",
+     "description": "This heavy shield is made of mithral and is thus much lighter than a standard steel shield. It has a 5% arcane spell failure chance and no armor check penalty.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its lightness, 5% arcane spell failure and no armor check penalty are mithral's, its material's"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Mithral Heavy Shield",
+    "price": 1020,
+    "expect": {
+     "ac": 12,
+     "arcaneSpellFailureChance": 5,
+     "armorCheckPenalty": 0
+    }
+   }
+  ]
+ },
+ "Mithral Shirt": {
+  "data": {
+   "base": "item/armor/chain-shirt",
+   "madeOf": "item/material/mithral",
+   "features": [
+    {
+     "name": "Mithral Shirt",
+     "description": "This extremely light chain shirt is made of very fine mithral links. The armor has an arcane spell failure chance of 10%, a maximum Dexterity bonus of +6, and no armor check penalty. It is considered light armor.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its 10%, +6 and no armor check penalty are mithral's, its material's"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Mithral Shirt",
+    "price": 1100,
+    "expect": {
+     "ac": 14,
+     "arcaneSpellFailureChance": 10,
+     "maxDexBonus": 6,
+     "armorCheckPenalty": 0
+    }
+   }
+  ]
+ },
+ "Plate Armor of the Deep": {
+  "data": {
+   "base": "item/armor/full-plate",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Plate Armor of the Deep",
+     "description": "This +1 full plate is decorated with a wave and fish motif and often has tiny fins and scales worked into the design. Although the armor remains as heavy and bulky as normal full plate, the wearer of plate armor of the deep is treated as unarmored for purposes of Swim checks. The wearer can breathe underwater and can converse with any waterbreathing creature with a language.",
+     "adjustments": {},
+     "descriptionOnly": "no path: unarmored for Swim checks, breathes water, speaks with water-breathing creatures; its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Plate Armor of the Deep",
+    "price": 24650,
+    "expect": {
+     "ac": 20
+    }
+   }
+  ]
+ },
+ "Rhino Hide": {
+  "data": {
+   "base": "item/armor/hide",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Rhino Hide",
+     "description": "This +2 hide armor is made from rhinoceros hide. In addition to granting a +2 enhancement bonus to AC, it has a –1 armor check penalty and deals an additional 2d6 points of damage on any successful charge attack made by the wearer, including a mounted charge.",
+     "adjustments": {
+      "armorCheckPenalty": 1,
+      "melee.*.damageDice[charge]": "2d6"
+     },
+     "descriptionOnly": "its armor check penalty of –1 (hide armor's –3, +1 masterwork, +1 more); 2d6 on a charge attack; its +2 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Rhino Hide",
+    "price": 5165,
+    "expect": {
+     "ac": 16,
+     "armorCheckPenalty": -1
+    }
+   }
+  ]
+ },
+ "Spined Shield": {
+  "data": {
+   "base": "item/shield/heavy-steel",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Spined Shield",
+     "description": "This +1 heavy steel shield is covered in spines. It acts as a normal spiked shield. On command up to three times per day, the shield’s wearer can fire one of the shield’s spines. A fired spine has a +1 enhancement bonus, a range increment of 120 feet, and deals 1d10 points of damage (19–20/×2). Fired spines regenerate each day.",
+     "adjustments": {
+      "specialAttack": {
+       "name": "Spined Shield (spine)",
+       "description": "Spined Shield (spine)",
+       "adjustments": {},
+       "charges": {
+        "total": 3,
+        "current": 3,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: its spikes (a specific shield takes no add-on); a fired spine's +1, 1d10, 19–20/×2, range increment 120 feet; its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Spined Shield",
+    "price": 5580,
+    "expect": {
+     "ac": 13
+    }
+   }
+  ]
+ },
+ "Winged Shield": {
+  "data": {
+   "base": "item/shield/heavy-wooden",
+   "enhancement": 3,
+   "features": [
+    {
+     "name": "Winged Shield",
+     "description": "This heavy wooden shield has a +3 enhancement bonus. Arching bird wings are carved into the face of the shield. Once per day, it can be commanded to fly ( as the spell), carrying the wielder. The shield can carry up to 133 pounds and move at 60 feet per round, or up to 266 pounds and move at 40 feet per round.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Winged Shield (flight)",
+       "description": "flies at 60 feet carrying up to 133 pounds",
+       "active": false,
+       "adjustments": {
+        "speed.fly": {
+         "value": 60,
+         "mode": "set"
+        }
+       },
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "60 feet carrying up to 133 pounds, 40 feet up to 266 pounds; its maneuverability unsaid; its +3 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Winged Shield",
+    "price": 17257,
+    "expect": {
+     "ac": 15
+    }
+   }
+  ]
+ }
+}

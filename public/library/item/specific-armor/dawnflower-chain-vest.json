@@ -1,0 +1,106 @@
+{
+ "id": "item/specific-armor/dawnflower-chain-vest",
+ "kind": "item",
+ "name": "Dawnflower Chain Vest",
+ "source": {
+  "book": "inner-sea-gods",
+  "page": "250",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Dawnflower%20Chain%20Vest"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Dawnflower Chain Vest**\n\n**Source** Inner Sea Gods pg. 250\n**Aura** strong conjuration and evocation **CL** 12th\n**Slot** armor; **Price** 6,950 gp; **Weight** 25 lbs.\n**Description**\nThis red-and-gold +1 spell storing chain shirt is designed to be worn over or between multiple layers of clothing such as garments suited for desert-traveling. At will, the wearer can use light and stabilize. Members of Sarenrae’s church often store a cure spell in the armor, allowing the wearer to strike an undead creature with positive energy or heal an ally.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, light, stabilize, creator must be a caster of at least 12th level; **Price** 3,600 gp\n",
+ "facts": {
+  "aura": "strong conjuration and evocation",
+  "cl": "12th",
+  "slot": "armor",
+  "price": "6,950 gp",
+  "weight": "25 lbs.",
+  "requirements": "Craft Magic Arms and Armor, light, stabilize, creator must be a caster of at least 12th level",
+  "cost": "3,600 gp"
+ },
+ "examples": [
+  {
+   "name": "Dawnflower Chain Vest",
+   "price": 6950,
+   "expect": {
+    "ac": 15
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 6950,
+  "weight": 25,
+  "slot": "armor",
+  "casterLevel": 12,
+  "aura": "strong conjuration and evocation",
+  "base": "item/armor/chain-shirt",
+  "enhancement": 1,
+  "abilities": [
+   "item/armor-ability/spell-storing"
+  ],
+  "features": [
+   {
+    "name": "Dawnflower Chain Vest",
+    "description": "This red-and-gold +1 spell storing chain shirt is designed to be worn over or between multiple layers of clothing such as garments suited for desert-traveling. At will, the wearer can use light and stabilize. Members of Sarenrae’s church often store a cure spell in the armor, allowing the wearer to strike an undead creature with positive energy or heal an ally.",
+    "adjustments": {
+     "spellLikeAbilities.dawnflower chain vest": {
+      "name": "Dawnflower Chain Vest",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Light",
+          "school": "evocation",
+          "descriptors": [
+           "light"
+          ],
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "M/DF"
+          ],
+          "range": "touch",
+          "target": "object touched",
+          "duration": "10 min./level",
+          "savingThrow": "none",
+          "spellResistance": false,
+          "description": "This spell causes a touched object to glow like a torch, shedding normal light in a 20-foot radius, and increasing the light level for an additional 20 feet by one step, up to normal light (darkness becomes dim light, and dim light becomes normal light). In an area of normal or bright light, this spell has no effect. The effect is immobile, but it can be cast on a movable object.\n\nYou can only have one light spell active at any one time. If you cast this spell while another casting is still in effect, the previous casting is dispelled. If you make this spell permanent (through permanency or a similar effect), it does not count against this limit. Light can be used to counter or dispel any darkness spell of equal or lower spell level."
+         },
+         {
+          "name": "Stabilize",
+          "school": "conjuration",
+          "subSchool": "healing",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S"
+          ],
+          "range": "close (25 ft. + 5 ft./2 levels)",
+          "target": "one living creature",
+          "duration": "instantaneous",
+          "savingThrow": "Will negates (harmless)",
+          "spellResistance": true,
+          "description": "Upon casting this spell, you target a living creature that has –1 or fewer hit points. That creature is automatically stabilized and does not lose any further hit points. If the creature later takes damage, it continues dying normally."
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.dawnflower chain vest.casterLevel": 12
+    },
+    "descriptionOnly": "its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

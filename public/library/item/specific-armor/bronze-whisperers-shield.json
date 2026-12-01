@@ -1,0 +1,100 @@
+{
+ "id": "item/specific-armor/bronze-whisperers-shield",
+ "kind": "item",
+ "name": "Bronze Whisperer's Shield",
+ "source": {
+  "book": "inner-sea-gods",
+  "page": "250",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Bronze%20Whisperer's%20Shield"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Bronze Whisperer's Shield**\n\n**Source** Inner Sea Gods pg. 250\n**Aura** faint evocation and transmutation **CL** 3rd\n**Slot** shield; **Price** 4,279 gp; **Weight** 6 lbs.\n**Description**\nThis +1 light steel shield is decorated with bronze gears and vaguely resembles a feminine metal mask with a rune on its forehead. As a standard action, the wearer can command it to noisily transform into a buckler or back into its light shield form. Once per day, the wearer can use it to deliver a shocking grasp.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, minor creation, shocking grasp; **Price** 2,219 gp\n",
+ "facts": {
+  "aura": "faint evocation and transmutation",
+  "cl": "3rd",
+  "slot": "shield",
+  "price": "4,279 gp",
+  "weight": "6 lbs.",
+  "requirements": "Craft Magic Arms and Armor, minor creation, shocking grasp",
+  "cost": "2,219 gp"
+ },
+ "examples": [
+  {
+   "name": "Bronze Whisperer's Shield",
+   "price": 4279,
+   "expect": {
+    "ac": 12
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 4279,
+  "weight": 6,
+  "slot": "shield",
+  "casterLevel": 3,
+  "aura": "faint evocation and transmutation",
+  "base": "item/shield/light-steel",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Bronze Whisperer's Shield",
+    "description": "This +1 light steel shield is decorated with bronze gears and vaguely resembles a feminine metal mask with a rune on its forehead. As a standard action, the wearer can command it to noisily transform into a buckler or back into its light shield form. Once per day, the wearer can use it to deliver a shocking grasp.",
+    "adjustments": {
+     "spellLikeAbilities.bronze whisperer's shield": {
+      "name": "Bronze Whisperer's Shield",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Shocking Grasp",
+          "school": "evocation",
+          "descriptors": [
+           "electricity"
+          ],
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S"
+          ],
+          "range": "touch",
+          "target": "creature or object touched",
+          "duration": "instantaneous",
+          "savingThrow": "none",
+          "spellResistance": true,
+          "description": "Your successful melee touch attack deals 1d6 points of electricity damage per caster level (maximum 5d6). When delivering the jolt, you gain a +3 bonus on attack rolls if the opponent is wearing metal armor (or is carrying a metal weapon or is made of metal).",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.bronze whisperer's shield.casterLevel": 3
+    },
+    "descriptionOnly": "changes into a buckler and back; its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

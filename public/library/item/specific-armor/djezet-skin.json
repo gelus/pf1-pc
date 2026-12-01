@@ -1,0 +1,55 @@
+{
+ "id": "item/specific-armor/djezet-skin",
+ "kind": "item",
+ "name": "Djezet Skin",
+ "source": {
+  "book": "armor-masters-handbook",
+  "page": "25",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Djezet%20Skin"
+ },
+ "schemaVersion": 1,
+ "text": "**Djezet Skin**\n\n**Source** Armor Master's Handbook pg. 25\n**Aura** faint enchantment **CL** 3rd\n**Slot** armor; **Price** 3,410 gp; **Weight** 7 lbs.\n**Description**\nWhen unattended, djezet skin appears as a curiously smooth sphere of rust-red metal. When it’s held and a command word is spoken, the armor oozes across the wearer’s body like a second skin. The armor can be removed as a free action by stepping out of it, causing it to pool on the floor. Djezet skin acts as a suit of +1 leather, except it is made of metal (and thus druids cannot wear it) and has no armor check penalty and a 0% chance of arcane spell failure. Additionally, the wearer of djezet skin gains a +5 circumstance bonus on Diplomacy checks to make requests of creatures with an attitude of friendly or helpful.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, charm person; **Price** 1,785 gp\n",
+ "facts": {
+  "aura": "faint enchantment",
+  "cl": "3rd",
+  "slot": "armor",
+  "price": "3,410 gp",
+  "weight": "7 lbs.",
+  "requirements": "Craft Magic Arms and Armor, charm person",
+  "cost": "1,785 gp"
+ },
+ "examples": [
+  {
+   "name": "Djezet Skin",
+   "price": 3410,
+   "expect": {
+    "ac": 13,
+    "arcaneSpellFailureChance": 0
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 3410,
+  "weight": 7,
+  "slot": "armor",
+  "casterLevel": 3,
+  "aura": "faint enchantment",
+  "base": "item/armor/leather",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Djezet Skin",
+    "description": "When unattended, djezet skin appears as a curiously smooth sphere of rust-red metal. When it’s held and a command word is spoken, the armor oozes across the wearer’s body like a second skin. The armor can be removed as a free action by stepping out of it, causing it to pool on the floor. Djezet skin acts as a suit of +1 leather, except it is made of metal (and thus druids cannot wear it) and has no armor check penalty and a 0% chance of arcane spell failure. Additionally, the wearer of djezet skin gains a +5 circumstance bonus on Diplomacy checks to make requests of creatures with an attitude of friendly or helpful.",
+    "adjustments": {
+     "arcaneSpellFailureChance": -10,
+     "skills.diplomacy.value[requests]": {
+      "value": 5,
+      "type": "circumstance"
+     }
+    },
+    "descriptionOnly": "its arcane spell failure 0% (leather's 10% taken off); +5 on Diplomacy checks to make requests of friendly or helpful creatures; made of metal, so druids can't wear it; its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

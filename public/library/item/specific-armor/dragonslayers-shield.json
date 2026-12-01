@@ -1,0 +1,54 @@
+{
+ "id": "item/specific-armor/dragonslayers-shield",
+ "kind": "item",
+ "name": "Dragonslayer's Shield",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "131",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Dragonslayer's%20Shield"
+ },
+ "schemaVersion": 1,
+ "text": "**Dragonslayer's Shield**\n\n**Source** Ultimate Equipment pg. 131\n**Aura** faint abjuration **CL** 5th\n**Slot** shield; **Price** 7,170 gp; **Weight** 15 lbs.\n**Description**\nThis +2 heavy steel shield has a distinct curve to its shape and often bears the device of a valiant knight. The wearer of this shield gains a +2 bonus on Reflex saves against effects that originate or burst from a point outside his own square, as though he had cover. It does not protect against spread effects. This bonus does not stack with that granted by actual cover or give cover to any creature other than the wearer. In addition, the dragonslayer’s shield grants its wielder a +2 morale bonus on Will saves against the frightful presence ability.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, remove fear, shield of faith; **Price** 3,670 gp\n",
+ "facts": {
+  "aura": "faint abjuration",
+  "cl": "5th",
+  "slot": "shield",
+  "price": "7,170 gp",
+  "weight": "15 lbs.",
+  "requirements": "Craft Magic Arms and Armor, remove fear, shield of faith",
+  "cost": "3,670 gp"
+ },
+ "examples": [
+  {
+   "name": "Dragonslayer's Shield",
+   "price": 7170,
+   "expect": {
+    "ac": 14
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 7170,
+  "weight": 15,
+  "slot": "shield",
+  "casterLevel": 5,
+  "aura": "faint abjuration",
+  "base": "item/shield/heavy-steel",
+  "enhancement": 2,
+  "features": [
+   {
+    "name": "Dragonslayer's Shield",
+    "description": "This +2 heavy steel shield has a distinct curve to its shape and often bears the device of a valiant knight. The wearer of this shield gains a +2 bonus on Reflex saves against effects that originate or burst from a point outside his own square, as though he had cover. It does not protect against spread effects. This bonus does not stack with that granted by actual cover or give cover to any creature other than the wearer. In addition, the dragonslayer’s shield grants its wielder a +2 morale bonus on Will saves against the frightful presence ability.",
+    "adjustments": {
+     "saves.ref[bursts]": 2,
+     "saves.will[frightful presence]": {
+      "value": 2,
+      "type": "morale"
+     }
+    },
+    "descriptionOnly": "its Reflex bonus against effects from outside its square, as cover; its +2 is its enhancement bonus"
+   }
+  ]
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "id": "item/specific-armor/akhentepis-armor",
+ "kind": "item",
+ "name": "Akhentepi's Armor",
+ "source": {
+  "book": "pathfinder-79-the-half-dead-city",
+  "page": "60",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Akhentepi's%20Armor"
+ },
+ "schemaVersion": 1,
+ "text": "**Akhentepi's Armor**\n\n**Source** Pathfinder #79: The Half-Dead City pg. 60\n**Aura** moderate transmutation **CL** 7th\n**Slot** armor; **Price** 5,235 gp; **Weight** 10 lbs.\n**Description**\nThis suit of +1 stanching padded armor is of traditional Osirian design, consisting of a quilted cuirass of lightweight, breathable linen; a linen kilt; and a teardrop-shaped groin guard of stiffened linen. Besides its anti-bleeding properties, Akhentepi’s armor grants its wearer a sense of impending danger. Once per day as a free action when the wearer attempts an initiative check, the wearer can add a +3 insight bonus on that initiative check.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, anticipate peril, stabilize, cure critical wounds or lesser restoration; **Price** 2,695 gp\n",
+ "facts": {
+  "aura": "moderate transmutation",
+  "cl": "7th",
+  "slot": "armor",
+  "price": "5,235 gp",
+  "weight": "10 lbs.",
+  "requirements": "Craft Magic Arms and Armor, anticipate peril, stabilize, cure critical wounds or lesser restoration",
+  "cost": "2,695 gp"
+ },
+ "examples": [
+  {
+   "name": "Akhentepi's Armor",
+   "price": 5235,
+   "expect": {
+    "ac": 12
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 5235,
+  "weight": 10,
+  "slot": "armor",
+  "casterLevel": 7,
+  "aura": "moderate transmutation",
+  "base": "item/armor/padded",
+  "enhancement": 1,
+  "abilities": [
+   "item/armor-ability/stanching"
+  ],
+  "features": [
+   {
+    "name": "Akhentepi's Armor",
+    "description": "This suit of +1 stanching padded armor is of traditional Osirian design, consisting of a quilted cuirass of lightweight, breathable linen; a linen kilt; and a teardrop-shaped groin guard of stiffened linen. Besides its anti-bleeding properties, Akhentepi’s armor grants its wearer a sense of impending danger. Once per day as a free action when the wearer attempts an initiative check, the wearer can add a +3 insight bonus on that initiative check.",
+    "adjustments": {
+     "specialQuality": {
+      "name": "Akhentepi's Armor (danger sense)",
+      "description": "+3 insight on an initiative check",
+      "active": false,
+      "adjustments": {
+       "init": {
+        "value": 3,
+        "type": "insight"
+       }
+      },
+      "charges": {
+       "total": 1,
+       "current": 1,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    },
+    "descriptionOnly": "its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

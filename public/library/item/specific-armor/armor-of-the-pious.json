@@ -1,0 +1,72 @@
+{
+ "id": "item/specific-armor/armor-of-the-pious",
+ "kind": "item",
+ "name": "Armor of the Pious",
+ "source": {
+  "book": "pathfinder-74-sword-of-valor",
+  "page": "62",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Armor%20of%20the%20Pious"
+ },
+ "schemaVersion": 1,
+ "text": "**Armor of the Pious**\n\n**Source** Pathfinder #74: Sword of Valor pg. 62\n**Aura** moderate abjuration [good] **CL** 9th\n**Slot** armor; **Price** 23,300 gp; **Weight** 25 lbs.\n**Description**\nThis gold-plated +1 mithral full plate armor has images of Iomedae’s symbol etched into its immaculately gleaming surface. The armor requires 24 hours to attune itself to the wearer and her patron deity, after which point the images on the armor shift to match the symbol of the wearer’s patron deity (or remain associated with Iomedae if the wearer doesn’t worship a deity). Thereafter, once per day the armor’s wearer can offer a prayer to her deity (or Iomedae) as a swift action to increase the armor’s enhancement bonus to +2 for 10 rounds. For this duration, the armor also grants a +2 sacred bonus on saving throws. A paladin wearing armor of the pious can use her lay on hands ability one additional time per day; a mythic paladin wearing armor of the pious also gains one additional use of mythic power per day. An evil character who wears armor of the pious gains 2 negative levels. These negative levels remain as long as the armor is worn and disappear when the armor is removed—they never become permanent but can’t be overcome in any way as long as the armor is worn.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, prayer, sanctify armor; **Price** 16,900 gp\n",
+ "facts": {
+  "aura": "moderate abjuration [good]",
+  "cl": "9th",
+  "slot": "armor",
+  "price": "23,300 gp",
+  "weight": "25 lbs.",
+  "requirements": "Craft Magic Arms and Armor, prayer, sanctify armor",
+  "cost": "16,900 gp"
+ },
+ "examples": [
+  {
+   "name": "Armor of the Pious",
+   "price": 23300,
+   "expect": {
+    "ac": 20
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 23300,
+  "weight": 25,
+  "slot": "armor",
+  "casterLevel": 9,
+  "aura": "moderate abjuration [good]",
+  "base": "item/armor/full-plate",
+  "madeOf": "item/material/mithral",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Armor of the Pious",
+    "description": "This gold-plated +1 mithral full plate armor has images of Iomedae’s symbol etched into its immaculately gleaming surface. The armor requires 24 hours to attune itself to the wearer and her patron deity, after which point the images on the armor shift to match the symbol of the wearer’s patron deity (or remain associated with Iomedae if the wearer doesn’t worship a deity). Thereafter, once per day the armor’s wearer can offer a prayer to her deity (or Iomedae) as a swift action to increase the armor’s enhancement bonus to +2 for 10 rounds. For this duration, the armor also grants a +2 sacred bonus on saving throws. A paladin wearing armor of the pious can use her lay on hands ability one additional time per day; a mythic paladin wearing armor of the pious also gains one additional use of mythic power per day. An evil character who wears armor of the pious gains 2 negative levels. These negative levels remain as long as the armor is worn and disappear when the armor is removed—they never become permanent but can’t be overcome in any way as long as the armor is worn.",
+    "adjustments": {
+     "extraUses.lay on hands": 1,
+     "specialQuality": {
+      "name": "Armor of the Pious (prayer)",
+      "description": "enhancement +2 and +2 sacred on saves for 10 rounds",
+      "active": false,
+      "adjustments": {
+       "armorEnhancement": {
+        "value": 2,
+        "type": "enhancement"
+       },
+       "savingThrowBonus": {
+        "value": 2,
+        "type": "sacred"
+       }
+      },
+      "charges": {
+       "total": 1,
+       "current": 1,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    },
+    "descriptionOnly": "no path: a mythic paladin's use of mythic power; 2 negative levels on an evil wearer; its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

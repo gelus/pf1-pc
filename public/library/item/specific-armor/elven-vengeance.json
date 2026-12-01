@@ -1,0 +1,68 @@
+{
+ "id": "item/specific-armor/elven-vengeance",
+ "kind": "item",
+ "name": "Elven Vengeance",
+ "source": {
+  "book": "adventurers-guide",
+  "page": "115",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Elven%20Vengeance"
+ },
+ "schemaVersion": 1,
+ "text": "**Elven Vengeance**\n\n**Source** Adventurer's Guide pg. 115\n**Aura** strong abjuration **CL** 12th\n**Slot** armor; **Price** 16,150 gp; **Weight** 20 lbs.\n**Description**\nThis set of +2 elven chain grants its wearer a +4 resistance bonus on saving throws against spells, spell-like abilities, and other effects created by worshipers and minions of a specific demon lord, chosen when the armor is created. Against such foes, the armor’s enhancement bonus increases to +4. The first suit of this armor was created quite recently by Perelir for her close friend Malindil as part of the ranger’s vengeful crusade against Abraxas; since then, many other suits focused against other powerful demons (particularly the nascent demon lord Treerazer) have been crafted.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, detect evil, resistance; **Price** 10,650 gp\n",
+ "facts": {
+  "aura": "strong abjuration",
+  "cl": "12th",
+  "slot": "armor",
+  "price": "16,150 gp",
+  "weight": "20 lbs.",
+  "requirements": "Craft Magic Arms and Armor, detect evil, resistance",
+  "cost": "10,650 gp"
+ },
+ "choices": [
+  {
+   "id": "foe",
+   "kind": "text",
+   "label": "the demon lord whose worshipers and minions it is made against"
+  }
+ ],
+ "examples": [
+  {
+   "name": "Elven Vengeance",
+   "price": 16150,
+   "choices": {
+    "foe": "Treerazer"
+   },
+   "expect": {
+    "ac": 18
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 16150,
+  "weight": 20,
+  "slot": "armor",
+  "casterLevel": 12,
+  "aura": "strong abjuration",
+  "base": "item/armor/chainmail",
+  "madeOf": "item/material/mithral",
+  "enhancement": 2,
+  "features": [
+   {
+    "name": "Elven Vengeance",
+    "description": "This set of +2 elven chain grants its wearer a +4 resistance bonus on saving throws against spells, spell-like abilities, and other effects created by worshipers and minions of a specific demon lord, chosen when the armor is created. Against such foes, the armor’s enhancement bonus increases to +4. The first suit of this armor was created quite recently by Perelir for her close friend Malindil as part of the ranger’s vengeful crusade against Abraxas; since then, many other suits focused against other powerful demons (particularly the nascent demon lord Treerazer) have been crafted.",
+    "adjustments": {
+     "savingThrowBonus[{choice:foe}]": {
+      "value": 4,
+      "type": "resistance"
+     },
+     "armorEnhancement[{choice:foe}]": {
+      "value": 4,
+      "type": "enhancement"
+     }
+    },
+    "descriptionOnly": "elven chain (mithral chainmail) is treated as light armor, which no path holds; its +2 is its enhancement bonus"
+   }
+  ]
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "id": "item/specific-armor/okeno-madu",
+ "kind": "item",
+ "name": "Okeno Madu",
+ "source": {
+  "book": "inner-sea-combat",
+  "page": "52",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Okeno%20Madu"
+ },
+ "cites": [
+  "advanced-players-guide"
+ ],
+ "schemaVersion": 1,
+ "text": "**Okeno Madu**\n\n**Source** Inner Sea Combat pg. 52\n**Aura** faint enchantment **CL** 3rd\n**Slot** shield; **Price** 5,590 gp; **Weight** 5 lbs.\n**Description**\nA common sight among the more deplorable slavers of Katapesh, this +1 leather madu is adorned with body parts— ranging from fingers and toes to severed heads— each one crudely affixed to the shield’s spikes. The wielder of the shield gains a +4 competence bonus on Intimidate checks while the shield is visible. The wearer and any associated companions take a –4 penalty on all Diplomacy checks made against good-aligned creatures while the shield is visible.\n\nOnce per day as a standard action, the wielder of an Okeno madu can shake the shield, causing the fetishes to rattle uncontrollably for 3 rounds. When he shakes the shield, the wielder can choose one creature within 35 feet to suffer the effects of the spell castigate (Pathfinder RPG Advanced Player’s Guide 210) as long as the fetishes continue shaking.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, castigate; **Price** 2,890 gp\n",
+ "facts": {
+  "aura": "faint enchantment",
+  "cl": "3rd",
+  "slot": "shield",
+  "price": "5,590 gp",
+  "weight": "5 lbs.",
+  "requirements": "Craft Magic Arms and Armor, castigate",
+  "cost": "2,890 gp"
+ },
+ "examples": [
+  {
+   "name": "Okeno Madu",
+   "price": 5590,
+   "expect": {
+    "ac": 12
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 5590,
+  "weight": 5,
+  "slot": "shield",
+  "casterLevel": 3,
+  "aura": "faint enchantment",
+  "base": "item/shield/madu-leather",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Okeno Madu",
+    "description": "A common sight among the more deplorable slavers of Katapesh, this +1 leather madu is adorned with body parts— ranging from fingers and toes to severed heads— each one crudely affixed to the shield’s spikes. The wielder of the shield gains a +4 competence bonus on Intimidate checks while the shield is visible. The wearer and any associated companions take a –4 penalty on all Diplomacy checks made against good-aligned creatures while the shield is visible.\n\nOnce per day as a standard action, the wielder of an Okeno madu can shake the shield, causing the fetishes to rattle uncontrollably for 3 rounds. When he shakes the shield, the wielder can choose one creature within 35 feet to suffer the effects of the spell castigate (Pathfinder RPG Advanced Player’s Guide 210) as long as the fetishes continue shaking.",
+    "adjustments": {
+     "skills.intimidate.value": {
+      "value": 4,
+      "type": "competence"
+     },
+     "skills.diplomacy.value[good creatures]": -4,
+     "spellLikeAbilities.okeno madu": {
+      "name": "Okeno Madu",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Castigate",
+          "school": "enchantment",
+          "subSchool": "compulsion",
+          "descriptors": [
+           "emotion",
+           "fear",
+           "language-dependent",
+           "mind-affecting"
+          ],
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "DF"
+          ],
+          "range": "close (25 ft. + 5 ft./2 levels)",
+          "target": "one living creature",
+          "duration": "1 round/level or 1 round",
+          "savingThrow": "Will partial",
+          "spellResistance": true,
+          "description": "You compel the target to beg for forgiveness. On a failed save, the target cowers with fear. On a successful save, it is shaken for 1 round. Each round on its turn, a cowering subject may attempt a new save to end the effect. A creature who worships the same god as you takes a –2 penalty on its saving throw.\n# Castigate, Mass\n**Source** Advanced Player's Guide pg. 210\n**School** enchantment (compulsion) [emotion, fear, language-dependent, mind-affecting]; **Level** inquisitor 5, mesmerist 5\n### Casting\n**Casting Time** 1 standard action\n**Components** V, S, DF\n### Effect\n**Range** medium (100 ft. + 10 ft./level)\n**Targets** one creature/level, no two of which can be more than 30 ft. apart\n**Duration** 1 round/level or 1 round; see text\n**Saving Throw** Will partial; **Spell Resistance** yes\n### Description\nThis spell functions as castigate, except it affects many creatures.\n\n |",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.okeno madu.casterLevel": 3
+    },
+    "descriptionOnly": "its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "id": "item/specific-armor/hide-of-the-hagfish",
+ "kind": "item",
+ "name": "Hide of the Hagfish",
+ "source": {
+  "book": "seers-of-the-drowned-city",
+  "page": "54",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Hide%20of%20the%20Hagfish"
+ },
+ "schemaVersion": 1,
+ "text": "**Hide of the Hagfish**\n\n**Source** Seers of the Drowned City pg. 54\n**Aura** moderate transmutation **CL** 10th\n**Slot** armor; **Price** 18,165 gp; **Weight** 25 lbs.\n**Description**\nWith the coming of the Eye of Abendego and the permanent change to the coastline’s environs, its inhabitants have been forced to look to strange new places for resources. Hagfish hide may well be one of the most unusual replacement materials. This suit of +1 slick hide armor appears to constantly drip a viscous ooze. When immersed in water, the wearer gains a swim speed of 20 feet and the ability to breathe underwater. The slime exuded by the armor is particularly unpleasant and foul-tasting—the first time a creature successfully bites a character wearing hide of the hagfish in a 24 hour period, that creature must succeed at a DC 14 Fortitude saving throw to avoid being nauseated by the slime for 1 round.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, grease, water breathing; **Price** 9,165 gp\n",
+ "facts": {
+  "aura": "moderate transmutation",
+  "cl": "10th",
+  "slot": "armor",
+  "price": "18,165 gp",
+  "weight": "25 lbs.",
+  "requirements": "Craft Magic Arms and Armor, grease, water breathing",
+  "cost": "9,165 gp"
+ },
+ "examples": [
+  {
+   "name": "Hide of the Hagfish",
+   "price": 18165,
+   "expect": {
+    "ac": 15
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 18165,
+  "weight": 25,
+  "slot": "armor",
+  "casterLevel": 10,
+  "aura": "moderate transmutation",
+  "base": "item/armor/hide",
+  "enhancement": 1,
+  "abilities": [
+   "item/armor-ability/slick"
+  ],
+  "features": [
+   {
+    "name": "Hide of the Hagfish",
+    "description": "With the coming of the Eye of Abendego and the permanent change to the coastline’s environs, its inhabitants have been forced to look to strange new places for resources. Hagfish hide may well be one of the most unusual replacement materials. This suit of +1 slick hide armor appears to constantly drip a viscous ooze. When immersed in water, the wearer gains a swim speed of 20 feet and the ability to breathe underwater. The slime exuded by the armor is particularly unpleasant and foul-tasting—the first time a creature successfully bites a character wearing hide of the hagfish in a 24 hour period, that creature must succeed at a DC 14 Fortitude saving throw to avoid being nauseated by the slime for 1 round.",
+    "adjustments": {
+     "specialQuality": {
+      "name": "Hide of the Hagfish (in water)",
+      "description": "swim 20 feet and breathes water",
+      "active": false,
+      "adjustments": {
+       "speed.swim": {
+        "value": 20,
+        "mode": "set"
+       }
+      }
+     }
+    },
+    "descriptionOnly": "no path: a biting creature nauseated (Fortitude DC 14); its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

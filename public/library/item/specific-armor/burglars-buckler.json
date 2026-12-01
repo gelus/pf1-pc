@@ -1,0 +1,65 @@
+{
+ "id": "item/specific-armor/burglars-buckler",
+ "kind": "item",
+ "name": "Burglar's Buckler",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "130",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Burglar's%20Buckler"
+ },
+ "schemaVersion": 1,
+ "text": "**Burglar's Buckler**\n\n**Source** Ultimate Equipment pg. 130\n**Aura** faint transmutation **CL** 5th\n**Slot** shield; **Price** 4,655 gp; **Weight** 5 lbs.\n**Description**\nThis unassuming +1 buckler has an array of small tools and implements embedded into the backside of its rim, able to be folded and snapped out for use at a moment’s notice to attack, defend, or accomplish roguish tasks. A burglar’s buckler grants the wielder a +2 competence bonus on Disable Device and Sleight of Hand checks, combat maneuver checks made to perform dirty tricks, and to CMD against dirty tricks.\n\nOnce per day on command, the wielder may transform a burglar’s buckler into any mundane tool weighing 1 to 5 pounds, such as a crowbar, hammer, saw, small shovel, grappling hook, artisan’s tools, or thieves’ tools. The burglar’s buckler retains its normal hardness and hit points in this form and can be converted back into shield form on command.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, major creation; **Price** 2,450 gp\n",
+ "facts": {
+  "aura": "faint transmutation",
+  "cl": "5th",
+  "slot": "shield",
+  "price": "4,655 gp",
+  "weight": "5 lbs.",
+  "requirements": "Craft Magic Arms and Armor, major creation",
+  "cost": "2,450 gp"
+ },
+ "examples": [
+  {
+   "name": "Burglar's Buckler",
+   "price": 4655,
+   "expect": {
+    "ac": 12
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 4655,
+  "weight": 5,
+  "slot": "shield",
+  "casterLevel": 5,
+  "aura": "faint transmutation",
+  "base": "item/shield/buckler",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Burglar's Buckler",
+    "description": "This unassuming +1 buckler has an array of small tools and implements embedded into the backside of its rim, able to be folded and snapped out for use at a moment’s notice to attack, defend, or accomplish roguish tasks. A burglar’s buckler grants the wielder a +2 competence bonus on Disable Device and Sleight of Hand checks, combat maneuver checks made to perform dirty tricks, and to CMD against dirty tricks.\n\nOnce per day on command, the wielder may transform a burglar’s buckler into any mundane tool weighing 1 to 5 pounds, such as a crowbar, hammer, saw, small shovel, grappling hook, artisan’s tools, or thieves’ tools. The burglar’s buckler retains its normal hardness and hit points in this form and can be converted back into shield form on command.",
+    "adjustments": {
+     "skills.disable device.value": {
+      "value": 2,
+      "type": "competence"
+     },
+     "skills.sleight of hand.value": {
+      "value": 2,
+      "type": "competence"
+     },
+     "cmb[dirty trick]": {
+      "value": 2,
+      "type": "competence"
+     },
+     "cmd[dirty trick]": {
+      "value": 2,
+      "type": "competence"
+     }
+    },
+    "descriptionOnly": "turns into a mundane tool once a day; its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

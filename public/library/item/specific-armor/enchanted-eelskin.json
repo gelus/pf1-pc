@@ -1,0 +1,63 @@
+{
+ "id": "item/specific-armor/enchanted-eelskin",
+ "kind": "item",
+ "name": "Enchanted Eelskin",
+ "source": {
+  "book": "ultimate-equipment",
+  "page": "126",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Enchanted%20Eelskin"
+ },
+ "schemaVersion": 1,
+ "text": "**Enchanted Eelskin**\n\n**Source** Ultimate Equipment pg. 126\n**Aura** faint transmutation **CL** 5th\n**Slot** armor; **Price** 11,160 gp; **Weight** 15 lbs.\n**Description**\nThis +1 slick leather armor is made of shining, slippery eelskin that allows the wearer to move with deadly grace and sudden swiftness, especially underwater. When immersed in water, enchanted eelskin gains the shadow property and grants the wearer a swim speed of 30 feet and the ability to breathe water. In addition, during a surprise round the wearer can act as if she had a full round of actions, rather than a single standard action, as long as those actions do not require leaving the water. If she does leave the water, her surprise round turn immediately ends.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, grease, invisibility, touch of the sea (Advanced Player’s Guide); **Price** 5,660 gp\n",
+ "facts": {
+  "aura": "faint transmutation",
+  "cl": "5th",
+  "slot": "armor",
+  "price": "11,160 gp",
+  "weight": "15 lbs.",
+  "requirements": "Craft Magic Arms and Armor, grease, invisibility, touch of the sea (Advanced Player’s Guide)",
+  "cost": "5,660 gp"
+ },
+ "examples": [
+  {
+   "name": "Enchanted Eelskin",
+   "price": 11160,
+   "expect": {
+    "ac": 13
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 11160,
+  "weight": 15,
+  "slot": "armor",
+  "casterLevel": 5,
+  "aura": "faint transmutation",
+  "base": "item/armor/leather",
+  "enhancement": 1,
+  "abilities": [
+   "item/armor-ability/slick"
+  ],
+  "features": [
+   {
+    "name": "Enchanted Eelskin",
+    "description": "This +1 slick leather armor is made of shining, slippery eelskin that allows the wearer to move with deadly grace and sudden swiftness, especially underwater. When immersed in water, enchanted eelskin gains the shadow property and grants the wearer a swim speed of 30 feet and the ability to breathe water. In addition, during a surprise round the wearer can act as if she had a full round of actions, rather than a single standard action, as long as those actions do not require leaving the water. If she does leave the water, her surprise round turn immediately ends.",
+    "adjustments": {
+     "specialQuality": {
+      "name": "Enchanted Eelskin (in water)",
+      "description": "shadow, swim 30 feet, breathes water",
+      "active": false,
+      "adjustments": {
+       "speed.swim": {
+        "value": 30,
+        "mode": "set"
+       }
+      }
+     }
+    },
+    "descriptionOnly": "a full round in a surprise round in water; its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

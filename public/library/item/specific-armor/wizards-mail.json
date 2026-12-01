@@ -1,0 +1,59 @@
+{
+ "id": "item/specific-armor/wizards-mail",
+ "kind": "item",
+ "name": "Wizard's Mail",
+ "source": {
+  "book": "melee-tactics-toolbox",
+  "page": "23",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Wizard's%20Mail"
+ },
+ "schemaVersion": 1,
+ "text": "**Wizard's Mail**\n\n**Source** Melee Tactics Toolbox pg. 23\n**Aura** strong conjuration **CL** 15th\n**Slot** armor; **Price** 52,100 gp; **Weight** 5 lbs.\n**Description**\nThis chain armor is so fine it offers protection only because it’s enchanted and made of mithral. It acts as a suit of +4 greater slick leather armor. It has a maximum Dexterity bonus to AC of +8 and imposes no chance of arcane spell failure.\n**Construction**\n**Requirements** Armor Proficiency (light), Craft Magic Arms and Armor, grease, iron body; **Price** 27,600 gp\n",
+ "facts": {
+  "aura": "strong conjuration",
+  "cl": "15th",
+  "slot": "armor",
+  "price": "52,100 gp",
+  "weight": "5 lbs.",
+  "requirements": "Armor Proficiency (light), Craft Magic Arms and Armor, grease, iron body",
+  "cost": "27,600 gp"
+ },
+ "examples": [
+  {
+   "name": "Wizard's Mail",
+   "price": 52100,
+   "expect": {
+    "ac": 16,
+    "maxDexBonus": 8,
+    "arcaneSpellFailureChance": 0
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 52100,
+  "weight": 5,
+  "slot": "armor",
+  "casterLevel": 15,
+  "aura": "strong conjuration",
+  "base": "item/armor/leather",
+  "enhancement": 4,
+  "abilities": [
+   "item/armor-ability/slick-greater"
+  ],
+  "features": [
+   {
+    "name": "Wizard's Mail",
+    "description": "This chain armor is so fine it offers protection only because it’s enchanted and made of mithral. It acts as a suit of +4 greater slick leather armor. It has a maximum Dexterity bonus to AC of +8 and imposes no chance of arcane spell failure.",
+    "adjustments": {
+     "maxDexBonus": {
+      "value": 2,
+      "mode": "raise"
+     },
+     "arcaneSpellFailureChance": -10
+    },
+    "descriptionOnly": "max Dex +8 (leather's +6 raised by 2), no arcane spell failure (leather's 10% taken off); fine mithral chain; its +4 is its enhancement bonus"
+   }
+  ]
+ }
+}

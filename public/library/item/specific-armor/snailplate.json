@@ -1,0 +1,140 @@
+{
+ "id": "item/specific-armor/snailplate",
+ "kind": "item",
+ "name": "Snailplate",
+ "source": {
+  "book": "misfit-monsters-redeemed",
+  "page": "30",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Snailplate"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Snailplate**\n\n**Source** Misfit Monsters Redeemed pg. 30\n**Aura** strong abjuration **CL** 14th\n**Slot** armor; **Price** 36,000 gp; **Weight** 30 lbs.\n**Description**\nThis breastplate made from the shell of a flail snail functions as a +1 reflecting breastplate (even though that shield property cannot normally be added to armor). Once per day, the wearer can cause a spell targeted at him to reflect back at the caster, exactly like spell turning. At the GM’s discretion, the wearer can instead expend this one use per day to roll on the flail snail’s chart, randomly warping the spell in question.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, spell turning, one flail snail shell; **Price** 18,000 gp\n",
+ "facts": {
+  "aura": "strong abjuration",
+  "cl": "14th",
+  "slot": "armor",
+  "price": "36,000 gp",
+  "weight": "30 lbs.",
+  "requirements": "Craft Magic Arms and Armor, spell turning, one flail snail shell",
+  "cost": "18,000 gp"
+ },
+ "examples": [
+  {
+   "name": "Snailplate",
+   "price": 36000,
+   "expect": {
+    "ac": 17
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 36000,
+  "weight": 30,
+  "slot": "armor",
+  "casterLevel": 14,
+  "aura": "strong abjuration",
+  "base": "item/armor/breastplate",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Snailplate",
+    "description": "This breastplate made from the shell of a flail snail functions as a +1 reflecting breastplate (even though that shield property cannot normally be added to armor). Once per day, the wearer can cause a spell targeted at him to reflect back at the caster, exactly like spell turning. At the GM’s discretion, the wearer can instead expend this one use per day to roll on the flail snail’s chart, randomly warping the spell in question.",
+    "adjustments": {
+     "spellLikeAbilities.snailplate": {
+      "name": "Snailplate",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Spell Turning",
+          "school": "abjuration",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "M/DF"
+          ],
+          "range": "personal",
+          "target": "you",
+          "duration": "until expended or 10 min./level",
+          "savingThrow": "none",
+          "spellResistance": false,
+          "description": "Spells and spell-like effects targeted on you are turned back upon the original caster. The abjuration turns only spells that have you as a target. Effect and area spells are not affected. Spell turning also fails to stop touch range spells. From seven to ten (1d4+6) spell levels are affected by the turning. The exact number is rolled secretly.\n\nWhen you are targeted by a spell of higher level than the amount of spell turning you have left, that spell is partially turned. Subtract the amount of spell turning left from the spell level of the incoming spell, then divide the result by the spell level of the incoming spell to see what fraction of the effect gets through. For damaging spells, you and the caster each take a fraction of the damage. For nondamaging spells, each of you has a proportional chance to be the one who is affected. If you and a spellcasting attacker are both warded by spell turning effects in operation, a resonating field is created. Roll randomly to determine the result.\n\n | **d%** | **Effect**\n | 01-70 | Spell drains away without effect.\n | 71-80 | Spell affects both of you equally at full effect.\n | 81-97 | Both turning effects are rendered nonfunctional for 1d4 minutes.\n | 98-100 | Both of you go through a rift into another plane.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.snailplate.casterLevel": 14
+    },
+    "descriptionOnly": "no path: reflecting (a shield's quality, which armor can't take in the library) once a day; its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "Lifecollar Coat": {
+  "data": {
+   "base": "item/armor/armored-coat",
+   "madeOf": "item/material/mithral",
+   "enhancement": 2,
+   "slot": "armor",
+   "features": [
+    {
+     "name": "Lifecollar Coat",
+     "description": "The tall, silver collar on this +2 mithral armored coat is attractively set off by the coat’s deep navy hues and ivory silk trim. A lifecollar coat occupies both the chest and the neck magic item slots. The wearer receives a +2 circumstance bonus to AC and CMD against attacks or maneuvers that specifically target the wearer’s neck or throat (such as a vampire’s check to establish or maintain a pin or the roll to confirm a critical hit with a vorpal weapon).\n\nAdditionally, when struck by an attack that would bestow a negative level, the wearer has a 50% chance of avoiding the negative level. The wearer may not avoid more than 1 negative level per round in this fashion. This effect does not mitigate any other damage or remove negative levels previously gained.\n\nThe silver collar can be collapsed and lowered as a full-round action. Doing so frees up the wearer’s neck slot for other items, but the wearer loses the circumstance bonus to AC and CMD against attacks and maneuvers targeting the neck or throat.",
+     "adjustments": {
+      "ac[attacks on its neck]": {
+       "value": 2,
+       "type": "circumstance"
+      },
+      "cmd[attacks on its neck]": {
+       "value": 2,
+       "type": "circumstance"
+      }
+     },
+     "descriptionOnly": "no path: a 50% chance to avoid a negative level; occupies the neck slot too; its +2 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Lifecollar Coat",
+    "price": 18200,
+    "expect": {
+     "ac": 16
+    }
+   }
+  ]
+ },
+ "Shield of Sunrise": {
+  "data": {
+   "base": "item/shield/light-steel",
+   "enhancement": 1,
+   "abilities": [
+    "item/armor-ability/bashing"
+   ],
+   "features": [
+    {
+     "name": "Shield of Sunrise",
+     "description": "This +1 bashing light steel shield features a brilliant sun motif, and always seems comfortably warm to the touch. Once per day when the shield’s bearer successfully hits a creature with a shield bash attack, he may activate the shield as a swift action to mark the target with radiant energy. This radiant energy lasts for 1d4 rounds. During this time, the marked creature shines like a sunrod, and the wielder’s allies gain a +1 insight bonus on attack rolls against the marked creature as long as they are within 30 feet of it. If the marked creature is vulnerable to light, this insight bonus increases to +3.\n\nWhen a marked creature is hit by a melee or ranged attack, the radiant energy discharges in a burst of light, dealing 1d6 points of damage to the marked creature and ending the marking effect. If the creature is vulnerable to light, it is also dazed for 1 round.",
+     "adjustments": {},
+     "descriptionOnly": "no path: its marked creature's +1 insight (+3) to allies, 1d6 on discharge; its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Shield of Sunrise",
+    "price": 7659,
+    "expect": {
+     "ac": 12
+    }
+   }
+  ]
+ }
+}

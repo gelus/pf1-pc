@@ -1,0 +1,72 @@
+{
+ "Hide of the Hagfish": {
+  "data": {
+   "base": "item/armor/hide",
+   "enhancement": 1,
+   "abilities": [
+    "item/armor-ability/slick"
+   ],
+   "features": [
+    {
+     "name": "Hide of the Hagfish",
+     "description": "With the coming of the Eye of Abendego and the permanent change to the coastline’s environs, its inhabitants have been forced to look to strange new places for resources. Hagfish hide may well be one of the most unusual replacement materials. This suit of +1 slick hide armor appears to constantly drip a viscous ooze. When immersed in water, the wearer gains a swim speed of 20 feet and the ability to breathe underwater. The slime exuded by the armor is particularly unpleasant and foul-tasting—the first time a creature successfully bites a character wearing hide of the hagfish in a 24 hour period, that creature must succeed at a DC 14 Fortitude saving throw to avoid being nauseated by the slime for 1 round.",
+     "adjustments": {
+      "specialQuality": {
+       "name": "Hide of the Hagfish (in water)",
+       "description": "swim 20 feet and breathes water",
+       "active": false,
+       "adjustments": {
+        "speed.swim": {
+         "value": 20,
+         "mode": "set"
+        }
+       }
+      }
+     },
+     "descriptionOnly": "no path: a biting creature nauseated (Fortitude DC 14); its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Hide of the Hagfish",
+    "price": 18165,
+    "expect": {
+     "ac": 15
+    }
+   }
+  ]
+ },
+ "Starsling Buckler": {
+  "data": {
+   "base": "item/shield/buckler",
+   "enhancement": 2,
+   "features": [
+    {
+     "name": "Starsling Buckler",
+     "description": "This +2 buckler is emblazoned with a swirl of stars and comets. Many of the Saoc Brethren commissioned these bucklers as markers of high social standing; they had them each decorated with unique depictions of constellations, comets, phases of the moon, or other distinctive astronomical sights, and used them as much as decor as for defense.\n\nAs a swift action, the user of a starsling buckler can cause the face to illuminate and whirl to life, duplicating the effect of the light spell. The stars, comets, and sun begin to glow as they lift off the shield and spin around in a brilliant display. They can be fired from the spinning celestial vortex as if via a +2 sling (the user is considered proficient with the sling for purposes of resolving such attacks from a starsling buckler). All feats and proficiencies related to slings apply to stars fired from a starsling buckler. These sling attacks cannot be made as offhand weapon attacks. The shield contains five sling stars— once all five have been fired, new sling stars are restored to the shield automatically after 1 minute.",
+     "adjustments": {},
+     "descriptionOnly": "no path: five stars fired as a +2 sling; its +2 is its enhancement bonus",
+     "sla": {
+      "spells": [
+       {
+        "name": "Light"
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 6
+     }
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Starsling Buckler",
+    "price": 14000,
+    "expect": {
+     "ac": 13
+    }
+   }
+  ]
+ }
+}

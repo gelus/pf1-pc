@@ -1,0 +1,67 @@
+{
+ "id": "item/specific-armor/armigers-armor",
+ "kind": "item",
+ "name": "Armiger's Armor",
+ "source": {
+  "book": "melee-tactics-toolbox",
+  "page": "22",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Armiger's%20Armor"
+ },
+ "schemaVersion": 1,
+ "text": "**Armiger's Armor**\n\n**Source** Melee Tactics Toolbox pg. 22\n**Aura** strong abjuration **CL** 13th\n**Slot** armor; **Price** 22,500 gp; **Weight** 50 lbs.\n**Description**\nThis +1 adamantine light fortification full plate is crafted from tightly fitted smooth, dull plates trimmed in gold. As adamantine heavy armor, it grants its wearer DR 3/—. When the armor is not worn, a creature can touch the armor and speak a command word to cause the armor to leap up and fit itself to that creature. The armor is considered properly donned when put on in this way. The wearer can speak the command word to have the armor remove itself and, if not restrained, stack itself neatly nearby or arrange itself on an appropriate armor rack, if one is adjacent.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, animate object, limited wish or miracle, creator must be proficient with heavy armor; **Price** 19,500 gp\n",
+ "facts": {
+  "aura": "strong abjuration",
+  "cl": "13th",
+  "slot": "armor",
+  "price": "22,500 gp",
+  "weight": "50 lbs.",
+  "requirements": "Craft Magic Arms and Armor, animate object, limited wish or miracle, creator must be proficient with heavy armor",
+  "cost": "19,500 gp"
+ },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "its grade, as its page fixes it",
+   "options": [
+    "light"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "name": "Armiger's Armor",
+   "price": 22500,
+   "choices": {
+    "grade": "light"
+   },
+   "expect": {
+    "ac": 20
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 22500,
+  "weight": 50,
+  "slot": "armor",
+  "casterLevel": 13,
+  "aura": "strong abjuration",
+  "base": "item/armor/full-plate",
+  "madeOf": "item/material/adamantine",
+  "enhancement": 1,
+  "abilities": [
+   "item/armor-ability/fortification"
+  ],
+  "features": [
+   {
+    "name": "Armiger's Armor",
+    "description": "This +1 adamantine light fortification full plate is crafted from tightly fitted smooth, dull plates trimmed in gold. As adamantine heavy armor, it grants its wearer DR 3/—. When the armor is not worn, a creature can touch the armor and speak a command word to cause the armor to leap up and fit itself to that creature. The armor is considered properly donned when put on in this way. The wearer can speak the command word to have the armor remove itself and, if not restrained, stack itself neatly nearby or arrange itself on an appropriate armor rack, if one is adjacent.",
+    "adjustments": {
+     "damageReduction.-": 3
+    },
+    "descriptionOnly": "donned and removed on command; its +1 is its enhancement bonus; its quality's grade as its page fixes it: {choice:grade}"
+   }
+  ]
+ }
+}

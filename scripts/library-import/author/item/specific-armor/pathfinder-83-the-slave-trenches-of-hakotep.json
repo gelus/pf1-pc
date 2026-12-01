@@ -1,0 +1,48 @@
+{
+ "Skyplate Armor": {
+  "data": {
+   "base": "item/armor/lamellar-steel",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Skyplate Armor",
+     "description": "This suit of +1 steel lamellar weighs less than normal steel lamellar (though it is still considered medium armor). Skyplate armor grants its wearer the ability to use wind walk once per day. Furthermore, while clad in skyplate armor, the wearer gains a +4 resistance bonus on all saving throws against electricity effects, wind effects, and all effects associated with magical or mundane weather.",
+     "adjustments": {
+      "savingThrowBonus[electricity]": {
+       "value": 4,
+       "type": "resistance"
+      },
+      "savingThrowBonus[wind]": {
+       "value": 4,
+       "type": "resistance"
+      },
+      "savingThrowBonus[weather]": {
+       "value": 4,
+       "type": "resistance"
+      }
+     },
+     "sla": {
+      "spells": [
+       {
+        "name": "Wind Walk",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 11
+     },
+     "descriptionOnly": "its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Skyplate Armor",
+    "price": 30300,
+    "expect": {
+     "ac": 17
+    }
+   }
+  ]
+ }
+}

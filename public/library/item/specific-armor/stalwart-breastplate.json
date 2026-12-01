@@ -1,0 +1,67 @@
+{
+ "id": "item/specific-armor/stalwart-breastplate",
+ "kind": "item",
+ "name": "Stalwart Breastplate",
+ "source": {
+  "book": "mythic-adventures",
+  "page": "143",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Stalwart%20Breastplate"
+ },
+ "schemaVersion": 1,
+ "text": "**Stalwart Breastplate**\n\n**Source** Mythic Adventures pg. 143\n**Aura** strong abjuration **CL** 13th\n**Slot** armor; **Price** 22,350 gp; **Weight** 40 lbs.\n**Description**\nThe burden of this weighty +1 light fortification breastplate gives it an armor check penalty of –5. As an immediate action, the wearer can negate the effects of a successful combat maneuver made to bull rush, overrun, or trip her. As a swift action, the wearer can expend one use of mythic power to gain immunity to ability damage, ability drain, critical hits, and sneak attacks. This effect lasts for 1 round per mythic tier the wearer possesses.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, Mythic Crafter, iron body, either limited wish or miracle; **Price** 11,350 gp\n",
+ "facts": {
+  "aura": "strong abjuration",
+  "cl": "13th",
+  "slot": "armor",
+  "price": "22,350 gp",
+  "weight": "40 lbs.",
+  "requirements": "Craft Magic Arms and Armor, Mythic Crafter, iron body, either limited wish or miracle",
+  "cost": "11,350 gp"
+ },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "its grade, as its page fixes it",
+   "options": [
+    "light"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "name": "Stalwart Breastplate",
+   "price": 22350,
+   "choices": {
+    "grade": "light"
+   },
+   "expect": {
+    "ac": 17,
+    "armorCheckPenalty": -5
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 22350,
+  "weight": 40,
+  "slot": "armor",
+  "casterLevel": 13,
+  "aura": "strong abjuration",
+  "base": "item/armor/breastplate",
+  "enhancement": 1,
+  "abilities": [
+   "item/armor-ability/fortification"
+  ],
+  "features": [
+   {
+    "name": "Stalwart Breastplate",
+    "description": "The burden of this weighty +1 light fortification breastplate gives it an armor check penalty of –5. As an immediate action, the wearer can negate the effects of a successful combat maneuver made to bull rush, overrun, or trip her. As a swift action, the wearer can expend one use of mythic power to gain immunity to ability damage, ability drain, critical hits, and sneak attacks. This effect lasts for 1 round per mythic tier the wearer possesses.",
+    "adjustments": {
+     "armorCheckPenalty": -2
+    },
+    "descriptionOnly": "its armor check penalty –5 (a breastplate's –4 with masterwork's +1, 2 more); bull rush, overrun and trip negated; a mythic immunity for 1 round per tier; its +1 is its enhancement bonus; its quality's grade as its page fixes it: {choice:grade}"
+   }
+  ]
+ }
+}

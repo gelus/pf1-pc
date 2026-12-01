@@ -1,0 +1,98 @@
+{
+ "id": "item/specific-armor/milanite-armor",
+ "kind": "item",
+ "name": "Milanite Armor",
+ "source": {
+  "book": "inner-sea-gods",
+  "page": "252",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Milanite%20Armor"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Milanite Armor**\n\n**Source** Inner Sea Gods pg. 252\n**Aura** faint conjuration **CL** 3rd\n**Slot** armor; **Price** 2,780 gp; **Weight** 15 lbs.\n**Description**\nThis +1 leather armor usually looks like heavy protective work clothing, such as the garb of a professional blacksmith, butcher, or woodcutter. Once per day when an adjacent ally falls unconscious, the wearer can use cure light wounds on that ally as a swift action; if the wearer falls unconscious and this ability has not already been expended for the day, it automatically triggers on the wearer.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, cure light wounds; **Price** 1,470 gp\n",
+ "facts": {
+  "aura": "faint conjuration",
+  "cl": "3rd",
+  "slot": "armor",
+  "price": "2,780 gp",
+  "weight": "15 lbs.",
+  "requirements": "Craft Magic Arms and Armor, cure light wounds",
+  "cost": "1,470 gp"
+ },
+ "examples": [
+  {
+   "name": "Milanite Armor",
+   "price": 2780,
+   "expect": {
+    "ac": 13
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 2780,
+  "weight": 15,
+  "slot": "armor",
+  "casterLevel": 3,
+  "aura": "faint conjuration",
+  "base": "item/armor/leather",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Milanite Armor",
+    "description": "This +1 leather armor usually looks like heavy protective work clothing, such as the garb of a professional blacksmith, butcher, or woodcutter. Once per day when an adjacent ally falls unconscious, the wearer can use cure light wounds on that ally as a swift action; if the wearer falls unconscious and this ability has not already been expended for the day, it automatically triggers on the wearer.",
+    "adjustments": {
+     "spellLikeAbilities.milanite armor": {
+      "name": "Milanite Armor",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Cure Light Wounds",
+          "school": "conjuration",
+          "subSchool": "healing",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S"
+          ],
+          "range": "touch",
+          "target": "creature touched",
+          "duration": "instantaneous",
+          "savingThrow": "Will half (harmless)",
+          "spellResistance": true,
+          "description": "When laying your hand upon a living creature, you channel positive energy that cures 1d8 points of damage + 1 point per caster level (maximum +5). Since undead are powered by negative energy, this spell deals damage to them instead of curing their wounds. An undead creature can apply spell resistance, and can attempt a Will save to take half damage.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.milanite armor.casterLevel": 3
+    },
+    "descriptionOnly": "cast on an adjacent ally falling unconscious, or on the wearer; its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

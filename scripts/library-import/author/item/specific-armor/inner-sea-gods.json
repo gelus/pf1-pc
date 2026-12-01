@@ -1,0 +1,1028 @@
+{
+ "All-Seeing Armor": {
+  "data": {
+   "base": "item/armor/chain-shirt",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "All-Seeing Armor",
+     "description": "This +1 chain shirt is made of shiny, bright rings on the left side and dull, dark rings on the right. The church of Nethys uses suits of all-seeing armor to help Nethysians explore and catalog ancient libraries. At will, the wearer can use detect magic and read magic. Once per day, the wearer can use comprehend languages.",
+     "adjustments": {},
+     "sla": {
+      "spells": [
+       {
+        "name": "Detect Magic"
+       },
+       {
+        "name": "Read Magic"
+       },
+       {
+        "name": "Comprehend Languages",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 3
+     },
+     "descriptionOnly": "its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "All-Seeing Armor",
+    "price": 5570,
+    "expect": {
+     "ac": 15
+    }
+   }
+  ]
+ },
+ "Armor of the Unquenchable Fire": {
+  "data": {
+   "base": "item/armor/chainmail",
+   "enhancement": 1,
+   "abilities": [
+    "item/armor-ability/defiant"
+   ],
+   "features": [
+    {
+     "name": "Armor of the Unquenchable Fire",
+     "description": "This blue-black +1 defiant chainmail has a metal badge depicting Calistria’s three-dagger symbol fused to it. Each of these suits of armor is crafted with a particular type of foe in mind for the defiant property, as appropriate for the vengeance the original crafter sought. Once per day, the wearer can use charm person (lasting 1 hour).",
+     "adjustments": {},
+     "sla": {
+      "spells": [
+       {
+        "name": "Charm Person",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 8
+     },
+     "descriptionOnly": "its +1 is its enhancement bonus; its quality's foe as its page fixes it: {choice:foe}"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Armor of the Unquenchable Fire",
+    "price": 4840,
+    "choices": {
+     "foe": "humanoids (human)"
+    },
+    "expect": {
+     "ac": 17
+    }
+   }
+  ],
+  "choices": [
+   {
+    "id": "foe",
+    "kind": "text",
+    "label": "its foe, as its page fixes it",
+    "options": [
+     "humanoids (human)"
+    ]
+   }
+  ]
+ },
+ "Blackfingers Apron": {
+  "data": {
+   "base": "item/armor/leather",
+   "enhancement": 1,
+   "abilities": [
+    "item/armor-ability/bitter"
+   ],
+   "features": [
+    {
+     "name": "Blackfingers Apron",
+     "description": "This +1 bitter leather armor looks much like a blacksmith’s apron or an alchemist’s smock, and has many small pockets suitable for holding extracts, potions, or poisons. Once per day, the wearer can use negate aroma (lasting 1 hour). This effect suspends the armor’s bitter special ability if used on the wearer. Once per day, the wearer can pull a tanglefoot bag from one of the apron’s pockets, although the bag crumbles into dust if it is not used within 1 minute.",
+     "adjustments": {},
+     "descriptionOnly": "a tanglefoot bag once a day, used within 1 minute; its +1 is its enhancement bonus",
+     "sla": {
+      "spells": [
+       {
+        "name": "Negate Aroma",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 5
+     }
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Blackfingers Apron",
+    "price": 5240,
+    "expect": {
+     "ac": 13
+    }
+   }
+  ]
+ },
+ "Bronze Whisperer's Shield": {
+  "data": {
+   "base": "item/shield/light-steel",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Bronze Whisperer's Shield",
+     "description": "This +1 light steel shield is decorated with bronze gears and vaguely resembles a feminine metal mask with a rune on its forehead. As a standard action, the wearer can command it to noisily transform into a buckler or back into its light shield form. Once per day, the wearer can use it to deliver a shocking grasp.",
+     "adjustments": {},
+     "descriptionOnly": "changes into a buckler and back; its +1 is its enhancement bonus",
+     "sla": {
+      "spells": [
+       {
+        "name": "Shocking Grasp",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 3
+     }
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Bronze Whisperer's Shield",
+    "price": 4279,
+    "expect": {
+     "ac": 12
+    }
+   }
+  ]
+ },
+ "Calamitous Mail": {
+  "data": {
+   "base": "item/armor/chain-shirt",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Calamitous Mail",
+     "description": "This style of +1 chain shirt is decorated with small agates, and was first created by followers of the halfling goddess of mischief and battle. The wearer gains a +1 luck bonus on all saving throws.",
+     "adjustments": {
+      "savingThrowBonus": {
+       "value": 1,
+       "type": "luck"
+      }
+     },
+     "descriptionOnly": "its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Calamitous Mail",
+    "price": 3750,
+    "expect": {
+     "ac": 15
+    }
+   }
+  ]
+ },
+ "Dawnflower Chain Vest": {
+  "data": {
+   "base": "item/armor/chain-shirt",
+   "enhancement": 1,
+   "abilities": [
+    "item/armor-ability/spell-storing"
+   ],
+   "features": [
+    {
+     "name": "Dawnflower Chain Vest",
+     "description": "This red-and-gold +1 spell storing chain shirt is designed to be worn over or between multiple layers of clothing such as garments suited for desert-traveling. At will, the wearer can use light and stabilize. Members of Sarenrae’s church often store a cure spell in the armor, allowing the wearer to strike an undead creature with positive energy or heal an ally.",
+     "adjustments": {},
+     "sla": {
+      "spells": [
+       {
+        "name": "Light"
+       },
+       {
+        "name": "Stabilize"
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 12
+     },
+     "descriptionOnly": "its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Dawnflower Chain Vest",
+    "price": 6950,
+    "expect": {
+     "ac": 15
+    }
+   }
+  ]
+ },
+ "Deadeye Leather": {
+  "data": {
+   "base": "item/armor/studded-leather",
+   "enhancement": 1,
+   "abilities": [
+    "item/armor-ability/shadow"
+   ],
+   "features": [
+    {
+     "name": "Deadeye Leather",
+     "description": "This mottled green-and-brown +1 shadow studded leather has the symbol of Erastil burned into the shoulder. Once per day as a standard action, the wearer can prepare a perfectly aimed shot; as long as the wearer’s next attack roll is made before the end of the next round, this attack ignores the target’s miss chance and AC bonus from cover and concealment (but not total concealment).",
+     "adjustments": {},
+     "descriptionOnly": "no path: one aimed shot a day ignoring cover and concealment; its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Deadeye Leather",
+    "price": 5425,
+    "expect": {
+     "ac": 14
+    }
+   }
+  ]
+ },
+ "Driftwood Shield": {
+  "data": {
+   "base": "item/shield/heavy-wooden",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Driftwood Shield",
+     "description": "This +1 heavy wooden shield looks like it is made from pieces of driftwood lashed together with seaweed. The bearer may use know direction at will. Once per day when s truck by a melee attack, the bearer of a driftwood shield can use warp wood as an immediate action, affecting one Small or smaller wooden object wielded, held, or carried by the opponent who attacked her.",
+     "adjustments": {},
+     "sla": {
+      "spells": [
+       {
+        "name": "Know Direction"
+       },
+       {
+        "name": "Warp Wood",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 3
+     },
+     "descriptionOnly": "its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Driftwood Shield",
+    "price": 2527,
+    "expect": {
+     "ac": 13
+    }
+   }
+  ]
+ },
+ "Eternal Iron Breastplate": {
+  "data": {
+   "base": "item/armor/breastplate",
+   "enhancement": 1,
+   "abilities": [
+    "item/armor-ability/stanching"
+   ],
+   "features": [
+    {
+     "name": "Eternal Iron Breastplate",
+     "description": "This +1 stanching breastplate is battle-scarred but polished with great care, and has a small sword-and-mountain symbol of Gorum hammered just below the gorget. Once per day, the wearer can use compel hostility; if an adjacent ally is reduced to negative hit points or killed, the wearer may activate this as an immediate action instead of a standard action.",
+     "adjustments": {},
+     "sla": {
+      "spells": [
+       {
+        "name": "Compel Hostility",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 7
+     },
+     "descriptionOnly": "its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Eternal Iron Breastplate",
+    "price": 4890,
+    "expect": {
+     "ac": 17
+    }
+   }
+  ]
+ },
+ "Fangtide Scale Mail": {
+  "data": {
+   "base": "item/armor/scale-mail",
+   "enhancement": 1,
+   "abilities": [
+    "item/armor-ability/glamered"
+   ],
+   "features": [
+    {
+     "name": "Fangtide Scale Mail",
+     "description": "This +1 glamered scale mail is decorated with fangs and is usually made from the hide of a reptilian beast such as a basilisk. The wearer can use burst bonds and wrath each once per day; as a full-round action, the wearer can activate both of these abilities at the same time.",
+     "adjustments": {},
+     "sla": {
+      "spells": [
+       {
+        "name": "Burst Bonds",
+        "uses": 1
+       },
+       {
+        "name": "Wrath",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 10
+     },
+     "descriptionOnly": "its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Fangtide Scale Mail",
+    "price": 4890,
+    "expect": {
+     "ac": 16
+    }
+   }
+  ]
+ },
+ "Forgefather's Half-Plate": {
+  "data": {
+   "base": "item/armor/half-plate",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Forgefather's Half-Plate",
+     "description": "This +1 half-plate is usually sized for a dwarf and decorated with one or more sacred hammer symbols of Torag. Once per day, the wearer may use mending, protection from evil, and spark. Once per day as a full-round action, the wearer can attempt a Knowledge check (with a +10 bonus) to identify a creature he is currently in combat with, even if he possesses no ranks in the appropriate Knowledge skill.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a Knowledge check at +10 to identify a creature once a day; its +1 is its enhancement bonus",
+     "sla": {
+      "spells": [
+       {
+        "name": "Mending",
+        "uses": 1
+       },
+       {
+        "name": "Protection from Evil",
+        "uses": 1
+       },
+       {
+        "name": "Spark",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 3
+     }
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Forgefather's Half-Plate",
+    "price": 4180,
+    "expect": {
+     "ac": 19
+    }
+   }
+  ]
+ },
+ "Golden Judge's Breastplate": {
+  "data": {
+   "base": "item/armor/breastplate",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Golden Judge's Breastplate",
+     "description": "This gold-colored +1 breastplate has a large, ornate symbol of a vault key on one side of the chest. The wearer gains a +4 competence bonus on Sense Motive checks. The wearer can use command and peacebond each once per day.",
+     "adjustments": {
+      "skills.sense motive.value": {
+       "value": 4,
+       "type": "competence"
+      }
+     },
+     "sla": {
+      "spells": [
+       {
+        "name": "Command",
+        "uses": 1
+       },
+       {
+        "name": "Peacebond",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 3
+     },
+     "descriptionOnly": "its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Golden Judge's Breastplate",
+    "price": 5110,
+    "expect": {
+     "ac": 17
+    }
+   }
+  ]
+ },
+ "Gravewatcher Chainmail": {
+  "data": {
+   "base": "item/armor/chainmail",
+   "enhancement": 1,
+   "abilities": [
+    "item/armor-ability/deathless"
+   ],
+   "features": [
+    {
+     "name": "Gravewatcher Chainmail",
+     "description": "This blue-white +1 deathless chainmail is made of an intricate pattern of light and dark links that form the shape of Pharasma’s spiral on the armor’s chest. The wearer can use detect undead, disrupt undead, and light each once per day.",
+     "adjustments": {},
+     "sla": {
+      "spells": [
+       {
+        "name": "Detect Undead",
+        "uses": 1
+       },
+       {
+        "name": "Disrupt Undead",
+        "uses": 1
+       },
+       {
+        "name": "Light",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 7
+     },
+     "descriptionOnly": "its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Gravewatcher Chainmail",
+    "price": 5380,
+    "expect": {
+     "ac": 17
+    }
+   }
+  ]
+ },
+ "Gray Master's Leathers": {
+  "data": {
+   "base": "item/armor/leather",
+   "enhancement": 1,
+   "abilities": [
+    "item/armor-ability/shadow"
+   ],
+   "features": [
+    {
+     "name": "Gray Master's Leathers",
+     "description": "This +1 shadow leather armor is usually a neutral brown or gray color and is tight-fitting so it can be worn under bulky clothing or a disguise. The wearer can use acid splash, dancing lights, and mage hand each once per day.",
+     "adjustments": {},
+     "sla": {
+      "spells": [
+       {
+        "name": "Acid Splash",
+        "uses": 1
+       },
+       {
+        "name": "Dancing Lights",
+        "uses": 1
+       },
+       {
+        "name": "Mage Hand",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 5
+     },
+     "descriptionOnly": "its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Gray Master's Leathers",
+    "price": 5720,
+    "expect": {
+     "ac": 13
+    }
+   }
+  ]
+ },
+ "Grim Gloom Mail": {
+  "data": {
+   "base": "item/armor/chainmail",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Grim Gloom Mail",
+     "description": "This ugly +1 chainmail resists polishing and easily acquires bent links and other cosmetic damage from everyday use, though such blemishes never impair its function as armor. Once per day as a standard action, the wearer can afflict one target within 30 feet with bad luck, giving it a –2 penalty to Armor Class, on attack rolls, or on saving throws (wearer’s choice) for 1 minute. In addition, once per day, the wearer can use protection from good.",
+     "adjustments": {},
+     "descriptionOnly": "no path: bad luck once a day, a target's –2 to AC, attack rolls or saves; its +1 is its enhancement bonus",
+     "sla": {
+      "spells": [
+       {
+        "name": "Protection from Good",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 3
+     }
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Grim Gloom Mail",
+    "price": 2380,
+    "expect": {
+     "ac": 17
+    }
+   }
+  ]
+ },
+ "Half-Plate of the Dark Prince": {
+  "data": {
+   "base": "item/armor/half-plate",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Half-Plate of the Dark Prince",
+     "description": "This regal-looking +1 half-plate is a status symbol in the church of Asmodeus, and is decorated with red infernal symbols and an inverted pentagram. The wearer can use charm person and infernal healing each once per day.",
+     "adjustments": {},
+     "sla": {
+      "spells": [
+       {
+        "name": "Charm Person",
+        "uses": 1
+       },
+       {
+        "name": "Infernal Healing",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 3
+     },
+     "descriptionOnly": "its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Half-Plate of the Dark Prince",
+    "price": 3910,
+    "expect": {
+     "ac": 19
+    }
+   }
+  ]
+ },
+ "Kimlé Coat": {
+  "data": {
+   "base": "item/armor/leather",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Kimlé Coat",
+     "description": "This +1 leather armor is made of kimlé (see page 73) and resembles a snug light coat with a tattered lower fringe in the shape of trailing seaweed. The wearer of a kimlé coat gains a +5 bonus on Swim checks. Once per day, the wearer can breathe water for 1 minute.",
+     "adjustments": {
+      "skills.swim.value": 5
+     },
+     "descriptionOnly": "no path: breathes water for 1 minute once a day; its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Kimlé Coat",
+    "price": 2300,
+    "expect": {
+     "ac": 13
+    }
+   }
+  ]
+ },
+ "Lucky Drunk's Mail": {
+  "data": {
+   "base": "item/armor/chainmail",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Lucky Drunk's Mail",
+     "description": "This +1 chainmail is decorated with a row of small metal disks, each stamped with a tankard symbol. The wearer gains a +1 luck bonus on all saving throws and can use moment of greatness once per day.",
+     "adjustments": {
+      "savingThrowBonus": {
+       "value": 1,
+       "type": "luck"
+      }
+     },
+     "sla": {
+      "spells": [
+       {
+        "name": "Moment of Greatness",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 3
+     },
+     "descriptionOnly": "its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Lucky Drunk's Mail",
+    "price": 4840,
+    "expect": {
+     "ac": 17
+    }
+   }
+  ]
+ },
+ "Milanite Armor": {
+  "data": {
+   "base": "item/armor/leather",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Milanite Armor",
+     "description": "This +1 leather armor usually looks like heavy protective work clothing, such as the garb of a professional blacksmith, butcher, or woodcutter. Once per day when an adjacent ally falls unconscious, the wearer can use cure light wounds on that ally as a swift action; if the wearer falls unconscious and this ability has not already been expended for the day, it automatically triggers on the wearer.",
+     "adjustments": {},
+     "descriptionOnly": "cast on an adjacent ally falling unconscious, or on the wearer; its +1 is its enhancement bonus",
+     "sla": {
+      "spells": [
+       {
+        "name": "Cure Light Wounds",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 3
+     }
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Milanite Armor",
+    "price": 2780,
+    "expect": {
+     "ac": 13
+    }
+   }
+  ]
+ },
+ "Painspike Armor": {
+  "data": {
+   "base": "item/armor/studded-leather",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Painspike Armor",
+     "description": "This black +1 spiked studded leather armor is outfitted with dozens of intimidating barbs, wicked chains, and leather straps that look to have been soaked in blood. Often worn by Kuthite torturers, painspike armor allows the wearer to use bleed at will and interrogation once per day.",
+     "adjustments": {},
+     "descriptionOnly": "its spikes: a specific armor takes no add-on; its +1 is its enhancement bonus",
+     "sla": {
+      "spells": [
+       {
+        "name": "Bleed"
+       },
+       {
+        "name": "Interrogation",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 5
+     }
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Painspike Armor",
+    "price": 4145,
+    "expect": {
+     "ac": 14
+    }
+   }
+  ]
+ },
+ "Pallid Chain": {
+  "data": {
+   "base": "item/armor/chainmail",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Pallid Chain",
+     "description": "The links of this +1 chainmail are a dull, sickly white color that resembles old bone, and the suit’s gauntlets are tipped with silver-black finger spikes. Once per day as a standard action, the wearer can ask one question of an undead creature or a destroyed undead creature’s corpse, as if using speak with dead, except the target can only answer questions that pertain to events that occurred after it became undead.",
+     "adjustments": {},
+     "descriptionOnly": "one question of an undead or its corpse, of what happened since it became undead; its +1 is its enhancement bonus",
+     "sla": {
+      "spells": [
+       {
+        "name": "Speak with Dead",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 3
+     }
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Pallid Chain",
+    "price": 3300,
+    "expect": {
+     "ac": 17
+    }
+   }
+  ]
+ },
+ "Pelt of the Demon Mother": {
+  "data": {
+   "base": "item/armor/hide",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Pelt of the Demon Mother",
+     "description": "This +1 hide armor appears to be made from a horrific amalgam of rotted animal pelts and animal bones, and is usually decorated with the skulls of tiny rodents or vermin and trimmed with the fur of a black wolf. The wearer can use disguise self and unnatural lust each once per day.",
+     "adjustments": {},
+     "sla": {
+      "spells": [
+       {
+        "name": "Disguise Self",
+        "uses": 1
+       },
+       {
+        "name": "Unnatural Lust",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 3
+     },
+     "descriptionOnly": "its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Pelt of the Demon Mother",
+    "price": 3325,
+    "expect": {
+     "ac": 15
+    }
+   }
+  ]
+ },
+ "Perfection Leather": {
+  "data": {
+   "base": "item/armor/leather",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Perfection Leather",
+     "description": "This +1 leather armor is usually inscribed with Irori’s open-hand symbol at the neck, and with meditative mantras along the sleeves. The wearer can use guidance, stone fist, and touch of fatigue each once per day.",
+     "adjustments": {},
+     "sla": {
+      "spells": [
+       {
+        "name": "Guidance",
+        "uses": 1
+       },
+       {
+        "name": "Stone Fist",
+        "uses": 1
+       },
+       {
+        "name": "Touch of Fatigue",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 3
+     },
+     "descriptionOnly": "its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Perfection Leather",
+    "price": 3860,
+    "expect": {
+     "ac": 13
+    }
+   }
+  ]
+ },
+ "Rosy Hauberk": {
+  "data": {
+   "base": "item/armor/chain-shirt",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Rosy Hauberk",
+     "description": "This metallic +1 chain shirt is woven with the petals, buds, and stalks of numerous kinds of beautiful flowers, and the garment is so finely cut that it makes even unsightly wearers appear to have flattering proportions. The wearer can use aspect of the nightingale and summon instrument each once per day.",
+     "adjustments": {},
+     "sla": {
+      "spells": [
+       {
+        "name": "Aspect of the Nightingale",
+        "uses": 1
+       },
+       {
+        "name": "Summon Instrument",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 3
+     },
+     "descriptionOnly": "its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Rosy Hauberk",
+    "price": 3035,
+    "expect": {
+     "ac": 15
+    }
+   }
+  ]
+ },
+ "Sea Banshee Coat": {
+  "data": {
+   "base": "item/armor/studded-leather",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Sea Banshee Coat",
+     "description": "This +1 studded leather is styled like a captain’s jacket with long, sturdy leather tails that cover the wearer’s thighs, and it is festooned with steel studs crafted to look like gold coins. The wearer can use abundant ammunition and purify food and drink each once per day.",
+     "adjustments": {},
+     "sla": {
+      "spells": [
+       {
+        "name": "Abundant Ammunition",
+        "uses": 1
+       },
+       {
+        "name": "Purify Food and Drink",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 3
+     },
+     "descriptionOnly": "its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Sea Banshee Coat",
+    "price": 3605,
+    "expect": {
+     "ac": 14
+    }
+   }
+  ]
+ },
+ "Starsong Mail": {
+  "data": {
+   "base": "item/armor/chainmail",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Starsong Mail",
+     "description": "This +1 chainmail is usually a metallic midnight blue and may sport a badge in the shape of a butterfly, moth, or starknife. Once per day, the wearer can use expeditious retreat. If the armor’s wearer sleeps in or next to the armor, the armor automatically casts dream feast once per night on the wearer or the last creature who wore it.",
+     "adjustments": {},
+     "sla": {
+      "spells": [
+       {
+        "name": "Expeditious Retreat",
+        "uses": 1
+       },
+       {
+        "name": "Dream Feast",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 3
+     },
+     "descriptionOnly": "its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Starsong Mail",
+    "price": 3460,
+    "expect": {
+     "ac": 17
+    }
+   }
+  ]
+ },
+ "Toiler's Armor": {
+  "data": {
+   "base": "item/armor/chainmail",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Toiler's Armor",
+     "description": "This +1 chainmail looks like something a talentless dwarven apprentice would make—ugly, asymmetrical, and finished quickly rather than with care. The wearer gains a luck bonus or penalty equal to 1d6–3 on Craft checks to make armor or weapons while wearing it. This bonus or penalty is determined the first time the wearer attempts such a Craft check to determine a day’s progress. If the wearer removes the armor, this bonus or penalty persists for an additional 24 hours. Once per day, the wearer can use magic weapon.",
+     "adjustments": {},
+     "descriptionOnly": "no path: a luck bonus or penalty of 1d6–3 on Craft checks to make armor or weapons; its +1 is its enhancement bonus",
+     "sla": {
+      "spells": [
+       {
+        "name": "Magic Weapon",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 3
+     }
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Toiler's Armor",
+    "price": 3920,
+    "expect": {
+     "ac": 17
+    }
+   }
+  ]
+ },
+ "Veiled Chain": {
+  "data": {
+   "base": "item/armor/chain-shirt",
+   "enhancement": 1,
+   "features": [
+    {
+     "name": "Veiled Chain",
+     "description": "Narrow strips of brilliant silk cloth are woven through the rings of this +1 chain shirt that cause the armor’s colors to shift and shimmer as its wearer moves. The wearer can use disguise self and vanish each once per day.",
+     "adjustments": {},
+     "sla": {
+      "spells": [
+       {
+        "name": "Disguise Self",
+        "uses": 1
+       },
+       {
+        "name": "Vanish",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 3
+     },
+     "descriptionOnly": "its +1 is its enhancement bonus"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Veiled Chain",
+    "price": 4490,
+    "expect": {
+     "ac": 15
+    }
+   }
+  ]
+ }
+}

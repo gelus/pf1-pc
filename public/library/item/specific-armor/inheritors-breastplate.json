@@ -1,0 +1,118 @@
+{
+ "id": "item/specific-armor/inheritors-breastplate",
+ "kind": "item",
+ "name": "Inheritor's Breastplate",
+ "source": {
+  "book": "pathfinder-103-the-hellfire-compact",
+  "page": "73",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Inheritor's%20Breastplate"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Inheritor's Breastplate**\n\n**Source** Pathfinder #103: The Hellfire Compact pg. 73, Inner Sea Gods pg. 252\n**Aura** faint abjuration and transmutation **CL** 3rd\n**Slot** armor; **Price** 2,430 gp; **Weight** 30 lbs.\n**Description**\nThis reflective +1 breastplate is decorated with a sword-and-starburst symbol. The armor is normally a golden color, but in battle it becomes silver-gray. The wearer can cast bless weapon and remove fear each once per day.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, bless weapon, remove fear; **Price** 1,390 gp\n",
+ "facts": {
+  "aura": "faint abjuration and transmutation",
+  "cl": "3rd",
+  "slot": "armor",
+  "price": "2,430 gp",
+  "weight": "30 lbs.",
+  "requirements": "Craft Magic Arms and Armor, bless weapon, remove fear",
+  "cost": "1,390 gp"
+ },
+ "examples": [
+  {
+   "name": "Inheritor's Breastplate",
+   "price": 2430,
+   "expect": {
+    "ac": 17
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 2430,
+  "weight": 30,
+  "slot": "armor",
+  "casterLevel": 3,
+  "aura": "faint abjuration and transmutation",
+  "base": "item/armor/breastplate",
+  "enhancement": 1,
+  "features": [
+   {
+    "name": "Inheritor's Breastplate",
+    "description": "This reflective +1 breastplate is decorated with a sword-and-starburst symbol. The armor is normally a golden color, but in battle it becomes silver-gray. The wearer can cast bless weapon and remove fear each once per day.",
+    "adjustments": {
+     "spellLikeAbilities.inheritor's breastplate": {
+      "name": "Inheritor's Breastplate",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Bless Weapon",
+          "school": "transmutation",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S"
+          ],
+          "range": "touch",
+          "target": "weapon touched",
+          "duration": "1 min./level",
+          "savingThrow": "none",
+          "spellResistance": false,
+          "description": "This transmutation makes a weapon strike true against evil foes. The weapon is treated as having a +1 enhancement bonus for the purpose of bypassing the DR of evil creatures or striking evil incorporeal creatures (though the spell doesn't grant an actual enhancement bonus). The weapon also becomes good-aligned, which means it can bypass the DR of certain creatures. (This effect overrides and suppresses any other alignment the weapon might have.) Individual arrows or bolts can be transmuted, but affected projectile weapons (such as bows) don't confer the benefit to the projectiles they shoot.\n\nIn addition, all critical hit rolls against evil foes are automatically successful, so every threat is a critical hit. This last effect does not apply to any weapon that already has a magical effect related to critical hits, such as a keen weapon or a vorpal sword.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         },
+         {
+          "name": "Remove Fear",
+          "school": "abjuration",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S"
+          ],
+          "range": "close (25 ft. + 5 ft./2 levels)",
+          "target": "",
+          "duration": "10 minutes",
+          "savingThrow": "Will negates (harmless)",
+          "spellResistance": true,
+          "description": "You instill courage in the subject, granting it a +4 morale bonus against fear effects for 10 minutes. If the subject is under the influence of a fear effect when receiving the spell, that effect is suppressed for the duration of the spell.\n\nRemove fear counters and dispels cause fear.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.inheritor's breastplate.casterLevel": 3
+    },
+    "descriptionOnly": "its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

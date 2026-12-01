@@ -1,0 +1,66 @@
+{
+ "id": "item/specific-armor/tunnel-defender-stoneplate",
+ "kind": "item",
+ "name": "Tunnel Defender Stoneplate",
+ "source": {
+  "book": "inner-sea-combat",
+  "page": "53",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Tunnel%20Defender%20Stoneplate"
+ },
+ "schemaVersion": 1,
+ "text": "**Tunnel Defender Stoneplate**\n\n**Source** Inner Sea Combat pg. 53\n**Aura** moderate conjuration **CL** 9th\n**Slot** armor; **Price** 26,700 gp; **Weight** 75 lbs.\n**Description**\nEven bulkier than its nonmagical cousins, this set of +3 stoneplate is crafted from stones of widely differing colors, and is often allocated to Ninth Battalion soldiers assigned to the deepest and most dangerous of the Darklands’ tunnels.\n\nOnce per day, the wearer can call forth a wall of stone that fills up to nine contiguous 5-foot squares. Unlike with the standard spell, the wall must be a straight line, and the wielder must choose to occupy one 5-foot section of the wall, as the armor merges with the wall around it. While the wall of stone is in effect, the wearer gains a +2 circumstance bonus to AC, but can move only within the wall. The wearer can dismiss the wall as a standard action; otherwise, it dissipates in 10 rounds.\n\nAs a full-round action, the wielder can make the wall permanent by allowing himself to be consumed by the stone. In this case, the wearer can be restored to life only by a miracle or wish.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, meld into stone, wall of stone, creator must be a dwarf; **Price** 14,325 gp\n",
+ "facts": {
+  "aura": "moderate conjuration",
+  "cl": "9th",
+  "slot": "armor",
+  "price": "26,700 gp",
+  "weight": "75 lbs.",
+  "requirements": "Craft Magic Arms and Armor, meld into stone, wall of stone, creator must be a dwarf",
+  "cost": "14,325 gp"
+ },
+ "examples": [
+  {
+   "name": "Tunnel Defender Stoneplate",
+   "price": 26700,
+   "expect": {
+    "ac": 22
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 26700,
+  "weight": 75,
+  "slot": "armor",
+  "casterLevel": 9,
+  "aura": "moderate conjuration",
+  "base": "item/armor/stoneplate",
+  "enhancement": 3,
+  "features": [
+   {
+    "name": "Tunnel Defender Stoneplate",
+    "description": "Even bulkier than its nonmagical cousins, this set of +3 stoneplate is crafted from stones of widely differing colors, and is often allocated to Ninth Battalion soldiers assigned to the deepest and most dangerous of the Darklands’ tunnels.\n\nOnce per day, the wearer can call forth a wall of stone that fills up to nine contiguous 5-foot squares. Unlike with the standard spell, the wall must be a straight line, and the wielder must choose to occupy one 5-foot section of the wall, as the armor merges with the wall around it. While the wall of stone is in effect, the wearer gains a +2 circumstance bonus to AC, but can move only within the wall. The wearer can dismiss the wall as a standard action; otherwise, it dissipates in 10 rounds.\n\nAs a full-round action, the wielder can make the wall permanent by allowing himself to be consumed by the stone. In this case, the wearer can be restored to life only by a miracle or wish.",
+    "adjustments": {
+     "defensiveAbilities": {
+      "name": "Tunnel Defender Stoneplate (wall)",
+      "description": "wall of stone, +2 circumstance to AC",
+      "active": false,
+      "adjustments": {
+       "ac": {
+        "value": 2,
+        "type": "circumstance"
+       }
+      },
+      "charges": {
+       "total": 1,
+       "current": 1,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    },
+    "descriptionOnly": "its +3 is its enhancement bonus"
+   }
+  ]
+ }
+}

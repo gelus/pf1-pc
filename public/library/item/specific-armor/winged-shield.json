@@ -1,0 +1,66 @@
+{
+ "id": "item/specific-armor/winged-shield",
+ "kind": "item",
+ "name": "Winged Shield",
+ "source": {
+  "book": "core-rulebook",
+  "page": "467",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Winged%20Shield"
+ },
+ "schemaVersion": 1,
+ "text": "**Winged Shield**\n\n**Source** Ultimate Equipment pg. 133, PRPG Core Rulebook pg. 467\n**Aura** faint transmutation **CL** 5th\n**Slot** shield; **Price** 17,257 gp; **Weight** 10 lbs.\n**Description**\nThis heavy wooden shield has a +3 enhancement bonus. Arching bird wings are carved into the face of the shield. Once per day, it can be commanded to fly ( as the spell), carrying the wielder. The shield can carry up to 133 pounds and move at 60 feet per round, or up to 266 pounds and move at 40 feet per round.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, fly; **Price** 8,707 gp\n",
+ "facts": {
+  "aura": "faint transmutation",
+  "cl": "5th",
+  "slot": "shield",
+  "price": "17,257 gp",
+  "weight": "10 lbs.",
+  "requirements": "Craft Magic Arms and Armor, fly",
+  "cost": "8,707 gp"
+ },
+ "examples": [
+  {
+   "name": "Winged Shield",
+   "price": 17257,
+   "expect": {
+    "ac": 15
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 17257,
+  "weight": 10,
+  "slot": "shield",
+  "casterLevel": 5,
+  "aura": "faint transmutation",
+  "base": "item/shield/heavy-wooden",
+  "enhancement": 3,
+  "features": [
+   {
+    "name": "Winged Shield",
+    "description": "This heavy wooden shield has a +3 enhancement bonus. Arching bird wings are carved into the face of the shield. Once per day, it can be commanded to fly ( as the spell), carrying the wielder. The shield can carry up to 133 pounds and move at 60 feet per round, or up to 266 pounds and move at 40 feet per round.",
+    "adjustments": {
+     "specialQuality": {
+      "name": "Winged Shield (flight)",
+      "description": "flies at 60 feet carrying up to 133 pounds",
+      "active": false,
+      "adjustments": {
+       "speed.fly": {
+        "value": 60,
+        "mode": "set"
+       }
+      },
+      "charges": {
+       "total": 1,
+       "current": 1,
+       "per": "day",
+       "label": "uses"
+      }
+     }
+    },
+    "descriptionOnly": "60 feet carrying up to 133 pounds, 40 feet up to 266 pounds; its maneuverability unsaid; its +3 is its enhancement bonus"
+   }
+  ]
+ }
+}

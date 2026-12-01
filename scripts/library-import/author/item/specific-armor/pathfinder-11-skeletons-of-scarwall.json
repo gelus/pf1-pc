@@ -1,0 +1,45 @@
+{
+ "Celestial Plate Armor": {
+  "data": {
+   "base": "item/armor/full-plate",
+   "enhancement": 3,
+   "features": [
+    {
+     "name": "Celestial Plate Armor",
+     "description": "Celestial plate armor is a sturdier version of the standard celestial armor. This bright silver suit of +3 full plate is remarkably light, and is treated as medium armor. It has a maximum Dexterity bonus of +6, an armor check penalty of –3, and an arcane spell failure chance of 20%. It allows the wearer to use fly on command (as the spell) once per day.",
+     "adjustments": {
+      "maxDexBonus": {
+       "value": 5,
+       "mode": "raise"
+      },
+      "armorCheckPenalty": 2,
+      "arcaneSpellFailureChance": -15
+     },
+     "descriptionOnly": "max Dex +6 (full plate's +1 raised by 5), armor check penalty –3 (–6 with masterwork's +1, +2 more), arcane spell failure 20% (35% less 15); treated as medium armor, which no path holds; its +3 is its enhancement bonus",
+     "sla": {
+      "spells": [
+       {
+        "name": "Fly",
+        "uses": 1
+       }
+      ],
+      "ability": "cha",
+      "casterLevel": 8
+     }
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Celestial Plate Armor",
+    "price": 28650,
+    "expect": {
+     "ac": 22,
+     "maxDexBonus": 6,
+     "armorCheckPenalty": -3,
+     "arcaneSpellFailureChance": 20
+    }
+   }
+  ]
+ }
+}

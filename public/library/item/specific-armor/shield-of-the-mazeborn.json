@@ -1,0 +1,90 @@
+{
+ "id": "item/specific-armor/shield-of-the-mazeborn",
+ "kind": "item",
+ "name": "Shield of the Mazeborn",
+ "source": {
+  "book": "melee-tactics-toolbox",
+  "page": "23",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Shield%20of%20the%20Mazeborn"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Shield of the Mazeborn**\n\n**Source** Melee Tactics Toolbox pg. 23\n**Aura** faint divination and enchantment **CL** 5th\n**Slot** shield; **Price** 18,170 gp; **Weight** 15 lbs.\n**Description**\nThis +1 bashing heavy steel shield resembles a bull’s head with a complex, maze-like rune inscribed on the creature’s forehead. In addition to the shield’s bashing ability, the shield allows the wielder to use know direction at will and find the path once per week. As long as the shield is equipped, it also grants the wearer immunity to the maze spell.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, bull's strength, find the path, know direction; **Price** 9,170 gp\n",
+ "facts": {
+  "aura": "faint divination and enchantment",
+  "cl": "5th",
+  "slot": "shield",
+  "price": "18,170 gp",
+  "weight": "15 lbs.",
+  "requirements": "Craft Magic Arms and Armor, bull's strength, find the path, know direction",
+  "cost": "9,170 gp"
+ },
+ "examples": [
+  {
+   "name": "Shield of the Mazeborn",
+   "price": 18170,
+   "expect": {
+    "ac": 13
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 18170,
+  "weight": 15,
+  "slot": "shield",
+  "casterLevel": 5,
+  "aura": "faint divination and enchantment",
+  "base": "item/shield/heavy-steel",
+  "enhancement": 1,
+  "abilities": [
+   "item/armor-ability/bashing"
+  ],
+  "features": [
+   {
+    "name": "Shield of the Mazeborn",
+    "description": "This +1 bashing heavy steel shield resembles a bull’s head with a complex, maze-like rune inscribed on the creature’s forehead. In addition to the shield’s bashing ability, the shield allows the wielder to use know direction at will and find the path once per week. As long as the shield is equipped, it also grants the wearer immunity to the maze spell.",
+    "adjustments": {
+     "immunities": [
+      "maze"
+     ],
+     "spellLikeAbilities.shield of the mazeborn": {
+      "name": "Shield of the Mazeborn",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Know Direction",
+          "school": "divination",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S"
+          ],
+          "range": "personal",
+          "target": "you",
+          "duration": "instantaneous",
+          "savingThrow": "none",
+          "spellResistance": false,
+          "description": "When you cast this spell, you instantly know the direction of north from your current position. The spell is effective in any environment in which “north” exists, but it may not work in extraplanar settings. Your knowledge of north is correct at the moment of casting, but you can get lost again within moments if you don't find some external reference point to help you keep track of direction."
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.shield of the mazeborn.casterLevel": 5
+    },
+    "descriptionOnly": "find the path once a week; its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

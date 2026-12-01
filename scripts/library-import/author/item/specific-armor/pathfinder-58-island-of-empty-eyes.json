@@ -1,0 +1,62 @@
+{
+ "Eel Skin Armor": {
+  "data": {
+   "base": "item/armor/leather",
+   "enhancement": 2,
+   "abilities": [
+    "item/armor-ability/slick",
+    "item/armor-ability/energy-resistance"
+   ],
+   "features": [
+    {
+     "name": "Eel Skin Armor",
+     "description": "This red +2 slick electricity resistance leather armor is crafted from the skin of the crimson hagfish, more commonly known as the Shackles slime eel. The armor exudes a slippery slime that grants its wearer a +5 competence bonus on Escape Artist and Swim checks. In addition, as a standard action once per day, the wearer can form an aura of electricity around himself that persists for 5 rounds. Creatures adjacent to the wearer when this power is activated and at the start of the wearer’s turn take 2d6 points of electricity damage and are staggered for 1 round. A successful DC 14 Reflex save halves the damage and negates the staggering effect. The aura persists for 5 rounds.",
+     "adjustments": {
+      "skills.escape artist.value": {
+       "value": 5,
+       "type": "competence"
+      },
+      "skills.swim.value": {
+       "value": 5,
+       "type": "competence"
+      },
+      "specialAttack": {
+       "name": "Eel Skin Armor (aura)",
+       "description": "Eel Skin Armor (aura)",
+       "adjustments": {},
+       "charges": {
+        "total": 1,
+        "current": 1,
+        "per": "day",
+        "label": "uses"
+       }
+      }
+     },
+     "descriptionOnly": "no path: its aura of electricity for 5 rounds, 2d6 to adjacent creatures (Reflex DC 14); its +2 is its enhancement bonus; its quality's energy as its page fixes it: {choice:energy}"
+    }
+   ]
+  },
+  "examples": [
+   {
+    "name": "Eel Skin Armor",
+    "price": 33810,
+    "choices": {
+     "energy": "electricity"
+    },
+    "expect": {
+     "ac": 14
+    }
+   }
+  ],
+  "choices": [
+   {
+    "id": "energy",
+    "kind": "energy",
+    "label": "its energy, as its page fixes it",
+    "options": [
+     "electricity"
+    ]
+   }
+  ]
+ }
+}

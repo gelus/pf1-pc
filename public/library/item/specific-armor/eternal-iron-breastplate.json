@@ -1,0 +1,105 @@
+{
+ "id": "item/specific-armor/eternal-iron-breastplate",
+ "kind": "item",
+ "name": "Eternal Iron Breastplate",
+ "source": {
+  "book": "inner-sea-gods",
+  "page": "251",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Eternal%20Iron%20Breastplate"
+ },
+ "cites": [
+  "ultimate-combat"
+ ],
+ "schemaVersion": 1,
+ "text": "**Eternal Iron Breastplate**\n\n**Source** Inner Sea Gods pg. 251\n**Aura** moderate enchantment and conjuration **CL** 7th\n**Slot** armor; **Price** 4,890 gp; **Weight** 30 lbs.\n**Description**\nThis +1 stanching breastplate is battle-scarred but polished with great care, and has a small sword-and-mountain symbol of Gorum hammered just below the gorget. Once per day, the wearer can use compel hostility; if an adjacent ally is reduced to negative hit points or killed, the wearer may activate this as an immediate action instead of a standard action.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, compel hostility, stabilize, either cure critical wounds or lesser restoration; **Price** 2,620 gp\n",
+ "facts": {
+  "aura": "moderate enchantment and conjuration",
+  "cl": "7th",
+  "slot": "armor",
+  "price": "4,890 gp",
+  "weight": "30 lbs.",
+  "requirements": "Craft Magic Arms and Armor, compel hostility, stabilize, either cure critical wounds or lesser restoration",
+  "cost": "2,620 gp"
+ },
+ "examples": [
+  {
+   "name": "Eternal Iron Breastplate",
+   "price": 4890,
+   "expect": {
+    "ac": 17
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 4890,
+  "weight": 30,
+  "slot": "armor",
+  "casterLevel": 7,
+  "aura": "moderate enchantment and conjuration",
+  "base": "item/armor/breastplate",
+  "enhancement": 1,
+  "abilities": [
+   "item/armor-ability/stanching"
+  ],
+  "features": [
+   {
+    "name": "Eternal Iron Breastplate",
+    "description": "This +1 stanching breastplate is battle-scarred but polished with great care, and has a small sword-and-mountain symbol of Gorum hammered just below the gorget. Once per day, the wearer can use compel hostility; if an adjacent ally is reduced to negative hit points or killed, the wearer may activate this as an immediate action instead of a standard action.",
+    "adjustments": {
+     "spellLikeAbilities.eternal iron breastplate": {
+      "name": "Eternal Iron Breastplate",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Compel Hostility",
+          "school": "enchantment",
+          "subSchool": "compulsion",
+          "descriptors": [
+           "mind-affecting"
+          ],
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "M"
+          ],
+          "range": "personal",
+          "target": "you",
+          "duration": "1 round/level",
+          "savingThrow": "see text",
+          "spellResistance": false,
+          "description": "Whenever a creature you can see that threatens you makes an attack against one of your allies, as an immediate action, you can compel that creature to attack you instead. When you compel a creature to attack you, you must first overcome that creature’s spell resistance, and the creature can attempt a Will saving throw to ignore the compulsion. \n\nA summoner casting this spell can choose his eidolon as the target of the spell.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.eternal iron breastplate.casterLevel": 7
+    },
+    "descriptionOnly": "its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

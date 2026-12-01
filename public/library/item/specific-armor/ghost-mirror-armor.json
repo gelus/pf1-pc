@@ -1,0 +1,125 @@
+{
+ "id": "item/specific-armor/ghost-mirror-armor",
+ "kind": "item",
+ "name": "Ghost Mirror Armor",
+ "source": {
+  "book": "pathfinder-51-the-hungry-storm",
+  "page": "62",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Ghost%20Mirror%20Armor"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Ghost Mirror Armor**\n\n**Source** Pathfinder #51: The Hungry Storm pg. 62\n**Aura** strong abjuration and transmutation **CL** 15th\n**Slot** armor; **Price** 22,675 gp; **Weight** 45 lbs.\n**Description**\nCrafted by Uqtaal spirit-shamans, this ancient +1 ghost touch four-mirror armor (Pathfinder RPG Ultimate Combat 128, or use breastplate) consists of four polished steel plates harnessed together with leather shoulder straps. Two round plates protect the wearer’s front and back, while two smaller rectangular plates cover the sides of the torso. The wearer of ghost mirror armor can cast deathwatch (caster level 1st) three times per day. In addition, when the wearer is attacked by an incorporeal undead creature, the armor automatically casts protection from evil on the wearer as an immediate action up to once per day.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, deathwatch, etherealness, protection from evil; **Price** 11,435 gp\n",
+ "facts": {
+  "aura": "strong abjuration and transmutation",
+  "cl": "15th",
+  "slot": "armor",
+  "price": "22,675 gp",
+  "weight": "45 lbs.",
+  "requirements": "Craft Magic Arms and Armor, deathwatch, etherealness, protection from evil",
+  "cost": "11,435 gp"
+ },
+ "examples": [
+  {
+   "name": "Ghost Mirror Armor",
+   "price": 22675,
+   "expect": {
+    "ac": 17
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 22675,
+  "weight": 45,
+  "slot": "armor",
+  "casterLevel": 15,
+  "aura": "strong abjuration and transmutation",
+  "base": "item/armor/four-mirror",
+  "enhancement": 1,
+  "abilities": [
+   "item/armor-ability/ghost-touch"
+  ],
+  "features": [
+   {
+    "name": "Ghost Mirror Armor",
+    "description": "Crafted by Uqtaal spirit-shamans, this ancient +1 ghost touch four-mirror armor (Pathfinder RPG Ultimate Combat 128, or use breastplate) consists of four polished steel plates harnessed together with leather shoulder straps. Two round plates protect the wearer’s front and back, while two smaller rectangular plates cover the sides of the torso. The wearer of ghost mirror armor can cast deathwatch (caster level 1st) three times per day. In addition, when the wearer is attacked by an incorporeal undead creature, the armor automatically casts protection from evil on the wearer as an immediate action up to once per day.",
+    "adjustments": {
+     "spellLikeAbilities.ghost mirror armor": {
+      "name": "Ghost Mirror Armor",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Deathwatch",
+          "school": "necromancy",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S"
+          ],
+          "range": "30 ft.",
+          "target": "cone-shaped emanation",
+          "duration": "10 min./level",
+          "savingThrow": "none",
+          "spellResistance": false,
+          "description": "Using the powers of necromancy, you can determine the condition of creatures near death within the spell's range. You instantly know whether each creature within the area is dead, fragile (alive and wounded, with 3 or fewer hit points left), fighting off death (alive with 4 or more hit points), healthy, undead, or neither alive nor dead (such as a construct). Deathwatch sees through any spell or ability that allows creatures to feign death.",
+          "uses": {
+           "total": 3,
+           "current": 3,
+           "per": "day",
+           "label": "per day"
+          }
+         },
+         {
+          "name": "Protection from Evil",
+          "school": "abjuration",
+          "descriptors": [
+           "good"
+          ],
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "M/DF"
+          ],
+          "range": "touch",
+          "target": "creature touched",
+          "duration": "1 min./level (D)",
+          "savingThrow": "Will negates (harmless)",
+          "spellResistance": false,
+          "description": "This spell wards a creature from attacks by evil creatures, from mental control, and from summoned creatures. It creates a magical barrier around the subject at a distance of 1 foot. The barrier moves with the subject and has three major effects.\n\nFirst, the subject gains a +2 deflection bonus to AC and a +2 resistance bonus on saves. Both these bonuses apply against attacks made or effects created by evil creatures.\n\nSecond, the subject immediately receives another saving throw (if one was allowed to begin with) against any spells or effects that possess or exercise mental control over the creature (including enchantment [charm] effects and enchantment [compulsion] effects, such as charm person, command, and dominate person). This saving throw is made with a +2 morale bonus, using the same DC as the original effect. If successful, such effects are suppressed for the duration of this spell. The effects resume when the duration of this spell expires. While under the effects of this spell, the target is immune to any new attempts to possess or exercise mental control over the target. This spell does not expel a controlling life force (such as a ghost or spellcaster using magic jar), but it does prevent them from controlling the target. This second effect only functions against spells and effects created by evil creatures or objects, subject to GM discretion.\n\nThird, the spell prevents bodily contact by evil summoned creatures. This causes the natural weapon attacks of such creatures to fail and the creatures to recoil if such attacks require touching the warded creature. Summoned creatures that are not evil are immune to this effect. The protection against contact by summoned creatures ends if the warded creature makes an attack against or tries to force the barrier against the blocked creature. Spell resistance can allow a creature to overcome this protection and touch the warded creature.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.ghost mirror armor.casterLevel": 15
+    },
+    "descriptionOnly": "deathwatch at caster level 1st; protection from evil when an incorporeal undead attacks; its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

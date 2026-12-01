@@ -1,0 +1,59 @@
+{
+ "id": "item/specific-armor/tigers-hide",
+ "kind": "item",
+ "name": "Tiger's Hide",
+ "source": {
+  "book": "blood-of-the-moon",
+  "page": "23",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Tiger's%20Hide"
+ },
+ "schemaVersion": 1,
+ "text": "**Tiger's Hide**\n\n**Source** Blood of the Moon pg. 23\n**Aura** moderate abjuration and transmutation **CL** 10th\n**Slot** armor; **Price** 54,115 gp; **Weight** 25 lbs.\n**Description**\nThis +3 hide armor is made from tiger skin. It is magically treated to make it easier to move in, reducing its armor check penalty to 0, reducing its arcane spell failure chance to 10%, and increasing its maximum Dexterity bonus to +6. It grants DR 5/— against natural weapon attacks. In addition, the wearer can use the pounce special attack, but only during the first round she can act in any combat.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, beast shape III; **Price** 29,115 gp\n",
+ "facts": {
+  "aura": "moderate abjuration and transmutation",
+  "cl": "10th",
+  "slot": "armor",
+  "price": "54,115 gp",
+  "weight": "25 lbs.",
+  "requirements": "Craft Magic Arms and Armor, beast shape III",
+  "cost": "29,115 gp"
+ },
+ "examples": [
+  {
+   "name": "Tiger's Hide",
+   "price": 54115,
+   "expect": {
+    "ac": 17,
+    "armorCheckPenalty": 0,
+    "arcaneSpellFailureChance": 10,
+    "maxDexBonus": 6
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 54115,
+  "weight": 25,
+  "slot": "armor",
+  "casterLevel": 10,
+  "aura": "moderate abjuration and transmutation",
+  "base": "item/armor/hide",
+  "enhancement": 3,
+  "features": [
+   {
+    "name": "Tiger's Hide",
+    "description": "This +3 hide armor is made from tiger skin. It is magically treated to make it easier to move in, reducing its armor check penalty to 0, reducing its arcane spell failure chance to 10%, and increasing its maximum Dexterity bonus to +6. It grants DR 5/— against natural weapon attacks. In addition, the wearer can use the pounce special attack, but only during the first round she can act in any combat.",
+    "adjustments": {
+     "armorCheckPenalty": 2,
+     "arcaneSpellFailureChance": -10,
+     "maxDexBonus": {
+      "value": 2,
+      "mode": "raise"
+     },
+     "damageReduction.-[natural weapons]": 5
+    },
+    "descriptionOnly": "its armor check penalty 0 (hide armor's –3 with masterwork's +1, +2 more), arcane spell failure 10% (20% less 10), max Dex +6 (+4 raised by 2); DR 5/— against natural weapons; pounce in the first round only, at the table; its +3 is its enhancement bonus"
+   }
+  ]
+ }
+}

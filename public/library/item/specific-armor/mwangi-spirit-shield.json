@@ -1,0 +1,108 @@
+{
+ "id": "item/specific-armor/mwangi-spirit-shield",
+ "kind": "item",
+ "name": "Mwangi Spirit Shield",
+ "source": {
+  "book": "sargava-the-lost-colony",
+  "page": "29",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Mwangi%20Spirit%20Shield"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Mwangi Spirit Shield**\n\n**Source** Sargava, the Lost Colony pg. 29\n**Aura** strong transmutation **CL** 15th\n**Slot** shield; **Price** 19,393 gp; **Weight** 5 lbs.\n**Description**\nThis large wood-and-hide shield is similar to other Mwangi shields, but the totem animal painted on the shield’s face seems to move when the shield is carried. Crafted by Mwangi shamans to grant its wielder the power of tribal totem spirits, a Mwangi spirit shield functions as a +1 ghost touch light wooden shield. Once per day on command, the shield can grant its bearer bull’s strength for 1 minute.\n\nOther versions of the Mwangi spirit shield exist; some are known to grant cat’s grace or bear’s endurance to their wielders instead of bull’s strength.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, bull's strength, etherealness; **Price** 9,733 gp\n",
+ "facts": {
+  "aura": "strong transmutation",
+  "cl": "15th",
+  "slot": "shield",
+  "price": "19,393 gp",
+  "weight": "5 lbs.",
+  "requirements": "Craft Magic Arms and Armor, bull's strength, etherealness",
+  "cost": "9,733 gp"
+ },
+ "examples": [
+  {
+   "name": "Mwangi Spirit Shield",
+   "price": 19393,
+   "expect": {
+    "ac": 12
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 19393,
+  "weight": 5,
+  "slot": "shield",
+  "casterLevel": 15,
+  "aura": "strong transmutation",
+  "base": "item/shield/light-wooden",
+  "enhancement": 1,
+  "abilities": [
+   "item/armor-ability/ghost-touch"
+  ],
+  "features": [
+   {
+    "name": "Mwangi Spirit Shield",
+    "description": "This large wood-and-hide shield is similar to other Mwangi shields, but the totem animal painted on the shield’s face seems to move when the shield is carried. Crafted by Mwangi shamans to grant its wielder the power of tribal totem spirits, a Mwangi spirit shield functions as a +1 ghost touch light wooden shield. Once per day on command, the shield can grant its bearer bull’s strength for 1 minute.\n\nOther versions of the Mwangi spirit shield exist; some are known to grant cat’s grace or bear’s endurance to their wielders instead of bull’s strength.",
+    "adjustments": {
+     "spellLikeAbilities.mwangi spirit shield": {
+      "name": "Mwangi Spirit Shield",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Bull's Strength",
+          "school": "transmutation",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "M/DF"
+          ],
+          "range": "touch",
+          "target": "creature touched",
+          "duration": "1 min./level",
+          "savingThrow": "Will negates (harmless)",
+          "spellResistance": true,
+          "description": "The subject becomes stronger. The spell grants a +4 enhancement bonus to Strength, adding the usual benefits to melee attack rolls, melee damage rolls, and other uses of the Strength modifier.\n# Bull's Strength, Mass\n**Source** PRPG Core Rulebook pg. 251\n**School** transmutation; **Level** arcanist 6, cleric 6, druid 6, hunter 6, magus 6, oracle 6, psychic 6, shaman 6, sorcerer 6, summoner 4, summoner (unchained) 6, warpriest 6, wizard 6\n### Casting\n**Casting Time** 1 standard action\n**Components** V, S, M/DF (a few hairs, or a pinch of dung, from a bull)\n### Effect\n**Range** close (25 ft. + 5 ft./2 levels)\n**Targets** one creature/level, no two of which can be more than 30 ft. apart\n**Duration** 1 min./level\n**Saving Throw** Will negates (harmless); **Spell Resistance** yes (harmless)\n### Description\nThis spell functions like bull's strength, except that it affects multiple creatures.\n\n |",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.mwangi spirit shield.casterLevel": 15
+    },
+    "descriptionOnly": "its +1 is its enhancement bonus"
+   }
+  ]
+ }
+}

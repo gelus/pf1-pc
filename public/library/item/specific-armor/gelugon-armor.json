@@ -1,0 +1,62 @@
+{
+ "id": "item/specific-armor/gelugon-armor",
+ "kind": "item",
+ "name": "Gelugon Armor",
+ "source": {
+  "book": "melee-tactics-toolbox",
+  "page": "23",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Gelugon%20Armor"
+ },
+ "schemaVersion": 1,
+ "text": "**Gelugon Armor**\n\n**Source** Melee Tactics Toolbox pg. 23\n**Aura** strong abjuration and evocation **CL** 13th\n**Slot** armor; **Price** 117,650 gp; **Weight** 50 lbs.\n**Description**\nThis +4 full plate is fashioned to make the wearer appear to be an ice devil, complete with insectile eyes. Frosty blue energy emanates from the armor’s joints, and the helm’s eyes intermittently surge with diabolical power. The armor has a long, spearlike tail that can be used to make a single primary natural attack per round as a standard action if the wearer makes no other attacks. This tail attack deals 1d10 points of damage plus 2d6 points of cold damage for a Medium wearer. The tail can also be used to make attacks of opportunity that count against the wearer’s maximum number of attacks of opportunity per round.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, resist energy, creator must be lawful evil; **Price** 59,650 gp\n",
+ "facts": {
+  "aura": "strong abjuration and evocation",
+  "cl": "13th",
+  "slot": "armor",
+  "price": "117,650 gp",
+  "weight": "50 lbs.",
+  "requirements": "Craft Magic Arms and Armor, resist energy, creator must be lawful evil",
+  "cost": "59,650 gp"
+ },
+ "examples": [
+  {
+   "name": "Gelugon Armor",
+   "price": 117650,
+   "expect": {
+    "ac": 23
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 117650,
+  "weight": 50,
+  "slot": "armor",
+  "casterLevel": 13,
+  "aura": "strong abjuration and evocation",
+  "base": "item/armor/full-plate",
+  "enhancement": 4,
+  "features": [
+   {
+    "name": "Gelugon Armor",
+    "description": "This +4 full plate is fashioned to make the wearer appear to be an ice devil, complete with insectile eyes. Frosty blue energy emanates from the armor’s joints, and the helm’s eyes intermittently surge with diabolical power. The armor has a long, spearlike tail that can be used to make a single primary natural attack per round as a standard action if the wearer makes no other attacks. This tail attack deals 1d10 points of damage plus 2d6 points of cold damage for a Medium wearer. The tail can also be used to make attacks of opportunity that count against the wearer’s maximum number of attacks of opportunity per round.",
+    "adjustments": {
+     "melee": [
+      {
+       "type": "natural",
+       "name": "Tail",
+       "damage": "1d10",
+       "damageType": [
+        "P"
+       ],
+       "toHitAbility": "str",
+       "damageAbility": "str",
+       "damageDice": "2d6 cold"
+      }
+     ]
+    },
+    "descriptionOnly": "its tail a single primary attack as a standard action with no other attacks, or attacks of opportunity; its +4 is its enhancement bonus"
+   }
+  ]
+ }
+}

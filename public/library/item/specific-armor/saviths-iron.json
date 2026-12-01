@@ -1,0 +1,69 @@
+{
+ "id": "item/specific-armor/saviths-iron",
+ "kind": "item",
+ "name": "Savith's Iron",
+ "source": {
+  "book": "lost-treasures",
+  "page": "51",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Savith's%20Iron"
+ },
+ "schemaVersion": 1,
+ "text": "**Savith's Iron**\n\n**Source** Lost Treasures pg. 51\n**Aura** strong abjuration and transmutation **CL** 13th\n**Slot** none; **Price** 59,170 gp; **Weight** 15 lbs.\n**Description**\nThis large iron shield acts as a +1 animated light fortification heavy steel shield. The shield’s bearer is immune to poison, although poisons in effect before the shield is wielded still run their course. While Savith’s Iron is wielded, poisoned attacks instead bolster the bearer: if the bearer is subjected by a foe to a poison that deals ability score damage, the bearer gains a +4 enhancement bonus to the ability score the poison would normally damage. This bonus lasts for 1 minute; each additional dose of the same poison extends the effect for 1 additional minute. The bearer can benefit from only one bonus at a time, but can choose to benefit from a new poison in place of an old one. For example, when the bearer of Savith’s Iron is stung by a wyvern, she gains a +4 enhancement bonus to her Constitution score for 1 minute; if she then comes in contact with terinav root, she must to decide whether to maintain her Constitution bonus or swap it out for a +4 enhancement bonus to her Dexterity. Savith’s Iron does not grant the wielder bonuses from poisons she takes willingly or those applied by an ally, and poisons that don’t inflict ability score damage have no effect.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, animate objects, limited wish or miracle, neutralize poison; **Price** 29,670 gp\n",
+ "facts": {
+  "aura": "strong abjuration and transmutation",
+  "cl": "13th",
+  "slot": "none",
+  "price": "59,170 gp",
+  "weight": "15 lbs.",
+  "requirements": "Craft Magic Arms and Armor, animate objects, limited wish or miracle, neutralize poison",
+  "cost": "29,670 gp"
+ },
+ "choices": [
+  {
+   "id": "grade",
+   "kind": "text",
+   "label": "its grade, as its page fixes it",
+   "options": [
+    "light"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "name": "Savith's Iron",
+   "price": 59170,
+   "choices": {
+    "grade": "light"
+   },
+   "expect": {
+    "ac": 13
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 59170,
+  "weight": 15,
+  "slot": "none",
+  "casterLevel": 13,
+  "aura": "strong abjuration and transmutation",
+  "base": "item/shield/heavy-steel",
+  "enhancement": 1,
+  "abilities": [
+   "item/armor-ability/animated",
+   "item/armor-ability/fortification"
+  ],
+  "features": [
+   {
+    "name": "Savith's Iron",
+    "description": "This large iron shield acts as a +1 animated light fortification heavy steel shield. The shield’s bearer is immune to poison, although poisons in effect before the shield is wielded still run their course. While Savith’s Iron is wielded, poisoned attacks instead bolster the bearer: if the bearer is subjected by a foe to a poison that deals ability score damage, the bearer gains a +4 enhancement bonus to the ability score the poison would normally damage. This bonus lasts for 1 minute; each additional dose of the same poison extends the effect for 1 additional minute. The bearer can benefit from only one bonus at a time, but can choose to benefit from a new poison in place of an old one. For example, when the bearer of Savith’s Iron is stung by a wyvern, she gains a +4 enhancement bonus to her Constitution score for 1 minute; if she then comes in contact with terinav root, she must to decide whether to maintain her Constitution bonus or swap it out for a +4 enhancement bonus to her Dexterity. Savith’s Iron does not grant the wielder bonuses from poisons she takes willingly or those applied by an ally, and poisons that don’t inflict ability score damage have no effect.",
+    "adjustments": {
+     "immunities": [
+      "poison"
+     ]
+    },
+    "descriptionOnly": "no path: +4 enhancement bonus for 1 minute to the ability a foe's poison would damage; its +1 is its enhancement bonus; its quality's grade as its page fixes it: {choice:grade}"
+   }
+  ]
+ }
+}

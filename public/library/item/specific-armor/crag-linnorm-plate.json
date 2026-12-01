@@ -1,0 +1,121 @@
+{
+ "id": "item/specific-armor/crag-linnorm-plate",
+ "kind": "item",
+ "name": "Crag Linnorm Plate",
+ "source": {
+  "book": "inner-sea-combat",
+  "page": "50",
+  "url": "https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Crag%20Linnorm%20Plate"
+ },
+ "cites": [
+  "core-rulebook"
+ ],
+ "schemaVersion": 1,
+ "text": "**Crag Linnorm Plate**\n\n**Source** Inner Sea Combat pg. 50\n**Aura** moderate necromancy **CL** 11th\n**Slot** armor; **Price** 41,300 gp; **Weight** 50 lbs.\n**Description**\nThis specialized suit of full plate is made from the tanned hide of a linnorm and acts as +4 dragonhide plate. If a creature is slain while wearing such armor, its killer is subject to a curse. The cursed creature must succeed at a DC 17 Will save or gain vulnerability to fire until the curse is removed. This curse can be removed only by a break enchantment, miracle, or wish spell. This particular suit of armor is made from the hide of a crag linnorm, though others exist, each with a different curse effect similar to the curse of the associated linnorm.\n\nOnce per day as a swift action, the wear of this armor can summon forth the uncanny movement powers of a linnorm, gaining the benefits of freedom of movement for 10 minutes.\n**Construction**\n**Requirements** Craft Magic Arms and Armor, form of the dragon I, freedom of movement, major curse; **Price** 22,300 gp\n",
+ "facts": {
+  "aura": "moderate necromancy",
+  "cl": "11th",
+  "slot": "armor",
+  "price": "41,300 gp",
+  "weight": "50 lbs.",
+  "requirements": "Craft Magic Arms and Armor, form of the dragon I, freedom of movement, major curse",
+  "cost": "22,300 gp"
+ },
+ "examples": [
+  {
+   "name": "Crag Linnorm Plate",
+   "price": 41300,
+   "expect": {
+    "ac": 23
+   }
+  }
+ ],
+ "data": {
+  "category": "specific-armor",
+  "price": 41300,
+  "weight": 50,
+  "slot": "armor",
+  "casterLevel": 11,
+  "aura": "moderate necromancy",
+  "base": "item/armor/full-plate",
+  "madeOf": "item/material/dragonhide",
+  "enhancement": 4,
+  "features": [
+   {
+    "name": "Crag Linnorm Plate",
+    "description": "This specialized suit of full plate is made from the tanned hide of a linnorm and acts as +4 dragonhide plate. If a creature is slain while wearing such armor, its killer is subject to a curse. The cursed creature must succeed at a DC 17 Will save or gain vulnerability to fire until the curse is removed. This curse can be removed only by a break enchantment, miracle, or wish spell. This particular suit of armor is made from the hide of a crag linnorm, though others exist, each with a different curse effect similar to the curse of the associated linnorm.\n\nOnce per day as a swift action, the wear of this armor can summon forth the uncanny movement powers of a linnorm, gaining the benefits of freedom of movement for 10 minutes.",
+    "adjustments": {
+     "spellLikeAbilities.crag linnorm plate": {
+      "name": "Crag Linnorm Plate",
+      "ability": "cha",
+      "casterLevel": 0,
+      "concentration": 0,
+      "spells": [
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": []
+       },
+       {
+        "perDay": {
+         "total": 0,
+         "current": 0
+        },
+        "spells": [
+         {
+          "name": "Freedom of Movement",
+          "school": "abjuration",
+          "castingTime": "1 standard action",
+          "components": [
+           "V",
+           "S",
+           "M",
+           "DF"
+          ],
+          "range": "personal or touch",
+          "target": "you or creature touched",
+          "duration": "10 min./level",
+          "savingThrow": "Will negates (harmless)",
+          "spellResistance": true,
+          "description": "This spell enables you or a creature you touch to move and attack normally for the duration of the spell, even under the influence of magic that usually impedes movement, such as paralysis, solid fog, slow, and web. All combat maneuver checks made to grapple the target automatically fail. The subject automatically succeeds on any combat maneuver checks and Escape Artist checks made to escape a grapple or a pin.\n\nThe spell also allows the subject to move and attack normally while underwater, even with slashing weapons such as axes and swords or with bludgeoning weapons such as flails, hammers, and maces, provided that the weapon is wielded in the hand rather than hurled. The freedom of movement spell does not, however, grant water breathing.",
+          "uses": {
+           "total": 1,
+           "current": 1,
+           "per": "day",
+           "label": "per day"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "spellLikeAbilities.crag linnorm plate.casterLevel": 11
+    },
+    "descriptionOnly": "no path: its killer's curse (Will DC 17); its +4 is its enhancement bonus"
+   }
+  ]
+ }
+}
