@@ -12,6 +12,8 @@ export interface ClassLevelGiven {
   startingGold?: number;
   classSkills?: string[];
   proficiencies?: Proficiencies;
+  // whether the level casts (its spellcasting given): undefined when not known
+  casts?: boolean;
 }
 
 const lower = (value: string): string => value.trim().toLowerCase();
@@ -78,6 +80,12 @@ export const pageFactProblems = (facts: {[fact: string]: string} | undefined, gi
     const yours = armorOf(given.proficiencies.armor.map(lower));
     const differs = [...page].some(a => !yours.has(a)) || [...yours].some(a => !page.has(a));
     if (differs) told('armor_proficiencies', `"${facts['armor proficiencies']}"`, `"${given.proficiencies.armor.join(', ') || 'none'}"`);
+  }
+  // a class that casts, by its page, casts from its first level of spells on: an oracle went without spellcasting until
+  // the player asked, and its check passed. (a class whose casting starts later, a paladin's at 4th, says so on its page)
+  const casting = facts['spellcasting'];
+  if (casting && given.casts === false && !/^\s*none\b/i.test(casting) && !/\b(\d+(st|nd|rd|th)|later) level\b/i.test(casting)) {
+    problems.push(`spellcasting: its page (as read) says it casts (${casting}): give spellcasting from its table (ability, prepared or spontaneous, arcane or divine, and a core table it shares or its own rows), or look the page up again with focus "spellcasting" if the reading is wrong`);
   }
   // one refusal per field, however many words differ
   return [...new Set(problems)];

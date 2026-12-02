@@ -34,10 +34,13 @@ describe('creation steps', () => {
   it('is ready once every step is done, a step the sheet shows nothing of done when the player confirmed it', () => {
     finishCharacter(service);
     const state = creationState(service);
-    expect(state.steps.filter(s => !s.done).map(s => s.id)).toEqual(['concept', 'traits']);
+    // the gear is the player's to call done: what is bought is its summary, offered to confirm
+    expect(state.steps.filter(s => !s.done).map(s => s.id)).toEqual(['concept', 'traits', 'equipment']);
+    expect(step('equipment').confirmable).toBeTrue();
+    expect(step('equipment').summary).toBeTruthy();
     expect(step('race').choices[0]).toEqual({label: 'Race', value: 'Dwarf'});
     expect(step('feats').waitsFor).toEqual([]);
-    service.update({creation: {step: 'details', decisions: {concept: 'a dwarf fighter', traits: 'the table uses none'}}});
+    service.update({creation: {step: 'details', decisions: {concept: 'a dwarf fighter', traits: 'the table uses none', equipment: 'the kit'}}});
     expect(step('traits').confirmed).toBeTrue();
     expect(creationState(service).ready).toBeTrue();
   });
@@ -45,7 +48,7 @@ describe('creation steps', () => {
   it('makes a class feature\'s pick a sub-step that holds its step open, and its error is not told twice', () => {
     finishCharacter(service);
     const levels = service.raw().classLevels.map(l => new ClassLevel({...l, features: [...(l.features || []), bond()]}));
-    service.update({classLevels: levels, creation: {step: 'details', decisions: {concept: 'x', traits: 'none'}}});
+    service.update({classLevels: levels, creation: {step: 'details', decisions: {concept: 'x', traits: 'none', equipment: 'the kit'}}});
     const owed = step('class');
     expect(owed.done).toBeFalse();
     expect(owed.owed).toEqual([]);
@@ -65,7 +68,7 @@ describe('creation steps', () => {
     finishCharacter(service);
     const levels = service.raw().classLevels.map(l => new ClassLevel({...l, features: [...(l.features || []),
       new Feature({name: 'Talents', description: 'talents', adjustments: {'classOptions.test talent': 1} as Feature['adjustments']})]}));
-    service.update({classLevels: levels, creation: {step: 'details', decisions: {concept: 'x', traits: 'none'}}});
+    service.update({classLevels: levels, creation: {step: 'details', decisions: {concept: 'x', traits: 'none', equipment: 'the kit'}}});
     const sub = step('class').substeps.find(s => s.id === 'options:test talent')!;
     expect(sub).toEqual(jasmine.objectContaining({done: false, value: '0 of 1'}));
     expect(step('class').owed).toEqual([]);

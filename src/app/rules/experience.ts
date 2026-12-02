@@ -33,6 +33,8 @@ export const nextLevelXp = (char: Pick<Character, 'classLevels' | 'advancementTr
 export const levelUpAvailable = (char: Pick<Character, 'classLevels' | 'advancementTrack' | 'experience'> & {master?: CompanionLink}): boolean => {
   // a familiar, an animal companion, a mount or an eidolon advances with its master
   if (advancesWithMaster(char)) return false;
+  // a character with no class level yet is being created: its first level is the creation's, not a level up
+  if (!(char.classLevels || []).length) return false;
   const next = nextLevelXp(char);
   return next !== undefined && (Number(char.experience) || 0) >= next;
 };

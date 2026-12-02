@@ -30,7 +30,7 @@ describe('spells built by the AI', () => {
   // an oracle: a class the app has no preset of, with the sorcerer's table
   const oracle = (args: object = {}) => addClassLevel(service, {
     class_name: 'Oracle', hit_die: 8, bab: 'threeQuarters', good_saves: 'will', skill_ranks: 4, starting_gold: 105,
-    table_row: '{"bab": 0, "fort": 0, "ref": 0, "will": 2}', weapon_proficiencies: 'simple', armor_proficiencies: 'light, medium, shield',
+    table_row: '[{"bab": 0, "fort": 0, "ref": 0, "will": 2}, {"bab": 1, "fort": 0, "ref": 0, "will": 3}, {"bab": 2, "fort": 1, "ref": 1, "will": 3}, {"bab": 3, "fort": 1, "ref": 1, "will": 4}]', weapon_proficiencies: 'simple', armor_proficiencies: 'light, medium, shield',
     class_skills: 'diplomacy,heal,spellcraft', based_on: 'own knowledge',
     features: JSON.stringify([
       {gained_at: 1, name: 'Orisons', description: 'casts a number of orisons, at will', description_only: 'the rules work out its spells'},
@@ -77,7 +77,7 @@ describe('spells built by the AI', () => {
       expect(read.notes.join(' ')).toContain('its table has 4 levels');
       expect(addClassLevel(service, {
         class_name: 'Magus', hit_die: 8, bab: 'threeQuarters', good_saves: 'fort,will', skill_ranks: 2, starting_gold: 140,
-        table_row: '{"bab": 0, "fort": 2, "ref": 0, "will": 2}', weapon_proficiencies: 'simple, martial', armor_proficiencies: 'light',
+        table_row: '[{"bab": 0, "fort": 2, "ref": 0, "will": 2}, {"bab": 1, "fort": 3, "ref": 0, "will": 3}, {"bab": 2, "fort": 3, "ref": 1, "will": 3}, {"bab": 3, "fort": 4, "ref": 1, "will": 4}]', weapon_proficiencies: 'simple, martial', armor_proficiencies: 'light',
         class_skills: 'spellcraft', based_on: 'own knowledge', spellcasting: own,
         features: JSON.stringify([{gained_at: 1, name: 'Spells', description: 'casts arcane spells from a spellbook', description_only: 'the rules work out its spells'}]),
       }).done).toContain('Magus 1');
@@ -142,7 +142,7 @@ describe('spells built by the AI', () => {
       fresh({cha: 16});
       expect(addClassLevel(service, {
         class_name: 'Oracle', hit_die: 8, bab: 'threeQuarters', good_saves: 'will', skill_ranks: 4, starting_gold: 105,
-        table_row: '{"bab": 0, "fort": 0, "ref": 0, "will": 2}', weapon_proficiencies: 'simple', armor_proficiencies: 'light',
+        table_row: '[{"bab": 0, "fort": 0, "ref": 0, "will": 2}, {"bab": 1, "fort": 0, "ref": 0, "will": 3}, {"bab": 2, "fort": 1, "ref": 1, "will": 3}, {"bab": 3, "fort": 1, "ref": 1, "will": 4}]', weapon_proficiencies: 'simple', armor_proficiencies: 'light',
         class_skills: 'heal', based_on: 'own knowledge', features: 'none',
       }).done).toContain('Oracle 1');
       expect(service.applied().spells['oracle']).toBeUndefined();

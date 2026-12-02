@@ -265,7 +265,7 @@ export interface ItemOrder {
 
 export interface ComposedItem {
   item?: Item;
-  // the price of one, in gp
+  // the price of one, in gp (of a bundle bought by the bundle, the bundle's)
   price: number;
   problems: string[];
   // what the taker is told (a price that is the player's to set)
@@ -478,9 +478,13 @@ const weaponItem = (entry: ItemEntry, order: ItemOrder, lookup: Lookup, size: nu
   }
   price += magic.price + secondMagic.price;
 
-  const name = composedName(lower(entry.name), {enhancement, masterwork, abilities, material});
+  // a bundle's entry is sold so many at a time ("Arrows (20)"): a plain one's order counts bundles, the item pieces,
+  // each priced and weighed as one (two bundles of arrows came out as 2 arrows at 5 cp each, paid 2 gp). ammunition
+  // made better (masterwork, a material, magic, a specific arrow) is bought by the piece
+  const byBundle = bundle > 1 && !masterwork && !material && !abilities.length ? bundle : 1;
+  const name = composedName(lower(bundle > 1 ? entry.name.replace(/\s*\(\d+\)\s*$/, '') : entry.name), {enhancement, masterwork, abilities, material});
   const item: Item = ammunition ? Object.assign(new Item(), {type: 'other'}) : new Weapon();
-  Object.assign(item, {name, description: entry.text, weight, quantity: Math.max(1, Math.floor(order.quantity ?? 1)),
+  Object.assign(item, {name, description: entry.text, weight, quantity: Math.max(1, Math.floor(order.quantity ?? 1)) * byBundle,
     libraryId: entry.id, parts: partsOf(order), cost: gpToPurse(round2(price))});
   if (order.sizedFor) item.sizedFor = order.sizedFor;
   if (entry.data.consumable) item.consumable = true;
@@ -503,7 +507,8 @@ const weaponItem = (entry: ItemEntry, order: ItemOrder, lookup: Lookup, size: nu
   } else {
     item.features = [];
   }
-  return {item: problems.length ? undefined : item, price: round2(price), problems};
+  // the price of what the order counts: a bundle's, when it is bought by the bundle
+  return {item: problems.length ? undefined : item, price: round2(price * byBundle), problems};
 };
 
 // a weapon's attacks from its table row, made as the AI's create_item makes them (ai/builders.ts), and what its use

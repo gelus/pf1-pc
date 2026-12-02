@@ -72,6 +72,10 @@ export const maxRefusals = 6;
 export const maxSameRefusals = 2;
 
 // why a change was refused, short, for the player: its first problem, or its error
+// a reply that tells the player something was not made ("I couldn't", "was refused", "no such condition"): one that
+// does not, over a change refused, is sent back to say so
+const TELLS_REFUSAL = /\b(could ?n[o']t|can ?n[o']t|was ?n[o']t|were ?n[o']t|did ?n[o']t|is ?n[o']t|not (be )?(made|added|set|created|taken|possible)|refused|rejected|failed|unable|no such|problem|error|isn't|aren't|wasn't|couldn't|can't|didn't)/i;
+
 export const refusalOf = (result: object): string | undefined => {
   const {error, problems} = result as {error?: unknown, problems?: unknown};
   if (typeof error !== 'string') return undefined;
@@ -318,11 +322,25 @@ export class AiChatService {
       // the tools that changed the character this turn, and whether the AI was sent back to finish its step
       const changedTools: string[] = [];
       let sentBack = false;
+      // the changes refused this turn that no later call of the same tool made: the AI told the player "Hilde is set as
+      // an oracle" and "Wren is fully created" over refusals, so a turn ending on one is sent back to say so (once)
+      const stillRefused = new Map<string, string>();
+      let toldRefused = false;
       for (let round = 0; ; round++) {
         const turn = await this.session.send(input);
         this.record({kind: 'reply', round, text: turn.text, toolCalls: turn.toolCalls.map(c => ({name: c.name, args: c.args}))});
         if (turn.text.trim()) this.add({role: 'ai', text: turn.text.trim()});
         if (!turn.toolCalls.length) {
+          // a change refused and never made: the player is told plainly, not told it was done
+          if (stillRefused.size && !toldRefused && round < maxToolRounds && !TELLS_REFUSAL.test(turn.text)) {
+            toldRefused = true;
+            const note = `[app] these changes were refused and nothing of them was made: ${[...stillRefused].map(([name, why]) => `${name} (${why})`).join('; ')}. `
+              + 'If your message said or implied they were done, correct it now in one short message: tell the player what was not made and why, '
+              + 'and fix it or ask them how to go on.';
+            this.record({kind: 'note', text: note});
+            input = {kind: 'text', text: note};
+            continue;
+          }
           // a creation step left open at the end of the turn: the AI finishes it, or asks what is left (once)
           const note = !sentBack && !waitForPlayer ? unfinishedStepNote(this.character, changedTools, turn.text) : undefined;
           if (!note || round >= maxToolRounds) break;
@@ -365,7 +383,12 @@ export class AiChatService {
           let result: object = waiting ? {error: waiting} : held ? {error: held} : notLookedUp ? notLookedUp : tooOften ? {error: tooOften}
             : await runAiTool(call.name, call.args, {character: this.character, provider, conversation: this.conversation, library: this.library, registry: this.registry});
           const done = (result as {done?: unknown}).done;
-          if (tool?.changes && typeof done === 'string') changedTools.push(call.name);
+          if (tool?.changes && typeof done === 'string') { changedTools.push(call.name); stillRefused.delete(call.name); }
+          // (held by the gate it waits for the player's answer: the AI is told that already, and asks)
+          else if (tool?.changes && !held && !waiting) {
+            const why = refusalOf(result);
+            if (why) stillRefused.set(call.name, String(why).slice(0, 200));
+          }
           const stepId = this.character.history.lastStepId();
           const found = result as {found?: boolean, url?: string, results?: {found?: boolean, url?: string}[]};
           if (call.name === 'look_up_rules' && found.results) {

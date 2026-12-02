@@ -167,8 +167,12 @@ describe('level up', () => {
     expect(added.notes).toEqual(jasmine.arrayContaining(['bab is "full", not "threeQuarters": the class table gives +1 at level 1', 'will is a good save: the class table gives +2 at level 1']));
     expect(service.raw().classLevels[0]).toEqual(jasmine.objectContaining({babProgression: 'full', goodSaves: ['fort', 'ref', 'will']}));
     service.initializeCharacter(new Character());
-    // +0 at 1st is three quarters or half: the AI says which
-    expect(slayer('{"bab": 0, "fort": 2, "ref": 2, "will": 0}', 'full').problems.join(' ')).toContain('"threeQuarters" or "half"');
+    // +0 at 1st is three quarters or half: the rows to the 4th tell which (an oracle went in as half)
+    expect(slayer('{"bab": 0, "fort": 2, "ref": 2, "will": 0}', 'half').problems.join(' ')).toContain('rows from its 1st to its 4th level');
+    const rows = '[{"bab": 0, "fort": 2, "ref": 2, "will": 0}, {"bab": 1, "fort": 3, "ref": 3, "will": 0}, {"bab": 2, "fort": 3, "ref": 3, "will": 1}, {"bab": 3, "fort": 4, "ref": 4, "will": 1}]';
+    expect(slayer(rows, 'half').notes).toContain('bab is "threeQuarters", not "half": the class table gives +0, +1, +2, +3 from level 1');
+    expect(service.raw().classLevels[0]).toEqual(jasmine.objectContaining({babProgression: 'threeQuarters', level: 1}));
+    service.initializeCharacter(new Character());
     expect(slayer('{"bab": 1, "fort": 1, "ref": 2, "will": 0}', 'full').problems.join(' ')).toContain('read the row again');
   });
 

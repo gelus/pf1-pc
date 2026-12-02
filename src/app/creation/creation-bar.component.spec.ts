@@ -45,6 +45,14 @@ describe('CreationBarComponent', () => {
     fixture.detectChanges();
     expect(service.raw().creation!.decisions['traits']).toBe('no traits');
     expect(pill(fixture, 'Traits').classList).toContain('done');
+    // the gear is the player's to call done: its pop-out offers what is bought, confirmed as it is
+    expect(pill(fixture, 'Equipment').classList).not.toContain('done');
+    pill(fixture, 'Equipment').click();
+    fixture.detectChanges();
+    const confirm = [...el(fixture).querySelectorAll<HTMLButtonElement>('.creation-pop button')].find(b => b.textContent!.trim() === 'Confirm')!;
+    confirm.click();
+    fixture.detectChanges();
+    expect(service.raw().creation!.decisions['equipment']).toBeTruthy();
     service.update({creation: {...service.raw().creation!, decisions: {...service.raw().creation!.decisions, concept: 'a dwarf fighter'}}});
     fixture.detectChanges();
     const done = el(fixture).querySelector<HTMLButtonElement>('.creation-bar__done')!;

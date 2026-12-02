@@ -119,6 +119,9 @@ describe('creation script', () => {
     conversation.playerMessages = ['A dwarf fighter, grumpy. Name him Borin Ironbrow, lawful neutral',
       'str 16, dex 12, con 16, int 10, wis 12, cha 7', 'we rolled 16 12 16 10 12 7'];
     getCreationStep(service, conversation);
+    // the alignment the concept gave is set with it: the concept is not done without it
+    expect(completeCreationStep(service, conversation, {step: 'concept', decisions: 'a dwarf fighter'}).error).toContain('the alignment is LN');
+    service.update({alignment: 'LN'});
     completeCreationStep(service, conversation, {step: 'concept', decisions: 'a dwarf fighter'});
     const gate = (tool: string, quote?: string) => creationGate(service.raw().creation, tool, conversation, quote ? {player_answer: quote} : {});
     expect(gate('set_ability_scores')).toContain('player_answer');
@@ -288,8 +291,12 @@ describe('creation script', () => {
     // the AI asked dex 16, str 14, con 12 and to raise them: the fill had made it str 18, dex 13
     const offered = offerPointBuy({budget: 15, scores: '{"str": 14, "dex": 16, "con": 12, "int": 10, "wis": 12, "cha": 8}',
       raise: 'str, dex, con', lower: 'int, cha'}) as any;
-    expect(offered.offered.scores).toEqual({str: 15, dex: 16, con: 13, int: 7, wis: 12, cha: 7});
-    expect(offered.pointsLeft).toContain('1 point unspent');
+    // what it said to lower keeps its own score, lowered only as far as the points need (int 10 to 8): every point spent
+    expect(offered.offered.scores).toEqual({str: 14, dex: 16, con: 12, int: 8, wis: 12, cha: 8});
+    expect(offered.pointsLeft).toBeUndefined();
+    // a saved log: a druid's Wis 16, Cha 8 to lower, 2 points left: Dex takes them, not Wis 17 at Cha 7 with one unspent
+    expect((offerPointBuy({budget: 20, scores: '{"str": 10, "dex": 14, "con": 14, "int": 10, "wis": 16, "cha": 8}', raise: 'wis,dex,con', lower: 'cha'}) as any).offered.scores)
+      .toEqual({str: 10, dex: 15, con: 14, int: 10, wis: 16, cha: 8});
     // over the points: a step off what it did not name, then what it raises, last first
     expect(filledSpread({str: 16, dex: 16, con: 14, int: 10, wis: 14, cha: 10}, 15, ['str', 'dex', 'con', 'int', 'wis', 'cha'], ['dex', 'str'], ['cha']).scores)
       .toEqual(jasmine.objectContaining({cha: 7}));

@@ -67,7 +67,7 @@ describe('page facts', () => {
     await lookUpRule(reader(oraclePage), {name: 'Oracle', kind: 'class'});
     const result = addClassLevel(service, {
       class_name: 'Oracle', hit_die: 8, bab: 'threeQuarters', good_saves: 'will', skill_ranks: 4, starting_gold: 75,
-      table_row: '{"bab": 0, "fort": 0, "ref": 0, "will": 2}', weapon_proficiencies: 'simple, martial', armor_proficiencies: 'light, medium, shield',
+      table_row: '[{"bab": 0, "fort": 0, "ref": 0, "will": 2}, {"bab": 1, "fort": 0, "ref": 0, "will": 3}, {"bab": 2, "fort": 1, "ref": 1, "will": 3}, {"bab": 3, "fort": 1, "ref": 1, "will": 4}]', weapon_proficiencies: 'simple, martial', armor_proficiencies: 'light, medium, shield',
       class_skills: 'craft,diplomacy,heal,knowledge (history),knowledge (planes),knowledge (religion),profession,sense motive,spellcraft',
       based_on: 'looked up', source_url: 'https://aonprd.com/ClassDisplay.aspx?ItemName=Oracle', features: 'none',
     }) as any;

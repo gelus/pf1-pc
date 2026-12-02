@@ -1,3 +1,4 @@
+import {advancesWithMaster} from '../rules/companions';
 import {AddOnOrder} from '../library/library-items';
 import {TakeResult, takeItem, takeSpellItem} from '../library/library-actions';
 import {ApplyCharacterService} from '../apply-character.service';
@@ -60,6 +61,16 @@ export const searchLibrary = async (library: LibraryService, args: {[name: strin
     const read = typeof args['facts'] === 'string' ? parseJsonArg(args['facts'], 'facts') : {value: args['facts']};
     if (read.error) return {error: read.error};
     facts = Object.fromEntries(Object.entries((read.value || {}) as object).map(([fact, value]) => [fact, String(value)]));
+  }
+  // several names at once (a kit's pieces), each with what it finds: one call, not one an item
+  const names = list(args['names']);
+  if (names.length) {
+    const each = await Promise.all(names.slice(0, 20).map(async name => {
+      const found = await library.search({text: name, ...(kind ? {kind: kind as LibraryKind} : {}), limit: 5});
+      return {name, found: found.map(rowOf)};
+    }));
+    return {results: each, use: 'take each with library_id; what the library lacks is looked up (look_up_rules names) and written as usual',
+      ...(names.length > 20 ? {note: 'only the first 20 were searched'} : {})};
   }
   const rows = await library.search({text: text(args['text']), ...(kind ? {kind: kind as LibraryKind} : {}), tags: list(args['tags']), facts, limit: 25});
   if (!rows.length) {
@@ -137,6 +148,18 @@ const idOf = (seed: string): string => {
 export const raceFromLibrary = async (service: ApplyCharacterService, library: LibraryService, args: {[name: string]: unknown}) => {
   const race = await entryNamed(library, args['library_id'], 'race');
   if (!race || race.kind !== 'race') return {error: `no race ${text(args['library_id'])} in the library: search_library kind race`};
+  // a companion's creature is its own stat block, never a people's race: a wolf was set as the library's Human named
+  // "Wolf", and the player asked where its +2 goes
+  if (advancesWithMaster(service.raw())) {
+    return {error: `nothing was changed: ${service.raw().name} is a companion, its creature is not a race of the library: set_race with `
+      + 'name (the creature) and features, the first its racial stats from its page ({"name": "<creature> racial stats", "adjustments": '
+      + '{"speed.land": {"value": 50, "mode": "set"}, "size": {"value": 4, "mode": "set"}}}), then its natural attacks, senses and special qualities'};
+  }
+  // the race is the entry's: a name given that is not the entry's (nor one of its aliases) is another race
+  const given = text(args['name']);
+  if (given && ![race.name, ...(race.aliases || [])].some(n => nameKey(n) === nameKey(given))) {
+    return {error: `nothing was changed: ${race.id} is the ${race.name}, not ${given}. A race the library lacks is set without library_id, from its page`};
+  }
   const problems: string[] = [];
   const picks = picksOf(args['choices']);
   if (picks.error) problems.push(picks.error);
@@ -305,7 +328,13 @@ export const destinationOf = (service: ApplyCharacterService, where: string): {i
   if (!said || ['on you', 'on the character', 'carried', 'inventory'].includes(said)) return {};
   if (['equipped', 'equip', 'worn', 'wielded', 'held'].includes(said)) return {equip: true};
   const raw = service.raw();
-  const container = (raw.inventory || []).find(i => i.container && (i.id === where || nameKey(i.name) === said));
+  // a name without its grade in parentheses names it too: "Backpack" is the Backpack (common) the character has, when
+  // it has one such
+  const bare = (name: string) => nameKey(name.replace(/\s*\([^)]*\)\s*$/, ''));
+  const containers = (raw.inventory || []).filter(i => i.container);
+  const exact = containers.find(i => i.id === where || nameKey(i.name) === said);
+  const loose = containers.filter(i => bare(i.name) === bare(where));
+  const container = exact ?? (loose.length === 1 ? loose[0] : undefined);
   const place = (raw.places || []).find(p => p.id === where || nameKey(p.name) === said);
   if (container) return {into: container.id};
   if (place) return {into: place.id};

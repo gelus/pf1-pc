@@ -57,7 +57,13 @@
             <span class="sub__title">{{sub.title}}</span>
             @if (sub.value) { <span class="sub__value">{{sub.value}}</span> }
             @if (!sub.done && sub.owed.length && !sub.pick) { <div class="pf-small pf-muted">{{sub.owed[0]}}</div> }
-            @if (sub.pick && (!sub.done || sub.pick.kind !== 'feature')) {
+            @if (sub.pick?.kind === 'companion') {
+              <div class="pf-small pf-muted">{{sub.owed[0]}}</div>
+              <div class="sub__pick">
+                <input class="pf-input companion-name" [placeholder]="'Its name'" [attr.aria-label]="sub.title + ' name'" [(ngModel)]="companionNames[sub.id]"/>
+                <button type="button" class="pf-btn pf-btn--primary pf-btn--sm" [disabled]="!(companionNames[sub.id] || '').trim()" (click)="makeCompanion(sub)">Create</button>
+              </div>
+            } @else if (sub.pick && (!sub.done || sub.pick.kind !== 'feature')) {
               <div class="sub__pick">
                 <app-choice-pick [label]="sub.title" [options]="optionsOf(sub)" [kind]="kindOf(sub)" [list]="libraryChoiceOf(sub)?.list" [level]="libraryChoiceOf(sub)?.level" [count]="libraryChoiceOf(sub)?.count" [value]="sub.value"
                                  (picked)="pick(sub, $event)"></app-choice-pick>
@@ -87,7 +93,7 @@
     }
     @if (step.confirmable) {
       <div class="creation-pop__confirm">
-        <label class="pf-label" [attr.for]="'decide-' + step.id">{{step.id === 'concept' ? 'The concept' : 'What was decided'}}</label>
+        <label class="pf-label" [attr.for]="'decide-' + step.id">{{step.id === 'concept' ? 'The concept' : step.summary ? 'Done? Confirm what was decided' : 'What was decided'}}</label>
         <textarea class="pf-input" rows="2" [id]="'decide-' + step.id" [(ngModel)]="drafts[step.id]"></textarea>
         <div class="sub__pick">
           <button type="button" class="pf-btn pf-btn--primary pf-btn--sm" [disabled]="!(drafts[step.id] || '').trim()" (click)="confirm(step, drafts[step.id])">Confirm</button>

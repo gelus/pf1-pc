@@ -204,7 +204,7 @@ is written by someone other than the code.
 - **A bonus that builds up** (+2 Strength for every 5 damage taken, +1 a kill) is a formula of `{stacks}` on a feature
   with `stacks: {current, max?, label?}`. The sheet's −/+ sets it (`setFeatureStacks`), one undo step each.
 - **Senses** are data (`rules/senses.ts`): `senses.<sense>` with its range in feet (0 for low-light vision, scent).
-  Two sources of a sense keep the longest range, never the sum. A text of them (`"senses": "darkvision 60 ft."`, and
+  Two sources of a sense keep the longest range, never the sum, a `set` or `max` of one too. A text of them (`"senses": "darkvision 60 ft."`, and
   older saves) is read into them.
 - **`ac`** also adjusts `touchAc` and `flatFootedAc`, unless the bonus type is dropped from them
   (`touchAcIgnoredBonusTypes`, `flatFootedAcIgnoredBonusTypes`, the `dex` type).
@@ -228,7 +228,8 @@ is written by someone other than the code.
     keep their +2.
   - `mode`: `add` (the default), `set` (replaces the base value; adds still add on top; the last set wins), `min`
     (caps; the lowest cap wins), `max` (floors; the highest floor wins, even over a cap), `raise` (raises the cap
-    the mins leave, every raise adding up: armor training's +1 to the max Dex its armor allows), `lower` (takes from a
+    the mins leave, every raise adding up: armor training's +1 to the max Dex its armor allows; a load's cap, `load` on its
+    entry, is never raised), `lower` (takes from a
     defense that doesn't stack, energy resistance, DR or SR, after the best one is kept, never below 0). Modes reach any number on the
     character, including caster numbers and per-attack fields. They don't reach what the sheet adds at display time
     (ability modifiers, ranks, the base 10).
@@ -469,6 +470,18 @@ A companion (`rules/companions.ts`: cohort, familiar, animal companion, mount, e
 - **Concentration follows caster level.** An adjustment to a caster's `casterLevel` also adjusts its `concentration`
   (`derivedConcentration`); a situational variant doesn't. A bonus its text caps at the character's Hit Dice is a
   formula of the levels (`"min(2, {level} - {level.wizard})"`), never a plain number.
+- **What the library has is taken from it.** `create_item`/`create_items` naming an item the library has, and
+  `create_feature` naming a feat or trait it has, are refused with the entry to take. While creating, a feat, trait or
+  drawback from the AI's memory alone (no library entry, not looked up) is refused: a rule of the player's table is
+  "player description". An entry sold by the bundle ("Arrows (20)") is taken by the bundle, its pieces counted.
+- **Lookups**: only a page read counts against the turn's lookups; one the library answers is free.
+  `search_library names` finds a kit in one call. The skills and feats steps carry the app's counts, and
+  `add_class_level` the starting gold it gave, so the AI repeats them instead of summing.
+- **A turn that ends over a refused change** whose reply doesn't say so is sent back once to tell the player
+  (`TELLS_REFUSAL`): the AI had said "set as an oracle" and "fully created" over refusals.
+- **A class the app has no preset or entry of** gives its table's rows to the 4th level when its 1st row's BAB is +0
+  (three quarters' and half's alike); the rows settle the progression. Its page's `FACT: spellcasting` holds the level
+  to its spellcasting.
 - **The AI is held to what the page and the player said.** Trait pages are read for their category and prerequisites
   (a drawback goes in drawbacks, a race trait is its race's). Two racial traits giving the same bonus are refused.
   A trait the page's list names that the AI can't find is read again or answered `not_on_page`, never made up.
@@ -491,7 +504,11 @@ A companion (`rules/companions.ts`: cohort, familiar, animal companion, mount, e
   button) starts its creation at once, on its sheet with the bar. The AI is the player's option: the chat, in creation mode,
   takes the creation on when the player asks it, and each step's Ask the AI asks about that step. Companion and level-up scripts still end by their last step. An AI that ends its turn with its step open (changes made and no question, or telling the
   player the character is done) is sent back once to finish it (`unfinishedStepNote`). The player's choices are held
-  to the player's own words: text the app writes for the player (a point buy confirmed) is not counted as theirs.
+  to the player's own words: text the app writes for the player (a point buy confirmed) is not counted as theirs. An
+  alignment the player said (`alignmentSaid`) holds the concept and details steps until the sheet has it (N is every
+  new character's, no answer). Skill ranks are held to the skills the player named (`skillsUnsaid`). A quote of the
+  player's latest message answers a step whose answers have no shape (gear); a companion's name answers the
+  companions step. A companion's creature is never a library race.
 - **A character can be made above 1st level.** The concept step sets `startingLevel` (`set_character_details
   starting_level`). Its 1st level is built as usual and its other levels at the "Higher levels" step. That step holds
   until every level is in with its ranks, feats and ability increases, and it is checked by several requirement groups
@@ -652,6 +669,12 @@ the general path as before, which keeps being improved: an entry never stands in
   Take button stay in view); a From the library button opens it, the same in the creation bar's step pop-outs and on the
   sheet's race, classes, feats, traits and drawbacks. The panels are plain components, so a full-page
   flow or the level up can hold them inline.
+- **How many favored classes** is `favoredClassCount` (1, raised by a feature: Multitalented, Eclectic, a
+  bleachling). The class step holds until that many are picked (`favoredClassesOwed`), a sub-step on the creation bar
+  that picks from the library's classes. Before a class is taken, the AI is offered the race's alternates for the class
+  the concept named, not all of them.
+- **A step the sheet can't call finished** (the gear) has a `summary` instead of `onSheet`: the player confirms it,
+  the bar's confirm box prefilled with it. A step with a decision is gone past like one the sheet fills.
 - **Every favored class bonus is offered**, the plain two always (`favoredBonusChoices`): the creation bar's favored
   sub-step and the class panel offer +1 hit point, +1 skill rank and the race's for the class, and the AI's class
   steps carry them as `favoredClassBonusChoices` (it had asked about the race's alternate alone).

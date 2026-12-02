@@ -5,6 +5,7 @@ import {ApplyCharacterService} from '../apply-character.service';
 import {CharacterRegistry} from '../character-registry.service';
 import {COMPANION_KINDS, CompanionKind, advancesWithMaster, hasAnimalTable} from '../rules/companions';
 import {PartyMemberComponent} from './party-member.component';
+import {unlinkedCompanions} from '../rules/feature-choices';
 
 // the side bar's party: the master and, under it, its companions (collapsible), each a member with its pop-out. on a
 // companion's sheet its master leads, so the two are a click apart. a party of several characters will list each
@@ -50,6 +51,20 @@ export class PartyNavComponent {
   levelOffset = 0;
   synthesist = false;
   hasOffset = (): boolean => hasAnimalTable({masterId: '', kind: this.kind});
+
+  // the dialog opens on what a class feature's pick owes, when it owes one: its kind, the class whose levels it counts
+  // and its offset ticked (a druid's wolf was added with no class ticked, and counted no druid levels)
+  openAdd(): void {
+    const raw = this.leader().raw();
+    const linked = this.companions().map(c => c.raw().master?.kind).filter((k): k is CompanionKind => !!k);
+    const owed = unlinkedCompanions(raw, linked)[0];
+    if (owed && (COMPANION_KINDS as readonly string[]).includes(owed.kind)) {
+      this.kind = owed.kind as CompanionKind;
+      this.counted = {[owed.className]: true};
+      this.levelOffset = owed.levelOffset;
+    }
+    this.adding.set(true);
+  }
 
   add(withAi = false): void {
     const classes = this.countsLevels() ? Object.entries(this.counted).filter(([, on]) => on).map(([c]) => c) : [];

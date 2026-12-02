@@ -1,3 +1,5 @@
+import {gpToPurse} from '../utils/wealth.util';
+import {hasOutfit, isOutfit} from '../ai/gear-prices';
 import {ApplyCharacterService} from '../apply-character.service';
 import {FeatureList} from '../ai/builders';
 import {AddLevelOptions, addClassLevel} from '../ai/level-up';
@@ -190,6 +192,13 @@ export const takeItem = async (service: ApplyCharacterService, library: LibraryS
   }
   const built = composeItem(take, id => entries.get(id), Number(service.applied().size ?? 4));
   if (!built.item) return {error: `nothing was added: fix every one of these`, problems: built.problems};
+  // a character made with no outfit yet gets its first one free (Core Rulebook: one outfit, worth 10 gp or less), as
+  // create_item gives it: an explorer's outfit taken from the library came off a barbarian's starting gold
+  if (service.raw().creation && isOutfit(built.item.name) && !hasOutfit(service.raw().inventory) && built.price <= 10) {
+    built.item.cost = gpToPurse(0);
+    built.price = 0;
+    built.notes = [...(built.notes || []), `${built.item.name} is the starting outfit: free`];
+  }
   const added = addItem(service, built.item, take.equip, `add ${built.item.name}`, take.into);
   const priced = added.error ? added : {...added, price: built.price * Math.max(1, Math.floor(take.quantity ?? 1))};
   return built.notes?.length ? {...priced, notes: [...(priced.notes || []), ...built.notes]} : priced;

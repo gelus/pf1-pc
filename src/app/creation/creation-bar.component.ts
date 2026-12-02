@@ -4,12 +4,15 @@ import {ApplyCharacterService} from '../apply-character.service';
 import {LibraryService} from '../library/library.service';
 import {setLibraryPick} from '../library/library-choices';
 import {setFavoredClassBonus, setFeatureChoice} from '../ai/level-up';
+import {setCharacterDetails} from '../ai/creation';
 import {ChatRequestsService} from '../ai-chat/chat-requests.service';
 import {ChoicePickComponent} from '../library-picker/choice-pick.component';
 import {LibraryDialogComponent, LibraryPanelKind} from '../library-picker/library-dialog.component';
 import {AbilityScoresPanelComponent} from '../ability-scores/ability-scores-panel.component';
 import {CreationChoice, CreationStepState, CreationSubstep, creationState, openCreationStep, setCreationDecision} from './creation-steps';
 import {finishCreation} from './finish-creation';
+import {createGrantedCompanion} from '../ai/granted-companions';
+import {CharacterRegistry} from '../character-registry.service';
 
 // the creation's steps across the top of the sheet: each ticked once it is done (worked out from the character, see
 // creation-steps.ts), its pop-out the choices made, what is owed and the picks to make. the player goes to any step,
@@ -25,6 +28,14 @@ export class CreationBarComponent {
   readonly character = inject(ApplyCharacterService);
   private library = inject(LibraryService);
   private chat = inject(ChatRequestsService);
+  private registry = inject(CharacterRegistry, {optional: true}) ?? undefined;
+  // the names typed for the companions a pick gives, by sub-step
+  companionNames: {[sub: string]: string} = {};
+  // the classes of the library, a favored class's options (loaded once)
+  private readonly classNames = signal<string[]>([]);
+  constructor() {
+    void this.library.search({kind: 'class'}).then(rows => this.classNames.set(rows.map(row => row.name).sort()));
+  }
 
   readonly state = computed(() => creationState(this.character));
   readonly open = signal<string | undefined>(undefined);
@@ -39,6 +50,8 @@ export class CreationBarComponent {
     if (this.open() === step.id) return this.open.set(undefined);
     this.open.set(step.id);
     this.message.set('');
+    // a step the player confirms starts from what the sheet has for it (the gear bought so far)
+    if (step.summary && !this.drafts[step.id]) this.drafts[step.id] = step.summary;
     openCreationStep(this.character, step.id);
   }
 
@@ -61,6 +74,8 @@ export class CreationBarComponent {
     if (!pick) return [];
     if (pick.kind === 'feature') return pick.options;
     if (pick.kind === 'favored') return pick.options.map(o => o.label);
+    if (pick.kind === 'companion') return [];
+    if (pick.kind === 'favoredClass') return this.classNames().filter(c => !pick.picked.some(p => p.toLowerCase() === c.toLowerCase()));
     return pick.choice.options || [];
   }
   kindOf = (sub: CreationSubstep): string | undefined => sub.pick?.kind === 'library' ? sub.pick.choice.kind : undefined;
@@ -75,9 +90,23 @@ export class CreationBarComponent {
   panelOf = (step: string): LibraryPanelKind | undefined =>
     ({race: 'race', class: 'class', levels: 'class', feats: 'feat', traits: 'trait', equipment: 'item'} as {[step: string]: LibraryPanelKind})[step];
 
+  // a companion a class feature's pick gives, made by hand: the same as the AI's create_companion, its creation started
+  makeCompanion(sub: CreationSubstep): void {
+    if (sub.pick?.kind !== 'companion') return;
+    const result = createGrantedCompanion(this.character, this.registry, {kind: sub.pick.companionKind, name: this.companionNames[sub.id] ?? ''});
+    this.message.set(String(result.error ?? ''));
+    if (!result.error) delete this.companionNames[sub.id];
+  }
+
   async pick(sub: CreationSubstep, value: string | undefined): Promise<void> {
     const picked = String(value ?? '').trim();
-    if (!sub.pick || !picked) return;
+    if (!sub.pick || sub.pick.kind === 'companion' || !picked) return;
+    // a favored class past the first: added to those picked, as set_character_details favored_classes sets them
+    if (sub.pick.kind === 'favoredClass') {
+      const result = setCharacterDetails(this.character, {favored_classes: [...sub.pick.picked, picked]});
+      this.message.set(String(result.error ?? ''));
+      return;
+    }
     const favored = sub.pick.kind === 'favored' ? sub.pick.options.find(o => o.label === picked) : undefined;
     const result = sub.pick.kind === 'feature'
       ? setFeatureChoice(this.character, {feature: sub.pick.feature, level: sub.pick.level, option: picked})

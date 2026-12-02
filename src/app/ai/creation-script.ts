@@ -14,6 +14,7 @@ import {checkCreatedCharacter, checkCreationStep, checkLeveledCharacter, stepReq
 import {LEVEL_UP_STEPS} from './level-up-script';
 import {levelUpAvailable, nextLevelXp} from '../rules/experience';
 import {startingLevelOf} from '../rules/starting-wealth';
+import {alignmentSaid} from '../rules/alignments';
 import {CLASS_FEATURE_RECIPE} from './mechanics';
 import {ActionResult} from './play-actions';
 import {creationLeft, creationState, favoredBonusChoices} from '../creation/creation-steps';
@@ -35,15 +36,19 @@ export interface CreationStep {
   guide: string;
   // the tools that change the character at this step
   tools: string[];
-  // what is missing before the step is done, undefined once it is
-  missing?: (service: ApplyCharacterService) => string | undefined;
+  // what is missing before the step is done, undefined once it is. said: the player's messages, when the chat has them
+  // (an alignment they gave that the sheet does not have)
+  missing?: (service: ApplyCharacterService, said?: string[]) => string | undefined;
   // a step that does not apply to the character (spells for a character that casts none)
   skip?: (service: ApplyCharacterService) => boolean;
   // the player's messages so far answer it (the first message that asked for a character often says its concept)
   answeredSoFar?: boolean;
   // what the sheet already has for the step, filled in before the creation started (scores typed in, a race
   // picked): the creation goes past the step with that as its decision. undefined when the step is still open
-  onSheet?: (service: ApplyCharacterService) => string | undefined;
+  onSheet?: (service: ApplyCharacterService, said?: string[]) => string | undefined;
+  // a step the sheet can never tell is finished (the gear: one item bought is not the shopping done): what it has so
+  // far, offered as the player's confirmation, never taken for it
+  summary?: (service: ApplyCharacterService) => string | undefined;
   // what the player's words look like when they answer this step before it was asked (a race named, six scores):
   // the AI quoting them makes its changes without asking again. a step without it is always asked (its choices are
   // the player's to make once they see the suggestions: feats, gear)
@@ -72,6 +77,13 @@ const RACES = 'dwarf|elf|elven|gnome|half-?elf|halfling|half-?orc|human|aasimar|
 
 const named = (features?: {name?: string}[]): string => (features || []).map(f => f.name).filter(Boolean).join(', ');
 
+// the alignment the player said (in the chat, or in what the steps recorded) when the sheet has another
+const alignmentUnset = (raw: Character, said?: string[]): string | undefined => {
+  const alignment = alignmentSaid([...Object.values(raw.creation?.decisions || {}), ...(said || [])]);
+  return alignment && alignment !== raw.alignment
+    ? `the player said the alignment is ${alignment}, the sheet has ${raw.alignment}: set_character_details alignment ${alignment}` : undefined;
+};
+
 const EDITS = ['edit_feature', 'remove_feature', 'edit_item', 'remove_item'];
 
 export const CREATION_STEPS: CreationStep[] = [
@@ -84,11 +96,14 @@ export const CREATION_STEPS: CreationStep[] = [
       'Does your table use traits, and anything else to know (third-party content, rolled or average starting gold)?',
       'What level does the character start at (1st unless the GM says otherwise)?',
     ],
-    guide: 'Skip any question the player already answered. Complete this step with their answers, right away when they '
+    guide: 'Skip any question the player already answered. A name, alignment or deity they gave is set now '
+      + '(set_character_details). Complete this step with their answers, right away when they '
       + 'already gave them. A character made above 1st level: set_character_details starting_level first (its 1st '
       + 'level is built as usual, its other levels at the higher levels step, its gear bought with the wealth of its level).',
     tools: ['set_character_details'],
     answeredSoFar: true,
+    // an alignment the concept gave is set with it (a fighter's "lawful neutral" was left at N to the end)
+    missing: (service, said) => alignmentUnset(service.raw(), said),
   },
   {
     id: 'ability-scores',
@@ -149,7 +164,7 @@ export const CREATION_STEPS: CreationStep[] = [
     title: 'Class',
     ask: [
       'Which class? (suggest the ones that fit the concept)',
-      'Your favored class (usually this one), and its bonus at each of its levels: +1 hit point, +1 skill rank, or the race\'s alternate bonus for this class? (always offer all of them in one question, favoredClassBonusChoices: +1 hit point and +1 skill rank every time, never only the race\'s alternate; a race not of the library: look its page up with focus "favored class options" before you ask)',
+      'Your favored class (usually this one; a feature giving more, a half-elf\'s Multitalented, has the player name each of them), and its bonus at each of its levels: +1 hit point, +1 skill rank, or the race\'s alternate bonus for this class? (always offer all of them in one question, favoredClassBonusChoices: +1 hit point and +1 skill rank every time, never only the race\'s alternate; a race not of the library: look its page up with focus "favored class options" before you ask)',
       'The class\'s 1st-level choices (a domain, bloodline, school, order, totem, bonus feat, a bond such as a druid\'s nature bond: a domain or an animal companion, ...)? add_class_level names every class feature that leaves a pick, with its options: ask each, never pick one',
       'An archetype? (one or more that fit the concept, if the table uses them)',
     ],
@@ -170,7 +185,7 @@ export const CREATION_STEPS: CreationStep[] = [
       + 'domain or arcane school; or follow the class page\'s links) and add each as a class feature too, its class '
       + 'skills as "skills.<skill>.classSkill": true. A feature used a number of '
       + 'times a day (rage, channel energy, a domain power) gives "uses_by_level". A class without a preset gives its weapon and armor proficiencies, its alignment, '
-      + 'and table_row, its table\'s 1st row as listed ({"bab": 1, "fort": 2, "ref": 2, "will": 0}). '
+      + 'and table_row, its table\'s 1st row as listed ({"bab": 1, "fort": 2, "ref": 2, "will": 0}; with bab +0, its rows to the 4th level as a list). '
       + 'A class that casts spells: the engine works out its caster level, slots, bonus spells and DCs from its levels, '
       + 'so no class feature adjusts its caster level or spells per day; a class without a preset gives "spellcasting" '
       + '(its casting ability, prepared or spontaneous, arcane or divine, and its table: a core class\'s it shares, '
@@ -249,9 +264,10 @@ export const CREATION_STEPS: CreationStep[] = [
     title: 'Traits',
     ask: ['Which two traits (suggest some that fit the concept and background), and a drawback for a third?'],
     guide: 'Only if the table uses traits: when the concept says it does not, complete this step at once with that, '
-      + 'asking nothing. Suggest from what you know, only traits you are sure are published (Advanced Player\'s Guide, '
-      + 'Ultimate Campaign), by their exact names and categories, never made up; look up only the traits the player picks (kind trait, all in one '
-      + 'round), and add each with create_feature in traits (drawbacks in drawbacks).',
+      + 'asking nothing. Suggest from the library: search_library kind trait (tags of what it does, facts {"category": '
+      + '"Combat"}, a race trait\'s {"requirements": "<its race>"}), each named with the category its entry gives (one name '
+      + 'may be two traits: Forlorn is a Race and a Regional trait), never made up; take each the player picks with '
+      + 'create_feature library_id in traits (drawbacks in drawbacks). Only one the library lacks is looked up and written.',
     tools: ['create_feature'],
     // that the table uses none
     answeredEarly: NO_TRAITS,
@@ -308,18 +324,22 @@ export const CREATION_STEPS: CreationStep[] = [
     guide: 'get_creation_status says the gold left: a character made above 1st level has the wealth of its level '
       + 'instead of its class\'s gold, and spends no more than half of it on one item (magic items too: a cloak of '
       + 'resistance, a weapon\'s enhancement). Suggest a kit from what you know, priced with one price_gear call (never '
-      + 'add prices up yourself). Once the player agrees, take each item the library has with take_item (search_library '
-      + 'kind item finds it: its price and weight are the library\'s, its cost comes off the starting gold), where "equipped" '
+      + 'add prices up yourself). Once the player agrees, take each item the library has with take_item (one search_library '
+      + 'call with names, kind item, finds them all: its price and weight are the library\'s, its cost comes off the starting gold), where "equipped" '
       + 'for what the character wears and wields, and the rest in its pack (a kit\'s contents go in its own backpack). Only '
       + 'what the library lacks is looked up (one look_up_rules call with names) and bought in one create_items call, each '
       + 'with its cost. The '
-      + 'starting outfit is free (cost_gp 0, slot body). cost_gp is the price of one piece: an item its page '
+      + 'starting outfit is free (cost_gp 0, slot body). Buy what the player agreed to, as they agreed to it: never a '
+      + 'masterwork or other upgrade they did not ask for, and an item that does not fit (a two-handed weapon beside a '
+      + 'shield) is told to the player, not moved away. take_item quantity of a bundle (Arrows (20)) counts bundles; '
+      + 'with create_items, cost_gp is the price of one piece: an item its page '
       + 'sells by the bundle (ammunition) is the bundle\'s price over its count. Armor needs its armor_category from its '
       + 'page. A weight is one piece\'s, from its page. When what the character carries is more than a light load, '
       + 'create_items says so: tell the player what it does and offer what to leave behind (a character may be made '
       + 'under any load). When the gear is bought, complete the step.',
     tools: ['take_item', 'take_spell_item', 'move_item', 'search_library', 'create_item', 'create_items'],
-    onSheet: service => service.raw().inventory?.length ? named(service.raw().inventory) : undefined,
+    // (a fighter's step ticked with the first of its items, the rest unbought)
+    summary: service => service.raw().inventory?.length ? named(service.raw().inventory) : undefined,
   },
   {
     id: 'spells',
@@ -366,6 +386,9 @@ export const CREATION_STEPS: CreationStep[] = [
       + 'Never set its creature, skills or feats here: its own creation does, right after this one.',
     tools: ['create_companion'],
     completesWith: ['create_companion'],
+    // its answer is a name: a message naming the companion answers this step, not the character's own details (a
+    // druid's "The wolf is named Ember" went to the details, and the companion was refused to the end)
+    answeredEarly: /\b(name[sd]?|call(ed)? (it|him|her|them))\b/i,
     skip: service => !grantedCompanions(service.raw()).length,
   },
   {
@@ -377,17 +400,24 @@ export const CREATION_STEPS: CreationStep[] = [
       'What do they look like, and a few words on their personality?',
       'Their backstory: where they come from, and what made them who they are?',
     ],
-    guide: 'Suggest what fits the concept for what the player leaves open, then set_character_details with all of it, the deity the concept named too. '
+    guide: 'Set what the player gave (the deity the concept named too). For what they left open, suggest what fits the concept and ask: '
+      + 'set a suggestion only once they took it (an age, a deity or a look the player never saw is not theirs). '
       + 'The app\'s check of the whole character (get_creation_status, check) lists what is left: fix each error with the '
       + 'tools, asking the player where it is their choice. The player ends the creation with Done on the creation bar.',
     tools: ['set_character_details'],
     completesWith: ['set_character_details'],
     answeredEarly: /\b(named|call(ed)? (him|her|them|it)|my name|\d+ ?(years|yrs|lbs|pounds)|lawful|chaotic|neutral (good|evil)|true neutral|worships?|deity)\b|\d'\s?\d+"/i,
     tellsApart: true,
-    missing: service => service.raw().name && service.raw().name !== 'New Character' ? undefined : 'give the character a name',
-    onSheet: service => {
+    missing: (service, said) => {
       const raw = service.raw();
-      return raw.name && raw.name !== 'New Character' ? `${raw.name}, ${raw.alignment}${raw.deity ? `, ${raw.deity}` : ''}` : undefined;
+      if (!raw.name || raw.name === 'New Character') return 'give the character a name';
+      return alignmentUnset(raw, said);
+    },
+    // the sheet's alignment is the player's only when it is the one they said: N is every new character's, picked or not
+    onSheet: (service, said) => {
+      const raw = service.raw();
+      if (!raw.name || raw.name === 'New Character' || alignmentUnset(raw, said)) return undefined;
+      return `${raw.name}, ${raw.alignment}${raw.deity ? `, ${raw.deity}` : ''}`;
     },
   },
   {
@@ -432,12 +462,15 @@ const FROM_SHEET = 'already on the sheet: ';
 // those the sheet already has, whose decisions are filled in from it
 const nextStep = (
   service: ApplyCharacterService, after: string, decisions: {[step: string]: string}, steps: CreationStep[] = CREATION_STEPS,
+  said?: string[],
 ): {step?: CreationStep, filled: {[step: string]: string}} => {
   const filled: {[step: string]: string} = {};
   const index = steps.findIndex(step => step.id === after);
   for (const step of steps.slice(index + 1)) {
     if (step.skip?.(service)) continue;
-    const onSheet = decisions[step.id] ? undefined : step.onSheet?.(service);
+    // (a step decided already, the gear the player confirmed, is gone past as well)
+    if (decisions[step.id]) continue;
+    const onSheet = step.onSheet?.(service, said);
     if (!onSheet) return {step, filled};
     filled[step.id] = FROM_SHEET + onSheet;
   }
@@ -508,7 +541,8 @@ const latestAnswers = (step: CreationStep, conversation: CreationConversation): 
 };
 
 // the player asking for suggestions ("suggest two traits") picked nothing yet, unless they leave it to the AI
-const ASKS_SUGGESTIONS = /\b(suggest(ions?)?|recommend(ations?)?|ideas?|options|what (do|would|should) (you|i)|any good)\b/i;
+// ("options" and "ideas" ask only as a question: "the race's favored class options ... I want that one" picked one)
+const ASKS_SUGGESTIONS = /\b(suggest(ions?)?|recommend(ations?)?|what (do|would|should) (you|i)|any good|(any|some|your|what are (my|the|some)|give me( some)?) (ideas?|options))\b/i;
 const LEAVES_IT = /\byou (pick|choose|decide)\b|\bsurprise me\b|\bup to you\b|\b(whatever|either|any) (you|is fine|works)\b|\bgo (with|for) (it|that|those|them|your|the)\b|\b(sounds|looks) (good|great|fine)\b|^\s*(yes|yep|sure|ok(ay)?)\b/i;
 export const asksForSuggestions = (message: string | undefined): boolean =>
   !!message && ASKS_SUGGESTIONS.test(message) && !LEAVES_IT.test(message);
@@ -523,8 +557,15 @@ const answered = (step: CreationStep, conversation: CreationConversation, quote:
     && !answersAnother(step, conversation, steps)) return true;
   // a race (or the name) the player gave in any message: its other choices came later (the +2 asked for since)
   if (step.tellsApart && step.answeredEarly && conversation.playerMessages?.some(m => step.answeredEarly!.test(m))) return true;
-  return latestAnswers(step, conversation) || answeredInWords(quote, conversation, step);
+  return latestAnswers(step, conversation) || answeredInWords(quote, conversation, step)
+    || (!step.answeredEarly && answeredThisTurn(quote, conversation));
 };
+
+// the AI quotes the player's message of this very turn: they answered the step the AI asked, whatever the step the app
+// had then (the gear listed while the app was still at the higher levels the AI had finished, and the purchase refused
+// as never answered). for a step whose answers have no shape (gear): one with a shape is held to it
+export const answeredThisTurn = (quote: unknown, conversation: CreationConversation): boolean =>
+  answeredInWords(quote, {...conversation, playerMessages: (conversation.playerMessages || []).slice(-1)});
 
 const notAnswered = (step: CreationStep, conversation?: CreationConversation): string => (asksForSuggestions(conversation?.playerMessages?.[conversation.playerMessages.length - 1])
   ? `nothing was changed: the player asked for suggestions for "${step.title}", they have not picked yet. Suggest, ask which they want and end your message: call no more tools.`
@@ -551,7 +592,7 @@ export const creationGate = (
   }
   const owners = steps.filter(s => s.tools.includes(tool));
   if (!owners.length || EDITS.includes(tool)) return undefined;
-  const held = heldChoice(tool, conversation, args);
+  const held = heldChoice(tool, conversation, args, service);
   if (held) return held;
   if (!step.tools.includes(tool)) {
     // a step completed already can be changed: the player answered it (and the check of the character asks for fixes)
@@ -613,7 +654,38 @@ const optionsSaid = (given: unknown): RegExp => {
   return words.length ? new RegExp(words.map(w => `\\b${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).join('|'), 'i') : /$^/;
 };
 
-const heldChoice = (tool: string, conversation: CreationConversation, args: {[name: string]: unknown}): string | undefined => {
+// the skills a change gives ranks that the player never named: a player asked for Perception and Climb and got Climb
+// and Ride, another's rank left over went to Knowledge (planes) unasked. a skill keeping the ranks it has, or set to
+// 0, is no pick; a player leaving it to the AI ("you pick") picked them all
+const skillsUnsaid = (args: {[name: string]: unknown}, conversation: CreationConversation, service?: ApplyCharacterService): string[] => {
+  let ranks: unknown = args['ranks'];
+  if (typeof ranks === 'string') { try { ranks = JSON.parse(ranks); } catch { return []; } }
+  if (!ranks || typeof ranks !== 'object') return [];
+  const said = (conversation.playerMessages || []).join(' \n ').toLowerCase();
+  if (LEAVES_IT.test(conversation.playerMessages?.[conversation.playerMessages.length - 1] || '')) return [];
+  const skills: any = service?.raw().skills || {};
+  return Object.entries(ranks as {[skill: string]: unknown}).filter(([name, value]) => {
+    const n = Number(value);
+    if (!(n > 0)) return false;
+    const family = /^\s*([a-z ]+?)\s*\((.+)\)\s*$/i.exec(name);
+    const key = (family ? family[1] : name).trim().toLowerCase();
+    const sub = family?.[2].trim().toLowerCase();
+    const subs: any[] = Object.entries(skills[key]?.subSkills || {}).map(([id, x]: [string, any]) => ({id, ...x}));
+    const had = sub ? subs.find(x => x.id.toLowerCase() === sub || String(x.name || '').toLowerCase() === sub)?.ranks : skills[key]?.ranks;
+    if (had === n) return false;
+    // a specialty by its own word ("religion", "caravan guard"), a skill by its name
+    return !new RegExp(`\\b${(sub || key).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'i').test(said);
+  }).map(([name]) => name);
+};
+
+const heldChoice = (tool: string, conversation: CreationConversation, args: {[name: string]: unknown}, service?: ApplyCharacterService): string | undefined => {
+  if (tool === 'set_skill_ranks') {
+    const unsaid = skillsUnsaid(args, conversation, service);
+    if (unsaid.length) {
+      return `nothing was changed: the player never named ${unsaid.join(', ')}. Set only the skills they asked for; when ranks are `
+        + 'left over, or they named more than there are, tell them and ask where the rest goes, then end your message';
+    }
+  }
   for (const choice of CHOICES) {
     if (choice.tool !== tool || args[choice.arg] === undefined || args[choice.arg] === '') continue;
     if (choice.when && !choice.when(args)) continue;
@@ -654,8 +726,13 @@ const SUGGESTED: {[step: string]: string[]} = {
 // the steps whose class levels take a favored class bonus, and the bonuses to offer for them: +1 hit point, +1 skill
 // rank and each race alternate, for the favored classes once they are set (a player was offered the race's alone)
 const FAVORED_STEPS = ['class', 'levels', 'level-class'];
+// before a class is taken, the class the creation's decisions name (the concept's "human fighter"): a human has 40
+// alternates, one a class, and the AI given all of them offered only the plain two
 const favoredChoicesToOffer = (raw: Character): string[] => {
-  const favored = raw.favoredClasses || [];
+  const said = Object.values(raw.creation?.decisions || {}).join(' ').toLowerCase();
+  const named = [...new Set((raw.race?.favoredClassOptions || []).map(o => o.class))]
+    .filter(c => new RegExp(`\\b${c.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(said));
+  const favored = (raw.favoredClasses || []).length ? raw.favoredClasses : named;
   const choices = favored.length ? favored.flatMap(name => favoredBonusChoices(raw, name).map(c => c.option ? `${name}: ${c.label}` : c.label)) : favoredBonusChoices(raw).map(c => c.label);
   return [...new Set(choices)].map(label => label === '+1 hit point' || label === '+1 skill rank' ? label : `${label} (other, favored_class_option)`);
 };
@@ -668,6 +745,16 @@ const stepView = (step: CreationStep, progress: CreationProgress, service?: Appl
   decidedSoFar: progress.decisions,
   // a step that takes class levels: every favored class bonus to offer, the plain two always among them
   ...(service && FAVORED_STEPS.includes(step.id) ? {favoredClassBonusChoices: favoredChoicesToOffer(service.raw())} : {}),
+  // the counts the step decides about, the app's: a fighter's player was told 12 ranks of 6 and 4 feats of 5
+  ...(service && ['skills', 'levels', 'level-skills'].includes(step.id) ? (() => {
+    const budget = skillRankBudget(service.applied());
+    return {skillRanks: `${budget.available} in all, ${budget.spent} spent, ${budget.available - budget.spent} to spend: tell the player these, never your own sum`};
+  })() : {}),
+  ...(service && ['feats', 'levels', 'level-feats'].includes(step.id)
+    ? {feats: `${availableFeats(service.applied())} in all (bonus feats counted), ${featsTaken(service.applied())} taken: tell the player these, never your own sum`} : {}),
+  // a feature giving more than one favored class (Multitalented): the player names each
+  ...(service && FAVORED_STEPS.includes(step.id) && Number(service.applied().favoredClassCount) > 1
+    ? {favoredClasses: `the character picks ${service.applied().favoredClassCount} favored classes: ask the player for each`} : {}),
   // a character's own creation: every step not done yet and what holds it open (the player may have done some by hand,
   // or opened another step on the creation bar)
   ...(!progress.script && service ? {creationLeft: creationLeft(creationState(service))} : {}),
@@ -751,7 +838,7 @@ export const completeCreationStep = (
   if (step.id === 'concept' && conversation.playerMessages && !conversation.playerMessages.some(m => SCORES_MADE.test(m))) {
     return {error: 'nothing was changed: the player has not said how the table makes ability scores. Ask it (a point buy and its points, or rolled), and whether it uses traits, then end your message'};
   }
-  const missing = step.missing?.(service);
+  const missing = step.missing?.(service, conversation.playerMessages);
   if (missing) return {error: `"${step.title}" is not done: ${missing}`};
   // what the step must leave on the sheet, checked by the app: fixed now, not found at the end. a level up is not held
   // by what was wrong before it
@@ -764,7 +851,7 @@ export const completeCreationStep = (
       problems: stepCheck.errors,
     };
   }
-  const {step: next, filled} = nextStep(service, step.id, progress.decisions, steps);
+  const {step: next, filled} = nextStep(service, step.id, progress.decisions, steps, conversation.playerMessages);
   // the end: the app checks the whole character first, and holds the creation open until every error is fixed
   const ending = !next || !!next.ends;
   // a character's own creation never ends here: the player ends it with the creation bar's Done, once every step is
@@ -847,16 +934,17 @@ export const completedBy = (
   const at = steps.indexOf(step);
   const later = steps.find((s, i) => i > at && s.tools.includes(tool));
   if (!step.tools.includes(tool) && later) {
-    const had = step.onSheet?.(service);
-    if (!had || step.missing?.(service)) return undefined;
+    // (going on to a later step leaves one the player confirms with what it has: the gear bought, the details asked)
+    const had = step.onSheet?.(service, conversation.playerMessages) ?? step.summary?.(service);
+    if (!had || step.missing?.(service, conversation.playerMessages)) return undefined;
     const gone = completeCreationStep(service, conversation, {step: step.id, decisions: `${had} (went on to ${later.title})`}, true);
     if (!gone.done) return undefined;
     const now = stepById(progressOf(service.raw())?.step ?? '', steps);
-    if (now !== later || !later.completesWith?.includes(tool) || later.missing?.(service)) return gone;
+    if (now !== later || !later.completesWith?.includes(tool) || later.missing?.(service, conversation.playerMessages)) return gone;
     const also = completeCreationStep(service, conversation, {step: later.id, decisions: done}, true);
     return also.done ? {...also, done: `${gone.done}; ${also.done}`} : gone;
   }
-  if (!step.completesWith?.includes(tool) || step.missing?.(service)) return undefined;
+  if (!step.completesWith?.includes(tool) || step.missing?.(service, conversation.playerMessages)) return undefined;
   const completed = completeCreationStep(service, conversation, {step: step.id, decisions: done, player_answer: args['player_answer']});
   return completed.done ? completed : undefined;
 };
@@ -900,8 +988,10 @@ export const filledSpread = (
 ): {scores: {[ability: string]: number}, note?: string} => {
   // the scores given are where it starts (the AI's spread: it asked dex 16 and raise dex, and the fill had reset dex to
   // 10 and given str every point), the ones to lower at 7
+  // (one to lower that the AI gave a score keeps it, and is lowered further only for points over: a druid's Cha 8 went
+  // to 7, its Wis to 17 for the points, and a point was left over; the player saw neither the spread the AI described)
   const scores = {...given};
-  lower.forEach(a => scores[a] = 7);
+  lower.filter(a => !set.includes(a)).forEach(a => scores[a] = 7);
   const kept = set.filter(a => !raise.includes(a) && !lower.includes(a));
   const rest = ABILITIES.filter(a => !set.includes(a) && !raise.includes(a) && !lower.includes(a));
   let left = budget - pointBuyTotal(scores);
@@ -927,7 +1017,7 @@ export const filledSpread = (
   // scores the player set stay
   for (let taken = true; left < 0 && taken;) {
     taken = false;
-    for (const a of [...[...rest].sort((x, y) => scores[y] - scores[x]), ...[...raise].reverse()]) {
+    for (const a of [...lower, ...[...rest].sort((x, y) => scores[y] - scores[x]), ...[...raise].reverse()]) {
       if (scores[a] > 7) {
         left += stepUp(scores[a] - 1);
         scores[a]--;

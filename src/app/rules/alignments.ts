@@ -85,3 +85,23 @@ export const allowsAlignment = (rule: string, alignment: string): boolean => {
   }
   return !understood;
 };
+
+// the alignment the player's words give, the last one said ("lawful neutral", "she's NG", "true neutral"): a bare
+// "neutral" says nothing (a neutral stance, "neutral good" cut short), so only the two-word names and codes count.
+// a fighter told "lawful neutral" in her concept ended her creation as N, the default no one picked
+const ALIGNMENT_WORDS: {[words: string]: Alignment} = {
+  'lawful good': 'LG', 'neutral good': 'NG', 'chaotic good': 'CG', 'lawful neutral': 'LN', 'true neutral': 'N',
+  'neutral neutral': 'N', 'chaotic neutral': 'CN', 'lawful evil': 'LE', 'neutral evil': 'NE', 'chaotic evil': 'CE',
+};
+export const alignmentSaid = (texts: string[]): Alignment | undefined => {
+  let said: Alignment | undefined;
+  for (const text of texts) {
+    const found = [...(text || '').matchAll(/\b(lawful|neutral|chaotic|true)[\s-]+(good|neutral|evil)\b|\b(LG|NG|CG|LN|CN|LE|NE|CE)\b/gi)];
+    for (const m of found) {
+      const code = m[3] && m[3] === m[3].toUpperCase() ? m[3] as Alignment : undefined;
+      const words = m[1] ? ALIGNMENT_WORDS[`${m[1]} ${m[2]}`.toLowerCase()] : undefined;
+      if (code || words) said = code ?? words;
+    }
+  }
+  return said;
+};

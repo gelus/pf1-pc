@@ -137,12 +137,17 @@ export const setCharacterDetails = (service: ApplyCharacterService, args: {[name
     const gold = Number(args['starting_gold']);
     const levels = service.raw().classLevels || [];
     if (!(gold >= 0)) return {error: 'starting_gold is the starting wealth in gp'};
-    if (!levels.length) return {error: 'the starting gold comes with the first class level: add it first'};
+    // before the first class level it has nowhere to go: the rest of the call is set (a concept's name and alignment
+    // were lost with the whole call refused for its gold, and never given again)
+    if (!levels.length) goldKept = 'starting_gold was left out: the starting gold comes with the first class level (add_class_level starting_gold)';
     // it is what the class level brings before anything is bought, the gold left is worked out from it: the AI wrote
     // the gold left in it, which spent the gear's cost twice
-    const kept = `the starting gold is set already (${levels[0].startingWealth} gp, before buying): starting_gold was left out, the gold left is worked out from it`;
+    const kept = `the starting gold is set already (${levels[0]?.startingWealth} gp, before buying): starting_gold was left out, the gold left is worked out from it`;
     // set already: the rest of the call is set, the gold left as it is
-    if (levels[0].startingWealth > 0) goldKept = kept;
+    // (while creating, before anything is bought, a rolled amount replaces the class's average: a library class's level
+    // comes with the average, and the player who rolled had no way to give theirs)
+    const bought = (service.raw().inventory || []).some(item => !!item.cost && purseToCopper(item.cost) > 0);
+    if (!levels.length) { /* told above */ } else if (levels[0].startingWealth > 0 && (bought || !service.raw().creation)) goldKept = kept;
     else {
       change['classLevels'] = levels.map((level, i) => i === 0 ? new ClassLevel({...level, startingWealth: gold}) : level);
       what.push(`starting gold ${gold} gp`);
@@ -304,7 +309,15 @@ export const setRace = (service: ApplyCharacterService, args: {[name: string]: u
   // a companion's creature (a cat, a wolf) has its own scores and often no language
   const creature = advancesWithMaster(service.raw());
   const unset = ['speed.land', 'size', ...(creature ? [] : ['languages'])].filter(path => !sets(features, path));
-  if (unset.length) problems.push(`the racial stats need ${unset.join(', ')} from its page, in its adjustments ({"speed.land": {"value": 30, "mode": "set"}, "size": {"value": 4, "mode": "set"}, "languages": "<its languages, comma separated>"})`);
+  // where they go, with the shape for what it is: a wolf companion was refused for its speed three times, its features
+  // being a list of its senses with no racial stats among them
+  if (unset.length) {
+    problems.push(`the racial stats need ${unset.join(', ')} from its page: the first feature is the racial stats, `
+      + (creature
+        ? `{"name": "${name} racial stats", "adjustments": {"speed.land": {"value": <its land speed>, "mode": "set"}, "size": {"value": <4 Medium, 3 Small, 5 Large>, "mode": "set"}, "ac": {"value": <its natural armor>, "type": "natural armor"}}}`
+        : `{"name": "${name} racial stats", "adjustments": {"<its ability modifiers>": ..., "speed.land": {"value": 30, "mode": "set"}, "size": {"value": 4, "mode": "set"}, "languages": "<its languages, comma separated>"}}`)
+      + ', then each trait');
+  }
   // every standard racial trait its page lists, or the alternate one replacing it (page-facts.ts)
   // a trait the page's list names that the AI says is not there (the reading garbled a name: "Manipulate Flame" for
   // Manipulative) is taken at its word and told, never made up to pass

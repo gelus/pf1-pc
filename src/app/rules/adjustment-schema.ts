@@ -174,6 +174,7 @@ export const characterFields: {[path: string]: FieldDoc} = {
   speedUnslowedByArmorAndLoad: {kind: 'boolean', description: 'medium and heavy armor and loads do not reduce the speed', example: '"speedUnslowedByArmorAndLoad": true (dwarf)'},
   carryingCapacityStrBonus: {kind: 'number', description: 'added to Str for carrying capacity only', example: '"carryingCapacityStrBonus": 8 (muleback cords)'},
   bonusFeats: {kind: 'number', description: 'feats on top of one per odd level', example: '"bonusFeats": 1 (human)'},
+  favoredClassCount: {kind: 'number', description: 'the favored classes the character picks, 1 unless a feature gives more', example: '"favoredClassCount": 1 (Multitalented: two favored classes)'},
   stylesAtOnce: {kind: 'number', description: 'the style feat stances the character can be in at once, 1 unless a feature adds to it', example: '"stylesAtOnce": 1 (Fuse Style: two at once)'},
   bonusSkillRanks: {kind: 'number', description: 'skill ranks on top of those of the class levels', example: '"bonusSkillRanks": "{level}" (human, Skilled)'},
   proficiencies: {kind: 'group', description: 'proficiencies.weapons (names, or simple and martial) and proficiencies.armor (light, medium, heavy, shield, tower shield)'},

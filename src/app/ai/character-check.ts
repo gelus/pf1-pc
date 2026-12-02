@@ -91,6 +91,18 @@ const blankFeatures = (kind: string, features: Feature[]): string[] => {
 export const linkedCompanionKinds = (raw: Pick<Character, 'companions'>): string[] =>
   (raw.companions || []).map(id => (ls.getItem('character-' + id) as Character | null)?.master?.kind).filter((k): k is NonNullable<typeof k> => !!k);
 
+// the favored classes a character picks: one, more with a feature giving another (a half-elf's Multitalented, Eclectic,
+// a bleachling gnome). a half-elf druid went with one, the second never asked. in the words the creation bar's
+// sub-step shows, so the error is its
+export const favoredClassesOwed = (raw: Pick<Character, 'favoredClasses'>, applied: Pick<Character, 'favoredClassCount'>): string[] => {
+  const count = Math.max(1, Math.floor(Number(applied.favoredClassCount) || 1));
+  const have = (raw.favoredClasses || []).length;
+  if (!have || have === count || count === 1) return [];
+  return have < count
+    ? [`the character has ${count} favored classes and ${have} picked: ask the player for ${count - have === 1 ? 'the other' : `${count - have} more`} (set_character_details favored_classes, every one)`]
+    : [`the character has ${count} favored classes, not ${have}: ask the player which to keep`];
+};
+
 const REQUIREMENTS: Requirement[] = [
   // ability scores
   {step: 'ability-scores', requires: 'all six base scores set, 3 to 18 before the race', check: ({raw}) => {
@@ -143,6 +155,8 @@ const REQUIREMENTS: Requirement[] = [
   {step: 'class', requires: 'its weapon and armor proficiencies', check: ({levels, applied}) =>
     !levels[0] || (applied.proficiencies?.weapons || []).length ? []
       : [`${levels[0].name} gives no weapon proficiencies (every class has some: its page's "Weapon and Armor Proficiency")`]},
+  {step: 'class', requires: 'as many favored classes as its features give', check: ({raw, levels, applied}) =>
+    levels[0] ? favoredClassesOwed(raw, applied) : []},
   {step: 'class', requires: 'a favored class, and the favored class bonus the player picked (+1 hp or +1 skill rank)', check: ({raw, levels}) => {
     const first = levels[0];
     if (!first) return [];

@@ -15,6 +15,7 @@ export const fairPrice = (
   return {cost};
 };
 
+export const isOutfit = (name: string): boolean => OUTFIT.test(name || '');
 export const hasOutfit = (inventory: {name?: string, slot?: string}[] = []): boolean =>
   inventory.some(item => OUTFIT.test(item.name || ''));
 

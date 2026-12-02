@@ -115,6 +115,15 @@ describe('AiChatService', () => {
     expect(JSON.parse(chat.exportLog()).trace).toEqual([]);
   });
 
+  it('sends the AI back once when it ends a turn over a refused change without saying so', async () => {
+    // a saved log: "Hilde is set as an oracle" over a refused add_class_level
+    setUp([{text: '', toolCalls: [{name: 'add_condition', args: {name: 'sleepy'}}]}, {text: 'Done, you are sleepy now.', toolCalls: []},
+      {text: 'Sorry: there is no condition by that name.', toolCalls: []}]);
+    await chat.send('I am sleepy');
+    expect((provider!.sent[2] as any).text).toContain('these changes were refused');
+    expect(chat.messages().at(-1)!.text).toBe('Sorry: there is no condition by that name.');
+  });
+
   it('stops the lookups of a turn once one to suggest from is held', async () => {
     const lookup = (name: string): AiTurn => ({text: '', toolCalls: [{name: 'look_up_rules', args: {name, kind: 'feat'}}]});
     setUp([lookup('Power Attack'), lookup('Cleave'), {text: 'Power Attack or Cleave?', toolCalls: []}]);

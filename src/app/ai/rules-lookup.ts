@@ -143,7 +143,7 @@ export interface LookupResult {
 // the facts of a class page, read apart from the notes in a fixed form the app checks the AI's class level against
 // (an oracle went in with martial weapons and 75 gp of the page's 105): what the AI wrote is held against a reading
 // of its own, not against the AI's memory
-export const CLASS_FACTS = ['hit die', 'skill ranks', 'starting wealth', 'class skills', 'weapon proficiencies', 'armor proficiencies', 'alignment', 'requirements'];
+export const CLASS_FACTS = ['hit die', 'skill ranks', 'starting wealth', 'class skills', 'weapon proficiencies', 'armor proficiencies', 'alignment', 'requirements', 'spellcasting'];
 // a race page's standard racial traits (a gnome's Weapon Familiarity went missing), a feat page's prerequisites (an
 // Extra Revelation the AI said needed 7th level)
 // and its alternate racial traits with the standard ones each replaces, which the AI's alternate trait is held to
@@ -160,7 +160,8 @@ const FACTS_ASKED: {[kind in PageKind]: string} = {
     `${CLASS_FACTS.map(fact => `"FACT: ${fact} = ..."`).join(', ')}`,
     '(hit die as "d8", skill ranks as the number before "+ Int modifier", starting wealth as its dice ("3d6 x 10 gp"),',
     'class skills and proficiencies as comma-separated lists, requirements as a prestige class lists them to enter it',
-    '("Alignment: any evil. Skills: Stealth 5 ranks. Feats: Dodge. Spells: able to cast 2nd-level arcane spells"), "none" for none).'].join(' '),
+    '("Alignment: any evil. Skills: Stealth 5 ranks. Feats: Dodge. Spells: able to cast 2nd-level arcane spells"), spellcasting as',
+    'what its Spells section says ("divine, spontaneous, Charisma", "arcane, prepared, Intelligence, from 4th level"), "none" for none).'].join(' '),
   race: 'Then, for a race page, a line of its own: "FACT: racial traits = ..." with the names of its standard racial '
     + 'traits (not its alternate ones), comma separated, as the page heads them, and a line "FACT: alternate racial '
     + 'traits = ..." with each alternate racial trait the page gives and the standard traits it replaces, as '

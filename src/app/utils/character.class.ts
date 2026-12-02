@@ -155,6 +155,8 @@ export class Character {
   advancementTrack: AdvancementTrack = 'medium';
   // the classes whose levels give the favored class bonus (ClassLevel.favoredClassBonus)
   favoredClasses: string[] = [];
+  // how many favored classes it picks: one, more with a feature giving another (a half-elf's Multitalented, Eclectic)
+  favoredClassCount: number = 1;
   // feats on top of the one every odd character level gives (the human racial feat, fighter bonus feats, ...)
   bonusFeats: number = 0;
   // the style feat stances it can be in at once (Feature.style): one, more with a master of many styles' Fuse Style

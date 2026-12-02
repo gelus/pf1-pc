@@ -153,10 +153,42 @@ const writtenFormulas = (feature: Feature, className: string): string[] => {
 // the bab and saves a class level gives (its class's own, at that level of it), held against the class table's row
 // for that level: a progression the AI picked wrong shows here, with the one that fits
 const PROGRESSIONS: BabProgression[] = ['full', 'threeQuarters', 'half'];
-const tableRowProblems = (entry: ClassLevel, value: unknown): {problems: string[], notes: string[]} => {
+// a list of rows is the table from 1st level on, each row held to its own level: a 1st row's +0 is three quarters'
+// and half's alike (an oracle went in as half), so a class the app has no preset for gives rows until one tells
+const tableRowProblems = (entry: ClassLevel, value: unknown, newClass = false): {problems: string[], notes: string[]} => {
   const read = parseJsonArg(value, 'table_row');
+  if (Array.isArray(read.value)) {
+    const rows = read.value as unknown[];
+    if (!rows.length) return {problems: ['table_row is the class table\'s rows from its 1st level: [{"bab": 0, "fort": 2, "ref": 0, "will": 2}, ...]'], notes: []};
+    const problems: string[] = [];
+    const notes: string[] = [];
+    const babs = rows.map(row => Number(String((row as {bab?: unknown})?.bab ?? '').replace(/^\+/, '').split('/')[0]));
+    // the progression every row's bab fits
+    const fits = PROGRESSIONS.filter(p => babs.every((bab, i) => !Number.isFinite(bab) || babFor(p, i + 1) === bab));
+    if (fits.length === 1 && fits[0] !== entry.babProgression) {
+      notes.push(`bab is "${fits[0]}", not "${entry.babProgression}": the class table gives +${babs.join(', +')} from level 1`);
+      entry.babProgression = fits[0];
+    } else if (!fits.length) problems.push(`bab: the class table's rows give +${babs.join(', +')} from level 1, which no progression gives: read the rows again`);
+    else if (fits.length > 1) problems.push(`bab: +${babs.join(', +')} from level 1 is ${fits.map(f => `"${f}"`).join(' or ')}: give rows to the 4th level`);
+    // each row's saves at its level, with the progression the rows settled
+    rows.forEach((row, i) => {
+      const {bab, ...saves} = (row && typeof row === 'object' ? row : {}) as {[key: string]: unknown};
+      const at = new ClassLevel({...entry, level: i + 1});
+      const held = tableRowProblems(at, JSON.stringify(saves));
+      problems.push(...held.problems);
+      notes.push(...held.notes.filter(note => !notes.includes(note)));
+      entry.goodSaves = at.goodSaves;
+    });
+    return {problems: [...new Set(problems)], notes};
+  }
   const row = read.value && typeof read.value === 'object' ? read.value as {[key: string]: unknown} : undefined;
   if (read.error || !row) return {problems: [`table_row is the class table's row for level ${entry.level}: {"bab": 1, "fort": 2, "ref": 2, "will": 0}`], notes: []};
+  if (newClass) {
+    const bab = Number(String(row['bab'] ?? '').replace(/^\+/, '').split('/')[0]);
+    if (Number.isFinite(bab) && PROGRESSIONS.filter(p => babFor(p, entry.level) === bab).length > 1) {
+      return {problems: [`table_row: +${bab} at level ${entry.level} is both three quarters' and half's base attack bonus: give the class table's rows from its 1st to its 4th level, a list [{"bab": 0, "fort": 2, "ref": 0, "will": 2}, {"bab": 1, ...}, ...], as the table lists them`], notes: []};
+    }
+  }
   const number = (key: string): number | undefined => {
     const n = Number(String(row[key] ?? row[key.toUpperCase()] ?? '').replace(/^\+/, '').split('/')[0]);
     return Number.isFinite(n) && String(row[key] ?? row[key.toUpperCase()] ?? '').trim() !== '' ? n : undefined;
@@ -317,13 +349,14 @@ export const addClassLevel = (
       // the class's first level brings its proficiencies (a slayer went without any)
       ...(proficiencies ? [] : ['weapon_proficiencies and armor_proficiencies (its page\'s "Weapon and Armor Proficiency": "simple, martial" and "light, medium, shield", "none" for none)']),
       // its table's row, which its bab and saves must give (a slayer's full bab went in as three quarters)
-      ...(args['table_row'] !== undefined && args['table_row'] !== '' ? [] : ['table_row (the class table\'s 1st row: {"bab": 1, "fort": 2, "ref": 2, "will": 0})']),
+      ...(args['table_row'] !== undefined && args['table_row'] !== '' ? [] : ['table_row (the class table\'s 1st row: {"bab": 1, "fort": 2, "ref": 2, "will": 0}; when its bab is +0, its rows to the 4th level as a list)']),
     ];
     // what was given, held against the facts its page was read to give (page-facts.ts)
     early.push(...pageFactProblems(pageFactsFor(text(args['source_url']), className), {
       hitDie: [6, 8, 10, 12].includes(hitDie) ? hitDie : undefined, skillRanks: skillRanks > 0 ? skillRanks : undefined,
       startingGold: newCharacterLevel === 1 && startingGold > 0 ? startingGold : undefined,
       classSkills: classSkills.length ? classSkills : undefined, proficiencies,
+      casts: args['spellcasting'] !== undefined && args['spellcasting'] !== '' && args['spellcasting'] !== null && lower(args['spellcasting']) !== 'none',
     }));
     // told with every other problem of the call, the level checked as far as it goes without them
     if (missing.length) early.push(`${className} is not a core class the app knows (${CLASS_PRESETS.map(p => p.name).join(', ')}): from its class page give ${missing.join(', ')}`);
@@ -484,7 +517,8 @@ export const addClassLevel = (
   }
   // the class table's row the AI read, against the bab and saves this level gives
   if (args['table_row'] !== undefined && args['table_row'] !== '') {
-    const row = tableRowProblems(entry, args['table_row']);
+    // a class without a preset or a library entry, at its own first level: the rows it gives settle its progression
+    const row = tableRowProblems(entry, args['table_row'], !library && !preset && !ofClass.length);
     problems.push(...row.problems);
     notes.push(...row.notes);
   }
@@ -600,6 +634,7 @@ export const addClassLevel = (
 
   const before = service.applied();
   const was = {hp: before.hp, bab: before.bab, fort: before.saves.fort, ref: before.saves.ref, will: before.saves.will};
+  const givenGold = Number(args['starting_gold']) || 0;
   const label = `level ${newCharacterLevel}: ${entry.name} ${entry.level}`;
   return service.labelled(label, () => {
     service.update({
@@ -619,6 +654,9 @@ export const addClassLevel = (
       ...(notes.length ? {notes} : {}),
       ...(byLevel.length ? {byLevel, checkByLevel: 'the app wrote these from your tables: check each against the class table, and fix a wrong one with edit_feature grows'} : {}),
       now: {hp: `${was.hp} -> ${after.hp}`, bab: `${was.bab} -> ${after.bab}`, saves: `fort ${was.fort} -> ${after.saves.fort}, ref ${was.ref} -> ${after.saves.ref}, will ${was.will} -> ${after.saves.will}`},
+      // the gold the level brings, as it is on the sheet: the AI told a druid's player 75 gp of a level that gave 70
+      ...(newCharacterLevel === 1 && entry.startingWealth > 0 ? {startingGold: `${entry.startingWealth} gp${givenGold > 0 && givenGold !== entry.startingWealth
+        ? ` (the class's, not the ${givenGold} gp given: tell the player ${entry.startingWealth} gp, and set a rolled amount they give with set_character_details starting_gold)` : ''}`} : {}),
       ...(features.length ? {classFeatures: features.map(f => `${f.name}: ${describeAdjustments(f.adjustments) || 'description only'}`)} : {}),
       ...(entry.spellcasting ? {spells: casterNow(service, entry.spellcasting.origin)} : {}),
       stillToDo: [
@@ -676,7 +714,16 @@ export const setSkillRanks = (service: ApplyCharacterService, args: {[name: stri
   }
   const budget = skillRankBudget(copy);
   if (budget.spent > budget.available) {
-    return {error: `that spends ${budget.spent} ranks of the ${budget.available} the character has, ${budget.spent - budget.available} too many`};
+    // the ranks other skills keep count too: set_skill_ranks sets the skills named, the rest stay (Ride's 3 ranks stayed
+    // under Climb and Perception, and the AI never saw why it was over)
+    const named = new Set(changes.map(c => `${c.key}/${c.sub ?? ''}`));
+    const kept = Object.entries(service.raw().skills || {}).flatMap(([key, skill]: [string, any]) => [
+      ...(skill?.ranks > 0 && !named.has(`${key}/`) ? [`${key} ${skill.ranks}`] : []),
+      ...Object.entries(skill?.subSkills || {}).filter(([sub, s]: [string, any]) => s?.ranks > 0 && !named.has(`${key}/${sub}`))
+        .map(([sub, s]: [string, any]) => `${key} (${sub}) ${s.ranks}`),
+    ]);
+    return {error: `that spends ${budget.spent} ranks of the ${budget.available} the character has, ${budget.spent - budget.available} too many`
+      + (kept.length ? `: the skills not named keep their ranks (${kept.join(', ')}), give one 0 to move its ranks` : '')};
   }
 
   return service.labelled(`skill ranks: ${changes.map(c => `${c.name} ${c.ranks}`).join(', ')}`, () => {

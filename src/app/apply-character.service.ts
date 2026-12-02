@@ -77,6 +77,9 @@ export interface AdjustmentMapEntry {
   variant?: string;
   // only present for adjustments that do not add, see AdjustmentMode
   mode?: Exclude<AdjustmentMode, 'add'>;
+  // a cap of what the character carries (its load's max Dex and armor check penalty): a raise lifts the cap of its
+  // armor, never the load's (a fighter's armor training gave Max Dex +4 under a medium load's +3)
+  load?: boolean;
 }
 
 export interface VariantEntryView {
@@ -753,6 +756,7 @@ export class ApplyCharacterService {
     appliedChar.favoredClasses ??= [];
     appliedChar.bonusFeats ??= 0;
     appliedChar.stylesAtOnce ??= 1;
+    appliedChar.favoredClassCount ??= 1;
     appliedChar.bonusSkillRanks ??= 0;
     appliedChar.proficiencies = {
       weapons: [...(appliedChar.proficiencies?.weapons || [])],
@@ -1181,7 +1185,9 @@ export class ApplyCharacterService {
       return true;
     }
     const sense = /^senses\.(.+)$/.exec(entry.adjusting);
-    if (!sense || entry.mode) return false;
+    // a sense set or floored at a range is one more source of it: the longest range counts (an oracle's darkvision 60
+    // written with "set" was added to its dwarf's 60, and it saw 120 ft.). a cap still caps
+    if (!sense || (entry.mode && entry.mode !== 'set' && entry.mode !== 'max')) return false;
     const range = Number(evaluateVal(entry.value, char)) || 0;
     char.senses = sensesOf(char.senses);
     char.senses[sense[1]] = Math.max(char.senses[sense[1]] ?? 0, range);
@@ -1358,13 +1364,16 @@ export class ApplyCharacterService {
         const bounds = valued.filter(({entry}) => entry.mode === mode);
         if (!bounds.length) continue;
         // a cap is raised by every raise on the value (armor training on the max Dex its armor allows)
+        // (a load's cap is not raised: armor training lifts its armor's, the load's stays)
         const raises = mode === 'min' ? valued.filter(({entry}) => entry.mode === 'raise') : [];
-        raises.forEach(({entry}) => entry.overwritten = false);
-        const cap = pick(...bounds.map(({value}) => value));
-        const boundValue = cap + raises.reduce((sum, {value}) => sum + value, 0);
+        const raised = raises.reduce((sum, {value}) => sum + value, 0);
+        const lifted = bounds.map(({entry, value}) => ({entry, value: entry.load ? value : value + raised}));
+        const boundValue = pick(...lifted.map(({value}) => value));
+        const binding = lifted.find(({value}) => value === boundValue)!;
+        if (!binding.entry.load) raises.forEach(({entry}) => entry.overwritten = false);
         if (current === undefined || binds(current, boundValue)) {
           current = boundValue;
-          bounds.find(({value}) => value === cap)!.entry.overwritten = false;
+          binding.entry.overwritten = false;
         }
       }
 
@@ -1764,6 +1773,7 @@ export class ApplyCharacterService {
         type: isWrapper ? (rawAdj.type || '') : '',
         overwritten: false,
         ...(mode ? {mode} : {}),
+        ...(mode === 'min' || mode === 'max' ? {load: true} : {}),
       });
     }
     // the sets have already been resolved, a set of the load is resolved right away

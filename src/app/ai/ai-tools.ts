@@ -9,6 +9,7 @@ import {RETRAIN_KINDS, RETRAINING_RULES_URL} from '../rules/retraining';
 import {removeLastClassLevel} from '../retraining';
 import {ARCHETYPE_FORM} from './archetypes';
 import {ApplyCharacterService} from '../apply-character.service';
+import {ActionResult} from './play-actions';
 import {adjustmentReference} from '../rules/adjustment-reference';
 import {AiProvider, AiToolDeclaration} from './ai-provider';
 import {basedOnKinds, createFeature, createItem, createItems, featureLists, itemTypes, slots} from './builders';
@@ -308,19 +309,18 @@ export const aiTools: AiTool[] = [
       // the chat stopped twice): past the budget, the AI is told how to find a rule by what it does
       const turn = conversation?.playerTurns ?? -1;
       if (lookupBudget.turn !== turn) Object.assign(lookupBudget, {turn, calls: 0});
-      if (++lookupBudget.calls > LOOKUPS_A_TURN) {
-        return {error: `${LOOKUPS_A_TURN} lookups this turn already: stop guessing names. To find a rule by what it does `
-          + '(a trait that raises AC), read its list page once with focus, a link a lookup gave ("Combat Traits": '
-          + 'https://aonprd.com/Traits.aspx?Type=Combat, focus "traits that give a bonus to AC"), or ask the player '
-          + 'which they want. Build what you have read now'};
-      }
+      const overBudget = {error: `${LOOKUPS_A_TURN} lookups this turn already: stop guessing names. To find a rule by what it does `
+        + '(a trait that raises AC), read its list page once with focus, a link a lookup gave ("Combat Traits": '
+        + 'https://aonprd.com/Traits.aspx?Type=Combat, focus "traits that give a bonus to AC"), search_library by its tags, or ask the player '
+        + 'which they want. Build what you have read now'};
       // several names read at once, the pages of each in parallel: one round of the chat for all of them
       const names = (Array.isArray(args['names']) ? args['names'].map(String) : String(args['names'] ?? '').split(','))
         .map(n => n.trim()).filter(Boolean);
-      // a rule the library has is answered from it: its entry is the authority, and no page is read
+      // a rule the library has is answered from it: its entry is the authority, and no page is read. only a page read
+      // counts against the turn's lookups (a fighter's gear, each piece the library's, used them up one item at a time)
       const kind = ruleKinds.includes(args['kind'] as RuleKind) ? args['kind'] as RuleKind : undefined;
       const read = async (name: string) => (!text(args['url']) && name ? await libraryAnswer(library ?? defaultLibrary, name, kind) : undefined)
-        ?? lookUpRule(provider, {...args, name});
+        ?? (++lookupBudget.calls > LOOKUPS_A_TURN ? overBudget : lookUpRule(provider, {...args, name}));
       if (names.length < 2) return read(names[0] ?? text(args['name']));
       const results = await Promise.all(names.slice(0, 10).map(async name => ({name, ...(await read(name))})));
       return {results, ...(names.length > 10 ? {note: 'only the first 10 were read'} : {})};
@@ -337,6 +337,7 @@ export const aiTools: AiTool[] = [
       type: 'object',
       properties: {
         text: {type: 'string', description: 'words of its name, or of its tags and facts'},
+        names: {type: 'string', description: 'several names to find at once, comma separated ("longsword, chain shirt, backpack"): one call for a whole kit'},
         kind: {type: 'string', enum: [...LIBRARY_KINDS]},
         tags: {type: 'string', description: 'tags it must all have, comma separated ("AC, Situational")'},
         facts: {type: 'string', description: 'a JSON object of facts it must hold, {"race": "Gnome", "replaces": "Obsessive"}'},
@@ -414,7 +415,10 @@ export const aiTools: AiTool[] = [
     changes: true,
     label: args => `building ${text(args['name']) || text(args['library_id']) || 'a feature'}`,
     run: async (args, {character, library}) => {
-      if (!text(args['library_id'])) return createFeature(character, args);
+      if (!text(args['library_id'])) {
+        const held = await namedRuleHeld(character, library ?? defaultLibrary, args);
+        return held ?? createFeature(character, args);
+      }
       // the same as the player's library picker, refused while a feat's prerequisites are unmet or a pick is left
       return takeFeature(character, library ?? defaultLibrary,
         {entryId: text(args['library_id']), list: (text(args['list']) || undefined) as FeatureList | undefined, picks: args['choices'] as Picks},
@@ -441,7 +445,7 @@ export const aiTools: AiTool[] = [
         add_ons: {type: 'string', description: 'armor or a shield: its add-ons, comma separated (armor spikes); one enchanted as a weapon of its own is a JSON list, [{"name": "armor spikes", "enhancement": 1, "abilities": "bane"}] (a bane\'s foe in choices)'},
         grade: {type: 'string', description: 'a graded item\'s grade, as get_library_entry lists them'},
         choices: {type: 'string', description: 'a JSON object of the picks its parts leave, by their ids ({"foe": "undead"} for a bane)'},
-        quantity: {type: 'integer'},
+        quantity: {type: 'integer', description: 'how many: of an entry sold by the bundle (Arrows (20)), how many bundles, the pieces counted by the app'},
         sized_for: {type: 'string', description: 'a weapon or armor made for another size than the character\'s (Medium for a halfling with a Medium sword)'},
         where: {type: 'string', description: '"equipped", a container\'s or place\'s name (Backpack, The Inn), or left out for on the character'},
       },
@@ -534,7 +538,7 @@ export const aiTools: AiTool[] = [
     },
     changes: true,
     label: args => `building ${text(args['name']) || 'an item'}`,
-    run: (args, {character}) => createItem(character, args),
+    run: async (args, {character, library}) => await itemsInLibrary(library ?? defaultLibrary, [text(args['name'])]) ?? createItem(character, args),
   },
   {
     name: 'craft_item',
@@ -768,7 +772,11 @@ export const aiTools: AiTool[] = [
     },
     changes: true,
     label: args => `adding ${(() => { try { return JSON.parse(String(args['items'])).length; } catch { return 'the'; } })()} items`,
-    run: (args, {character}) => createItems(character, args),
+    run: async (args, {character, library}) => {
+      let names: string[] = [];
+      try { names = (JSON.parse(String(args['items'])) as {name?: unknown}[]).map(item => text(item?.name)); } catch { /* createItems tells */ }
+      return await itemsInLibrary(library ?? defaultLibrary, names) ?? createItems(character, args);
+    },
   },
   {
     name: 'set_character_details',
@@ -1025,7 +1033,7 @@ export const aiTools: AiTool[] = [
         weapon_proficiencies: {type: 'string', description: 'not a core class, its first level: the weapons of its "Weapon and Armor Proficiency" ("simple, martial"; "simple, hand crossbow, rapier"; "none")'},
         armor_proficiencies: {type: 'string', description: 'not a core class, its first level: the armor and shields ("light, medium, shield"; "none")'},
         alignment: {type: 'string', description: 'not a core class, its first level: the alignments its page allows ("any", "any lawful", "any nonlawful", "lawful good", "any neutral")'},
-        table_row: {type: 'string', description: 'the class table\'s row for this level as it lists it, a JSON object {"bab": 1, "fort": 2, "ref": 2, "will": 0} (needed for a class without a preset): its bab and saves are checked against it'},
+        table_row: {type: 'string', description: 'the class table\'s row for this level as it lists it, a JSON object {"bab": 1, "fort": 2, "ref": 2, "will": 0} (needed for a class without a preset): its bab and saves are checked against it. A new class whose 1st row has bab +0 gives its rows from the 1st to the 4th level, a list [{...}, {...}, ...]'},
         spellcasting: {type: 'string', description: 'a class that casts and has no preset (not a core class), its first level: how it casts, from its page, a JSON object: {"ability": "cha", "type": "spontaneous", "magic": "divine", "table": "sorcerer"} when its spells per day and known are a core class\'s (bard, cleric, druid, paladin, ranger, sorcerer, wizard; an oracle\'s are the sorcerer\'s, a witch\'s the wizard\'s), else its own table\'s rows by class level, every level: "spells_per_day": {"1": ["-", 1], "2": ["-", 2], ...} (each row its spell levels from 0, "-" for none) and "spells_known" the same for a class that counts what it knows. Also "caster_level_offset" (-3 for a paladin\'s), "extra_slot" ("domain" or "school")'},
         school: {type: 'string', description: 'a class that specializes in a school (a wizard), its first level: the school the player picked, or "universalist"'},
         opposition_schools: {type: 'string', description: 'with school: the two schools the player gave up, "enchantment, necromancy"'},
@@ -1213,12 +1221,39 @@ export const aiTools: AiTool[] = [
   },
 ];
 
+// what the library holds is taken from it, never written again by hand: scale mail written as +4 AC beside the library's
+// +5. a name the library has as an item refuses the call, with the entries to take instead
+const itemsInLibrary = async (library: LibraryService, names: string[]): Promise<ActionResult | undefined> => {
+  const found: string[] = [];
+  for (const name of names.filter(Boolean)) {
+    const entry = await library.find(name, 'item');
+    if (entry) found.push(`${name} (take_item "${entry.id}")`);
+  }
+  return found.length ? {error: `nothing was added: the library has ${found.join(', ')}: take ${found.length > 1 ? 'them' : 'it'} with take_item, and write by hand only what it lacks`} : undefined;
+};
+
+// a feat, trait or drawback is a rule of a book: the library's, or one looked up. while creating, one from the AI's
+// memory alone is refused (a "Temple Foundling" trait no book has was taken), and one of the library's is taken from it;
+// a rule of the player's own table is "player description", their words quoted
+const namedRuleHeld = async (character: ApplyCharacterService, library: LibraryService, args: {[name: string]: unknown}): Promise<ActionResult | undefined> => {
+  const list = text(args['list']);
+  if (!['feats', 'traits', 'drawbacks'].includes(list)) return undefined;
+  const name = text(args['name']);
+  const kind = list === 'feats' ? 'feat' : 'trait';
+  const entry = name ? await library.find(name, kind) : undefined;
+  if (entry) return {error: `nothing was added: the library has ${entry.name}: create_feature library_id "${entry.id}" (with its choices)`};
+  if (character.raw().creation && text(args['based_on']) === 'own knowledge') {
+    return {error: `nothing was added: ${name || 'it'} is in no library entry and was not looked up. Look it up (look_up_rules) and give based_on "looked up" with its page, or, if the player made it up for their table, "player description" with player_answer quoting them. A rule no page has is not taken`};
+  }
+  return undefined;
+};
+
 // while creating, a change is refused until the player answered its step: an answer they gave before it was asked
 // counts when the AI quotes it (creationGate). every tool a step makes its changes with takes it
 const GATED_TOOLS = new Set([...CREATION_STEPS.flatMap(step => step.tools), 'complete_creation_step']);
 const PLAYER_ANSWER = {
   type: 'string' as const,
-  description: 'while creating: the player\'s own words answering this, when they gave them before the step was asked',
+  description: 'while creating: the player\'s own words answering this, quoted: from their latest message, or an earlier one when they gave them before the step was asked. Every change the player asked for carries it',
 };
 for (const tool of aiTools) {
   if (GATED_TOOLS.has(tool.name) && tool.parameters) {

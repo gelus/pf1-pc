@@ -124,10 +124,12 @@ def default_example(item, data):
         if data['grades'][g].get('price') is not None: example['price'] = data['grades'][g]['price']
     else:
         name = item['name']
+        # a bundle (arrows (20)) is taken by the bundle, its pieces named without the count and priced as the bundle
+        per = (data.get('weapon') or {}).get('bundle') or 1
+        if per > 1: name = re.sub(r'\s*\(\d+\)\s*$', '', name)
         example['name'] = name[0].upper() + name[1:].lower() if category in ('weapon', 'armor', 'shield') else name
         if data.get('price') is not None:
-            per = (data.get('weapon') or {}).get('bundle') or 1
-            example['price'] = round(data['price'] / per, 2)
+            example['price'] = data['price']
     return example
 
 
@@ -141,6 +143,11 @@ for item in items:
         if os.path.exists(stale) and json.load(open(stale)).get('source', {}).get('book') == book: os.remove(stale)
         skipped += 1; continue
     src = book_of(item)
+    # a name of its own, when the page's says too little to tell what it is (the shield table's "Light wooden" is a
+    # light wooden shield): the page's name is kept as an alias, so a lookup by it still finds the entry
+    if a.get('name') and a['name'] != item['name']:
+        a = {**a, 'aliases': [item['name']] + [x for x in a.get('aliases', []) if x.lower() != a['name'].lower()]}
+        item = {**item, 'name': a['name']}
     data = merge(read_data(item), a.get('data', {}))
     default_feature(item, data)
     # an authored feature's spell-like abilities ("sla": {"spells": [{"name": "Charm Monster", "uses": 3}], "ability":

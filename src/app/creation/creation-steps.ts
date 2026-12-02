@@ -1,10 +1,10 @@
 import {ApplyCharacterService} from '../apply-character.service';
 import {CREATION_STEPS, CreationStep} from '../ai/creation-script';
-import {checkCreationStep, linkedCompanionKinds} from '../ai/character-check';
+import {checkCreationStep, favoredClassesOwed, linkedCompanionKinds} from '../ai/character-check';
 import {Character} from '../utils/character.class';
 import {Feature, LibraryPick} from '../interfaces/character.interface';
 import {ClassLevel, featureKey} from '../utils/classlevel.class';
-import {chosenOption, classSpellcastingOf, grantedCompanions, owedChoiceText, owedChoices, unlinkedCompanions} from '../rules/feature-choices';
+import {aKind, chosenOption, classSpellcastingOf, grantedCompanions, owedChoiceText, owedChoices, unlinkedCompanions} from '../rules/feature-choices';
 import {pickProblemsOf} from '../rules/picks';
 import {classOptionCounts, classOptionProblems} from '../rules/class-options';
 
@@ -29,7 +29,11 @@ export interface CreationSubstep {
   pick?: {kind: 'library', featureId: string, choice: LibraryPick}
     | {kind: 'feature', feature: string, level: number, options: string[]}
     // a favored class level's bonus: its character level, and the bonuses it may take
-    | {kind: 'favored', level: number, options: FavoredBonusChoice[]};
+    | {kind: 'favored', level: number, options: FavoredBonusChoice[]}
+    // a companion a pick gives: its name, then made and linked as the AI's create_companion makes it
+    | {kind: 'companion', companionKind: string}
+    // the favored classes past the first a feature gives (Multitalented): a class, added to them
+    | {kind: 'favoredClass', picked: string[]};
 }
 
 // a favored class bonus a level may take: +1 hit point and +1 skill rank always, and the race's alternate bonuses for
@@ -65,6 +69,8 @@ export interface CreationStepState {
   confirmed: boolean;
   // nothing holds it open but the player's word: the sheet shows nothing of it (a concept, no traits taken)
   confirmable: boolean;
+  // what the confirmation would say, from the sheet (the gear bought so far)
+  summary?: string;
   // what holds it open: the checks' errors (those of its sub-steps are under them), and the step's own missing note
   owed: string[];
   warnings: string[];
@@ -209,6 +215,18 @@ const libraryChoiceSubsteps = (features: (Feature | undefined)[]): CreationSubst
     pick: {kind: 'library' as const, featureId: feature!.id!, choice},
   })));
 
+// the favored classes a feature gives past the first (a half-elf's Multitalented): picked, or still owed
+const favoredClassSubsteps = (raw: Character, applied: Character): CreationSubstep[] => {
+  const count = Math.max(1, Math.floor(Number(applied.favoredClassCount) || 1));
+  if (count === 1 || !(raw.classLevels || []).length) return [];
+  const picked = raw.favoredClasses || [];
+  const owed = favoredClassesOwed(raw, applied);
+  return [{
+    id: 'favored-classes', title: `Favored classes (${count})`, done: !owed.length, ...(picked.length ? {value: picked.join(', ')} : {}),
+    owed, ...(picked.length < count ? {pick: {kind: 'favoredClass' as const, picked}} : {}),
+  }];
+};
+
 // a companion a pick gives: made and linked, or still owed
 const companionSubsteps = (raw: Character): CreationSubstep[] => {
   const unlinked = unlinkedCompanions(raw, linkedCompanionKinds(raw));
@@ -216,7 +234,8 @@ const companionSubsteps = (raw: Character): CreationSubstep[] => {
     const owed = unlinked.includes(granted);
     return {
       id: `companion:${i}:${lower(granted.kind)}`, title: `${granted.className}'s ${granted.kind}`, done: !owed,
-      owed: owed ? [`${granted.className}'s ${granted.feature} gives`] : [],
+      owed: owed ? [`${granted.className}'s ${granted.feature} gives ${aKind(granted.kind)}: name it to make it`] : [],
+      ...(owed ? {pick: {kind: 'companion' as const, companionKind: granted.kind}} : {}),
     };
   });
 };
@@ -270,7 +289,7 @@ export const creationState = (service: ApplyCharacterService): CreationState => 
   const levels = raw.classLevels || [];
   const substepsOf = (id: string): CreationSubstep[] =>
     id === 'race' ? libraryChoiceSubsteps(raw.race?.features || [])
-    : id === 'class' ? [...classSubsteps(raw, applied, levels.slice(0, 1), !higher), ...libraryChoiceSubsteps(levels.slice(0, 1).flatMap(l => l.features || []))]
+    : id === 'class' ? [...favoredClassSubsteps(raw, applied), ...classSubsteps(raw, applied, levels.slice(0, 1), !higher), ...libraryChoiceSubsteps(levels.slice(0, 1).flatMap(l => l.features || []))]
     : id === 'levels' ? [...classSubsteps(raw, applied, levels.slice(1), true), ...libraryChoiceSubsteps(levels.slice(1).flatMap(l => l.features || []))]
     : id === 'feats' ? libraryChoiceSubsteps(raw.feats || [])
     : id === 'traits' ? libraryChoiceSubsteps([...(raw.traits || []), ...(raw.drawbacks || [])])
@@ -294,6 +313,7 @@ export const creationState = (service: ApplyCharacterService): CreationState => 
       confirmable: !owed.length && own.every(s => s.done) && !shown && !decision, owed,
       warnings: [...new Set(checked.flatMap(c => c.warnings))], choices: choicesOf(step.id, raw, applied), substeps: own,
       waitsFor: [], ...(decision ? {decision} : {}),
+      ...(!decision && step.summary?.(service) ? {summary: step.summary(service)} : {}),
     } as CreationStepState;
   });
   const doneIds = new Set(states.filter(s => s.done).map(s => s.id));

@@ -185,12 +185,8 @@ describe('a creation and a level up through the chat: a human totem warrior barb
 
     // feats
     r = await say('Power Attack and Toughness.',
-      turn('', call('look_up_rules', {kind: 'feat', url: 'https://aonprd.com/FeatDisplay.aspx?ItemName=Power%20Attack'}), call('look_up_rules', {kind: 'feat', url: 'https://aonprd.com/FeatDisplay.aspx?ItemName=Toughness'})),
-      turn('', call('create_feature', {list: 'feats', name: 'Power Attack', based_on: 'looked up', source_url: 'https://aonprd.com/FeatDisplay.aspx?ItemName=Power%20Attack',
-        prerequisites: 'Str 13, base attack bonus +1', description: '-1 melee attack for +2 melee damage (+3 two-handed), grows with BAB',
-        adjustments: json({'availableCombatOptions.powerAttack': true})}),
-        call('create_feature', {list: 'feats', name: 'Toughness', based_on: 'looked up', source_url: 'https://aonprd.com/FeatDisplay.aspx?ItemName=Toughness',
-          description: '+3 hit points, +1 per Hit Die beyond 3', adjustments: json({}), grows: json({hp: Object.fromEntries(Array.from({length: 20}, (_, i) => [i + 1, Math.max(3, i + 1)]))})})),
+      // the library has both: taken from it, never written again by hand
+      turn('', call('create_feature', {list: 'feats', library_id: 'feat/power-attack'}), call('create_feature', {list: 'feats', library_id: 'feat/toughness'})),
       turn('Both taken. Starting gold: 105 gp on average. A greataxe, hide armor and an explorer\'s kit?'));
     expect(r.filter(x => x.error || x.problems).map(x => x.problems ?? x.error)).toEqual([]);
     expect(character.applied().hp).toBe(14 + 3);
@@ -203,14 +199,11 @@ describe('a creation and a level up through the chat: a human totem warrior barb
         {name: 'Bedroll', cost_gp: 0.1}, {name: 'Waterskin', cost_gp: 1}, {name: 'Trail rations', cost_gp: 0.5, quantity: 5}, {name: 'Hempen rope (50 ft.)', cost_gp: 1},
         {name: 'Explorer\'s outfit', cost_gp: 0}]}),
         call('look_up_rules', {names: 'Greataxe, Hide', kind: 'weapon'})),
-      turn('', call('create_items', {based_on: 'looked up', items: json([
-        {name: 'Greataxe', type: 'weapon', cost_gp: 20, weight: 12, damage: '1d12', critical: 'x3', attack_kind: 'melee', handedness: 'two-handed', proficiency: 'martial', weapon_groups: 'axes', equipped: true},
-        {name: 'Hide armor', type: 'armor', armor_category: 'medium', cost_gp: 15, weight: 25, equipped: true,
-          features: json([{name: 'Hide armor', adjustments: {ac: {value: 4, type: 'armor'}, maxDexBonus: {value: 4, mode: 'min'}, armorCheckPenalty: -3, arcaneSpellFailureChance: 20}}])},
-        {name: 'Explorer\'s outfit', type: 'other', slot: 'body', cost_gp: 0, weight: 8, equipped: true},
-        {name: 'Backpack', type: 'other', cost_gp: 2, weight: 2}, {name: 'Bedroll', type: 'other', cost_gp: 0.1, weight: 5},
-        {name: 'Waterskin', type: 'other', cost_gp: 1, weight: 4}, {name: 'Trail rations', type: 'other', cost_gp: 0.5, weight: 1, quantity: 5},
-        {name: 'Hempen rope (50 ft.)', type: 'other', cost_gp: 1, weight: 10}])})),
+      // what the library has is taken from it, its prices the library's (the outfit the free starting one)
+      turn('', call('take_item', {library_id: 'item/weapon/greataxe', where: 'equipped'}), call('take_item', {library_id: 'item/armor/hide', where: 'equipped'}),
+        call('take_item', {library_id: 'item/gear/explorers-outfit', where: 'equipped'}), call('take_item', {library_id: 'item/gear/backpack', grade: 'common'}),
+        call('take_item', {library_id: 'item/gear/bedroll'}), call('take_item', {library_id: 'item/gear/waterskin'}),
+        call('take_item', {library_id: 'item/gear/trail-rations', quantity: 5}), call('take_item', {library_id: 'item/gear/rope-50-ft'})),
       turn('Your barbarian is ready!'),
       turn('', call('complete_creation_step', {step: 'equipment', decisions: 'greataxe, hide armor, explorer\'s kit'})),
       turn('The gear is in. Now who are they: a name, age, height and weight, alignment and deity, looks, personality and backstory?'));

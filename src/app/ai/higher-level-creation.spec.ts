@@ -61,14 +61,14 @@ describe('creating a character above 1st level', () => {
 
   it('adds the levels after the 1st at their own step, and ends with the experience of its level', () => {
     finishCharacter(service);
-    service.update({startingLevel: 3, creation: {step: 'levels', decisions: {concept: 'a 3rd-level dwarf fighter', traits: 'none'}}});
+    service.update({startingLevel: 3, creation: {step: 'levels', decisions: {concept: 'a 3rd-level dwarf fighter', traits: 'none', equipment: 'the kit'}}});
     expect(levelsStep().error).toContain('levels 2 to 3');
     expect(fighter().done).toContain('Fighter 2');
     expect(fighter().done).toContain('Fighter 3');
     expect(levelsStep().error).toContain('skill ranks');
     spendAll();
     const end = levelsStep();
-    // the rest is on the sheet already (the gear, the name), a fighter casts nothing: every step is done, and the
+    // the rest is on the sheet already (the name) or confirmed (the gear), a fighter casts nothing: every step is done, and the
     // player ends the creation
     expect(end.done).toContain('every step of the creation is done');
     expect(service.raw().creation).toBeDefined();
