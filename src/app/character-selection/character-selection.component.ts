@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, untracked} from '@angular/core';
 import {CharacterRegistry} from '../character-registry.service';
 import { ls } from '../utils/localstorage.util';
 import {Character} from '../utils/character.class';
@@ -33,6 +33,16 @@ export class CharacterSelectionComponent {
 
   level(character: Character): number {
     return characterLevel(character);
+  }
+
+  // a companion with no class levels: the Hit Dice its rules give it (an animal companion's by its level)
+  // worked out once a character, out of the template's reactive context (a new service sets its signals)
+  private hitDiceOf = new Map<string, number>();
+  hitDice(character: Character): number {
+    if (!this.hitDiceOf.has(character.id)) {
+      this.hitDiceOf.set(character.id, untracked(() => Number(this.registry.serviceFor(character.id)?.applied().hitDice) || 0));
+    }
+    return this.hitDiceOf.get(character.id)!;
   }
 
   // the race and the classes, one name per class however many levels it has

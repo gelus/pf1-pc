@@ -15,8 +15,14 @@ import {RuleModule, ruleFeature} from './rule-module';
 //    levels and an Int of 5 + as much, and its abilities as the levels come
 
 // the abilities of a familiar, the master class level each comes at, where the sheet lists it and what it does
-const ABILITIES: {level: number, name: string, shownIn: Feature['shownIn'], description: string}[] = [
-  {level: 1, name: 'Alertness', shownIn: 'specialQuality', description: 'While the familiar is within arm\'s reach, its master gains the Alertness feat.'},
+// toMaster: what its master gets of it (the Alertness feat's bonuses, as the feat gives them), see companionGifts
+const ALERTNESS = {
+  'skills.perception.value': '2 + 2 * min(1, floor({skills.perception.ranks} / 10))',
+  'skills.sense motive.value': '2 + 2 * min(1, floor({skills.sense motive.ranks} / 10))',
+};
+const ABILITIES: {level: number, name: string, shownIn: Feature['shownIn'], description: string, toMaster?: object}[] = [
+  {level: 1, name: 'Alertness', shownIn: 'specialQuality', toMaster: ALERTNESS,
+    description: 'While the familiar is within arm\'s reach, its master gains the Alertness feat: +2 on Perception and Sense Motive checks, +4 on one with 10 or more ranks.'},
   {level: 1, name: 'Improved Evasion', shownIn: 'defensiveAbilities', description: 'No damage on a successful Reflex save for half, half on a failed one.'},
   {level: 1, name: 'Share Spells', shownIn: 'specialQuality', description: 'Its master may cast a spell with a target of "You" on it, and spells on its master may affect it within 5 feet.'},
   {level: 1, name: 'Empathic Link', shownIn: 'specialQuality', description: 'A telepathic link with its master to 1 mile: they share emotions, not words.'},
@@ -76,7 +82,8 @@ export const familiarFeatures = (raw: Character): Feature[] => {
     const entries: {[list: string]: Feature[]} = {};
     for (const ability of ABILITIES.filter(a => a.level <= level)) {
       (entries[ability.shownIn!] ??= []).push(new Feature({id: `rule:familiar:${ability.name}`, name: ability.name,
-        description: ability.description, adjustments: {}}));
+        description: ability.description, adjustments: (ability.toMaster ?? {}) as Feature['adjustments'],
+        ...(ability.toMaster ? {toMaster: true} : {})}));
     }
     features.push(ruleFeature('familiar abilities', entries as Feature['adjustments']));
   }

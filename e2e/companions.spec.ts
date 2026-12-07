@@ -87,6 +87,9 @@ test('adds an animal companion with its statistics by level', async ({ page }) =
   await page.getByRole('button', {name: 'Done'}).click();
   await expect(page.locator('.feature-item__name', {hasText: 'Tricks: Attack'})).toBeVisible();
   await expect(page.locator('.feature-item__name', {hasText: 'Link'}).first()).toBeVisible();
+  // the character list gives its Hit Dice, as it has no class levels
+  await page.goto('/');
+  await expect(page.locator('.roster-hit-dice')).toHaveText('2');
   await shot(page, '8-animal-companion');
 });
 

@@ -154,10 +154,13 @@ export const sameCopy = (a: MasterCopy | undefined, b: MasterCopy): boolean => J
 // master's sheet takes while they are linked: each named after the companion, so the master's tooltips say where it
 // comes from. the companion leaves them out of its own (apply-character.service, reachedLevel)
 const GIFT_LISTS = ['feats', 'traits', 'specialQuality', 'defensiveAbilities', 'specialAttack'] as const;
-export const companionGifts = (raw: Character): Feature[] => {
+// the applied character's lists hold what its rules give it as well (a familiar's Alertness)
+export const companionGifts = (raw: Character, applied?: Character): Feature[] => {
   if (!raw.master) return [];
-  const own = [...(raw.race?.features || []), ...GIFT_LISTS.flatMap(list => (raw as any)[list] as Feature[] || [])];
-  return own.filter(f => f?.toMaster).map((f, i) => ({
+  const own = [...(raw.race?.features || []), ...GIFT_LISTS.flatMap(list => (raw as any)[list] as Feature[] || []),
+    ...GIFT_LISTS.flatMap(list => (applied as any)?.[list] as Feature[] || [])];
+  const seen = new Set<string>();
+  return own.filter(f => f?.toMaster && !(f.id && seen.has(f.id)) && (!f.id || !!seen.add(f.id))).map((f, i) => ({
     id: `gift:${raw.id}:${f.id || i}`, name: `${f.name} (${raw.name || 'its ' + raw.master!.kind})`,
     description: f.description || '', adjustments: JSON.parse(JSON.stringify(f.adjustments || {})), fromCompanion: raw.id,
   }) as Feature);

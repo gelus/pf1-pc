@@ -31,7 +31,11 @@
                       <a class="pf-roster__link" [routerLink]=companion.id>
                         <span class="pf-roster__name">{{companion.name}}</span>
                         <span class="pf-roster__meta">{{companion.master?.kind}} of {{character.name}}</span>
-                        <span class="pf-roster__level"><span class="pf-label">Level</span><b>{{level(companion) || '—'}}</b></span>
+                        @if (!level(companion) && hitDice(companion); as hd) {
+                          <span class="pf-roster__level"><span class="pf-label">HD</span><b class="roster-hit-dice">{{hd}}</b></span>
+                        } @else {
+                          <span class="pf-roster__level"><span class="pf-label">Level</span><b>{{level(companion) || '—'}}</b></span>
+                        }
                       </a>
                       <button type="button" class="delete-companion pf-btn pf-btn--quiet pf-btn--sm" (click)="deleteCompanion(character, companion.id)" [attr.aria-label]="'Delete ' + companion.name">Delete</button>
                     </li>

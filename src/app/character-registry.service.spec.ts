@@ -62,7 +62,7 @@ describe('CharacterRegistry', () => {
   it('gives the master what its familiar gives it, under the familiar\'s name, while they are linked', () => {
     const masterId = save(druid());
     registry.openCharacter(masterId);
-    const id = registry.createCompanion(masterId, 'familiar', 'Whiskers')!;
+    const id = registry.createCompanion(masterId, 'familiar', 'Whiskers', ['Druid'])!;
     saved.push(id);
     const whiskers = registry.serviceFor(id)!;
     const stealth = () => open.adjustmentsMap['skills.stealth.value'] || [];
@@ -76,6 +76,9 @@ describe('CharacterRegistry', () => {
     open.update({name: 'Moss'});
     TestBed.flushEffects();
     expect(stealth().some(e => e.value === 3 && /Whiskers/.test(e.origin))).toBeTrue();
+    // and its Alertness, which its rules give it, the feat's +2 on Sense Motive
+    expect((open.adjustmentsMap['skills.sense motive.value'] || []).some(e => /Alertness \(Whiskers\)/.test(e.origin))).toBeTrue();
+    expect((whiskers.adjustmentsMap['skills.sense motive.value'] || []).length).toBe(0);
     // unlinked, it goes
     open.update({companions: []});
     TestBed.flushEffects();

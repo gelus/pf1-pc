@@ -80,7 +80,7 @@ export class CharacterRegistry {
   private refreshGifts(companion: ApplyCharacterService): void {
     const raw = companion.raw();
     const master = raw.master ? this.serviceFor(raw.master.masterId) : undefined;
-    if (master && (master.raw().companions || []).includes(raw.id)) this.keepGifts(master, raw.id, companionGifts(raw));
+    if (master && (master.raw().companions || []).includes(raw.id)) this.keepGifts(master, raw.id, companionGifts(raw, companion.applied()));
   }
 
   private keepGifts(master: ApplyCharacterService, companionId: string | undefined, gifts: Feature[], linked?: string[]): void {
