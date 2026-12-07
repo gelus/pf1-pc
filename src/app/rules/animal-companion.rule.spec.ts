@@ -41,6 +41,7 @@ describe('animal companion rule', () => {
     const applied = service.applied();
     expect(companionLevel(service.raw().master)).toBe(4);
     expect(applied.bab).toBe(3);
+    expect(applied.hitDice).toBe(4);
     // good Fort and Ref, poor Will, of 4 HD, with its Con 15, Dex 15 + 1, Wis 12
     expect(total('saves.fort')).toBe(4 + 2);
     expect(total('saves.ref')).toBe(4 + 3);

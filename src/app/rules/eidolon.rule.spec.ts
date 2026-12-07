@@ -41,6 +41,7 @@ describe('eidolon rule', () => {
     const applied = service.applied();
     // 4 HD: BAB +4, good Fort and Will +4, poor Ref +1
     expect(applied.bab).toBe(4);
+    expect(applied.hitDice).toBe(4);
     expect(total('saves.fort')).toBe(4 + 1);
     expect(total('saves.ref')).toBe(1 + 2);
     // 4 d10 on average (22) with its Con +1 a HD

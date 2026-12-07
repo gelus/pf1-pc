@@ -41,6 +41,7 @@ export const animalCompanionFeatures = (raw: Character): Feature[] => {
   const features: Feature[] = [
     ruleFeature(`${hd} Hit Dice (animal)`, {
       // the average of its d8s with its Con a Hit Die, worked out once its Con is final
+      hitDice: {value: hd, mode: 'set'},
       hp: {value: `floor(${hd} * 4.5) + ${hd} * {mod:abilityScores.con}`, mode: 'set'},
       bab: {value: babFor('threeQuarters', hd), mode: 'set'},
       'saves.fort': {value: saveFor(true, hd), mode: 'set'},

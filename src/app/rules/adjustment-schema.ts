@@ -146,6 +146,7 @@ export const characterFields: {[path: string]: FieldDoc} = {
   spells: {kind: 'casters', description: 'spell casters by origin (the class name): caster level, concentration, spell levels', example: '"spells.Cleric.casterLevel": 1, "spells.Cleric.spells.1.perDay.total": 1'},
   abilityScores: {kind: 'group', description: 'the ability scores: str, dex, con, int, wis, cha', example: '"abilityScores.str": {"value": 4, "type": "enhancement"}'},
   bab: {kind: 'number', description: 'base attack bonus, the class levels give it already'},
+  hitDice: {kind: 'number', description: 'the Hit Dice a rule gives a creature with no class levels (an animal companion\'s table), set by the rules', example: '"hitDice": {"value": 4, "mode": "set"}'},
   cmb: {kind: 'number', description: 'combat maneuver bonus, on top of bab, Str and size'},
   cmd: {kind: 'number', description: 'combat maneuver defense, on top of 10, bab, Str, Dex and size'},
   attackRollBonus: {kind: 'number', description: 'every attack roll', example: '"attackRollBonus": {"value": 1, "type": "morale"} (bless)'},

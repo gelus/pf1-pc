@@ -47,7 +47,9 @@ export const familiarFeatures = (raw: Character): Feature[] => {
   const step = Math.ceil(Math.max(1, level) / 2);
   const features: Feature[] = [
     // from its master
-    ruleFeature(`half ${copy.name}'s hit points`, {hp: {value: Math.floor(copy.hp / 2), mode: 'set'}}),
+    // its Hit Dice are its master's levels, for any effect that reads them
+    ruleFeature(`half ${copy.name}'s hit points`, {hp: {value: Math.floor(copy.hp / 2), mode: 'set'},
+      hitDice: {value: Number(copy.level) || 0, mode: 'set'}}),
     ruleFeature(`${copy.name}'s base attack bonus`, {bab: {value: copy.bab, mode: 'set'}}),
     ruleFeature(`${copy.name}'s base saves`, {
       'saves.fort': {value: copy.baseSaves.fort, mode: 'max'}, 'saves.ref': {value: copy.baseSaves.ref, mode: 'max'},

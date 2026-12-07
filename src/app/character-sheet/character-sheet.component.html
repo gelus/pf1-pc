@@ -152,7 +152,11 @@
           <button type="button" class="race pf-inline-btn" (click)="raceOpen.set(true)" [attr.aria-label]="'Race: ' + (char.race.name || 'none') + ', edit the race'" title="Edit the race">{{char.race.name || 'No race'}}</button>
           {{' · '}}<span class="type-line"><button type="button" class="alignment pf-inline-btn" (click)="alignmentOpen.set(true)" [attr.aria-label]="'Alignment: ' + alignmentName(char.alignment) + ', change the alignment'" [pfTip]="alignmentDescription(char.alignment)" [pfTipLabel]="alignmentName(char.alignment)">{{char.alignment}}</button> {{sizes[char.size]}} {{char.race.subtype}}</span>
           {{' · '}}<!-- rules:1a class progression: the level opens the xp and the track -->
-          <button type="button" class="level-button" (click)="levelOpen.set(true)" [attr.aria-label]="'Level ' + characterLevel(char) + ': experience and advancement'" title="Experience and advancement"><span class="pf-label">Lvl</span>{{' '}}<b class="character-level">{{characterLevel(char)}}</b></button>
+          @if (!char.classLevels.length && char.hitDice) {
+            <span class="level-button hit-dice" title="Its Hit Dice, from its rules"><span class="pf-label">HD</span>{{' '}}<b class="character-hit-dice">{{char.hitDice}}</b></span>
+          } @else {
+            <button type="button" class="level-button" (click)="levelOpen.set(true)" [attr.aria-label]="'Level ' + characterLevel(char) + ': experience and advancement'" title="Experience and advancement"><span class="pf-label">Lvl</span>{{' '}}<b class="character-level">{{characterLevel(char)}}</b></button>
+          }
           @if (char.classLevels.length) {
             {{' '}}<span class="classlevels">
               @for(class of classesOf(char.classLevels); track class.name; let last = $last) {

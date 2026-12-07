@@ -44,6 +44,8 @@ describe('familiar rule', () => {
     service.initializeCharacter(cat(master));
     const applied = service.applied();
     expect(applied.hp).toBe(Math.floor(masterHp / 2));
+    // its Hit Dice are its master's levels
+    expect(applied.hitDice).toBe(5);
     expect(applied.bab).toBe(2);
     // the wizard's base saves (+1, +1, +4) with the cat's own abilities
     expect(total('saves.will')).toBe(4 + 1);

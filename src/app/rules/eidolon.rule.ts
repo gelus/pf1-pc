@@ -51,6 +51,7 @@ export const eidolonFeatures = (raw: Character): Feature[] => {
   const features: Feature[] = [
     ruleFeature(`${hd} Hit Dice (eidolon)`, {
       // the average of its d10s with its Con a Hit Die, worked out once its Con is final
+      hitDice: {value: hd, mode: 'set'},
       hp: {value: `floor(${hd} * 5.5) + ${hd} * {mod:abilityScores.con}`, mode: 'set'},
       bab: {value: hd, mode: 'set'},
       ...Object.fromEntries(SAVES.map(save => [`saves.${save}`, {value: saveFor(good.has(save), hd), mode: 'set'}])),

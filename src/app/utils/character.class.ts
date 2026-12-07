@@ -94,6 +94,9 @@ export class Character {
     cha: 10,
   };
   bab:number = 0;
+  // the Hit Dice a rule gives a creature without class levels (an animal companion's or an eidolon's by its table, a
+  // familiar's its master's level), 0 when its class levels give them. the sheet shows it in place of the level
+  hitDice:number = 0;
   cmb:number = 0;
   cmd:number = 0;
   attackRollBonus:number = 0;
