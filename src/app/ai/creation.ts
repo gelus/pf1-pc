@@ -296,9 +296,10 @@ export const setRace = (service: ApplyCharacterService, args: {[name: string]: u
     // an alternate racial trait's "replaces", a list however it was written
     const replaces = (Array.isArray(written.replaces) ? written.replaces.map(String) : String(written.replaces ?? '').split(/,|;/))
       .map((r: string) => r.trim()).filter((r: string) => r && !/^none$/i.test(r));
-    const {replaces: _, ...rest} = written;
+    // a companion's creature's gift to its master (a cat familiar's +3 Stealth): its master's, not its own
+    const {replaces: _, to_master: toMaster, ...rest} = written;
     return new Feature({...rest, description: describe(written.description ?? '', basedOn, sourceUrl), adjustments: written.adjustments ?? {},
-      ...(replaces.length ? {replaces} : {})});
+      ...(replaces.length ? {replaces} : {}), ...(toMaster === true || rest.toMaster === true ? {toMaster: true} : {})});
   });
   // each trait is listed on the sheet by its shownIn (special qualities when it gives none)
   const together = statsTogether(given, name);

@@ -101,6 +101,11 @@
         [ngModel]="feature.atLevel ?? null" (ngModelChange)="setAtLevel($event)" />
     </label>
 
+    <label class="inline-field" title="a companion's gift to its master (a cat familiar's +3 Stealth): its master's sheet takes it, the companion's own leaves it out">
+      <input type="checkbox" name="featureToMaster" class="feature-to-master" [ngModel]="!!feature.toMaster" (ngModelChange)="setToMaster($event)" />
+      <b>For its master</b>
+    </label>
+
     <label class="inline-field" title="a metamagic feat: the spell levels it adds to a spell's slot (Empower Spell 2); Heighten Spell raises the spell itself">
       <b>Metamagic +levels</b>
       <input type="number" min="0" name="featureMetamagic" class="feature-metamagic" placeholder="not metamagic"

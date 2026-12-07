@@ -32,8 +32,9 @@ export const FAMILIAR_STEPS: CreationStep[] = [
       + 'set_ability_scores with its scores as its stat block gives them (method "rolled"), and set_race with the creature '
       + 'as its racial stats (size and speeds with "mode": "set", its natural attacks as melee entries with "sizedFor" '
       + 'its size, its senses) and its special qualities as traits. Its hit points, attack bonus, saves, skills, natural '
-      + 'armor, Int and familiar abilities come from its master: never write them. What it gives its master (a cat: +3 '
-      + 'Stealth) goes on the master\'s sheet: tell the player to add it there.',
+      + 'armor, Int and familiar abilities come from its master: never write them. What it gives its master (the familiars '
+      + 'table\'s special ability: a cat +3 Stealth, a toad +3 hit points) is a trait of its own with "to_master": true, '
+      + 'its adjustments the master\'s ("skills.stealth.value": 3): the master\'s sheet takes it.',
     tools: ['set_ability_scores', 'set_race'],
     completesWith: ['set_race'],
     answeredSoFar: true,

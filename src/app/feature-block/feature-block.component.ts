@@ -52,6 +52,12 @@ export class FeatureBlockComponent implements OnInit, OnChanges {
   }
 
   // the level it applies from (Feature.atLevel), left out for always
+  setToMaster(on: boolean): void {
+    if (on) this.feature.toMaster = true;
+    else delete this.feature.toMaster;
+    this.emitChange();
+  }
+
   setAtLevel(value: unknown): void {
     const level = Math.floor(Number(value) || 0);
     if (level > 1) this.feature.atLevel = level;

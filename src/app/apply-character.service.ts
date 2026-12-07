@@ -62,7 +62,9 @@ import {damageReductionMap, migrateDamageReduction, migrateDamageReductionAdjust
 export type AdjustmentMapArray = AdjustmentMapEntry[] & { [key: string]: AdjustmentMapEntry };
 // a feature with the level it applies from (Feature.atLevel): a companion's own level (its effective druid level), a
 // character's level otherwise
+// a companion's feature for its master (Feature.toMaster) is never its own
 const reachedLevel = (char: Character, feature: Feature): boolean => {
+  if (feature.toMaster && char.master) return false;
   const at = Number(feature.atLevel) || 0;
   if (!at) return true;
   return (advancesWithMaster(char) ? companionLevel(char.master) : characterLevel(char)) >= at;

@@ -326,7 +326,9 @@ A companion (`rules/companions.ts`: cohort, familiar, animal companion, mount, e
   own scores: `set_race` asks a creature for no languages or racial modifiers, and its scores may be 1–40.
 - **A familiar** (`rules/familiar.rule.ts`) has half its master's hp, its master's BAB, the better of the two base
   saves, the better of the two skill ranks (its six class skills get +3), and natural armor, Int and abilities by
-  master class level. The AI creates one by its own script (`ai/companion-scripts.ts`: the creature, the master's
+  master class level. What it gives its master (a cat's +3 Stealth) is a trait with `toMaster` (the AI's `to_master`, the
+  feature editor's For its master): it leaves it out, and the registry keeps it on the master's special qualities, named
+  after it, while they are linked (`companionGifts`). The AI creates one by its own script (`ai/companion-scripts.ts`: the creature, the master's
   classes, its name), run by the creation's steps (`stepsOf`, `startingProgress`).
 - **An animal companion** (and a mount, `rules/animal-companion.rule.ts`) works at its effective druid level
   (`companionLevel`: master class level + the class feature's `levelOffset`, a ranger's -3). Its Hit Dice come by level

@@ -229,7 +229,7 @@ export const adjustmentObjectFields: {[field: string]: string} = {
   always: 'true: it applies even while its feature is switched off (a style feat\'s bonus that needs no stance)',
 };
 
-export const featureFields = ['id', 'name', 'description', 'adjustments', 'active', 'charges', 'shownIn', 'usesByLevel', 'source', 'reason', 'replaces', 'prerequisites', 'form', 'atLevel', 'cost', 'metamagic', 'style', 'stacks', 'picks', 'choice', 'optionOf', 'usesFrom'];
+export const featureFields = ['id', 'name', 'description', 'adjustments', 'active', 'charges', 'shownIn', 'usesByLevel', 'source', 'reason', 'replaces', 'prerequisites', 'form', 'atLevel', 'toMaster', 'fromCompanion', 'cost', 'metamagic', 'style', 'stacks', 'picks', 'choice', 'optionOf', 'usesFrom'];
 const attackFields = Object.keys(new MeleeAttack());
 const casterFields = [
   'name', 'ability', 'casterLevel', 'concentration', 'spells', 'dcBonus', 'casting', 'arcane', 'classTable',

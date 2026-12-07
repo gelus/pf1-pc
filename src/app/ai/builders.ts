@@ -226,6 +226,8 @@ export const createFeature = (service: ApplyCharacterService, args: {[name: stri
     ...(list === 'race.features' && args['cost'] !== undefined && args['cost'] !== '' && Number(args['cost']) >= 0 ? {cost: Math.floor(Number(args['cost']))} : {}),
     // a feature that applies from a level (a mount's from its class: celestial at 11th)
     ...(Number(args['at_level']) > 1 ? {atLevel: Math.floor(Number(args['at_level']))} : {}),
+    // a companion's gift to its master (a familiar's: a cat's +3 Stealth), left out of its own sheet
+    ...(args['to_master'] === true ? {toMaster: true} : {}),
   });
   const problems = validateFeature(JSON.parse(JSON.stringify(feature)), {reference: service.applied()}, name);
   if (hasErrors(problems)) return problemsResult(problems);

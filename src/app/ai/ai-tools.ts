@@ -403,6 +403,7 @@ export const aiTools: AiTool[] = [
         heightens: {type: 'boolean', description: 'a metamagic feat that raises the spell\'s own level to its slot\'s (Heighten Spell)'},
         cost: {type: 'integer', description: 'a racial trait that is an eidolon\'s evolution: its points from the evolution pool (0 for its base form\'s free ones)'},
         at_level: {type: 'integer', description: 'the level it applies from (a companion\'s own level: a mount\'s ability from 11th), left out for always'},
+        to_master: {type: 'boolean', description: 'on a companion: what it gives its master, not itself (a familiar\'s special ability for its master: a cat\'s +3 on Stealth checks). Its master\'s sheet takes it while they are linked'},
         form: {type: 'string', description: 'a form the character changes into, in conditions: a JSON object, {"melds_gear": true (an animal, elemental, plant, dragon or vermin form: armor, shields and weapons stop), "no_casting": true (no hands or voice for spells), "from": "Beast Shape II"}; {} for a humanoid form (alter self)'},
         prerequisites: {type: 'string', description: 'a feat\'s prerequisites as its page lists them ("Cha 13, base attack bonus +1, Power Attack", or "none"): checked against the sheet'},
         library_id: {type: 'string', description: 'a feat, trait or class option of the library (search_library): taken as it is written there, with choices; name, adjustments and based_on are then left out'},
@@ -831,7 +832,7 @@ export const aiTools: AiTool[] = [
       properties: {
         name: {type: 'string'},
         subtype: {type: 'string', description: 'Humanoid (human, orc), ...'},
-        features: {type: 'string', description: 'a JSON array of the racial traits, each with "shown_in" for its section of the sheet when it is not a special quality ({"name": "Orc Ferocity", "shown_in": "defensiveAbilities", "description": "...", "adjustments": {}}). An alternate racial trait the player picked has "replaces": the standard traits it replaces, as its page names them (["Hatred", "Defensive Training"]), which are left out'},
+        features: {type: 'string', description: 'a JSON array of the racial traits, each with "shown_in" for its section of the sheet when it is not a special quality ({"name": "Orc Ferocity", "shown_in": "defensiveAbilities", "description": "...", "adjustments": {}}). A companion\'s gift to its master (a familiar\'s: a cat\'s +3 Stealth) has "to_master": true, and its adjustments are the master\'s. An alternate racial trait the player picked has "replaces": the standard traits it replaces, as its page names them (["Hatred", "Defensive Training"]), which are left out'},
         not_on_page: {type: 'string', description: 'names of traits a refusal said its page lists that you read again and found are not on it, comma separated'},
         library_id: {type: 'string', description: 'a race of the library (search_library kind race): taken as it is written there, with its favored class options; features, favored_class_options and based_on are then left out'},
         alternate_traits: {type: 'string', description: 'with library_id: the alternate racial traits the player picked, their ids or names, comma separated'},

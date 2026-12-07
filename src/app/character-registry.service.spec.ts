@@ -59,6 +59,29 @@ describe('CharacterRegistry', () => {
     expect(hoot.history.canUndo()).toBeFalse();
   });
 
+  it('gives the master what its familiar gives it, under the familiar\'s name, while they are linked', () => {
+    const masterId = save(druid());
+    registry.openCharacter(masterId);
+    const id = registry.createCompanion(masterId, 'familiar', 'Whiskers')!;
+    saved.push(id);
+    const whiskers = registry.serviceFor(id)!;
+    const stealth = () => open.adjustmentsMap['skills.stealth.value'] || [];
+    whiskers.update({race: {...whiskers.raw().race, name: 'Cat', features: [
+      {id: 'cat-gift', name: 'Familiar: +3 Stealth', description: 'Its master gains a +3 bonus on Stealth checks.', toMaster: true,
+        adjustments: {'skills.stealth.value': 3}} as any,
+    ]}});
+    // its own sheet leaves it out, the master's has it, as no step of its undo history
+    expect((whiskers.adjustmentsMap['skills.stealth.value'] || []).some(e => e.value === 3)).toBeFalse();
+    TestBed.flushEffects();
+    open.update({name: 'Moss'});
+    TestBed.flushEffects();
+    expect(stealth().some(e => e.value === 3 && /Whiskers/.test(e.origin))).toBeTrue();
+    // unlinked, it goes
+    open.update({companions: []});
+    TestBed.flushEffects();
+    expect(stealth().some(e => /Whiskers/.test(e.origin))).toBeFalse();
+  });
+
   it('keeps the undo history of each character, going to a companion and back', () => {
     const masterId = save(druid());
     registry.openCharacter(masterId);

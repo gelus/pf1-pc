@@ -1,6 +1,7 @@
 import {EnvironmentInjector, Injectable, effect, inject, runInInjectionContext, signal, untracked} from '@angular/core';
 import {ApplyCharacterService} from './apply-character.service';
-import {CompanionKind, CompanionLink, masterCopyOf, sameCopy} from './rules/companions';
+import {CompanionKind, CompanionLink, companionGifts, masterCopyOf, sameCopy} from './rules/companions';
+import {Feature} from './interfaces/character.interface';
 import {fusedForm} from './rules/synthesist';
 import {Character} from './utils/character.class';
 import {ls} from './utils/localstorage.util';
@@ -25,8 +26,9 @@ export class CharacterRegistry {
       const applied = this.open.applied();
       untracked(() => {
         this.refreshCompanions(raw, applied);
-        // an open synthesist's eidolon keeps its summoner's Fused form up with it
+        // an open synthesist's eidolon keeps its summoner's Fused form up with it, an open companion its gifts
         this.refreshFusion(this.open);
+        this.refreshGifts(this.open);
       });
     });
   }
@@ -70,6 +72,24 @@ export class CharacterRegistry {
     }
     this.refreshCopy(this.open);
     this.refreshFusion(this.open);
+    this.refreshGifts(this.open);
+  }
+
+  // what a companion gives its master (companionGifts), kept on the master's special qualities as it is now. no step
+  // of the master's undo history
+  private refreshGifts(companion: ApplyCharacterService): void {
+    const raw = companion.raw();
+    const master = raw.master ? this.serviceFor(raw.master.masterId) : undefined;
+    if (master && (master.raw().companions || []).includes(raw.id)) this.keepGifts(master, raw.id, companionGifts(raw));
+  }
+
+  private keepGifts(master: ApplyCharacterService, companionId: string | undefined, gifts: Feature[], linked?: string[]): void {
+    const own = master.raw().specialQuality || [];
+    const next = [...own.filter(f => !f.fromCompanion || (companionId ? f.fromCompanion !== companionId : linked!.includes(f.fromCompanion))), ...gifts];
+    // compared by what a gift is, as the master's sync may fill in a feature's other fields
+    const key = (list: Feature[]) => JSON.stringify(list.map(f => f.fromCompanion
+      ? [f.id, f.name, f.description, f.adjustments] : f.id ?? f.name));
+    if (key(next) !== key(own)) master.sync({specialQuality: next});
   }
 
   // a synthesist's Fused form (rules/synthesist.ts), from its eidolon as it is: added when the eidolon is a synthesist's,
@@ -109,7 +129,10 @@ export class CharacterRegistry {
       const copy = masterCopyOf(raw, applied);
       if (!sameCopy(link.copy, copy)) companion.sync({master: {...link, copy}});
       this.refreshFusion(companion);
+      this.refreshGifts(companion);
     }
+    // the gifts of a companion no longer linked go
+    if ((raw.specialQuality || []).some(f => f.fromCompanion)) this.keepGifts(this.open, undefined, [], raw.companions || []);
   }
 
   // a new companion of a master, saved and listed with it: one step of the master's undo history (its list), the

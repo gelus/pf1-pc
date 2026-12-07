@@ -1,3 +1,4 @@
+import {Feature} from '../interfaces/character.interface';
 import {Character} from '../utils/character.class';
 import {characterLevel} from '../utils/classlevel.class';
 import {SAVES, babFor, classGroups, saveFor} from './class-progression';
@@ -144,3 +145,16 @@ export const companionLine = (raw: Character): string | undefined => {
 };
 
 export const sameCopy = (a: MasterCopy | undefined, b: MasterCopy): boolean => JSON.stringify(a ?? null) === JSON.stringify(b);
+
+// what a companion gives its master (Feature.toMaster: a cat familiar's +3 Stealth), as the special qualities its
+// master's sheet takes while they are linked: each named after the companion, so the master's tooltips say where it
+// comes from. the companion leaves them out of its own (apply-character.service, reachedLevel)
+const GIFT_LISTS = ['feats', 'traits', 'specialQuality', 'defensiveAbilities', 'specialAttack'] as const;
+export const companionGifts = (raw: Character): Feature[] => {
+  if (!raw.master) return [];
+  const own = [...(raw.race?.features || []), ...GIFT_LISTS.flatMap(list => (raw as any)[list] as Feature[] || [])];
+  return own.filter(f => f?.toMaster).map((f, i) => ({
+    id: `gift:${raw.id}:${f.id || i}`, name: `${f.name} (${raw.name || 'its ' + raw.master!.kind})`,
+    description: f.description || '', adjustments: JSON.parse(JSON.stringify(f.adjustments || {})), fromCompanion: raw.id,
+  }) as Feature);
+};

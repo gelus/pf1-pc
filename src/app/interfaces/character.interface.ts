@@ -155,6 +155,11 @@ export class Feature {
   // the level it applies from: a companion's own level (an animal companion growing at 4th or 7th), else the
   // character level. left out, always
   atLevel?: number;
+  // a companion's feature whose adjustments go to its master, not itself (a cat familiar's +3 Stealth for its
+  // master): the companion leaves it out, and its master's sheet takes it as a special quality while they are linked
+  // (CharacterRegistry, companionGift). fromCompanion is the companion's id on the master's copy
+  toMaster?: boolean;
+  fromCompanion?: string;
   // the points it costs from a pool (an eidolon's evolution: claws 1, flight 2), see rules/eidolon.rule.ts
   cost?: number;
   // a metamagic feat: the spell levels it adds to a spell's slot, see rules/metamagic.ts
