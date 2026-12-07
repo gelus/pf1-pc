@@ -2,6 +2,7 @@ import type {CreationStep} from './creation-script';
 import {Character} from '../utils/character.class';
 import {masterClassLevel, owedCompanionIncreases} from '../rules/companions';
 import {skillRankBudget} from '../characterPipes/remaining-ranks.pipe';
+import {tricksOf} from '../rules/tricks';
 import {availableFeats, featsTaken} from '../rules/class-progression';
 
 // what a companion's creature still lacks: its traits (set_race), its own scores (a wolf's Str 13, not the blank's 10s),
@@ -110,7 +111,8 @@ export const ANIMAL_COMPANION_STEPS: CreationStep[] = [
     guide: 'get_level_up_status says its ranks and feats. Its increases go in set_companion increases; its skill ranks with '
       + 'set_skill_ranks (its class skills: Acrobatics, Climb, Escape Artist, Fly, Intimidate, Perception, Stealth, '
       + 'Survival, Swim; another only with Int 3 or more); its feats with create_feature (an animal\'s: Power Attack, '
-      + 'Toughness, Weapon Focus with its natural attack, ...); the tricks it knows in its description (set_character_details).',
+      + 'Toughness, Weapon Focus with its natural attack, ...); the tricks it knows with set_companion tricks (its bonus '
+      + 'tricks at least, as get_character_check says; more up to 3 a point of Int, each taught by Handle Animal).',
     tools: ['set_companion', 'set_skill_ranks', 'create_feature', 'set_character_details'],
     completesWith: ['set_skill_ranks', 'create_feature', 'set_companion'],
     missing: service => {
@@ -119,12 +121,14 @@ export const ANIMAL_COMPANION_STEPS: CreationStep[] = [
       const {available, spent} = skillRankBudget(applied);
       const feats = availableFeats(applied) - featsTaken(applied);
       const owed = owedCompanionIncreases(raw);
+      const tricksOwed = (Number(applied.bonusTricks) || 0) - tricksOf(raw).length;
       const left = [...(available > spent ? [`${available - spent} skill ranks`] : []),
-        ...(feats > 0 ? [`${feats} feat${feats > 1 ? 's' : ''}`] : []), ...(owed ? [`${owed} ability score increase${owed > 1 ? 's' : ''}`] : [])];
+        ...(feats > 0 ? [`${feats} feat${feats > 1 ? 's' : ''}`] : []), ...(owed ? [`${owed} ability score increase${owed > 1 ? 's' : ''}`] : []),
+        ...(tricksOwed > 0 ? [`${tricksOwed} bonus trick${tricksOwed > 1 ? 's' : ''} (set_companion tricks)`] : [])];
       return left.length ? `still to pick: ${left.join(', ')}` : undefined;
     },
   },
-  {...FAMILIAR_STEPS[2], id: 'companion-details', ask: ['Its name, what it looks like, and the tricks it knows?']},
+  {...FAMILIAR_STEPS[2], id: 'companion-details', ask: ['Its name, and what it looks like?']},
   {...FAMILIAR_STEPS[3], id: 'companion-review', ask: ['Here is the companion: anything to change?'],
     guide: 'The companion is done: read get_character_summary and show it (hit points, AC, attacks, saves, its abilities), '
       + 'from it, never your own numbers.'},

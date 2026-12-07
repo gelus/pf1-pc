@@ -141,6 +141,21 @@
                       </select>
                     </label>
                   }
+                  @if (char.bonusTricks || link.tricks?.length) {
+                    <!-- the tricks it knows: its bonus tricks, and more up to 3 a point of Int (rules/tricks.ts) -->
+                    <div class="pf-field companion-tricks"><span class="pf-label">Tricks ({{link.tricks?.length || 0}} of {{trickCapacity(char)}}, {{char.bonusTricks}} bonus)</span>
+                      <div>
+                        @for (t of link.tricks || []; track $index) {
+                          <span class="pf-tag companion-trick">{{t}} <button type="button" class="pf-inline-btn companion-trick-remove" [attr.aria-label]="'Remove ' + t" (click)="removeCompanionTrick($index)">×</button></span>{{' '}}
+                        }
+                      </div>
+                      <input class="pf-input companion-trick-input" list="core-tricks" placeholder="Add a trick" aria-label="Add a trick"
+                        #trickInput (keydown.enter)="addCompanionTrick(trickInput.value); trickInput.value = ''"/>
+                      <button type="button" class="pf-btn pf-btn--sm companion-trick-add" (click)="addCompanionTrick(trickInput.value); trickInput.value = ''">Add</button>
+                      <datalist id="core-tricks">@for (t of coreTricks; track t.name) { <option [value]="t.name">{{t.description}}</option> }</datalist>
+                      @for (w of trickWarnings(rawCharacter, char); track w) { <span class="pf-field__hint">{{w}}</span> }
+                    </div>
+                  }
                 </div>
                 <div class="pf-dialog__actions"><button type="button" class="pf-btn pf-btn--primary" (click)="companionClassesOpen.set(false)">Done</button></div>
               </div>

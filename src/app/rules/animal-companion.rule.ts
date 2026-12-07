@@ -2,6 +2,7 @@ import {Feature} from '../interfaces/character.interface';
 import {Character} from '../utils/character.class';
 import {INCREASE_LEVELS, companionLevel} from './companions';
 import {babFor, saveFor} from './class-progression';
+import {tricksOf} from './tricks';
 import {RuleModule, ruleFeature} from './rule-module';
 
 // an animal companion (Core Rulebook, chapter 3, druid: animal companions), for any class that grants one (a druid's
@@ -64,8 +65,12 @@ export const animalCompanionFeatures = (raw: Character): Feature[] => {
     for (const ability of increases) raised[`abilityScores.${ability}`] = (raised[`abilityScores.${ability}`] || 0) + 1;
     features.push(ruleFeature('ability score increases', raised as Feature['adjustments']));
   }
-  const entries: {[list: string]: Feature[]} = {specialQuality: [new Feature({id: 'rule:companion:tricks', name: `Bonus Tricks (${thirds + 1})`,
-    description: `${thirds + 1} tricks of Handle Animal on top of those its Int allows, taught at no check.`, adjustments: {}})]};
+  // its bonus tricks, a stat other features add to, and the tricks it knows listed (rules/tricks.ts)
+  features.push(ruleFeature(`${link.kind} bonus tricks`, {bonusTricks: thirds + 1}));
+  const tricks = tricksOf(raw);
+  const entries: {[list: string]: Feature[]} = {specialQuality: [new Feature({id: 'rule:companion:tricks',
+    name: tricks.length ? `Tricks: ${tricks.join(', ')}` : 'Tricks',
+    description: `${thirds + 1} bonus tricks of Handle Animal on top of those its Int allows (3 a point), taught at no check.`, adjustments: {}})]};
   // the abilities the class feature granting it takes away (a cavalier's mount has no share spells)
   const without = new Set((link.without || []).map(w => w.trim().toLowerCase()));
   for (const ability of ABILITIES.filter(a => a.level <= level && !without.has(a.name.toLowerCase()))) {

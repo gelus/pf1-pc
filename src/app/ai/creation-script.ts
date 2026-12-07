@@ -858,7 +858,7 @@ export const completeCreationStep = (
   // done (creation/creation-steps.ts). an AI that skipped around once ended a creation with its name never asked
   const creating = !leveling && !((progress.script ?? '') in COMPANION_STEPS);
   const check = !ending || creating ? undefined : leveling ? checkLeveledCharacter(service, progress.known)
-    : {errors: [], warnings: [...companionWarnings(service.raw()), ...eidolonWarnings(service.raw(), service.applied())]};
+    : {errors: [], warnings: [...companionWarnings(service.raw(), service.applied()), ...eidolonWarnings(service.raw(), service.applied())]};
   if (check?.errors.length) {
     return {
       error: `nothing was changed: ${leveling ? 'the level up' : 'the character'} is not finished. Fix each of these with the tools (the steps they belong to can still be changed), asking the player where it is their choice, then complete "${step.title}" again`,
@@ -871,7 +871,7 @@ export const completeCreationStep = (
     // a companion's end (companion-scripts.ts): created, what its kind would have the player know told
     if ((progress.script ?? '') in COMPANION_STEPS && ending) {
       saveProgress(service, progress, undefined);
-      const warnings = [...companionWarnings(service.raw()), ...eidolonWarnings(service.raw(), service.applied())];
+      const warnings = [...companionWarnings(service.raw(), service.applied()), ...eidolonWarnings(service.raw(), service.applied())];
       return {
         done: `${step.title} done: ${service.raw().name} is created`,
         checked: warnings.length ? `tell the player of ${warnings.join('; ')}` : 'nothing is missing',

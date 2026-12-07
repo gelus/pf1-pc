@@ -2,6 +2,7 @@ import {Feature} from '../interfaces/character.interface';
 import {Character} from '../utils/character.class';
 import {characterLevel} from '../utils/classlevel.class';
 import {SAVES, babFor, classGroups, saveFor} from './class-progression';
+import {trickWarnings} from './tricks';
 
 // companions (Core Rulebook: the druid's animal companion, the wizard's familiar, the paladin's mount; Advanced
 // Player's Guide: the eidolon; the Leadership feat's cohort): each a character of its own, with a sheet of its own,
@@ -52,6 +53,8 @@ export interface CompanionLink {
   // an eidolon its summoner fuses with (the synthesist, Ultimate Magic): its summoner gets a Fused form whose numbers
   // are the eidolon's (rules/synthesist.ts)
   synthesist?: boolean;
+  // the tricks an animal knows, by name (rules/tricks.ts)
+  tricks?: string[];
 }
 
 // a companion whose levels come from its master (a familiar, an animal companion, a mount, an eidolon): it never
@@ -121,19 +124,20 @@ export const masterCopyOf = (raw: Character, applied: Character): MasterCopy => 
 // the warnings a companion's kind has for it (never refusals: the table decides), from its copy of its master. a
 // cohort is at least two levels below its leader (the Leadership feat; its table of what score leads to what cohort
 // level is on the feat's page)
-export const companionWarnings = (raw: Character): string[] => {
+export const companionWarnings = (raw: Character, applied?: Character): string[] => {
   const link = raw.master;
   if (!link?.copy) return [];
+  const tricks = applied ? trickWarnings(raw, applied) : [];
   const level = characterLevel(raw);
   if (link.kind === 'cohort' && level > link.copy.level - 2) {
-    return [`a cohort is at least 2 levels below its leader: ${raw.name} is level ${level}, ${link.copy.name} level ${link.copy.level}`];
+    return [...tricks, `a cohort is at least 2 levels below its leader: ${raw.name} is level ${level}, ${link.copy.name} level ${link.copy.level}`];
   }
   if (advancesWithMaster(raw) && !masterClassLevel(link)) {
-    return [`${raw.name} counts none of ${link.copy.name}'s class levels: say which classes grant the ${link.kind} (${Object.keys(link.copy.classes).join(', ') || 'it has none'})`];
+    return [...tricks, `${raw.name} counts none of ${link.copy.name}'s class levels: say which classes grant the ${link.kind} (${Object.keys(link.copy.classes).join(', ') || 'it has none'})`];
   }
   const owed = owedCompanionIncreases(raw);
-  if (owed) return [`${raw.name} has ${owed} ability score increase${owed > 1 ? 's' : ''} of its level to pick`];
-  return [];
+  if (owed) return [...tricks, `${raw.name} has ${owed} ability score increase${owed > 1 ? 's' : ''} of its level to pick`];
+  return tricks;
 };
 
 // what a companion is, in a line, for the AI and the sheet: "the cohort of Nairabrab (level 7)"

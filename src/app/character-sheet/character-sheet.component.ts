@@ -53,6 +53,7 @@ import {LibraryDialogComponent, LibraryPanelKind} from '../library-picker/librar
 import {AlignmentModalComponent} from '../alignment-modal/alignment-modal.component';
 import {alignmentDescription, alignmentName, alignmentTooltip} from '../rules/alignments';
 import {TipDirective} from '../tip/tip.directive';
+import {CORE_TRICKS, trickCapacity, trickWarnings} from '../rules/tricks';
 import {CreationBarComponent} from '../creation/creation-bar.component';
 type SheetTab = 'sheet' | 'skills' | 'equipment' | 'bio';
 
@@ -132,6 +133,17 @@ export class CharacterSheetComponent {
     const now: string[] = this.character.raw().master?.goodSaves || [];
     setCompanion(this.character, {goodSaves: on ? [...now, save] : now.filter(s => s !== save)});
   }
+  readonly coreTricks = CORE_TRICKS;
+  readonly trickCapacity = trickCapacity;
+  readonly trickWarnings = trickWarnings;
+  addCompanionTrick(name: string): void {
+    if (!name.trim()) return;
+    setCompanion(this.character, {tricks: [...(this.character.raw().master?.tricks || []), name]});
+  }
+  removeCompanionTrick(index: number): void {
+    setCompanion(this.character, {tricks: (this.character.raw().master?.tricks || []).filter((_, i) => i !== index)});
+  }
+
   setCompanionIncrease(index: number, ability: string): void {
     const now = [...(this.character.raw().master?.increases || [])];
     now[index] = ability;

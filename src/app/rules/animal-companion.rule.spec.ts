@@ -8,6 +8,7 @@ import { availableFeats } from './class-progression';
 import { skillRankBudget } from '../characterPipes/remaining-ranks.pipe';
 import { Character } from '../utils/character.class';
 import { ClassLevel } from '../utils/classlevel.class';
+import {trickCapacity, trickWarnings} from './tricks';
 import { explainStat } from '../ai/character-reader';
 
 // an animal companion by its effective druid level: a druid 4's wolf, a ranger 6's (ranger level - 3)
@@ -63,7 +64,20 @@ describe('animal companion rule', () => {
     // Large from 4th, Str 13 + 1 (its level) + 2 (its advancement) + 1 (its increase)
     expect(applied.size).toBe(5);
     expect(applied.abilityScores.str).toBe(17);
-    expect(applied.specialQuality.map(f => f.name)).toContain('Bonus Tricks (2)');
+    expect(applied.bonusTricks).toBe(2);
+    expect(applied.specialQuality.map(f => f.name)).toContain('Tricks');
+  });
+
+  it('lists the tricks it knows, and tells of bonus tricks to pick and of more than its Int allows', () => {
+    // an effective druid 4: 2 bonus tricks, and Int 2 learns 6 more
+    service.initializeCharacter(wolf(master('Druid', 4), {increases: ['str'], tricks: ['Attack']}));
+    let applied = service.applied();
+    expect(applied.specialQuality.map(f => f.name)).toContain('Tricks: Attack');
+    expect(trickCapacity(applied)).toBe(8);
+    expect(trickWarnings(service.raw(), applied)).toEqual([jasmine.stringContaining('1 of its 2 bonus tricks to pick')]);
+    service.initializeCharacter(wolf(master('Druid', 4), {increases: ['str'], tricks: Array(9).fill('Come')}));
+    applied = service.applied();
+    expect(trickWarnings(service.raw(), applied)).toEqual([jasmine.stringContaining('past the 8')]);
   });
 
   it('takes its effective druid level from its master class level and the offset of the class feature', () => {

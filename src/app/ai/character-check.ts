@@ -188,7 +188,7 @@ const REQUIREMENTS: Requirement[] = [
 
   // a companion's kind (rules/companions.ts): told, never holding the character back
   {step: 'class', requires: 'a companion within what its kind allows (a cohort at least 2 levels below its leader)', check: ({raw, applied}) =>
-    ({warnings: [...companionWarnings(raw), ...eidolonWarnings(raw, applied)]})},
+    ({warnings: [...companionWarnings(raw, applied), ...eidolonWarnings(raw, applied)]})},
   // archetypes (archetypes.ts): no class feature one of them replaced, no feature traded by two
   {step: 'class', requires: 'no class feature an archetype of the class replaced, and no feature two archetypes trade', check: ({levels}) =>
     archetypeWarnings(levels)},

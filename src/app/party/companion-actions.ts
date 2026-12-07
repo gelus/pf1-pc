@@ -1,6 +1,7 @@
 import {ApplyCharacterService} from '../apply-character.service';
 import {ABILITIES} from '../rules/class-progression';
 import {CompanionLink, companionLevel, masterClassLevel} from '../rules/companions';
+import {CORE_TRICKS} from '../rules/tricks';
 
 // a companion's link to its master, the sheet's and the AI's (set_companion), one step of the undo history:
 //  classes: the master's classes whose levels count for it (its master class level), by their names on the master
@@ -15,6 +16,7 @@ export interface CompanionChange {
   goodSaves?: string[];
   unchained?: boolean;
   synthesist?: boolean;
+  tricks?: string[];
 }
 
 export const setCompanion = (service: ApplyCharacterService, change: CompanionChange): {done?: string, error?: string} => {
@@ -50,10 +52,17 @@ export const setCompanion = (service: ApplyCharacterService, change: CompanionCh
   if (change.unchained !== undefined) next.unchained = change.unchained || undefined;
   // a synthesist's eidolon: its summoner gets a Fused form of it (CharacterRegistry)
   if (change.synthesist !== undefined) next.synthesist = change.synthesist || undefined;
+  // the tricks it knows, by name: a core one as the rules spell it (rules/tricks.ts), another book's as given
+  if (change.tricks) {
+    const names = change.tricks.map(t => t.trim()).filter(Boolean)
+      .map(t => CORE_TRICKS.find(c => c.name.toLowerCase() === t.toLowerCase())?.name ?? t);
+    next.tricks = names.length ? names : undefined;
+  }
   return service.labelled(`${service.raw().name}: its link to ${link.copy?.name ?? 'its master'}`, () => {
     service.update({master: next});
     return {done: `${service.raw().name} counts ${(next.classes || []).join(', ') || 'no class'}: master class level ${masterClassLevel(next)}`
-      + `${next.levelOffset ? `, its own level ${companionLevel(next)}` : ''}${next.increases?.length ? `, increases ${next.increases.join(', ')}` : ''}`};
+      + `${next.levelOffset ? `, its own level ${companionLevel(next)}` : ''}${next.increases?.length ? `, increases ${next.increases.join(', ')}` : ''}`
+      + `${next.tricks?.length ? `, tricks ${next.tricks.join(', ')}` : ''}`};
   });
 };
 

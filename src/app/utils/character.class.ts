@@ -97,6 +97,9 @@ export class Character {
   // the Hit Dice a rule gives a creature without class levels (an animal companion's or an eidolon's by its table, a
   // familiar's its master's level), 0 when its class levels give them. the sheet shows it in place of the level
   hitDice:number = 0;
+  // the tricks an animal knows on top of those its Int allows, taught at no check (an animal companion's by its level),
+  // see rules/tricks.ts
+  bonusTricks:number = 0;
   cmb:number = 0;
   cmd:number = 0;
   attackRollBonus:number = 0;

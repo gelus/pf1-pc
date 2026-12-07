@@ -77,8 +77,15 @@ test('adds an animal companion with its statistics by level', async ({ page }) =
   await page.locator('.companion-class', {hasText: 'Barbarian'}).locator('input').check();
   await page.locator('button.companion-create').click();
   await expect(page.locator('.companion-of')).toContainText('animal companion of Nairabrab');
-  // an effective druid 1: 2 HD, Link, Share Spells, a bonus trick
-  await expect(page.locator('.feature-item__name', {hasText: 'Bonus Tricks (1)'})).toBeVisible();
+  // an effective druid 1: 2 HD, Link, Share Spells, a bonus trick, picked in its dialog
+  await expect(page.locator('.character-hit-dice')).toHaveText('2');
+  await page.locator('.companion-classes-open').click();
+  await expect(page.locator('.companion-tricks')).toContainText('1 of its 1 bonus tricks to pick');
+  await page.locator('.companion-trick-input').fill('Attack');
+  await page.locator('.companion-trick-add').click();
+  await expect(page.locator('.companion-trick')).toContainText('Attack');
+  await page.getByRole('button', {name: 'Done'}).click();
+  await expect(page.locator('.feature-item__name', {hasText: 'Tricks: Attack'})).toBeVisible();
   await expect(page.locator('.feature-item__name', {hasText: 'Link'}).first()).toBeVisible();
   await shot(page, '8-animal-companion');
 });

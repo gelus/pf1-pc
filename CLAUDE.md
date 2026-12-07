@@ -333,7 +333,8 @@ A companion (`rules/companions.ts`: cohort, familiar, animal companion, mount, e
 - **An animal companion** (and a mount, `rules/animal-companion.rule.ts`) works at its effective druid level
   (`companionLevel`: master class level + the class feature's `levelOffset`, a ranger's -3). Its Hit Dice come by level
   (the one column that isn't a formula), and from them, as an animal's: average d8 hp with Con, 3/4 BAB, good Fort and
-  Ref, a skill rank and half a feat a HD. It gets +2 natural armor and +1 Str/Dex every 3 levels, bonus tricks, its
+  Ref, a skill rank and half a feat a HD. It gets +2 natural armor and +1 Str/Dex every 3 levels, bonus tricks (the `bonusTricks` stat; the tricks it
+  knows are `link.tricks`, warned of until its bonus ones are picked or past 3 a point of Int, `rules/tricks.ts`), its
   abilities, and ability increases at 4/9/14/19 (`link.increases`, warned of until picked). Its 4th- or 7th-level growth
   is a racial trait with `atLevel` (a feature applies from that level: a companion's own, or the character level).
 - **A mount** is an animal companion at its class's level. What its class feature adds is written from that feature's
