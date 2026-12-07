@@ -56,19 +56,24 @@ test('the barbarian the AI made: rage switched on, its health ring, and dying', 
 // a cloistered cleric (Ultimate Magic), made by hand: light armor and five weapons only, no shields, 4 + Int ranks,
 // every Knowledge a class skill with +1/2 level, one domain and one spell fewer a day at each level from 1st
 test('a cleric made by hand, with the cloistered cleric archetype taken in the class levels editor', async ({ page }) => {
-  await page.goto('/new-character');
-  await page.locator('input.nameInput').fill('Sister Ilse Varn');
-  await page.locator('.race label', {hasText: 'Race:'}).locator('input').fill('Human');
-  const scores: {[ability: string]: number} = {str: 10, dex: 12, con: 12, int: 14, wis: 16, cha: 10};
-  for (const [ability, score] of Object.entries(scores)) {
-    const row = page.locator('.abilities > div', {has: page.locator(`span:text-is("${ability}")`)});
-    await row.locator('input[type=number]').first().fill(String(score));
-  }
-  // the human's +2, on Wisdom
-  await page.locator('.abilities > div', {has: page.locator('span:text-is("wis")')}).locator('input[type=number]').nth(1).fill('2');
+  // the character, a human with its +2 on Wisdom, opened on its sheet with a placeholder level the editor replaces
+  const ilse = {
+    id: 'ilse-e2e', name: 'Sister Ilse Varn', classLevels: [{name: 'Fighter', hitDie: 10, skillRanks: 2}],
+    race: {name: 'Human', features: [{id: 'racial-stats', name: 'racial-stats', adjustments: {
+      size: {value: 4, mode: 'set'}, 'speed.land': {value: 30, mode: 'set'}, 'abilityScores.wis': 2, languages: 'Common',
+    }}]},
+    abilityScores: {str: 10, dex: 12, con: 12, int: 14, wis: 16, cha: 10},
+    feats: [], conditions: [], inventory: [],
+  };
+  await page.goto('/');
+  await page.evaluate(char => {
+    localStorage.setItem('characters', JSON.stringify([char.id]));
+    localStorage.setItem('character-' + char.id, JSON.stringify(char));
+  }, ilse);
+  await page.goto('/' + ilse.id);
+  await page.locator('.classlevels .class').first().click();
 
   // the class, from its preset, and the archetype taken at its 1st level
-  // the new character page starts with an empty class level: it becomes the cleric's
   await expect(page.locator('.class-level-card')).toHaveCount(1);
   await page.locator('.remove-class-level-btn').click();
   await page.locator('.class-preset-select').selectOption('Cleric');
@@ -102,7 +107,7 @@ test('a cleric made by hand, with the cloistered cleric archetype taken in the c
   await feature.locator('.value-type-select').selectOption('string');
   await feature.locator('.string-value-input').fill('max(1, floor({level.cleric}/2))');
   await shot(page, 'ilse-2-class-level');
-  await page.getByRole('button', {name: 'Save'}).click();
+  await page.getByRole('button', {name: 'confirm'}).click();
 
   // the sheet
   await expect(page.locator('.classlevels')).toContainText('Cleric (Cloistered Cleric) 1');

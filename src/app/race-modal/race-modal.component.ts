@@ -10,7 +10,7 @@ import {FeatureBlockComponent} from '../feature-block/feature-block.component';
 type StatPath = 'speed.land' | 'size' | 'languages' | `abilityScores.${Ability}`;
 
 // the feature of a race that holds its stats: its ability modifiers, speed, size and languages. by convention the
-// first of its features, named or with the id racial-stats (see new-character and the AI's creation)
+// first of its features, named or with the id racial-stats (see the race panel and the AI's creation)
 export function racialStatsIndex(features: Feature[]): number {
   const named = features.findIndex(f => f.id === 'racial-stats' || /racial[\s-]*stats/i.test(f.name || ''));
   if (named > -1) return named;

@@ -44,20 +44,3 @@ test('the lowest max dex bonus caps the dex bonus to AC, and set adjustments sho
   await speed.hover();
   await expect(speed.locator('.tooltip li')).toHaveText(['=20 racial-stats']);
 });
-
-test('a new character takes its racial size and speed as set values', async ({ page }) => {
-  await page.goto('/new-character');
-  await page.locator('.race select').selectOption({label: 'Small'});
-  await page.locator('.race input[type=number]').fill('20');
-  await page.getByRole('button', {name: 'Save'}).click();
-
-  const ids = await page.evaluate(() => JSON.parse(localStorage.getItem('characters')!));
-  const id = ids[ids.length - 1];
-  const saved = await page.evaluate(id => JSON.parse(localStorage.getItem('character-' + id)!), id);
-  expect(saved.race.features[0].adjustments.size).toEqual({value: 3, mode: 'set'});
-  expect(saved.race.features[0].adjustments['speed.land']).toEqual({value: 20, mode: 'set'});
-
-  await page.goto('/' + id);
-  await expect(page.locator('.sheet-subtitle')).toContainText('Small');
-  await expect(page.locator('.offense')).toContainText(/Speed 20\s*ft\./);
-});
