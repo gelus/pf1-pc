@@ -8,6 +8,7 @@ import { createFeature } from './builders';
 import { checkCreatedCharacter } from './character-check';
 import { characterSummary } from './character-reader';
 import { addSpells, changeCasterChoices, prepareSpells, removeSpells, setClassSpellcasting, spellcastingFrom } from './spells';
+import { perDayChangeAt } from '../interfaces/character.interface';
 import { aiToolsFor } from './ai-tools';
 import { clearLookups } from './rules-lookup';
 
@@ -65,6 +66,17 @@ describe('spells built by the AI', () => {
       expect(caster.spells[0].known).toBe(4);
       expect(caster.spells[1].known).toBe(2);
       expect(result.stillToDo.join(' ')).toContain('oracle spells to add: 4 level 0, 2 level 1');
+    });
+
+    it('changes the spells per day of one spell level from a class level on, or of every level', () => {
+      const base = '{"ability": "int", "type": "prepared", "magic": "arcane", "table": "wizard"}';
+      const changed = (change: string) => spellcastingFrom(`${base.slice(0, -1)}, "spells_per_day_change": ${change}}`, 'Wizard', 10);
+      expect(changed('[{"spell_level": 4, "from": 10, "change": -1}]').spellcasting?.perDayChange).toEqual([{change: -1, spellLevel: 4, from: 10}]);
+      expect(changed('-1').spellcasting?.perDayChange).toBe(-1);
+      expect(changed('[{"spell_level": 12, "change": -1}]').problems.join(' ')).toContain('spells_per_day_change');
+      const scholar = [{change: -1, spellLevel: 4, from: 10}];
+      expect([perDayChangeAt(scholar, 9, 4), perDayChangeAt(scholar, 10, 4), perDayChangeAt(scholar, 10, 3)]).toEqual([0, -1, 0]);
+      expect([perDayChangeAt(-1, 1, 0), perDayChangeAt(-1, 1, 1)]).toEqual([0, -1]);
     });
 
     it('casts from a table of its own, read row by row from its page', () => {

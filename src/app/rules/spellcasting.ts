@@ -1,5 +1,5 @@
 import {InjectionToken} from '@angular/core';
-import {CasterType, ClassSpellcasting, Feature, Spell, SpellLevel} from '../interfaces/character.interface';
+import {CasterType, ClassSpellcasting, Feature, Spell, SpellLevel, perDayChangeAt} from '../interfaces/character.interface';
 import {Character} from '../utils/character.class';
 import {abilityModifier} from '../ability-mod.pipe';
 import {ClassGroup, classGroups} from './class-progression';
@@ -163,7 +163,7 @@ const casterFeatures = (raw: Character): Feature[] => classCasters(raw).map(({gr
     [`${path}.casterLevel`]: casterLevel,
   };
   for (const level of castableSpellLevels(info, classLevel)) {
-    const base = Math.max(0, (spellsPerDay(info, classLevel, level) || 0) + (level >= 1 ? info.perDayChange || 0 : 0));
+    const base = Math.max(0, (spellsPerDay(info, classLevel, level) || 0) + perDayChangeAt(info.perDayChange, classLevel, level));
     adjustments[`${path}.spells.${level}.perDay.total`] = base;
     adjustments[`${path}.spells.${level}.perDay.current`] = base;
   }

@@ -440,6 +440,20 @@ export type SpellRow = (number | null)[];
 
 // what makes a class a spellcaster, given on its class levels (ClassLevel.spellcasting, see class-presets.ts)
 // its caster is spells.<origin>, worked out by rules/spellcasting.ts from the levels in the class
+// a change of a caster's spells per day at one spell level (every one from 1st when left out), from a class level on
+export interface PerDayChange {
+  change: number;
+  spellLevel?: number;
+  from?: number;
+}
+
+// what the spells per day of a spell level change by at a class level (ClassSpellcasting.perDayChange)
+export const perDayChangeAt = (change: ClassSpellcasting['perDayChange'], classLevel: number, spellLevel: number): number =>
+  spellLevel < 1 || !change ? 0
+    : typeof change === 'number' ? change
+    : change.filter(c => (c.spellLevel === undefined || c.spellLevel === spellLevel) && classLevel >= (c.from ?? 1))
+      .reduce((sum, c) => sum + (Number(c.change) || 0), 0);
+
 export interface ClassSpellcasting {
   origin: string;
   ability: string;
@@ -455,8 +469,10 @@ export interface ClassSpellcasting {
   // added to the class level for the caster level (paladin and ranger: -3)
   casterLevelOffset?: number;
   // added to the spells per day of its table at each spell level from 1st, never below 0 (an archetype whose spells per
-  // day are one fewer at each level: -1). a level its table gives a 0 still gets its bonus spells
-  perDayChange?: number;
+  // day are one fewer at each level: -1). a level its table gives a 0 still gets its bonus spells. or changes of one
+  // spell level each, from a class level on (a scroll scholar's one fewer 4th-level slot from 10th:
+  // [{spellLevel: 4, from: 10, change: -1}])
+  perDayChange?: number | PerDayChange[];
   // a cleric gets one domain slot per spell level it can cast, from 1st on up
   domainSlots?: boolean;
   // a wizard that picks a specialty school (CasterType.school) gets one school slot per spell level from 1st on up

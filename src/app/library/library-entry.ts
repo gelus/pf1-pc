@@ -1,6 +1,7 @@
 import {FavoredClassOption, Feature, Spell} from '../interfaces/character.interface';
 import {ABILITIES} from '../rules/ability-damage';
 import {fromForm} from '../ai/feature-form';
+import {archetypeCasting} from '../ai/spells';
 import {ClassPreset} from '../rules/class-presets';
 import {applyArchetypes} from '../rules/archetypes';
 import {Archetype, ClassLevel, featureKey} from '../utils/classlevel.class';
@@ -246,7 +247,10 @@ export const classLevelsOf = (
   // its class skills, proficiencies and spellcasting as the archetypes change them, kept on the class's levels
   if (built.length && taken.length) {
     const archetypes = taken.map(archetype => archetype.archetype);
-    const others = applyArchetypes(built[0], built.slice(1), archetypes);
+    // (and its casting as they change it, as add_class_level does: a scroll scholar's one fewer 4th-level slot)
+    const casting = archetypeCasting(built[0].spellcasting, archetypes, className, built.length);
+    problems.push(...casting.problems);
+    const others = applyArchetypes(built[0], built.slice(1), archetypes, casting.spellcasting);
     built.forEach((level, i) => { if (i && others.has(level)) built[i] = others.get(level)!; });
   }
   return {levels: built, problems};

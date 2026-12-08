@@ -422,7 +422,8 @@ A companion (`rules/companions.ts`: cohort, familiar, animal companion, mount, e
   An archetype may replace nothing (a totem warrior), said as `"replaces": "none"`. The archetype page is read into a
   `FACT: replaced features` line that the AI's list is held to, holding only what the page says in so many words. Names are matched by `featureKey` ("Bravery +1" is
   bravery). An archetype that changes casting gives `spellcasting`: `"none"`, or only what changes
-  (`{"ability": "int"}`, `{"spells_per_day_change": -1}`, `{"extra_slot": "none"}`). The change is merged over the
+  (`{"ability": "int"}`, `{"spells_per_day_change": -1}`, a slot of one spell level from a class level on
+  `{"spells_per_day_change": [{"spell_level": 4, "from": 10, "change": -1}]}`, `{"extra_slot": "none"}`). The change is merged over the
   class's own (`spellcastingFrom` with a base), kept on every level of the class, and applied again when
   `set_class_spellcasting` replaces the class's casting.
 - **Alternate racial traits work the same way.** A racial trait has `replaces` (`Feature.replaces`), and the traits it
@@ -614,7 +615,9 @@ the general path as before, which keeps being improved: an entry never stands in
 - **Writing an archetype** (`gen_archetype.py`'s authoring): a feature that "functions as the class ability, but..." takes
   `likeClass` (the class feature's adjustments, under its changes); `stages` (a feature gained again later) may grant
   feats and grow; `tradesAt` on a feature names steps the page trades without saying "replaces" ("doesn't gain additional
-  uses of smite evil at 4th, 10th and 16th levels").
+  uses of smite evil at 4th, 10th and 16th levels"). A trade of slots or spells known ("the normal addition of a new
+  4th-level spell slot", "bonus school spell slots") is the archetype's `spellcasting`, never a trade of Spells; the
+  library's class levels take it as add_class_level does.
 - **Spells** (`SpellData`): the app's own `Spell` (its statistics and text verbatim) with its level in each class that
   casts it (`levels`, "sorcerer/wizard 3" being both) and its effect: what its cast puts on the creature it affects, as
   adjustments (a debuff's as penalties; what grows with caster level a formula of `{casterLevel}`, filled in at the cast,

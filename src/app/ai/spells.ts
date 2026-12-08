@@ -100,8 +100,20 @@ export const spellcastingFrom = (
   const extra = lower(given['extra_slot'] ?? given['extraSlot']);
   if (extra && extra !== 'domain' && extra !== 'school') problems.push('spellcasting.extra_slot is "domain" (a domain slot of each spell level, as a cleric) or "school" (a specialist\'s school slot, as a wizard)');
   const ignored = listOf(given['ignore_armor_spell_failure'] ?? given['ignoreArmorSpellFailure']).map(lower);
-  const perDayChange = Number(given['spells_per_day_change'] ?? given['perDayChange'] ?? 0);
-  if (!Number.isInteger(perDayChange)) problems.push('spellcasting.spells_per_day_change is a whole number added to the spells per day of each spell level from 1st (-1 for one fewer)');
+  // a number for every spell level from 1st, or changes of one spell level from a class level on
+  const changeGiven = given['spells_per_day_change'] ?? given['perDayChange'] ?? 0;
+  const perDayChange: ClassSpellcasting['perDayChange'] = Array.isArray(changeGiven)
+    ? changeGiven.map((c: any) => ({
+      change: Number(c?.change),
+      ...(c?.spell_level ?? c?.spellLevel) !== undefined ? {spellLevel: Number(c.spell_level ?? c.spellLevel)} : {},
+      ...c?.from !== undefined ? {from: Number(c.from)} : {},
+    }))
+    : Number(changeGiven);
+  if (Array.isArray(perDayChange)
+    ? !perDayChange.length || perDayChange.some(c => !Number.isInteger(c.change) || !c.change || (c.spellLevel !== undefined && !(Number.isInteger(c.spellLevel) && c.spellLevel >= 1 && c.spellLevel <= 9)) || (c.from !== undefined && !(Number.isInteger(c.from) && c.from >= 1 && c.from <= 20)))
+    : !Number.isInteger(perDayChange)) {
+    problems.push('spellcasting.spells_per_day_change is a whole number added to the spells per day of each spell level from 1st (-1 for one fewer), or a list of changes of one spell level from a class level on ([{"spell_level": 4, "from": 10, "change": -1}]: one fewer 4th-level slot from 10th)');
+  }
   if (problems.length) return {problems, notes};
   const spellcasting: ClassSpellcasting = {
     origin: className.trim().toLowerCase(), ability: ability!, type: type as ClassSpellcasting['type'], arcane: magic === 'arcane',
@@ -154,7 +166,8 @@ const changedSpellcasting = (base: ClassSpellcasting, change: {[key: string]: un
     ...(base.perDay && !newTable ? {spells_per_day: rows(base.perDay)} : {}),
     ...(base.known && !newTable ? {spells_known: rows(base.known)} : {}),
     ...(base.casterLevelOffset ? {caster_level_offset: base.casterLevelOffset} : {}),
-    ...(base.perDayChange ? {spells_per_day_change: base.perDayChange} : {}),
+    ...(Array.isArray(base.perDayChange) ? {spells_per_day_change: base.perDayChange.map(c => ({change: c.change, ...(c.spellLevel !== undefined ? {spell_level: c.spellLevel} : {}), ...(c.from !== undefined ? {from: c.from} : {})}))}
+      : base.perDayChange ? {spells_per_day_change: base.perDayChange} : {}),
     ...(base.domainSlots ? {extra_slot: 'domain'} : base.specialistSchool ? {extra_slot: 'school'} : {}),
     ...(base.ignoreArmorSpellFailure?.length ? {ignore_armor_spell_failure: base.ignoreArmorSpellFailure} : {}),
     ...change,

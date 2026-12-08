@@ -74,7 +74,14 @@ def steps(names):
         out.setdefault(name, []).extend(l for l in levels if l not in out.get(name, []))
     return out, rest
 missing, features, cites, replaces, alters, partial, trades_at = [], [], set(), [], [], [], {}
+# a phrase of a caster's slots or spells known ("the normal addition of a new 4th-level spell slot", "bonus school spell
+# slots") changes its casting, given as the archetype's spellcasting: never a trade of the class's Spells feature (a
+# scroll scholar "replaced Spells" and lost every slot). one that says no casting change is told, to be looked at
+SLOTS = re.compile(r'\bspell ?slots?\b|\bspells per day\b|\bspells known\b', re.I)
+casting_phrases = []
 for f in parsed['features']:
+    casting_phrases += [n for n in f['replaces'] + f['alters'] if SLOTS.search(n)]
+    f = {**f, 'replaces': [n for n in f['replaces'] if not SLOTS.search(n)], 'alters': [n for n in f['alters'] if not SLOTS.search(n)]}
     a = author['features'].get(f['name'])
     if a is None: missing.append(f['name']); continue
     if a.get('todo'): missing.append(f"{f['name']}: {a['todo']}"); continue
@@ -125,6 +132,8 @@ own = {key(f['name']) for f in features}
 alters += [r for r in replaces + list(trades_at) if key(r) in own and r not in alters]
 replaces = [r for r in replaces if key(r) not in own]
 trades_at = {n: l for n, l in trades_at.items() if key(n) not in own}
+if casting_phrases and 'spellcasting' not in arch:
+    print(f"{parsed['name']}: no spellcasting change given for: {'; '.join(casting_phrases)}")
 extra = sorted(set(author['features']) - {f['name'] for f in parsed['features']})
 if missing or extra:
     print('not written:', *missing, *(f'authored but not on the page: {e}' for e in extra), sep='\n  '); sys.exit(1)

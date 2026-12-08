@@ -40,7 +40,7 @@ export const ARCHETYPE_FORM = '[{"name": "Invulnerable Rager", "source_url": "<i
   + 'no class feature (its page says it replaces nothing) has "replaces": "none". One that changes '
   + 'how the class casts adds "spellcasting": "none" when the class casts nothing with it, else only what changes, as '
   + 'add_class_level\'s spellcasting: {"ability": "int"}, {"type": "spontaneous", "table": "sorcerer"}, '
-  + '{"spells_per_day_change": -1} (one fewer a day at each spell level from 1st), {"extra_slot": "none"} (no domain or school slot)';
+  + '{"spells_per_day_change": -1} (one fewer a day at each spell level from 1st; [{"spell_level": 4, "from": 10, "change": -1}] one fewer 4th-level slot from 10th), {"extra_slot": "none"} (no domain or school slot)';
 
 // the archetypes as the AI gave them: a JSON array (or one object), each named, with what it replaces from its page
 export const archetypesFrom = (value: unknown, className: string): {archetypes: Archetype[], problems: string[]} => {
