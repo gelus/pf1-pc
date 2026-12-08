@@ -23,7 +23,9 @@ export const picksOf = (char: Pick<Character, 'classLevels'>, className: string,
   const key = featureKey(feature);
   const levels = (char.classLevels || []).filter(level => (level?.name || '').trim().toLowerCase() === className.trim().toLowerCase());
   return levels.flatMap(level => Object.entries(level.picks || {})
-    .filter(([named, pick]) => featureKey(named) === key && pick && String(pick.pick ?? '').trim())
+    // (a pick of "none" answers its level and gives nothing: an invested regent who keeps the level's bonus feat
+    // instead of a vested power)
+    .filter(([named, pick]) => featureKey(named) === key && pick && String(pick.pick ?? '').trim() && !/^none$/i.test(String(pick.pick).trim()))
     .map(([, pick]) => ({level, pick})));
 };
 
@@ -98,8 +100,11 @@ export const pickProblemsOf = (char: Pick<Character, 'classLevels'>): string[] =
 //    "skills.climb.value[{pick:Favored Terrain}]": "floor({pick.amount} / 2)")
 //  {raises:<Feature>}: how many of that feature's raises the character gave this feature instead ("improve this bonus
 //    in place of a favored terrain's": a cinderwalker's Born to the Fire, "2 + 2 * {raises:Favored Terrain}")
+//  {picks:<Feature>}: how many picks of that feature were made, a "none" aside (a vested power taken "in place of
+//    selecting a monk bonus feat": "bonusFeats": "-{picks:Vested Power}")
 const OTHERS_PICK = /\{pick:([^{}]+)\}/i;
 const RAISES = /\{raises:([^{}]+)\}/gi;
+const PICKS = /\{picks:([^{}]+)\}/gi;
 const pickRuleOf = (char: Pick<Character, 'classLevels'>, feature: string): {className: string, rule: FeaturePicks} | undefined => {
   const key = featureKey(feature);
   for (const level of char.classLevels || []) {
@@ -115,8 +120,13 @@ export const raisesOf = (char: Pick<Character, 'classLevels'>, feature: string, 
 };
 export const withOthersPicks = (feature: Feature, char: Pick<Character, 'classLevels'>): Feature => {
   const written = JSON.stringify(feature.adjustments || {});
-  if (!OTHERS_PICK.test(written) && !/\{raises:/i.test(written)) return feature;
-  const raised = (text: string) => text.replace(RAISES, (_, by: string) => String(raisesOf(char, feature.name || '', by.trim())));
+  if (!OTHERS_PICK.test(written) && !/\{(raises|picks):/i.test(written)) return feature;
+  const counted = (named: string): number => {
+    const of = pickRuleOf(char, named);
+    return of ? picksOf(char, of.className, named).length : 0;
+  };
+  const raised = (text: string) => text.replace(RAISES, (_, by: string) => String(raisesOf(char, feature.name || '', by.trim())))
+    .replace(PICKS, (_, of: string) => String(counted(of.trim())));
   const adjustments: {[path: string]: unknown} = {};
   for (const [path, value] of Object.entries(feature.adjustments || {})) {
     const text = raised(JSON.stringify(value ?? null));

@@ -477,8 +477,8 @@ const formulaProblems = (formula: string, path: string, reference: Character): A
   for (const {path: ref, mod} of parsed.references) {
     // what another feature gives ({feature:Bravery}, {feature:Bravery:saves.will[fear]}): known once it is applied. a
     // path named must be one ({feature:Bravery:will} is no path)
-    // (what a feature's raises gave this one, written in: rules/picks.ts)
-    if (/^raises:/i.test(ref)) continue;
+    // (what a feature's raises gave this one, and how many picks a feature made, written in: rules/picks.ts)
+    if (/^(raises|picks):/i.test(ref)) continue;
     // (the bonus of a type a path has: {bonus:ac:shield}, its path a path)
     if (/^bonus:/i.test(ref)) {
       const [, on, type] = ref.split(':');

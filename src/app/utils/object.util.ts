@@ -29,7 +29,7 @@ export const setByPath = (obj: any, path: string, val: any): void => {
 // value can be a number, or a string and be assigned directly
 // value can be a "calculated string": a formula of numbers, references to the character and arithmetic, see evaluateVal
 const calculatedStringRegex =
-  /^(\s|[\d.*+\-\/(),]|(floor|ceil|round|abs|min|max)(?=\s*\()|{((mod|stat):)?[a-z0-9_. ]+}|{(feature|bonus|raises):[^{}]+})+$/i
+  /^(\s|[\d.*+\-\/(),]|(floor|ceil|round|abs|min|max)(?=\s*\()|{((mod|stat):)?[a-z0-9_. ]+}|{(feature|bonus|raises|picks):[^{}]+})+$/i
 // whether a value is a calculated string, a formula evaluateVal can resolve to a number
 export const isCalculatedString = (val: any): val is string => typeof val === 'string' && calculatedStringRegex.test(val);
 
@@ -71,6 +71,7 @@ export const assignByPath = (obj: any, path:string|string[], val:any) => {
 //                              {bonus:ac:shield} (the bonus of that type the path has, once everything is applied: the
 //                              highest, or the sum for a type that stacks; 0 without one)
 //                              {raises:Favored Terrain} (a feature's raises given to this one, written in, rules/picks.ts)
+//                              {picks:Vested Power} (how many picks of a feature were made, none aside, written in too)
 //  operators                   + - * / and a leading minus, -{mod:abilityScores.dex}
 //  functions                   floor(x) ceil(x) round(x) abs(x) min(a, b, ...) max(a, b, ...)
 // division is not rounded: pathfinder rounds down, so "1d6 per 2 rogue levels" is ceil({level.rogue}/2) and "1 per 4 levels" floor({level}/4)
@@ -93,7 +94,7 @@ const tokenizeFormula = (formula: string): FormulaToken[] | string => {
     const rest = formula.slice(i);
     const space = /^\s+/.exec(rest);
     if (space) { i += space[0].length; continue; }
-    const feature = /^{\s*(feature|bonus|raises):\s*([^{}]+?)\s*}/i.exec(rest);
+    const feature = /^{\s*(feature|bonus|raises|picks):\s*([^{}]+?)\s*}/i.exec(rest);
     if (feature) {
       tokens.push({kind: 'reference', path: `${feature[1].toLowerCase()}:${feature[2]}`, mod: false});
       i += feature[0].length;
@@ -174,7 +175,7 @@ const referenceValue = (ob: any, path: string, mod: boolean): number => {
     const read = ob[BONUS_VALUE] as ((path: string, type: string) => number) | undefined;
     return read ? read(bonus[1].trim(), bonus[2].trim()) : NaN;
   }
-  if (/^raises:/i.test(path)) return NaN;
+  if (/^(raises|picks):/i.test(path)) return NaN;
   const feature = /^feature:(.+)$/i.exec(path);
   if (feature) {
     const read = ob[FEATURE_VALUE] as FeatureValue | undefined;

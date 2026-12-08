@@ -48,7 +48,7 @@
   },
   "Vested Power (Ex or Sp)": {
    "shownIn": "specialQuality",
-   "descriptionOnly": "no path: a vested power taken in place of a level's monk bonus feat is kept on that level, and the bonus feat count still holds that feat",
+   "descriptionOnly": "a vested power taken in place of a level's monk bonus feat is that level's pick, and takes the feat from the count; a pick of \"none\" keeps the feat",
    "replaces": [],
    "picks": {
     "at": [
@@ -61,11 +61,14 @@
     "first": 0,
     "by": 0,
     "more": "all",
-    "label": "a vested power in place of this level's monk bonus feat, or none to keep the bonus feat"
+    "label": "a vested power in place of this level's monk bonus feat, or \"none\" to keep the bonus feat"
    },
    "partial": [
     "the bonus feats given up for vested powers"
-   ]
+   ],
+   "adjustments": {
+    "bonusFeats": "-{picks:Vested Power}"
+   }
   },
   "Vested Powers": {
    "shownIn": "specialAttack",

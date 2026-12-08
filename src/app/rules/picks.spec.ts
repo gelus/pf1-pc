@@ -76,4 +76,15 @@ describe('picks of a class feature', () => {
     expect(service.adjustmentsMap['skills.stealth.value']?.find(e => e.origin === 'Refined Education')?.value).toBe('floor({level.rogue} / 2)');
     expect(service.adjustmentsMap['skills.knowledge.subSkills.arcana.value']?.find(e => e.origin === 'Refined Education')?.value).toBe('floor({level.rogue} / 2)');
   });
+
+  it('counts the picks of a feature, a pick of "none" answering its level with nothing (a vested power for a bonus feat)', () => {
+    const vested = new Feature({name: 'Vested Power (Ex or Sp)', adjustments: {bonusFeats: '-{picks:Vested Power}'},
+      picks: {at: [2, 6], first: 0, by: 0, more: 'all', label: 'a vested power, or "none"'}} as any);
+    const char = new Character();
+    char.classLevels = levels('Monk', 6, vested, {2: {'Vested Power (Ex or Sp)': {pick: 'Commanding Presence'}}, 6: {'Vested Power (Ex or Sp)': {pick: 'none'}}});
+    service.initializeCharacter(char);
+    service.applied();
+    expect(service.adjustmentsMap['bonusFeats']?.find(e => e.origin === 'Vested Power (Ex or Sp)')?.value).toBe('-1');
+    expect(pickProblemsOf(char)).toEqual([]);
+  });
 });

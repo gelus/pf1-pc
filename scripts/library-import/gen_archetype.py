@@ -37,7 +37,7 @@ def whole(names): return [feature_in(n) for n in names if feature_in(n)]
 # the pieces of one partial trade the page lists with commas ("the rage powers gained at 4th, 8th, and 12th levels"),
 # put back together as the page says it
 def parts(names):
-    pieces = [n for n in names if not feature_in(n) and re.search(r'\b\d+(st|nd|rd|th)\b|\brage powers?\b|\bbonus feats?\b|\btalents?\b|\blevels?\b', n)]
+    pieces = [n for n in dict.fromkeys(re.sub(r'\s+', ' ', x).strip() for x in names) if not feature_in(n) and re.search(r'\b\d+(st|nd|rd|th)\b|\brage powers?\b|\bbonus feats?\b|\btalents?\b|\blevels?\b', n)]
     return [', '.join(pieces)] if pieces else []
 # the steps of a feature gained at several levels it trades, by the levels the class table names the feature at:
 # "weapon training 1", "3", "4" (the page's "weapon training 1, 3, and 4") are its 1st, 3rd and 4th; "the bonus feat
@@ -81,15 +81,20 @@ SLOTS = re.compile(r'\bspell ?slots?\b|\bspells per day\b|\bspells known\b', re.
 casting_phrases = []
 for f in parsed['features']:
     casting_phrases += [n for n in f['replaces'] + f['alters'] if SLOTS.search(n)]
-    f = {**f, 'replaces': [n for n in f['replaces'] if not SLOTS.search(n)], 'alters': [n for n in f['alters'] if not SLOTS.search(n)]}
+    # (a phrase the page's "alters" took a "replaces" into, "alters arcane bond and replaces the spellbooks class feature":
+    # a replace)
+    moved = [re.sub(r'^\s*replaces?\s+', '', n) for n in f['alters'] if re.match(r'^\s*replaces?\s', n)]
+    f = {**f, 'replaces': [n for n in f['replaces'] + moved if not SLOTS.search(n)],
+         'alters': [n for n in f['alters'] if not SLOTS.search(n) and not re.match(r'^\s*replaces?\s', n)]}
     a = author['features'].get(f['name'])
     if a is None: missing.append(f['name']); continue
     if a.get('todo'): missing.append(f"{f['name']}: {a['todo']}"); continue
     stepped, rest = steps(f['replaces'])
     for name, levels in a.get('tradesAt', stepped).items(): trades_at.setdefault(name, []).extend(l for l in levels if l not in trades_at.get(name, []))
-    replaces += [r for r in a.get('replaces', whole(rest)) if r not in replaces]
-    alters += [r for r in a.get('alters', whole(f['alters'])) if r not in alters]
-    partial += [r for r in a.get('partial', parts(rest + f['alters']) + partly) if r not in partial]; partly.clear()
+    # (each once: a page may name one twice, "replaces X" in its alters sentence and again)
+    replaces += [r for r in dict.fromkeys(a.get('replaces', whole(rest))) if r not in replaces]
+    alters += [r for r in dict.fromkeys(a.get('alters', whole(f['alters']))) if r not in alters]
+    partial += [r for r in dict.fromkeys(a.get('partial', parts(rest + f['alters']) + partly)) if r not in partial]; partly.clear()
     if a.get('skip'): continue
     gained = a.get('gainedAt') or f['level'] or 1
     feature = {'name': a.get('as', f['name']), 'description': f['text'], 'adjustments': extras(a, a.get('as', f['name']), cites), 'gainedAt': gained}

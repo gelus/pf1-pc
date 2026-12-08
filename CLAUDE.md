@@ -183,7 +183,9 @@ is written by someone other than the code.
   for every pick of that feature, with `{pick.amount}` its bonus ("half your favored terrain bonus in any of your
   favored terrains"). A two-situation bonus names both in its variant, `[{pick:Favored Terrain} on the Shadow Plane]`.
   A level's raise may name another feature instead of a pick, and that feature counts them with `{raises:Favored
-  Terrain}` ("improve this in place of a favored terrain's bonus").
+  Terrain}` ("improve this in place of a favored terrain's bonus"). `{picks:<Feature>}` counts the picks made, and a pick
+  of "none" answers its level with nothing: an invested regent's vested power "in place of a monk bonus feat" is
+  `"bonusFeats": "-{picks:Vested Power}"`.
 - **The bonus of a type a path has**, `{bonus:ac:shield}` ("your shield's bonus to AC"): the highest of that type (the
   sum for dodge, untyped, circumstance), 0 without one. An item's own numbers (armor's enhancement) aren't kept apart
   yet, so only what its bonus type says can be read.
