@@ -159,7 +159,8 @@ is written by someone other than the code.
   "undead", "raise": "..."}}`), as favored class choices are kept. The feature says the class levels it picks at, the
   first bonus and how later ones grow (`more: 'all'`, every earlier pick grows: weapon training; `'one'`, the level's
   raise grows one: favored enemy). Its adjustments name the pick, `"attackRollBonus[{pick}]": "{pick.amount}"`, and are
-  written once for every pick, so `{feature:Favored Enemy:attackRollBonus[undead]}` reads one pick's bonus. A level owed
+  written once for every pick, so `{feature:Favored Enemy:attackRollBonus[undead]}` reads one pick's bonus. In a skill's path
+  a pick is its skill, a family's as its subSkills (`"skills.{pick}.value"` with "Knowledge (arcana)"). A level owed
   its pick is told by the class step's check; `add_class_level picks` and the class level form set them. An archetype
   that takes a step takes its pick level too.
 - **A pick made when a feature is gained** (`Feature.choice`, `rules/feature-choices.ts`): a druid's nature bond (a
