@@ -1,7 +1,6 @@
-import {FavoredClassOption, Feature, Spell} from '../interfaces/character.interface';
+import {ClassSpellcasting, FavoredClassOption, Feature, Spell} from '../interfaces/character.interface';
 import {ABILITIES} from '../rules/ability-damage';
 import {fromForm} from '../ai/feature-form';
-import {archetypeCasting} from '../ai/spells';
 import {ClassPreset} from '../rules/class-presets';
 import {applyArchetypes} from '../rules/archetypes';
 import {Archetype, ClassLevel, featureKey} from '../utils/classlevel.class';
@@ -203,6 +202,9 @@ const withoutSteps = (feature: LibraryClassFeature, levels: number[], table: Cla
 export const classLevelsOf = (
   entry: LibraryEntry & {kind: 'class'}, levels: number, picks?: {[choice: string]: string}, applied?: unknown,
   archetypes: (LibraryEntry & {kind: 'archetype'})[] = [],
+  // the class's casting as its archetypes change it (ai/spells.ts archetypeCasting), given by the checks: passed in, so
+  // the AI's builders stay out of the first bundle. add_class_level changes it itself as the level is added
+  casting?: (base: ClassSpellcasting | undefined, archetypes: Archetype[], className: string, classLevel: number) => {spellcasting?: ClassSpellcasting | null, problems: string[]},
 ): {levels: ClassLevel[], problems: string[]} => {
   const data = withChoices(entry.data, picks);
   // with archetypes: the class's features they replace left out, those they alter left out when the archetype gives
@@ -247,10 +249,10 @@ export const classLevelsOf = (
   // its class skills, proficiencies and spellcasting as the archetypes change them, kept on the class's levels
   if (built.length && taken.length) {
     const archetypes = taken.map(archetype => archetype.archetype);
-    // (and its casting as they change it, as add_class_level does: a scroll scholar's one fewer 4th-level slot)
-    const casting = archetypeCasting(built[0].spellcasting, archetypes, className, built.length);
-    problems.push(...casting.problems);
-    const others = applyArchetypes(built[0], built.slice(1), archetypes, casting.spellcasting);
+    // (and its casting as they change it, when asked: a scroll scholar's one fewer 4th-level slot)
+    const changed = casting?.(built[0].spellcasting, archetypes, className, built.length);
+    problems.push(...changed?.problems || []);
+    const others = applyArchetypes(built[0], built.slice(1), archetypes, changed?.spellcasting);
     built.forEach((level, i) => { if (i && others.has(level)) built[i] = others.get(level)!; });
   }
   return {levels: built, problems};

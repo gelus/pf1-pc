@@ -1,6 +1,7 @@
 import {missingPicks} from '../utils/choices';
 import {ApplyCharacterService} from '../apply-character.service';
 import {FavoredClassOption, Feature} from '../interfaces/character.interface';
+import {archetypeCasting} from '../ai/spells';
 import {formatProblems, validateFeature} from '../rules/adjustment-schema';
 import {Character} from '../utils/character.class';
 import {ClassLevel} from '../utils/classlevel.class';
@@ -225,13 +226,13 @@ const classProblems = (
     return built;
   };
   const at = (levels: number, picks?: {[choice: string]: string}, scores?: {[ability: string]: number}, featureChoices?: {[feature: string]: string}): ReturnType<typeof classLevelsOf> => {
-    const once = answered(classLevelsOf(entry, levels, picks, undefined, archetypes), featureChoices);
+    const once = answered(classLevelsOf(entry, levels, picks, undefined, archetypes, archetypeCasting), featureChoices);
     const character = blank();
     Object.assign(character.abilityScores, scores || {});
     character.classLevels = once.levels;
     service.initializeCharacter(JSON.parse(JSON.stringify(character)));
     // the uses a day need the character's ability modifiers: built again with them, as a level up does
-    const again = answered(classLevelsOf(entry, levels, picks, service.applied(), archetypes), featureChoices);
+    const again = answered(classLevelsOf(entry, levels, picks, service.applied(), archetypes, archetypeCasting), featureChoices);
     character.classLevels = again.levels;
     service.initializeCharacter(JSON.parse(JSON.stringify(character)));
     return again;
@@ -263,7 +264,7 @@ const classProblems = (
       }
     }
   }
-  const top = classLevelsOf(entry, data.table.length, choices, undefined, archetypes).levels;
+  const top = classLevelsOf(entry, data.table.length, choices, undefined, archetypes, archetypeCasting).levels;
   const all = top.flatMap(level => level.features);
   // the rules of archetypes: taken at the class's 1st level, no class feature they trade left at any level
   if (archetypes.length) {
