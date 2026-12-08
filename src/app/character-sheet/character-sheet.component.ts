@@ -49,7 +49,8 @@ import {ConditionPickerComponent} from '../condition-picker/condition-picker.com
 import {ChatRequestsService} from '../ai-chat/chat-requests.service';
 import {ThemeMode, ThemeService} from '../theme.service';
 import {RaceModalComponent} from '../race-modal/race-modal.component';
-import {LibraryDialogComponent, LibraryPanelKind} from '../library-picker/library-dialog.component';
+import {LibraryDialogComponent} from '../library-picker/library-dialog.component';
+import type {LibraryPanelKind} from '../library-picker/library-dialog.component';
 import {AlignmentModalComponent} from '../alignment-modal/alignment-modal.component';
 import {alignmentDescription, alignmentName, alignmentTooltip} from '../rules/alignments';
 import {TipDirective} from '../tip/tip.directive';

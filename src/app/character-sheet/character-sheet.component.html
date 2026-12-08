@@ -272,9 +272,12 @@
       </div>
     }
 
+    <!-- (loaded when first opened, not in the first bundle) -->
     @if (retrainOpen()) {
-      <app-retrain-dialog (closed)="retrainOpen.set(false)"
-        (editClassLevels)="retrainOpen.set(false); jsonModal.openModal('classLevels', rawCharacter.classLevels)"></app-retrain-dialog>
+      @defer (on immediate) {
+        <app-retrain-dialog (closed)="retrainOpen.set(false)"
+          (editClassLevels)="retrainOpen.set(false); jsonModal.openModal('classLevels', rawCharacter.classLevels)"></app-retrain-dialog>
+      }
     }
 
     <!-- the conditions on the character, in sight on every tab -->

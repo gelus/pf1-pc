@@ -124,7 +124,8 @@
 }
 <button type="button" class="add-item pf-btn pf-btn--secondary pf-btn--sm" (click)="itemModal.openModal()">Add Item</button>
 <button type="button" class="from-library pf-btn pf-btn--secondary pf-btn--sm" (click)="libraryOpen = true">From the library</button>
-@if (libraryOpen) { <app-library-dialog kind="item" (closed)="libraryOpen = false"></app-library-dialog> }
+<!-- (the library's pickers load when first opened: they are not in the first bundle) -->
+@if (libraryOpen) { @defer (on immediate) { <app-library-dialog kind="item" (closed)="libraryOpen = false"></app-library-dialog> } }
 <span class="add-place">
   <input class="new-place pf-input" [(ngModel)]="newPlace" placeholder="A place: the inn, home…" (keydown.enter)="addPlace()" aria-label="A new place's name"/>
   <button type="button" class="add-place-btn pf-btn pf-btn--quiet pf-btn--sm" (click)="addPlace()" [disabled]="!newPlace.trim()">Add place</button>

@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, DeferBlockState, TestBed } from '@angular/core/testing';
 import { JsonModalComponent } from './json-modal.component';
 import { ClassLevel } from '../utils/classlevel.class';
 import { Feature } from '../interfaces/character.interface';
@@ -23,9 +23,11 @@ describe('JsonModalComponent', () => {
     expect(fixture.nativeElement.querySelector('textarea:not(.description-textarea)')).toBeNull();
   });
 
-  it('should render ClassLevelFormComponent when opened with classLevels', () => {
+  it('should render ClassLevelFormComponent when opened with classLevels', async () => {
     component.openModal('classLevels', [new ClassLevel({ name: 'Fighter', hitDice: 10, level: 1 })]);
     fixture.detectChanges();
+    // (the form is deferred, out of the first bundle: rendered once its block is)
+    await (await fixture.getDeferBlocks())[0]?.render(DeferBlockState.Complete);
 
     expect(component.mode).toBe('classLevels');
     expect(fixture.nativeElement.querySelector('app-class-level-form')).toBeTruthy();
