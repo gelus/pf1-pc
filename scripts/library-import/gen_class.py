@@ -25,10 +25,16 @@ missing, features, cites, parts = [], [], set(), {}
 page_features = []
 for f in parsed['features']:
     splits = (author['features'].get(f['name']) or {}).get('splits', [])
+    named = [n for n in splits if isinstance(n, str)]
+    # (or a paragraph by the words it starts with, a part the table names apart: a sorcerer's bloodline feats, which
+    # archetypes trade by the levels the table gives them at, {"name": "Bloodline Feat", "starts": "At 7th level"})
+    starting = [n for n in splits if isinstance(n, dict)]
     kept, lifted = [], []
     for para in f['text'].split('\n\n'):
-        m = re.match(r'^(' + '|'.join(re.escape(n) for n in splits) + r')\s*\((Ex|Su|Sp)\):\s*(.*)$', para.strip(), re.S) if splits else None
+        m = re.match(r'^(' + '|'.join(re.escape(n) for n in named) + r')\s*\((Ex|Su|Sp)\):\s*(.*)$', para.strip(), re.S) if named else None
+        start = next((n for n in starting if para.strip().startswith(n['starts'])), None)
         if m: lifted.append({'name': m.group(1), 'type': m.group(2), 'text': m.group(3)})
+        elif start: lifted.append({'name': start['name'], 'type': '', 'text': para.strip()})
         else: kept.append(para)
     page_features += [{**f, 'text': '\n\n'.join(kept)}] + lifted
 for f in page_features:

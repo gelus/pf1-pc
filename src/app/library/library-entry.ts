@@ -167,9 +167,15 @@ export const raceFeaturesWith = (
 // by loses what those levels added (a fighter's bonus feats without the 6th level's: 2 at 4th, still 3 at 6th, 4 at
 // 12th), and it is gained at the first level whose step is kept. with no step kept, it is not gained at all
 // its steps are the levels the class table names it at ("Weapon training 2" at 9th)
-const withoutSteps = (feature: LibraryClassFeature, levels: number[], table: ClassTableRow[]): LibraryClassFeature[] => {
+// a part of the table names the longest class feature its words start with, its numbers aside ("slow fall 20 ft." is
+// slow fall, "smite evil 1/day" smite evil, "bloodline feat" a sorcerer's Bloodline Feat and "bloodline power" Bloodline)
+const tableNames = (part: string, features: string[]): string => {
+  const key = featureKey(part);
+  return features.filter(name => name && (key === name || key.startsWith(`${name} `))).sort((a, b) => b.length - a.length)[0] ?? key;
+};
+const withoutSteps = (feature: LibraryClassFeature, levels: number[], table: ClassTableRow[], features: string[]): LibraryClassFeature[] => {
   const key = featureKey(feature.name);
-  const named = table.filter(row => row.special.split(',').some(part => featureKey(part) === key)).map(row => row.level);
+  const named = table.filter(row => row.special.split(',').some(part => tableNames(part, features) === key)).map(row => row.level);
   const kept = (named.length ? named : [feature.gainedAt]).filter(level => !levels.includes(level)).sort((a, b) => a - b);
   if (!kept.length) return [];
   const copy = JSON.parse(JSON.stringify(feature)) as LibraryClassFeature;
@@ -217,10 +223,11 @@ export const classLevelsOf = (
       steps.set(featureKey(name), [...(steps.get(featureKey(name)) || []), ...levels]);
     }
   }
+  const classFeatures = data.features.map(feature => featureKey(feature.name));
   data.features = [
     ...data.features.filter(feature => !trades.has(featureKey(feature.name))).flatMap(feature => {
       const levels = steps.get(featureKey(feature.name));
-      return levels ? withoutSteps(feature, levels, data.table) : [feature];
+      return levels ? withoutSteps(feature, levels, data.table, classFeatures) : [feature];
     }),
     ...taken.flatMap(archetype => archetype.features)];
   const {proficiencies, startingWealth, spellcasting, ...each} = data.preset;

@@ -42,8 +42,15 @@ def parts(names):
 # the steps of a feature gained at several levels it trades, by the levels the class table names the feature at:
 # "weapon training 1", "3", "4" (the page's "weapon training 1, 3, and 4") are its 1st, 3rd and 4th; "the bonus feat
 # gained at 6th level" and "bonus feats gained at 1st", "10th levels" are those levels. the phrases left are whole trades
+# a part of the table names the longest class feature its words start with, its numbers aside ("slow fall 20 ft." is
+# slow fall, "smite evil 1/day" smite evil, "bloodline feat" a sorcerer's Bloodline Feat and "bloodline power" Bloodline)
+class_keys = [key(c['name']) for c in class_entry['data']['features']]
+def table_names(part):
+    k = key(part)
+    named = [c for c in class_keys if c and (k == c or k.startswith(c + ' '))]
+    return max(named, key=len) if named else k
 def table_levels(name):
-    return [r['level'] for r in class_entry['data']['table'] if any(key(p) == key(name) for p in r['special'].split(','))]
+    return [r['level'] for r in class_entry['data']['table'] if any(table_names(p) == key(name) for p in r['special'].split(','))]
 partly = []
 def steps(names):
     out, rest, current = {}, [], None
@@ -101,6 +108,13 @@ for f in parsed['features']:
                          **({'shownIn': stage.get('shownIn', feature.get('shownIn'))} if stage.get('shownIn', feature.get('shownIn')) else {})})
 # every step of a feature taken is the whole feature
 for name, levels in list(trades_at.items()):
+    # (a feature the table never names has no steps: what the levels take of it is a part of it, "the bloodline spell
+    # gained at 3rd level" of a sorcerer's bloodline, never the whole of it)
+    if not table_levels(name):
+        del trades_at[name]
+        part = f"{name.lower()} of level {', '.join(map(str, sorted(levels)))}"
+        if part not in partial: partial.append(part)
+        continue
     if set(table_levels(name)) <= set(levels):
         del trades_at[name]
         if name not in replaces: replaces.append(name)
