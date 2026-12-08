@@ -14,14 +14,24 @@
  },
  "examples": [
   {
-   "expect": {}
+   "abilityScores": {
+    "wis": 14
+   },
+   "expect": {
+    "skills.diplomacy.value": 2
+   }
   }
  ],
  "data": {
   "feature": {
    "name": "Diabolical Negotiator",
    "description": "You can add your Intelligence or Wisdom modifier (whichever is higher) on Diplomacy checks in place of your Charisma modifier. You can shift a creature’s attitude more than two steps with Diplomacy, and a creature’s attitude is only decreased by one step if you roll a natural 1 and fail the check by 5 or more.",
-   "adjustments": {},
+   "adjustments": {
+    "skills.diplomacy.abilities": [
+     "int",
+     "wis"
+    ]
+   },
    "prerequisites": "Skill Focus (Diplomacy), worshiper of Asmodeus"
   }
  }

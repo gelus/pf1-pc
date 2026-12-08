@@ -58,6 +58,12 @@ export class Attack {
   toHitBonus: number = 0;
   damageAbility: string = '';
   damageBonus:number = 0;
+  // abilities it may use in place of its own, the best modifier counting (rules/attacks.ts): Weapon Finesse's Dex in
+  // place of Str to hit ("melee.@finesse weapons.toHitAbilities": ["dex"]), Fencing Grace's Dex in place of Str to
+  // damage, Zen Archery's Wis to hit with a bow. in place of the Str it adds to damage, never more than once its
+  // modifier (a two-handed weapon's 1 1/2 is Strength's alone), halved as an off-hand's
+  toHitAbilities: string[] = [];
+  damageAbilities: string[] = [];
   crit: number = 20;
   critMultiplier: number = 2;
   // its threat range doubled (Improved Critical, keen edge): 20 becomes 19-20, 19-20 becomes 17-20. effects that
@@ -73,6 +79,9 @@ export class Attack {
   // manufactured weapons: how it is wielded, and whether it is a light weapon
   hand: AttackHand = 'primary';
   light: boolean = false;
+  // a weapon Weapon Finesse works with though it is not light, as its page says (a rapier, a whip, an elven curve
+  // blade): with light weapons and natural attacks, what the @finesse weapons selector picks
+  finesse: boolean = false;
   // natural attacks: a secondary attack (-5 to hit, 1/2 str), and how many of them the creature has (2 claws)
   secondary: boolean = false;
   count: number = 1;
@@ -123,6 +132,17 @@ export class Attack {
 export const ATTACK_SELECTOR = /^(melee|ranged)\.@([^.]+)\.(.+)$/;
 const words = (value: string): string => value.toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim()
   .split(' ').map(word => word.length > 3 ? word.replace(/(?<!s)s$/, '') : word).join(' ');
+// the attacks of a kind the rules name by what they are, not by a weapon: @light weapons (a light weapon or an unarmed
+// strike), @natural weapons, @finesse weapons (those Weapon Finesse works with: light weapons, natural attacks and the
+// weapons whose page says so), @thrown weapons (thrown attacks)
+const unarmed = (attack: Partial<Attack>): boolean => /\bunarmed\b/i.test(`${attack.weapon || ''} ${attack.name || ''}`);
+const KINDS: {[kind: string]: (attack: Partial<Attack>) => boolean} = {
+  'light weapon': attack => !!attack.light || unarmed(attack),
+  'natural weapon': attack => attack.type === 'natural',
+  'thrown weapon': attack => !!attack.thrown,
+  'finesse weapon': attack => !!attack.light || !!attack.finesse || unarmed(attack) || attack.type === 'natural',
+};
+
 // @#<item id> is the attacks of one item: what @this on an item's feature becomes (rules/attacks.util.ts, ownAttacks),
 // @#<item id>:2 one end of a double weapon
 export const attackMatches = (attack: Partial<Attack>, selector: string): boolean => {
@@ -132,6 +152,7 @@ export const attackMatches = (attack: Partial<Attack>, selector: string): boolea
   }
   const wanted = words(selector);
   if (!wanted) return false;
+  if (KINDS[wanted]) return KINDS[wanted](attack);
   const joined = wanted.replace(/ /g, '');
   return [attack.weapon || '', ...(attack.groups || []), attack.name || ''].filter(Boolean).some(candidate => {
     const said = words(candidate);

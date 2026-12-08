@@ -13,14 +13,20 @@
  "Acrobatic Steps": {},
  "Agile Maneuvers": {
   "adjustments": {
-   "cmb": "{mod:abilityScores.dex} - {mod:abilityScores.str}"
+   "abilitiesFor.cmb": [
+    "dex"
+   ]
   },
   "examples": [
    {
-    "expect": {}
+    "abilityScores": {
+     "dex": 14
+    },
+    "expect": {
+     "cmb": 2
+    }
    }
-  ],
-  "descriptionOnly": "its Dexterity in place of its Strength"
+  ]
  },
  "Alertness": {
   "adjustments": {
@@ -1095,7 +1101,12 @@
   "descriptionOnly": "no path: its extra damage is the weapon's dice rolled twice, at the table"
  },
  "Weapon Finesse": {
-  "descriptionOnly": "no path: Dexterity in place of Strength on attacks with light weapons is the attack's; a shield's armor check penalty on them is told here"
+  "descriptionOnly": "made for a creature of its size; a shield's armor check penalty on its attack rolls is told here",
+  "adjustments": {
+   "melee.@finesse weapons.toHitAbilities": [
+    "dex"
+   ]
+  }
  },
  "Weapon Focus": {
   "adjustments": {

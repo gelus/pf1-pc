@@ -5,7 +5,7 @@ import {Feature} from '../interfaces/character.interface';
 import {validateAdjustments} from './adjustment-schema';
 
 // a skill checked with another ability in place of its own: the better modifier counts, as a bonus of the difference
-describe('skill abilities', () => {
+describe('ability swaps', () => {
   let service: ApplyCharacterService;
   beforeEach(() => {
     TestBed.configureTestingModule({});
@@ -54,7 +54,22 @@ describe('skill abilities', () => {
     expect(entries('skills.knowledge.subSkills.planes.value', 'Learned Master')).toEqual([[undefined, 2]]);
   });
 
+  it('makes initiative, a save, CMB and CMD with another ability, in a situation as a variant', () => {
+    const char = new Character();
+    char.abilityScores.str = 8; char.abilityScores.dex = 16; char.abilityScores.wis = 10; char.abilityScores.cha = 14;
+    char.feats.push(new Feature({name: 'Agile Maneuvers', adjustments: {'abilitiesFor.cmb': ['dex']}} as any));
+    char.traits.push(new Feature({name: 'Irrepressible', adjustments: {'abilitiesFor.will[enchantment]': ['cha']}} as any));
+    char.traits.push(new Feature({name: 'Clumsy', adjustments: {'abilitiesFor.init': ['str']}} as any));
+    service.initializeCharacter(char);
+    service.applied();
+    expect(entries('cmb', 'Agile Maneuvers')).toEqual([[undefined, 4]]);
+    expect(entries('saves.will', 'Irrepressible')).toEqual([['enchantment', 2]]);
+    expect(entries('init', 'Clumsy')).toEqual([]);
+  });
+
   it('is a path the validator knows', () => {
-    expect(validateAdjustments({'skills.heal.abilities': ['int'], 'skills.*.abilities[escaping bonds]': ['str']})).toEqual([]);
+    expect(validateAdjustments({'skills.heal.abilities': ['int'], 'skills.*.abilities[escaping bonds]': ['str'],
+      'abilitiesFor.cmb': ['dex'], 'abilitiesFor.will[enchantment]': ['cha'], 'melee.@finesse weapons.toHitAbilities': ['dex']})).toEqual([]);
+    expect(validateAdjustments({'abilitiesFor.ac': ['wis']}).length).toBe(1);
   });
 });

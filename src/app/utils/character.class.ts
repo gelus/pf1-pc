@@ -142,6 +142,10 @@ export class Character {
   // strike as if 5 levels higher (a hamatulatsu robe). its own formulas read its class's level that much higher, at
   // most 20, and its attacks' dice by level too. collected before any feature is applied, see ApplyCharacterService
   featureLevels: {[feature: string]: number} = {};
+  // abilities a number may be made with in place of its own, by the number (init, fort, ref, will, cmb, cmd: CMD's
+  // Strength), the best modifier counting: Agile Maneuvers' "abilitiesFor.cmb": ["dex"]. a skill's are its own
+  // (skills.<skill>.abilities), an attack's too (toHitAbilities), see rules/ability-swaps.rule.ts
+  abilitiesFor: {[stat: string]: string[]} = {};
   // the class options the character is owed, by their kind in lower case: rage powers, rogue talents, hexes, a swords
   // secret (classOptions.rage power: 3). its class table gives it by level (a feature's grows), and each one taken is a
   // feature with optionOf its kind, counted against it (rules/class-options.ts)

@@ -39,8 +39,15 @@
     {
      "name": "Guided",
      "description": "A character who attacks with a guided weapon modifies his attack rolls and weapon damage rolls with his Wisdom modifier, not his Strength modifier. A guided weapon may be wielded as a normal weapon, using Strength, but this imparts a –2 penalty on all attack rolls made in this manner.",
-     "adjustments": {},
-     "descriptionOnly": "no path: Wisdom to attack and damage in place of Strength (set works only on numbers: an attack's toHitAbility and damageAbility can't be set); the –2 with Strength"
+     "adjustments": {
+      "melee.@this.toHitAbilities": [
+       "wis"
+      ],
+      "melee.@this.damageAbilities": [
+       "wis"
+      ]
+     },
+     "descriptionOnly": "its Wisdom to damage is never halved off-hand; wielded with Strength instead, its –2 on attack rolls is told here"
     }
    ],
    "bonus": 1,

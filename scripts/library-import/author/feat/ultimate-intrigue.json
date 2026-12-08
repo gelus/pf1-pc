@@ -106,14 +106,17 @@
  },
  "Fencing Grace": {
   "adjustments": {
-   "cmd[disarm]": 2
+   "cmd[disarm]": 2,
+   "melee.@rapier.damageAbilities": [
+    "dex"
+   ]
   },
   "examples": [
    {
     "expect": {}
    }
   ],
-  "descriptionOnly": "of its rapier, with a panache point; Dex to the rapier's damage is told here"
+  "descriptionOnly": "of its rapier, with a panache point; one-handed, the other hand free, and not with two weapons or flurry of blows"
  },
  "Fey Spell Lore": {},
  "Fey Spell Versatility": {},
@@ -351,7 +354,12 @@
  "Sabotage Magic Item": {},
  "Sabotage Specialist": {},
  "Sabotaging Sunder": {
-  "descriptionOnly": "no path: its sabotage maneuver uses its Disable Device ranks and Dexterity modifier in place of its base attack bonus and Strength, worked out at the table"
+  "descriptionOnly": "its ranks in Disable Device in place of its base attack bonus on the maneuver are told here",
+  "adjustments": {
+   "abilitiesFor.cmb[sabotaging sunder]": [
+    "dex"
+   ]
+  }
  },
  "Sense Assumptions": {
   "descriptionOnly": "no path: its DC is that of its Sense Motive check, set by the target's Bluff"
@@ -387,8 +395,12 @@
  },
  "Starry Grace": {
   "adjustments": {
-   "melee.@starknife.damageBonus": "max(0, {mod:abilityScores.dex} - {mod:abilityScores.str})",
-   "ranged.@starknife.damageBonus": "max(0, {mod:abilityScores.dex} - {mod:abilityScores.str})"
+   "melee.@starknife.damageAbilities": [
+    "dex"
+   ],
+   "ranged.@starknife.damageAbilities": [
+    "dex"
+   ]
   },
   "examples": [
    {

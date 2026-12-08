@@ -43,6 +43,42 @@ describe('attack selectors', () => {
     expect(attackMatches({name: 'Dagger'}, 'longsword')).toBeFalse();
   });
 
+  it('picks attacks by their kind: light, natural, and those Weapon Finesse works with', () => {
+    expect(attackMatches({name: 'Dagger', light: true}, 'light weapons')).toBeTrue();
+    expect(attackMatches({name: 'Light Mace', light: true}, 'light weapons')).toBeTrue();
+    expect(attackMatches({name: 'Light Crossbow'}, 'light weapons')).toBeFalse();
+    expect(attackMatches({name: 'Unarmed Strike'}, 'light weapons')).toBeTrue();
+    expect(attackMatches({name: 'Bite', type: 'natural'}, 'natural weapons')).toBeTrue();
+    expect(attackMatches({name: 'Rapier', finesse: true}, 'finesse weapons')).toBeTrue();
+    expect(attackMatches({name: 'Bite', type: 'natural'}, 'finesse weapons')).toBeTrue();
+    expect(attackMatches({name: 'Longsword'}, 'finesse weapons')).toBeFalse();
+  });
+
+  it('makes an attack with a better ability in place of its own, to hit and to damage', () => {
+    const char = (str: number, dex: number, ...features: Feature[]) => {
+      const c = new Character();
+      c.bab = 1; c.abilityScores.str = str; c.abilityScores.dex = dex;
+      c.feats.push(new Feature({name: 'Weapons', adjustments: {melee: [
+        attack({name: 'Rapier', finesse: true}), attack({name: 'Longsword'}),
+        attack({name: 'Rapier (off hand)', finesse: true, hand: 'off'}), attack({name: 'Greatsword', hand: 'two-handed'}),
+      ]}}), ...features);
+      service.ruleModules = [attacksRule];
+      service.initializeCharacter(c);
+      return service.applied();
+    };
+    const finesse = feat('Weapon Finesse', {'melee.@finesse weapons.toHitAbilities': ['dex']});
+    const grace = feat('Fencing Grace', {'melee.@rapier.damageAbilities': ['dex'], 'melee.@greatsword.damageAbilities': ['dex']});
+    const applied = char(10, 18, finesse, grace);
+    expect(applied.melee[0].result!.toHit.parts.find(p => p.origin.startsWith('dex'))).toEqual({value: 4, origin: 'dex in place of str (Weapon Finesse)'});
+    expect(applied.melee[1].result!.toHit.total).toBe(1);
+    expect(applied.melee[0].result!.damage.bonus).toBe(4);
+    // halved off hand, and never more than once the modifier with two hands
+    expect(applied.melee[2].result!.damage.bonus).toBe(2);
+    expect(applied.melee[3].result!.damage.bonus).toBe(4);
+    // its own ability is kept when better
+    expect(char(18, 12, finesse, grace).melee[0].result!.toHit.parts.map(p => p.origin)).toContain('str');
+  });
+
   it('gives a bonus to the attacks of one weapon only, in their tooltips', () => {
     const applied = apply([attack({name: 'Masterwork Longsword'}), attack({name: 'Dagger', damage: '1d4'})], [],
       feat('Weapon Focus (longsword)', {'melee.@longsword.toHitBonus': 1}));

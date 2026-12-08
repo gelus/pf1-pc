@@ -9,8 +9,15 @@
      {
       "name": "Agile",
       "description": "A character with Weapon Finesse can apply her Dexterity modifier to damage rolls with an agile weapon in place of her Strength modifier.",
-      "adjustments": {},
-      "descriptionOnly": "no path: Dexterity to damage in place of Strength (set works only on numbers: an attack's damageAbility can't be set)"
+      "adjustments": {
+       "melee.@this.damageAbilities": {
+        "value": [
+         "dex"
+        ],
+        "if": "Weapon Finesse"
+       }
+      },
+      "descriptionOnly": "with Weapon Finesse; not raised for two hands, halved off-hand"
      }
     ]
    }

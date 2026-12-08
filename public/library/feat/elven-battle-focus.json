@@ -27,9 +27,28 @@
   "feature": {
    "name": "Elven Battle Focus",
    "description": "While using Elven Battle Style, you can add your Intelligence modifier to that weapon’s damage (instead of any other ability bonus or modifier you can add to your weapon damage). The weapon must be one appropriate for your size.",
-   "adjustments": {},
+   "adjustments": {
+    "melee.@longsword.damageAbilities": {
+     "value": [
+      "int"
+     ],
+     "if": "Elven Battle Style"
+    },
+    "melee.@rapier.damageAbilities": {
+     "value": [
+      "int"
+     ],
+     "if": "Elven Battle Style"
+    },
+    "melee.@elven.damageAbilities": {
+     "value": [
+      "int"
+     ],
+     "if": "Elven Battle Style"
+    }
+   },
    "prerequisites": "Int 13, Elven Battle Style, Elven Battle Training, Weapon Finesse, base attack bonus +4, weapon familiarity racial trait",
-   "descriptionOnly": "no path: its Intelligence modifier in place of another ability's on the weapon's damage, while in Elven Battle Style, which no path replaces"
+   "descriptionOnly": "while in Elven Battle Style, with its weapons (a longsword, a rapier, an elven weapon) made for its size"
   }
  }
 }

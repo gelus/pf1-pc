@@ -58,7 +58,27 @@
   "descriptionOnly": "no path: its defensive training or hatred against the opponent that hit it, whatever its type, at the table"
  },
  "Elven Battle Focus": {
-  "descriptionOnly": "no path: its Intelligence modifier in place of another ability's on the weapon's damage, while in Elven Battle Style, which no path replaces"
+  "descriptionOnly": "while in Elven Battle Style, with its weapons (a longsword, a rapier, an elven weapon) made for its size",
+  "adjustments": {
+   "melee.@longsword.damageAbilities": {
+    "value": [
+     "int"
+    ],
+    "if": "Elven Battle Style"
+   },
+   "melee.@rapier.damageAbilities": {
+    "value": [
+     "int"
+    ],
+    "if": "Elven Battle Style"
+   },
+   "melee.@elven.damageAbilities": {
+    "value": [
+     "int"
+    ],
+    "if": "Elven Battle Style"
+   }
+  }
  },
  "Elven Battle Style": {},
  "Elven Battle Torrent": {},

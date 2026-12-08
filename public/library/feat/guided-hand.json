@@ -12,8 +12,18 @@
  "facts": {
   "prerequisites": "Channel energy class feature, Channel Smite, proficiency with your deity’s favored weapon"
  },
+ "choices": [
+  {
+   "id": "weapon",
+   "kind": "weapon",
+   "label": "Guided Hand: your deity's favored weapon"
+  }
+ ],
  "examples": [
   {
+   "choices": {
+    "weapon": "longsword"
+   },
    "expect": {}
   }
  ],
@@ -21,7 +31,14 @@
   "feature": {
    "name": "Guided Hand",
    "description": "With your deity’s favored weapon, you can use your Wisdom modifier instead of your Strength or Dexterity modifier on attack rolls.",
-   "adjustments": {},
+   "adjustments": {
+    "melee.@{choice:weapon}.toHitAbilities": [
+     "wis"
+    ],
+    "ranged.@{choice:weapon}.toHitAbilities": [
+     "wis"
+    ]
+   },
    "prerequisites": "Channel energy class feature, Channel Smite, proficiency with your deity’s favored weapon"
   }
  }

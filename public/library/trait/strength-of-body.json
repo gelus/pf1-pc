@@ -25,7 +25,24 @@
   "feature": {
    "name": "Strength of Body",
    "description": "You took longer than most to learn control over your transforming abilities, but in that time you learned a trick to make the most of your strength. Once per day, you can use your Strength modifier in place of your Constitution modifier on a single Fortitude saving throw. You must announce that you are using this ability before you roll the saving throw.",
-   "adjustments": {}
+   "adjustments": {
+    "defensiveAbilities": {
+     "name": "Strength of Body",
+     "description": "Strength in place of Constitution on one Fortitude save, announced before the roll",
+     "active": false,
+     "charges": {
+      "total": 1,
+      "current": 1,
+      "per": "day",
+      "label": "use"
+     },
+     "adjustments": {
+      "abilitiesFor.fort": [
+       "str"
+      ]
+     }
+    }
+   }
   }
  }
 }

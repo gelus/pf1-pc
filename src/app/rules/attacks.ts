@@ -6,6 +6,7 @@ import {handsFor, HANDS} from '../utils/equipment.util';
 import {clampSize, scaleDamageDice} from '../utils/size.util';
 import {evaluateVal, levelReference} from '../utils/object.util';
 import {RuleContext, RuleModule} from './rule-module';
+import {abilityNamed} from './ability-swaps.rule';
 import {effortFor, itemSizeOf, sizeStepsOf} from './item-size';
 import {
   baseSizeOf, bypassesOf, criticalText, damageExpression, iterativeAttackCount, multipliedModifier, partsOf, powerAttackSteps,
@@ -23,6 +24,26 @@ const inEffect = (applied: Character, option: CombatOption): boolean =>
   (alwaysAvailableCombatOptions.includes(option) || Boolean(applied.availableCombatOptions?.[option]));
 
 const abilitiesOf = (abilities: string): string[] => (abilities || '').split(/\s*,\s*/).filter(Boolean);
+
+// the abilities an attack may use in place of its own (toHitAbilities, damageAbilities), each with the feature that
+// gave it: those features give it, every attack's and its own, then those on the attack (its item's, and the features'
+// again, pushed onto it: the first of an ability names where it is from)
+const inPlaceOf = (attack: Attack, list: AttackList, index: number, field: 'toHitAbilities' | 'damageAbilities', context: RuleContext): {ability: string, origin: string}[] => [
+  ...[...(context.adjustmentsMap[`${list}.*.${field}`] || []), ...(context.adjustmentsMap[`${list}.${index}.${field}`] || [])]
+    .filter(entry => !entry.overwritten && entry.variant === undefined)
+    .flatMap(entry => (Array.isArray(entry.value) ? entry.value : [entry.value]).map(named => ({named, origin: entry.origin}))),
+  ...(attack[field] || []).map(named => ({named, origin: ''})),
+].flatMap(({named, origin}) => {
+  const ability = abilityNamed(named);
+  return ability ? [{ability, origin}] : [];
+});
+
+// an ability's part of an attack, or the one in place of it that is better: "dex in place of str (Weapon Finesse)"
+const bestInPlace = (own: AttackPart, ownAbility: string, others: {ability: string, origin: string}[], valueOf: (ability: string) => number): AttackPart =>
+  others.reduce((best, {ability, origin}) => {
+    const value = valueOf(ability);
+    return value > best.value ? {value, origin: `${ability} in place of ${ownAbility}${origin ? ` (${origin})` : ''}`} : best;
+  }, own);
 
 // what the attacks rule knows of the character as a whole while it works out each attack
 interface AttackSituation {
@@ -238,8 +259,9 @@ const workOutAttack = (attack: Attack, list: AttackList, index: number, s: Attac
 
   // to hit
   const toHit: AttackPart[] = [{value: bab, origin: 'base attack bonus'}];
+  const toHitInPlace = inPlaceOf(attack, list, index, 'toHitAbilities', context);
   for (const ability of abilitiesOf(attack.toHitAbility)) {
-    toHit.push({value: abilityModifier(applied, ability), origin: ability});
+    toHit.push(bestInPlace({value: abilityModifier(applied, ability), origin: ability}, ability, toHitInPlace, other => abilityModifier(applied, other)));
   }
   toHit.push(...partsOf(context.adjustmentsMap['attackRollBonus'] || [], applied.attackRollBonus, applied, 'all attacks'));
   const listBonus = list === 'melee' ? 'meleeAttackRollBonus' : 'rangedAttackRollBonus';
@@ -283,8 +305,12 @@ const workOutAttack = (attack: Attack, list: AttackList, index: number, s: Attac
   const dice = sizedFor === target ? baseDice : scaleDamageDice(baseDice, sizedFor, target);
   if (dice !== baseDice) notes.push(`${baseDice} at ${sizes[sizedFor]}, ${dice} at ${sizes[target]}`);
   const damage: AttackPart[] = [];
+  // (an ability in place of Str adds once its modifier at most, halved off-hand: Fencing Grace's Dex)
+  const damageInPlace = inPlaceOf(attack, list, index, 'damageAbilities', context);
   for (const ability of damageAbilities(attack, list)) {
-    damage.push(ability === 'str' ? strengthDamage(attack, list, s) : {value: abilityModifier(applied, ability), origin: ability});
+    damage.push(ability === 'str'
+      ? bestInPlace(strengthDamage(attack, list, s), 'str', damageInPlace, other => multipliedModifier(abilityModifier(applied, other), Math.min(1, strMultiplier)))
+      : {value: abilityModifier(applied, ability), origin: ability});
   }
   const ownDamage = partsOf(
     [...(context.adjustmentsMap[`${list}.*.damageBonus`] || []), ...(context.adjustmentsMap[`${list}.${index}.damageBonus`] || [])],

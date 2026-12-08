@@ -331,20 +331,34 @@ const twoWeaponNeeds = (text: string): string[] => [
     ? ['an off-hand attack more is "twoWeaponFighting.extraOffHandAttacks": 1'] : []),
 ];
 
+// a number made with another ability in place of its own ("your Dexterity modifier instead of your Strength modifier on
+// attack rolls", "Intelligence in place of Wisdom on Heal checks"): a path holds it, so a note of no path doesn't answer
+// it. its sentence says what it is made on (a skill's, an attack's, initiative's, a save's, CMB's or CMD's); a casting
+// ability's concentration and caster level, and AC, are none of these
+const ABILITY = '(strength|dexterity|constitution|intelligence|wisdom|charisma)';
+const SWAP = new RegExp(`\\b${ABILITY}( modifier| bonus|-based)?\\b[^.]{0,120}?\\b(instead of|in place of|rather than)\\s+(your |his |her |its |their |the )?(normal |usual )?${ABILITY}\\b`, 'i');
+const SWAPPED: [RegExp, string][] = [
+  [new RegExp(`\\b(${Object.keys(skillAbilityMap).join('|')}|that skill|these skills|(a|one) [a-z]+-based skill)\\b`, 'i'),
+    'a skill checked with another ability in place of its own is "skills.<skill>.abilities": ["int"] (a variant for a situation, "skills.escape artist.abilities[escaping bonds]": ["str"])'],
+  [/\battack rolls?\b|\bto hit\b/i, 'an attack made with another ability in place of its own is "melee.@<weapon or kind>.toHitAbilities": ["dex"] (@finesse weapons, @light weapons, @natural weapons, a weapon, a group, {choice:weapon}, ranged.* for every ranged one)'],
+  // (a weapon's: a blast's damage and sanity damage are no attack's)
+  [/\bdamage rolls?\b|\bweapon(['’]s)? damage\b|\battack and damage\b/i, 'damage with another ability in place of Strength is "melee.@<weapon or kind>.damageAbilities": ["dex"]'],
+  [/\binitiative\b/i, 'initiative with another ability in place of Dexterity is "abilitiesFor.init": ["wis"]'],
+  [/\b(fortitude|reflex|will)\b|\bsav(es|ing throws?)\b/i, 'a save made with another ability in place of its own is "abilitiesFor.<fort|ref|will>": ["cha"] (a variant for a situation, "abilitiesFor.will[enchantment]")'],
+  [/\bcombat maneuver (bonus|checks?)\b|\bCMB\b/i, 'CMB with another ability in place of Strength is "abilitiesFor.cmb": ["dex"]'],
+  [/\bcombat maneuver defense\b|\bCMD\b/i, 'CMD with another ability in place of Strength is "abilitiesFor.cmd": ["dex"]'],
+];
+const abilitySwapNeeds = (text: string): string[] => [...new Set(text.split(/(?<=[.;])\s+/).filter(sentence => SWAP.test(sentence))
+  .filter(sentence => !/\b(concentration|caster level)\b/i.test(sentence) || /\b(attack|damage|initiative|saves?|saving throws?|maneuver)\b/i.test(sentence))
+  .flatMap(sentence => SWAPPED.filter(([target]) => target.test(sentence)).map(([, need]) => need)))];
+
 const pathsItNeeds = (text: string): string | undefined => {
-  const needs: string[] = [...twoWeaponNeeds(text)];
+  const needs: string[] = [...twoWeaponNeeds(text), ...abilitySwapNeeds(text)];
   if (/\b(bonus|extra|additional) feats?\b|\bgains? (a|one) (bonus )?feat\b/i.test(withoutFeatTrades(text))) {
     needs.push('a bonus feat is "bonusFeats": 1 (one the player picks is added at the feats step; one the text names, a wizard\'s Scribe Scroll, is the feature\'s own name, and the app gives it)');
   }
   if (/\bclass skills?\b/i.test(text)) {
     needs.push('a class skill it gives is "skills.<skill>.classSkill": true, one for each skill it names ("skills.knowledge.subSkills.planes.classSkill": true)');
-  }
-  const ABILITY = '(strength|dexterity|constitution|intelligence|wisdom|charisma)';
-  // (on a skill the text names, or "that skill": the concentration checks of a casting ability are no skill's)
-  const SKILL = `(${Object.keys(skillAbilityMap).join('|')}|that skill|these skills|(a|one) [a-z]+-based skill)`;
-  if (new RegExp(`\\b${ABILITY}( modifier| bonus)? (instead of|in place of|rather than) (your |his |her |its )?${ABILITY}\\b[^.]*\\b${SKILL}\\b`, 'i').test(text)
-    || new RegExp(`\\b${SKILL}\\b[^.]*\\b${ABILITY}( modifier| bonus)? (instead of|in place of|rather than) (your |his |her |its )?${ABILITY}\\b`, 'i').test(text)) {
-    needs.push('a skill checked with another ability in place of its own is "skills.<skill>.abilities": ["int"] (the best modifier counts; a variant for a situation, "skills.escape artist.abilities[escaping bonds]": ["str"])');
   }
   if (/\bskill ranks?\b/i.test(text.replace(tradeOf('skill ranks?'), ''))) needs.push('skill ranks are "bonusSkillRanks" ("{level}" for one per level)');
   if (/\bDC\b/.test(text) && /abjuration|conjuration|divination|enchantment|evocation|illusion|necromancy|transmutation/i.test(text)) {
@@ -796,7 +810,7 @@ export const mechanicsProblems = (
       if (options.classFeatures) problems.push(...usesProblems(feature, name, reason));
       // a reason that says no path can hold it is taken at its word
       const noPath = /^no (path|spell-like)\b/i.test(reason.trim());
-      const needs = noPath ? (twoWeaponNeeds(textOf(feature)).join('; ') || undefined) : pathsItNeeds(textOf(feature));
+      const needs = noPath ? ([...twoWeaponNeeds(textOf(feature)), ...abilitySwapNeeds(textOf(feature))].join('; ') || undefined) : pathsItNeeds(textOf(feature));
       // (a metamagic feat's levels are its metamagic's)
       const given = noPath || (feature as {metamagic?: unknown}).metamagic ? [] : signedNumbers(String(feature.description || ''));
       if (needs) {

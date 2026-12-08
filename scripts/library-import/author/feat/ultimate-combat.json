@@ -445,7 +445,31 @@
  "Greater Whip Mastery": {
   "descriptionOnly": "no path: its –5 in place of –10 is on the combat maneuver check to tie up"
  },
- "Guided Hand": {},
+ "Guided Hand": {
+  "adjustments": {
+   "melee.@{choice:weapon}.toHitAbilities": [
+    "wis"
+   ],
+   "ranged.@{choice:weapon}.toHitAbilities": [
+    "wis"
+   ]
+  },
+  "choices": [
+   {
+    "id": "weapon",
+    "kind": "weapon",
+    "label": "Guided Hand: your deity's favored weapon"
+   }
+  ],
+  "examples": [
+   {
+    "choices": {
+     "weapon": "longsword"
+    },
+    "expect": {}
+   }
+  ]
+ },
  "Gunsmithing": {},
  "Hammer the Gap": {},
  "Harmonic Sage": {

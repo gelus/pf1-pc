@@ -58,6 +58,10 @@ def read_data(item):
         if s.get('thrown'): w['thrown'] = True
         if s.get('bundle'): w['bundle'] = s['bundle']
         if s.get('double'): w['double'] = s['double']
+        # "you can use the Weapon Finesse feat to apply your Dexterity modifier ... with a rapier", "a wielder with Weapon
+        # Finesse can apply her Dexterity modifier": a weapon it works with, light or not
+        if w['use'] != 'light' and re.search(r"Weapon Finesse\b[^.]*\bDexterity\b", item['text']) and not re.search(r"\b(can(not|'t|’t)|not)\b[^.]*\bWeapon Finesse\b", item['text']):
+            w['finesse'] = True
         data['weapon'] = w
     if category in ('armor', 'shield'):
         a = {'category': s['category'], 'bonus': s['bonus'], 'acp': s.get('acp') or 0, 'asf': s.get('asf') or 0}

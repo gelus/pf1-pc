@@ -204,10 +204,15 @@ is written by someone other than the code.
   spent and rested as any). Formulas read `{mythicTier}`, and `mythic:true` is a fact `if` tests.
 - **A bonus that builds up** (+2 Strength for every 5 damage taken, +1 a kill) is a formula of `{stacks}` on a feature
   with `stacks: {current, max?, label?}`. The sheet's −/+ sets it (`setFeatureStacks`), one undo step each.
-- **A skill checked with another ability** (`skills.<skill>.abilities`, `rules/skill-abilities.rule.ts`): the
-  abilities it may use in place of its own (`"skills.heal.abilities": ["int"]`, a variant for a situation). The best
-  modifier counts, as a bonus of the difference under the feature's name, so a typed bonus the same feature gives the
-  skill is not in its way. Its own ability still decides armor check penalty and `skills.@<ability>`.
+- **A number made with another ability in place of its own** (`rules/ability-swaps.rule.ts`): a skill's
+  (`"skills.heal.abilities": ["int"]`), initiative's, a save's, CMB's and CMD's Strength (`"abilitiesFor.cmb": ["dex"]`),
+  a variant for a situation (`abilitiesFor.will[charm]`). The best modifier counts, as a bonus of the difference under the
+  feature's name, so a typed bonus the same feature gives is not in its way. Its own ability still decides armor check
+  penalty and `skills.@<ability>`. An attack's are its fields `toHitAbilities` and `damageAbilities` (Weapon Finesse's
+  `"melee.@finesse weapons.toHitAbilities": ["dex"]`), worked out by the attacks rule; in place of Strength to damage it
+  adds its modifier once at most, halved off-hand. Attacks are picked by kind with `@light weapons`, `@natural weapons`,
+  `@thrown weapons` and `@finesse weapons` (light, natural, and a weapon whose page says Weapon Finesse works with it:
+  `finesse` on its stats). A text that swaps one is held to the path, a "no path:" note doesn't answer it.
 - **Senses** are data (`rules/senses.ts`): `senses.<sense>` with its range in feet (0 for low-light vision, scent).
   Two sources of a sense keep the longest range, never the sum, a `set` or `max` of one too. A text of them (`"senses": "darkvision 60 ft."`, and
   older saves) is read into them.

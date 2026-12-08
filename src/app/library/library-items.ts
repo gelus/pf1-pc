@@ -43,6 +43,8 @@ export interface WeaponStats {
   thrown?: boolean;
   // a ranged weapon that adds Strength to damage as a thrown one does (a sling)
   strengthToDamage?: boolean;
+  // Weapon Finesse works with it though it is not light, as its page says (a rapier, a whip)
+  finesse?: boolean;
   groups: string[];
   // its special qualities as the table lists them (trip, reach, brace, double, monk, ...)
   special: string[];
@@ -528,6 +530,7 @@ const attacksOf = (entry: ItemEntry, stats: WeaponStats, name: string, masterwor
     if (stats.bow) attack.bow = stats.bow;
     if (stats.bow === 'composite') attack.compositeRating = rating;
     if (stats.strengthToDamage) attack.damageAbility = 'str';
+    if (stats.finesse) attack.finesse = true;
     if (stats.touch) attack.touch = true;
   }
   if (stats.double) {

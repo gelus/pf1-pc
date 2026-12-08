@@ -20,7 +20,12 @@
  },
  "examples": [
   {
-   "expect": {}
+   "abilityScores": {
+    "dex": 14
+   },
+   "expect": {
+    "cmb": 2
+   }
   }
  ],
  "data": {
@@ -28,9 +33,10 @@
    "name": "Agile Maneuvers",
    "description": "You add your Dexterity bonus to your base attack bonus and size bonus when determining your Combat Maneuver Bonus (see Combat) instead of your Strength bonus.",
    "adjustments": {
-    "cmb": "{mod:abilityScores.dex} - {mod:abilityScores.str}"
-   },
-   "descriptionOnly": "its Dexterity in place of its Strength"
+    "abilitiesFor.cmb": [
+     "dex"
+    ]
+   }
   }
  }
 }
