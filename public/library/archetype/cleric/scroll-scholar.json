@@ -71,11 +71,13 @@
     "description": "At 1st level, a scroll scholar chooses one Knowledge skill. This becomes a class skill if it is not already one. The scroll scholar adds half her class level to all Knowledge checks of this type (minimum 1). At 5th level and every five levels thereafter, a scroll scholar chooses 1 additional Knowledge skill to receive this bonus. For clerics, this ability replaces one of the 1st-level granted powers from her domains—the character gets to choose which of her two 1st-level granted powers it replaces. For wizards, this ability replaces diviner’s fortune (if a diviner) or hand of the apprentice (if a universalist).",
     "adjustments": {
      "skills.knowledge.subSkills.{choice:diligent-student}.classSkill": true,
-     "skills.knowledge.subSkills.{choice:diligent-student}.value": "max(1, floor({level.cleric} / 2))"
+     "skills.knowledge.subSkills.{choice:diligent-student}.value": "max(1, floor({level.cleric} / 2))",
+     "skills.knowledge.subSkills.{pick}.classSkill": true,
+     "skills.knowledge.subSkills.{pick}.value": "max(1, floor({level.cleric} / 2))"
     },
     "gainedAt": 1,
     "shownIn": "specialQuality",
-    "descriptionOnly": "no path: the 1st-level Knowledge skill is the diligent-student choice, a class skill with half her class level (minimum 1); the Knowledge skills picked at 5th, 10th, 15th and 20th get the same bonus, which no path holds yet (a picked Knowledge skill's path is refused); the 1st-level granted power it replaces is told with the caster's choices",
+    "descriptionOnly": "no path: the 1st-level Knowledge skill is the diligent-student choice, the ones of 5th, 10th, 15th and 20th level its picks; the 1st-level granted power it replaces is told with the caster's choices",
     "picks": {
      "at": [
       5,

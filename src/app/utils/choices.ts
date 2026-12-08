@@ -3,7 +3,7 @@
 // Focus's name and its "+6 at 10 ranks" formula name the skill). a skill of a family picked as the rules write it,
 // "Knowledge (nature)", is its path in a path ("skills.{choice:skill}.classSkill" is
 // "skills.knowledge.subSkills.nature.classSkill"). a copy, the data is never changed
-const inPath = (pick: string): string => {
+export const inPath = (pick: string): string => {
   const lower = pick.trim().toLowerCase();
   const family = /^([a-z ]+?)\s*\(([^)]+)\)$/.exec(lower);
   return family ? `${family[1]}.subSkills.${family[2].trim()}` : lower;

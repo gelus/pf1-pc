@@ -1,6 +1,14 @@
 import {Character} from '../utils/character.class';
 import {ClassLevel, featureKey} from '../utils/classlevel.class';
 import {Feature, FeaturePicks, LevelPick} from '../interfaces/character.interface';
+import {inPath} from '../utils/choices';
+
+// a pick written into a skill's path: outside a variant's [situation] it is a part of the path, a skill of a family its
+// subSkills ("skills.{pick}.value" with "Knowledge (arcana)" is "skills.knowledge.subSkills.arcana.value": a phantom
+// thief's skills); inside one it is the pick as written ("attackRollBonus[{pick}]" with "undead")
+// (any other path takes the pick as it is: a weapon group in "melee.@{pick}.toHitBonus")
+const pickInPath = (path: string, pattern: RegExp, name: string): string => path.replace(pattern, (_, at: number) =>
+  !path.startsWith('skills.') || path.slice(0, at).lastIndexOf('[') > path.slice(0, at).lastIndexOf(']') ? name : inPath(name));
 
 // a class feature the player picks for again as the class levels: a fighter's weapon training (a weapon group at 5th,
 // another at 9th, every earlier one +1), a ranger's favored enemy (another at 5th, and +2 to any one of them). each
@@ -44,7 +52,7 @@ export const withPicks = (feature: Feature, char: Pick<Character, 'classLevels'>
     for (const {name, amount} of picks) {
       // (its bonus alone is the number, "{pick.amount}" is 2; in a formula it is written in, "2 * {pick.amount}")
       const fill = (text: string) => text.replace(/"\{pick\.amount\}"/gi, String(amount)).replace(/\{pick\.amount\}/gi, String(amount)).replace(/\{pick\}/gi, name);
-      adjustments[fill(path)] = JSON.parse(fill(JSON.stringify(value)));
+      adjustments[fill(pickInPath(path, /\{pick\}/gi, name))] = JSON.parse(fill(JSON.stringify(value)));
     }
   }
   return new Feature({...feature, adjustments: adjustments as Feature['adjustments']});
@@ -119,7 +127,7 @@ export const withOthersPicks = (feature: Feature, char: Pick<Character, 'classLe
     const picks = pickAmounts(of.rule, picksOf(char, of.className, named[1].trim()).map(p => p.pick));
     for (const {name, amount} of picks) {
       const fill = (t: string) => t.replace(/\{pick:[^{}]+\}/gi, name).replace(/"\{pick\.amount\}"/gi, String(amount)).replace(/\{pick\.amount\}/gi, String(amount));
-      adjustments[fill(raised(path))] = JSON.parse(fill(text));
+      adjustments[fill(pickInPath(raised(path), /\{pick:[^{}]+\}/gi, name))] = JSON.parse(fill(text));
     }
   }
   return new Feature({...feature, adjustments: adjustments as Feature['adjustments']});

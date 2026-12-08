@@ -4,18 +4,50 @@
   "url": "https://aonprd.com/ArchetypeDisplay.aspx?FixedName=Wizard%20Scroll%20Scholar",
   "examples": [
    {
+    "level": 1,
+    "choices": {
+     "diligent-student": "history"
+    },
+    "expect": {
+     "skills.knowledge.subSkills.history.value": 1
+    }
+   },
+   {
     "level": 10,
-    "expect": {}
+    "choices": {
+     "diligent-student": "history"
+    },
+    "expect": {
+     "skills.knowledge.subSkills.history.value": 5
+    }
+   }
+  ],
+  "choices": [
+   {
+    "id": "diligent-student",
+    "kind": "text",
+    "label": "Diligent Student: the Knowledge skill",
+    "options": [
+     "arcana",
+     "dungeoneering",
+     "engineering",
+     "geography",
+     "history",
+     "local",
+     "nature",
+     "nobility",
+     "planes",
+     "religion"
+    ]
    }
   ]
  },
  "features": {
   "Diligent Student": {
    "shownIn": "specialQuality",
-   "descriptionOnly": "no path: each Knowledge skill is the pick of 1st level and every 5 levels after; its class skill and half her level (minimum 1) are added at the table (a skill path can't name a level's pick yet)",
+   "descriptionOnly": "no path: the 1st-level Knowledge skill is the diligent-student choice, the ones of 5th, 10th, 15th and 20th level its picks",
    "picks": {
     "at": [
-     1,
      5,
      10,
      15,
@@ -24,9 +56,14 @@
     "first": 0,
     "by": 0,
     "more": "all",
-    "label": "a Knowledge skill"
+    "label": "another Knowledge skill, by its name alone (\"history\")"
    },
-   "adjustments": {}
+   "adjustments": {
+    "skills.knowledge.subSkills.{choice:diligent-student}.classSkill": true,
+    "skills.knowledge.subSkills.{choice:diligent-student}.value": "max(1, floor({level.wizard} / 2))",
+    "skills.knowledge.subSkills.{pick}.classSkill": true,
+    "skills.knowledge.subSkills.{pick}.value": "max(1, floor({level.wizard} / 2))"
+   }
   },
   "Secrets Revealed": {
    "shownIn": "specialAttack",

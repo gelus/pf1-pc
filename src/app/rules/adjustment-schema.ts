@@ -403,7 +403,8 @@ const resolveSkillPath = (rest: string[], reference: Character): Resolved => {
     if (!(abilities as readonly string[]).includes(ability)) {
       return {error: `skills.@<ability> takes an ability, "${skill.slice(1)}" is not one${didYouMean(skill.slice(1), abilities)}`};
     }
-  } else if (skill !== '*') {
+  } else if (skill !== '*' && !/^\{pick(:[^{}]+)?\}$/i.test(skill)) {
+    // ({pick} or {pick:<Feature>} is a skill a feature's picks name, written in by the engine: rules/picks.ts)
     const family = (SKILL_FAMILIES as readonly string[]).includes(skill.toLowerCase());
     if (!skills[skill] && !family) {
       return {error: `there is no skill "${skill}" (skills go by their name in lower case)${didYouMean(skill, skillNames, false)}`};
@@ -415,7 +416,7 @@ const resolveSkillPath = (rest: string[], reference: Character): Resolved => {
       if (!family) return {error: `${skill} has no subSkills, only ${SKILL_FAMILIES.join(', ')} do`};
       const sub = after[1];
       if (!sub) return {error: `skills.${skill}.subSkills.<skill>.<field>, which ${skill} skill?`};
-      if (skill.toLowerCase() === 'knowledge' && sub !== '*' && !(KNOWLEDGE_SPECIALTIES as readonly string[]).includes(sub.toLowerCase())) {
+      if (skill.toLowerCase() === 'knowledge' && sub !== '*' && !/^\{pick(:[^{}]+)?\}$/i.test(sub) && !(KNOWLEDGE_SPECIALTIES as readonly string[]).includes(sub.toLowerCase())) {
         return {error: `there is no knowledge "${sub}"${didYouMean(sub, KNOWLEDGE_SPECIALTIES)}`};
       }
       if (!(OPEN_SKILL_FAMILIES as readonly string[]).includes(skill.toLowerCase()) && skill.toLowerCase() !== 'knowledge') {

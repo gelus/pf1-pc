@@ -65,4 +65,15 @@ describe('picks of a class feature', () => {
     expect(service.adjustmentsMap['init'].filter(e => e.origin === 'Favored Terrain').map(e => e.value)).toEqual([2, 2]);
     expect(pickProblemsOf(char)).toEqual([]);
   });
+
+  it('writes a pick into a skill\'s path, a skill of a family as its subSkills (a phantom thief\'s skills)', () => {
+    const education = new Feature({name: 'Refined Education', adjustments: {'skills.{pick}.value': 'floor({level.rogue} / 2)'},
+      picks: {at: [1, 3], first: 0, by: 0, more: 'all', label: 'a rogue class skill'}} as any);
+    const char = new Character();
+    char.classLevels = levels('Rogue', 4, education, {1: {'Refined Education': {pick: 'Stealth'}}, 3: {'Refined Education': {pick: 'Knowledge (arcana)'}}});
+    service.initializeCharacter(char);
+    service.applied();
+    expect(service.adjustmentsMap['skills.stealth.value']?.find(e => e.origin === 'Refined Education')?.value).toBe('floor({level.rogue} / 2)');
+    expect(service.adjustmentsMap['skills.knowledge.subSkills.arcana.value']?.find(e => e.origin === 'Refined Education')?.value).toBe('floor({level.rogue} / 2)');
+  });
 });
