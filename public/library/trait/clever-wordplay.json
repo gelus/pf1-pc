@@ -15,16 +15,35 @@
  "facts": {
   "category": "Social"
  },
+ "choices": [
+  {
+   "id": "skill",
+   "kind": "skill",
+   "label": "Clever Wordplay: a Charisma-based skill"
+  }
+ ],
  "examples": [
   {
-   "expect": {}
+   "choices": {
+    "skill": "diplomacy"
+   },
+   "abilityScores": {
+    "int": 16
+   },
+   "expect": {
+    "skills.diplomacy.value": 3
+   }
   }
  ],
  "data": {
   "feature": {
    "name": "Clever Wordplay",
    "description": "Your cunning and logic are more than a match for another’s confidence and poise. Choose one Charisma-based skill. You attempt checks with that skill using your Intelligence modifier instead of your Charisma modifier.",
-   "adjustments": {}
+   "adjustments": {
+    "skills.{choice:skill}.abilities": [
+     "int"
+    ]
+   }
   }
  }
 }

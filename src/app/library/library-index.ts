@@ -42,7 +42,8 @@ export interface LibraryChoice {
 // the entry to a blank character and hold it to these
 export interface LibraryExample {
   choices?: {[choice: string]: string};
-  // a class's: the levels of it the character has, and ability scores other than 10 (a caster's casting ability)
+  // a class's: the levels of it the character has; any entry's ability scores other than 10 (a caster's casting
+  // ability, a skill checked with another ability)
   level?: number;
   abilityScores?: {[ability: string]: number};
   // a class's: the player's picks for its features that leave one when gained ({"Nature Bond": "domain"}), what the

@@ -16,16 +16,88 @@
   "category": "Race",
   "requirements": "Halfling"
  },
+ "choices": [
+  {
+   "id": "check",
+   "kind": "text",
+   "label": "Intrepid Volunteer: a Strength-based skill or a combat maneuver",
+   "options": [
+    "climb",
+    "swim",
+    "bull rush",
+    "dirty trick",
+    "disarm",
+    "drag",
+    "grapple",
+    "overrun",
+    "reposition",
+    "steal",
+    "sunder",
+    "trip"
+   ]
+  }
+ ],
  "examples": [
   {
-   "expect": {}
+   "choices": {
+    "check": "climb"
+   },
+   "abilityScores": {
+    "dex": 14
+   },
+   "expect": {
+    "skills.climb.value": 2
+   }
   }
  ],
  "data": {
   "feature": {
    "name": "Intrepid Volunteer",
    "description": "Like many free halflings, you volunteered readily for military service or an adventuring career and met other halflings who showed you how to make up for your small size. Choose one Strength-based skill or one combat maneuver. You can use your Dexterity modifier in place of your Strength modifier to calculate your total modifier for that skill check or combat maneuver check.",
-   "adjustments": {}
+   "adjustments": {
+    "{choice:check}": {
+     "climb": {
+      "skills.climb.abilities": [
+       "dex"
+      ]
+     },
+     "swim": {
+      "skills.swim.abilities": [
+       "dex"
+      ]
+     },
+     "bull rush": {
+      "cmb[bull rush]": "max(0, {mod:abilityScores.dex} - {mod:abilityScores.str})"
+     },
+     "dirty trick": {
+      "cmb[dirty trick]": "max(0, {mod:abilityScores.dex} - {mod:abilityScores.str})"
+     },
+     "disarm": {
+      "cmb[disarm]": "max(0, {mod:abilityScores.dex} - {mod:abilityScores.str})"
+     },
+     "drag": {
+      "cmb[drag]": "max(0, {mod:abilityScores.dex} - {mod:abilityScores.str})"
+     },
+     "grapple": {
+      "cmb[grapple]": "max(0, {mod:abilityScores.dex} - {mod:abilityScores.str})"
+     },
+     "overrun": {
+      "cmb[overrun]": "max(0, {mod:abilityScores.dex} - {mod:abilityScores.str})"
+     },
+     "reposition": {
+      "cmb[reposition]": "max(0, {mod:abilityScores.dex} - {mod:abilityScores.str})"
+     },
+     "steal": {
+      "cmb[steal]": "max(0, {mod:abilityScores.dex} - {mod:abilityScores.str})"
+     },
+     "sunder": {
+      "cmb[sunder]": "max(0, {mod:abilityScores.dex} - {mod:abilityScores.str})"
+     },
+     "trip": {
+      "cmb[trip]": "max(0, {mod:abilityScores.dex} - {mod:abilityScores.str})"
+     }
+    }
+   }
   }
  }
 }

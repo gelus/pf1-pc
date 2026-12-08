@@ -514,6 +514,8 @@ export interface Skill {
   ranks: number;
   value: number;
   baseAbility: string;
+  // abilities it may be checked with in place of its own, the best counts (rules/skill-abilities.rule.ts)
+  abilities?: string[];
   classSkill: boolean;
   subSkills?: SkillObj
 }

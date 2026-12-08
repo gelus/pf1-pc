@@ -418,6 +418,8 @@ export const entryProblems = (entry: LibraryEntry, service: ApplyCharacterServic
     if (picks.length) { problems.push(...picks.map(p => `${where}: pick ${p}`)); return; }
     const features = entry.kind === 'race' ? own : race ? raceFeaturesWith(race, [entry], example.choices) : own;
     const character = blank();
+    // (with ability scores other than 10, for what reads them: a skill checked with another ability, Precise Treatment)
+    Object.assign(character.abilityScores, example.abilityScores || {});
     if (race) {
       character.race = {...character.race, name: race.name, subtype: (race.data as RaceData).subtype, features, favoredClassOptions: favored.options};
     } else {

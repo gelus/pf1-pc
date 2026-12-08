@@ -85,7 +85,7 @@ const flattened = (adjustments: {[path: string]: unknown}): {[path: string]: unk
       for (const [key, inner] of Object.entries(value)) flat[`${path}.${key}`] = inner;
     } else if (path === 'skills' && isObject(value) && !isValueObject(value)) {
       // {"skills": {"intimidate": 2}}: a bonus on each skill
-      for (const [key, inner] of Object.entries(value)) flat[`skills.${key.toLowerCase()}${/\.(value|ranks|classSkill)$/.test(key) ? '' : '.value'}`] = inner;
+      for (const [key, inner] of Object.entries(value)) flat[`skills.${key.toLowerCase()}${/\.(value|ranks|classSkill|abilities)$/.test(key) ? '' : '.value'}`] = inner;
     } else if (isObject(value) && isValueObject(value) && typeof value['type'] === 'string' && /^(untyped|none|no type|)$/i.test(value['type'].trim())) {
       // "untyped" is no bonus type: the plain value is the untyped bonus
       const {type, ...rest} = value;
@@ -338,6 +338,13 @@ const pathsItNeeds = (text: string): string | undefined => {
   }
   if (/\bclass skills?\b/i.test(text)) {
     needs.push('a class skill it gives is "skills.<skill>.classSkill": true, one for each skill it names ("skills.knowledge.subSkills.planes.classSkill": true)');
+  }
+  const ABILITY = '(strength|dexterity|constitution|intelligence|wisdom|charisma)';
+  // (on a skill the text names, or "that skill": the concentration checks of a casting ability are no skill's)
+  const SKILL = `(${Object.keys(skillAbilityMap).join('|')}|that skill|these skills|(a|one) [a-z]+-based skill)`;
+  if (new RegExp(`\\b${ABILITY}( modifier| bonus)? (instead of|in place of|rather than) (your |his |her |its )?${ABILITY}\\b[^.]*\\b${SKILL}\\b`, 'i').test(text)
+    || new RegExp(`\\b${SKILL}\\b[^.]*\\b${ABILITY}( modifier| bonus)? (instead of|in place of|rather than) (your |his |her |its )?${ABILITY}\\b`, 'i').test(text)) {
+    needs.push('a skill checked with another ability in place of its own is "skills.<skill>.abilities": ["int"] (the best modifier counts; a variant for a situation, "skills.escape artist.abilities[escaping bonds]": ["str"])');
   }
   if (/\bskill ranks?\b/i.test(text.replace(tradeOf('skill ranks?'), ''))) needs.push('skill ranks are "bonusSkillRanks" ("{level}" for one per level)');
   if (/\bDC\b/.test(text) && /abjuration|conjuration|divination|enchantment|evocation|illusion|necromancy|transmutation/i.test(text)) {

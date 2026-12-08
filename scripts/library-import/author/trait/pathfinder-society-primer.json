@@ -22,7 +22,33 @@
    }
   ]
  },
- "clever-wordplay": {},
+ "clever-wordplay": {
+  "adjustments": {
+   "skills.{choice:skill}.abilities": [
+    "int"
+   ]
+  },
+  "choices": [
+   {
+    "id": "skill",
+    "kind": "skill",
+    "label": "Clever Wordplay: a Charisma-based skill"
+   }
+  ],
+  "examples": [
+   {
+    "choices": {
+     "skill": "diplomacy"
+    },
+    "abilityScores": {
+     "int": 16
+    },
+    "expect": {
+     "skills.diplomacy.value": 3
+    }
+   }
+  ]
+ },
  "insistent-benefactor": {
   "adjustments": {
    "spells.*.casterLevel[overcoming spell resistance with a harmless spell]": {

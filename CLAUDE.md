@@ -204,6 +204,10 @@ is written by someone other than the code.
   spent and rested as any). Formulas read `{mythicTier}`, and `mythic:true` is a fact `if` tests.
 - **A bonus that builds up** (+2 Strength for every 5 damage taken, +1 a kill) is a formula of `{stacks}` on a feature
   with `stacks: {current, max?, label?}`. The sheet's −/+ sets it (`setFeatureStacks`), one undo step each.
+- **A skill checked with another ability** (`skills.<skill>.abilities`, `rules/skill-abilities.rule.ts`): the
+  abilities it may use in place of its own (`"skills.heal.abilities": ["int"]`, a variant for a situation). The best
+  modifier counts, as a bonus of the difference under the feature's name, so a typed bonus the same feature gives the
+  skill is not in its way. Its own ability still decides armor check penalty and `skills.@<ability>`.
 - **Senses** are data (`rules/senses.ts`): `senses.<sense>` with its range in feet (0 for low-light vision, scent).
   Two sources of a sense keep the longest range, never the sum, a `set` or `max` of one too. A text of them (`"senses": "darkvision 60 ft."`, and
   older saves) is read into them.

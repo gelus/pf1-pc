@@ -15,6 +15,7 @@ import {familiarRule} from './familiar.rule';
 import {animalCompanionRule} from './animal-companion.rule';
 import {eidolonRule} from './eidolon.rule';
 import {mythicRule} from './mythic.rule';
+import {skillAbilitiesRule} from './skill-abilities.rule';
 
 // every rule module the engine runs, in this order. each module lives in a file of its own in this folder
 // add a module with a single line here, one module per line keeps parallel work from conflicting
@@ -29,6 +30,7 @@ export const RULE_MODULES: RuleModule[] = [
   mythicRule,
   sizeRule,
   movementRule,
+  skillAbilitiesRule,
   defensesRule,
   languagesRule,
   defensiveCombatRule,

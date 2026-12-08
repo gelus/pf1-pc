@@ -27,8 +27,16 @@
   "feature": {
    "name": "Unblinking Flame Feint",
    "description": "While using Perfect Style, you can use your Wisdom modifier in place of your Charisma modifier when attempting Bluff checks to feint. You can spend 1 ki point as a swift action to gain the benefits of Improved Feint for 1 round.",
-   "adjustments": {},
-   "prerequisites": "Int 13; Wis 13; Combat Expertise; Perfect Style; base attack bonus +9 or monk level 9th"
+   "adjustments": {
+    "skills.bluff.abilities[feinting]": {
+     "value": [
+      "wis"
+     ],
+     "if": "Perfect Style"
+    }
+   },
+   "prerequisites": "Int 13; Wis 13; Combat Expertise; Perfect Style; base attack bonus +9 or monk level 9th",
+   "descriptionOnly": "no path: picked in play: a ki point for Improved Feint's benefits for 1 round is spent at the table"
   }
  }
 }

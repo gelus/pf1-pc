@@ -17,8 +17,12 @@
  },
  "examples": [
   {
+   "abilityScores": {
+    "int": 14
+   },
    "expect": {
-    "skills.intimidate.classSkill": true
+    "skills.intimidate.classSkill": true,
+    "skills.intimidate.value": 2
    }
   }
  ],
@@ -28,9 +32,10 @@
    "description": "Your sharp intellect and rapier-like wit bruise egos. Intimidate is always a class skill for you, and you may use your Intelligence modifier when making Intimidate checks instead of your Charisma modifier.",
    "adjustments": {
     "skills.intimidate.classSkill": true,
-    "skills.intimidate.value": "max(0, {mod:abilityScores.int} - {mod:abilityScores.cha})"
-   },
-   "descriptionOnly": "its Intelligence in place of Charisma on Intimidate is the difference of the two modifiers, when Intelligence's is higher"
+    "skills.intimidate.abilities": [
+     "int"
+    ]
+   }
   }
  }
 }

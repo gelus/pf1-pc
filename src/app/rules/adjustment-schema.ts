@@ -198,6 +198,7 @@ export const groupFieldDocs: {[path: string]: FieldDoc} = {
   'skills.<skill>.value': {kind: 'number', description: 'a bonus to the skill, on top of ranks, ability and class skill', example: '"skills.stealth.value": {"value": 4, "type": "racial"}'},
   'skills.<skill>.ranks': {kind: 'number', description: 'ranks the feature puts in the skill'},
   'skills.<skill>.classSkill': {kind: 'boolean', description: 'makes it a class skill', example: '"skills.perception.classSkill": true'},
+  'skills.<skill>.abilities': {kind: 'list', description: 'abilities the skill may be checked with in place of its own, the best modifier counts (rules/skill-abilities.rule.ts); a variant for a situation. its own ability still decides armor check penalty', example: '"skills.heal.abilities": ["int"] (Intelligence in place of Wisdom on Heal checks)'},
   'denyDexBonus.ac': {kind: 'boolean', description: 'no Dex bonus to ac'},
   'denyDexBonus.cmd': {kind: 'boolean', description: 'no Dex bonus to cmd'},
   'proficiencies.weapons': {kind: 'list', description: 'weapon proficiencies'},
@@ -303,7 +304,7 @@ const isPlainObject = (val: any): boolean => val !== null && typeof val === 'obj
 // where a path leads: the kind of value found there, or why it leads nowhere
 type Resolved = {kind: FieldKind, doc?: FieldDoc} | {error: string};
 
-const sampleSkill = {name: '', ranks: 0, value: 0, classSkill: false, baseAbility: ''};
+const sampleSkill = {name: '', ranks: 0, value: 0, classSkill: false, baseAbility: '', abilities: [] as string[]};
 
 // fields that are not there, which a writer means another path by: the closest name by spelling would mislead
 // ("damageRollBonus" is closest to "attackRollBonus", and the damage would be dropped)
@@ -434,7 +435,7 @@ const resolveSkillPath = (rest: string[], reference: Character): Resolved => {
   }
   const [field, ...more] = fieldPath;
   const skillFields = Object.keys(sampleSkill);
-  if (!skillFields.includes(field)) return {error: `a skill has no field "${field}"${didYouMean(field, ['value', 'ranks', 'classSkill'])}`};
+  if (!skillFields.includes(field)) return {error: `a skill has no field "${field}"${didYouMean(field, ['value', 'ranks', 'classSkill', 'abilities'])}`};
   if (more.length) return {error: `${field} of a skill has no fields`};
   const doc = groupFieldDocs[`skills.<skill>.${field}`];
   return doc ? {kind: doc.kind, doc} : {kind: kindOfSample((sampleSkill as any)[field])};

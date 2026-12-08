@@ -449,13 +449,18 @@
  "bruising-intellect": {
   "adjustments": {
    "skills.intimidate.classSkill": true,
-   "skills.intimidate.value": "max(0, {mod:abilityScores.int} - {mod:abilityScores.cha})"
+   "skills.intimidate.abilities": [
+    "int"
+   ]
   },
-  "descriptionOnly": "its Intelligence in place of Charisma on Intimidate is the difference of the two modifiers, when Intelligence's is higher",
   "examples": [
    {
+    "abilityScores": {
+     "int": 14
+    },
     "expect": {
-     "skills.intimidate.classSkill": true
+     "skills.intimidate.classSkill": true,
+     "skills.intimidate.value": 2
     }
    }
   ]
@@ -2246,13 +2251,23 @@
    "skills.heal.value": {
     "value": 1,
     "type": "trait"
-   }
+   },
+   "skills.heal.abilities": [
+    "int"
+   ]
   },
-  "descriptionOnly": "its Intelligence in place of Wisdom on Heal checks is judged at the table",
   "examples": [
    {
     "expect": {
      "skills.heal.value": 1
+    }
+   },
+   {
+    "abilityScores": {
+     "int": 14
+    },
+    "expect": {
+     "skills.heal.value": 3
     }
    }
   ]
